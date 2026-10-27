@@ -903,9 +903,9 @@ function persist(){
   reconcilePassed();ui.savedAt=new Date().toISOString();saveUI();
   if(!IN_CLAUDE&&!ui.persistAsked){ui.persistAsked=true;saveUI();try{navigator.storage?.persist?.().catch(()=>{})}catch(e){}}
   let ok=true;try{localStorage.setItem(KEY,JSON.stringify(state));storageOk=true}catch(e){storageOk=false;ok=false}
-  cloudPush();
-  if(!ok&&!cloud.on)toast('Браузер не разрешил сохранение. Скачай резервную копию JSON.');
-  return ok||cloud.on;
+  cloudPush();srvQueue();
+  if(!ok&&!cloud.on&&!srvOn())toast('Браузер не разрешил сохранение. Скачай резервную копию JSON.');
+  return ok||cloud.on||srvOn();
 }
 
 /* ---------- schedule & progress ---------- */
@@ -1340,30 +1340,31 @@ function openSettings(){
     <div class="block"><h3>Пауза без двойной нагрузки</h3><p class="small muted">Сдвинь выбранную и все следующие недели на целое число недель. Пройденные занятия остаются в журнале. Сейчас конец плана: <b>${fmt(scheduled(44,6))}</b>.</p>
       <form id="pauseForm" class="stack"><div class="formgrid"><label>С какой недели<select id="p-from" name="fromWeek">${W.map(w=>`<option value="${w.n}" ${w.n===state.activeWeek?'selected':''}>${w.n}. ${esc(w.title)}</option>`).join('')}</select></label><label>На сколько недель<input id="p-weeks" type="number" min="1" max="52" name="weeks" value="1"></label><label class="full">Причина<input id="p-reason" type="text" name="reason" placeholder="Отпуск / повторение темы / нагрузка"></label></div><div><button class="btn">Добавить паузу</button></div></form>
       ${state.pauses.map((p,i)=>`<div class="paused-item"><div>С недели ${p.fromWeek}: +${p.weeks} нед.<small style="display:block" class="muted">${esc(p.reason||'Причина не указана')}</small></div><span class="spacer"></span><button class="btn btn-sm" data-remove-pause="${i}">Убрать</button></div>`).join('')}</div>
+    ${dbBlock()}
     ${appBlock()}
     <div class="block"><h3>Оформление</h3><div class="row"><div class="seg" role="group" aria-label="Тема">${[['system','Как в системе'],['light','Светлая'],['dark','Тёмная']].map(([k,t])=>`<button data-theme-set="${k}" aria-pressed="${ui.theme===k}">${t}</button>`).join('')}</div><button class="btn btn-sm" data-action="sound" aria-pressed="${!!ui.sound}">${icon('sound')} Звуки: ${ui.sound?'вкл':'выкл'}</button></div></div>
     <div class="block"><h3>Резервная копия</h3><p class="small">${cloud.on?'Записи синхронизируются с твоим аккаунтом claude.ai: открой эту же ссылку на телефоне или компьютере — прогресс будет общим. Копия также хранится в этом браузере.':'Записи сохраняются только в этом браузере. Они не меняют исходный HTML и не синхронизируются между устройствами. Для переноса скачай JSON и импортируй его на другом устройстве.'}</p>
       <div class="row"><button class="btn" data-action="export">${icon('download')} Скачать JSON</button><button class="btn" data-action="import">${icon('upload')} Импортировать JSON</button><button class="btn" data-action="snapshot">${icon('download')} HTML с текущим прогрессом</button>${IN_CLAUDE?'':`<button class="btn" data-action="print">${icon('print')} Печать плана</button>`}</div>
       <details class="more"><summary>${icon('down')} Вставить JSON текстом</summary><div><textarea id="pasteJson" placeholder="Вставь сюда содержимое файла Python_Roadmap_Progress_….json"></textarea><div><button class="btn btn-sm" data-action="importText">Импортировать из текста</button></div></div></details>
       <p class="formhint">Импорт заменяет текущие записи после подтверждения. Перед ним можно экспортировать текущие данные. В HTML-снимке записи встроены, но локальная сохранённая версия того же браузера имеет приоритет.</p></div>
-    <details class="more"><summary>${icon('down')} Очистить журнал на этом устройстве</summary><div><p class="small muted">Это удалит записи, оценки и повторения${cloud.on?' — и в синхронизированной копии':''}. Сначала сохрани резервную копию.</p><div><button class="btn btn-danger" data-action="reset">Очистить записи</button></div></div></details>
+    <details class="more"><summary>${icon('down')} Очистить журнал на этом устройстве</summary><div><p class="small muted">Это удалит записи, оценки и повторения${syncNote()}. Сначала сохрани резервную копию.</p><div><button class="btn btn-danger" data-action="reset">Очистить записи</button></div></div></details>
   </div>`;
   show('settingsDialog');
 }
-function askConfirm({title,text,ok='Подтвердить',danger=false}){
+function askConfirm({title,text,ok='Подтвердить',cancel='Отмена',danger=false}){
   return new Promise(resolve=>{
     const d=$('#confirmDialog');let answered=false;
-    d.innerHTML=`<div class="sheet-head"><div class="t"><h2 id="confirmTitle">${esc(title)}</h2></div></div><div class="sheet-body"><p>${esc(text)}</p></div><div class="sheet-foot"><button class="btn" data-confirm="no">Отмена</button><span class="spacer"></span><button class="btn ${danger?'btn-danger':'btn-primary'}" data-confirm="yes">${esc(ok)}</button></div>`;
+    d.innerHTML=`<div class="sheet-head"><div class="t"><h2 id="confirmTitle">${esc(title)}</h2></div></div><div class="sheet-body"><p>${esc(text)}</p></div><div class="sheet-foot"><button class="btn" data-confirm="no">${esc(cancel)}</button><span class="spacer"></span><button class="btn ${danger?'btn-danger':'btn-primary'}" data-confirm="yes">${esc(ok)}</button></div>`;
     const done=v=>{if(answered)return;answered=true;resolve(v);if(d.open)d.close()};
     d.querySelector('[data-confirm="yes"]').addEventListener('click',()=>done(true));
     d.querySelector('[data-confirm="no"]').addEventListener('click',()=>done(false));
-    d.addEventListener('close',function onClose(){if(d.open)return;d.removeEventListener('close',onClose);done(false)});
+    d.addEventListener('close',function onClose(){if(d.open)return;d.removeEventListener('close',onClose);done(null)});
     d.showModal();
   });
 }
-function showCopy(title,content){
+function showCopy(title,content,note='Скачивание здесь недоступно. Скопируй текст и сохрани его в файл — потом его можно импортировать.'){
   const d=$('#confirmDialog');
-  d.innerHTML=`<div class="sheet-head"><div class="t"><h2 id="confirmTitle">${esc(title)}</h2></div>${closeBtn('confirmDialog')}</div><div class="sheet-body"><p class="small">Скачивание здесь недоступно. Скопируй текст и сохрани его в файл — потом его можно импортировать.</p><div class="copybox"><textarea id="copyText" readonly>${esc(content)}</textarea><div><button class="btn btn-primary" data-copy="copyText">${icon('copy')} Скопировать</button></div></div></div>`;
+  d.innerHTML=`<div class="sheet-head"><div class="t"><h2 id="confirmTitle">${esc(title)}</h2></div>${closeBtn('confirmDialog')}</div><div class="sheet-body"><p class="small">${esc(note)}</p><div class="copybox"><textarea id="copyText" readonly>${esc(content)}</textarea><div><button class="btn btn-primary" data-copy="copyText">${icon('copy')} Скопировать</button></div></div></div>`;
   if(!d.open)d.showModal();
 }
 
@@ -1409,7 +1410,7 @@ function exportState(){saveFile(`Python_Roadmap_Progress_${today()}.json`,JSON.s
 function snapshot(){const doc=document.documentElement.cloneNode(true);doc.removeAttribute('data-theme');doc.querySelector('#embeddedState').textContent=JSON.stringify(state).replace(/</g,'\\u003c');doc.querySelectorAll('dialog').forEach(d=>{d.removeAttribute('open');d.innerHTML=''});['#view','#printDoc','#toasts','#tabs','#dock','#hudStats'].forEach(s=>{const el=doc.querySelector(s);if(el)el.innerHTML=''});doc.querySelectorAll('.xp-pop').forEach(e=>e.remove());saveFile(`Python_Backend_Roadmap_${today()}.html`,'<!doctype html>\n'+doc.outerHTML,'text/html;charset=utf-8').then(()=>{if(!IN_CLAUDE)toast('HTML с текущими записями подготовлен.')})}
 async function importData(raw){
   let imported;try{if(raw.length>5*1024*1024)throw Error('Файл слишком большой. Лимит — 5 МБ.');imported=validate(JSON.parse(raw))}catch(error){toast('Импорт не выполнен: '+error.message);return}
-  if(!await askConfirm({title:'Заменить записи?',text:'Импорт заменит текущие записи в этом браузере'+(cloud.on?' и в синхронизированной копии':'')+'. Продолжить?',ok:'Импортировать'}))return;
+  if(!await askConfirm({title:'Заменить записи?',text:'Импорт заменит текущие записи в этом браузере'+syncNote()+'. Продолжить?',ok:'Импортировать'}))return;
   state=imported;persist();$$('dialog[open]').forEach(d=>d.close());render();toast('Прогресс импортирован.');
 }
 function printPlan(){const el=$('#printDoc');el.innerHTML=`<h1>Python Backend · подробный roadmap</h1><p>${esc(ME)} · ${fmt(state.start)} — ${fmt(scheduled(44,6))}<br>44 учебные недели · 220 занятий · 5 × 4 часа. Даты — ориентир, переход — по результатам проверки.</p><h2>Как заниматься</h2><p>Самостоятельность: 0 — скопировано/не понято; 1 — готовые фрагменты; 2 — несколько подсказок; 3 — самостоятельно; 4 — самостоятельно с ошибочными случаями и альтернативами. Подсказки: H0–H4. После H3/H4 объяснить, закрыть пример, написать заново, решить похожее и назвать ошибку.</p><p>Повторения: +1, +3, +7, +14 дней от фактической даты. Экзамен: 80–100 зелёный; 60–79 адресное повторение; ниже 60 повтор темы. Важные темы подтверждаются в разные дни.</p>${PH.map(p=>`<section class="print-phase"><h2>${p.id}. ${esc(p.title)}</h2><p>${phasePeriod(p)}. ${esc(p.goal)}</p><p><b>Результат:</b> ${esc(p.artifact)}</p><ul>${p.gate.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>${W.filter(w=>w.phase===p.id).map(w=>`<article class="print-week"><h3>Неделя ${w.n}. ${esc(w.title)}</h3><p>${period(w)}</p><p>${esc(w.goal)}</p><p><b>Что показать:</b> ${esc(w.artifact)}</p><p><b>Проект:</b> ${esc(w.project)}</p>${w.days.map((d,i)=>`<section class="print-day"><h4>День ${i+1}. ${esc(d.title)} · ${fmt(scheduled(w.n,i))}</h4><p><b>Темы:</b> ${esc(d.learn.join('; '))}</p><p><b>Практика:</b> ${esc(d.task)}</p><p><b>Проверить:</b> ${esc(d.checks.join('; '))}</p><p><b>Журнал:</b> дата, минуты, первая попытка, код, проверки, ошибка, помощь, самостоятельность, commit и следующий шаг.</p></section>`).join('')}<h4>Экзамен недели</h4><p>${esc(w.exam)}</p><p><b>Поиск ошибки:</b> ${esc(w.debug)}</p><ul>${w.questions.map(q=>`<li>${esc(q)}</li>`).join('')}</ul></article>`).join('')}</section>`).join('')}<section class="print-phase"><h2>Материалы</h2>${RES.map(r=>`<p><b>${esc(r.name)}</b><br>${esc(r.url)}<br>${esc(r.role)}</p>`).join('')}</section>`;window.print()}
@@ -1455,9 +1456,112 @@ async function cloudInit(){
   }catch(e){cloud.on=false;setSync('local')}
 }
 
+/* ---------- sync with the roadmap database: FastAPI + PostgreSQL on Render (not inside claude.ai) ---------- */
+const API_DEFAULT='https://python-backend-quest-api.onrender.com';
+const srv={busy:false,timer:0,lastPull:0,asking:false};
+const srvOn=()=>!IN_CLAUDE&&!!(ui.srv&&ui.srv.key&&ui.srv.url);
+const syncNote=()=>cloud.on?' и в синхронизированной копии':srvOn()?' и в базе (прежняя версия останется в её истории)':'';
+const timeHM=s=>new Intl.DateTimeFormat('ru-RU',{hour:'2-digit',minute:'2-digit'}).format(new Date(s));
+const fmtDT=s=>new Intl.DateTimeFormat('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}).format(new Date(s));
+const srvRevText=()=>`Версия в базе: <b class="num">${ui.srv.rev||0}</b>${ui.srv.dirty?' · есть изменения, ещё не отправленные в базу':''}`;
+function srvStatus(kind,text){if(srvOn()){ui.srv.note=text;saveUI()}setSync(kind,text);const el=$('#srvNote');if(el)el.textContent=text;const rv=$('#srvRev');if(rv&&srvOn())rv.innerHTML=srvRevText()}
+async function api(path,{method='GET',body=null,timeout=75000,conn=ui.srv}={}){
+  const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),timeout);
+  try{const res=await fetch(conn.url.replace(/\/+$/,'')+path,{method,cache:'no-store',signal:ctl.signal,headers:{Authorization:'Bearer '+conn.key,...(body?{'Content-Type':'application/json'}:{})},body:body?JSON.stringify(body):undefined});
+    let data=null;try{data=await res.json()}catch(e){}
+    return{status:res.status,data}}
+  catch(e){return{status:0,data:null}}
+  finally{clearTimeout(t)}
+}
+function srvFail(r){
+  srvStatus('',r.status===401?'Ключ синхронизации не подошёл — проверь его в настройках':r.status===503?'Сервер не подключён к базе — записи сохранены на устройстве':r.status===413?'Записи слишком большие для базы — сохранены на устройстве':'Нет связи с базой — записи сохранены на устройстве');
+}
+function srvAdopt(remote){
+  let v;try{v=validate(remote.state)}catch(e){toast('В базе записи неверного формата: '+e.message);return false}
+  state=v;reconcilePassed();try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}
+  ui.srv.rev=remote.revision;ui.srv.dirty=false;if(remote.saved_at)ui.savedAt=remote.saved_at;saveUI();render();
+  srvStatus('on','Синхронизировано с базой · '+timeHM(Date.now()));return true;
+}
+function srvQueue(){if(!srvOn())return;ui.srv.dirty=true;saveUI();clearTimeout(srv.timer);srv.timer=setTimeout(srvPush,1200)}
+async function srvPush(){
+  if(!srvOn())return;
+  if(srv.busy){clearTimeout(srv.timer);srv.timer=setTimeout(srvPush,800);return}
+  srv.busy=true;srvStatus('wait','Сохраняю в базу…');
+  try{
+    let r=await api('/api/state',{method:'PUT',body:{state,base_revision:ui.srv.rev||0,saved_at:ui.savedAt||null}});
+    if(r.status===409){
+      const remote=r.data?.detail||{};
+      if(remote.state&&String(remote.saved_at||'')>String(ui.savedAt||'')){srvAdopt(remote);toast('На другом устройстве изменения новее — загружены они. Прежняя версия есть в истории базы.');return}
+      r=await api('/api/state',{method:'PUT',body:{state,base_revision:remote.revision||0,saved_at:ui.savedAt||null}});
+    }
+    if(r.status===200){ui.srv.rev=r.data.revision;ui.srv.dirty=false;saveUI();srvStatus('on','Сохранено в базе · '+timeHM(Date.now()))}
+    else srvFail(r);
+  }finally{srv.busy=false}
+}
+async function srvPull({initial=false}={}){
+  if(!srvOn()||srv.busy||srv.asking)return;
+  srv.lastPull=Date.now();srv.busy=true;
+  srvStatus('wait',initial?'Подключаюсь к базе… сервер может просыпаться до минуты':'Проверяю базу…');
+  let r;try{r=await api('/api/state')}finally{srv.busy=false}
+  if(r.status!==200){srvFail(r);return}
+  const remote=r.data,known=ui.srv.rev||0;
+  if(!remote.revision){if(hasProgress(state)||ui.srv.dirty)return srvPush();srvStatus('on','База подключена · записей пока нет');return}
+  if(remote.revision===known){if(ui.srv.dirty)return srvPush();srvStatus('on','Синхронизировано с базой · '+timeHM(Date.now()));return}
+  if(canon(remote.state)===canon(state)){ui.srv.rev=remote.revision;ui.srv.dirty=false;saveUI();srvStatus('on','Синхронизировано с базой · '+timeHM(Date.now()));return}
+  if(!known&&hasProgress(state)){
+    // first connection of a device that already has its own records: the person decides
+    srv.asking=true;
+    const choice=await askConfirm({title:'В базе уже есть записи',text:`В базе версия ${remote.revision}${remote.saved_at?' от '+fmtDT(remote.saved_at):''}, а на этом устройстве — свои записи. Что оставить? Ничего не пропадёт: заменённая версия останется в истории базы.`,ok:'Загрузить из базы',cancel:'Отправить с устройства'});
+    srv.asking=false;
+    if(choice===true){srvAdopt(remote);toast('Загружены записи из базы.','recall')}
+    else if(choice===false){ui.srv.rev=remote.revision;ui.srv.dirty=true;saveUI();srvPush()}
+    else srvStatus('','Синхронизация ждёт выбора — нажми «Синхронизировать» в настройках');
+    return;
+  }
+  if(!ui.srv.dirty){srvAdopt(remote);toast(known?'Подтянуты изменения с другого устройства.':'Загружены записи из базы.','recall');return}
+  if(String(remote.saved_at||'')>String(ui.savedAt||'')){srvAdopt(remote);toast('На другом устройстве изменения новее — загружены они. Прежняя версия есть в истории базы.');return}
+  ui.srv.rev=remote.revision;saveUI();return srvPush();
+}
+function srvInit(){if(srvOn())srvPull({initial:true})}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&srvOn()&&Date.now()-srv.lastPull>20000)srvPull()});
+window.addEventListener('online',()=>{if(srvOn())srvPull()});
+function dbBlock(){
+  if(IN_CLAUDE)return'';
+  if(!srvOn())return`<div class="block"><h3>${icon('w4')} База данных</h3><p class="small muted">Записи можно хранить в базе PostgreSQL на Render — тогда они общие для всех устройств и браузеров. Ключ синхронизации: Render → python-backend-quest-api → Environment → SYNC_KEY.</p>
+    <form id="srvForm" class="stack" autocomplete="off"><div class="formgrid"><label class="full">Адрес сервера<input id="srv-url" name="url" type="url" value="${esc(ui.srvUrl||API_DEFAULT)}" required></label><label class="full">Ключ синхронизации<input id="srv-key" name="key" type="password" required placeholder="pbq-…"></label></div><div class="error" id="srvError" role="alert"></div><p class="formhint" id="srvWait" hidden>Проверяю ключ… бесплатный сервер на Render может просыпаться до минуты.</p><div><button class="btn btn-primary" id="srvBtn">Подключить</button></div></form></div>`;
+  return`<div class="block"><h3>${icon('w4')} База данных <span class="badge">${icon('check')} подключена</span></h3><p class="small muted" id="srvNote">${esc(ui.srv.note||'')}</p><p class="small" id="srvRev">${srvRevText()}</p>
+    <div class="row"><button class="btn btn-sm" data-action="srvSync">${icon('recall')} Синхронизировать</button><button class="btn btn-sm" data-action="srvHistory">${icon('clock')} История версий</button><button class="btn btn-sm" data-action="srvCopyKey">${icon('copy')} Скопировать ключ</button><button class="btn btn-sm btn-ghost" data-action="srvDisconnect">Отключить</button></div><div id="srvHistoryBox" class="stack"></div></div>`;
+}
+async function srvConnect(f){
+  const url=f.elements.url.value.trim(),key=f.elements.key.value.trim(),err=$('#srvError');err.textContent='';
+  if(!/^https:\/\//.test(url)&&!/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?/.test(url)){err.textContent='Адрес сервера должен начинаться с https://';return}
+  $('#srvWait').hidden=false;$('#srvBtn').disabled=true;
+  const r=await api('/api/state',{conn:{url,key}});
+  $('#srvWait').hidden=true;$('#srvBtn').disabled=false;
+  if(r.status===401){err.textContent='Ключ не подошёл. Скопируй его заново из Render → Environment → SYNC_KEY.';return}
+  if(r.status!==200&&r.status!==503){err.textContent='Сервер не ответил. Проверь адрес и интернет, потом попробуй ещё раз.';return}
+  ui.srv={url,key,rev:0,dirty:false};ui.srvUrl=url;saveUI();openSettings();
+  if(r.status===503){srvStatus('','Ключ подошёл, но сервер пока не подключён к базе (нет DATABASE_URL)');return}
+  toast('База подключена.','check');srvPull();
+}
+async function srvHistory(){
+  const box=$('#srvHistoryBox');if(!box)return;box.innerHTML='<p class="small muted">Загружаю историю…</p>';
+  const r=await api('/api/history?limit=15');
+  if(r.status!==200){box.innerHTML='<p class="small muted">История недоступна: нет связи с базой.</p>';return}
+  box.innerHTML=r.data.length?r.data.map(h=>`<div class="paused-item"><div><b class="num">Версия ${h.revision}</b><small style="display:block" class="muted">${fmtDT(h.saved_at||h.stored_at)} · ${h.days} ${plural(h.days,'запись','записи','записей')} занятий</small></div><span class="spacer"></span>${h.revision===ui.srv.rev?'<span class="badge neutral">текущая</span>':`<button class="btn btn-sm" data-restore="${h.revision}">Вернуть</button>`}</div>`).join(''):'<p class="small muted">В базе ещё нет сохранённых версий.</p>';
+}
+async function srvRestore(rev){
+  const r=await api('/api/history/'+rev);
+  if(r.status!==200){toast('Не удалось загрузить версию '+rev+'.');return}
+  let v;try{v=validate(r.data.state)}catch(e){toast('Версия '+rev+' неверного формата: '+e.message);return}
+  if(!await askConfirm({title:`Вернуть версию ${rev}?`,text:'Записи этой версии станут текущими и сохранятся в базе как новая версия. Нынешняя версия останется в истории.',ok:'Вернуть'}))return;
+  act(()=>{state=v;persist()});openSettings();toast(`Версия ${rev} восстановлена.`,'recall');
+}
+
 /* ---------- events ---------- */
 function closeDlg(id){const d=$('#'+id);if(d?.open)d.close()}
 document.addEventListener('click',e=>{
+  const rb=e.target.closest('[data-restore]');if(rb){srvRestore(Number(rb.dataset.restore));return}
   const b=e.target.closest('[data-close],[data-nav],[data-step],[data-session],[data-copy],[data-confirm],[data-view],[data-day],[data-week],[data-score],[data-gate],[data-current],[data-review],[data-world],[data-mode],[data-remove-pause],[data-pass],[data-theme-set],[data-action]');
   if(!b||b.disabled)return;const ds=b.dataset;
   if(ds.confirm)return;
@@ -1484,6 +1588,10 @@ document.addEventListener('click',e=>{
   if(a==='theme'){ui.theme=isDark()?'light':'dark';saveUI();applyTheme();hud();return}
   if(a==='settings'){openSettings();return}
   if(a==='install'){installApp();return}
+  if(a==='srvSync'){srvPull();return}
+  if(a==='srvCopyKey'){navigator.clipboard.writeText(ui.srv.key).then(()=>toast('Ключ скопирован — вставь его на другом устройстве.'),()=>showCopy('Ключ синхронизации',ui.srv.key,'Скопируй ключ и вставь его в настройках на другом устройстве.'));return}
+  if(a==='srvHistory'){srvHistory();return}
+  if(a==='srvDisconnect'){askConfirm({title:'Отключить базу на этом устройстве?',text:'Записи останутся в базе и в этом браузере. Ключ забудется только здесь.',ok:'Отключить'}).then(yes=>{if(!yes)return;delete ui.srv;saveUI();setSync('');openSettings()});return}
   if(a==='installLater'){ui.installDismissed=true;saveUI();render();return}
   if(a==='sound'){ui.sound=!ui.sound;saveUI();b.setAttribute('aria-pressed',String(ui.sound));b.innerHTML=`${icon('sound')} Звуки: ${ui.sound?'вкл':'выкл'}`;sfx('coin');return}
   if(a==='export'){exportState();return}
@@ -1508,7 +1616,8 @@ document.addEventListener('change',e=>{
   if(t.closest('#dayForm')){const f=t.closest('#dayForm'),data=Object.fromEntries(new FormData(f));data.completed=f.elements.completed.checked;ui.drafts[f.dataset.id]=data;saveUI()}
 });
 document.addEventListener('submit',e=>{
-  const f=e.target;if(!['dayForm','scoreForm','settingsForm','pauseForm','reviewForm'].includes(f.id))return;e.preventDefault();
+  const f=e.target;if(f.id==='srvForm'){e.preventDefault();srvConnect(f);return}
+  if(!['dayForm','scoreForm','settingsForm','pauseForm','reviewForm'].includes(f.id))return;e.preventDefault();
   const data=Object.fromEntries(new FormData(f));
   if(f.id==='dayForm'){
     const complete=f.elements.completed.checked;data.completed=complete;
@@ -1590,7 +1699,7 @@ function boot(data){
   reconcilePassed();render(true);
   if(data.lesson&&Number.isInteger(data.lesson.n)&&W[data.lesson.n-1])openDay(data.lesson.n,data.lesson.i,data.lesson.step||0);
   if(Number.isFinite(data.scrollY))requestAnimationFrame(()=>window.scrollTo(0,data.scrollY));
-  cloudInit();
+  cloudInit();srvInit();
 }
 const hot=window.claude&&window.claude.hot;
 try{hot?.snapshot?.(()=>({view,lesson:lesson?{n:lesson.n,i:lesson.i,step:lesson.step}:null,scrollY:window.scrollY}))}catch(e){}
