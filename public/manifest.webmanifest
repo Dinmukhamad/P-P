@@ -1,0 +1,30 @@
+{
+  "id": "./",
+  "name": "Python Backend Quest",
+  "short_name": "PyQuest",
+  "description": "Личный roadmap Python Backend в формате игры: 9 миров, 44 недели, 220 занятий, журнал, повторения и проверки.",
+  "lang": "ru",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#EDF2F7",
+  "theme_color": "#2E6CB4",
+  "categories": ["education", "productivity"],
+  "icons": [
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Сегодня", "short_name": "Сегодня", "url": "./#today", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "Карта маршрута", "short_name": "Карта", "url": "./#map", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "Журнал", "short_name": "Журнал", "url": "./#log", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }] }
+  ],
+  "screenshots": [
+    { "src": "screenshots/today-wide.webp", "sizes": "1280x800", "type": "image/webp", "form_factor": "wide", "label": "Экран «Сегодня»: текущий квест, повторения и уровень" },
+    { "src": "screenshots/map-narrow.webp", "sizes": "780x1688", "type": "image/webp", "form_factor": "narrow", "label": "Карта маршрута на телефоне" }
+  ]
+}

@@ -6,6 +6,17 @@
 <meta name="color-scheme" content="light dark">
 <meta name="description" content="Персональный roadmap Python Backend в формате игры: 9 миров, 44 недели, 220 занятий, журнал доказательств, повторения, проверки недель и испытания этапов.">
 <title>Python Backend Quest</title>
+<meta name="application-name" content="Python Backend Quest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="PyQuest">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#13213A" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400..800&family=JetBrains+Mono:wght@500;600;700&family=Unbounded:wght@500..800&display=swap">
@@ -213,6 +224,16 @@ mark{background:var(--gold-soft);color:var(--ink);border-radius:4px;padding:0 2p
 .stat strong{font:800 clamp(22px,3vw,30px)/1.1 var(--font-display);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
 .stat strong small{font-size:.5em;color:var(--muted);font-weight:700}
 .stat span{font-size:13.5px;color:var(--muted);line-height:1.35}
+
+/* ---------- install card (PWA) ---------- */
+.install{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;padding:14px 18px;border-radius:20px;background:linear-gradient(120deg,var(--blue-soft),color-mix(in srgb,var(--gold) 14%,var(--surface)));border:1px solid color-mix(in srgb,var(--blue) 30%,var(--line))}
+.install-ico{width:48px;height:48px;flex:none}
+.install-ico svg{width:100%;height:100%;display:block}
+.install-txt{flex:1 1 200px;min-width:0;display:grid;gap:2px}
+@media (max-width:480px){.install{padding:14px}.install-ico{width:40px;height:40px}.install-txt b{font-size:15px}}
+.install-txt b{font-size:15.5px;line-height:1.35}
+.install-txt span{font-size:14px;color:var(--ink-2);line-height:1.45}
+@media (display-mode:standalone){.skip{display:none}}
 
 /* ---------- today: quest hero ---------- */
 .quest{--wc:var(--w1);position:relative;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);border-radius:28px;overflow:hidden;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-1)}
@@ -687,6 +708,7 @@ table.log td{padding:12px;border-bottom:1px solid var(--line);vertical-align:top
 <symbol id="i-w7" viewBox="0 0 24 24"><path d="M3 13h18l-2.5 6h-13z"/><path d="M6 13V9.5h4V13M10 13V9.5h4V13M14 13V9.5h4V13M10 9.5V6h4v3.5"/></symbol>
 <symbol id="i-w8" viewBox="0 0 24 24"><path d="M4 21h16M6 18h12M7.5 18V9.5M12 18V9.5M16.5 18V9.5M5 9.5h14L12 4z"/></symbol>
 <symbol id="i-w9" viewBox="0 0 24 24"><path d="m2.5 20 7-11.5 3.6 6 2.4-3.8L21.5 20z"/><path d="M15.5 10.7V3.5l4 1.6-4 1.6"/></symbol>
+<symbol id="brand" viewBox="0 0 40 40"><rect x="1" y="1" width="38" height="38" rx="11" fill="url(#g-blue)"/><path d="M9 29c5-1 6-6 11-7s6-6 11-7" fill="none" stroke="#FFD04A" stroke-width="3" stroke-linecap="round" stroke-dasharray=".1 6"/><circle cx="9" cy="29" r="3.2" fill="#fff"/><circle cx="20" cy="22" r="3.2" fill="#fff"/><path d="M29 8.5v9" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path d="M29.5 8.5h6l-1.6 2.4 1.6 2.4h-6z" fill="#FFD04A"/></symbol>
 <linearGradient id="g-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE17A"/><stop offset="1" stop-color="#E9A815"/></linearGradient>
 <linearGradient id="g-blue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4C8FD8"/><stop offset="1" stop-color="#2A5E9E"/></linearGradient>
 </defs>
@@ -872,12 +894,14 @@ let ui={};try{ui=JSON.parse(localStorage.getItem(UIKEY))||{}}catch(e){ui={}}
 if(!['light','dark','system'].includes(ui.theme))ui.theme=state.theme==='dark'?'dark':'system';
 if(!ui.drafts||typeof ui.drafts!=='object')ui.drafts={};
 function saveUI(){try{localStorage.setItem(UIKEY,JSON.stringify(ui))}catch(e){}}
-function applyTheme(){const r=document.documentElement;if(ui.theme==='system'){if(HOST_THEME)r.setAttribute('data-theme',HOST_THEME);else r.removeAttribute('data-theme')}else r.setAttribute('data-theme',ui.theme)}
+function applyTheme(){const r=document.documentElement;if(ui.theme==='system'){if(HOST_THEME)r.setAttribute('data-theme',HOST_THEME);else r.removeAttribute('data-theme')}else r.setAttribute('data-theme',ui.theme);
+  for(const m of document.querySelectorAll('meta[name="theme-color"]')){m.dataset.auto??=m.content;m.content=ui.theme==='system'?m.dataset.auto:ui.theme==='dark'?'#13213A':'#FFFFFF'}}
 const isDark=()=>{const t=document.documentElement.getAttribute('data-theme');return t?t==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches};
 applyTheme();
 
 function persist(){
   reconcilePassed();ui.savedAt=new Date().toISOString();saveUI();
+  if(!IN_CLAUDE&&!ui.persistAsked){ui.persistAsked=true;saveUI();try{navigator.storage?.persist?.().catch(()=>{})}catch(e){}}
   let ok=true;try{localStorage.setItem(KEY,JSON.stringify(state));storageOk=true}catch(e){storageOk=false;ok=false}
   cloudPush();
   if(!ok&&!cloud.on)toast('Браузер не разрешил сохранение. Скачай резервную копию JSON.');
@@ -1016,7 +1040,7 @@ function viewToday(){
   const x=xpParts(),lv=levelInfo(x.total),st=streaks(),done=completed().length,assessed=W.filter(ww=>scoreTotal(state.scores[ww.n])!==null).length;
   const ach=achievements(),got=ach.filter(a=>a.got),next=ach.filter(a=>!a.got).sort((a,b)=>b.pct-a.pct);
   const nextRank=passedCount()<9?`Следующее звание «${RANKS[passedCount()+1]}» — за испытание мира ${passedCount()+1}.`:'Все девять миров пройдены.';
-  return`<section class="quest" style="${wc(w.phase)}">
+  return`${installCard()}<section class="quest" style="${wc(w.phase)}">
     <div class="quest-band"><span class="emblem">${icon('w'+w.phase)}</span><span class="eyebrow">Мир ${w.phase} · ${esc(realm(w.phase))} · неделя ${pad2(w.n)}</span></div>
     <div class="quest-main">${main}</div>
     <aside class="quest-side">
@@ -1316,6 +1340,7 @@ function openSettings(){
     <div class="block"><h3>Пауза без двойной нагрузки</h3><p class="small muted">Сдвинь выбранную и все следующие недели на целое число недель. Пройденные занятия остаются в журнале. Сейчас конец плана: <b>${fmt(scheduled(44,6))}</b>.</p>
       <form id="pauseForm" class="stack"><div class="formgrid"><label>С какой недели<select id="p-from" name="fromWeek">${W.map(w=>`<option value="${w.n}" ${w.n===state.activeWeek?'selected':''}>${w.n}. ${esc(w.title)}</option>`).join('')}</select></label><label>На сколько недель<input id="p-weeks" type="number" min="1" max="52" name="weeks" value="1"></label><label class="full">Причина<input id="p-reason" type="text" name="reason" placeholder="Отпуск / повторение темы / нагрузка"></label></div><div><button class="btn">Добавить паузу</button></div></form>
       ${state.pauses.map((p,i)=>`<div class="paused-item"><div>С недели ${p.fromWeek}: +${p.weeks} нед.<small style="display:block" class="muted">${esc(p.reason||'Причина не указана')}</small></div><span class="spacer"></span><button class="btn btn-sm" data-remove-pause="${i}">Убрать</button></div>`).join('')}</div>
+    ${appBlock()}
     <div class="block"><h3>Оформление</h3><div class="row"><div class="seg" role="group" aria-label="Тема">${[['system','Как в системе'],['light','Светлая'],['dark','Тёмная']].map(([k,t])=>`<button data-theme-set="${k}" aria-pressed="${ui.theme===k}">${t}</button>`).join('')}</div><button class="btn btn-sm" data-action="sound" aria-pressed="${!!ui.sound}">${icon('sound')} Звуки: ${ui.sound?'вкл':'выкл'}</button></div></div>
     <div class="block"><h3>Резервная копия</h3><p class="small">${cloud.on?'Записи синхронизируются с твоим аккаунтом claude.ai: открой эту же ссылку на телефоне или компьютере — прогресс будет общим. Копия также хранится в этом браузере.':'Записи сохраняются только в этом браузере. Они не меняют исходный HTML и не синхронизируются между устройствами. Для переноса скачай JSON и импортируй его на другом устройстве.'}</p>
       <div class="row"><button class="btn" data-action="export">${icon('download')} Скачать JSON</button><button class="btn" data-action="import">${icon('upload')} Импортировать JSON</button><button class="btn" data-action="snapshot">${icon('download')} HTML с текущим прогрессом</button>${IN_CLAUDE?'':`<button class="btn" data-action="print">${icon('print')} Печать плана</button>`}</div>
@@ -1458,6 +1483,8 @@ document.addEventListener('click',e=>{
   const a=ds.action;
   if(a==='theme'){ui.theme=isDark()?'light':'dark';saveUI();applyTheme();hud();return}
   if(a==='settings'){openSettings();return}
+  if(a==='install'){installApp();return}
+  if(a==='installLater'){ui.installDismissed=true;saveUI();render();return}
   if(a==='sound'){ui.sound=!ui.sound;saveUI();b.setAttribute('aria-pressed',String(ui.sound));b.innerHTML=`${icon('sound')} Звуки: ${ui.sound?'вкл':'выкл'}`;sfx('coin');return}
   if(a==='export'){exportState();return}
   if(a==='import'){$('#importFile').click();return}
@@ -1523,6 +1550,35 @@ $('#dayDialog').addEventListener('close',()=>{if(!$('#dayDialog').open)lesson=nu
 $('#dayDialog').addEventListener('keydown',e=>{if(!e.target.closest('.stepper')||!lesson)return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();setStep(lesson.step+(e.key==='ArrowRight'?1:-1));$('#dayDialog .step[aria-selected="true"]')?.focus()}});
 window.addEventListener('hashchange',()=>{const v=LEGACY[location.hash.slice(1)]||location.hash.slice(1);if(VIEW_FN[v]&&v!==view){view=v;render(true);window.scrollTo({top:0,behavior:'instant'})}});
 window.matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',()=>hud());
+
+/* ---------- installable app (PWA): only on a regular website, never inside claude.ai ---------- */
+let installEvt=null;
+const isStandalone=()=>window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const PWA_OK=!IN_CLAUDE&&'serviceWorker'in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1');
+const canInstall=()=>PWA_OK&&!isStandalone()&&(!!installEvt||isIOS);
+if(PWA_OK){
+  window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+  window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e;if(view==='today')render();if($('#settingsDialog').open)openSettings()});
+  window.addEventListener('appinstalled',()=>{installEvt=null;toast('Приложение установлено — его можно открыть с главного экрана.','check');render()});
+  window.addEventListener('offline',()=>toast('Нет сети. Всё работает офлайн: записи сохраняются на этом устройстве.'));
+  window.addEventListener('online',()=>toast('Сеть снова есть.'));
+}
+function installCard(){
+  if(!canInstall()||ui.installDismissed)return'';
+  return`<section class="install"><span class="install-ico"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#brand"/></svg></span><div class="install-txt"><b>Установи Python Backend Quest как приложение</b><span>Значок на главном экране, свой экран без вкладок браузера и работа без интернета.</span></div><div class="row"><button class="btn btn-primary btn-sm" data-action="install">${icon('download')} ${installEvt?'Установить':'Как установить'}</button><button class="btn btn-ghost btn-sm" data-action="installLater">Не сейчас</button></div></section>`;
+}
+function appBlock(){
+  if(!PWA_OK)return'';
+  const st=isStandalone()?'<span class="badge">'+icon('check')+' Установлено</span>':installEvt?'<span class="badge blue">Можно установить</span>':'<span class="badge neutral">Через меню браузера</span>';
+  return`<div class="block"><h3>Приложение ${st}</h3><p class="small muted">${isStandalone()?'Открыто как приложение. Без интернета работает всё, кроме ссылок на материалы.':isIOS?'В Safari: «Поделиться» → «На экран „Домой“». У приложения на iPhone своё хранилище — прогресс из Safari перенеси через экспорт и импорт JSON.':'Установка добавит значок на главный экран или в меню приложений; без интернета работает всё, кроме ссылок на материалы.'}</p>${!isStandalone()?`<div><button class="btn btn-sm" data-action="install">${icon('download')} ${installEvt?'Установить приложение':'Как установить'}</button></div>`:''}</div>`;
+}
+async function installApp(){
+  if(installEvt){const evt=installEvt;installEvt=null;try{await evt.prompt();const r=await evt.userChoice;if(r.outcome!=='accepted')toast('Установку можно вернуть в настройках.')}catch(e){}render();if($('#settingsDialog').open)openSettings();return}
+  const d=$('#confirmDialog');
+  d.innerHTML=`<div class="sheet-head"><div class="t"><span class="eyebrow">${icon('download')} Установка</span><h2 id="confirmTitle">Как установить приложение</h2></div>${closeBtn('confirmDialog')}</div><div class="sheet-body">${isIOS?`<ol class="steps"><li>Открой этот сайт в Safari.</li><li>Нажми «Поделиться» — квадрат со стрелкой вверх.</li><li>Выбери «На экран „Домой“» и нажми «Добавить».</li></ol><div class="note warn">У приложения на iPhone отдельное хранилище. Если уже есть записи в Safari, сначала сделай там «Скачать JSON», а в приложении — «Импортировать JSON».</div>`:`<ol class="steps"><li>Открой меню браузера (⋮ или значок установки в адресной строке).</li><li>Выбери «Установить приложение» или «Добавить на главный экран».</li><li>Подтверди установку.</li></ol><p class="small muted">Если пункта нет, обнови страницу и подожди пару секунд: браузеру нужно дозагрузить файлы приложения.</p>`}</div><div class="sheet-foot"><span class="spacer"></span><button class="btn btn-primary" data-close="confirmDialog">Понятно</button></div>`;
+  if(!d.open)d.showModal();
+}
 
 /* ---------- boot ---------- */
 let booted=false;
