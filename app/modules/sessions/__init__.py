@@ -1,2 +1,0 @@
-"""Admin session management module."""
-
