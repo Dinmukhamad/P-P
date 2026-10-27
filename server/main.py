@@ -1,0 +1,215 @@
+"""Python Backend Quest — API синхронизации журнала.
+
+Хранит одно состояние roadmap (тот же JSON, что сайт экспортирует в резервную копию)
+и историю последних сохранений. Доступ — по ключу из переменной окружения SYNC_KEY.
+
+Переменные окружения:
+    DATABASE_URL  строка подключения к PostgreSQL;
+    SYNC_KEY      ключ синхронизации, который вводится на сайте.
+"""
+import hmac
+import os
+from contextlib import asynccontextmanager
+from datetime import datetime
+
+from fastapi import Depends, FastAPI, Header, HTTPException, Request
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
+from psycopg.types.json import Jsonb
+from psycopg_pool import ConnectionPool
+from pydantic import BaseModel, Field
+
+MAX_BODY_BYTES = 3 * 1024 * 1024
+HISTORY_KEEP = 200
+WRITE_LOCK_ID = 4401  # pg_advisory_xact_lock: сохранения выполняются строго по одному
+
+SCHEMA = [
+    """
+    create table if not exists roadmap_state (
+        id smallint primary key default 1 check (id = 1),
+        data jsonb not null,
+        revision integer not null check (revision > 0),
+        client_saved_at timestamptz,
+        updated_at timestamptz not null default now()
+    )
+    """,
+    """
+    create table if not exists roadmap_history (
+        revision integer primary key,
+        data jsonb not null,
+        client_saved_at timestamptz,
+        saved_at timestamptz not null default now()
+    )
+    """,
+]
+
+pool: ConnectionPool | None = None
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    global pool
+    url = os.environ.get("DATABASE_URL", "").strip()
+    if url:
+        pool = ConnectionPool(url, min_size=1, max_size=4, open=True)
+        with db() as conn:
+            for statement in SCHEMA:
+                conn.execute(statement)
+    else:
+        print("DATABASE_URL не задан: API отвечает 503, пока базу не подключат.", flush=True)
+    yield
+    if pool:
+        pool.close()
+        pool = None
+
+
+def db():
+    if pool is None:
+        raise HTTPException(503, "Сервер не подключён к базе: в настройках сервиса на Render нет DATABASE_URL.")
+    return pool.connection()
+
+
+app = FastAPI(title="Python Backend Quest API", lifespan=lifespan)
+# Доступ даёт ключ в заголовке Authorization, а не cookie, поэтому любой origin безопасен:
+# так синхронизируются и сайт на Render, и локально открытый index.html.
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_methods=["GET", "PUT", "OPTIONS"],
+    allow_headers=["Authorization", "Content-Type"],
+    max_age=86400,
+)
+
+
+@app.middleware("http")
+async def limit_body(request: Request, call_next):
+    size = request.headers.get("content-length")
+    if size and size.isdigit() and int(size) > MAX_BODY_BYTES:
+        return JSONResponse({"detail": "Слишком большой объём записей."}, status_code=413)
+    return await call_next(request)
+
+
+def require_key(authorization: str | None = Header(default=None)) -> None:
+    expected = os.environ.get("SYNC_KEY", "")
+    if not expected:
+        raise HTTPException(503, "На сервере не настроен ключ синхронизации.")
+    scheme, _, token = (authorization or "").partition(" ")
+    if scheme.lower() != "bearer" or not hmac.compare_digest(token.strip().encode(), expected.encode()):
+        raise HTTPException(401, "Неверный ключ синхронизации.")
+
+
+class SaveRequest(BaseModel):
+    state: dict
+    base_revision: int = Field(ge=0)
+    saved_at: datetime | None = None
+
+
+def check_state(state: dict) -> None:
+    """Проверка формы, а не содержания: полную проверку записей делает сайт при загрузке."""
+    problems = []
+    if state.get("version") != 1:
+        problems.append("version должен быть 1")
+    if not isinstance(state.get("start"), str):
+        problems.append("нет даты старта")
+    for key in ("days", "reviews", "scores", "gates", "passed"):
+        if not isinstance(state.get(key), dict):
+            problems.append(f"{key} должен быть объектом")
+    if not isinstance(state.get("pauses"), list):
+        problems.append("pauses должен быть списком")
+    if problems:
+        raise HTTPException(422, "Неверный формат записей: " + "; ".join(problems) + ".")
+
+
+def iso(value: datetime | None) -> str | None:
+    return value.isoformat() if value else None
+
+
+def snapshot(row) -> dict:
+    data, revision, client_saved_at, updated_at = row
+    return {"state": data, "revision": revision, "saved_at": iso(client_saved_at), "updated_at": iso(updated_at)}
+
+
+@app.get("/")
+def root():
+    return {"service": "python-backend-quest-api", "docs": "/docs"}
+
+
+@app.get("/health")
+def health():
+    with db() as conn:
+        conn.execute("select 1")
+    return {"ok": True}
+
+
+@app.get("/api/state", dependencies=[Depends(require_key)])
+def get_state():
+    with db() as conn:
+        row = conn.execute(
+            "select data, revision, client_saved_at, updated_at from roadmap_state where id = 1"
+        ).fetchone()
+    if not row:
+        return {"state": None, "revision": 0, "saved_at": None, "updated_at": None}
+    return snapshot(row)
+
+
+@app.put("/api/state", dependencies=[Depends(require_key)])
+def put_state(body: SaveRequest):
+    check_state(body.state)
+    with db() as conn, conn.transaction():
+        conn.execute("select pg_advisory_xact_lock(%s)", (WRITE_LOCK_ID,))
+        row = conn.execute(
+            "select data, revision, client_saved_at, updated_at from roadmap_state where id = 1"
+        ).fetchone()
+        current = row[1] if row else 0
+        if body.base_revision != current:
+            # Другое устройство успело сохранить раньше: отдаём его версию, сайт решит, какая новее.
+            conflict = snapshot(row) if row else {"state": None, "revision": 0, "saved_at": None, "updated_at": None}
+            raise HTTPException(409, {"message": "В базе уже есть более новая версия.", **conflict})
+        revision = current + 1
+        saved = conn.execute(
+            """
+            insert into roadmap_state (id, data, revision, client_saved_at, updated_at)
+            values (1, %s, %s, %s, now())
+            on conflict (id) do update
+                set data = excluded.data, revision = excluded.revision,
+                    client_saved_at = excluded.client_saved_at, updated_at = now()
+            returning updated_at
+            """,
+            (Jsonb(body.state), revision, body.saved_at),
+        ).fetchone()
+        conn.execute(
+            "insert into roadmap_history (revision, data, client_saved_at) values (%s, %s, %s)",
+            (revision, Jsonb(body.state), body.saved_at),
+        )
+        conn.execute("delete from roadmap_history where revision <= %s", (revision - HISTORY_KEEP,))
+    return {"revision": revision, "updated_at": iso(saved[0])}
+
+
+@app.get("/api/history", dependencies=[Depends(require_key)])
+def list_history(limit: int = 20):
+    limit = max(1, min(limit, HISTORY_KEEP))
+    with db() as conn:
+        rows = conn.execute(
+            """
+            select revision, client_saved_at, saved_at,
+                   (select count(*) from jsonb_object_keys(data -> 'days')) as days
+            from roadmap_history order by revision desc limit %s
+            """,
+            (limit,),
+        ).fetchall()
+    return [
+        {"revision": r[0], "saved_at": iso(r[1]), "stored_at": iso(r[2]), "days": r[3]}
+        for r in rows
+    ]
+
+
+@app.get("/api/history/{revision}", dependencies=[Depends(require_key)])
+def get_history(revision: int):
+    with db() as conn:
+        row = conn.execute(
+            "select data, revision, client_saved_at, saved_at from roadmap_history where revision = %s",
+            (revision,),
+        ).fetchone()
+    if not row:
+        raise HTTPException(404, "Такой версии нет в истории.")
+    return snapshot(row)
