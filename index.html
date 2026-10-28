@@ -41,6 +41,8 @@
   --r-s:10px; --r-m:16px; --r-l:24px;
   --gutter-l:max(16px,env(safe-area-inset-left,0px));
   --gutter-r:max(16px,env(safe-area-inset-right,0px));
+  --st-side:#2b3038; --st-side-2:#363c46; --st-bar:#23272e; --st-text:#e9edf2; --st-muted:#a2abb7; --st-line:#3e4550; --st-sq:#5d6570;
+  --st-ok:#4caf50; --st-ok-ink:#2e7d32; --st-cur:#3f7d3c; --st-part:#d39b24; --st-info:#eaf1fb; --st-info-ink:#2b3d5c;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#0B1524; --bg-2:#0F1B2E; --surface:#13213A; --surface-2:#182A45;
@@ -53,6 +55,8 @@
   --shadow-1:0 1px 2px rgba(0,0,0,.35),0 8px 24px rgba(0,0,0,.28);
   --shadow-2:0 20px 70px rgba(0,0,0,.6);
   --scrim:rgba(2,6,14,.66);
+  --st-side:#0d1524; --st-side-2:#15223a; --st-bar:#09101c; --st-text:#e3eaf4; --st-muted:#8b9bb3; --st-line:#22314b; --st-sq:#34435d;
+  --st-ok:#43b766; --st-ok-ink:#6fd08f; --st-cur:#2d6b3d; --st-part:#c08a1c; --st-info:#162741; --st-info-ink:#c6d4ea;
   color-scheme:dark;
 }}
 :root[data-theme="dark"]{
@@ -66,6 +70,8 @@
   --shadow-1:0 1px 2px rgba(0,0,0,.35),0 8px 24px rgba(0,0,0,.28);
   --shadow-2:0 20px 70px rgba(0,0,0,.6);
   --scrim:rgba(2,6,14,.66);
+  --st-side:#0d1524; --st-side-2:#15223a; --st-bar:#09101c; --st-text:#e3eaf4; --st-muted:#8b9bb3; --st-line:#22314b; --st-sq:#34435d;
+  --st-ok:#43b766; --st-ok-ink:#6fd08f; --st-cur:#2d6b3d; --st-part:#c08a1c; --st-info:#162741; --st-info-ink:#c6d4ea;
   color-scheme:dark;
 }
 
@@ -478,78 +484,103 @@ dialog::backdrop{background:var(--scrim);backdrop-filter:blur(3px);-webkit-backd
 .dayrow .xp{font:800 12px/1 var(--font-mono);color:var(--gold-ink);background:var(--gold-soft);padding:5px 8px;border-radius:8px;white-space:nowrap}
 .dayrow.done .xp{background:var(--ok-soft);color:var(--ok)}
 
-/* lesson page: course contents on the left, steps on top, like a Stepik lesson */
-.lesson-page{display:grid;grid-template-columns:290px minmax(0,1fr);gap:28px;align-items:start}
-.lesson-toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--hud-h,67px) + 14px);max-height:calc(100dvh - var(--hud-h,67px) - env(safe-area-inset-top,0px) - 28px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-l);padding:10px}
-.toc-head{position:sticky;top:-10px;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:8px;margin:-10px -10px 0;padding:14px 16px 8px;background:var(--surface)}
-.toc-close{display:none}
-.lesson-toc summary{list-style:none;cursor:pointer}
-.lesson-toc summary::-webkit-details-marker{display:none}
-.toc-world>summary{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px;border-radius:12px;font-size:14px;color:var(--ink)}
-.toc-world>summary:hover,.toc-week>summary:hover{background:var(--surface-2)}
-.toc-emb{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--wc);color:var(--on-world)}
-.toc-emb .i{width:17px;height:17px}
-.toc-wt{min-width:0;line-height:1.3}
-.toc-n{font:600 11px/1 var(--font-mono);color:var(--muted);white-space:nowrap}
-.toc-week{margin:0 0 2px 22px;border-left:2px solid var(--line)}
-.toc-week>summary{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;padding:7px 8px 7px 10px;border-radius:0 10px 10px 0;font-size:13.5px;color:var(--ink-2)}
-.toc-week[open]>summary{color:var(--ink);font-weight:650}
-.toc-wn{font:700 11px/1 var(--font-mono);color:var(--muted)}
-.toc-days{list-style:none;margin:0 0 6px;padding:0 0 0 6px;display:grid;gap:1px}
-.toc-day{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:9px;align-items:center;padding:6px 8px;border-radius:10px;color:var(--ink-2);text-decoration:none;font-size:13.5px;line-height:1.3}
-.toc-day:hover{background:var(--surface-2);color:var(--ink)}
-.toc-day.cur{background:color-mix(in srgb,var(--wc) 14%,var(--surface));color:var(--ink);font-weight:650}
-.toc-mark{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--line-2);font:800 10.5px/1 var(--font-display);color:var(--muted);background:var(--surface)}
-.toc-mark .i{width:13px;height:13px;stroke-width:2.6}
-.toc-day.part .toc-mark{border-color:var(--wc);color:var(--ink)}
-.toc-day.done .toc-mark{background:var(--ok);border-color:var(--ok);color:#fff}
-.toc-day.cur .toc-mark{box-shadow:0 0 0 3px color-mix(in srgb,var(--wc) 30%,transparent)}
-.toc-scrim,.toc-btn{display:none}
-.lesson-main{min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
-.lesson-main>*{min-width:0}
-.lesson-top{display:grid;gap:8px}
-.lesson-crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
-.lesson-crumbs .eyebrow{flex-wrap:wrap;gap:6px}
-.crumb{border:0;background:none;padding:0;font:inherit;color:inherit;letter-spacing:inherit;text-transform:inherit;text-decoration:underline;text-decoration-color:var(--line-2);text-underline-offset:3px}
-.crumb:hover{color:var(--ink);text-decoration-color:currentColor}
-.lesson-title{font-size:clamp(24px,3.4vw,36px)}
-.lesson-steps{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--hud-h,67px));z-index:20;display:flex;align-items:center;gap:8px;padding:8px;background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow-1)}
-.lesson-steps>.icon-btn{width:36px;height:36px;flex:none;border-radius:10px}
-.lesson-steps>.icon-btn:disabled{opacity:.4;cursor:default}
-.stiles{display:flex;gap:6px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none;padding:6px 4px}
-.stiles::-webkit-scrollbar{display:none}
-.stile{position:relative;flex:1 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:6px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface-2);color:var(--muted);font-weight:650;font-size:14px;white-space:nowrap;transition:border-color .15s,background .15s}
-.stile:hover{border-color:var(--line-2);color:var(--ink)}
-.stile-ic{display:grid;place-items:center}
-.stile-ic .i{width:19px;height:19px}
-.stile.part{background:var(--gold-soft);border-color:color-mix(in srgb,var(--gold-deep) 45%,var(--line));color:var(--gold-ink)}
-.stile.done{background:var(--ok-soft);border-color:color-mix(in srgb,var(--ok) 45%,var(--line));color:var(--ok)}
-.stile[aria-selected="true"]{border-color:var(--wc,var(--blue));box-shadow:0 0 0 3px color-mix(in srgb,var(--wc,var(--blue)) 28%,transparent);color:var(--ink)}
-.stile-ok{position:absolute;top:-6px;right:-6px;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;background:var(--ok);color:#fff;box-shadow:0 0 0 2px var(--surface)}
-.stile-ok .i{width:11px;height:11px;stroke-width:3.2}
-.lesson-cap{margin:0;font-size:13.5px;color:var(--muted)}
-.lesson-cap b{color:var(--ink)}
+/* lesson page in the manner of Stepik: dark course contents on the left, a strip of step squares, one step at a time */
+.lesson-mode .page{max-width:none;padding:0}
+.lesson-mode .foot{display:none}
+.lesson-page{display:grid;grid-template-columns:290px minmax(0,1fr);align-items:start;min-height:calc(100dvh - var(--hud-h,67px));background:linear-gradient(90deg,var(--st-side) 290px,var(--surface) 290px)}
+.lesson-toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--hud-h,67px));height:calc(100dvh - var(--hud-h,67px) - env(safe-area-inset-top,0px));overflow-y:auto;overscroll-behavior:contain;background:var(--st-side);color:var(--st-text);scrollbar-width:thin;scrollbar-color:var(--st-line) transparent}
+.toc-course{position:sticky;top:0;z-index:1;display:grid;gap:7px;padding:16px 16px 14px;background:var(--st-side);border-bottom:1px solid var(--st-line)}
+.toc-course b{font:700 15.5px/1.3 var(--font-body)}
+.toc-course small{font-size:13px;color:var(--st-muted)}
+.toc-bar{height:6px;border-radius:3px;background:var(--st-line);overflow:hidden}
+.toc-bar span{display:block;height:100%;border-radius:3px;background:var(--st-ok)}
+.toc-close{display:none;width:36px;height:36px;border-radius:10px;background:transparent;border-color:var(--st-line);color:var(--st-text)}
+.toc-list{list-style:none;margin:0;padding:2px 0 28px}
+.toc-world{display:flex;align-items:center;gap:8px;padding:18px 16px 4px;font:600 10.5px/1.3 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--st-muted)}
+.toc-dot{width:8px;height:8px;border-radius:50%;background:var(--wc);flex:none}
+.toc-module{display:flex;gap:8px;align-items:baseline;width:100%;padding:10px 16px 6px;border:0;background:none;color:var(--st-text);text-align:left;font-weight:700;font-size:14.5px;line-height:1.35}
+.toc-module:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.toc-lesson{position:relative;display:flex;align-items:center;gap:8px;padding:8px 18px 8px 16px;border-left:4px solid transparent;color:var(--st-text);text-decoration:none;font-size:14px;line-height:1.3}
+.toc-lesson:hover{background:var(--st-side-2)}
+.toc-num{flex:none;color:var(--st-muted);font-variant-numeric:tabular-nums}
+.toc-t{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.toc-lesson.done{border-left-color:var(--st-ok)}
+.toc-lesson.part{border-left-color:color-mix(in srgb,var(--st-ok) 45%,transparent)}
+.toc-lesson.cur{background:var(--st-cur);color:#fff}
+.toc-lesson.cur .toc-num{color:#fff}
+.toc-lesson.cur::after{content:"";position:absolute;right:0;top:50%;transform:translateY(-50%);border:9px solid transparent;border-right-color:var(--surface)}
+.toc-exam{flex:none;padding:3px 6px;border-radius:4px;background:#fff;color:#1d2228;font:600 11px/1 var(--font-body)}
+.toc-scrim,.sq-menu{display:none}
+.lesson-main{min-width:0;display:flex;flex-direction:column;min-height:calc(100dvh - var(--hud-h,67px));background:var(--surface)}
+.lesson-strip{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--hud-h,67px));z-index:20;display:flex;align-items:center;gap:10px;min-height:48px;padding:7px 20px;background:var(--st-bar)}
+.sq-menu{flex:none;width:34px;height:34px;place-items:center;border-radius:8px;border:1px solid var(--st-line);background:transparent;color:var(--st-text)}
+.sq-row{display:flex;gap:5px;min-width:0;padding:4px;overflow-x:auto;scrollbar-width:none}
+.sq-row::-webkit-scrollbar{display:none}
+.sq{flex:none;position:relative;width:28px;height:28px;padding:0;border:0;border-radius:3px;display:grid;place-items:center;background:var(--st-sq);color:#fff;font:700 15px/1 var(--font-body)}
+.sq .i{width:16px;height:16px}
+.sq:hover{filter:brightness(1.18)}
+.sq.done{background:var(--st-ok)}
+.sq.part{background:var(--st-part)}
+.sq[aria-selected="true"]{box-shadow:0 0 0 2px var(--st-bar),0 0 0 4px #fff}
+.lesson-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 22px;padding:14px 32px;border-bottom:1px solid var(--line);font-size:14.5px;color:var(--muted)}
+.lesson-name{font:600 16px/1.35 var(--font-body);letter-spacing:0;color:var(--ink)}
+.lesson-plan{display:inline-flex;align-items:center;gap:6px;font-size:13.5px}
+.lesson-plan .i{width:16px;height:16px}
 .ok-text{display:inline-flex;align-items:center;gap:3px;color:var(--ok);font-weight:650}
 .ok-text .i{width:15px;height:15px}
-.lesson-body{display:grid;gap:20px;min-width:0}
-.lesson-foot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-top:16px;border-top:1px solid var(--line)}
+.lesson-body{width:100%;max-width:980px;margin:0 auto;padding:32px 32px 40px;display:grid;gap:20px;min-width:0}
+.lesson-next{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:auto;padding:22px 32px;background:var(--surface-2);border-top:1px solid var(--line)}
+.st-next{--b:var(--st-ok);color:var(--st-ok-ink);background:var(--surface)}
+.st-next:hover{background:color-mix(in srgb,var(--st-ok) 10%,var(--surface))}
+/* one step: Stepik-like headings, cards, test data and editor */
+.st-title{font:700 clamp(22px,2.6vw,28px)/1.25 var(--font-body);letter-spacing:-.01em;color:var(--ink)}
+.st-sub{margin:6px 0 0;font:700 15.5px/1.35 var(--font-body)}
+.st-question{font-size:17px;line-height:1.6}
+.st-question code{font-family:var(--font-mono);font-size:.9em;background:var(--bg-2);border:1px solid var(--line);border-radius:6px;padding:1px 5px}
+.st-card,.st-card.qq{display:grid;gap:14px;margin:0;padding:22px 24px;border:1px solid var(--line);border-radius:12px;background:var(--surface);box-shadow:0 1px 4px rgba(14,28,48,.06)}
+.st-card>h3{font:700 18px/1.3 var(--font-body)}
+.st-card.qq.ok{border-color:color-mix(in srgb,var(--ok) 55%,var(--line))}
+.st-card.qq.bad{border-color:color-mix(in srgb,var(--bad) 55%,var(--line))}
+.st-submit{--b:var(--st-ok);background:var(--st-ok);color:#fff}
+.st-submit:hover{filter:brightness(1.06)}
+.st-info{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:8px;background:var(--st-info);color:var(--st-info-ink);font-size:14px;line-height:1.5}
+.st-info code{font-family:var(--font-mono);font-size:.9em}
+.st-points{margin:0;font-size:14px;color:var(--ink-2)}
+.st-tests-box{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.st-tests-box>summary{display:flex;align-items:center;gap:8px;padding:12px 16px;cursor:pointer;font-weight:650;background:var(--surface-2)}
+.st-dot{width:12px;height:12px;border-radius:50%;background:var(--line-2)}
+.st-dot.ok{background:var(--st-ok)}
+table.st-tests{width:100%;border-collapse:collapse;font-size:14px}
+table.st-tests th{padding:10px 12px;text-align:left;font-weight:600;color:var(--muted);border-bottom:1px solid var(--line)}
+table.st-tests td{padding:8px 12px;vertical-align:top}
+table.st-tests td:first-child{width:36px;color:var(--muted)}
+table.st-tests pre{margin:0;padding:8px 10px;border-radius:6px;background:var(--surface-2);font:13.5px/1.5 var(--font-mono);white-space:pre-wrap;word-break:break-word}
+.code-ed{display:grid;grid-template-columns:auto minmax(0,1fr);border:1px solid var(--line-2);border-radius:8px;overflow:hidden;background:var(--surface-2)}
+.code-ed .gutter{margin:0;padding:10px 8px 10px 12px;min-width:38px;overflow:hidden;text-align:right;font:14px/1.55 var(--font-mono);color:var(--muted);background:var(--bg-2);border-right:1px solid var(--line);user-select:none}
+.code-ed textarea.editor{border:0;border-radius:0;background:transparent;padding:10px 12px;box-shadow:none}
+.code-ed:focus-within{border-color:var(--st-ok)}
+.lesson-body .task-card,.lesson-body .task-card.solved{padding:0;border:0;background:none;gap:16px}
+.lesson-body .project-card{padding:22px 24px;border:1px solid var(--line);border-radius:12px}
 .sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 @media (max-width:1023px){
-  .lesson-page{grid-template-columns:minmax(0,1fr)}
-  .toc-btn{display:inline-flex}
-  .lesson-toc{position:fixed;z-index:46;top:0;bottom:0;left:0;width:min(88vw,360px);max-height:none;border-radius:0 22px 22px 0;border-left:0;padding:calc(10px + env(safe-area-inset-top,0px)) 10px calc(16px + env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-left,0px));transform:translateX(-104%);visibility:hidden;transition:transform .25s cubic-bezier(.2,.8,.2,1),visibility .25s}
+  .lesson-page{grid-template-columns:minmax(0,1fr);background:var(--surface)}
+  .lesson-toc{position:fixed;z-index:46;top:0;bottom:0;left:0;width:min(88vw,340px);height:auto;transform:translateX(-104%);visibility:hidden;transition:transform .25s cubic-bezier(.2,.8,.2,1),visibility .25s}
   .toc-open .lesson-toc{transform:none;visibility:visible;box-shadow:var(--shadow-2)}
-  .toc-close{display:inline-grid;width:38px;height:38px}
+  .toc-course{padding-top:calc(14px + env(safe-area-inset-top,0px))}
+  .toc-close{display:inline-grid}
   .toc-scrim{display:block;position:fixed;inset:0;z-index:45;background:var(--scrim)}
-  .lesson-steps{top:calc(env(safe-area-inset-top,0px) + var(--hud-h,61px))}
+  .toc-lesson.cur::after{display:none}
+  .sq-menu{display:grid}
+  .lesson-strip{top:calc(env(safe-area-inset-top,0px) + var(--hud-h,61px));padding:6px 10px}
+  .lesson-main{min-height:0}
+  .lesson-head{padding:12px 16px;gap:2px 16px}
+  .lesson-body{padding:22px 16px 28px}
+  .lesson-next{padding:16px}
 }
 @media (max-width:640px){
-  .lesson-steps{padding:6px}
-  .lesson-steps>.icon-btn{display:none}
-  .stile{flex:1 1 0;min-width:40px;min-height:40px;padding:6px}
-  .stile .stile-lbl{display:none}
-  .lesson-foot .btn{flex:1 1 auto}
-  .lesson-foot .spacer{display:none}
+  .st-card,.st-card.qq,.lesson-body .project-card{padding:16px}
+  .lesson-next .btn{flex:1 1 auto}
+  .lesson-next .spacer{display:none}
 }
 @media (prefers-reduced-motion:reduce){.lesson-toc{transition:none}}
 .pane[hidden]{display:none}
@@ -847,6 +878,7 @@ textarea.editor,textarea.answer,textarea.stdin{font-variant-ligatures:none!impor
 <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/></symbol>
 <symbol id="i-list" viewBox="0 0 24 24"><path d="m4 6 1.5 1.5L8 5M4 12l1.5 1.5L8 11M4 18l1.5 1.5L8 17M11 6h9M11 12h9M11 18h9"/></symbol>
 <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></symbol>
+<symbol id="i-term" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="m7.5 9.5 3 2.5-3 2.5M12.5 15h4"/></symbol>
 <symbol id="i-hammer" viewBox="0 0 24 24"><path d="m15 12-8.5 8.5a2.1 2.1 0 0 1-3-3L12 9"/><path d="M17.6 15 22 10.6M20 12.7l-6.6-6.6a3 3 0 0 1 0-4.2L14 1.4"/><path d="m11.3 4.4 3.3-3.3 6.4 6.4-3.3 3.3"/></symbol>
 <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4"/><path d="M5 4h12l-2 4 2 4H5"/></symbol>
 <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></symbol>
@@ -1034,7 +1066,7 @@ function validate(x){
   if(validObj(x.gates))for(let p=1;p<=9;p++){d.gates[p]={};for(let i=0;i<4;i++)d.gates[p][i]=x.gates[p]?.[i]===true;}
   if(validObj(x.passed))for(let p=1;p<=9;p++)d.passed[p]=!!x.passed[p];
   const pct=v=>Number.isFinite(Number(v))?Math.max(0,Math.min(100,Math.round(Number(v)))):0,cnt=v=>Math.max(0,Math.min(9999,parseInt(v)||0));
-  if(validObj(x.quiz))for(const[k,v]of Object.entries(x.quiz)){if(!/^w([1-9]|[1-3][0-9]|4[0-4])d[1-5]$/.test(k)||!validObj(v))continue;d.quiz[k]={first:pct(v.first),best:pct(v.best),last:pct(v.last),attempts:cnt(v.attempts),date:dateValid(v.date)?v.date:'',ver:text(v.ver).slice(0,40)}}
+  if(validObj(x.quiz))for(const[k,v]of Object.entries(x.quiz)){if(!/^w([1-9]|[1-3][0-9]|4[0-4])d[1-5]$/.test(k)||!validObj(v))continue;d.quiz[k]={first:pct(v.first),best:pct(v.best),last:pct(v.last),attempts:cnt(v.attempts),date:dateValid(v.date)?v.date:'',ver:text(v.ver).slice(0,40),...(Array.isArray(v.qs)?{qs:v.qs.slice(0,40).map(s=>s===1||s===2||s===3?s:0)}:{})}}
   if(validObj(x.tasks))for(const[k,v]of Object.entries(x.tasks)){if(!/^w([1-9]|[1-3][0-9]|4[0-4])d[1-5]t([1-9]|0[1-9]|b[1-9]|p)$/.test(k)||!validObj(v))continue;d.tasks[k]={passed:v.passed===true,attempts:cnt(v.attempts),hint:/^H[0-4]$/.test(v.hint)?v.hint:'H0',code:text(v.code).slice(0,5000),date:dateValid(v.date)?v.date:''}}
   if(validObj(x.reviews))for(const[k,v]of Object.entries(x.reviews)){if(!/^w([1-9]|[1-3][0-9]|4[0-4])d[1-5]@\d{4}-\d{2}-\d{2}\+(1|3|7|14)$/.test(k)||!validObj(v)||!dateValid(v.date))continue;d.reviews[k]={date:v.date,outcome:v.outcome==='passed'?'passed':'repeat',note:text(v.note),attempts:Array.isArray(v.attempts)?v.attempts.filter(a=>validObj(a)&&dateValid(a.date)).map(a=>({date:a.date,outcome:a.outcome==='passed'?'passed':'repeat',note:text(a.note)})):[]};}
   /* learner notes: warm-up answers, project step ticks, code in the editors, unsaved journal entries and opened lesson steps */
@@ -1042,11 +1074,12 @@ function validate(x){
   if(validObj(nt.recall))for(const[k,v]of Object.entries(nt.recall))if(dayKey.test(k)&&typeof v==='string'&&v)d.notes.recall[k]=v.slice(0,5000);
   if(validObj(nt.steps))for(const[k,v]of Object.entries(nt.steps))if(dayKey.test(k)&&Array.isArray(v))d.notes.steps[k]=v.slice(0,12).map(b=>b===true);
   if(validObj(nt.code))for(const[k,v]of Object.entries(nt.code))if(taskKey.test(k)&&typeof v==='string')d.notes.code[k]=v.slice(0,5000);
-  if(validObj(nt.seen))for(const[k,v]of Object.entries(nt.seen))if(/^w([1-9]|[1-3][0-9]|4[0-4])d[1-5]:(warm|theory|quiz|practice|project|boss|log)$/.test(k)&&v===true)d.notes.seen[k]=true;
+  if(validObj(nt.seen))for(const[k,v]of Object.entries(nt.seen))if(/^w([1-9]|[1-3][0-9]|4[0-4])d[1-5]:(warm|theory|quiz|practice|project|boss|log|q\d{1,2}|t(0[1-9]|b[1-9]))$/.test(k)&&v===true)d.notes.seen[k]=true;
   if(validObj(nt.journal))for(const[k,v]of Object.entries(nt.journal))if(dayKey.test(k)&&validObj(v)){const f={};for(const field of JOURNAL_FIELDS)f[field]=typeof v[field]==='string'?v[field].slice(0,20000):'';f.completed=v.completed===true;d.notes.journal[k]=f}
   d.pauses=Array.isArray(x.pauses)?x.pauses.filter(p=>validObj(p)&&Number.isInteger(p.fromWeek)&&p.fromWeek>=1&&p.fromWeek<=44&&Number.isInteger(p.weeks)&&p.weeks>=1&&p.weeks<=52).slice(0,30).map(p=>({fromWeek:p.fromWeek,weeks:p.weeks,reason:text(p.reason)})):[];return d;
 }
-const canon=s=>{try{return JSON.stringify(validate(s))}catch(e){return JSON.stringify(s)}};
+/* the same records give the same text in any key order: the database keeps the keys in its own order */
+const canon=s=>{try{return cj(validate(s))}catch(e){return cj(s)}};
 function hasProgress(s){return Object.keys(s.days).length>0||Object.values(s.notes||{}).some(m=>Object.keys(m||{}).length>0)||Object.keys(s.quiz||{}).length>0||Object.keys(s.tasks||{}).length>0||Object.keys(s.scores).length>0||Object.keys(s.reviews).length>0||s.pauses.length>0||Object.values(s.passed).some(Boolean)||Object.values(s.gates).some(g=>g&&Object.values(g).some(Boolean))||s.start!==CURRICULUM.meta.start||s.activeWeek!==1}
 
 let state=initial(),storageOk=true,loadWarning='',olderCopy=false;
@@ -1208,7 +1241,7 @@ function viewToday(){
       <h1 class="quest-title">${esc(d.title)}</h1>
       <div class="chips">${d.learn.map(x=>`<span class="chip code">${esc(x)}</span>`).join('')}</div>
       <p class="quest-task">${esc(d.task)}</p>
-      <div class="quest-meta"><span>${icon('cal')} ${fmtDay(scheduled(w.n,i))}</span><span>${icon('clock')} ${i===4?'экзамен и защита':'от 4 часов'}</span><span>${icon('star')} +${dayXp(i)} XP</span>${lessonProgress(w.n,i).done?`<span>${icon('list')} шагов пройдено: ${lessonProgress(w.n,i).done} из ${STEPS(w.n,i).length}</span>`:''}${hasContent(w.n)?`<span>${icon('target')} конспект, тест и задачи с автопроверкой</span>`:''}</div>`;
+      <div class="quest-meta"><span>${icon('cal')} ${fmtDay(scheduled(w.n,i))}</span><span>${icon('clock')} ${i===4?'экзамен и защита':'от 4 часов'}</span><span>${icon('star')} +${dayXp(i)} XP</span>${lessonProgress(w.n,i).done?`<span>${icon('list')} шагов пройдено: ${lessonProgress(w.n,i).done} из ${STEPS(w.n,i).length}${lessonPoints(w.n,i).max?` · баллов: ${lessonPoints(w.n,i).got} из ${lessonPoints(w.n,i).max}`:''}</span>`:''}${hasContent(w.n)?`<span>${icon('target')} конспект, тест и задачи с автопроверкой</span>`:''}</div>`;
     cta=`<button class="btn btn-gold btn-big" data-day="${w.n}:${i}">${icon('play')} ${state.days[dkey(w.n,i)]?'Продолжить квест':'Начать квест'}</button><button class="btn" data-week="${w.n}">Вся неделя ${w.n}</button>`;
   }else if(score===null){
     main=`<span class="eyebrow">${icon('swords')} Босс недели</span><h1 class="quest-title">Пять занятий записаны. Пора на проверку недели</h1><p class="quest-task">${esc(w.exam)}</p><div class="quest-meta"><span>${icon('star')} до +${XP.boss} XP за 80+ баллов</span></div>`;
@@ -1427,30 +1460,45 @@ function openWeek(n){
   show('weekDialog');
 }
 
-/* ---------- lesson page: each lesson and step has its own address (#w1d2/quiz), like a lesson on Stepik ---------- */
-const STEPS=(n,i)=>[['warm','Разминка','recall'],['theory',hasContent(n)?'Конспект':'Теория','bulb'],...(hasContent(n)?[['quiz','Тест','target']]:[]),['practice','Практика','code'],i===4?['boss','Босс','swords']:['project','Проект','hammer'],['log','Журнал','pen']];
-const LESSON_RE=/^w([1-9]|[1-3][0-9]|4[0-4])d([1-5])(?:\/([a-z]+))?$/;
+/* ---------- lesson page, as a lesson on Stepik: every reading step, test question and task is a step of its own with its own address (#w1d2/q3) ---------- */
+const lessonData=(n,i)=>hasContent(n)?contentData[n]?.days?.[i]||null:null;
+/* steps: [key, name, kind, extra]; kind: text — to read, quiz — a question or a written answer, code — a program checked by tests, log — the journal */
+function STEPS(n,i){
+  const L=lessonData(n,i),st=[['warm','Разминка','text']];
+  if(!L)return[...st,['theory',hasContent(n)?'Конспект':'Теория','text'],['practice','Практика','text'],i===4?['boss','Босс','text']:['project','Проект','text'],['log','Журнал','log']];
+  st.push(['theory','Конспект','text']);
+  L.quiz.forEach((x,k)=>st.push(['q'+(k+1),`Вопрос ${k+1}`,'quiz',k]));
+  for(const t of L.tasks)st.push(['t'+t.id,taskName(t),t.kind==='answer'?'quiz':'code',t]);
+  if(L.project)st.push([i===4?'boss':'project',i===4?'Итоговый проект':'Проект',L.project.task?'code':'text']);
+  st.push(['log','Журнал','log']);
+  return st;
+}
+const LESSON_RE=/^w([1-9]|[1-3][0-9]|4[0-4])d([1-5])(?:\/([a-z0-9]+))?$/;
 const lessonHash=(n,i,key)=>`w${n}d${i+1}${key?'/'+key:''}`;
 function parseLesson(h){const m=LESSON_RE.exec(h);return m?{n:Number(m[1]),i:Number(m[2])-1,key:m[3]||null}:null}
 const nextLesson=(n,i)=>i<4?[n,i+1]:n<44?[n+1,0]:null;
 const prevLesson=(n,i)=>i>0?[n,i-1]:n>1?[n-1,4]:null;
-/* how far a step is: 'done' — its check passed (a step to read: opened once), 'part' — started, '' — not yet */
+/* "1 из 19 шагов", "из 21 шага" */
+const ofN=(k,one,many)=>k%10===1&&k%100!==11?one:many;
+/* how far a step is: 'done' — its check passed (a step to read: opened once), 'part' — started or answered wrong, '' — not yet */
 function stepState(n,i,k){
   const id=dkey(n,i),day=state.days[id],seen=!!state.notes.seen[id+':'+k];
   if(k==='warm')return seen||state.notes.recall[id]?'done':'';
   if(k==='theory')return seen?'done':'';
   if(k==='log')return day?.completed?'done':day||state.notes.journal[id]?'part':'';
-  if(!hasContent(n))return day?.completed?'done':seen?'part':'';
-  const c=contentData[n],L=c?.days?.[i];
-  if(k==='quiz'){const r=state.quiz[id];return!r?'':c&&r.best>=80&&(r.ver||'')===(c.version||'')?'done':'part'}
-  if(k==='practice'){const core=L?L.tasks.filter(t=>!t.bonus).map(t=>taskId(n,i,t)):[];
-    return core.length&&core.every(x=>state.tasks[x]?.passed)?'done':Object.keys(state.tasks).some(x=>x.startsWith(id+'t')&&x!==id+'tp')?'part':''}
-  const p=state.tasks[id+'tp'];return p?.passed?'done':p||(state.notes.steps[id]||[]).some(Boolean)?'part':'';
+  if(/^q\d+$/.test(k)){const s=quizMarks(n,id)[Number(k.slice(1))-1];return s===1||s===2?'done':s===3?'part':''}
+  if(/^t(0[1-9]|b[1-9])$/.test(k)){const t=state.tasks[id+k];return t?.passed?'done':t?'part':''}
+  const L=lessonData(n,i),ticks=state.notes.steps[id]||[];
+  if(!L)return day?.completed?'done':seen?'part':'';
+  if(!L.project?.task)return L.project&&L.project.steps.every((_,j)=>ticks[j])?'done':ticks.some(Boolean)?'part':'';
+  const p=state.tasks[id+'tp'];return p?.passed?'done':p||ticks.some(Boolean)?'part':'';
 }
 function lessonProgress(n,i){
   const st=STEPS(n,i).map(([k])=>stepState(n,i,k));
   return{done:st.filter(x=>x==='done').length,total:st.length,state:state.days[dkey(n,i)]?.completed?'done':st.some(Boolean)?'part':''};
 }
+/* points, as on Stepik: one for each question and task solved */
+function lessonPoints(n,i){const st=STEPS(n,i).filter(s=>s[2]==='quiz'||s[2]==='code');return{got:st.filter(([k])=>stepState(n,i,k)==='done').length,max:st.length}}
 /* where to continue: the first step that is not done yet */
 function resumeStep(n,i){const s=STEPS(n,i).findIndex(([k])=>stepState(n,i,k)!=='done');return s<0?0:s}
 function markSeen(n,i,k){const key=dkey(n,i)+':'+k;if(state.notes.seen[key])return;state.notes.seen[key]=true;persistSoon()}
@@ -1466,79 +1514,80 @@ function route(){
   const v=LEGACY[h]||h;
   if(VIEW_FN[v]&&v!==view){leaveLesson();view=v;render(true);window.scrollTo({top:0,behavior:'instant'})}
 }
-function leaveLesson(){if(view!=='lesson')return;lesson=null;lessonContent=null;tocToggle(false)}
+function leaveLesson(){if(view!=='lesson')return;lesson=null;lessonContent=null;tocToggle(false);document.body.classList.remove('lesson-mode')}
 let lessonWait=0;
-function showLesson(n,i,key){
-  const steps=STEPS(n,i),t=++lessonWait;
-  /* to continue where the learner stopped, the week's material must be known: it is small and usually loaded already */
-  if(!key&&hasContent(n)&&!contentData[n]&&location.protocol!=='file:'){loadContent(n).catch(()=>{}).then(()=>{if(t===lessonWait&&location.hash.slice(1)===lessonHash(n,i))showLesson(n,i,steps[resumeStep(n,i)][0])});return}
-  let s=key?steps.findIndex(x=>x[0]===key):-1;if(s<0)s=resumeStep(n,i);
+function showLesson(n,i,key,tried=false){
+  const t=++lessonWait;
+  /* a lesson with material takes its steps from the week's material: wait for it (it is small and usually loaded already) */
+  if(!tried&&hasContent(n)&&!contentData[n]&&location.protocol!=='file:'){loadContent(n).catch(()=>{}).then(()=>{const m=parseLesson(location.hash.slice(1));if(t===lessonWait&&m?.n===n&&m?.i===i)showLesson(n,i,key,true)});return}
+  const steps=STEPS(n,i);let s=key?steps.findIndex(x=>x[0]===key):-1;if(s<0)s=resumeStep(n,i);
   const want=lessonHash(n,i,steps[s][0]);if(location.hash.slice(1)!==want){try{history.replaceState(null,'','#'+want)}catch(e){}}
   if(view==='lesson'&&lesson?.n===n&&lesson?.i===i&&$('#lessonPage')){if(lesson.step!==s)applyStep(s);return}
-  view='lesson';lesson={n,i,step:s};nav();hud();mountLesson();window.scrollTo({top:0,behavior:'instant'});
+  view='lesson';lesson={n,i,step:s};document.body.classList.add('lesson-mode');nav();hud();mountLesson();window.scrollTo({top:0,behavior:'instant'});
 }
 function mountLesson(){
-  const{n,i}=lesson,w=W[n-1],d=w.days[i],id=dkey(n,i),saved=state.days[id]||{},draft=state.notes.journal[id],l=draft?{...saved,...draft}:saved,help=l.hint||'',p=PH[w.phase-1],steps=STEPS(n,i);
-  lessonContent=null;tocToggle(false);
-  const old=$('#lessonToc'),open=new Set([...(old?[...old.querySelectorAll('details[open]')].map(x=>x.dataset.k):[]),'p'+w.phase,'w'+n]);
-  const panes={
-    warm:`<div id="warmBox"><div class="note"><b>Зачем:</b> ${esc(w.goal)}<br><b>Результат недели:</b> ${esc(w.artifact)}</div>
-      <div class="block"><h3>${icon('recall')} Повторение перед началом</h3><ul class="checks">${w.questions.map(q=>`<li>${icon('bulb')}<span>${esc(q)}</span></li>`).join('')}</ul><p class="small muted">Сначала ответ по памяти. Если тема новая — запиши предположение и вернись к вопросу после практики.</p></div></div>
-      ${hasContent(n)?`<div class="block"><label for="warmNotes">Твои ответы или предположения</label><textarea id="warmNotes" data-recall="${id}" rows="4" placeholder="Сначала по памяти. Если ответа нет — запиши вопрос и вернись к нему после практики.">${esc(state.notes.recall[id]||'')}</textarea><p class="xs muted">Сохраняется вместе с записями — в базе и на всех устройствах.</p></div>`:''}`,
-    theory:`${hasContent(n)?'<div id="lessonNotes" class="stack"><p class="small muted">Загружаю конспект…</p></div>':''}${hasContent(n)?`<details class="more"><summary>${icon('down')} Опора из плана недели</summary><div class="stack">`:''}<div class="block"><h3>${icon('bulb')} Тема и опорные понятия</h3><div class="chips">${d.learn.map(x=>`<span class="chip code">${esc(x)}</span>`).join('')}</div><p class="small">Найди соответствующую тему в текущем курсе или документации этапа. Кратко объясни идею, выпиши один пример и закрой его перед собственной попыткой. Не открывай несколько больших курсов.</p></div>
-      <div class="block"><h3>${icon('book')} Короткая опора</h3><p class="prose">${esc(w.theory)}</p></div>
-      <div class="block"><h3>${icon('out')} Материалы</h3><div class="chips">${p.resources.map(rid=>RES.find(r=>r.id===rid)).map(r=>`<a class="chip" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(r.name)} ${icon('out')}</a>`).join('')}</div></div>${hasContent(n)?'</div></details>':''}`,
-    quiz:`<div id="lessonQuiz"><p class="small muted">Загружаю тест…</p></div>`,
-    practice:`${hasContent(n)?`<div class="block"><h3>${icon('code')} Задачи с автопроверкой</h3><div id="lessonTasks" class="stack"><p class="small muted">Загружаю задачи…</p></div></div>`:`<div class="block"><h3>${icon('code')} Самостоятельная практика</h3><p class="task">${esc(d.task)}</p><ol class="steps"><li>Перескажи условие; укажи вход и выход.</li><li>Приведи минимум два обычных примера и граничные/ошибочные случаи.</li><li>Напиши алгоритм словами, затем первую попытку кода.</li><li>Проверь ожидание и факт. При ошибке сформулируй гипотезу.</li></ol></div>`}
-      <div class="block"><h3>${icon('list')} Что проверить</h3><ul class="checks">${d.checks.map(x=>`<li>${icon('check')}<span>${esc(x)}</span></li>`).join('')}</ul></div>
-      <div class="block"><h3>${icon('target')} Проверка понимания</h3><p class="small">Объясни решение без чтения кода, назови типы основных значений, покажи один неверный вход и измени одно условие задачи. Если это не получается, тему ещё закрепляем.</p></div>`,
-    project:`${hasContent(n)?'<div id="lessonProject" class="stack"><p class="small muted">Загружаю проект…</p></div>':`<div class="block"><h3>${icon('hammer')} Проектные 45 минут</h3><p>${esc(w.project)}</p><p class="small muted">${['Сегодня зафиксируй поведение, входы, выходы и ограничения.','Сегодня составь план и разбери один маленький фрагмент, соответствующий теме.','Сегодня проследи данные и проверь смешанный сценарий; неизвестные части пометь явно.','Сегодня закончи один небольшой шаг и проверь ошибки.','Сегодня защити результат, тесты, diff и следующий шаг.'][i]}</p></div>`}${scheduleDetails(i)}`,
-    boss:`<div class="boss"><h3>${icon('swords')} Экзамен без подсказок до попытки</h3><p>${esc(w.exam)}</p><div><strong>Поиск ошибки</strong><p>${esc(w.debug)}</p></div></div>
-      ${hasContent(n)?'<div id="lessonProject" class="stack"><p class="small muted">Загружаю проект…</p></div>':`<div class="block"><h3>${icon('hammer')} Проектные 45 минут</h3><p>${esc(w.project)}</p><p class="small muted">Сегодня защити результат, тесты, diff и следующий шаг.</p></div>`}${scheduleDetails(i)}`,
-    log:`<div id="siteEvidence">${evidenceHtml(n,i)}</div><p class="small muted">Запиши результат и помощь честно. Занятие можно сохранить в работе. Для отметки «выполнено» нужны дата, время, результат, код/файл и проверенные случаи.</p>
-      ${draft?'<div class="note gold" id="draftNote">Восстановлен черновик этого занятия. Он хранится вместе с записями, пока ты не сохранишь занятие.</div>':''}
-      <form id="dayForm" data-id="${id}" autocomplete="off"><div class="formgrid">
-        <label>Фактическая дата<input id="f-date" name="date" type="date" max="${today()}" value="${esc(l.date||today())}"></label>
-        <label>Фактическая работа, минут (без перерывов)<input id="f-min" name="minutes" type="number" min="0" max="1440" step="1" value="${esc(l.minutes??'')}" placeholder="Например, 220 или 90"></label>
-        <label>Самостоятельность<select id="f-ind" name="independence"><option value="">Не оценена</option>${[0,1,2,3,4].map(v=>`<option value="${v}" ${String(l.independence)===String(v)?'selected':''}>${v}/4 · ${['Скопировано / не понято','Готовые фрагменты','Несколько подсказок','Самостоятельно','Самостоятельно + ошибки и альтернативы'][v]}</option>`).join('')}</select></label>
-        <label>Максимальная помощь<select id="f-hint" name="hint"><option value="">Не записана</option>${HINTS.map(([v,t])=>`<option value="${v}" ${help===v?'selected':''}>${v} · ${t}</option>`).join('')}</select></label>
-        <label class="full">Что сделал и какой результат получил<textarea id="f-out" name="outcome" placeholder="Конкретный результат: что работает и что пока не получилось.">${esc(l.outcome||'')}</textarea></label>
-        <label class="full">Код, файл или ссылка на доказательство<input id="f-ev" type="text" name="evidence" value="${esc(l.evidence||'')}" placeholder="Имя файла / путь / ссылка / описание приложенного кода"></label>
-        <label class="full">Какие проверки выполнил<textarea id="f-tests" name="tests" placeholder="Вход → ожидание → фактический результат.">${esc(l.tests||'')}</textarea></label>
-        <label class="full">Главная ошибка и как нашёл причину<textarea id="f-err" name="error" placeholder="Ошибка → гипотеза → проверка → исправление. Если ошибок не нашёл, так и запиши.">${esc(l.error||'')}</textarea></label>
-        <label>Commit / ветка<input id="f-commit" type="text" name="commit" value="${esc(l.commit||'')}" placeholder="Если сегодня была проектная правка"></label>
-        <label>Что прочитал в документации<input id="f-docs" type="text" name="docs" value="${esc(l.docs||'')}" placeholder="Ссылка и вывод; либо не использовал"></label>
-        <label class="full">Следующее действие<select id="f-dec" name="decision">${['двигаться дальше','частично повторить','повторить тему','провести диагностику','уменьшить сложность','увеличить сложность'].map(t=>`<option ${l.decision===t?'selected':''}>${t}</option>`).join('')}</select></label></div>
-        <div class="note" style="margin-top:14px"><b>После H3/H4:</b> объяснить решение, закрыть пример, написать заново, решить похожую задачу, назвать ошибку. Отметка занятия не заменяет проверку этих действий.</div>
-        <label class="checkline" style="margin-top:14px"><input id="f-done" type="checkbox" name="completed" ${l.completed?'checked':''}>Занятие выполнено; результат и проверки записаны. Назначить повторения +1 / +3 / +7 / +14 дней.</label>
-        <div class="error" id="dayError" role="alert" style="margin-top:10px"></div></form>
-      <p class="small muted">Повторения считаются от фактической даты завершения, а не от плановой. Напоминания находятся внутри файла; внешние уведомления не создаются. Для проверки недели используй отдельную форму оценки.</p>`};
+  const{n,i}=lesson,w=W[n-1],id=dkey(n,i),steps=STEPS(n,i);
+  lessonContent=lessonData(n,i);lessonVer=contentData[n]?.version||'';tocToggle(false);
   $('#view').innerHTML=`<div class="lesson-page" id="lessonPage" data-id="${id}" style="${wc(w.phase)}">
-    <aside class="lesson-toc" id="lessonToc" aria-label="Содержание курса">${tocHtml(open)}</aside>
+    <aside class="lesson-toc" id="lessonToc" aria-label="Содержание курса">${tocHtml()}</aside>
     <div class="toc-scrim" data-action="tocClose" hidden></div>
     <article class="lesson-main" aria-labelledby="lessonTitle">
-      <header class="lesson-top">
-        <div class="lesson-crumbs"><button class="btn btn-sm toc-btn" data-action="toc" aria-controls="lessonToc" aria-expanded="false">${icon('list')} Содержание</button><span class="eyebrow"><button class="crumb" data-world="${w.phase}">Мир ${w.phase} · ${esc(realm(w.phase))}</button><span aria-hidden="true">›</span><button class="crumb" data-week="${n}">Неделя ${pad2(n)}</button><span aria-hidden="true">›</span><span>День ${i+1}${i===4?' · босс':''}</span></span></div>
-        <h1 class="lesson-title" id="lessonTitle">${esc(d.title)}</h1>
-        <div class="row small muted" id="lessonMeta"></div>
-      </header>
-      <nav class="lesson-steps" aria-label="Шаги урока"><button class="icon-btn" data-nav="prev" aria-label="Предыдущий шаг">${icon('left')}</button><div class="stiles" id="lessonSteps" role="tablist" aria-label="Шаги урока"></div><button class="icon-btn" data-nav="next" aria-label="Следующий шаг">${icon('right')}</button></nav>
-      <p class="lesson-cap" id="lessonCap"></p>
-      <div class="lesson-body">${steps.map(([k])=>`<section class="pane" role="tabpanel" id="pane-${k}" aria-labelledby="tab-${k}" hidden>${panes[k]}</section>`).join('')}</div>
-      <footer class="lesson-foot" id="lessonFoot"></footer>
+      <nav class="lesson-strip" aria-label="Шаги урока"><button class="sq-menu toc-btn" data-action="toc" aria-controls="lessonToc" aria-expanded="false" aria-label="Содержание курса">${icon('list')}</button><div class="sq-row" id="lessonSteps" role="tablist" aria-label="Шаги урока"></div></nav>
+      <header class="lesson-head" id="lessonHead"></header>
+      <div class="lesson-body">${steps.map(([k,,kind,x])=>`<section class="pane" role="tabpanel" id="pane-${k}" aria-labelledby="tab-${k}" hidden>${stepHtml(k,kind,x)}</section>`).join('')}</div>
+      <div class="lesson-next" id="lessonNext"></div>
     </article></div>`;
-  const toc=$('#lessonToc'),cur=toc.querySelector('.toc-day.cur');if(cur)toc.scrollTop=Math.max(0,cur.offsetTop-toc.clientHeight/3);
-  applyStep(lesson.step,false);
-  if(hasContent(n))fillLesson(n,i);
+  const toc=$('#lessonToc'),cur=toc.querySelector('.toc-lesson.cur');if(cur)toc.scrollTop=Math.max(0,cur.offsetTop-toc.clientHeight/3);
+  applyStep(lesson.step,false);refreshEvidence();
+}
+/* what a step shows: the week's material when there is one, the plan of the week otherwise */
+function stepHtml(k,kind,x){
+  const{n,i}=lesson,w=W[n-1],d=w.days[i],id=dkey(n,i),L=lessonContent;
+  if(k==='warm')return`<h2 class="st-title">Разминка</h2>${L?`${warmHtml(L)}<div class="block"><label for="warmNotes">Твои ответы или предположения</label><textarea id="warmNotes" data-recall="${id}" rows="4" placeholder="Сначала по памяти. Если ответа нет — запиши вопрос и вернись к нему после практики.">${esc(state.notes.recall[id]||'')}</textarea><p class="xs muted">Сохраняется вместе с записями — в базе и на всех устройствах.</p></div>`:planWarm(w)}`;
+  if(k==='theory')return`<h2 class="st-title">${L?'Конспект':'Теория'}</h2>${L?`${notesHtml(L)}<details class="more"><summary>${icon('down')} Опора из плана недели</summary><div class="stack">${planTheory(w,d)}</div></details>`:planTheory(w,d)}`;
+  if(/^q\d+$/.test(k))return questionHtml(id,L,x);
+  if(/^t/.test(k))return taskStepHtml(n,i,x);
+  if(k==='practice')return`<h2 class="st-title">Практика</h2><div class="block"><h3>${icon('code')} Самостоятельная практика</h3><p class="task">${esc(d.task)}</p><ol class="steps"><li>Перескажи условие; укажи вход и выход.</li><li>Приведи минимум два обычных примера и граничные/ошибочные случаи.</li><li>Напиши алгоритм словами, затем первую попытку кода.</li><li>Проверь ожидание и факт. При ошибке сформулируй гипотезу.</li></ol></div>${checksHtml(d)}`;
+  if(k==='project'||k==='boss')return`<h2 class="st-title">${k==='boss'?(L?'Итоговый проект':'Босс недели'):'Проект'}</h2>${k==='boss'&&!L?`<div class="boss"><h3>${icon('swords')} Экзамен без подсказок до попытки</h3><p>${esc(w.exam)}</p><div><strong>Поиск ошибки</strong><p>${esc(w.debug)}</p></div></div>`:''}
+    ${L?projectHtml(n,i,L):`<div class="block"><h3>${icon('hammer')} Проектные 45 минут</h3><p>${esc(w.project)}</p><p class="small muted">${['Сегодня зафиксируй поведение, входы, выходы и ограничения.','Сегодня составь план и разбери один маленький фрагмент, соответствующий теме.','Сегодня проследи данные и проверь смешанный сценарий; неизвестные части пометь явно.','Сегодня закончи один небольшой шаг и проверь ошибки.','Сегодня защити результат, тесты, diff и следующий шаг.'][i]}</p></div>`}${scheduleDetails(i)}`;
+  return logHtml(n,i);
+}
+const planWarm=w=>`<div class="note"><b>Зачем:</b> ${esc(w.goal)}<br><b>Результат недели:</b> ${esc(w.artifact)}</div>
+  <div class="block"><h3>${icon('recall')} Повторение перед началом</h3><ul class="checks">${w.questions.map(q=>`<li>${icon('bulb')}<span>${esc(q)}</span></li>`).join('')}</ul><p class="small muted">Сначала ответ по памяти. Если тема новая — запиши предположение и вернись к вопросу после практики.</p></div>`;
+function planTheory(w,d){const p=PH[w.phase-1];return`<div class="block"><h3>${icon('bulb')} Тема и опорные понятия</h3><div class="chips">${d.learn.map(x=>`<span class="chip code">${esc(x)}</span>`).join('')}</div><p class="small">Найди соответствующую тему в текущем курсе или документации этапа. Кратко объясни идею, выпиши один пример и закрой его перед собственной попыткой. Не открывай несколько больших курсов.</p></div>
+  <div class="block"><h3>${icon('book')} Короткая опора</h3><p class="prose">${esc(w.theory)}</p></div>
+  <div class="block"><h3>${icon('out')} Материалы</h3><div class="chips">${p.resources.map(rid=>RES.find(r=>r.id===rid)).map(r=>`<a class="chip" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(r.name)} ${icon('out')}</a>`).join('')}</div></div>`}
+const checksHtml=d=>`<div class="block"><h3>${icon('list')} Что проверить</h3><ul class="checks">${d.checks.map(x=>`<li>${icon('check')}<span>${esc(x)}</span></li>`).join('')}</ul></div>
+  <div class="block"><h3>${icon('target')} Проверка понимания</h3><p class="small">Объясни решение без чтения кода, назови типы основных значений, покажи один неверный вход и измени одно условие задачи. Если это не получается, тему ещё закрепляем.</p></div>`;
+function logHtml(n,i){
+  const d=W[n-1].days[i],id=dkey(n,i),saved=state.days[id]||{},draft=state.notes.journal[id],l=draft?{...saved,...draft}:saved,help=l.hint||'';
+  return`<h2 class="st-title">Журнал занятия</h2>${lessonContent?checksHtml(d):''}<div id="siteEvidence">${evidenceHtml(n,i)}</div><p class="small muted">Запиши результат и помощь честно. Занятие можно сохранить в работе. Для отметки «выполнено» нужны дата, время, результат, код/файл и проверенные случаи.</p>
+    ${draft?'<div class="note gold" id="draftNote">Восстановлен черновик этого занятия. Он хранится вместе с записями, пока ты не сохранишь занятие.</div>':''}
+    <form id="dayForm" class="st-card" data-id="${id}" autocomplete="off"><div class="formgrid">
+      <label>Фактическая дата<input id="f-date" name="date" type="date" max="${today()}" value="${esc(l.date||today())}"></label>
+      <label>Фактическая работа, минут (без перерывов)<input id="f-min" name="minutes" type="number" min="0" max="1440" step="1" value="${esc(l.minutes??'')}" placeholder="Например, 220 или 90"></label>
+      <label>Самостоятельность<select id="f-ind" name="independence"><option value="">Не оценена</option>${[0,1,2,3,4].map(v=>`<option value="${v}" ${String(l.independence)===String(v)?'selected':''}>${v}/4 · ${['Скопировано / не понято','Готовые фрагменты','Несколько подсказок','Самостоятельно','Самостоятельно + ошибки и альтернативы'][v]}</option>`).join('')}</select></label>
+      <label>Максимальная помощь<select id="f-hint" name="hint"><option value="">Не записана</option>${HINTS.map(([v,t])=>`<option value="${v}" ${help===v?'selected':''}>${v} · ${t}</option>`).join('')}</select></label>
+      <label class="full">Что сделал и какой результат получил<textarea id="f-out" name="outcome" placeholder="Конкретный результат: что работает и что пока не получилось.">${esc(l.outcome||'')}</textarea></label>
+      <label class="full">Код, файл или ссылка на доказательство<input id="f-ev" type="text" name="evidence" value="${esc(l.evidence||'')}" placeholder="Имя файла / путь / ссылка / описание приложенного кода"></label>
+      <label class="full">Какие проверки выполнил<textarea id="f-tests" name="tests" placeholder="Вход → ожидание → фактический результат.">${esc(l.tests||'')}</textarea></label>
+      <label class="full">Главная ошибка и как нашёл причину<textarea id="f-err" name="error" placeholder="Ошибка → гипотеза → проверка → исправление. Если ошибок не нашёл, так и запиши.">${esc(l.error||'')}</textarea></label>
+      <label>Commit / ветка<input id="f-commit" type="text" name="commit" value="${esc(l.commit||'')}" placeholder="Если сегодня была проектная правка"></label>
+      <label>Что прочитал в документации<input id="f-docs" type="text" name="docs" value="${esc(l.docs||'')}" placeholder="Ссылка и вывод; либо не использовал"></label>
+      <label class="full">Следующее действие<select id="f-dec" name="decision">${['двигаться дальше','частично повторить','повторить тему','провести диагностику','уменьшить сложность','увеличить сложность'].map(t=>`<option ${l.decision===t?'selected':''}>${t}</option>`).join('')}</select></label></div>
+      <div class="note"><b>После H3/H4:</b> объяснить решение, закрыть пример, написать заново, решить похожую задачу, назвать ошибку. Отметка занятия не заменяет проверку этих действий.</div>
+      <label class="checkline"><input id="f-done" type="checkbox" name="completed" ${l.completed?'checked':''}>Занятие выполнено; результат и проверки записаны. Назначить повторения +1 / +3 / +7 / +14 дней.</label>
+      <div class="error" id="dayError" role="alert"></div>
+      <div class="row"><button class="btn st-submit" type="submit" id="saveDay">${icon('check')} ${saved.completed?'Обновить запись':'Сохранить запись'}</button></div></form>
+    <p class="small muted">Повторения считаются от фактической даты завершения, а не от плановой. Напоминания находятся внутри файла; внешние уведомления не создаются. Для проверки недели используй отдельную форму оценки.</p>`;
 }
 function scheduleDetails(i){return`<details class="more"><summary>${icon('down')} Показать расписание занятия</summary><div><div class="tabs-mini"><button class="btn btn-sm" aria-pressed="true" data-session="normal">Минимум · 4 ч</button><button class="btn btn-sm" aria-pressed="false" data-session="more">Продолжение · до 6 ч</button><button class="btn btn-sm" aria-pressed="false" data-session="heavy">Тяжёлый день · 90 мин</button></div><div id="sessionSchedule">${scheduleHtml(false,i===4)}</div></div></details>`}
-/* show a step: its content, then the step bar, contents, caption and buttons follow the records */
+/* show a step from its top; the squares, header, contents and buttons follow the records */
 function applyStep(s,scroll=true){
   if(!lesson)return;const{n,i}=lesson,steps=STEPS(n,i);s=Math.max(0,Math.min(steps.length-1,s));lesson.step=s;
   $$('#lessonPage .pane').forEach((p,j)=>p.hidden=j!==s);
   markSeen(n,i,steps[s][0]);lessonChrome();
-  /* a new step starts at its top: the step bar right under the header */
-  const head=$('#lessonPage .lesson-top');if(scroll&&head){const top=Math.max(0,head.getBoundingClientRect().bottom+window.scrollY+(parseFloat(getComputedStyle(head.parentElement).rowGap)||0)-($('.hud')?.getBoundingClientRect().bottom||0));if(window.scrollY>top)window.scrollTo({top,behavior:'instant'})}
+  if(scroll&&window.scrollY>0)window.scrollTo({top:0,behavior:'instant'});
 }
 function setStep(s){
   if(!lesson)return;const steps=STEPS(lesson.n,lesson.i);s=Math.max(0,Math.min(steps.length-1,s));
@@ -1550,29 +1599,27 @@ function stepBy(d){
   if(s>=0&&s<STEPS(n,i).length){setStep(s);return}
   const t=d>0?nextLesson(n,i):prevLesson(n,i);if(t)openDay(t[0],t[1],d<0?STEPS(t[0],t[1]).length-1:null);
 }
+/* the squares: green — passed, amber — started or answered wrong; ? — a question, >_ — a program, pen — the journal */
+const sqGlyph=kind=>kind==='quiz'?'<b aria-hidden="true">?</b>':kind==='code'?icon('term'):kind==='log'?icon('pen'):'';
 function lessonChrome(){
   const page=$('#lessonPage');if(!lesson||!page)return;
-  const{n,i,step}=lesson,steps=STEPS(n,i),st=stepState(n,i,steps[step][0]),onTile=!!document.activeElement?.closest?.('#lessonSteps');
-  $('#lessonSteps').innerHTML=steps.map(([k,t,ic],s)=>{const x=stepState(n,i,k),cur=s===step;return`<button class="stile ${x}" role="tab" id="tab-${k}" aria-controls="pane-${k}" aria-selected="${cur}" tabindex="${cur?0:-1}" data-step="${s}" title="Шаг ${s+1} · ${t}${x==='done'?' · пройден':x==='part'?' · начат':''}"><span class="stile-ic">${icon(ic)}</span><span class="stile-lbl">${t}</span>${x==='done'?`<span class="stile-ok">${icon('check')}<span class="sr">, пройден</span></span>`:''}</button>`}).join('');
-  if(onTile)$('#lessonSteps [aria-selected="true"]')?.focus();
-  $('#lessonCap').innerHTML=`Шаг ${step+1} из ${steps.length} · <b>${steps[step][1]}</b>${st==='done'?` · <span class="ok-text">${icon('check')} пройден</span>`:''}`;
-  const pv=prevLesson(n,i),nx=nextLesson(n,i),last=step===steps.length-1,done=state.days[dkey(n,i)]?.completed;
-  page.querySelector('.lesson-steps [data-nav="prev"]').disabled=step===0&&!pv;
-  page.querySelector('.lesson-steps [data-nav="next"]').disabled=last&&!nx;
-  $('#lessonMeta').innerHTML=`${icon('cal')} План: ${fmtDay(scheduled(n,i))} · ${esc(PH[W[n-1].phase-1].title)} <span class="badge ${done?'':'gold'}">${done?icon('check')+' выполнено':'+'+dayXp(i)+' XP'}</span><span class="badge neutral">пройдено ${lessonProgress(n,i).done} из ${steps.length}</span>`;
-  $('#lessonFoot').innerHTML=`<button class="btn" data-nav="prev" ${step===0&&!pv?'disabled':''}>${icon('left')} ${step>0?'Назад':'Предыдущий урок'}</button><span class="spacer"></span>${last
-    ?`<button class="btn ${done?'':'btn-gold'}" type="submit" form="dayForm" id="stepNext">${icon('check')} ${done?'Обновить запись':'Сохранить запись'}</button>${nx?`<button class="btn ${done?'btn-primary':''}" data-nav="next" id="nextLesson">Следующий урок ${icon('right')}</button>`:''}`
-    :`<button class="btn btn-primary" data-nav="next" id="stepNext">Следующий шаг ${icon('right')}</button>`}`;
-  const toc=$('#lessonToc'),top=toc.scrollTop;toc.innerHTML=tocHtml(new Set([...toc.querySelectorAll('details[open]')].map(x=>x.dataset.k)));toc.scrollTop=top;
+  const{n,i,step}=lesson,steps=STEPS(n,i),pr=lessonProgress(n,i),pts=lessonPoints(n,i),done=state.days[dkey(n,i)]?.completed,row=$('#lessonSteps'),left=row.scrollLeft,onSq=!!document.activeElement?.closest?.('#lessonSteps');
+  row.innerHTML=steps.map(([k,t,kind],s)=>{const x=stepState(n,i,k),cur=s===step;return`<button class="sq ${x} k-${kind}" role="tab" id="tab-${k}" aria-controls="pane-${k}" aria-selected="${cur}" tabindex="${cur?0:-1}" data-step="${s}" title="Шаг ${s+1}: ${t}${x==='done'?' — пройден':x==='part'?' — начат':''}">${sqGlyph(kind)}<span class="sr">Шаг ${s+1}: ${t}${x==='done'?', пройден':''}</span></button>`}).join('');
+  row.scrollLeft=left;
+  const cur=row.querySelector('[aria-selected="true"]');if(cur&&(cur.offsetLeft<row.scrollLeft||cur.offsetLeft+cur.offsetWidth>row.scrollLeft+row.clientWidth))row.scrollLeft=cur.offsetLeft-row.clientWidth/2;
+  if(onSq)cur?.focus();
+  $('#lessonHead').innerHTML=`<h1 class="lesson-name" id="lessonTitle">${n}.${i+1} ${esc(W[n-1].days[i].title)}</h1><span>${pr.done} из ${pr.total} ${ofN(pr.total,'шага','шагов')} ${ofN(pr.done,'пройден','пройдено')}</span>${pts.max?`<span>${pts.got} из ${pts.max} ${ofN(pts.max,'балла','баллов')} ${ofN(pts.got,'получен','получено')}</span>`:''}<span class="spacer"></span><span class="lesson-plan">${icon('cal')} План: ${fmtDay(scheduled(n,i))} · ${done?`<span class="ok-text">${icon('check')} выполнено</span>`:`+${dayXp(i)} XP`}</span>`;
+  const nx=nextLesson(n,i),pv=prevLesson(n,i),last=step===steps.length-1;
+  $('#lessonNext').innerHTML=`${last?(nx?`<button class="btn st-next" data-nav="next" id="nextLesson">Следующий урок ${icon('right')}</button>`:`<button class="btn st-next" data-view="map">К карте ${icon('right')}</button>`):`<button class="btn st-next" data-nav="next" id="nextStep">Следующий шаг ${icon('right')}</button>`}
+    <span class="spacer"></span><span class="small muted">Шаг ${step+1} из ${steps.length}</span>${step>0||pv?`<button class="btn btn-ghost btn-sm" data-nav="prev">${icon('left')} ${step>0?'Предыдущий шаг':'Предыдущий урок'}</button>`:''}`;
+  const toc=$('#lessonToc'),top=toc.scrollTop;toc.innerHTML=tocHtml();toc.scrollTop=top;
 }
-/* the course contents: worlds → weeks → lessons, with what is done */
-function tocHtml(open){
-  const{n:cn,i:ci}=lesson;
-  return`<div class="toc-head"><span class="eyebrow">${icon('list')} Содержание курса</span><button class="icon-btn toc-close" data-action="tocClose" aria-label="Закрыть содержание">${icon('x')}</button></div>
-  ${PH.map(p=>{const ws=W.filter(x=>x.phase===p.id),done=ws.reduce((a,x)=>a+completeCount(x),0);
-    return`<details class="toc-world" data-k="p${p.id}" style="${wc(p.id)}" ${open.has('p'+p.id)?'open':''}><summary><span class="toc-emb">${icon('w'+p.id)}</span><span class="toc-wt"><b>Мир ${p.id}</b> · ${esc(realm(p.id))}</span><span class="toc-n">${done}/${ws.length*5}</span></summary>
-      ${ws.map(x=>`<details class="toc-week" data-k="w${x.n}" ${open.has('w'+x.n)?'open':''}><summary><span class="toc-wn">${pad2(x.n)}</span><span class="toc-wt">${esc(x.title)}</span><span class="toc-n">${completeCount(x)}/5</span></summary><ol class="toc-days">${x.days.map((d,k)=>{const pr=lessonProgress(x.n,k),here=x.n===cn&&k===ci;
-        return`<li><a class="toc-day ${pr.state} ${here?'cur':''}" href="#${lessonHash(x.n,k)}" ${here?'aria-current="page"':''}><span class="toc-mark">${pr.state==='done'?icon('check'):k===4?icon('swords'):k+1}</span><span class="toc-dt">${esc(d.title)}</span><span class="toc-n">${pr.done?pr.done+'/'+pr.total:''}</span></a></li>`}).join('')}</ol></details>`).join('')}</details>`}).join('')}`;
+/* the course contents, as on Stepik: worlds → weeks (modules) → lessons 1.1 … 44.5, done ones marked green */
+function tocHtml(){
+  const{n:cn,i:ci}=lesson,done=completed().length;
+  return`<div class="toc-course"><div class="row"><b>Python Backend Quest</b><span class="spacer"></span><button class="icon-btn toc-close" data-action="tocClose" aria-label="Закрыть содержание">${icon('x')}</button></div><small>Прогресс по курсу: ${done}/220 занятий</small><div class="toc-bar"><span style="width:${(done/220*100).toFixed(1)}%"></span></div></div>
+  <ol class="toc-list">${PH.map(p=>`<li class="toc-world" style="${wc(p.id)}"><span class="toc-dot"></span>Мир ${p.id} · ${esc(realm(p.id))}</li>${W.filter(x=>x.phase===p.id).map(x=>`<li><button class="toc-module" data-week="${x.n}" title="Неделя ${x.n}: обзор и проверка недели"><span class="toc-num">${x.n}</span><span>${esc(x.title)}</span></button></li>${x.days.map((d,k)=>{const pr=lessonProgress(x.n,k),here=x.n===cn&&k===ci;
+    return`<li><a class="toc-lesson ${pr.state} ${here?'cur':''}" href="#${lessonHash(x.n,k)}" ${here?'aria-current="page"':''} title="${esc(d.title)}">${k===4?'<span class="toc-exam">Экзамен</span>':''}<span class="toc-num">${x.n}.${k+1}</span><span class="toc-t">${esc(d.title)}</span></a></li>`}).join('')}`).join('')}`).join('')}</ol>`;
 }
 /* on phones and tablets the contents slide in from the left */
 function tocToggle(on){document.body.classList.toggle('toc-open',on);const b=$('#lessonPage .toc-btn');if(b)b.setAttribute('aria-expanded',String(on));const s=$('#lessonPage .toc-scrim');if(s)s.hidden=!on}
@@ -1899,7 +1946,7 @@ function closeDlg(id){const d=$('#'+id);if(d?.open)d.close()}
 document.addEventListener('click',e=>{
   if(e.target.closest('.toc-day'))tocToggle(false);
   const rb=e.target.closest('[data-restore]');if(rb){srvRestore(Number(rb.dataset.restore));return}
-  const lb=e.target.closest('[data-run],[data-check],[data-hint],[data-answer],[data-snip]');if(lb&&!lb.disabled){if(lb.dataset.run)runTask(lb.dataset.run);else if(lb.dataset.check)checkTask(lb.dataset.check);else if(lb.dataset.answer)checkAnswer(lb.dataset.answer);else if(lb.dataset.snip)runSnippet(lb.dataset.snip);else{const[id,lv]=lb.dataset.hint.split(':');showHint(id,Number(lv))}return}
+  const lb=e.target.closest('[data-run],[data-check],[data-hint],[data-answer],[data-snip],[data-qcheck]');if(lb&&!lb.disabled){if(lb.dataset.qcheck!==undefined)checkQuestion(Number(lb.dataset.qcheck));else if(lb.dataset.run)runTask(lb.dataset.run);else if(lb.dataset.check)checkTask(lb.dataset.check);else if(lb.dataset.answer)checkAnswer(lb.dataset.answer);else if(lb.dataset.snip)runSnippet(lb.dataset.snip);else{const[id,lv]=lb.dataset.hint.split(':');showHint(id,Number(lv))}return}
   const b=e.target.closest('[data-close],[data-nav],[data-step],[data-session],[data-copy],[data-confirm],[data-view],[data-day],[data-week],[data-score],[data-gate],[data-current],[data-review],[data-world],[data-mode],[data-remove-pause],[data-pass],[data-theme-set],[data-action]');
   if(!b||b.disabled)return;const ds=b.dataset;
   if(ds.confirm)return;
@@ -1912,7 +1959,7 @@ document.addEventListener('click',e=>{
   if(ds.day){const[n,i]=ds.day.split(':').map(Number);openDay(n,i,ds.step===undefined?null:/^\d+$/.test(ds.step)?Number(ds.step):ds.step);return}
   if(ds.score){openScore(Number(ds.score));return}
   if(ds.gate&&!ds.gateCheck){openGate(Number(ds.gate));return}
-  if(ds.week){openWeek(Number(ds.week));return}
+  if(ds.week){tocToggle(false);openWeek(Number(ds.week));return}
   if(ds.current){const n=Number(ds.current);act(()=>{state.activeWeek=n;persist()});closeDlg('weekDialog');toast('Учебная неделя выбрана; оценки не изменились.',ds.current?'pin':null);return}
   if(ds.review){openReview(ds.review);return}
   if(ds.world){const id=ds.world;if(listMode()){phaseFilter=id;go('map');return}phaseFilter='all';go('map',{anchor:'world-'+id,top:false});return}
@@ -1928,8 +1975,6 @@ document.addEventListener('click',e=>{
   if(a==='toc'){tocToggle(!document.body.classList.contains('toc-open'));return}
   if(a==='tocClose'){tocToggle(false);return}
   if(a==='install'){installApp();return}
-  if(a==='quizCheck'){checkQuiz();return}
-  if(a==='quizRetry'){if(lessonContent&&lesson){$('#lessonQuiz').innerHTML=quizHtml(dkey(lesson.n,lesson.i),lessonContent);$('#lessonQuiz').scrollIntoView({block:'start'})}return}
   if(a==='fillEvidence'){fillEvidence();return}
   if(a==='srvSync'){srvPull();return}
   if(a==='srvHistory'){srvHistory();return}
@@ -1968,7 +2013,7 @@ document.addEventListener('submit',e=>{
     const fieldsOk=dateValid(data.date)&&data.date<=today()&&Number(data.minutes)>0&&Number(data.minutes)<=1440&&data.outcome.trim().length>=10&&data.evidence.trim().length>=2&&data.tests.trim().length>=5&&data.hint!==''&&data.independence!=='';
     if(complete&&!fieldsOk){$('#dayError').textContent='Для выполненного занятия укажи прошедшую/сегодняшнюю дату, минуты, результат, код/файл, проверки, помощь и самостоятельность.';return}
     if(data.date&&!dateValid(data.date)){$('#dayError').textContent='Проверь дату.';return}
-    const was=state.days[f.dataset.id]?.completed,btn=$('#stepNext'),r=btn?.getBoundingClientRect(),origin=r?{x:r.left+r.width/2,y:r.top}:null;
+    const was=state.days[f.dataset.id]?.completed,btn=$('#saveDay'),r=btn?.getBoundingClientRect(),origin=r?{x:r.left+r.width/2,y:r.top}:null;
     delete state.notes.journal[f.dataset.id];$('#draftNote')?.remove();
     act(()=>{state.days[f.dataset.id]=data;persist()},complete&&!was?origin:null);
     const w=W[Number(f.dataset.id.slice(1).split('d')[0])-1];
@@ -1998,9 +2043,10 @@ document.addEventListener('submit',e=>{
 });
 $('#importFile').addEventListener('change',async e=>{const file=e.target.files[0];if(!file)return;try{if(file.size>5*1024*1024){toast('Импорт не выполнен: Файл слишком большой. Лимит — 5 МБ.');return}await importData(await file.text())}finally{e.target.value=''}});
 for(const id of['weekDialog','gateDialog','celebrateDialog'])$('#'+id).addEventListener('click',e=>{if(e.target!==e.currentTarget)return;const r=e.currentTarget.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.currentTarget.close()});
-/* step bar: arrow keys move between steps; Escape closes the contents on phones */
+/* step squares: arrow keys move between steps; Enter sends a written answer; Escape closes the contents on phones */
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape'&&document.body.classList.contains('toc-open')){tocToggle(false);$('#lessonPage .toc-btn')?.focus();return}
+  if(e.key==='Enter'&&e.target.matches?.('input.qa-text')){e.preventDefault();e.target.closest('.qq')?.querySelector('[data-qcheck]')?.click();return}
   if(!lesson||!e.target.closest?.('#lessonSteps'))return;
   if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();setStep(lesson.step+(e.key==='ArrowRight'?1:-1));$('#lessonSteps [aria-selected="true"]')?.focus()}
 });
@@ -2074,38 +2120,40 @@ function warmHtml(L){
     <div class="block"><h3>${icon('recall')} Три вопроса перед началом</h3><ol class="steps">${L.recall.map(q=>`<li><span>${md(q)}</span></li>`).join('')}</ol><p class="small muted">Сначала ответ по памяти. Если ответа нет, запиши вопрос и вернись к нему после практики.</p></div>`;
 }
 
-/* ----- quiz ----- */
+/* ----- test: every question is a step of its own; answer until it is right; the test counts from 80% of the questions ----- */
 let lessonVer='';
-/* a quiz result counts only for the material version it was taken on */
+/* a test result counts only for the material version it was taken on */
 const quizRec=id=>{const r=state.quiz[id];return r&&(r.ver||'')===lessonVer?r:null};
-function quizHtml(id,L){
-  const rec=quizRec(id);
-  return`<div class="quiz" data-quiz="${id}">
-    <p class="small muted">${L.quiz.length} ${plural(L.quiz.length,'вопрос','вопроса','вопросов')}. Отвечай по памяти, конспект не открывай. ${rec?`Лучший результат: <b>${rec.best}%</b>, с первой попытки — ${rec.first}%, попыток: ${rec.attempts}.`:'Засчитывается результат от 80%.'}</p>
-    ${L.quiz.map((x,k)=>`<fieldset class="qq" id="qq-${k}"><legend><span class="qn">${k+1}</span><span>${md(x.q)}</span></legend>${x.code?codeBlock(x.code):''}
-      ${x.t==='out'?(String(x.a[0]).includes('\n')?`<textarea class="qa-text" id="qa-${k}" rows="${String(x.a[0]).split('\n').length+1}" spellcheck="false" autocapitalize="off" placeholder="Что выведет программа? Каждая строка вывода — с новой строки"></textarea>`:`<input type="text" class="qa-text" id="qa-${k}" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="Что выведет программа?">`)
-      :`<div class="opts">${x.opts.map((o,j)=>`<label class="opt"><input type="${x.t==='many'?'checkbox':'radio'}" name="qa-${k}" value="${j}"><span>${md(o)}</span></label>`).join('')}</div>${x.t==='many'?'<p class="xs muted">Правильных ответов несколько.</p>':''}`}
-      <div class="qwhy" hidden></div></fieldset>`).join('')}
-    <div class="row"><button class="btn btn-gold" data-action="quizCheck">${icon('check')} Проверить ответы</button><span id="quizScore" class="small"></span></div></div>`;
+/* per question: 0 — not answered, 1 — right at once, 2 — right after a wrong try, 3 — wrong so far */
+const quizMarks=(n,id)=>{const r=state.quiz[id],c=contentData[n];return r&&c&&(r.ver||'')===(c.version||'')&&Array.isArray(r.qs)?r.qs:[]};
+const WRONG='<b>Неверно.</b> Подумай ещё и попробуй снова: правильный ответ и объяснение откроются после верного решения.';
+function quizSummary(id,L){const ok=quizMarks(lesson.n,id).filter(s=>s===1||s===2).length;return`Тест: верно ${ok} из ${L.quiz.length} · ${(quizRec(id)?.best||0)>=80?'засчитан':'засчитывается от 80%'}`}
+function questionHtml(id,L,k){
+  const x=L.quiz[k],s=quizMarks(lesson.n,id)[k]||0,done=s===1||s===2,right=j=>x.t==='one'?j===x.a:x.a.includes(j),multi=String(x.a[0]).includes('\n');
+  const input=x.t==='out'
+    ?(multi?`<textarea class="qa-text" id="qa-${k}" rows="${String(x.a[0]).split('\n').length+1}" spellcheck="false" autocapitalize="off" placeholder="Каждая строка вывода — с новой строки" ${done?'disabled':''}>${done?esc(x.a[0]):''}</textarea>`
+      :`<input type="text" class="qa-text" id="qa-${k}" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="Напиши ответ здесь…" value="${done?esc(x.a[0]):''}" ${done?'disabled':''}>`)
+    :`<div class="opts">${x.opts.map((o,j)=>`<label class="opt ${done&&right(j)?'right':''}"><input type="${x.t==='many'?'checkbox':'radio'}" name="qa-${k}" value="${j}" ${done&&right(j)?'checked':''} ${done?'disabled':''}><span>${md(o)}</span></label>`).join('')}</div>`;
+  return`<p class="eyebrow">${icon('target')} Тест · вопрос ${k+1} из ${L.quiz.length}</p>
+    <div class="st-question">${md(x.q)}</div>${x.code?codeBlock(x.code):''}
+    <div class="st-card qq ${done?'ok':s===3?'bad':''}" id="qq-${k}"><h3>${x.t==='out'?'Что выведет программа?':x.t==='many'?'Выбери все подходящие ответы из списка':'Выбери один вариант из списка'}</h3>${input}
+      <div class="qwhy" ${done||s===3?'':'hidden'}>${done?`<b>Верно!</b> ${md(x.why)}`:s===3?WRONG:''}</div>
+      ${done?'':`<div class="row"><button class="btn st-submit" data-qcheck="${k}">Отправить на проверку</button></div>`}</div>
+    <div class="row st-points">${done?`<span class="ok-text">${icon('check')} Получен 1 балл</span>`:'<span><b>1 балл</b> за решение</span>'}<span class="spacer"></span><span id="quizSum-${k}">${quizSummary(id,L)}</span></div>`;
 }
 const normOut=s=>String(s??'').replace(/\r/g,'').split('\n').map(l=>l.trim()).join('\n').trim();
-function checkQuiz(){
-  const box=$('.quiz[data-quiz]');if(!box||!lessonContent)return;
-  const id=box.dataset.quiz,L=lessonContent;let right=0;
-  L.quiz.forEach((x,k)=>{
-    const fs=$('#qq-'+k);let ok=false;
-    if(x.t==='out'){ok=x.a.some(a=>normOut(a)===normOut($('#qa-'+k).value))}
-    else{const picked=[...fs.querySelectorAll('input:checked')].map(i=>Number(i.value));ok=x.t==='one'?picked.length===1&&picked[0]===x.a:picked.length===x.a.length&&x.a.every(v=>picked.includes(v))}
-    if(ok)right++;
-    fs.classList.add(ok?'ok':'bad');fs.querySelectorAll('input,textarea').forEach(i=>i.disabled=true);
-    if(x.t!=='out')fs.querySelectorAll('.opt').forEach((o,j)=>{const correct=x.t==='one'?j===x.a:x.a.includes(j);o.classList.toggle('right',correct)});
-    const why=fs.querySelector('.qwhy');why.hidden=false;why.innerHTML=`<b>${ok?'Верно.':'Неверно.'}</b> ${x.t==='out'&&!ok?`Программа выведет: <code>${esc(x.a[0]).replace(/\n/g,'⏎')}</code>. `:''}${md(x.why)}`;
-  });
-  const pct=Math.round(right/L.quiz.length*100);
-  const prev=quizRec(id);
-  act(()=>{state.quiz[id]={first:prev?prev.first:pct,best:Math.max(prev?.best??0,pct),last:pct,attempts:(prev?.attempts||0)+1,date:today(),ver:lessonVer};persist()});
-  $('#quizScore').innerHTML=`<b>${right} из ${L.quiz.length}</b> · ${pct}% ${pct>=80?'— тест засчитан':'— повтори конспект и попробуй ещё раз'}`;
-  const btn=box.querySelector('[data-action="quizCheck"]');btn.outerHTML=`<button class="btn" data-action="quizRetry">${icon('recall')} Пройти ещё раз</button>`;
+function checkQuestion(k){
+  const L=lessonContent;if(!L||!lesson)return;const{n,i}=lesson,id=dkey(n,i),x=L.quiz[k],box=$('#qq-'+k);if(!box)return;
+  let ok;
+  if(x.t==='out'){const v=$('#qa-'+k).value;if(!v.trim()){toast('Сначала напиши ответ.');return}ok=x.a.some(a=>normOut(a)===normOut(v))}
+  else{const picked=[...box.querySelectorAll('input:checked')].map(e=>Number(e.value));if(!picked.length){toast('Сначала выбери ответ.');return}
+    ok=x.t==='one'?picked.length===1&&picked[0]===x.a:picked.length===x.a.length&&x.a.every(v=>picked.includes(v))}
+  const prev=quizRec(id),qs=Array.from({length:L.quiz.length},(_,j)=>prev?.qs?.[j]||0),was=qs[k];
+  qs[k]=ok?(was===0?1:was===3?2:was):(was===1||was===2?was:3);
+  const right=qs.filter(s=>s===1||s===2).length,pct=Math.round(right/qs.length*100),passed=(prev?.best||0)>=80;
+  act(()=>{state.quiz[id]={first:Math.round(qs.filter(s=>s===1).length/qs.length*100),best:Math.max(prev?.best??0,pct),last:pct,attempts:(prev?.attempts||0)+1,date:today(),ver:lessonVer,qs};persist()},ok?centerOf('#qq-'+k):null);
+  if(ok){$('#pane-q'+(k+1)).innerHTML=questionHtml(id,L,k);if(!passed&&pct>=80)toast(`Тест засчитан: верно ${right} из ${qs.length}.`,'check')}
+  else{box.classList.add('bad');const why=box.querySelector('.qwhy');why.hidden=false;why.innerHTML=WRONG;const sum=$('#quizSum-'+k);if(sum)sum.textContent=quizSummary(id,L)}
   refreshEvidence();
 }
 
@@ -2118,36 +2166,40 @@ const showIn=s=>/^\s*$/.test(s)?(s.replace(/\n/g,'')?s.replace(/\n/g,'').replace
 const HINT_ORDER=['H0','H1','H2','H3','H4'],HINT_NAMES=['Направление','Уточнение','План'];
 const maxHint=(a,b)=>HINT_ORDER.indexOf(a)>=HINT_ORDER.indexOf(b)?a:b;
 const taskLabel=t=>t.id==='p'?icon('hammer')+' Проверка проекта':t.exam?icon('swords')+' Контрольная':t.bonus?icon('star')+' Дополнительно':icon('code')+' Задача '+Number(t.id);
+const taskName=t=>t.exam?'Контрольная '+Number(t.id):t.bonus?'Дополнительная '+t.id.slice(1):'Задача '+Number(t.id);
 function taskHtml(n,i,t){
   const id=taskId(n,i,t),rec=state.tasks[id],shown=HINT_ORDER.indexOf(rec?.hint||'H0'),locked=t.exam&&!(rec?.attempts>0),tried=rec?.attempts>0;
   const hidden=t.tests?t.tests.filter(x=>!x.shown).length:0;
   const status=rec?.passed?`<span class="badge">${icon('check')} ${t.kind==='answer'?'верно':'решена'}${rec.hint!=='H0'?' с '+rec.hint:' без подсказок'}</span>`:rec?.attempts?`<span class="badge neutral">попыток: ${rec.attempts}</span>`:'';
-  const head=`<div class="row task-head"><span class="eyebrow">${taskLabel(t)}${t.tests?` · ${t.tests.length} ${plural(t.tests.length,'тест','теста','тестов')}${hidden?`, ${hidden} ${plural(hidden,'скрытый','скрытых','скрытых')}`:''}`:''}</span>${t.focus?`<span class="chip sm">${esc(t.focus)}</span>`:''}<span class="spacer"></span>${status}</div>
-    <h3>${esc(t.title)}</h3><div class="task-text">${paras(t.text)}</div>
-    ${t.input||t.output?`<dl class="io-spec">${t.input?`<div><dt>Вход</dt><dd>${md(t.input)}</dd></div>`:''}${t.output?`<div><dt>Выход</dt><dd>${md(t.output)}</dd></div>`:''}</dl>`:''}`;
+  const head=`<div class="row task-head"><span class="eyebrow">${taskLabel(t)}${t.focus?` · ${esc(t.focus)}`:''}</span><span class="spacer"></span>${status}</div>
+    <h2 class="st-title">${esc(t.title)}</h2><div class="task-text">${paras(t.text)}</div>
+    ${t.input?`<h4 class="st-sub">${t.kind==='fn'?'Аргументы':'Формат входных данных'}</h4><div class="task-text"><p>${md(t.input)}</p></div>`:''}${t.output?`<h4 class="st-sub">${t.kind==='fn'?'Результат':'Формат выходных данных'}</h4><div class="task-text"><p>${md(t.output)}</p></div>`:''}`;
   const hintBtns=`<span class="hint-btns" role="group" aria-label="Подсказки">${t.hints.map((h,k)=>`<button class="btn btn-sm btn-ghost" data-hint="${id}:${k+1}" ${k+1<=shown||locked?'disabled':''} title="${locked?'Подсказки откроются после первой проверки':'H'+(k+1)+' · '+HINT_NAMES[k]}">H${k+1}<span class="hn"> · ${HINT_NAMES[k]}</span></button>`).join('')}</span>`;
   const hintBox=`<div class="hints">${t.hints.slice(0,shown).map((h,k)=>`<div class="note"><b>H${k+1} · ${HINT_NAMES[k]}.</b> ${md(h)}</div>`).join('')}</div>`;
+  const foot=`<p class="st-points">${rec?.passed?`<span class="ok-text">${icon('check')} Получен 1 балл</span>`:'<b>1 балл</b> за решение'}${t.id==='p'?' · проект дня':''}</p>`;
   if(t.kind==='answer'){
     const ans=state.notes.code[id]??rec?.code??'',canRun=PY_OK&&(!t.predict||tried),real=!PY_OK&&tried;
     const snips=(t.snippets||[]).map((s,k)=>`<div class="snip">${codeBlock(s.code)}${canRun?`<div class="row"><button class="btn btn-sm" data-snip="${id}:${k}">${icon('play')} Запустить${t.snippets.length>1?' это выражение':''}</button></div>`:''}<div class="runout" id="snip-${id}-${k}" ${real?'':'hidden'}>${real?`<p class="xs muted">Так выполняется на самом деле:</p>${outHtml(s.out,s.err)}`:''}</div></div>`).join('');
     return`<section class="task-card ${rec?.passed?'solved':''}" id="task-${id}">${head}${snips}
       ${t.predict&&!tried?`<p class="xs muted">${icon('target')} Запуск откроется после первой проверки прогноза.</p>`:''}
-      <label class="answer-label" for="ans-${id}">${esc(t.field||'Ответ')}</label>
-      <textarea class="answer" id="ans-${id}" data-editor="${id}" spellcheck="false" autocapitalize="off" rows="${Math.max(3,(t.mode==='keywords'?t.answer.length:normOut(t.answer).split('\n').length)+1)}">${esc(ans)}</textarea>
-      <div class="row task-actions"><button class="btn btn-sm btn-primary" data-answer="${id}">${icon('check')} Проверить ответ</button><span class="spacer"></span>${hintBtns}</div>
-      ${hintBox}<div class="runout" id="out-${id}" hidden></div></section>`;
+      <div class="st-card"><h3><label for="ans-${id}">${esc(t.field||'Напиши ответ')}</label></h3>
+        <textarea class="answer" id="ans-${id}" data-editor="${id}" spellcheck="false" autocapitalize="off" rows="${Math.max(3,(t.mode==='keywords'?t.answer.length:normOut(t.answer).split('\n').length)+1)}" placeholder="Напиши ответ здесь…">${esc(ans)}</textarea>
+        <div class="row task-actions"><button class="btn st-submit" data-answer="${id}">Отправить на проверку</button><span class="spacer"></span>${hintBtns}</div>
+        ${hintBox}<div class="runout" id="out-${id}" hidden></div></div>${foot}</section>`;
   }
-  const code=state.notes.code[id]??rec?.code??t.starter;
-  const examples=(t.tests.some(x=>x.shown)?t.tests.filter(x=>x.shown):t.tests.slice(0,2)).map(x=>t.kind==='io'?`<div class="ex"><div><span>ввод</span><pre>${esc(showIn(x.in))}</pre></div><div><span>вывод</span><pre>${esc(x.out)}</pre></div></div>`:`<div class="ex"><div><span>вызов</span><pre>${esc(t.fn)}(${esc(x.args_repr)})</pre></div><div><span>результат</span><pre>${esc(x.out_repr)}</pre></div></div>`).join('');
+  const code=state.notes.code[id]??rec?.code??t.starter,io=t.kind==='io';
+  const tests=t.tests.some(x=>x.shown)?t.tests.filter(x=>x.shown):t.tests.slice(0,2);
   return`<section class="task-card ${rec?.passed?'solved':''}" id="task-${id}">${head}
-    <p class="xs muted">${t.kind==='fn'?`Напиши функцию <code>${esc(t.fn)}</code>. Вызывать её и читать input() не нужно: проверка сама вызовет функцию с разными аргументами.`:'Читай данные через input() без текста-подсказки, результат выводи через print(). Лишние подписи в выводе ломают проверку.'}${t.num?' Дробные числа сравниваются с точностью до миллионных.':''}</p>
-    <details class="more" open><summary>${icon('down')} ${t.id==='p'?'Проверки контракта':'Примеры'} · ${t.tests.filter(x=>x.shown).length||Math.min(2,t.tests.length)}</summary><div class="examples">${examples}</div></details>
-    <textarea class="editor" id="ed-${id}" data-editor="${id}" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" rows="${Math.min(22,Math.max(6,code.split('\n').length+1))}" aria-label="Код решения">${esc(code)}</textarea>
-    ${t.kind==='io'?`<details class="more"><summary>${icon('down')} Свой ввод для кнопки «Запустить»</summary><div><textarea class="stdin" id="in-${id}" rows="3" spellcheck="false" placeholder="Каждая строка — один вызов input()">${esc(t.tests[0].in)}</textarea></div></details>`:''}
-    <div class="row task-actions"><button class="btn btn-sm" data-run="${id}">${icon('play')} Запустить</button><button class="btn btn-sm btn-primary" data-check="${id}">${icon('check')} Проверить тестами</button><span class="spacer"></span>${hintBtns}</div>
-    ${hintBox}<div class="runout" id="out-${id}" hidden></div>
-    ${PY_OK?'':`<p class="xs muted">Запуск кода работает на сайте <a href="${SITE_URL}" target="_blank" rel="noopener noreferrer">${SITE_URL.replace('https://','')}</a>. Здесь можно прочитать задачу и подсказки.</p>`}
-  </section>`;
+    <details class="st-tests-box" open><summary>${t.id==='p'?'Проверки контракта':'Тестовые данные'}<span class="st-dot ${rec?.passed?'ok':''}" aria-hidden="true"></span></summary>
+      <div class="table-wrap"><table class="st-tests"><thead><tr><th>№</th><th>${io?'Входные данные':'Вызов'}</th><th>${io?'Выходные данные':'Результат'}</th></tr></thead><tbody>${tests.map((x,k)=>`<tr><td>${k+1}</td><td><pre>${esc(io?showIn(x.in):`${t.fn}(${x.args_repr})`)}</pre></td><td><pre>${esc(io?x.out:x.out_repr)}</pre></td></tr>`).join('')}</tbody></table></div></details>
+    <div class="st-card"><h3>Напиши программу</h3>
+      <div class="st-info">${icon('target')}<span>${t.kind==='fn'?`Проверка сама вызывает функцию <code>${esc(t.fn)}</code> с разными аргументами: вызывать её и читать input() не нужно.`:'Тестируется через stdin → stdout: читай данные через input() без текста-подсказки, результат выводи через print(). Лишние подписи в выводе ломают проверку.'}<br>${t.tests.length} ${plural(t.tests.length,'тест','теста','тестов')}${hidden?`, из них скрытых: ${hidden}`:''} · все тесты — не дольше 8 секунд${t.num?' · дробные числа сравниваются с точностью до миллионных':''}</span></div>
+      <div class="code-ed"><pre class="gutter" aria-hidden="true">${lineNums(code)}</pre><textarea class="editor" id="ed-${id}" data-editor="${id}" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" rows="${Math.min(22,Math.max(6,code.split('\n').length+1))}" aria-label="Код решения">${esc(code)}</textarea></div>
+      ${io?`<details class="more"><summary>${icon('down')} Свой ввод для кнопки «Запустить»</summary><div><textarea class="stdin" id="in-${id}" rows="3" spellcheck="false" placeholder="Каждая строка — один вызов input()">${esc(t.tests[0].in)}</textarea></div></details>`:''}
+      <div class="row task-actions"><button class="btn st-submit" data-check="${id}">Отправить на проверку</button><button class="btn btn-sm" data-run="${id}">${icon('play')} Запустить</button><span class="spacer"></span>${hintBtns}</div>
+      ${hintBox}<div class="runout" id="out-${id}" hidden></div>
+      ${PY_OK?'':`<p class="xs muted">Запуск кода работает на сайте <a href="${SITE_URL}" target="_blank" rel="noopener noreferrer">${SITE_URL.replace('https://','')}</a>. Здесь можно прочитать задачу и подсказки.</p>`}
+    </div>${foot}</section>`;
 }
 function findTask(id){if(!lessonContent||!lesson)return null;return lessonTasks(lessonContent).find(t=>taskId(lesson.n,lesson.i,t)===id)||null}
 
@@ -2380,7 +2432,10 @@ function editorKey(e){
     if(ind){e.preventDefault();ta.setRangeText('\n'+ind,s,en,'end');ta.dispatchEvent(new Event('input',{bubbles:true}))}}
 }
 /* code in the editors, warm-up answers and project step ticks are part of the records: saved with them and synced to the database */
-function editorInput(ta){state.notes.code[ta.dataset.editor]=ta.value.slice(0,5000);if(ta.matches('.editor'))ta.rows=Math.min(22,Math.max(6,ta.value.split('\n').length+1));persistSoon()}
+function editorInput(ta){state.notes.code[ta.dataset.editor]=ta.value.slice(0,5000);if(ta.matches('.editor')){ta.rows=Math.min(22,Math.max(6,ta.value.split('\n').length+1));const g=ta.previousElementSibling;if(g?.classList.contains('gutter'))g.textContent=lineNums(ta.value)}persistSoon()}
+const lineNums=s=>Array.from({length:Math.max(1,s.split('\n').length)},(_,k)=>k+1).join('\n');
+/* the line numbers follow the code when it scrolls */
+document.addEventListener('scroll',e=>{const t=e.target;if(t instanceof HTMLTextAreaElement&&t.classList.contains('editor')){const g=t.previousElementSibling;if(g?.classList.contains('gutter'))g.scrollTop=t.scrollTop}},true);
 function recallInput(ta){const id=ta.dataset.recall,v=ta.value.slice(0,5000);if(v)state.notes.recall[id]=v;else delete state.notes.recall[id];persistSoon()}
 function projectStep(box){const[id,k]=box.dataset.pstep.split(':'),list=(state.notes.steps[id]||[]).slice();list[Number(k)]=box.checked;state.notes.steps[id]=Array.from(list,b=>b===true);persist()}
 
@@ -2396,26 +2451,13 @@ function projectHtml(n,i,L){
 
 /* ----- lesson wiring ----- */
 let lessonContent=null;
-function fillLesson(n,i){
-  lessonContent=null;
-  loadContent(n).then(c=>{
-    if(!lesson||lesson.n!==n||lesson.i!==i)return;
-    const L=c.days[i];lessonContent=L;lessonVer=c.version||'';
-    const warm=$('#warmBox'),notes=$('#lessonNotes'),quiz=$('#lessonQuiz'),tasks=$('#lessonTasks'),proj=$('#lessonProject');
-    if(warm&&L.recall)warm.innerHTML=warmHtml(L);
-    if(notes)notes.innerHTML=notesHtml(L);
-    if(quiz)quiz.innerHTML=quizHtml(dkey(n,i),L);
-    if(tasks){const core=L.tasks.filter(t=>!t.bonus),extra=L.tasks.filter(t=>t.bonus);
-      tasks.innerHTML=`<div class="note"><b>Рабочий порядок:</b> перескажи условие → составь примеры → напиши попытку → запусти → проверь тестами. ${PY_OK?'«Запустить» выполняет код с твоим вводом, «Проверить тестами» прогоняет примеры и скрытые граничные случаи.':'Здесь код не запускается: решай в своём редакторе, проверка тестами работает на сайте.'} Подсказки H1–H3 заранее подготовлены, не анализируют твой код и записываются в журнал.</div>
-        ${L.tasks.some(t=>t.exam)?'<div class="note warn"><b>Контрольная:</b> первые три задачи решай 75–90 минут без подсказок — они откроются только после первой проверки. Открытая подсказка делает попытку тренировочной.</div>':''}
-        ${core.map(t=>taskHtml(n,i,t)).join('')}
-        ${extra.length?`<div class="subhead"><h3>${icon('star')} Дополнительно · если продолжаешь после 4 часов</h3><p class="small muted">Если обязательные задачи не получаются, используй это время для их разбора. Число решённых задач не заменяет понимание.</p></div>${extra.map(t=>taskHtml(n,i,t)).join('')}`:''}`}
-    if(proj)proj.innerHTML=L.project?projectHtml(n,i,L):'';
-    refreshEvidence();lessonChrome();
-  }).catch(()=>{
-    const msg=location.protocol==='file:'?'Материал открывается на сайте: в локальном файле браузер не даёт его загрузить.':'Материал не загрузился. Проверь интернет и открой занятие ещё раз.';
-    ['#lessonNotes','#lessonQuiz','#lessonTasks','#lessonProject'].forEach(s=>{const el=$(s);if(el)el.innerHTML=`<div class="note warn">${msg}</div>`});
-  });
+/* a task step: the working order before the first task, a reminder on exam and extra tasks */
+function taskStepHtml(n,i,t){
+  const L=lessonContent;
+  return`${t===L.tasks.find(x=>!x.bonus)?`<div class="note"><b>Рабочий порядок:</b> перескажи условие → составь примеры → напиши попытку → запусти → отправь на проверку. ${PY_OK?'«Запустить» выполняет код с твоим вводом, «Отправить на проверку» прогоняет примеры и скрытые граничные случаи.':'Здесь код не запускается: решай в своём редакторе, проверка тестами работает на сайте.'} Подсказки H1–H3 заранее подготовлены, не анализируют твой код и записываются в журнал.</div>`:''}
+    ${t.exam?'<div class="note warn"><b>Контрольная:</b> первые три задачи решай 75–90 минут без подсказок — они откроются только после первой проверки. Открытая подсказка делает попытку тренировочной.</div>':''}
+    ${t.bonus?'<div class="note"><b>Дополнительно</b> — если продолжаешь после 4 часов. Если обязательные задачи не получаются, используй это время для их разбора: число решённых задач не заменяет понимание.</div>':''}
+    ${taskHtml(n,i,t)}`;
 }
 /* results of the day's checks, split into required tasks, extra tasks and the project */
 function siteResults(n,i){
@@ -2454,7 +2496,8 @@ function boot(data){
   reconcilePassed();render(true);
   if(m)showLesson(m.n,m.i,m.key);
   else if(data.lesson&&Number.isInteger(data.lesson.n)&&W[data.lesson.n-1])openDay(data.lesson.n,data.lesson.i,data.lesson.step||0);
-  if(hasContent(state.activeWeek)&&location.protocol!=='file:')loadContent(state.activeWeek).then(()=>lessonChrome()).catch(()=>{});
+  /* the weeks with material: their lessons know their steps and checks */
+  if(location.protocol!=='file:')for(const n of CONTENT_WEEKS)loadContent(n).then(()=>{if(view==='today')render();else lessonChrome()}).catch(()=>{});
   if(Number.isFinite(data.scrollY))requestAnimationFrame(()=>window.scrollTo(0,data.scrollY));
   cloudInit();srvInit();
 }
