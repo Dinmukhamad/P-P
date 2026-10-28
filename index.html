@@ -640,7 +640,7 @@ table.log td{padding:12px;border-bottom:1px solid var(--line);vertical-align:top
 .notes p,.notes li{font-size:16px;line-height:1.65;color:var(--ink)}
 .notes .nh{font:700 18px/1.3 var(--font-display);margin-top:8px;letter-spacing:-.01em}
 .notes ul{display:grid;gap:4px}
-.notes code,.task-text code,.qq code,.qwhy code,.cheat code,.note code,.xs code,.checks code{font-family:var(--font-mono);font-size:.88em;background:var(--bg-2);border:1px solid var(--line);padding:1px 6px;border-radius:6px;color:var(--ink);white-space:nowrap}
+.notes code,.task-text code,.qq code,.qwhy code,.cheat code,.note code,.xs code,.checks code,.steps code,.project-card code,.io-spec code,.res-card code,.answer-label code{font-family:var(--font-mono);font-size:.88em;background:var(--bg-2);border:1px solid var(--line);padding:1px 6px;border-radius:6px;color:var(--ink);white-space:nowrap}
 .codeblock{border-radius:14px;border:1px solid var(--line);background:var(--surface-2);overflow:hidden;min-width:0}
 .codeblock pre{margin:0;padding:12px 14px;overflow-x:auto;font:13.5px/1.6 var(--font-mono);color:var(--ink);tab-size:4}
 code,pre,kbd,samp,textarea.editor,textarea.stdin,.qa-text{font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0}
@@ -709,6 +709,35 @@ textarea.stdin{font-family:var(--font-mono)!important;font-size:14px!important}
   .print-doc a{color:#000}
   @page{size:A4;margin:16mm}
 }
+/* study material: predict-first code, day resources, answers, project card */
+details.predict{border-top:1px dashed var(--line)}
+details.predict>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;padding:9px 14px;font-weight:650;font-size:13.5px;color:var(--muted)}
+details.predict>summary::-webkit-details-marker{display:none}
+details.predict[open]>summary{color:var(--ink-2)}
+.chip.sm{padding:3px 9px;font-size:12px}
+.task-head{gap:8px}
+.res-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.res-card{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--surface);display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0}
+.res-card h4{margin:2px 0 0;font:700 15px/1.35 var(--font-body)}
+.res-card p{margin:0}
+.res-card .row{margin-top:auto;padding-top:6px;width:100%}
+.io-spec{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin:0}
+.io-spec>div{border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--surface-2);min-width:0}
+.io-spec dt{font:600 10px/1.2 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.io-spec dd{margin:4px 0 0;font-size:14px;line-height:1.5}
+.subhead{margin-top:6px;padding-top:16px;border-top:1px dashed var(--line-2)}
+.subhead h3{margin:0 0 4px;display:flex;align-items:center;gap:8px}
+.project-card h4{margin:12px 0 6px;font:700 15px/1.3 var(--font-body)}
+.psteps{display:grid;gap:8px}
+.psteps .checkline{font-weight:500;padding:10px 14px}
+.answer-label{display:block;font-weight:650;font-size:14px}
+textarea.answer{font:14px/1.55 var(--font-mono)!important;background:var(--surface-2);min-height:84px}
+.snip{display:grid;gap:8px}
+.hint-btns .hn{font-family:var(--font-body);font-weight:550}
+.tdot.hid{box-shadow:inset 0 0 0 2px rgba(255,255,255,.55)}
+@media (max-width:620px){.hint-btns .hn{display:none}}
+/* the font shorthand on the editors resets ligature settings, so they are switched off here again */
+textarea.editor,textarea.answer,textarea.stdin{font-variant-ligatures:none!important;font-feature-settings:"liga" 0,"calt" 0!important}
 
 </style>
 </head>
@@ -832,7 +861,7 @@ const CURRICULUM={
 {"id":"security","name":"OWASP · Cheat Sheet Series","url":"https://cheatsheetseries.owasp.org/","role":"Подсказки по паролям, авторизации, валидации и логированию. Применяй к конкретной функции, без формального чек-листа ради галочки."}
 ],
 "weeks":[
-{"n":1,"phase":1,"title":"Условия и строки: восстановить опору","goal":"Уверенно переводить короткое условие в алгоритм и различать число, строку и логическое значение.","artifact":"Набор задач с таблицами «вход → ожидание → факт» и разбором собственных ошибок.","project":"Учебный расчёт награды оператора по часам и качеству. Правила задаются отдельно; реальные правила Pulse не предполагаются.","days":[{"title":"Ввод, типы и требования","learn":["input/print","int и str","значение и тип","float и арифметика / // % **","приоритет операций"],"task":"Перескажи задачу о выводе названия города. Считай три строки, опиши тип каждой переменной и результат len.","checks":["Пустая строка, если она разрешена условием","Название с пробелом и дефисом","Вывод названия, а не его длины"]},{"title":"Ветки и логика","learn":["if/elif/else","and/or/not","границы диапазонов"],"task":"Исправь свою старую задачу о наградах: сначала недопустимые значения, затем правила начисления. До кода составь восемь тестов.","checks":["Отрицательные часы","Качество 89/90/92/93/95/96/100/101","Ровно один результат"]},{"title":"Длины и вычисления","learn":["len","min/max","промежуточная переменная"],"task":"Закрой прошлый пример и заново реши «Три города». Затем объясни, как из суммы трёх длин получить среднюю по порядку.","checks":["Все шесть порядков трёх названий","Одинаковые длины: выяснить гарантию задачи","Осмысленные названия переменных"]},{"title":"Трассировка условий","learn":["таблица значений","TypeError","проверка гипотезы"],"task":"Вручную проследи смешение цветов и пересечение отрезков. Сначала укажи ложное сравнение на конкретном тесте, затем исправь свой код.","checks":["Цвета в обратном порядке","Одна общая точка","Раздельные и вложенные отрезки"]},{"title":"Проверка первой недели","learn":["самостоятельный алгоритм","поиск ошибки","защита решения"],"task":"Реши новую задачу на интервалы без ИИ; сохрани первую попытку, тесты и итоговый вариант.","checks":["Не смотреть старый код","Объяснить каждую ветку","Проверить случай равных границ"]}],"exam":"Самостоятельно определить общую часть двух интервалов с включёнными концами. Вывести две границы, одну точку или сообщение об отсутствии пересечения. Сначала восемь тестов.","debug":"Найди причину, по которой проверка «quality < 0 or quality <= 101» отклоняет нормальные оценки. Не исправляй наугад: распиши значения частей.","questions":["Чем два if отличаются от if/elif?","Почему input возвращает строку?","Как проверить границу диапазона?"],"theory":"Условие — выражение со значением True или False. В цепочке if/elif выполняется первая подходящая ветка. len возвращает число символов, а min/max по длинам возвращают числа; связь с исходной строкой нужно сохранить отдельно. Для трёх упорядоченных длин a, b, c арифметическая прогрессия означает b−a = c−b."},
+{"n":1,"phase":1,"title":"Опора для Pulse Lite: типы, условия, формулы","goal":"Уверенно читать условия, работать со строками и числами, проверять правила и собрать маленькую законченную программу.","artifact":"Pulse Lite v0 — одна проверенная операция: код, README, таблица минимум из восьми проверок и честная оценка недели.","project":"Pulse Lite: карточка оператора → правило доступа → операция с балансом → таблица операций → Pulse Lite v0. Это учебный прототип, а не описание существующего Pulse.","days":[{"title":"Ввод, типы и требования","learn":["контракт задачи","str, int, float","/ // % **","запуск файла"],"task":"Четыре программы на ввод, типы и арифметику и карточка оператора Pulse Lite. Перед кодом выпиши контракт: вход, типы, вывод, ограничения.","checks":["Пустая строка: длина 0","59, 60 и 61 минута","Отрицательные числа при сложении"]},{"title":"Ветки и логика","learn":["if/elif/else","and, or, not","границы диапазона","README и Git"],"task":"Четыре задачи на условия и учебное правило доступа Pulse Lite. Для порога проверь k−1, k и k+1.","checks":["Значения 49, 50, 99 и 100","Неизвестная роль и неактивный пользователь","Сумма ровно в баланс и нулевая сумма"]},{"title":"Длины и вычисления","learn":["len, min, max","среднее по порядку","проценты","клиент и сервер"],"task":"Пять задач на строки и формулы и операция с целым балансом Pulse Lite. Формулу сначала проверь на нулевом изменении.","checks":["Перестановка входов","Нулевой процент и нулевое изменение","Выход баланса ровно в ноль"]},{"title":"Трассировка условий","learn":["виды ошибок","трассировка","отладка гипотезой","for и range — дополнительно"],"task":"Четыре разбора ошибок по контрпримеру и таблица трёх операций Pulse Lite. Меняй одну причину за раз.","checks":["Контрпример до исправления","Старые проверки после исправления","Отладочный вывод убран"]},{"title":"Проверка первой недели","learn":["контрольная","доказательство понимания","оценка недели"],"task":"Контрольная из трёх задач за 75–90 минут без подсказок и мини-проект Pulse Lite v0 с README и таблицей проверок.","checks":["Восемь проверок проекта и одна своя","Приоритет отказов при нескольких нарушениях","Новый вариант без подсказок"]}],"exam":"Контрольная за 75–90 минут без подсказок: начисление с бонусом, статус заявки, имя с максимальным балансом. Затем Pulse Lite v0 по восьми проверкам и минимум одной своей.","debug":"Возьми самую частую ошибку недели из журнала: воспроизведи её на конкретном входе, назови причину и покажи проверку, которая её ловит.","questions":["Что возвращает input, если ввести 25?","Может ли сработать две ветки одной цепочки if/elif?","Как проверить значение ровно на границе?"],"theory":"input возвращает строку; int и float превращают запись в число, len возвращает количество символов. В цепочке if/elif/else выполняется первая подходящая ветка, независимые if могут сработать оба. Границы проверяют соседними значениями k−1, k и k+1. Отказ операции не меняет состояние: баланс остаётся исходным."},
 {"n":2,"phase":1,"title":"Цикл for и накопление результата","goal":"Понять, что меняется на каждой итерации и какие переменные живут между итерациями.","artifact":"Задачи на счётчики, суммы и обработку последовательности показателей.","project":"Консольная сводка за n смен: суммарные часы, число смен с выполненной нормой и число неверных вводов.","days":[{"title":"Повторение и range","learn":["for","range с границами","тело цикла"],"task":"Выведи номера смен от 1 до n; вручную выпиши значения переменной цикла для трёх вариантов range.","checks":["n=0 и n=1","Правая граница range не входит","Отступы внутри и вне цикла"]},{"title":"Сумма и счётчик","learn":["аккумулятор","начальное значение","число подходящих элементов"],"task":"Получи n оценок и вычисли сумму и количество оценок не ниже заданного порога.","checks":["Ни одной подходящей оценки","Все подходят","Счётчик не равен сумме"]},{"title":"Фильтрация и экстремумы","learn":["условие внутри for","min/max по потоку","первое значение"],"task":"Найди наибольшую допустимую оценку среди n вводов. Отдельно опиши ситуацию, когда допустимых оценок нет.","checks":["Отрицательные и слишком большие значения","Первое значение — максимум","Нельзя путать отсутствие данных с нулём"]},{"title":"Расчёт по сменам","learn":["несколько накопителей","среднее при ненулевом количестве","трассировка"],"task":"Рассчитай итоги смен. Перед делением проверь, есть ли данные; составь таблицу состояния после каждой итерации.","checks":["n=0","Граница нормы","Накопители не сбрасываются внутри цикла"]},{"title":"Экзамен по for","learn":["новая последовательность","регрессия условий","объяснение"],"task":"Без подсказок обработай n показателей по отдельному условию преподавателя и защити результат.","checks":["Тесты написаны до запуска","Подсчёт вручную на малом примере","Умеешь изменить порог"]}],"exam":"По n сменам определить количество допустимых оценок, среднее допустимых и число оценок выше порога. При отсутствии допустимых — отдельный результат.","debug":"Найди цикл, в котором сумма инициализируется заново на каждой итерации. Покажи ожидаемую и фактическую таблицу состояний.","questions":["Где инициализировать сумму?","Что делает range(1, n+1)?","Почему нельзя делить на количество до проверки нуля?"],"theory":"for последовательно получает значения из последовательности. range задаёт целые значения без правой границы. Счётчик считает события, аккумулятор накапливает величину. Их начальные значения задаются до цикла, иначе накопленное будет потеряно."},
 {"n":3,"phase":1,"title":"Цикл while, завершение и цифры","goal":"Выбирать условие остановки и проверять, что цикл действительно к нему приближается.","artifact":"Решения на ввод до маркера, обработку цифр и поиск ошибок в циклах.","project":"Учебный ввод показателей до команды завершения; сводка по корректным данным.","days":[{"title":"Условие повторения","learn":["while","изменение состояния","нулевое число итераций"],"task":"Сравни for и while на задаче повторного ввода. Вручную проследи три итерации до написания кода.","checks":["Условие сразу ложно","Состояние меняется","Конечный результат вне цикла"]},{"title":"Ввод до маркера","learn":["sentinel","маркер не является данными","пустая последовательность"],"task":"Принимай целые показатели до маркера -1. Посчитай сумму и количество; сам маркер не учитывай.","checks":["Маркер первым","Один показатель","Повторный ввод обновляет значение"]},{"title":"Работа с цифрами","learn":["// и %","остаток","уменьшение числа"],"task":"Вычисли сумму цифр неотрицательного числа без строк. Объясни отдельный случай нуля.","checks":["0","Однозначное число","Число с нулями внутри"]},{"title":"break и continue","learn":["явное завершение","пропуск итерации","вложенность"],"task":"Обработай ввод с пропуском недопустимых значений. Опиши, когда continue может помешать обновлению состояния.","checks":["Серия неверных вводов","Выход после первого ввода","Цикл не зависает"]},{"title":"Проверка циклов","learn":["for или while","смешанная задача","поиск зависания"],"task":"Реши задачу на последовательность неизвестной длины и задачу на цифры без готового шаблона.","checks":["Три сценария завершения","Возврат к условиям","Пояснение выбора цикла"]}],"exam":"Поток результатов заканчивается маркером. Найти число допустимых результатов, лучший результат и длину самой длинной серии подходящих значений.","debug":"В цикле с continue счётчик не увеличивается для части вводов. Объясни, когда это приводит к бесконечному выполнению.","questions":["Как доказать завершение while?","Чем маркер отличается от результата?","Что происходит с последней цифрой при // 10?"],"theory":"while проверяет условие перед каждой итерацией. Для завершения нужно изменение состояния либо явный выход. При вводе до маркера важно отдельно определить, является ли маркер данными. Операции % и // позволяют последовательно выделять и удалять цифры числа."},
 {"n":4,"phase":1,"title":"Строки: обход, срезы и обработка","goal":"Работать с текстом без смешения строки, её длины и отдельных символов.","artifact":"Набор функций/скриптов обработки учебных логинов, сообщений и названий.","project":"Подготовка учебных операторских логинов: пробелы, регистр, пустой ввод и разрешённые символы.","days":[{"title":"Индексы и срезы","learn":["индекс","отрицательный индекс","срез"],"task":"Получай части строки по требованиям. Для коротких строк сначала определи допустимое поведение.","checks":["Пустая строка","Один символ","Разница индекса и среза"]},{"title":"Обход строки","learn":["for по символам","подсчёт","проверка принадлежности"],"task":"Посчитай выбранные символы в сообщении и число слов по явно заданному разделителю.","checks":["Нет совпадений","Повторяющиеся разделители","Пробелы в начале и конце"]},{"title":"Методы строк","learn":["strip","lower/upper","find/replace","форматирование строк и f-строки"],"task":"Нормализуй учебный логин по описанным правилам. Исходное значение сохрани отдельно для сравнения.","checks":["Смешанный регистр","Пустота после strip","Не менять значимые внутренние символы"]},{"title":"Разбор текста","learn":["split/join","составной ввод","проверка формата"],"task":"Разбери строку с именем и показателями, если формат разрешён в текущем уроке. При неверном формате выводи понятный результат.","checks":["Недостающее поле","Лишний разделитель","Разделитель внутри текста"]},{"title":"Экзамен по строкам","learn":["проверка формата","трассировка","защита"],"task":"Напиши проверку учебного идентификатора и объясни, какие входы допустимы.","checks":["Условия формата выписаны","Минимальная и максимальная длина","Обратный порядок проверок"]}],"exam":"Составить проверку идентификатора оператора по заданным правилам длины и состава символов; вернуть первое понятное нарушение либо успешный результат.","debug":"Найди код, где len(text) используется как сама строка, или результат строкового метода не сохраняется. Объясни ошибку типами значений.","questions":["Почему строка неизменяема?","Чем find отличается от проверки in?","Какие символы считает len?"],"theory":"Строка — неизменяемая последовательность символов. Индекс возвращает один символ, срез — часть строки. Методы возвращают результат, а не изменяют исходную строку. Правила нормализации и проверки формата должны следовать требованиям, чтобы не уничтожить значимые символы."},
@@ -912,6 +941,10 @@ const WORLDS=[
   {realm:'Пик Junior',boss:'Финальный собеседующий'}];
 const RANKS=['Путник','Знаток основ','Мастер инструментов','Веб-следопыт','Хранитель данных','Кузнец API','Строитель Pulse','Инженер эксплуатации','Чтец чужого кода','Junior Backend'];
 const XP={lesson:100,exam:150,ind:10,review:15,boss:200,partial:80,fail:30,world:500,quiz:30,task:30,taskHint:20,taskH3:10};
+/* auto-checked work: [без подсказок, H1–H2, H3+] by task id — t01… required, tb1… extra, tp project, t1… earlier material */
+const TASK_XP={core:[20,15,10],extra:[10,5,5],project:[30,20,10],old:[XP.task,XP.taskHint,XP.taskH3]};
+const taskKind=k=>/tp$/.test(k)?'project':/tb\d$/.test(k)?'extra':/t0\d$/.test(k)?'core':'old';
+const taskXp=(k,t)=>TASK_XP[taskKind(k)][t.hint==='H0'?0:t.hint==='H3'||t.hint==='H4'?2:1];
 const VIEWS=[['today','Сегодня','tent'],['map','Карта','map'],['log','Журнал','journal'],['projects','Проекты','cube'],['rules','Правила','dice'],['library','Материалы','book']];
 const LEGACY={overview:'today',plan:'map',progress:'log',method:'rules',resources:'library'};
 
@@ -936,8 +969,8 @@ function validate(x){
   if(validObj(x.gates))for(let p=1;p<=9;p++){d.gates[p]={};for(let i=0;i<4;i++)d.gates[p][i]=x.gates[p]?.[i]===true;}
   if(validObj(x.passed))for(let p=1;p<=9;p++)d.passed[p]=!!x.passed[p];
   const pct=v=>Number.isFinite(Number(v))?Math.max(0,Math.min(100,Math.round(Number(v)))):0,cnt=v=>Math.max(0,Math.min(9999,parseInt(v)||0));
-  if(validObj(x.quiz))for(const[k,v]of Object.entries(x.quiz)){if(!/^w([1-9]|[1-3][0-9]|4[0-4])d[1-5]$/.test(k)||!validObj(v))continue;d.quiz[k]={first:pct(v.first),best:pct(v.best),last:pct(v.last),attempts:cnt(v.attempts),date:dateValid(v.date)?v.date:''}}
-  if(validObj(x.tasks))for(const[k,v]of Object.entries(x.tasks)){if(!/^w([1-9]|[1-3][0-9]|4[0-4])d[1-5]t[1-9]$/.test(k)||!validObj(v))continue;d.tasks[k]={passed:v.passed===true,attempts:cnt(v.attempts),hint:/^H[0-4]$/.test(v.hint)?v.hint:'H0',code:text(v.code).slice(0,5000),date:dateValid(v.date)?v.date:''}}
+  if(validObj(x.quiz))for(const[k,v]of Object.entries(x.quiz)){if(!/^w([1-9]|[1-3][0-9]|4[0-4])d[1-5]$/.test(k)||!validObj(v))continue;d.quiz[k]={first:pct(v.first),best:pct(v.best),last:pct(v.last),attempts:cnt(v.attempts),date:dateValid(v.date)?v.date:'',ver:text(v.ver).slice(0,40)}}
+  if(validObj(x.tasks))for(const[k,v]of Object.entries(x.tasks)){if(!/^w([1-9]|[1-3][0-9]|4[0-4])d[1-5]t([1-9]|0[1-9]|b[1-9]|p)$/.test(k)||!validObj(v))continue;d.tasks[k]={passed:v.passed===true,attempts:cnt(v.attempts),hint:/^H[0-4]$/.test(v.hint)?v.hint:'H0',code:text(v.code).slice(0,5000),date:dateValid(v.date)?v.date:''}}
   if(validObj(x.reviews))for(const[k,v]of Object.entries(x.reviews)){if(!/^w([1-9]|[1-3][0-9]|4[0-4])d[1-5]@\d{4}-\d{2}-\d{2}\+(1|3|7|14)$/.test(k)||!validObj(v)||!dateValid(v.date))continue;d.reviews[k]={date:v.date,outcome:v.outcome==='passed'?'passed':'repeat',note:text(v.note),attempts:Array.isArray(v.attempts)?v.attempts.filter(a=>validObj(a)&&dateValid(a.date)).map(a=>({date:a.date,outcome:a.outcome==='passed'?'passed':'repeat',note:text(a.note)})):[]};}
   d.pauses=Array.isArray(x.pauses)?x.pauses.filter(p=>validObj(p)&&Number.isInteger(p.fromWeek)&&p.fromWeek>=1&&p.fromWeek<=44&&Number.isInteger(p.weeks)&&p.weeks>=1&&p.weeks<=52).slice(0,30).map(p=>({fromWeek:p.fromWeek,weeks:p.weeks,reason:text(p.reason)})):[];return d;
 }
@@ -996,7 +1029,7 @@ function xpParts(){
   let weeks=0;for(const w of W){const t=scoreTotal(state.scores[w.n]);if(t!==null)weeks+=t>=80?XP.boss:t>=60?XP.partial:XP.fail}
   const worlds=PH.filter(p=>state.passed[p.id]).length*XP.world;
   let practice=Object.values(state.quiz).filter(q=>q.best>=80).length*XP.quiz;
-  for(const t of Object.values(state.tasks))if(t.passed)practice+=t.hint==='H0'?XP.task:t.hint==='H3'||t.hint==='H4'?XP.taskH3:XP.taskHint;
+  for(const[k,t]of Object.entries(state.tasks))if(t.passed)practice+=taskXp(k,t);
   return{lessons,ind,reviews,weeks,worlds,practice,total:lessons+ind+reviews+weeks+worlds+practice};
 }
 const levelFloor=L=>300*(L-1)+50*(L-1)*(L-2);
@@ -1036,7 +1069,7 @@ function achievements(){
     ['half','Экватор','110 выполненных занятий','flag',done.length,110],
     ['all','Все 220','Выполнить все 220 занятий','trophy',done.length,220],
     ['clean10','Чистый код','Решить 10 задач с автопроверкой без подсказок','shield',Object.values(state.tasks).filter(t=>t.passed&&t.hint==='H0').length,10],
-    ['quiz10','Отличник','10 тестов с первой попытки на 80% и выше','target',Object.values(state.quiz).filter(q=>q.first>=80).length,10],
+    ['quiz5','Отличник','5 тестов с первой попытки на 80% и выше','target',Object.values(state.quiz).filter(q=>q.first>=80).length,5],
     ['junior','Junior Backend','Пройти испытание финального мира','w9',state.passed[9]?1:0,1]];
   return list.map(([id,name,desc,ic,v,goal])=>({id,name,desc,icon:ic,value:v,goal,got:v>=goal,pct:Math.min(1,v/goal)}));
 }
@@ -1090,7 +1123,7 @@ function viewToday(){
       <h1 class="quest-title">${esc(d.title)}</h1>
       <div class="chips">${d.learn.map(x=>`<span class="chip code">${esc(x)}</span>`).join('')}</div>
       <p class="quest-task">${esc(d.task)}</p>
-      <div class="quest-meta"><span>${icon('cal')} ${fmtDay(scheduled(w.n,i))}</span><span>${icon('clock')} ${i===4?'экзамен и защита':'4 часа по расписанию'}</span><span>${icon('star')} +${dayXp(i)} XP</span>${hasContent(w.n)?`<span>${icon('target')} конспект, тест и задачи с автопроверкой</span>`:''}</div>`;
+      <div class="quest-meta"><span>${icon('cal')} ${fmtDay(scheduled(w.n,i))}</span><span>${icon('clock')} ${i===4?'экзамен и защита':'от 4 часов'}</span><span>${icon('star')} +${dayXp(i)} XP</span>${hasContent(w.n)?`<span>${icon('target')} конспект, тест и задачи с автопроверкой</span>`:''}</div>`;
     cta=`<button class="btn btn-gold btn-big" data-day="${w.n}:${i}">${icon('play')} ${state.days[dkey(w.n,i)]?'Продолжить квест':'Начать квест'}</button><button class="btn" data-week="${w.n}">Вся неделя ${w.n}</button>`;
   }else if(score===null){
     main=`<span class="eyebrow">${icon('swords')} Босс недели</span><h1 class="quest-title">Пять занятий записаны. Пора на проверку недели</h1><p class="quest-task">${esc(w.exam)}</p><div class="quest-meta"><span>${icon('star')} до +${XP.boss} XP за 80+ баллов</span></div>`;
@@ -1154,7 +1187,7 @@ function viewMap(){
   const lm=listMode();
   return`<header class="view-head"><span class="eyebrow">${icon('map')} 44 недели · 220 занятий · 9 миров</span><h1>Карта маршрута</h1>
     <p class="lead">От основ Python до собственного backend. Сначала понимание и самостоятельные задачи, затем HTTP, SQL, FastAPI и законченный Pulse Lite.</p>
-    <div class="chips"><span class="chip">${icon('cal')} ${fmt(state.start)} — ${fmt(scheduled(44,6))}</span><span class="chip">${icon('clock')} 5 дней × 4 часа</span><span class="chip">880 ч в расписании, с перерывами</span><span class="chip">${icon('swords')} 44 босса недели и 9 испытаний</span></div></header>
+    <div class="chips"><span class="chip">${icon('cal')} ${fmt(state.start)} — ${fmt(scheduled(44,6))}</span><span class="chip">${icon('clock')} 5 дней × от 4 часов</span><span class="chip">880 ч минимум, с перерывами</span><span class="chip">${icon('swords')} 44 босса недели и 9 испытаний</span></div></header>
   <div class="map-tools">
     <label class="search"><span class="sr">Поиск по темам и заданиям</span>${icon('search')}<input type="search" id="search" placeholder="Найти тему: транзакции, строки, роли…" value="${esc(search)}" autocomplete="off"></label>
     <select class="select" id="phaseFilter" aria-label="Мир"><option value="all">Все миры</option>${PH.map(p=>`<option value="${p.id}" ${String(p.id)===phaseFilter?'selected':''}>${p.id}. ${esc(realm(p.id))} · ${esc(p.title)}</option>`).join('')}</select>
@@ -1251,16 +1284,19 @@ function viewProjects(){
 
 /* ---------- view: rules ---------- */
 const BLOCK_COLORS={recall:'--w4',theory:'--w3',brk:'--line-2',practice:'--w1',debug:'--w7',project:'--w6',git:'--w2',heavy:'--w5'};
-function scheduleBlocks(heavy=false,exam=false){return heavy?[[15,'Активное повторение','recall'],[20,'Одна небольшая знакомая тема','theory'],[40,'Одна самостоятельная задача','practice'],[15,'Разбор и запись ошибок','debug']]:[[20,'Active recall и назначенные повторения','recall'],[40,exam?'Короткий тест и объяснение понятия':'Новая тема: короткая теория и примеры','theory'],[10,'Перерыв','brk'],[70,exam?'Самостоятельная задача без ИИ':'Практика от простой к смешанной','practice'],[10,'Перерыв','brk'],[30,exam?'Поиск ошибки и проверка решения':'Тесты, трассировка и отладка','debug'],[45,exam?'Защита проекта, тестов и Git':'Проектная задача или разбор одного сценария','project'],[15,'Git, журнал, вывод и повторения','git']]}
-function scheduleHtml(heavy=false,exam=false){const b=scheduleBlocks(heavy,exam);return`<div class="timeline" role="img" aria-label="Расписание: ${b.map(([m,t])=>m+' мин — '+t).join('; ')}">${b.map(([m,t,k])=>`<span style="flex:${m};background:var(${BLOCK_COLORS[k]});${k==='brk'?'color:var(--muted)':''}" title="${m} мин · ${esc(t)}">${m>=20?m:''}</span>`).join('')}</div><div class="tl-legend">${b.map(([m,t,k])=>`<div><i style="background:var(${BLOCK_COLORS[k]})"></i><span class="m">${m} мин</span><span>${t}</span></div>`).join('')}</div>`}
+/* mode: false — the 4-hour minimum day, 'more' — continuing after it (+2 h), true/'heavy' — a 90-minute fallback */
+function scheduleBlocks(mode=false,exam=false){if(mode==='more')return[[45,'Задачи «Дополнительно» или разбор обязательных, если они не вышли','practice'],[15,'Перерыв','brk'],[45,'Новый вариант проекта без подсказок','project'],[15,'Разбор результата и журнал','git']];return mode?[[15,'Активное повторение','recall'],[20,'Одна небольшая знакомая тема','theory'],[40,'Одна самостоятельная задача','practice'],[15,'Разбор и запись ошибок','debug']]:[[20,'Active recall и назначенные повторения','recall'],[40,exam?'Короткий тест и объяснение понятия':'Новая тема: короткая теория и примеры','theory'],[10,'Перерыв','brk'],[70,exam?'Самостоятельная задача без ИИ':'Практика от простой к смешанной','practice'],[10,'Перерыв','brk'],[30,exam?'Поиск ошибки и проверка решения':'Тесты, трассировка и отладка','debug'],[45,exam?'Защита проекта, тестов и Git':'Проектная задача или разбор одного сценария','project'],[15,'Git, журнал, вывод и повторения','git']]}
+function scheduleHtml(mode=false,exam=false){const b=scheduleBlocks(mode,exam);return`<div class="timeline" role="img" aria-label="Расписание: ${b.map(([m,t])=>m+' мин — '+t).join('; ')}">${b.map(([m,t,k])=>`<span style="flex:${m};background:var(${BLOCK_COLORS[k]});${k==='brk'?'color:var(--muted)':''}" title="${m} мин · ${esc(t)}">${m>=20?m:''}</span>`).join('')}</div><div class="tl-legend">${b.map(([m,t,k])=>`<div><i style="background:var(${BLOCK_COLORS[k]})"></i><span class="m">${m} мин</span><span>${t}</span></div>`).join('')}</div>`}
 const HINTS=[['H0','Без помощи'],['H1','Наводящий вопрос'],['H2','Конкретная подсказка без кода'],['H3','Псевдокод или небольшой фрагмент'],['H4','Подробное объяснение решения']];
 const INDEP=[['0','Решение скопировано или не понято'],['1','С готовыми фрагментами'],['2','С несколькими подсказками'],['3','Самостоятельно'],['4','Самостоятельно, с ошибочными случаями и сравнением альтернатив']];
 const LADDER=['--ok','--w2','--w5','--w7','--bad'];
+const MORE_NOTE='<p class="small muted">После четырёх часов можно продолжать: +1 час — дополнительные задачи и перерыв (5 ч), +2 часа — ещё новый вариант проекта и разбор (6 ч). Дальше — по самочувствию, с перерывом 10–15 минут каждые 45–50 минут.</p>';
 const HELP_TEMPLATE='Тема / задача:\nКак я понял условие:\nВход → выход:\nМой алгоритм:\nЧто попробовал и какой код написал:\nОжидал / получил:\nМои тесты и гипотеза:\nГде застрял:\nНужна подсказка уровня H1.';
 function viewRules(){
   return`<header class="view-head"><span class="eyebrow">${icon('dice')} Режим · помощь · оценка</span><h1>Правила игры</h1><p class="lead">Календарь задаёт ориентир. Дальше переводят самостоятельное решение, объяснение и подтверждённое повторение.</p></header>
   <div class="grid-2">
-    <section class="panel stack"><h2>Обычное занятие · 240 минут</h2>${scheduleHtml()}<p class="formhint">В расписании есть 20 минут перерывов. За 44 недели это 880 часов выделенного времени; фактическую работу записывай без перерывов.</p></section>
+    <section class="panel stack"><h2>Обычное занятие · минимум 4 часа</h2>${scheduleHtml()}<p class="formhint">Это минимум учебного дня, в нём 20 минут перерывов. За 44 недели это 880 часов; фактическую работу записывай без перерывов.</p></section>
+    <section class="panel stack"><h2>Продолжение · 5–6 часов и дольше</h2>${scheduleHtml('more')}<p class="small">Если есть силы, после минимума продолжай: <b>+1 час</b> — задачи «Дополнительно» и перерыв, <b>+2 часа</b> — новый вариант проекта без подсказок и разбор результата. Дальше — по самочувствию: повторение по памяти или задачи Stepik, перерыв 10–15 минут каждые 45–50 минут.</p><div class="note">Если обязательные задачи не получаются, дополнительное время уходит на их разбор. Лишние часы не отмечают будущие темы и не сокращают план автоматически: переход — по результатам проверки.</div></section>
     <section class="panel stack"><h2>Тяжёлый день · 90 минут</h2>${scheduleHtml(true)}<div class="note">Сложную новую тему не добавляем. Если не всё выполнено, сохраняем фактический результат и продолжаем позже. Пропуск не компенсируется двойной нагрузкой.</div>
       <h3>Пять дней недели</h3><ol class="steps"><li>Новая тема, базовые примеры и понимание.</li><li>Продолжение, средние задачи и ошибки.</li><li>Смешанная практика, повторение, проект.</li><li>Самостоятельная реализация и проверки.</li><li>Экзамен, защита, Git и план следующей недели.</li></ol></section>
     <section class="panel stack"><h2>Подсказки H0–H4</h2><div class="ladder">${HINTS.map(([a,b],k)=>`<div style="--lc:var(${LADDER[k]})"><b>${a}</b><span>${b}</span></div>`).join('')}</div><p class="small">После H3/H4: объяснить → закрыть пример → написать заново → решить похожую задачу → назвать свою ошибку. Копирование без понимания — самостоятельность 0.</p></section>
@@ -1273,7 +1309,7 @@ function viewRules(){
       <div class="note">Повторения назначаются от фактической даты выполненного занятия: через 1, 3, 7 и 14 дней.</div></section>
   </div>
   <section class="panel stack"><div class="section-head"><h2>Как начисляется опыт</h2><span class="badge gold">${icon('star')} только из записей журнала</span></div>
-    <div class="grid-2"><table class="xp-table"><tbody><tr><td>Занятие с доказательствами (дни 1–4)</td><td>+${XP.lesson} XP</td></tr><tr><td>Экзаменационный день (день 5)</td><td>+${XP.exam} XP</td></tr><tr><td>Бонус за самостоятельность 0–4</td><td>+${XP.ind} XP за уровень</td></tr><tr><td>Успешное повторение +1/+3/+7/+14</td><td>+${XP.review} XP</td></tr><tr><td>Тест занятия на 80%+ (лучший результат)</td><td>+${XP.quiz} XP</td></tr><tr><td>Задача с автопроверкой: без подсказок / H1–H2 / H3</td><td>+${XP.task} / ${XP.taskHint} / ${XP.taskH3} XP</td></tr></tbody></table>
+    <div class="grid-2"><table class="xp-table"><tbody><tr><td>Занятие с доказательствами (дни 1–4)</td><td>+${XP.lesson} XP</td></tr><tr><td>Экзаменационный день (день 5)</td><td>+${XP.exam} XP</td></tr><tr><td>Бонус за самостоятельность 0–4</td><td>+${XP.ind} XP за уровень</td></tr><tr><td>Успешное повторение +1/+3/+7/+14</td><td>+${XP.review} XP</td></tr><tr><td>Тест занятия на 80%+ (лучший результат)</td><td>+${XP.quiz} XP</td></tr><tr><td>Обязательная задача: без подсказок / H1–H2 / H3</td><td>+${TASK_XP.core.join(' / ')} XP</td></tr><tr><td>Дополнительная задача: без подсказок / с подсказками</td><td>+${TASK_XP.extra[0]} / ${TASK_XP.extra[1]} XP</td></tr><tr><td>Проект дня по тестам: без подсказок / H1–H2 / H3</td><td>+${TASK_XP.project.join(' / ')} XP</td></tr></tbody></table>
     <table class="xp-table"><tbody><tr><td>Проверка недели 80–100</td><td>+${XP.boss} XP</td></tr><tr><td>Проверка недели 60–79</td><td>+${XP.partial} XP</td></tr><tr><td>Проверка недели 0–59 (честная попытка)</td><td>+${XP.fail} XP</td></tr><tr><td>Испытание мира пройдено</td><td>+${XP.world} XP и новое звание</td></tr></tbody></table></div>
     <p class="small muted">Уровень растёт от опыта, звание — только за пройденные испытания миров. Если запись меняется или снимается отметка, опыт пересчитывается. Серия считает учебные дни подряд: выходные и паузы её не прерывают.</p></section>
   <section class="panel stack"><h2>Как просить помощь</h2><p class="small">Передай условие, своё понимание, вход, нужный результат, алгоритм, попытку кода, ошибку и точное место затруднения. Наставник сначала даёт следующий уровень подсказки, не переписывает функцию целиком.</p><div class="command" id="helpTemplate">${esc(HELP_TEMPLATE)}</div><div><button class="btn btn-sm" data-copy="helpTemplate">${icon('copy')} Скопировать шаблон</button></div></section>
@@ -1297,7 +1333,7 @@ function openWeek(n){
   <div class="sheet-head"><div class="t"><span class="eyebrow">Неделя ${pad2(n)} · мир ${p} · ${esc(realm(p))}</span><h2 id="weekTitle">${esc(w.title)}</h2><div class="row small muted">${icon('cal')} ${period(w)} · ${cc}/5 занятий ${scoreBadge(state.scores[n])}</div></div>${closeBtn('weekDialog')}</div>
   <div class="sheet-body" style="${wc(p)}"><p class="lead" style="font-size:17px">${esc(w.goal)}</p>
     <div class="two"><div><b>Что показать</b>${esc(w.artifact)}</div><div><b>Практика для проекта</b>${esc(w.project)}</div></div>
-    <div class="block"><h3>${icon('list')} Квесты недели</h3><div class="daylist">${w.days.map((d,i)=>{const l=state.days[dkey(n,i)],done=l?.completed;return`<button class="dayrow ${done?'done':''} ${i===4?'boss-day':''}" data-day="${n}:${i}"><span class="dn"><span>${done?icon('check'):i===4?icon('swords'):i+1}</span></span><span style="min-width:0"><b>${esc(d.title)}</b><small>${fmtDay(scheduled(n,i))} · ${i===4?'экзамен и защита':'4 часа по расписанию'}${l?.minutes?' · записано '+esc(l.minutes)+' мин':''}${l&&!done?' · в работе':''}</small></span><span class="xp">${done?'✓ ':''}+${dayXp(i)} XP</span></button>`}).join('')}</div></div>
+    <div class="block"><h3>${icon('list')} Квесты недели</h3><div class="daylist">${w.days.map((d,i)=>{const l=state.days[dkey(n,i)],done=l?.completed;return`<button class="dayrow ${done?'done':''} ${i===4?'boss-day':''}" data-day="${n}:${i}"><span class="dn"><span>${done?icon('check'):i===4?icon('swords'):i+1}</span></span><span style="min-width:0"><b>${esc(d.title)}</b><small>${fmtDay(scheduled(n,i))} · ${i===4?'экзамен и защита':'от 4 часов'}${l?.minutes?' · записано '+esc(l.minutes)+' мин':''}${l&&!done?' · в работе':''}</small></span><span class="xp">${done?'✓ ':''}+${dayXp(i)} XP</span></button>`}).join('')}</div></div>
     <div class="boss"><h3>${icon('swords')} Босс недели · проверка</h3><span class="eyebrow">Пятый день · H0 до завершения попытки</span>
       <div><strong>Самостоятельная задача</strong><p>${esc(w.exam)}</p></div><div><strong>Поиск ошибки</strong><p>${esc(w.debug)}</p></div>
       <div><strong>Объясни своими словами</strong><ol>${w.questions.map(q=>`<li>${esc(q)}</li>`).join('')}</ol></div>
@@ -1312,18 +1348,19 @@ function openDay(n,i,step=0){
   const steps=STEPS(n,i);if(typeof step==='string')step=Math.max(0,steps.findIndex(x=>x[0]===step));
   lesson={n,i,step};lessonContent=null;
   const panes={
-    warm:`<div class="note"><b>Зачем:</b> ${esc(w.goal)}<br><b>Результат недели:</b> ${esc(w.artifact)}</div>
-      <div class="block"><h3>${icon('recall')} Повторение перед началом</h3><ul class="checks">${w.questions.map(q=>`<li>${icon('bulb')}<span>${esc(q)}</span></li>`).join('')}</ul><p class="small muted">Сначала ответ по памяти. Если тема новая — запиши предположение и вернись к вопросу после практики.</p></div>`,
-    theory:`${hasContent(n)?'<div id="lessonNotes" class="stack"><p class="small muted">Загружаю конспект…</p></div>':''}<div class="block"><h3>${icon('bulb')} Тема и опорные понятия</h3><div class="chips">${d.learn.map(x=>`<span class="chip code">${esc(x)}</span>`).join('')}</div><p class="small">Найди соответствующую тему в текущем курсе или документации этапа. Кратко объясни идею, выпиши один пример и закрой его перед собственной попыткой. Не открывай несколько больших курсов.</p></div>
+    warm:`<div id="warmBox"><div class="note"><b>Зачем:</b> ${esc(w.goal)}<br><b>Результат недели:</b> ${esc(w.artifact)}</div>
+      <div class="block"><h3>${icon('recall')} Повторение перед началом</h3><ul class="checks">${w.questions.map(q=>`<li>${icon('bulb')}<span>${esc(q)}</span></li>`).join('')}</ul><p class="small muted">Сначала ответ по памяти. Если тема новая — запиши предположение и вернись к вопросу после практики.</p></div></div>
+      ${hasContent(n)?`<div class="block"><label for="warmNotes">Твои ответы или предположения</label><textarea id="warmNotes" data-recall="${id}" rows="4" placeholder="Сначала по памяти. Если ответа нет — запиши вопрос и вернись к нему после практики.">${esc(ui.recall?.[id]||'')}</textarea><p class="xs muted">Хранится в этом браузере, в журнал не попадает.</p></div>`:''}`,
+    theory:`${hasContent(n)?'<div id="lessonNotes" class="stack"><p class="small muted">Загружаю конспект…</p></div>':''}${hasContent(n)?`<details class="more"><summary>${icon('down')} Опора из плана недели</summary><div class="stack">`:''}<div class="block"><h3>${icon('bulb')} Тема и опорные понятия</h3><div class="chips">${d.learn.map(x=>`<span class="chip code">${esc(x)}</span>`).join('')}</div><p class="small">Найди соответствующую тему в текущем курсе или документации этапа. Кратко объясни идею, выпиши один пример и закрой его перед собственной попыткой. Не открывай несколько больших курсов.</p></div>
       <div class="block"><h3>${icon('book')} Короткая опора</h3><p class="prose">${esc(w.theory)}</p></div>
-      <div class="block"><h3>${icon('out')} Материалы</h3><div class="chips">${p.resources.map(rid=>RES.find(r=>r.id===rid)).map(r=>`<a class="chip" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(r.name)} ${icon('out')}</a>`).join('')}</div></div>`,
+      <div class="block"><h3>${icon('out')} Материалы</h3><div class="chips">${p.resources.map(rid=>RES.find(r=>r.id===rid)).map(r=>`<a class="chip" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(r.name)} ${icon('out')}</a>`).join('')}</div></div>${hasContent(n)?'</div></details>':''}`,
     quiz:`<div id="lessonQuiz"><p class="small muted">Загружаю тест…</p></div>`,
-    practice:`${hasContent(n)?`<div class="block"><h3>${icon('code')} Задачи с автопроверкой</h3><div id="lessonTasks" class="stack"><p class="small muted">Загружаю задачи…</p></div></div>`:''}<div class="block"><h3>${icon('code')} ${hasContent(n)?'Задача из плана — в своём редакторе':'Самостоятельная практика'}</h3><p class="task">${esc(d.task)}</p><ol class="steps"><li>Перескажи условие; укажи вход и выход.</li><li>Приведи минимум два обычных примера и граничные/ошибочные случаи.</li><li>Напиши алгоритм словами, затем первую попытку кода.</li><li>Проверь ожидание и факт. При ошибке сформулируй гипотезу.</li></ol></div>
+    practice:`${hasContent(n)?`<div class="block"><h3>${icon('code')} Задачи с автопроверкой</h3><div id="lessonTasks" class="stack"><p class="small muted">Загружаю задачи…</p></div></div>`:`<div class="block"><h3>${icon('code')} Самостоятельная практика</h3><p class="task">${esc(d.task)}</p><ol class="steps"><li>Перескажи условие; укажи вход и выход.</li><li>Приведи минимум два обычных примера и граничные/ошибочные случаи.</li><li>Напиши алгоритм словами, затем первую попытку кода.</li><li>Проверь ожидание и факт. При ошибке сформулируй гипотезу.</li></ol></div>`}
       <div class="block"><h3>${icon('list')} Что проверить</h3><ul class="checks">${d.checks.map(x=>`<li>${icon('check')}<span>${esc(x)}</span></li>`).join('')}</ul></div>
       <div class="block"><h3>${icon('target')} Проверка понимания</h3><p class="small">Объясни решение без чтения кода, назови типы основных значений, покажи один неверный вход и измени одно условие задачи. Если это не получается, тему ещё закрепляем.</p></div>`,
-    project:`<div class="block"><h3>${icon('hammer')} Проектные 45 минут</h3><p>${esc(w.project)}</p><p class="small muted">${['Сегодня зафиксируй поведение, входы, выходы и ограничения.','Сегодня составь план и разбери один маленький фрагмент, соответствующий теме.','Сегодня проследи данные и проверь смешанный сценарий; неизвестные части пометь явно.','Сегодня закончи один небольшой шаг и проверь ошибки.','Сегодня защити результат, тесты, diff и следующий шаг.'][i]}</p></div>${scheduleDetails(i)}`,
+    project:`${hasContent(n)?'<div id="lessonProject" class="stack"><p class="small muted">Загружаю проект…</p></div>':`<div class="block"><h3>${icon('hammer')} Проектные 45 минут</h3><p>${esc(w.project)}</p><p class="small muted">${['Сегодня зафиксируй поведение, входы, выходы и ограничения.','Сегодня составь план и разбери один маленький фрагмент, соответствующий теме.','Сегодня проследи данные и проверь смешанный сценарий; неизвестные части пометь явно.','Сегодня закончи один небольшой шаг и проверь ошибки.','Сегодня защити результат, тесты, diff и следующий шаг.'][i]}</p></div>`}${scheduleDetails(i)}`,
     boss:`<div class="boss"><h3>${icon('swords')} Экзамен без подсказок до попытки</h3><p>${esc(w.exam)}</p><div><strong>Поиск ошибки</strong><p>${esc(w.debug)}</p></div></div>
-      <div class="block"><h3>${icon('hammer')} Проектные 45 минут</h3><p>${esc(w.project)}</p><p class="small muted">Сегодня защити результат, тесты, diff и следующий шаг.</p></div>${scheduleDetails(i)}`,
+      ${hasContent(n)?'<div id="lessonProject" class="stack"><p class="small muted">Загружаю проект…</p></div>':`<div class="block"><h3>${icon('hammer')} Проектные 45 минут</h3><p>${esc(w.project)}</p><p class="small muted">Сегодня защити результат, тесты, diff и следующий шаг.</p></div>`}${scheduleDetails(i)}`,
     log:`<div id="siteEvidence">${evidenceHtml(n,i)}</div><p class="small muted">Запиши результат и помощь честно. Занятие можно сохранить в работе. Для отметки «выполнено» нужны дата, время, результат, код/файл и проверенные случаи.</p>
       ${draft?'<div class="note gold">Восстановлены несохранённые изменения из этого браузера. Сохрани запись или закрой без сохранения.</div>':''}
       <form id="dayForm" data-id="${id}" autocomplete="off"><div class="formgrid">
@@ -1350,7 +1387,7 @@ function openDay(n,i,step=0){
   setStep(step);show('dayDialog');
   if(hasContent(n))fillLesson(n,i);
 }
-function scheduleDetails(i){return`<details class="more"><summary>${icon('down')} Показать расписание занятия</summary><div><div class="tabs-mini"><button class="btn btn-sm" aria-pressed="true" data-session="normal">Обычное · 240 мин</button><button class="btn btn-sm" aria-pressed="false" data-session="heavy">Тяжёлый день · 90 мин</button></div><div id="sessionSchedule">${scheduleHtml(false,i===4)}</div></div></details>`}
+function scheduleDetails(i){return`<details class="more"><summary>${icon('down')} Показать расписание занятия</summary><div><div class="tabs-mini"><button class="btn btn-sm" aria-pressed="true" data-session="normal">Минимум · 4 ч</button><button class="btn btn-sm" aria-pressed="false" data-session="more">Продолжение · до 6 ч</button><button class="btn btn-sm" aria-pressed="false" data-session="heavy">Тяжёлый день · 90 мин</button></div><div id="sessionSchedule">${scheduleHtml(false,i===4)}</div></div></details>`}
 function setStep(s){
   if(!lesson)return;const steps=STEPS(lesson.n,lesson.i);s=Math.max(0,Math.min(steps.length-1,s));lesson.step=s;
   $$('#dayDialog .step').forEach((b,k)=>{b.setAttribute('aria-selected',String(k===s));if(k<s)b.classList.add('seen')});
@@ -1481,22 +1518,22 @@ async function importData(raw){
   if(!await askConfirm({title:'Заменить записи?',text:'Импорт заменит текущие записи в этом браузере'+syncNote()+'. Продолжить?',ok:'Импортировать'}))return;
   state=imported;persist();$$('dialog[open]').forEach(d=>d.close());render();toast('Прогресс импортирован.');
 }
-function printPlan(){const el=$('#printDoc');el.innerHTML=`<h1>Python Backend · подробный roadmap</h1><p>${esc(ME)} · ${fmt(state.start)} — ${fmt(scheduled(44,6))}<br>44 учебные недели · 220 занятий · 5 × 4 часа. Даты — ориентир, переход — по результатам проверки.</p><h2>Как заниматься</h2><p>Самостоятельность: 0 — скопировано/не понято; 1 — готовые фрагменты; 2 — несколько подсказок; 3 — самостоятельно; 4 — самостоятельно с ошибочными случаями и альтернативами. Подсказки: H0–H4. После H3/H4 объяснить, закрыть пример, написать заново, решить похожее и назвать ошибку.</p><p>Повторения: +1, +3, +7, +14 дней от фактической даты. Экзамен: 80–100 зелёный; 60–79 адресное повторение; ниже 60 повтор темы. Важные темы подтверждаются в разные дни.</p>${PH.map(p=>`<section class="print-phase"><h2>${p.id}. ${esc(p.title)}</h2><p>${phasePeriod(p)}. ${esc(p.goal)}</p><p><b>Результат:</b> ${esc(p.artifact)}</p><ul>${p.gate.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>${W.filter(w=>w.phase===p.id).map(w=>`<article class="print-week"><h3>Неделя ${w.n}. ${esc(w.title)}</h3><p>${period(w)}</p><p>${esc(w.goal)}</p><p><b>Что показать:</b> ${esc(w.artifact)}</p><p><b>Проект:</b> ${esc(w.project)}</p>${w.days.map((d,i)=>`<section class="print-day"><h4>День ${i+1}. ${esc(d.title)} · ${fmt(scheduled(w.n,i))}</h4><p><b>Темы:</b> ${esc(d.learn.join('; '))}</p><p><b>Практика:</b> ${esc(d.task)}</p><p><b>Проверить:</b> ${esc(d.checks.join('; '))}</p><p><b>Журнал:</b> дата, минуты, первая попытка, код, проверки, ошибка, помощь, самостоятельность, commit и следующий шаг.</p></section>`).join('')}<h4>Экзамен недели</h4><p>${esc(w.exam)}</p><p><b>Поиск ошибки:</b> ${esc(w.debug)}</p><ul>${w.questions.map(q=>`<li>${esc(q)}</li>`).join('')}</ul></article>`).join('')}</section>`).join('')}<section class="print-phase"><h2>Материалы</h2>${RES.map(r=>`<p><b>${esc(r.name)}</b><br>${esc(r.url)}<br>${esc(r.role)}</p>`).join('')}</section>`;window.print()}
+function printPlan(){const el=$('#printDoc');el.innerHTML=`<h1>Python Backend · подробный roadmap</h1><p>${esc(ME)} · ${fmt(state.start)} — ${fmt(scheduled(44,6))}<br>44 учебные недели · 220 занятий · 5 × от 4 часов. Даты — ориентир, переход — по результатам проверки.</p><h2>Как заниматься</h2><p>Самостоятельность: 0 — скопировано/не понято; 1 — готовые фрагменты; 2 — несколько подсказок; 3 — самостоятельно; 4 — самостоятельно с ошибочными случаями и альтернативами. Подсказки: H0–H4. После H3/H4 объяснить, закрыть пример, написать заново, решить похожее и назвать ошибку.</p><p>Повторения: +1, +3, +7, +14 дней от фактической даты. Экзамен: 80–100 зелёный; 60–79 адресное повторение; ниже 60 повтор темы. Важные темы подтверждаются в разные дни.</p>${PH.map(p=>`<section class="print-phase"><h2>${p.id}. ${esc(p.title)}</h2><p>${phasePeriod(p)}. ${esc(p.goal)}</p><p><b>Результат:</b> ${esc(p.artifact)}</p><ul>${p.gate.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>${W.filter(w=>w.phase===p.id).map(w=>`<article class="print-week"><h3>Неделя ${w.n}. ${esc(w.title)}</h3><p>${period(w)}</p><p>${esc(w.goal)}</p><p><b>Что показать:</b> ${esc(w.artifact)}</p><p><b>Проект:</b> ${esc(w.project)}</p>${w.days.map((d,i)=>`<section class="print-day"><h4>День ${i+1}. ${esc(d.title)} · ${fmt(scheduled(w.n,i))}</h4><p><b>Темы:</b> ${esc(d.learn.join('; '))}</p><p><b>Практика:</b> ${esc(d.task)}</p><p><b>Проверить:</b> ${esc(d.checks.join('; '))}</p><p><b>Журнал:</b> дата, минуты, первая попытка, код, проверки, ошибка, помощь, самостоятельность, commit и следующий шаг.</p></section>`).join('')}<h4>Экзамен недели</h4><p>${esc(w.exam)}</p><p><b>Поиск ошибки:</b> ${esc(w.debug)}</p><ul>${w.questions.map(q=>`<li>${esc(q)}</li>`).join('')}</ul></article>`).join('')}</section>`).join('')}<section class="print-phase"><h2>Материалы</h2>${RES.map(r=>`<p><b>${esc(r.name)}</b><br>${esc(r.url)}<br>${esc(r.role)}</p>`).join('')}</section>`;window.print()}
 async function copyFrom(id){const el=document.getElementById(id);if(!el)return;const text=el.value??el.textContent;try{await navigator.clipboard.writeText(text);toast('Скопировано.')}catch(e){if(el.select){el.focus();el.select()}else{const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r)}toast('Текст выделен — скопируй его вручную.')}}
 
 /* ---------- sync with the viewer's claude.ai account (only inside claude.ai) ---------- */
 const cloud={on:false,col:null,last:{},timer:0,busy:false,dirty:false,unsub:null};
 function setSync(kind,text){const el=$('#syncState');if(!el)return;el.className='sync '+(kind==='on'?'on':kind==='wait'?'wait':'');el.textContent=text||(kind==='on'?'Прогресс синхронизирован с аккаунтом':kind==='wait'?'Сохраняю…':'Прогресс хранится в этом браузере')}
 function splitDocs(s){const docs={core:{v:1,start:s.start,activeWeek:s.activeWeek,theme:s.theme,pauses:s.pauses,gates:s.gates,passed:s.passed,scores:s.scores,savedAt:ui.savedAt||''}};
-  for(const p of PH){const days={},reviews={};for(const[k,v]of Object.entries(s.days)){const n=Number(k.slice(1).split('d')[0]);if(n>=p.weeks[0]&&n<=p.weeks[1])days[k]=v}for(const[k,v]of Object.entries(s.reviews)){const n=Number(k.slice(1).split('d')[0]);if(n>=p.weeks[0]&&n<=p.weeks[1])reviews[k]=v}const quiz={},tasks={};for(const[k,v]of Object.entries(s.quiz||{})){const n=Number(k.slice(1).split('d')[0]);if(n>=p.weeks[0]&&n<=p.weeks[1])quiz[k]=v}for(const[k,v]of Object.entries(s.tasks||{})){const n=Number(k.slice(1).split('d')[0]);if(n>=p.weeks[0]&&n<=p.weeks[1])tasks[k]=v}docs['p'+p.id]={days,reviews,quiz,tasks}}
+  for(const p of PH){const days={},reviews={};for(const[k,v]of Object.entries(s.days)){const n=Number(k.slice(1).split('d')[0]);if(n>=p.weeks[0]&&n<=p.weeks[1])days[k]=v}for(const[k,v]of Object.entries(s.reviews)){const n=Number(k.slice(1).split('d')[0]);if(n>=p.weeks[0]&&n<=p.weeks[1])reviews[k]=v}const quiz={},tasks={};for(const[k,v]of Object.entries(s.quiz||{})){const n=Number(k.slice(1).split('d')[0]);if(n>=p.weeks[0]&&n<=p.weeks[1])quiz[k]=v}for(const[k,v]of Object.entries(s.tasks||{})){const n=Number(k.slice(1).split('d')[0]);if(n>=p.weeks[0]&&n<=p.weeks[1])tasks[k]=v}docs['p'+p.id]={days,reviews,quiz,tasks:{}};docs['t'+p.id]={tasks}}
   return docs}
-function joinDocs(docs){const c=docs.core;if(!c)return null;const x={version:1,start:c.start,activeWeek:c.activeWeek,theme:c.theme,pauses:c.pauses||[],gates:c.gates||{},passed:c.passed||{},scores:c.scores||{},days:{},reviews:{},quiz:{},tasks:{}};for(const p of PH){const d=docs['p'+p.id];if(d){Object.assign(x.days,d.days||{});Object.assign(x.reviews,d.reviews||{});Object.assign(x.quiz,d.quiz||{});Object.assign(x.tasks,d.tasks||{})}}return x}
+function joinDocs(docs){const c=docs.core;if(!c)return null;const x={version:1,start:c.start,activeWeek:c.activeWeek,theme:c.theme,pauses:c.pauses||[],gates:c.gates||{},passed:c.passed||{},scores:c.scores||{},days:{},reviews:{},quiz:{},tasks:{}};for(const p of PH){const d=docs['p'+p.id];if(d){Object.assign(x.days,d.days||{});Object.assign(x.reviews,d.reviews||{});Object.assign(x.quiz,d.quiz||{});Object.assign(x.tasks,d.tasks||{})}const t=docs['t'+p.id];if(t)Object.assign(x.tasks,t.tasks||{})}return x}
 const snapDocs=qs=>{const docs={};qs.docs.forEach(d=>{if(d.exists)docs[d.id]=d.data()});return docs};
 function adopt(v,docs){state=v;reconcilePassed();try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}ui.savedAt=String(docs.core?.savedAt||ui.savedAt||'');saveUI();for(const[id,b]of Object.entries(docs))cloud.last[id]=JSON.stringify(b);render()}
 function cloudPush(){if(!cloud.on)return;cloud.dirty=true;clearTimeout(cloud.timer);cloud.timer=setTimeout(cloudFlush,700)}
 async function cloudFlush(){
   if(!cloud.on||cloud.busy)return;cloud.busy=true;cloud.dirty=false;setSync('wait');
-  try{for(const[id,body]of Object.entries(splitDocs(state))){const json=JSON.stringify(body);if(cloud.last[id]===json)continue;if(cloud.last[id]===undefined&&id!=='core'&&!Object.keys(body.days).length&&!Object.keys(body.reviews).length&&!Object.keys(body.quiz).length&&!Object.keys(body.tasks).length){cloud.last[id]=json;continue}
+  try{for(const[id,body]of Object.entries(splitDocs(state))){const json=JSON.stringify(body);if(cloud.last[id]===json)continue;if(cloud.last[id]===undefined&&id!=='core'&&Object.values(body).every(v=>!Object.keys(v||{}).length)){cloud.last[id]=json;continue}
       try{await cloud.col.doc(id).set(body)}catch(e){if(e&&e.code==='unavailable'){await new Promise(r=>setTimeout(r,400+Math.random()*600));await cloud.col.doc(id).set(body)}else throw e}
       cloud.last[id]=json}
     setSync('on')}
@@ -1630,14 +1667,14 @@ async function srvRestore(rev){
 function closeDlg(id){const d=$('#'+id);if(d?.open)d.close()}
 document.addEventListener('click',e=>{
   const rb=e.target.closest('[data-restore]');if(rb){srvRestore(Number(rb.dataset.restore));return}
-  const lb=e.target.closest('[data-run],[data-check],[data-hint]');if(lb&&!lb.disabled){if(lb.dataset.run)runTask(lb.dataset.run);else if(lb.dataset.check)checkTask(lb.dataset.check);else{const[id,lv]=lb.dataset.hint.split(':');showHint(id,Number(lv))}return}
+  const lb=e.target.closest('[data-run],[data-check],[data-hint],[data-answer],[data-snip]');if(lb&&!lb.disabled){if(lb.dataset.run)runTask(lb.dataset.run);else if(lb.dataset.check)checkTask(lb.dataset.check);else if(lb.dataset.answer)checkAnswer(lb.dataset.answer);else if(lb.dataset.snip)runSnippet(lb.dataset.snip);else{const[id,lv]=lb.dataset.hint.split(':');showHint(id,Number(lv))}return}
   const b=e.target.closest('[data-close],[data-nav],[data-step],[data-session],[data-copy],[data-confirm],[data-view],[data-day],[data-week],[data-score],[data-gate],[data-current],[data-review],[data-world],[data-mode],[data-remove-pause],[data-pass],[data-theme-set],[data-action]');
   if(!b||b.disabled)return;const ds=b.dataset;
   if(ds.confirm)return;
   if(ds.close){closeDlg(ds.close);return}
   if(ds.nav){setStep((lesson?.step||0)+(ds.nav==='next'?1:-1));return}
   if(ds.step!==undefined&&b.closest('#dayDialog')){setStep(Number(ds.step));return}
-  if(ds.session){const heavy=ds.session==='heavy';$('#sessionSchedule').innerHTML=scheduleHtml(heavy,lesson?.i===4);$$('[data-session]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));return}
+  if(ds.session){const mode=ds.session==='normal'?false:ds.session;$('#sessionSchedule').innerHTML=scheduleHtml(mode,lesson?.i===4)+(mode==='more'?MORE_NOTE:'');$$('[data-session]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));return}
   if(ds.copy){copyFrom(ds.copy);return}
   if(ds.view){closeDlg('weekDialog');go(ds.view,{anchor:ds.anchor||null});return}
   if(ds.day){const[n,i]=ds.day.split(':').map(Number);openDay(n,i,ds.step===undefined?0:/^\d+$/.test(ds.step)?Number(ds.step):ds.step);return}
@@ -1676,7 +1713,8 @@ document.addEventListener('click',e=>{
 document.addEventListener('keydown',editorKey);
 document.addEventListener('input',e=>{
   const t=e.target;
-  if(t.matches('textarea.editor')){editorInput(t);return}
+  if(t.matches('textarea.editor,textarea.answer')){editorInput(t);return}
+  if(t.dataset.recall){recallInput(t);return}
   if(t.id==='search'){search=t.value;const body=$('#mapBody');if(body){body.innerHTML=`<div class="stack">${listMode()?weeksList():mapBody()}</div>`;$$('.seg [data-mode]').forEach(x=>x.setAttribute('aria-pressed',String((x.dataset.mode==='list')===listMode())));if(!listMode())requestAnimationFrame(drawTrails)}return}
   if(t.closest('#scoreForm')){$('#scorePreview').innerHTML=gaugeHtml(Object.fromEntries(new FormData(t.closest('form'))));return}
   const f=t.closest('#dayForm');if(f){clearTimeout(draftTimer);draftTimer=setTimeout(()=>{const data=Object.fromEntries(new FormData(f));data.completed=f.elements.completed.checked;ui.drafts[f.dataset.id]=data;saveUI()},400)}
@@ -1686,6 +1724,7 @@ document.addEventListener('change',e=>{
   const t=e.target;
   if(t.id==='phaseFilter'){phaseFilter=t.value;if(!listMode()&&phaseFilter!=='all'){const id=phaseFilter;phaseFilter='all';document.getElementById('world-'+id)?.scrollIntoView({behavior:REDUCED.matches?'auto':'smooth',block:'start'});t.value='all'}else render();return}
   if(t.id==='statusFilter'){statusFilter=t.value;render();return}
+  if(t.dataset.pstep){projectStep(t);return}
   if(t.dataset.gateCheck){const[p,i]=t.dataset.gateCheck.split(':');act(()=>{state.gates[p]??={};state.gates[p][i]=t.checked;if(!t.checked)state.passed[p]=false;persist()});const top=$('#gateDialog .sheet-body')?.scrollTop||0;openGate(Number(p));const body=$('#gateDialog .sheet-body');if(body)body.scrollTop=top;document.getElementById(`gate-${p}-${i}`)?.focus();return}
   if(t.closest('#dayForm')){const f=t.closest('#dayForm'),data=Object.fromEntries(new FormData(f));data.completed=f.elements.completed.checked;ui.drafts[f.dataset.id]=data;saveUI()}
 });
@@ -1764,7 +1803,7 @@ async function installApp(){
 }
 
 /* ---------- study material: notes, quizzes and auto-checked Python tasks (content/wNN.json) ---------- */
-const CONTENT_WEEKS=new Set([1,2,3,4,5,6]);
+const CONTENT_WEEKS=new Set([1]);
 const hasContent=n=>CONTENT_WEEKS.has(n);
 const PYODIDE_URL=window.PBQ_PYODIDE_URL||'https://cdn.jsdelivr.net/pyodide/v0.26.4/full/';
 const PY_OK=!IN_CLAUDE&&typeof Worker!=='undefined'&&typeof WebAssembly!=='undefined'&&location.protocol!=='file:';
@@ -1778,18 +1817,33 @@ function loadContent(n){
 const md=s=>esc(s).replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');
 const HL_RE=/(#[^\n]*)|((?:[rfb]|rb|br|fr|rf)?(?:"""[\s\S]*?"""|'''[\s\S]*?'''|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'))|\b(def|return|if|elif|else|for|while|in|not|and|or|break|continue|pass|import|from|as|class|try|except|finally|raise|with|lambda|None|True|False|is|global|nonlocal|yield|del|assert)\b|\b(\d+(?:\.\d+)?)\b|\b(print|input|len|range|int|str|float|bool|list|dict|set|tuple|min|max|sum|sorted|abs|round|enumerate|zip|type|isinstance|reversed|any|all|map|filter|ord|chr)(?=\()/g;
 function hl(src){let out='',last=0,m;HL_RE.lastIndex=0;while((m=HL_RE.exec(src))){out+=esc(src.slice(last,m.index));const cls=m[1]?'c':m[2]?'s':m[3]?'k':m[4]?'n':'b';out+=`<span class="t${cls}">${esc(m[0])}</span>`;last=HL_RE.lastIndex}return out+esc(src.slice(last))}
-const codeBlock=(src,out,err)=>`<div class="codeblock"><pre><code>${hl(src)}</code></pre>${out?`<div class="codeout"><span>вывод</span><pre>${esc(out)}</pre></div>`:''}${err?`<div class="codeout err"><span>ошибка</span><pre>${esc(err)}</pre></div>`:''}</div>`;
+const outHtml=(out,err)=>`${out?`<div class="codeout"><span>вывод</span><pre>${esc(out)}</pre></div>`:''}${err?`<div class="codeout err"><span>ошибка</span><pre>${esc(err)}</pre></div>`:''}`;
+/* predict: the output stays folded until the learner has made a guess */
+const codeBlock=(src,out,err,predict)=>`<div class="codeblock"><pre><code>${hl(src)}</code></pre>${predict&&(out||err)?`<details class="predict"><summary>${icon('target')} Сначала предскажи вывод, затем открой</summary>${outHtml(out,err)}</details>`:outHtml(out,err)}</div>`;
+const paras=text=>text.split('\n\n').map(p=>p.startsWith('- ')?`<ul>${p.split('\n').map(x=>`<li>${md(x.slice(2))}</li>`).join('')}</ul>`:`<p>${md(p)}</p>`).join('');
 
+function resourcesHtml(list){
+  return`<div class="block"><h3>${icon('out')} Что открыть сегодня</h3><p class="small muted">Выбирай ресурс под конкретный вопрос. Весь справочник читать подряд не нужно.</p>
+    <div class="res-grid">${list.map(r=>`<article class="res-card"><span class="chip sm">${esc(r.kind)}</span><h4>${esc(r.title)}</h4><p class="small">${md(r.read)}</p><p class="small"><b>После чтения:</b> ${md(r.action)}</p><div class="row"><span class="xs muted">${icon('clock')} ${esc(r.minutes)}</span><span class="spacer"></span><a class="btn btn-sm" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">Открыть ${icon('out')}</a></div></article>`).join('')}</div></div>`;
+}
 function notesHtml(L){
-  const blocks=L.notes.map(b=>b.h!==undefined?`<h3 class="nh">${md(b.h)}</h3>`:b.p!==undefined?`<p>${md(b.p)}</p>`:b.code!==undefined?codeBlock(b.code,b.out,b.err):b.ul?`<ul>${b.ul.map(x=>`<li>${md(x)}</li>`).join('')}</ul>`:b.tip!==undefined?`<div class="note">${md(b.tip)}</div>`:b.warn!==undefined?`<div class="note warn">${md(b.warn)}</div>`:'').join('');
+  const blocks=L.notes.map(b=>b.h!==undefined?`<h3 class="nh">${md(b.h)}</h3>`:b.p!==undefined?`<p>${md(b.p)}</p>`:b.code!==undefined?codeBlock(b.code,b.out,b.err,b.predict):b.ul?`<ul>${b.ul.map(x=>`<li>${md(x)}</li>`).join('')}</ul>`:b.tip!==undefined?`<div class="note">${md(b.tip)}</div>`:b.warn!==undefined?`<div class="note warn">${md(b.warn)}</div>`:'').join('');
   return`<article class="notes">${blocks}</article>
     ${L.pitfalls?.length?`<div class="block"><h3>${icon('bug')} Частые ошибки</h3><ul class="checks">${L.pitfalls.map(x=>`<li>${icon('x')}<span>${md(x)}</span></li>`).join('')}</ul></div>`:''}
-    ${L.cheat?.length?`<div class="block"><h3>${icon('list')} Шпаргалка</h3><div class="table-wrap"><table class="cheat"><tbody>${L.cheat.map(([a,b])=>`<tr><td><code>${esc(a)}</code></td><td>${md(b)}</td></tr>`).join('')}</tbody></table></div></div>`:''}`;
+    ${L.cheat?.length?`<div class="block"><h3>${icon('list')} Шпаргалка</h3><div class="table-wrap"><table class="cheat"><tbody>${L.cheat.map(([a,b])=>`<tr><td><code>${esc(a)}</code></td><td>${md(b)}</td></tr>`).join('')}</tbody></table></div></div>`:''}
+    ${L.resources?.length?resourcesHtml(L.resources):''}`;
+}
+function warmHtml(L){
+  return`<div class="note">${L.subtitle?`<b>${md(L.subtitle)}.</b><br>`:''}<b>Цель дня:</b> ${md(L.goal||'')}<br><b>Результат дня:</b> ${md(L.artifact||'')}</div>
+    <div class="block"><h3>${icon('recall')} Три вопроса перед началом</h3><ol class="steps">${L.recall.map(q=>`<li><span>${md(q)}</span></li>`).join('')}</ol><p class="small muted">Сначала ответ по памяти. Если ответа нет, запиши вопрос и вернись к нему после практики.</p></div>`;
 }
 
 /* ----- quiz ----- */
+let lessonVer='';
+/* a quiz result counts only for the material version it was taken on */
+const quizRec=id=>{const r=state.quiz[id];return r&&(r.ver||'')===lessonVer?r:null};
 function quizHtml(id,L){
-  const rec=state.quiz[id];
+  const rec=quizRec(id);
   return`<div class="quiz" data-quiz="${id}">
     <p class="small muted">${L.quiz.length} ${plural(L.quiz.length,'вопрос','вопроса','вопросов')}. Отвечай по памяти, конспект не открывай. ${rec?`Лучший результат: <b>${rec.best}%</b>, с первой попытки — ${rec.first}%, попыток: ${rec.attempts}.`:'Засчитывается результат от 80%.'}</p>
     ${L.quiz.map((x,k)=>`<fieldset class="qq" id="qq-${k}"><legend><span class="qn">${k+1}</span><span>${md(x.q)}</span></legend>${x.code?codeBlock(x.code):''}
@@ -1812,39 +1866,84 @@ function checkQuiz(){
     const why=fs.querySelector('.qwhy');why.hidden=false;why.innerHTML=`<b>${ok?'Верно.':'Неверно.'}</b> ${x.t==='out'&&!ok?`Программа выведет: <code>${esc(x.a[0]).replace(/\n/g,'⏎')}</code>. `:''}${md(x.why)}`;
   });
   const pct=Math.round(right/L.quiz.length*100);
-  const prev=state.quiz[id];
-  act(()=>{state.quiz[id]={first:prev?prev.first:pct,best:Math.max(prev?.best??0,pct),last:pct,attempts:(prev?.attempts||0)+1,date:today()};persist()});
+  const prev=quizRec(id);
+  act(()=>{state.quiz[id]={first:prev?prev.first:pct,best:Math.max(prev?.best??0,pct),last:pct,attempts:(prev?.attempts||0)+1,date:today(),ver:lessonVer};persist()});
   $('#quizScore').innerHTML=`<b>${right} из ${L.quiz.length}</b> · ${pct}% ${pct>=80?'— тест засчитан':'— повтори конспект и попробуй ещё раз'}`;
   const btn=box.querySelector('[data-action="quizCheck"]');btn.outerHTML=`<button class="btn" data-action="quizRetry">${icon('recall')} Пройти ещё раз</button>`;
   refreshEvidence();
 }
 
 /* ----- tasks ----- */
-const taskId=(n,i,t)=>`${dkey(n,i)}${t.id}`;
+/* ids: t01…t09 required, tb1…tb9 extra, tp the day's project; the old t1…t9 belong to earlier material */
+const taskId=(n,i,t)=>`${dkey(n,i)}t${t.id}`;
+const lessonTasks=L=>[...(L.tasks||[]),...(L.project?.task?[L.project.task]:[])];
 /* whitespace-only input is invisible in <pre>: name it */
 const showIn=s=>/^\s*$/.test(s)?(s.replace(/\n/g,'')?s.replace(/\n/g,'').replace(/ /g,'␣'):'(пустая строка)'):s;
-const HINT_ORDER=['H0','H1','H2','H3','H4'];
+const HINT_ORDER=['H0','H1','H2','H3','H4'],HINT_NAMES=['Направление','Уточнение','План'];
 const maxHint=(a,b)=>HINT_ORDER.indexOf(a)>=HINT_ORDER.indexOf(b)?a:b;
+const taskLabel=t=>t.id==='p'?icon('hammer')+' Проверка проекта':t.exam?icon('swords')+' Контрольная':t.bonus?icon('star')+' Дополнительно':icon('code')+' Задача '+Number(t.id);
 function taskHtml(n,i,t){
-  const id=taskId(n,i,t),rec=state.tasks[id],code=ui.code?.[id]??rec?.code??t.starter,shown=HINT_ORDER.indexOf(rec?.hint||'H0');
-  const ex=t.tests.slice(0,2).map(x=>t.kind==='io'?`<div class="ex"><div><span>ввод</span><pre>${esc(showIn(x.in))}</pre></div><div><span>вывод</span><pre>${esc(x.out)}</pre></div></div>`:`<div class="ex"><div><span>вызов</span><pre>${esc(t.fn)}(${esc(x.args_repr)})</pre></div><div><span>результат</span><pre>${esc(x.out_repr)}</pre></div></div>`).join('');
-  const locked=t.exam&&!(rec?.attempts>0);
-  return`<section class="task-card ${rec?.passed?'solved':''}" id="task-${id}">
-    <div class="row"><span class="eyebrow">${t.exam?icon('swords')+' Экзаменационная задача':icon('code')+' Задача '+t.id.slice(1)} · ${t.tests.length} ${plural(t.tests.length,'тест','теста','тестов')}</span><span class="spacer"></span>${rec?.passed?`<span class="badge">${icon('check')} решена${rec.hint!=='H0'?' с '+rec.hint:' без подсказок'}</span>`:rec?.attempts?`<span class="badge neutral">попыток: ${rec.attempts}</span>`:''}</div>
-    <h3>${esc(t.title)}</h3>
-    <div class="task-text">${t.text.split('\n\n').map(p=>p.startsWith('- ')?`<ul>${p.split('\n').map(x=>`<li>${md(x.slice(2))}</li>`).join('')}</ul>`:`<p>${md(p)}</p>`).join('')}</div>
-    <p class="xs muted">${t.kind==='fn'?`Напиши функцию <code>${esc(t.fn)}</code>. Вызывать её и читать input() не нужно: проверка сама вызовет функцию с разными аргументами.`:'Читай данные через input() без текста-подсказки, результат выводи через print().'}</p>
-    <div class="examples">${ex}</div>
+  const id=taskId(n,i,t),rec=state.tasks[id],shown=HINT_ORDER.indexOf(rec?.hint||'H0'),locked=t.exam&&!(rec?.attempts>0),tried=rec?.attempts>0;
+  const hidden=t.tests?t.tests.filter(x=>!x.shown).length:0;
+  const status=rec?.passed?`<span class="badge">${icon('check')} ${t.kind==='answer'?'верно':'решена'}${rec.hint!=='H0'?' с '+rec.hint:' без подсказок'}</span>`:rec?.attempts?`<span class="badge neutral">попыток: ${rec.attempts}</span>`:'';
+  const head=`<div class="row task-head"><span class="eyebrow">${taskLabel(t)}${t.tests?` · ${t.tests.length} ${plural(t.tests.length,'тест','теста','тестов')}${hidden?`, ${hidden} ${plural(hidden,'скрытый','скрытых','скрытых')}`:''}`:''}</span>${t.focus?`<span class="chip sm">${esc(t.focus)}</span>`:''}<span class="spacer"></span>${status}</div>
+    <h3>${esc(t.title)}</h3><div class="task-text">${paras(t.text)}</div>
+    ${t.input||t.output?`<dl class="io-spec">${t.input?`<div><dt>Вход</dt><dd>${md(t.input)}</dd></div>`:''}${t.output?`<div><dt>Выход</dt><dd>${md(t.output)}</dd></div>`:''}</dl>`:''}`;
+  const hintBtns=`<span class="hint-btns" role="group" aria-label="Подсказки">${t.hints.map((h,k)=>`<button class="btn btn-sm btn-ghost" data-hint="${id}:${k+1}" ${k+1<=shown||locked?'disabled':''} title="${locked?'Подсказки откроются после первой проверки':'H'+(k+1)+' · '+HINT_NAMES[k]}">H${k+1}<span class="hn"> · ${HINT_NAMES[k]}</span></button>`).join('')}</span>`;
+  const hintBox=`<div class="hints">${t.hints.slice(0,shown).map((h,k)=>`<div class="note"><b>H${k+1} · ${HINT_NAMES[k]}.</b> ${md(h)}</div>`).join('')}</div>`;
+  if(t.kind==='answer'){
+    const ans=ui.code?.[id]??rec?.code??'',canRun=PY_OK&&(!t.predict||tried),real=!PY_OK&&tried;
+    const snips=(t.snippets||[]).map((s,k)=>`<div class="snip">${codeBlock(s.code)}${canRun?`<div class="row"><button class="btn btn-sm" data-snip="${id}:${k}">${icon('play')} Запустить${t.snippets.length>1?' это выражение':''}</button></div>`:''}<div class="runout" id="snip-${id}-${k}" ${real?'':'hidden'}>${real?`<p class="xs muted">Так выполняется на самом деле:</p>${outHtml(s.out,s.err)}`:''}</div></div>`).join('');
+    return`<section class="task-card ${rec?.passed?'solved':''}" id="task-${id}">${head}${snips}
+      ${t.predict&&!tried?`<p class="xs muted">${icon('target')} Запуск откроется после первой проверки прогноза.</p>`:''}
+      <label class="answer-label" for="ans-${id}">${esc(t.field||'Ответ')}</label>
+      <textarea class="answer" id="ans-${id}" data-editor="${id}" spellcheck="false" autocapitalize="off" rows="${Math.max(3,(t.mode==='keywords'?t.answer.length:normOut(t.answer).split('\n').length)+1)}">${esc(ans)}</textarea>
+      <div class="row task-actions"><button class="btn btn-sm btn-primary" data-answer="${id}">${icon('check')} Проверить ответ</button><span class="spacer"></span>${hintBtns}</div>
+      ${hintBox}<div class="runout" id="out-${id}" hidden></div></section>`;
+  }
+  const code=ui.code?.[id]??rec?.code??t.starter;
+  const examples=(t.tests.some(x=>x.shown)?t.tests.filter(x=>x.shown):t.tests.slice(0,2)).map(x=>t.kind==='io'?`<div class="ex"><div><span>ввод</span><pre>${esc(showIn(x.in))}</pre></div><div><span>вывод</span><pre>${esc(x.out)}</pre></div></div>`:`<div class="ex"><div><span>вызов</span><pre>${esc(t.fn)}(${esc(x.args_repr)})</pre></div><div><span>результат</span><pre>${esc(x.out_repr)}</pre></div></div>`).join('');
+  return`<section class="task-card ${rec?.passed?'solved':''}" id="task-${id}">${head}
+    <p class="xs muted">${t.kind==='fn'?`Напиши функцию <code>${esc(t.fn)}</code>. Вызывать её и читать input() не нужно: проверка сама вызовет функцию с разными аргументами.`:'Читай данные через input() без текста-подсказки, результат выводи через print(). Лишние подписи в выводе ломают проверку.'}${t.num?' Дробные числа сравниваются с точностью до миллионных.':''}</p>
+    <details class="more" open><summary>${icon('down')} ${t.id==='p'?'Проверки контракта':'Примеры'} · ${t.tests.filter(x=>x.shown).length||Math.min(2,t.tests.length)}</summary><div class="examples">${examples}</div></details>
     <textarea class="editor" id="ed-${id}" data-editor="${id}" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" rows="${Math.min(22,Math.max(6,code.split('\n').length+1))}" aria-label="Код решения">${esc(code)}</textarea>
     ${t.kind==='io'?`<details class="more"><summary>${icon('down')} Свой ввод для кнопки «Запустить»</summary><div><textarea class="stdin" id="in-${id}" rows="3" spellcheck="false" placeholder="Каждая строка — один вызов input()">${esc(t.tests[0].in)}</textarea></div></details>`:''}
-    <div class="row task-actions"><button class="btn btn-sm" data-run="${id}">${icon('play')} Запустить</button><button class="btn btn-sm btn-primary" data-check="${id}">${icon('check')} Проверить тестами</button><span class="spacer"></span>
-      <span class="hint-btns" role="group" aria-label="Подсказки">${t.hints.map((h,k)=>`<button class="btn btn-sm btn-ghost" data-hint="${id}:${k+1}" ${k+1<=shown||locked?'disabled':''} title="${locked?'Подсказки откроются после первой проверки':'Подсказка H'+(k+1)}">H${k+1}</button>`).join('')}</span></div>
-    <div class="hints">${t.hints.slice(0,shown).map((h,k)=>`<div class="note"><b>H${k+1}.</b> ${md(h)}</div>`).join('')}</div>
-    <div class="runout" id="out-${id}" hidden></div>
+    <div class="row task-actions"><button class="btn btn-sm" data-run="${id}">${icon('play')} Запустить</button><button class="btn btn-sm btn-primary" data-check="${id}">${icon('check')} Проверить тестами</button><span class="spacer"></span>${hintBtns}</div>
+    ${hintBox}<div class="runout" id="out-${id}" hidden></div>
     ${PY_OK?'':`<p class="xs muted">Запуск кода работает на сайте <a href="${SITE_URL}" target="_blank" rel="noopener noreferrer">${SITE_URL.replace('https://','')}</a>. Здесь можно прочитать задачу и подсказки.</p>`}
   </section>`;
 }
-function findTask(id){if(!lessonContent||!lesson)return null;return lessonContent.tasks.find(t=>taskId(lesson.n,lesson.i,t)===id)||null}
+function findTask(id){if(!lessonContent||!lesson)return null;return lessonTasks(lessonContent).find(t=>taskId(lesson.n,lesson.i,t)===id)||null}
+
+/* ----- answer tasks: predicted output, numbers computed on paper, error names; checked without running code ----- */
+function answerOk(text,t){
+  const lines=String(text).replace(/\r/g,'').split('\n').map(l=>l.trim()).filter(Boolean);
+  if(t.mode==='exact'){const want=normOut(t.answer).split('\n');return lines.length===want.length&&lines.every((l,k)=>l===want[k])}
+  if(t.mode==='numbers'){const want=normOut(t.answer).split('\n').map(l=>l.split(/\s+/));if(lines.length!==want.length)return false;
+    return lines.every((l,k)=>{const got=l.replace(/,/g,'.').split(/\s+/);return got.length===want[k].length&&got.every((x,j)=>{const a=Number(x),b=Number(want[k][j]);return Number.isFinite(a)&&Math.abs(a-b)<=1e-6*Math.max(1,Math.abs(b))})})}
+  if(t.mode==='keywords')return lines.length>=t.answer.length&&t.answer.every((keys,k)=>keys.some(w=>lines[k].toLowerCase().includes(w.toLowerCase())));
+  return false;
+}
+function checkAnswer(id){
+  const t=findTask(id);if(!t)return;
+  const text=$('#ans-'+id)?.value??'',ok=answerOk(text,t);
+  if(!text.trim()){toast('Сначала впиши ответ.');return}
+  const prev=state.tasks[id]||{passed:false,attempts:0,hint:'H0',code:'',date:''};
+  act(()=>{state.tasks[id]={passed:prev.passed||ok,attempts:prev.attempts+1,hint:prev.hint||'H0',code:text.slice(0,5000),date:today()};persist()},ok&&!prev.passed?centerOf('#task-'+id):null);
+  rerenderTask(id,false);
+  let msg;
+  if(ok)msg=`<b>Верно.</b> ${t.mode==='keywords'?'Имена ошибок совпали. Причину и исправление сверь сам и перенеси в журнал.':t.predict?'Теперь запусти код и объясни каждое отличие от первого прогноза — в журнал.':'Объяснение запиши в журнал.'}`;
+  else if(t.mode==='keywords'){const lines=text.split('\n').map(l=>l.trim()).filter(Boolean),hit=t.answer.filter((keys,k)=>lines[k]&&keys.some(w=>lines[k].toLowerCase().includes(w.toLowerCase()))).length;msg=`<b>Совпало ${hit} из ${t.answer.length}.</b> По одной строке на выражение, в том же порядке; имя ошибки — из последней строки traceback.`}
+  else msg=`<b>Пока не совпало.</b> ${t.mode==='exact'?'Сравни прогноз построчно: каждая строка вывода — отдельный <code>print</code>.':'Проверь каждое число отдельно: по одному на строке.'} ${t.predict&&PY_OK?'Теперь можно запустить код и найти отличие.':''}`;
+  setOut(id,`<p class="small">${msg}</p>`,ok?'ok':'bad');
+  refreshEvidence();
+}
+async function runSnippet(ref){
+  const[id,k]=ref.split(':'),t=findTask(id),s=t?.snippets?.[Number(k)],box=$(`#snip-${id}-${k}`);if(!s||!box||!PY_OK)return;
+  box.hidden=false;box.className='runout';box.innerHTML=`<p class="small muted">${loadingNote()}</p>`;
+  let r;try{r=await pyRun({mode:'run',code:s.code,stdin:''})}catch(e){box.innerHTML=`<p class="error">Python не загрузился: ${esc(e.message)}.</p>`;return}
+  box.className='runout'+(r.err?' bad':'');box.innerHTML=r.timeout?'<p class="error">Время вышло.</p>':r.fatal?`<p class="error">${esc(r.fatal)}</p>`:outHtml(r.out||'(пусто)',r.err);
+}
 
 /* ----- Python in a Web Worker (Pyodide), with a time limit ----- */
 const PY_HARNESS=String.raw`
@@ -1907,6 +2006,34 @@ def _same(a, b):
 def _norm(s):
     return '\n'.join(l.rstrip() for l in str(s).replace('\r', '').strip('\n').split('\n')).strip()
 
+def _floaty(t):
+    t = t.lower()
+    return '.' in t or 'e' in t or 'inf' in t or 'nan' in t
+
+def _out_same(got, exp, num):
+    g, e = _norm(got), _norm(exp)
+    if g == e:
+        return True
+    if not num:
+        return False
+    gl, el = g.split('\n'), e.split('\n')
+    if len(gl) != len(el):
+        return False
+    for a, b in zip(gl, el):
+        ta, tb = a.split(), b.split()
+        if len(ta) != len(tb):
+            return False
+        for x, y in zip(ta, tb):
+            if x == y:
+                continue
+            try:
+                fx, fy = float(x), float(y)
+            except ValueError:
+                return False
+            if _floaty(x) != _floaty(y) or abs(fx - fy) > 1e-6 * max(1.0, abs(fx), abs(fy)):
+                return False
+    return True
+
 def run_job(raw):
     job = json.loads(raw)
     code = job['code']
@@ -1917,7 +2044,7 @@ def run_job(raw):
     for t in job['tests']:
         if job['kind'] == 'io':
             g, out, err = _exec(code, t.get('in', ''))
-            results.append({'ok': err is None and _norm(out) == _norm(t['out']), 'got': out[:3000], 'err': err})
+            results.append({'ok': err is None and _out_same(out, t['out'], job.get('num')), 'got': out[:3000], 'err': err})
             continue
         g, out, err = _exec(code, '')
         if err is None:
@@ -1959,7 +2086,7 @@ async function pyRun(job,limit=6000){
     PY.worker.postMessage({id,...job});
   });
 }
-function codeOf(id){return $('#ed-'+id)?.value??''}
+function codeOf(id){return $('#ed-'+id)?.value??$('#ans-'+id)?.value??''}
 function setOut(id,html,cls=''){const o=$('#out-'+id);if(!o)return;o.hidden=false;o.className='runout '+cls;o.innerHTML=html}
 const loadingNote=()=>PY.state==='ready'?'Выполняю…':'Загружаю Python… В первый раз скачивается около 10 МБ, потом он работает и без интернета.';
 async function runTask(id){
@@ -1968,34 +2095,35 @@ async function runTask(id){
   let r;try{r=await pyRun({mode:'run',code:codeOf(id),stdin:$('#in-'+id)?.value??''})}catch(e){setOut(id,`<p class="error">Python не загрузился: ${esc(e.message)}. Проверь интернет и попробуй ещё раз.</p>`);return}
   if(r.timeout){setOut(id,'<p class="error">Время вышло: код работает дольше 6 секунд. Скорее всего, цикл не заканчивается.</p>','bad');return}
   if(r.fatal){setOut(id,`<p class="error">${esc(r.fatal)}</p>`,'bad');return}
-  setOut(id,`<div class="codeout"><span>вывод</span><pre>${esc(r.out)||'(пусто)'}</pre></div>${r.err?`<div class="codeout err"><span>ошибка</span><pre>${esc(r.err)}</pre></div>`:''}`,r.err?'bad':'');
+  setOut(id,outHtml(r.out||'(пусто)',r.err),r.err?'bad':'');
 }
 async function checkTask(id){
   const t=findTask(id);if(!t||!PY_OK)return;
+  if(t.kind==='answer'){checkAnswer(id);return}
   const code=codeOf(id);
   setOut(id,`<p class="small muted">${loadingNote()}</p>`);
-  let r;try{r=await pyRun({mode:'test',kind:t.kind,fn:t.fn,code,tests:t.tests.map(x=>t.kind==='io'?{in:x.in,out:x.out}:{args:x.args,out:x.out})},8000)}catch(e){setOut(id,`<p class="error">Python не загрузился: ${esc(e.message)}. Проверь интернет и попробуй ещё раз.</p>`);return}
+  let r;try{r=await pyRun({mode:'test',kind:t.kind,fn:t.fn,num:!!t.num,code,tests:t.tests.map(x=>t.kind==='io'?{in:x.in,out:x.out}:{args:x.args,out:x.out})},8000)}catch(e){setOut(id,`<p class="error">Python не загрузился: ${esc(e.message)}. Проверь интернет и попробуй ещё раз.</p>`);return}
   const prev=state.tasks[id]||{passed:false,attempts:0,hint:'H0',code:'',date:''};
   if(r.timeout||r.fatal){setOut(id,`<p class="error">${r.timeout?'Время вышло: код работает дольше 8 секунд на всех тестах. Скорее всего, цикл не заканчивается.':esc(r.fatal)}</p>`,'bad');act(()=>{state.tasks[id]={...prev,attempts:prev.attempts+1,code:code.slice(0,5000),date:today()};persist()});rerenderTask(id,false);return}
   const passed=r.results.filter(x=>x.ok).length,all=passed===r.results.length,firstBad=r.results.findIndex(x=>!x.ok);
   const was=prev.passed;
   act(()=>{state.tasks[id]={passed:prev.passed||all,attempts:prev.attempts+1,hint:prev.hint||'H0',code:code.slice(0,5000),date:today()};persist()},all&&!was?centerOf('#task-'+id):null);
   rerenderTask(id,false);
-  const dots=r.results.map((x,k)=>`<span class="tdot ${x.ok?'ok':'bad'}" title="Тест ${k+1}: ${x.ok?'пройден':'не пройден'}">${k+1}</span>`).join('');
+  const dots=r.results.map((x,k)=>`<span class="tdot ${x.ok?'ok':'bad'} ${t.tests[k].shown?'':'hid'}" title="Тест ${k+1}${t.tests[k].shown?'':' (скрытый)'}: ${x.ok?'пройден':'не пройден'}">${k+1}</span>`).join('');
   let detail='';
   if(firstBad>=0){const x=t.tests[firstBad],res=r.results[firstBad];
-    detail=`<div class="fail"><b>Тест ${firstBad+1} не пройден.</b>${t.kind==='io'?`<div class="ex"><div><span>ввод</span><pre>${esc(showIn(x.in))}</pre></div><div><span>ожидалось</span><pre>${esc(x.out)}</pre></div><div><span>получено</span><pre>${esc(res.got)||'(пусто)'}</pre></div></div>`:`<div class="ex"><div><span>вызов</span><pre>${esc(t.fn)}(${esc(x.args_repr)})</pre></div><div><span>ожидалось</span><pre>${esc(x.out_repr)}</pre></div><div><span>получено</span><pre>${esc(res.got)||'—'}</pre></div></div>`}${res.err?`<div class="codeout err"><span>ошибка</span><pre>${esc(res.err)}</pre></div>`:''}</div>`}
+    detail=`<div class="fail"><b>Тест ${firstBad+1}${x.shown?'':' (скрытый)'} не пройден.</b>${t.kind==='io'?`<div class="ex"><div><span>ввод</span><pre>${esc(showIn(x.in))}</pre></div><div><span>ожидалось</span><pre>${esc(x.out)}</pre></div><div><span>получено</span><pre>${esc(res.got)||'(пусто)'}</pre></div></div>`:`<div class="ex"><div><span>вызов</span><pre>${esc(t.fn)}(${esc(x.args_repr)})</pre></div><div><span>ожидалось</span><pre>${esc(x.out_repr)}</pre></div><div><span>получено</span><pre>${esc(res.got)||'—'}</pre></div></div>`}${res.err?`<div class="codeout err"><span>ошибка</span><pre>${esc(res.err)}</pre></div>`:''}</div>`}
   setOut(id,`<div class="tdots">${dots}</div><p class="small"><b>${passed} из ${r.results.length}</b> ${all?'— все тесты пройдены. Задача решена!':'тестов пройдено.'}</p>${detail}`,all?'ok':'bad');
   refreshEvidence();
 }
 function centerOf(sel){const el=$(sel);if(!el)return null;const r=el.getBoundingClientRect();return{x:r.left+r.width/2,y:r.top+40}}
 function rerenderTask(id,keepOut=true){
   const t=findTask(id),card=$('#task-'+id);if(!t||!card)return;
-  const out=card.querySelector('.runout'),ed=card.querySelector('.editor'),sel=ed?[ed.selectionStart,ed.selectionEnd]:null,focused=document.activeElement===ed;
+  const out=card.querySelector('#out-'+id),ed=card.querySelector('.editor,.answer'),sel=ed?[ed.selectionStart,ed.selectionEnd]:null,focused=document.activeElement===ed;
   const fresh=document.createElement('div');fresh.innerHTML=taskHtml(lesson.n,lesson.i,t);const node=fresh.firstElementChild;
-  const nout=node.querySelector('.runout');if(out&&nout){nout.hidden=out.hidden;nout.className=out.className;nout.innerHTML=out.innerHTML}
+  const nout=node.querySelector('#out-'+id);if(out&&nout){nout.hidden=out.hidden;nout.className=out.className;nout.innerHTML=out.innerHTML}
   card.replaceWith(node);
-  if(focused){const e2=node.querySelector('.editor');e2.focus();if(sel)e2.setSelectionRange(sel[0],sel[1])}
+  if(focused){const e2=node.querySelector('.editor,.answer');e2.focus();if(sel)e2.setSelectionRange(sel[0],sel[1])}
 }
 function showHint(id,level){
   const t=findTask(id);if(!t)return;
@@ -2016,7 +2144,20 @@ function editorKey(e){
     if(ind){e.preventDefault();ta.setRangeText('\n'+ind,s,en,'end');ta.dispatchEvent(new Event('input',{bubbles:true}))}}
 }
 let codeTimer=0;
-function editorInput(ta){ui.code??={};ui.code[ta.dataset.editor]=ta.value;ta.rows=Math.min(22,Math.max(6,ta.value.split('\n').length+1));clearTimeout(codeTimer);codeTimer=setTimeout(saveUI,400)}
+function editorInput(ta){ui.code??={};ui.code[ta.dataset.editor]=ta.value;if(ta.matches('.editor'))ta.rows=Math.min(22,Math.max(6,ta.value.split('\n').length+1));clearTimeout(codeTimer);codeTimer=setTimeout(saveUI,400)}
+/* warm-up answers and project step ticks are personal notes: kept in this browser only */
+function recallInput(ta){ui.recall??={};ui.recall[ta.dataset.recall]=ta.value.slice(0,5000);clearTimeout(codeTimer);codeTimer=setTimeout(saveUI,400)}
+function projectStep(box){const[id,k]=box.dataset.pstep.split(':');ui.pcheck??={};const list=ui.pcheck[id]||[];list[Number(k)]=box.checked;ui.pcheck[id]=list;saveUI()}
+
+/* ----- the day's Pulse Lite project ----- */
+function projectHtml(n,i,L){
+  const p=L.project;if(!p)return'';const id=dkey(n,i),ticks=ui.pcheck?.[id]||[];
+  return`<section class="block project-card"><span class="eyebrow">${icon('hammer')} Pulse Lite · ${i===4?'итоговый мини-проект недели':'шаг проекта, день '+(i+1)}</span><h3>${esc(p.title)}</h3><p>${md(p.brief)}</p>
+    <h4>Порядок работы</h4><div class="psteps">${p.steps.map((s,k)=>`<label class="checkline"><input type="checkbox" data-pstep="${id}:${k}" ${ticks[k]?'checked':''}><span>${md(s)}</span></label>`).join('')}</div>
+    ${p.deliver?.length?`<details class="more"><summary>${icon('down')} Что положить в папку сдачи</summary><div><ul>${p.deliver.map(x=>`<li>${md(x)}</li>`).join('')}</ul></div></details>`:''}
+    <div class="note">${md(p.link)}</div><p class="xs muted">Отметки шагов хранятся в этом браузере. Код проекта проверяет кнопка «Проверить тестами» ниже.</p></section>
+    ${p.task?taskHtml(n,i,p.task):''}`;
+}
 
 /* ----- lesson wiring ----- */
 let lessonContent=null;
@@ -2024,35 +2165,45 @@ function fillLesson(n,i){
   lessonContent=null;
   loadContent(n).then(c=>{
     if(!lesson||lesson.n!==n||lesson.i!==i)return;
-    const L=c.days[i];lessonContent=L;
-    const notes=$('#lessonNotes'),quiz=$('#lessonQuiz'),tasks=$('#lessonTasks');
+    const L=c.days[i];lessonContent=L;lessonVer=c.version||'';
+    const warm=$('#warmBox'),notes=$('#lessonNotes'),quiz=$('#lessonQuiz'),tasks=$('#lessonTasks'),proj=$('#lessonProject');
+    if(warm&&L.recall)warm.innerHTML=warmHtml(L);
     if(notes)notes.innerHTML=notesHtml(L);
     if(quiz)quiz.innerHTML=quizHtml(dkey(n,i),L);
-    if(tasks)tasks.innerHTML=`<p class="small">${PY_OK?'Код запускается прямо здесь. «Запустить» — выполнить со своим вводом, «Проверить тестами» — прогнать скрытые тесты. Подсказки H1–H3 открываются по одной и попадают в журнал.':'Решай в своём редакторе: запуск кода работает на сайте.'} ${L.tasks.some(t=>t.exam)?'<b>В экзаменационной задаче подсказки откроются только после первой проверки.</b>':''}</p>`+L.tasks.map(t=>taskHtml(n,i,t)).join('');
+    if(tasks){const core=L.tasks.filter(t=>!t.bonus),extra=L.tasks.filter(t=>t.bonus);
+      tasks.innerHTML=`<div class="note"><b>Рабочий порядок:</b> перескажи условие → составь примеры → напиши попытку → запусти → проверь тестами. ${PY_OK?'«Запустить» выполняет код с твоим вводом, «Проверить тестами» прогоняет примеры и скрытые граничные случаи.':'Здесь код не запускается: решай в своём редакторе, проверка тестами работает на сайте.'} Подсказки H1–H3 заранее подготовлены, не анализируют твой код и записываются в журнал.</div>
+        ${L.tasks.some(t=>t.exam)?'<div class="note warn"><b>Контрольная:</b> первые три задачи решай 75–90 минут без подсказок — они откроются только после первой проверки. Открытая подсказка делает попытку тренировочной.</div>':''}
+        ${core.map(t=>taskHtml(n,i,t)).join('')}
+        ${extra.length?`<div class="subhead"><h3>${icon('star')} Дополнительно · если продолжаешь после 4 часов</h3><p class="small muted">Если обязательные задачи не получаются, используй это время для их разбора. Число решённых задач не заменяет понимание.</p></div>${extra.map(t=>taskHtml(n,i,t)).join('')}`:''}`}
+    if(proj)proj.innerHTML=L.project?projectHtml(n,i,L):'';
     refreshEvidence();
   }).catch(()=>{
     const msg=location.protocol==='file:'?'Материал открывается на сайте: в локальном файле браузер не даёт его загрузить.':'Материал не загрузился. Проверь интернет и открой занятие ещё раз.';
-    ['#lessonNotes','#lessonQuiz','#lessonTasks'].forEach(s=>{const el=$(s);if(el)el.innerHTML=`<div class="note warn">${msg}</div>`});
+    ['#lessonNotes','#lessonQuiz','#lessonTasks','#lessonProject'].forEach(s=>{const el=$(s);if(el)el.innerHTML=`<div class="note warn">${msg}</div>`});
   });
 }
+/* results of the day's checks, split into required tasks, extra tasks and the project */
 function siteResults(n,i){
-  const id=dkey(n,i),q=state.quiz[id],tasks=Object.entries(state.tasks).filter(([k])=>k.startsWith(id+'t'));
-  const total=lessonContent&&lesson&&lesson.n===n&&lesson.i===i?lessonContent.tasks.length:null;
-  const solved=tasks.filter(([,v])=>v.passed).length,hint=tasks.reduce((a,[,v])=>maxHint(a,v.hint||'H0'),'H0');
-  return{q,solved,total,hint,any:!!q||tasks.length>0};
+  const id=dkey(n,i),L=lessonContent&&lesson&&lesson.n===n&&lesson.i===i?lessonContent:null;
+  const list=L?lessonTasks(L).map(t=>({id:taskId(n,i,t),kind:t.id==='p'?'p':t.bonus?'b':'c'})):Object.keys(state.tasks).filter(k=>k.startsWith(id+'t')&&/t(0\d|b\d|p)$/.test(k)).map(k=>({id:k,kind:/tp$/.test(k)?'p':/tb\d$/.test(k)?'b':'c'}));
+  const of=kind=>list.filter(x=>x.kind===kind),solved=xs=>xs.filter(x=>state.tasks[x.id]?.passed).length;
+  const core=of('c'),extra=of('b'),proj=of('p');
+  return{q:L?quizRec(id):state.quiz[id]||null,core:solved(core),coreTotal:L?core.length:null,extra:solved(extra),extraTotal:L?extra.length:null,
+    project:proj.length?solved(proj)>0:null,hint:list.reduce((a,x)=>maxHint(a,state.tasks[x.id]?.hint||'H0'),'H0'),any:!!(L?quizRec(id):state.quiz[id])||list.some(x=>state.tasks[x.id])};
 }
+const ofTotal=(a,b)=>b===null?String(a):`${a} из ${b}`;
 function evidenceHtml(n,i){
   if(!hasContent(n))return'';
   const r=siteResults(n,i);
-  if(!r.any)return`<div class="note">Результаты теста и задач с автопроверкой появятся здесь. Их можно подставить в журнал одной кнопкой.</div>`;
-  return`<div class="note gold"><b>Результаты на сайте:</b> ${r.q?`тест — лучший ${r.q.best}% (с первой попытки ${r.q.first}%)`:'тест не пройден'} · задачи — решено ${r.solved}${r.total!==null?' из '+r.total:''} · подсказки — ${r.hint==='H0'?'не открывались':'до '+r.hint}.<div style="margin-top:10px"><button class="btn btn-sm" data-action="fillEvidence">${icon('pen')} Подставить в журнал</button></div></div>`;
+  if(!r.any)return`<div class="note">Результаты теста, задач и проекта с автопроверкой появятся здесь. Их можно подставить в журнал одной кнопкой.</div>`;
+  return`<div class="note gold"><b>Результаты на сайте:</b> ${r.q?`тест — лучший ${r.q.best}% (с первой попытки ${r.q.first}%)`:'тест не пройден'} · обязательные задачи — ${ofTotal(r.core,r.coreTotal)}${r.extraTotal||r.extra?` · дополнительные — ${ofTotal(r.extra,r.extraTotal)}`:''}${r.project!==null?` · проект — ${r.project?'тесты пройдены':'не пройден'}`:''} · подсказки — ${r.hint==='H0'?'не открывались':'до '+r.hint}.<div style="margin-top:10px"><button class="btn btn-sm" data-action="fillEvidence">${icon('pen')} Подставить в журнал</button></div></div>`;
 }
 function refreshEvidence(){const el=$('#siteEvidence');if(el&&lesson)el.innerHTML=evidenceHtml(lesson.n,lesson.i)}
 function fillEvidence(){
   if(!lesson)return;const r=siteResults(lesson.n,lesson.i),f=$('#dayForm');if(!f)return;
-  const line=`Автопроверка на сайте: ${r.q?`тест ${r.q.best}% (с первой попытки ${r.q.first}%)`:'тест не пройден'}; задачи — решено ${r.solved}${r.total!==null?' из '+r.total:''}${r.total&&r.solved===r.total?' (все тесты пройдены)':''}${r.hint==='H0'?', без подсказок':', подсказки до '+r.hint}.`;
+  const line=`Автопроверка на сайте: ${r.q?`тест ${r.q.best}% (с первой попытки ${r.q.first}%)`:'тест не пройден'}; обязательные задачи — решено ${ofTotal(r.core,r.coreTotal)}${r.coreTotal&&r.core===r.coreTotal?' (все тесты пройдены)':''}${r.extraTotal||r.extra?`; дополнительные — ${ofTotal(r.extra,r.extraTotal)}`:''}${r.project!==null?`; проект Pulse Lite — ${r.project?'тесты пройдены':'не пройден'}`:''}${r.hint==='H0'?'; без подсказок':'; подсказки до '+r.hint}.`;
   const tests=f.elements.tests;if(!tests.value.includes('Автопроверка на сайте'))tests.value=(tests.value.trim()?tests.value.trim()+'\n':'')+line;
-  const ev=f.elements.evidence;if(!ev.value.trim())ev.value=`Решения задач на сайте (${dkey(lesson.n,lesson.i)})`;
+  const ev=f.elements.evidence;if(!ev.value.trim())ev.value=`Решения задач и проекта на сайте (${dkey(lesson.n,lesson.i)})`;
   const h=f.elements.hint;if(!h.value)h.value=r.hint;
   f.dispatchEvent(new Event('input',{bubbles:true}));
   toast('Результаты подставлены. Проверь поля и сохрани запись.');
