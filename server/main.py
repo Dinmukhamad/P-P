@@ -129,12 +129,13 @@ def snapshot(row) -> dict:
     return {"state": data, "revision": revision, "saved_at": iso(client_saved_at), "updated_at": iso(updated_at)}
 
 
-@app.get("/")
+# HEAD тоже разрешён: так проверяют адрес мониторинги вроде UptimeRobot.
+@app.api_route("/", methods=["GET", "HEAD"])
 def root():
     return {"service": "python-backend-quest-api", "docs": "/docs"}
 
 
-@app.get("/health")
+@app.api_route("/health", methods=["GET", "HEAD"])
 def health():
     with db() as conn:
         conn.execute("select 1")

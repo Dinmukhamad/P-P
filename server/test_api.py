@@ -36,6 +36,8 @@ def test_requires_the_sync_key(client):
     assert client.get("/api/state").status_code == 401
     assert client.get("/api/state", headers={"Authorization": "Bearer wrong"}).status_code == 401
     assert client.get("/health").json() == {"ok": True}
+    assert client.head("/health").status_code == 200
+    assert client.head("/").status_code == 200
 
 
 def test_empty_database_returns_revision_zero(client):
