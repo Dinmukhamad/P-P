@@ -635,6 +635,64 @@ table.log td{padding:12px;border-bottom:1px solid var(--line);vertical-align:top
 .cel-body p{color:var(--ink-2)}
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:95}
 
+/* ---------- study material ---------- */
+.notes{display:grid;gap:12px;max-width:72ch}
+.notes p,.notes li{font-size:16px;line-height:1.65;color:var(--ink)}
+.notes .nh{font:700 18px/1.3 var(--font-display);margin-top:8px;letter-spacing:-.01em}
+.notes ul{display:grid;gap:4px}
+.notes code,.task-text code,.qq code,.qwhy code,.cheat code,.note code,.xs code,.checks code{font-family:var(--font-mono);font-size:.88em;background:var(--bg-2);border:1px solid var(--line);padding:1px 6px;border-radius:6px;color:var(--ink);white-space:nowrap}
+.codeblock{border-radius:14px;border:1px solid var(--line);background:var(--surface-2);overflow:hidden;min-width:0}
+.codeblock pre{margin:0;padding:12px 14px;overflow-x:auto;font:13.5px/1.6 var(--font-mono);color:var(--ink);tab-size:4}
+code,pre,kbd,samp,textarea.editor,textarea.stdin,.qa-text{font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0}
+.codeblock pre code{white-space:pre;background:none;border:0;padding:0;border-radius:0;font:inherit;color:inherit}
+.codeout{border-top:1px dashed var(--line-2);background:color-mix(in srgb,var(--ok) 6%,var(--surface));position:relative}
+.codeout span{position:absolute;top:6px;right:10px;font:600 10px/1 var(--font-mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.codeout pre{margin:0;padding:10px 14px;overflow-x:auto;font:13.5px/1.55 var(--font-mono);color:var(--ink);white-space:pre-wrap}
+.codeout.err{background:var(--bad-soft)}
+.codeout.err pre{color:var(--bad)}
+.tc{color:var(--muted);font-style:italic}.ts{color:var(--ok)}.tk{color:var(--w9);font-weight:600}.tn{color:var(--w7)}.tb{color:var(--w3)}
+table.cheat{width:100%;border-collapse:collapse;font-size:14.5px}
+table.cheat td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+table.cheat td:first-child{white-space:nowrap;width:1%}
+.quiz{display:grid;gap:14px}
+.qq{border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;margin:0;display:grid;gap:10px;min-width:0;background:var(--surface)}
+.qq legend{display:flex;gap:10px;align-items:flex-start;font-weight:650;font-size:15.5px;line-height:1.45;padding:0 4px}
+.qn{flex:none;width:24px;height:24px;border-radius:8px;display:grid;place-items:center;background:var(--blue-soft);color:var(--blue-ink);font:800 12px/1 var(--font-display)}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);cursor:pointer;font-size:15px;line-height:1.45;background:var(--surface-2)}
+.opt input{width:18px;height:18px;flex:none;margin-top:2px;accent-color:var(--blue)}
+.opt:has(input:checked){border-color:var(--blue);background:var(--blue-soft)}
+.qa-text{font-family:var(--font-mono)!important}
+.qq.ok{border-color:color-mix(in srgb,var(--ok) 55%,var(--line))}
+.qq.bad{border-color:color-mix(in srgb,var(--bad) 55%,var(--line))}
+.qq.ok .qn{background:var(--ok);color:#fff}.qq.bad .qn{background:var(--bad);color:#fff}
+.qq .opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.qwhy{font-size:14.5px;line-height:1.5;padding:10px 12px;border-radius:12px;background:var(--surface-2);color:var(--ink-2)}
+.task-card{border:1.5px solid var(--line);border-radius:20px;padding:16px;display:grid;gap:12px;background:var(--surface);min-width:0}
+.task-card.solved{border-color:color-mix(in srgb,var(--ok) 50%,var(--line));background:linear-gradient(180deg,color-mix(in srgb,var(--ok) 6%,var(--surface)),var(--surface) 120px)}
+.task-card h3{font:700 17px/1.3 var(--font-display)}
+.task-text{display:grid;gap:8px;font-size:15.5px;line-height:1.6}
+.examples{display:grid;gap:8px}
+.ex{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.ex>div{border:1px solid var(--line);border-radius:12px;background:var(--surface-2);min-width:0;position:relative}
+.ex span{display:block;padding:6px 10px 0;font:600 10px/1 var(--font-mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.ex pre{margin:0;padding:6px 10px 10px;font:13.5px/1.5 var(--font-mono);overflow-x:auto;white-space:pre-wrap}
+textarea.editor{font:14px/1.55 var(--font-mono)!important;tab-size:4;white-space:pre;overflow-x:auto;background:var(--surface-2);min-height:150px;resize:vertical}
+textarea.stdin{font-family:var(--font-mono)!important;font-size:14px!important}
+.task-actions{gap:8px}
+.hint-btns{display:inline-flex;gap:2px}
+.hint-btns .btn{min-height:34px;padding:6px 10px;font-family:var(--font-mono)}
+.hints{display:grid;gap:8px}
+.hints:empty{display:none}
+.runout{display:grid;gap:10px;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface-2)}
+.runout.ok{border-color:color-mix(in srgb,var(--ok) 50%,var(--line));background:var(--ok-soft)}
+.runout.bad{border-color:color-mix(in srgb,var(--bad) 40%,var(--line))}
+.runout .codeout{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.tdots{display:flex;flex-wrap:wrap;gap:6px}
+.tdot{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font:700 12px/1 var(--font-mono);color:#fff;background:var(--bad)}
+.tdot.ok{background:var(--ok)}
+.fail{display:grid;gap:8px;font-size:14.5px}
+
 /* ---------- motion & print ---------- */
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -853,12 +911,12 @@ const WORLDS=[
   {realm:'Руины легаси',boss:'Призрак Легаси'},
   {realm:'Пик Junior',boss:'Финальный собеседующий'}];
 const RANKS=['Путник','Знаток основ','Мастер инструментов','Веб-следопыт','Хранитель данных','Кузнец API','Строитель Pulse','Инженер эксплуатации','Чтец чужого кода','Junior Backend'];
-const XP={lesson:100,exam:150,ind:10,review:15,boss:200,partial:80,fail:30,world:500};
+const XP={lesson:100,exam:150,ind:10,review:15,boss:200,partial:80,fail:30,world:500,quiz:30,task:30,taskHint:20,taskH3:10};
 const VIEWS=[['today','Сегодня','tent'],['map','Карта','map'],['log','Журнал','journal'],['projects','Проекты','cube'],['rules','Правила','dice'],['library','Материалы','book']];
 const LEGACY={overview:'today',plan:'map',progress:'log',method:'rules',resources:'library'};
 
 /* ---------- state: same format and rules as the original file ---------- */
-const initial=()=>({version:1,start:CURRICULUM.meta.start,activeWeek:1,theme:'light',pauses:[],days:{},reviews:{},scores:{},gates:{},passed:{}});
+const initial=()=>({version:1,start:CURRICULUM.meta.start,activeWeek:1,theme:'light',pauses:[],days:{},reviews:{},scores:{},gates:{},passed:{},quiz:{},tasks:{}});
 function validate(x){
   if(!x||typeof x!=='object'||x.version!==1||!dateValid(x.start)||new Date(x.start+'T12:00:00Z').getUTCDay()!==1)throw Error('Неверный формат или дата старта.');
   const d=initial(),text=v=>typeof v==='string'?v.slice(0,100000):'',validObj=v=>v&&typeof v==='object'&&!Array.isArray(v);
@@ -877,11 +935,14 @@ function validate(x){
   if(validObj(x.scores))for(const[k,v]of Object.entries(x.scores)){if(!/^([1-9]|[1-3][0-9]|4[0-4])$/.test(k)||!validObj(v))continue;const row={};for(const field of['date','reviewer','evidence','decision','next'])row[field]=text(v[field]);for(const[field,max]of[['theory',20],['practice',25],['independent',25],['debug',15],['explain',15]]){row[field]=v[field]===undefined?'':String(v[field]);if(row[field]!==''&&(!Number.isInteger(Number(row[field]))||Number(row[field])<0||Number(row[field])>max))throw Error('Неверная оценка недели.');}d.scores[k]=row;}
   if(validObj(x.gates))for(let p=1;p<=9;p++){d.gates[p]={};for(let i=0;i<4;i++)d.gates[p][i]=x.gates[p]?.[i]===true;}
   if(validObj(x.passed))for(let p=1;p<=9;p++)d.passed[p]=!!x.passed[p];
+  const pct=v=>Number.isFinite(Number(v))?Math.max(0,Math.min(100,Math.round(Number(v)))):0,cnt=v=>Math.max(0,Math.min(9999,parseInt(v)||0));
+  if(validObj(x.quiz))for(const[k,v]of Object.entries(x.quiz)){if(!/^w([1-9]|[1-3][0-9]|4[0-4])d[1-5]$/.test(k)||!validObj(v))continue;d.quiz[k]={first:pct(v.first),best:pct(v.best),last:pct(v.last),attempts:cnt(v.attempts),date:dateValid(v.date)?v.date:''}}
+  if(validObj(x.tasks))for(const[k,v]of Object.entries(x.tasks)){if(!/^w([1-9]|[1-3][0-9]|4[0-4])d[1-5]t[1-9]$/.test(k)||!validObj(v))continue;d.tasks[k]={passed:v.passed===true,attempts:cnt(v.attempts),hint:/^H[0-4]$/.test(v.hint)?v.hint:'H0',code:text(v.code).slice(0,5000),date:dateValid(v.date)?v.date:''}}
   if(validObj(x.reviews))for(const[k,v]of Object.entries(x.reviews)){if(!/^w([1-9]|[1-3][0-9]|4[0-4])d[1-5]@\d{4}-\d{2}-\d{2}\+(1|3|7|14)$/.test(k)||!validObj(v)||!dateValid(v.date))continue;d.reviews[k]={date:v.date,outcome:v.outcome==='passed'?'passed':'repeat',note:text(v.note),attempts:Array.isArray(v.attempts)?v.attempts.filter(a=>validObj(a)&&dateValid(a.date)).map(a=>({date:a.date,outcome:a.outcome==='passed'?'passed':'repeat',note:text(a.note)})):[]};}
   d.pauses=Array.isArray(x.pauses)?x.pauses.filter(p=>validObj(p)&&Number.isInteger(p.fromWeek)&&p.fromWeek>=1&&p.fromWeek<=44&&Number.isInteger(p.weeks)&&p.weeks>=1&&p.weeks<=52).slice(0,30).map(p=>({fromWeek:p.fromWeek,weeks:p.weeks,reason:text(p.reason)})):[];return d;
 }
 const canon=s=>{try{return JSON.stringify(validate(s))}catch(e){return JSON.stringify(s)}};
-function hasProgress(s){return Object.keys(s.days).length>0||Object.keys(s.scores).length>0||Object.keys(s.reviews).length>0||s.pauses.length>0||Object.values(s.passed).some(Boolean)||Object.values(s.gates).some(g=>g&&Object.values(g).some(Boolean))||s.start!==CURRICULUM.meta.start||s.activeWeek!==1}
+function hasProgress(s){return Object.keys(s.days).length>0||Object.keys(s.quiz||{}).length>0||Object.keys(s.tasks||{}).length>0||Object.keys(s.scores).length>0||Object.keys(s.reviews).length>0||s.pauses.length>0||Object.values(s.passed).some(Boolean)||Object.values(s.gates).some(g=>g&&Object.values(g).some(Boolean))||s.start!==CURRICULUM.meta.start||s.activeWeek!==1}
 
 let state=initial(),storageOk=true,loadWarning='';
 let view='today',phaseFilter='all',search='',statusFilter='all',lesson=null;
@@ -934,7 +995,9 @@ function xpParts(){
   const reviews=reviewItems().filter(r=>r.passed).length*XP.review;
   let weeks=0;for(const w of W){const t=scoreTotal(state.scores[w.n]);if(t!==null)weeks+=t>=80?XP.boss:t>=60?XP.partial:XP.fail}
   const worlds=PH.filter(p=>state.passed[p.id]).length*XP.world;
-  return{lessons,ind,reviews,weeks,worlds,total:lessons+ind+reviews+weeks+worlds};
+  let practice=Object.values(state.quiz).filter(q=>q.best>=80).length*XP.quiz;
+  for(const t of Object.values(state.tasks))if(t.passed)practice+=t.hint==='H0'?XP.task:t.hint==='H3'||t.hint==='H4'?XP.taskH3:XP.taskHint;
+  return{lessons,ind,reviews,weeks,worlds,practice,total:lessons+ind+reviews+weeks+worlds+practice};
 }
 const levelFloor=L=>300*(L-1)+50*(L-1)*(L-2);
 function levelInfo(xp){let L=1;while(levelFloor(L+1)<=xp)L++;const a=levelFloor(L),b=levelFloor(L+1);return{L,into:xp-a,need:b-a,pct:(xp-a)/(b-a)}}
@@ -954,6 +1017,7 @@ function achievements(){
   const scores=W.map(w=>scoreTotal(state.scores[w.n])).filter(t=>t!==null),cnt=f=>done.filter(f).length;
   const list=[
     ['first','Первый квест','Выполнить первое занятие с доказательствами','play',done.length,1],
+    ['task1','Зелёные тесты','Решить первую задачу с автопроверкой','code',Object.values(state.tasks).filter(t=>t.passed).length,1],
     ['week','Неделя без пробелов','Закрыть все пять занятий одной недели','cal',Math.max(0,...W.map(completeCount)),5],
     ['boss','Победа над боссом','Получить 80+ на проверке недели','swords',scores.filter(t=>t>=80).length,1],
     ['flawless','Чистая победа','Получить 95+ на проверке недели','crown',scores.filter(t=>t>=95).length,1],
@@ -971,6 +1035,8 @@ function achievements(){
     ['h100','Сто часов','100 часов фактической работы в журнале','clock',h,100],
     ['half','Экватор','110 выполненных занятий','flag',done.length,110],
     ['all','Все 220','Выполнить все 220 занятий','trophy',done.length,220],
+    ['clean10','Чистый код','Решить 10 задач с автопроверкой без подсказок','shield',Object.values(state.tasks).filter(t=>t.passed&&t.hint==='H0').length,10],
+    ['quiz10','Отличник','10 тестов с первой попытки на 80% и выше','target',Object.values(state.quiz).filter(q=>q.first>=80).length,10],
     ['junior','Junior Backend','Пройти испытание финального мира','w9',state.passed[9]?1:0,1]];
   return list.map(([id,name,desc,ic,v,goal])=>({id,name,desc,icon:ic,value:v,goal,got:v>=goal,pct:Math.min(1,v/goal)}));
 }
@@ -1024,7 +1090,7 @@ function viewToday(){
       <h1 class="quest-title">${esc(d.title)}</h1>
       <div class="chips">${d.learn.map(x=>`<span class="chip code">${esc(x)}</span>`).join('')}</div>
       <p class="quest-task">${esc(d.task)}</p>
-      <div class="quest-meta"><span>${icon('cal')} ${fmtDay(scheduled(w.n,i))}</span><span>${icon('clock')} ${i===4?'экзамен и защита':'4 часа по расписанию'}</span><span>${icon('star')} +${dayXp(i)} XP</span></div>`;
+      <div class="quest-meta"><span>${icon('cal')} ${fmtDay(scheduled(w.n,i))}</span><span>${icon('clock')} ${i===4?'экзамен и защита':'4 часа по расписанию'}</span><span>${icon('star')} +${dayXp(i)} XP</span>${hasContent(w.n)?`<span>${icon('target')} конспект, тест и задачи с автопроверкой</span>`:''}</div>`;
     cta=`<button class="btn btn-gold btn-big" data-day="${w.n}:${i}">${icon('play')} ${state.days[dkey(w.n,i)]?'Продолжить квест':'Начать квест'}</button><button class="btn" data-week="${w.n}">Вся неделя ${w.n}</button>`;
   }else if(score===null){
     main=`<span class="eyebrow">${icon('swords')} Босс недели</span><h1 class="quest-title">Пять занятий записаны. Пора на проверку недели</h1><p class="quest-task">${esc(w.exam)}</p><div class="quest-meta"><span>${icon('star')} до +${XP.boss} XP за 80+ баллов</span></div>`;
@@ -1157,7 +1223,7 @@ function viewLog(){
   <div class="grid-2"><section class="panel stack"><h2>Повторить сейчас</h2>${now.length?`<div>${now.slice(0,30).map(reviewRow).join('')}</div>`:'<div class="empty">Сроков повторения пока нет. После выполнения занятия появятся даты +1, +3, +7 и +14 дней.</div>'}${now.length>30?`<p class="small muted">Показаны первые 30 из ${now.length}; после выполнения появятся следующие.</p>`:''}</section>
     <section class="panel stack"><h2>Ближайшие повторения</h2><div>${pending.filter(r=>r.due>today()).slice(0,8).map(reviewRow).join('')||'<p class="muted small">Пока нет будущих повторений.</p>'}</div><div class="note">Повторение — active recall: сначала ответ или решение по памяти, затем сверка. Неудачную попытку можно назначить снова на следующий день.</div></section></div>
   <section class="panel stack"><div class="section-head"><h2>Записи занятий</h2><button class="btn btn-sm" data-action="export">${icon('download')} Резервная копия JSON</button></div>
-    <div class="table-wrap"><table class="log"><thead><tr><th>Дата / занятие</th><th>Факт</th><th>Помощь</th><th>Результат и ошибки</th><th>Состояние</th></tr></thead><tbody>${allLogs().sort((a,b)=>String(b.log.date).localeCompare(String(a.log.date))).map(x=>`<tr><td><button class="btn btn-ghost btn-sm" data-day="${x.w.n}:${x.i}" data-step="4">Н${x.w.n} · Д${x.i+1}</button><div class="small muted">${dateValid(x.log.date)?fmt(x.log.date):'Дата не указана'}</div><div>${esc(x.d.title)}</div></td><td class="num">${Number(x.log.minutes)||0} мин</td><td>${esc(x.log.hint||'Не указана')}<br><span class="small muted">${x.log.independence===''||x.log.independence===undefined?'нет оценки':esc(x.log.independence)+'/4'}</span></td><td style="min-width:230px">${esc(x.log.outcome||'Нет результата')}<div class="small muted">${esc(x.log.error||'Ошибки не записаны')}</div>${x.log.commit?`<div class="small">Commit: ${esc(x.log.commit)}</div>`:''}</td><td><span class="badge ${x.log.completed?'':'neutral'}">${x.log.completed?'Выполнено':'В работе'}</span></td></tr>`).join('')||'<tr><td colspan="5">Пока нет записей. Открой занятие и сохрани фактический результат.</td></tr>'}</tbody></table></div></section>
+    <div class="table-wrap"><table class="log"><thead><tr><th>Дата / занятие</th><th>Факт</th><th>Помощь</th><th>Результат и ошибки</th><th>Состояние</th></tr></thead><tbody>${allLogs().sort((a,b)=>String(b.log.date).localeCompare(String(a.log.date))).map(x=>`<tr><td><button class="btn btn-ghost btn-sm" data-day="${x.w.n}:${x.i}" data-step="log">Н${x.w.n} · Д${x.i+1}</button><div class="small muted">${dateValid(x.log.date)?fmt(x.log.date):'Дата не указана'}</div><div>${esc(x.d.title)}</div></td><td class="num">${Number(x.log.minutes)||0} мин</td><td>${esc(x.log.hint||'Не указана')}<br><span class="small muted">${x.log.independence===''||x.log.independence===undefined?'нет оценки':esc(x.log.independence)+'/4'}</span></td><td style="min-width:230px">${esc(x.log.outcome||'Нет результата')}<div class="small muted">${esc(x.log.error||'Ошибки не записаны')}</div>${x.log.commit?`<div class="small">Commit: ${esc(x.log.commit)}</div>`:''}</td><td><span class="badge ${x.log.completed?'':'neutral'}">${x.log.completed?'Выполнено':'В работе'}</span></td></tr>`).join('')||'<tr><td colspan="5">Пока нет записей. Открой занятие и сохрани фактический результат.</td></tr>'}</tbody></table></div></section>
   <section class="panel stack"><h2>Проверки недель</h2>${assessed.length?`<div>${assessed.map(w=>`<div class="review-row"><div><b>Неделя ${w.n} · ${esc(w.title)}</b><small>${fmt(state.scores[w.n].date)} · ${esc(state.scores[w.n].decision||'Решение не записано')}</small><div style="margin-top:6px">${scoreBadge(state.scores[w.n])}</div></div><button class="btn btn-sm" data-score="${w.n}">Открыть</button></div>`).join('')}</div>`:'<p class="muted small">Оценки не выставлены. Записывай проверку после задачи, отладки и объяснения.</p>'}</section>
   <section class="panel stack" id="achievements" style="scroll-margin-top:90px"><div class="section-head"><div class="stack" style="gap:4px"><span class="eyebrow">${icon('trophy')} ${ach.filter(a=>a.got).length}/${ach.length} получено</span><h2>Достижения</h2></div><span class="badge gold">${num(xpParts().total)} XP</span></div><div class="ach-grid">${ach.map(achCard).join('')}</div></section>`;
 }
@@ -1207,7 +1273,7 @@ function viewRules(){
       <div class="note">Повторения назначаются от фактической даты выполненного занятия: через 1, 3, 7 и 14 дней.</div></section>
   </div>
   <section class="panel stack"><div class="section-head"><h2>Как начисляется опыт</h2><span class="badge gold">${icon('star')} только из записей журнала</span></div>
-    <div class="grid-2"><table class="xp-table"><tbody><tr><td>Занятие с доказательствами (дни 1–4)</td><td>+${XP.lesson} XP</td></tr><tr><td>Экзаменационный день (день 5)</td><td>+${XP.exam} XP</td></tr><tr><td>Бонус за самостоятельность 0–4</td><td>+${XP.ind} XP за уровень</td></tr><tr><td>Успешное повторение +1/+3/+7/+14</td><td>+${XP.review} XP</td></tr></tbody></table>
+    <div class="grid-2"><table class="xp-table"><tbody><tr><td>Занятие с доказательствами (дни 1–4)</td><td>+${XP.lesson} XP</td></tr><tr><td>Экзаменационный день (день 5)</td><td>+${XP.exam} XP</td></tr><tr><td>Бонус за самостоятельность 0–4</td><td>+${XP.ind} XP за уровень</td></tr><tr><td>Успешное повторение +1/+3/+7/+14</td><td>+${XP.review} XP</td></tr><tr><td>Тест занятия на 80%+ (лучший результат)</td><td>+${XP.quiz} XP</td></tr><tr><td>Задача с автопроверкой: без подсказок / H1–H2 / H3</td><td>+${XP.task} / ${XP.taskHint} / ${XP.taskH3} XP</td></tr></tbody></table>
     <table class="xp-table"><tbody><tr><td>Проверка недели 80–100</td><td>+${XP.boss} XP</td></tr><tr><td>Проверка недели 60–79</td><td>+${XP.partial} XP</td></tr><tr><td>Проверка недели 0–59 (честная попытка)</td><td>+${XP.fail} XP</td></tr><tr><td>Испытание мира пройдено</td><td>+${XP.world} XP и новое звание</td></tr></tbody></table></div>
     <p class="small muted">Уровень растёт от опыта, звание — только за пройденные испытания миров. Если запись меняется или снимается отметка, опыт пересчитывается. Серия считает учебные дни подряд: выходные и паузы её не прерывают.</p></section>
   <section class="panel stack"><h2>Как просить помощь</h2><p class="small">Передай условие, своё понимание, вход, нужный результат, алгоритм, попытку кода, ошибку и точное место затруднения. Наставник сначала даёт следующий уровень подсказки, не переписывает функцию целиком.</p><div class="command" id="helpTemplate">${esc(HELP_TEMPLATE)}</div><div><button class="btn btn-sm" data-copy="helpTemplate">${icon('copy')} Скопировать шаблон</button></div></section>
@@ -1240,24 +1306,25 @@ function openWeek(n){
   show('weekDialog');
 }
 
-const STEPS=i=>[['warm','Разминка','recall'],['theory','Теория','bulb'],['practice','Практика','code'],i===4?['boss','Босс','swords']:['project','Проект','hammer'],['log','Журнал','pen']];
+const STEPS=(n,i)=>[['warm','Разминка','recall'],['theory',hasContent(n)?'Конспект':'Теория','bulb'],...(hasContent(n)?[['quiz','Тест','target']]:[]),['practice','Практика','code'],i===4?['boss','Босс','swords']:['project','Проект','hammer'],['log','Журнал','pen']];
 function openDay(n,i,step=0){
   const w=W[n-1],d=w.days[i],id=dkey(n,i),saved=state.days[id]||{},draft=ui.drafts[id],l=draft?{...saved,...draft}:saved,help=l.hint||'',p=PH[w.phase-1];
-  lesson={n,i,step};
-  const steps=STEPS(i);
+  const steps=STEPS(n,i);if(typeof step==='string')step=Math.max(0,steps.findIndex(x=>x[0]===step));
+  lesson={n,i,step};lessonContent=null;
   const panes={
     warm:`<div class="note"><b>Зачем:</b> ${esc(w.goal)}<br><b>Результат недели:</b> ${esc(w.artifact)}</div>
       <div class="block"><h3>${icon('recall')} Повторение перед началом</h3><ul class="checks">${w.questions.map(q=>`<li>${icon('bulb')}<span>${esc(q)}</span></li>`).join('')}</ul><p class="small muted">Сначала ответ по памяти. Если тема новая — запиши предположение и вернись к вопросу после практики.</p></div>`,
-    theory:`<div class="block"><h3>${icon('bulb')} Тема и опорные понятия</h3><div class="chips">${d.learn.map(x=>`<span class="chip code">${esc(x)}</span>`).join('')}</div><p class="small">Найди соответствующую тему в текущем курсе или документации этапа. Кратко объясни идею, выпиши один пример и закрой его перед собственной попыткой. Не открывай несколько больших курсов.</p></div>
+    theory:`${hasContent(n)?'<div id="lessonNotes" class="stack"><p class="small muted">Загружаю конспект…</p></div>':''}<div class="block"><h3>${icon('bulb')} Тема и опорные понятия</h3><div class="chips">${d.learn.map(x=>`<span class="chip code">${esc(x)}</span>`).join('')}</div><p class="small">Найди соответствующую тему в текущем курсе или документации этапа. Кратко объясни идею, выпиши один пример и закрой его перед собственной попыткой. Не открывай несколько больших курсов.</p></div>
       <div class="block"><h3>${icon('book')} Короткая опора</h3><p class="prose">${esc(w.theory)}</p></div>
       <div class="block"><h3>${icon('out')} Материалы</h3><div class="chips">${p.resources.map(rid=>RES.find(r=>r.id===rid)).map(r=>`<a class="chip" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(r.name)} ${icon('out')}</a>`).join('')}</div></div>`,
-    practice:`<div class="block"><h3>${icon('code')} Самостоятельная практика</h3><p class="task">${esc(d.task)}</p><ol class="steps"><li>Перескажи условие; укажи вход и выход.</li><li>Приведи минимум два обычных примера и граничные/ошибочные случаи.</li><li>Напиши алгоритм словами, затем первую попытку кода.</li><li>Проверь ожидание и факт. При ошибке сформулируй гипотезу.</li></ol></div>
+    quiz:`<div id="lessonQuiz"><p class="small muted">Загружаю тест…</p></div>`,
+    practice:`${hasContent(n)?`<div class="block"><h3>${icon('code')} Задачи с автопроверкой</h3><div id="lessonTasks" class="stack"><p class="small muted">Загружаю задачи…</p></div></div>`:''}<div class="block"><h3>${icon('code')} ${hasContent(n)?'Задача из плана — в своём редакторе':'Самостоятельная практика'}</h3><p class="task">${esc(d.task)}</p><ol class="steps"><li>Перескажи условие; укажи вход и выход.</li><li>Приведи минимум два обычных примера и граничные/ошибочные случаи.</li><li>Напиши алгоритм словами, затем первую попытку кода.</li><li>Проверь ожидание и факт. При ошибке сформулируй гипотезу.</li></ol></div>
       <div class="block"><h3>${icon('list')} Что проверить</h3><ul class="checks">${d.checks.map(x=>`<li>${icon('check')}<span>${esc(x)}</span></li>`).join('')}</ul></div>
       <div class="block"><h3>${icon('target')} Проверка понимания</h3><p class="small">Объясни решение без чтения кода, назови типы основных значений, покажи один неверный вход и измени одно условие задачи. Если это не получается, тему ещё закрепляем.</p></div>`,
     project:`<div class="block"><h3>${icon('hammer')} Проектные 45 минут</h3><p>${esc(w.project)}</p><p class="small muted">${['Сегодня зафиксируй поведение, входы, выходы и ограничения.','Сегодня составь план и разбери один маленький фрагмент, соответствующий теме.','Сегодня проследи данные и проверь смешанный сценарий; неизвестные части пометь явно.','Сегодня закончи один небольшой шаг и проверь ошибки.','Сегодня защити результат, тесты, diff и следующий шаг.'][i]}</p></div>${scheduleDetails(i)}`,
     boss:`<div class="boss"><h3>${icon('swords')} Экзамен без подсказок до попытки</h3><p>${esc(w.exam)}</p><div><strong>Поиск ошибки</strong><p>${esc(w.debug)}</p></div></div>
       <div class="block"><h3>${icon('hammer')} Проектные 45 минут</h3><p>${esc(w.project)}</p><p class="small muted">Сегодня защити результат, тесты, diff и следующий шаг.</p></div>${scheduleDetails(i)}`,
-    log:`<p class="small muted">Запиши результат и помощь честно. Занятие можно сохранить в работе. Для отметки «выполнено» нужны дата, время, результат, код/файл и проверенные случаи.</p>
+    log:`<div id="siteEvidence">${evidenceHtml(n,i)}</div><p class="small muted">Запиши результат и помощь честно. Занятие можно сохранить в работе. Для отметки «выполнено» нужны дата, время, результат, код/файл и проверенные случаи.</p>
       ${draft?'<div class="note gold">Восстановлены несохранённые изменения из этого браузера. Сохрани запись или закрой без сохранения.</div>':''}
       <form id="dayForm" data-id="${id}" autocomplete="off"><div class="formgrid">
         <label>Фактическая дата<input id="f-date" name="date" type="date" max="${today()}" value="${esc(l.date||today())}"></label>
@@ -1281,10 +1348,11 @@ function openDay(n,i,step=0){
   <div class="sheet-body" style="${wc(w.phase)}">${steps.map(([k],s)=>`<section class="pane" role="tabpanel" id="pane-${k}" aria-labelledby="tab-${k}" ${s===step?'':'hidden'}>${panes[k]}</section>`).join('')}</div>
   <div class="sheet-foot"><button class="btn" data-nav="prev">${icon('left')} Назад</button><span class="spacer"></span><span class="xs muted" id="stepCount"></span><button class="btn btn-primary" data-nav="next" id="stepNext">Далее ${icon('right')}</button></div>`;
   setStep(step);show('dayDialog');
+  if(hasContent(n))fillLesson(n,i);
 }
 function scheduleDetails(i){return`<details class="more"><summary>${icon('down')} Показать расписание занятия</summary><div><div class="tabs-mini"><button class="btn btn-sm" aria-pressed="true" data-session="normal">Обычное · 240 мин</button><button class="btn btn-sm" aria-pressed="false" data-session="heavy">Тяжёлый день · 90 мин</button></div><div id="sessionSchedule">${scheduleHtml(false,i===4)}</div></div></details>`}
 function setStep(s){
-  if(!lesson)return;const steps=STEPS(lesson.i);s=Math.max(0,Math.min(steps.length-1,s));lesson.step=s;
+  if(!lesson)return;const steps=STEPS(lesson.n,lesson.i);s=Math.max(0,Math.min(steps.length-1,s));lesson.step=s;
   $$('#dayDialog .step').forEach((b,k)=>{b.setAttribute('aria-selected',String(k===s));if(k<s)b.classList.add('seen')});
   $$('#dayDialog .pane').forEach((p,k)=>p.hidden=k!==s);
   const last=s===steps.length-1,nx=$('#stepNext');
@@ -1420,15 +1488,15 @@ async function copyFrom(id){const el=document.getElementById(id);if(!el)return;c
 const cloud={on:false,col:null,last:{},timer:0,busy:false,dirty:false,unsub:null};
 function setSync(kind,text){const el=$('#syncState');if(!el)return;el.className='sync '+(kind==='on'?'on':kind==='wait'?'wait':'');el.textContent=text||(kind==='on'?'Прогресс синхронизирован с аккаунтом':kind==='wait'?'Сохраняю…':'Прогресс хранится в этом браузере')}
 function splitDocs(s){const docs={core:{v:1,start:s.start,activeWeek:s.activeWeek,theme:s.theme,pauses:s.pauses,gates:s.gates,passed:s.passed,scores:s.scores,savedAt:ui.savedAt||''}};
-  for(const p of PH){const days={},reviews={};for(const[k,v]of Object.entries(s.days)){const n=Number(k.slice(1).split('d')[0]);if(n>=p.weeks[0]&&n<=p.weeks[1])days[k]=v}for(const[k,v]of Object.entries(s.reviews)){const n=Number(k.slice(1).split('d')[0]);if(n>=p.weeks[0]&&n<=p.weeks[1])reviews[k]=v}docs['p'+p.id]={days,reviews}}
+  for(const p of PH){const days={},reviews={};for(const[k,v]of Object.entries(s.days)){const n=Number(k.slice(1).split('d')[0]);if(n>=p.weeks[0]&&n<=p.weeks[1])days[k]=v}for(const[k,v]of Object.entries(s.reviews)){const n=Number(k.slice(1).split('d')[0]);if(n>=p.weeks[0]&&n<=p.weeks[1])reviews[k]=v}const quiz={},tasks={};for(const[k,v]of Object.entries(s.quiz||{})){const n=Number(k.slice(1).split('d')[0]);if(n>=p.weeks[0]&&n<=p.weeks[1])quiz[k]=v}for(const[k,v]of Object.entries(s.tasks||{})){const n=Number(k.slice(1).split('d')[0]);if(n>=p.weeks[0]&&n<=p.weeks[1])tasks[k]=v}docs['p'+p.id]={days,reviews,quiz,tasks}}
   return docs}
-function joinDocs(docs){const c=docs.core;if(!c)return null;const x={version:1,start:c.start,activeWeek:c.activeWeek,theme:c.theme,pauses:c.pauses||[],gates:c.gates||{},passed:c.passed||{},scores:c.scores||{},days:{},reviews:{}};for(const p of PH){const d=docs['p'+p.id];if(d){Object.assign(x.days,d.days||{});Object.assign(x.reviews,d.reviews||{})}}return x}
+function joinDocs(docs){const c=docs.core;if(!c)return null;const x={version:1,start:c.start,activeWeek:c.activeWeek,theme:c.theme,pauses:c.pauses||[],gates:c.gates||{},passed:c.passed||{},scores:c.scores||{},days:{},reviews:{},quiz:{},tasks:{}};for(const p of PH){const d=docs['p'+p.id];if(d){Object.assign(x.days,d.days||{});Object.assign(x.reviews,d.reviews||{});Object.assign(x.quiz,d.quiz||{});Object.assign(x.tasks,d.tasks||{})}}return x}
 const snapDocs=qs=>{const docs={};qs.docs.forEach(d=>{if(d.exists)docs[d.id]=d.data()});return docs};
 function adopt(v,docs){state=v;reconcilePassed();try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}ui.savedAt=String(docs.core?.savedAt||ui.savedAt||'');saveUI();for(const[id,b]of Object.entries(docs))cloud.last[id]=JSON.stringify(b);render()}
 function cloudPush(){if(!cloud.on)return;cloud.dirty=true;clearTimeout(cloud.timer);cloud.timer=setTimeout(cloudFlush,700)}
 async function cloudFlush(){
   if(!cloud.on||cloud.busy)return;cloud.busy=true;cloud.dirty=false;setSync('wait');
-  try{for(const[id,body]of Object.entries(splitDocs(state))){const json=JSON.stringify(body);if(cloud.last[id]===json)continue;if(cloud.last[id]===undefined&&id!=='core'&&!Object.keys(body.days).length&&!Object.keys(body.reviews).length){cloud.last[id]=json;continue}
+  try{for(const[id,body]of Object.entries(splitDocs(state))){const json=JSON.stringify(body);if(cloud.last[id]===json)continue;if(cloud.last[id]===undefined&&id!=='core'&&!Object.keys(body.days).length&&!Object.keys(body.reviews).length&&!Object.keys(body.quiz).length&&!Object.keys(body.tasks).length){cloud.last[id]=json;continue}
       try{await cloud.col.doc(id).set(body)}catch(e){if(e&&e.code==='unavailable'){await new Promise(r=>setTimeout(r,400+Math.random()*600));await cloud.col.doc(id).set(body)}else throw e}
       cloud.last[id]=json}
     setSync('on')}
@@ -1562,6 +1630,7 @@ async function srvRestore(rev){
 function closeDlg(id){const d=$('#'+id);if(d?.open)d.close()}
 document.addEventListener('click',e=>{
   const rb=e.target.closest('[data-restore]');if(rb){srvRestore(Number(rb.dataset.restore));return}
+  const lb=e.target.closest('[data-run],[data-check],[data-hint]');if(lb&&!lb.disabled){if(lb.dataset.run)runTask(lb.dataset.run);else if(lb.dataset.check)checkTask(lb.dataset.check);else{const[id,lv]=lb.dataset.hint.split(':');showHint(id,Number(lv))}return}
   const b=e.target.closest('[data-close],[data-nav],[data-step],[data-session],[data-copy],[data-confirm],[data-view],[data-day],[data-week],[data-score],[data-gate],[data-current],[data-review],[data-world],[data-mode],[data-remove-pause],[data-pass],[data-theme-set],[data-action]');
   if(!b||b.disabled)return;const ds=b.dataset;
   if(ds.confirm)return;
@@ -1571,7 +1640,7 @@ document.addEventListener('click',e=>{
   if(ds.session){const heavy=ds.session==='heavy';$('#sessionSchedule').innerHTML=scheduleHtml(heavy,lesson?.i===4);$$('[data-session]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));return}
   if(ds.copy){copyFrom(ds.copy);return}
   if(ds.view){closeDlg('weekDialog');go(ds.view,{anchor:ds.anchor||null});return}
-  if(ds.day){const[n,i]=ds.day.split(':').map(Number);openDay(n,i,ds.step!==undefined?Number(ds.step):0);return}
+  if(ds.day){const[n,i]=ds.day.split(':').map(Number);openDay(n,i,ds.step===undefined?0:/^\d+$/.test(ds.step)?Number(ds.step):ds.step);return}
   if(ds.score){openScore(Number(ds.score));return}
   if(ds.gate&&!ds.gateCheck){openGate(Number(ds.gate));return}
   if(ds.week){openWeek(Number(ds.week));return}
@@ -1588,6 +1657,9 @@ document.addEventListener('click',e=>{
   if(a==='theme'){ui.theme=isDark()?'light':'dark';saveUI();applyTheme();hud();return}
   if(a==='settings'){openSettings();return}
   if(a==='install'){installApp();return}
+  if(a==='quizCheck'){checkQuiz();return}
+  if(a==='quizRetry'){if(lessonContent&&lesson){$('#lessonQuiz').innerHTML=quizHtml(dkey(lesson.n,lesson.i),lessonContent);$('#lessonQuiz').scrollIntoView({block:'start'})}return}
+  if(a==='fillEvidence'){fillEvidence();return}
   if(a==='srvSync'){srvPull();return}
   if(a==='srvCopyKey'){navigator.clipboard.writeText(ui.srv.key).then(()=>toast('Ключ скопирован — вставь его на другом устройстве.'),()=>showCopy('Ключ синхронизации',ui.srv.key,'Скопируй ключ и вставь его в настройках на другом устройстве.'));return}
   if(a==='srvHistory'){srvHistory();return}
@@ -1601,8 +1673,10 @@ document.addEventListener('click',e=>{
   if(a==='print'){printPlan();return}
   if(a==='reset'){askConfirm({title:'Очистить все записи?',text:'Будут удалены записи занятий, оценки и повторения. Сначала сохрани JSON, если он нужен.',ok:'Очистить',danger:true}).then(yes=>{if(!yes)return;state=initial();persist();closeDlg('settingsDialog');render();toast('Записи очищены.')});return}
 });
+document.addEventListener('keydown',editorKey);
 document.addEventListener('input',e=>{
   const t=e.target;
+  if(t.matches('textarea.editor')){editorInput(t);return}
   if(t.id==='search'){search=t.value;const body=$('#mapBody');if(body){body.innerHTML=`<div class="stack">${listMode()?weeksList():mapBody()}</div>`;$$('.seg [data-mode]').forEach(x=>x.setAttribute('aria-pressed',String((x.dataset.mode==='list')===listMode())));if(!listMode())requestAnimationFrame(drawTrails)}return}
   if(t.closest('#scoreForm')){$('#scorePreview').innerHTML=gaugeHtml(Object.fromEntries(new FormData(t.closest('form'))));return}
   const f=t.closest('#dayForm');if(f){clearTimeout(draftTimer);draftTimer=setTimeout(()=>{const data=Object.fromEntries(new FormData(f));data.completed=f.elements.completed.checked;ui.drafts[f.dataset.id]=data;saveUI()},400)}
@@ -1687,6 +1761,301 @@ async function installApp(){
   const d=$('#confirmDialog');
   d.innerHTML=`<div class="sheet-head"><div class="t"><span class="eyebrow">${icon('download')} Установка</span><h2 id="confirmTitle">Как установить приложение</h2></div>${closeBtn('confirmDialog')}</div><div class="sheet-body">${isIOS?`<ol class="steps"><li>Открой этот сайт в Safari.</li><li>Нажми «Поделиться» — квадрат со стрелкой вверх.</li><li>Выбери «На экран „Домой“» и нажми «Добавить».</li></ol><div class="note warn">У приложения на iPhone отдельное хранилище. Если уже есть записи в Safari, сначала сделай там «Скачать JSON», а в приложении — «Импортировать JSON».</div>`:`<ol class="steps"><li>Открой меню браузера (⋮ или значок установки в адресной строке).</li><li>Выбери «Установить приложение» или «Добавить на главный экран».</li><li>Подтверди установку.</li></ol><p class="small muted">Если пункта нет, обнови страницу и подожди пару секунд: браузеру нужно дозагрузить файлы приложения.</p>`}</div><div class="sheet-foot"><span class="spacer"></span><button class="btn btn-primary" data-close="confirmDialog">Понятно</button></div>`;
   if(!d.open)d.showModal();
+}
+
+/* ---------- study material: notes, quizzes and auto-checked Python tasks (content/wNN.json) ---------- */
+const CONTENT_WEEKS=new Set([1,2,3,4,5,6]);
+const hasContent=n=>CONTENT_WEEKS.has(n);
+const PYODIDE_URL=window.PBQ_PYODIDE_URL||'https://cdn.jsdelivr.net/pyodide/v0.26.4/full/';
+const PY_OK=!IN_CLAUDE&&typeof Worker!=='undefined'&&typeof WebAssembly!=='undefined'&&location.protocol!=='file:';
+const SITE_URL='https://python-backend-quest-zycn.onrender.com';
+const contentCache={};
+function loadContent(n){
+  if(location.protocol==='file:')return Promise.reject(Error('file'));
+  if(!contentCache[n])contentCache[n]=fetch(`content/w${pad2(n)}.json`).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()}).catch(e=>{delete contentCache[n];throw e});
+  return contentCache[n];
+}
+const md=s=>esc(s).replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');
+const HL_RE=/(#[^\n]*)|((?:[rfb]|rb|br|fr|rf)?(?:"""[\s\S]*?"""|'''[\s\S]*?'''|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'))|\b(def|return|if|elif|else|for|while|in|not|and|or|break|continue|pass|import|from|as|class|try|except|finally|raise|with|lambda|None|True|False|is|global|nonlocal|yield|del|assert)\b|\b(\d+(?:\.\d+)?)\b|\b(print|input|len|range|int|str|float|bool|list|dict|set|tuple|min|max|sum|sorted|abs|round|enumerate|zip|type|isinstance|reversed|any|all|map|filter|ord|chr)(?=\()/g;
+function hl(src){let out='',last=0,m;HL_RE.lastIndex=0;while((m=HL_RE.exec(src))){out+=esc(src.slice(last,m.index));const cls=m[1]?'c':m[2]?'s':m[3]?'k':m[4]?'n':'b';out+=`<span class="t${cls}">${esc(m[0])}</span>`;last=HL_RE.lastIndex}return out+esc(src.slice(last))}
+const codeBlock=(src,out,err)=>`<div class="codeblock"><pre><code>${hl(src)}</code></pre>${out?`<div class="codeout"><span>вывод</span><pre>${esc(out)}</pre></div>`:''}${err?`<div class="codeout err"><span>ошибка</span><pre>${esc(err)}</pre></div>`:''}</div>`;
+
+function notesHtml(L){
+  const blocks=L.notes.map(b=>b.h!==undefined?`<h3 class="nh">${md(b.h)}</h3>`:b.p!==undefined?`<p>${md(b.p)}</p>`:b.code!==undefined?codeBlock(b.code,b.out,b.err):b.ul?`<ul>${b.ul.map(x=>`<li>${md(x)}</li>`).join('')}</ul>`:b.tip!==undefined?`<div class="note">${md(b.tip)}</div>`:b.warn!==undefined?`<div class="note warn">${md(b.warn)}</div>`:'').join('');
+  return`<article class="notes">${blocks}</article>
+    ${L.pitfalls?.length?`<div class="block"><h3>${icon('bug')} Частые ошибки</h3><ul class="checks">${L.pitfalls.map(x=>`<li>${icon('x')}<span>${md(x)}</span></li>`).join('')}</ul></div>`:''}
+    ${L.cheat?.length?`<div class="block"><h3>${icon('list')} Шпаргалка</h3><div class="table-wrap"><table class="cheat"><tbody>${L.cheat.map(([a,b])=>`<tr><td><code>${esc(a)}</code></td><td>${md(b)}</td></tr>`).join('')}</tbody></table></div></div>`:''}`;
+}
+
+/* ----- quiz ----- */
+function quizHtml(id,L){
+  const rec=state.quiz[id];
+  return`<div class="quiz" data-quiz="${id}">
+    <p class="small muted">${L.quiz.length} ${plural(L.quiz.length,'вопрос','вопроса','вопросов')}. Отвечай по памяти, конспект не открывай. ${rec?`Лучший результат: <b>${rec.best}%</b>, с первой попытки — ${rec.first}%, попыток: ${rec.attempts}.`:'Засчитывается результат от 80%.'}</p>
+    ${L.quiz.map((x,k)=>`<fieldset class="qq" id="qq-${k}"><legend><span class="qn">${k+1}</span><span>${md(x.q)}</span></legend>${x.code?codeBlock(x.code):''}
+      ${x.t==='out'?(String(x.a[0]).includes('\n')?`<textarea class="qa-text" id="qa-${k}" rows="${String(x.a[0]).split('\n').length+1}" spellcheck="false" autocapitalize="off" placeholder="Что выведет программа? Каждая строка вывода — с новой строки"></textarea>`:`<input type="text" class="qa-text" id="qa-${k}" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="Что выведет программа?">`)
+      :`<div class="opts">${x.opts.map((o,j)=>`<label class="opt"><input type="${x.t==='many'?'checkbox':'radio'}" name="qa-${k}" value="${j}"><span>${md(o)}</span></label>`).join('')}</div>${x.t==='many'?'<p class="xs muted">Правильных ответов несколько.</p>':''}`}
+      <div class="qwhy" hidden></div></fieldset>`).join('')}
+    <div class="row"><button class="btn btn-gold" data-action="quizCheck">${icon('check')} Проверить ответы</button><span id="quizScore" class="small"></span></div></div>`;
+}
+const normOut=s=>String(s??'').replace(/\r/g,'').split('\n').map(l=>l.trim()).join('\n').trim();
+function checkQuiz(){
+  const box=$('.quiz[data-quiz]');if(!box||!lessonContent)return;
+  const id=box.dataset.quiz,L=lessonContent;let right=0;
+  L.quiz.forEach((x,k)=>{
+    const fs=$('#qq-'+k);let ok=false;
+    if(x.t==='out'){ok=x.a.some(a=>normOut(a)===normOut($('#qa-'+k).value))}
+    else{const picked=[...fs.querySelectorAll('input:checked')].map(i=>Number(i.value));ok=x.t==='one'?picked.length===1&&picked[0]===x.a:picked.length===x.a.length&&x.a.every(v=>picked.includes(v))}
+    if(ok)right++;
+    fs.classList.add(ok?'ok':'bad');fs.querySelectorAll('input,textarea').forEach(i=>i.disabled=true);
+    if(x.t!=='out')fs.querySelectorAll('.opt').forEach((o,j)=>{const correct=x.t==='one'?j===x.a:x.a.includes(j);o.classList.toggle('right',correct)});
+    const why=fs.querySelector('.qwhy');why.hidden=false;why.innerHTML=`<b>${ok?'Верно.':'Неверно.'}</b> ${x.t==='out'&&!ok?`Программа выведет: <code>${esc(x.a[0]).replace(/\n/g,'⏎')}</code>. `:''}${md(x.why)}`;
+  });
+  const pct=Math.round(right/L.quiz.length*100);
+  const prev=state.quiz[id];
+  act(()=>{state.quiz[id]={first:prev?prev.first:pct,best:Math.max(prev?.best??0,pct),last:pct,attempts:(prev?.attempts||0)+1,date:today()};persist()});
+  $('#quizScore').innerHTML=`<b>${right} из ${L.quiz.length}</b> · ${pct}% ${pct>=80?'— тест засчитан':'— повтори конспект и попробуй ещё раз'}`;
+  const btn=box.querySelector('[data-action="quizCheck"]');btn.outerHTML=`<button class="btn" data-action="quizRetry">${icon('recall')} Пройти ещё раз</button>`;
+  refreshEvidence();
+}
+
+/* ----- tasks ----- */
+const taskId=(n,i,t)=>`${dkey(n,i)}${t.id}`;
+/* whitespace-only input is invisible in <pre>: name it */
+const showIn=s=>/^\s*$/.test(s)?(s.replace(/\n/g,'')?s.replace(/\n/g,'').replace(/ /g,'␣'):'(пустая строка)'):s;
+const HINT_ORDER=['H0','H1','H2','H3','H4'];
+const maxHint=(a,b)=>HINT_ORDER.indexOf(a)>=HINT_ORDER.indexOf(b)?a:b;
+function taskHtml(n,i,t){
+  const id=taskId(n,i,t),rec=state.tasks[id],code=ui.code?.[id]??rec?.code??t.starter,shown=HINT_ORDER.indexOf(rec?.hint||'H0');
+  const ex=t.tests.slice(0,2).map(x=>t.kind==='io'?`<div class="ex"><div><span>ввод</span><pre>${esc(showIn(x.in))}</pre></div><div><span>вывод</span><pre>${esc(x.out)}</pre></div></div>`:`<div class="ex"><div><span>вызов</span><pre>${esc(t.fn)}(${esc(x.args_repr)})</pre></div><div><span>результат</span><pre>${esc(x.out_repr)}</pre></div></div>`).join('');
+  const locked=t.exam&&!(rec?.attempts>0);
+  return`<section class="task-card ${rec?.passed?'solved':''}" id="task-${id}">
+    <div class="row"><span class="eyebrow">${t.exam?icon('swords')+' Экзаменационная задача':icon('code')+' Задача '+t.id.slice(1)} · ${t.tests.length} ${plural(t.tests.length,'тест','теста','тестов')}</span><span class="spacer"></span>${rec?.passed?`<span class="badge">${icon('check')} решена${rec.hint!=='H0'?' с '+rec.hint:' без подсказок'}</span>`:rec?.attempts?`<span class="badge neutral">попыток: ${rec.attempts}</span>`:''}</div>
+    <h3>${esc(t.title)}</h3>
+    <div class="task-text">${t.text.split('\n\n').map(p=>p.startsWith('- ')?`<ul>${p.split('\n').map(x=>`<li>${md(x.slice(2))}</li>`).join('')}</ul>`:`<p>${md(p)}</p>`).join('')}</div>
+    <p class="xs muted">${t.kind==='fn'?`Напиши функцию <code>${esc(t.fn)}</code>. Вызывать её и читать input() не нужно: проверка сама вызовет функцию с разными аргументами.`:'Читай данные через input() без текста-подсказки, результат выводи через print().'}</p>
+    <div class="examples">${ex}</div>
+    <textarea class="editor" id="ed-${id}" data-editor="${id}" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" rows="${Math.min(22,Math.max(6,code.split('\n').length+1))}" aria-label="Код решения">${esc(code)}</textarea>
+    ${t.kind==='io'?`<details class="more"><summary>${icon('down')} Свой ввод для кнопки «Запустить»</summary><div><textarea class="stdin" id="in-${id}" rows="3" spellcheck="false" placeholder="Каждая строка — один вызов input()">${esc(t.tests[0].in)}</textarea></div></details>`:''}
+    <div class="row task-actions"><button class="btn btn-sm" data-run="${id}">${icon('play')} Запустить</button><button class="btn btn-sm btn-primary" data-check="${id}">${icon('check')} Проверить тестами</button><span class="spacer"></span>
+      <span class="hint-btns" role="group" aria-label="Подсказки">${t.hints.map((h,k)=>`<button class="btn btn-sm btn-ghost" data-hint="${id}:${k+1}" ${k+1<=shown||locked?'disabled':''} title="${locked?'Подсказки откроются после первой проверки':'Подсказка H'+(k+1)}">H${k+1}</button>`).join('')}</span></div>
+    <div class="hints">${t.hints.slice(0,shown).map((h,k)=>`<div class="note"><b>H${k+1}.</b> ${md(h)}</div>`).join('')}</div>
+    <div class="runout" id="out-${id}" hidden></div>
+    ${PY_OK?'':`<p class="xs muted">Запуск кода работает на сайте <a href="${SITE_URL}" target="_blank" rel="noopener noreferrer">${SITE_URL.replace('https://','')}</a>. Здесь можно прочитать задачу и подсказки.</p>`}
+  </section>`;
+}
+function findTask(id){if(!lessonContent||!lesson)return null;return lessonContent.tasks.find(t=>taskId(lesson.n,lesson.i,t)===id)||null}
+
+/* ----- Python in a Web Worker (Pyodide), with a time limit ----- */
+const PY_HARNESS=String.raw`
+import sys, io, json, copy, traceback
+
+def _line(e):
+    line = None
+    for fr in traceback.extract_tb(e.__traceback__):
+        if fr.filename == 'solution.py':
+            line = fr.lineno
+    return line
+
+def _err(e):
+    if isinstance(e, SyntaxError):
+        return f"Строка {e.lineno}: SyntaxError: {e.msg}"
+    line = _line(e)
+    return (f"Строка {line}: " if line else "") + f"{type(e).__name__}: {e}"
+
+def _exec(code, stdin):
+    feed = io.StringIO(stdin)
+    def _input(prompt=''):
+        s = feed.readline()
+        if s == '':
+            raise EOFError('входные данные закончились: input() вызван больше раз, чем строк во вводе')
+        return s[:-1] if s.endswith('\n') else s
+    g = {'__name__': '__main__', 'input': _input}
+    out = io.StringIO()
+    old = sys.stdout
+    sys.stdout = out
+    err = None
+    try:
+        exec(compile(code, 'solution.py', 'exec'), g)
+    except SystemExit:
+        pass
+    except BaseException as e:
+        err = _err(e)
+    finally:
+        sys.stdout = old
+    return g, out.getvalue(), err
+
+def _plain(x):
+    if isinstance(x, (list, tuple)):
+        return [_plain(v) for v in x]
+    if isinstance(x, dict):
+        return {str(k): _plain(v) for k, v in x.items()}
+    return x
+
+def _same(a, b):
+    a, b = _plain(a), _plain(b)
+    if isinstance(a, bool) or isinstance(b, bool):
+        return a is b if isinstance(a, bool) and isinstance(b, bool) else False
+    if isinstance(a, float) or isinstance(b, float):
+        return isinstance(a, (int, float)) and isinstance(b, (int, float)) and abs(a - b) <= 1e-6
+    if isinstance(a, list) and isinstance(b, list):
+        return len(a) == len(b) and all(_same(x, y) for x, y in zip(a, b))
+    if isinstance(a, dict) and isinstance(b, dict):
+        return a.keys() == b.keys() and all(_same(a[k], b[k]) for k in a)
+    return type(a) == type(b) and a == b
+
+def _norm(s):
+    return '\n'.join(l.rstrip() for l in str(s).replace('\r', '').strip('\n').split('\n')).strip()
+
+def run_job(raw):
+    job = json.loads(raw)
+    code = job['code']
+    if job['mode'] == 'run':
+        g, out, err = _exec(code, job.get('stdin', ''))
+        return json.dumps({'out': out[:20000], 'err': err})
+    results = []
+    for t in job['tests']:
+        if job['kind'] == 'io':
+            g, out, err = _exec(code, t.get('in', ''))
+            results.append({'ok': err is None and _norm(out) == _norm(t['out']), 'got': out[:3000], 'err': err})
+            continue
+        g, out, err = _exec(code, '')
+        if err is None:
+            f = g.get(job['fn'])
+            if not callable(f):
+                err = f"Функция {job['fn']} не найдена: проверь имя после def"
+            else:
+                try:
+                    got = f(*copy.deepcopy(t.get('args', [])))
+                    results.append({'ok': _same(got, t['out']), 'got': repr(got)[:3000], 'err': None})
+                    continue
+                except BaseException as e:
+                    err = _err(e)
+        results.append({'ok': False, 'got': '', 'err': err})
+    return json.dumps({'results': results})
+`;
+const PY={worker:null,ready:null,seq:0,pending:new Map(),state:'idle'};
+function pyStart(){
+  if(PY.ready)return PY.ready;
+  const src=`importScripts(${JSON.stringify(PYODIDE_URL+'pyodide.js')});
+const ready=loadPyodide({indexURL:${JSON.stringify(PYODIDE_URL)}}).then(py=>{py.runPython(${JSON.stringify(PY_HARNESS)});self.py=py;postMessage({ready:true})}).catch(e=>postMessage({ready:false,error:String(e)}));
+onmessage=async e=>{await ready;let r;try{r=JSON.parse(self.py.globals.get('run_job')(JSON.stringify(e.data)))}catch(err){r={fatal:String(err)}}postMessage({id:e.data.id,...r})};`;
+  const w=new Worker(URL.createObjectURL(new Blob([src],{type:'text/javascript'})));
+  PY.worker=w;PY.state='loading';
+  PY.ready=new Promise((resolve,reject)=>{
+    w.onmessage=e=>{const d=e.data;if('ready'in d){if(d.ready){PY.state='ready';resolve()}else reject(Error(d.error));return}const p=PY.pending.get(d.id);if(p){PY.pending.delete(d.id);p.resolve(d)}};
+    w.onerror=e=>reject(Error(e.message||'не удалось запустить Python'));
+  });
+  PY.ready.catch(()=>pyReset());
+  return PY.ready;
+}
+function pyReset(){PY.worker?.terminate();PY.worker=null;PY.ready=null;PY.state='idle';for(const p of PY.pending.values())p.resolve({fatal:'Python перезапущен'});PY.pending.clear()}
+async function pyRun(job,limit=6000){
+  await pyStart();
+  const id=++PY.seq;
+  return new Promise(resolve=>{
+    const t=setTimeout(()=>{PY.pending.delete(id);pyReset();resolve({timeout:true})},limit);
+    PY.pending.set(id,{resolve:v=>{clearTimeout(t);resolve(v)}});
+    PY.worker.postMessage({id,...job});
+  });
+}
+function codeOf(id){return $('#ed-'+id)?.value??''}
+function setOut(id,html,cls=''){const o=$('#out-'+id);if(!o)return;o.hidden=false;o.className='runout '+cls;o.innerHTML=html}
+const loadingNote=()=>PY.state==='ready'?'Выполняю…':'Загружаю Python… В первый раз скачивается около 10 МБ, потом он работает и без интернета.';
+async function runTask(id){
+  const t=findTask(id);if(!t||!PY_OK)return;
+  setOut(id,`<p class="small muted">${loadingNote()}</p>`);
+  let r;try{r=await pyRun({mode:'run',code:codeOf(id),stdin:$('#in-'+id)?.value??''})}catch(e){setOut(id,`<p class="error">Python не загрузился: ${esc(e.message)}. Проверь интернет и попробуй ещё раз.</p>`);return}
+  if(r.timeout){setOut(id,'<p class="error">Время вышло: код работает дольше 6 секунд. Скорее всего, цикл не заканчивается.</p>','bad');return}
+  if(r.fatal){setOut(id,`<p class="error">${esc(r.fatal)}</p>`,'bad');return}
+  setOut(id,`<div class="codeout"><span>вывод</span><pre>${esc(r.out)||'(пусто)'}</pre></div>${r.err?`<div class="codeout err"><span>ошибка</span><pre>${esc(r.err)}</pre></div>`:''}`,r.err?'bad':'');
+}
+async function checkTask(id){
+  const t=findTask(id);if(!t||!PY_OK)return;
+  const code=codeOf(id);
+  setOut(id,`<p class="small muted">${loadingNote()}</p>`);
+  let r;try{r=await pyRun({mode:'test',kind:t.kind,fn:t.fn,code,tests:t.tests.map(x=>t.kind==='io'?{in:x.in,out:x.out}:{args:x.args,out:x.out})},8000)}catch(e){setOut(id,`<p class="error">Python не загрузился: ${esc(e.message)}. Проверь интернет и попробуй ещё раз.</p>`);return}
+  const prev=state.tasks[id]||{passed:false,attempts:0,hint:'H0',code:'',date:''};
+  if(r.timeout||r.fatal){setOut(id,`<p class="error">${r.timeout?'Время вышло: код работает дольше 8 секунд на всех тестах. Скорее всего, цикл не заканчивается.':esc(r.fatal)}</p>`,'bad');act(()=>{state.tasks[id]={...prev,attempts:prev.attempts+1,code:code.slice(0,5000),date:today()};persist()});rerenderTask(id,false);return}
+  const passed=r.results.filter(x=>x.ok).length,all=passed===r.results.length,firstBad=r.results.findIndex(x=>!x.ok);
+  const was=prev.passed;
+  act(()=>{state.tasks[id]={passed:prev.passed||all,attempts:prev.attempts+1,hint:prev.hint||'H0',code:code.slice(0,5000),date:today()};persist()},all&&!was?centerOf('#task-'+id):null);
+  rerenderTask(id,false);
+  const dots=r.results.map((x,k)=>`<span class="tdot ${x.ok?'ok':'bad'}" title="Тест ${k+1}: ${x.ok?'пройден':'не пройден'}">${k+1}</span>`).join('');
+  let detail='';
+  if(firstBad>=0){const x=t.tests[firstBad],res=r.results[firstBad];
+    detail=`<div class="fail"><b>Тест ${firstBad+1} не пройден.</b>${t.kind==='io'?`<div class="ex"><div><span>ввод</span><pre>${esc(showIn(x.in))}</pre></div><div><span>ожидалось</span><pre>${esc(x.out)}</pre></div><div><span>получено</span><pre>${esc(res.got)||'(пусто)'}</pre></div></div>`:`<div class="ex"><div><span>вызов</span><pre>${esc(t.fn)}(${esc(x.args_repr)})</pre></div><div><span>ожидалось</span><pre>${esc(x.out_repr)}</pre></div><div><span>получено</span><pre>${esc(res.got)||'—'}</pre></div></div>`}${res.err?`<div class="codeout err"><span>ошибка</span><pre>${esc(res.err)}</pre></div>`:''}</div>`}
+  setOut(id,`<div class="tdots">${dots}</div><p class="small"><b>${passed} из ${r.results.length}</b> ${all?'— все тесты пройдены. Задача решена!':'тестов пройдено.'}</p>${detail}`,all?'ok':'bad');
+  refreshEvidence();
+}
+function centerOf(sel){const el=$(sel);if(!el)return null;const r=el.getBoundingClientRect();return{x:r.left+r.width/2,y:r.top+40}}
+function rerenderTask(id,keepOut=true){
+  const t=findTask(id),card=$('#task-'+id);if(!t||!card)return;
+  const out=card.querySelector('.runout'),ed=card.querySelector('.editor'),sel=ed?[ed.selectionStart,ed.selectionEnd]:null,focused=document.activeElement===ed;
+  const fresh=document.createElement('div');fresh.innerHTML=taskHtml(lesson.n,lesson.i,t);const node=fresh.firstElementChild;
+  const nout=node.querySelector('.runout');if(out&&nout){nout.hidden=out.hidden;nout.className=out.className;nout.innerHTML=out.innerHTML}
+  card.replaceWith(node);
+  if(focused){const e2=node.querySelector('.editor');e2.focus();if(sel)e2.setSelectionRange(sel[0],sel[1])}
+}
+function showHint(id,level){
+  const t=findTask(id);if(!t)return;
+  const prev=state.tasks[id]||{passed:false,attempts:0,hint:'H0',code:'',date:''},h='H'+level;
+  act(()=>{state.tasks[id]={...prev,hint:maxHint(prev.hint||'H0',h),code:codeOf(id).slice(0,5000)||prev.code};persist()});
+  rerenderTask(id);refreshEvidence();
+}
+/* editor keys: Tab indents, Enter keeps indentation, Ctrl/Cmd+Enter runs the tests */
+function editorKey(e){
+  const ta=e.target;if(!ta.matches('textarea.editor'))return;
+  const v=ta.value,s=ta.selectionStart,en=ta.selectionEnd;
+  if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();checkTask(ta.dataset.editor);return}
+  if(e.key==='Tab'){e.preventDefault();const ls=v.lastIndexOf('\n',s-1)+1;
+    if(e.shiftKey){const lineStart=ls,cut=v.slice(lineStart,lineStart+4).match(/^ {1,4}/)?.[0].length||0;ta.setRangeText('',lineStart,lineStart+cut,'preserve');ta.selectionStart=ta.selectionEnd=Math.max(lineStart,s-cut)}
+    else{ta.setRangeText('    ',s,en,'end')}
+    ta.dispatchEvent(new Event('input',{bubbles:true}));return}
+  if(e.key==='Enter'&&!e.shiftKey){const ls=v.lastIndexOf('\n',s-1)+1,line=v.slice(ls,s),ind=line.match(/^ */)[0]+(/:\s*$/.test(line)?'    ':'');
+    if(ind){e.preventDefault();ta.setRangeText('\n'+ind,s,en,'end');ta.dispatchEvent(new Event('input',{bubbles:true}))}}
+}
+let codeTimer=0;
+function editorInput(ta){ui.code??={};ui.code[ta.dataset.editor]=ta.value;ta.rows=Math.min(22,Math.max(6,ta.value.split('\n').length+1));clearTimeout(codeTimer);codeTimer=setTimeout(saveUI,400)}
+
+/* ----- lesson wiring ----- */
+let lessonContent=null;
+function fillLesson(n,i){
+  lessonContent=null;
+  loadContent(n).then(c=>{
+    if(!lesson||lesson.n!==n||lesson.i!==i)return;
+    const L=c.days[i];lessonContent=L;
+    const notes=$('#lessonNotes'),quiz=$('#lessonQuiz'),tasks=$('#lessonTasks');
+    if(notes)notes.innerHTML=notesHtml(L);
+    if(quiz)quiz.innerHTML=quizHtml(dkey(n,i),L);
+    if(tasks)tasks.innerHTML=`<p class="small">${PY_OK?'Код запускается прямо здесь. «Запустить» — выполнить со своим вводом, «Проверить тестами» — прогнать скрытые тесты. Подсказки H1–H3 открываются по одной и попадают в журнал.':'Решай в своём редакторе: запуск кода работает на сайте.'} ${L.tasks.some(t=>t.exam)?'<b>В экзаменационной задаче подсказки откроются только после первой проверки.</b>':''}</p>`+L.tasks.map(t=>taskHtml(n,i,t)).join('');
+    refreshEvidence();
+  }).catch(()=>{
+    const msg=location.protocol==='file:'?'Материал открывается на сайте: в локальном файле браузер не даёт его загрузить.':'Материал не загрузился. Проверь интернет и открой занятие ещё раз.';
+    ['#lessonNotes','#lessonQuiz','#lessonTasks'].forEach(s=>{const el=$(s);if(el)el.innerHTML=`<div class="note warn">${msg}</div>`});
+  });
+}
+function siteResults(n,i){
+  const id=dkey(n,i),q=state.quiz[id],tasks=Object.entries(state.tasks).filter(([k])=>k.startsWith(id+'t'));
+  const total=lessonContent&&lesson&&lesson.n===n&&lesson.i===i?lessonContent.tasks.length:null;
+  const solved=tasks.filter(([,v])=>v.passed).length,hint=tasks.reduce((a,[,v])=>maxHint(a,v.hint||'H0'),'H0');
+  return{q,solved,total,hint,any:!!q||tasks.length>0};
+}
+function evidenceHtml(n,i){
+  if(!hasContent(n))return'';
+  const r=siteResults(n,i);
+  if(!r.any)return`<div class="note">Результаты теста и задач с автопроверкой появятся здесь. Их можно подставить в журнал одной кнопкой.</div>`;
+  return`<div class="note gold"><b>Результаты на сайте:</b> ${r.q?`тест — лучший ${r.q.best}% (с первой попытки ${r.q.first}%)`:'тест не пройден'} · задачи — решено ${r.solved}${r.total!==null?' из '+r.total:''} · подсказки — ${r.hint==='H0'?'не открывались':'до '+r.hint}.<div style="margin-top:10px"><button class="btn btn-sm" data-action="fillEvidence">${icon('pen')} Подставить в журнал</button></div></div>`;
+}
+function refreshEvidence(){const el=$('#siteEvidence');if(el&&lesson)el.innerHTML=evidenceHtml(lesson.n,lesson.i)}
+function fillEvidence(){
+  if(!lesson)return;const r=siteResults(lesson.n,lesson.i),f=$('#dayForm');if(!f)return;
+  const line=`Автопроверка на сайте: ${r.q?`тест ${r.q.best}% (с первой попытки ${r.q.first}%)`:'тест не пройден'}; задачи — решено ${r.solved}${r.total!==null?' из '+r.total:''}${r.total&&r.solved===r.total?' (все тесты пройдены)':''}${r.hint==='H0'?', без подсказок':', подсказки до '+r.hint}.`;
+  const tests=f.elements.tests;if(!tests.value.includes('Автопроверка на сайте'))tests.value=(tests.value.trim()?tests.value.trim()+'\n':'')+line;
+  const ev=f.elements.evidence;if(!ev.value.trim())ev.value=`Решения задач на сайте (${dkey(lesson.n,lesson.i)})`;
+  const h=f.elements.hint;if(!h.value)h.value=r.hint;
+  f.dispatchEvent(new Event('input',{bubbles:true}));
+  toast('Результаты подставлены. Проверь поля и сохрани запись.');
 }
 
 /* ---------- boot ---------- */
