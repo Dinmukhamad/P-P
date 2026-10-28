@@ -1,7 +1,8 @@
 """Python Backend Quest — API синхронизации журнала.
 
 Хранит одно состояние roadmap (тот же JSON, что сайт экспортирует в резервную копию)
-и историю последних сохранений. Доступ — по ключу из переменной окружения SYNC_KEY.
+и историю последних сохранений. Ключ не нужен: сайт подключается к базе сам на любом устройстве.
+Защита от потерь — история: последние 200 версий и последняя версия каждого дня.
 
 Раздел notes (код в редакторах, ответы разминки, отметки шагов проекта, черновики занятий)
 меняется при наборе текста, поэтому сохранение, в котором изменились только notes,
@@ -9,15 +10,13 @@
 не знают про notes и присылают записи без этого раздела — тогда notes в базе остаются как были.
 
 Переменные окружения:
-    DATABASE_URL  строка подключения к PostgreSQL;
-    SYNC_KEY      ключ синхронизации, который вводится на сайте.
+    DATABASE_URL  строка подключения к PostgreSQL.
 """
-import hmac
 import os
 from contextlib import asynccontextmanager
 from datetime import datetime
 
-from fastapi import Depends, FastAPI, Header, HTTPException, Request
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from psycopg.types.json import Jsonb
@@ -76,8 +75,8 @@ def db():
 
 
 app = FastAPI(title="Python Backend Quest API", lifespan=lifespan)
-# Доступ даёт ключ в заголовке Authorization, а не cookie, поэтому любой origin безопасен:
-# так синхронизируются и сайт на Render, и локально открытый index.html.
+# Cookie не используются, поэтому любой origin безопасен: так синхронизируются и сайт на Render,
+# и локально открытый index.html. Authorization разрешён: прежние версии сайта присылают в нём ключ.
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -93,15 +92,6 @@ async def limit_body(request: Request, call_next):
     if size and size.isdigit() and int(size) > MAX_BODY_BYTES:
         return JSONResponse({"detail": "Слишком большой объём записей."}, status_code=413)
     return await call_next(request)
-
-
-def require_key(authorization: str | None = Header(default=None)) -> None:
-    expected = os.environ.get("SYNC_KEY", "")
-    if not expected:
-        raise HTTPException(503, "На сервере не настроен ключ синхронизации.")
-    scheme, _, token = (authorization or "").partition(" ")
-    if scheme.lower() != "bearer" or not hmac.compare_digest(token.strip().encode(), expected.encode()):
-        raise HTTPException(401, "Неверный ключ синхронизации.")
 
 
 class SaveRequest(BaseModel):
@@ -150,7 +140,7 @@ def health():
     return {"ok": True}
 
 
-@app.get("/api/state", dependencies=[Depends(require_key)])
+@app.get("/api/state")
 def get_state():
     with db() as conn:
         row = conn.execute(
@@ -161,7 +151,7 @@ def get_state():
     return snapshot(row)
 
 
-@app.put("/api/state", dependencies=[Depends(require_key)])
+@app.put("/api/state")
 def put_state(body: SaveRequest):
     check_state(body.state)
     with db() as conn, conn.transaction():
@@ -206,25 +196,34 @@ def put_state(body: SaveRequest):
                 "insert into roadmap_history (revision, data, client_saved_at) values (%s, %s, %s)",
                 (revision, Jsonb(data), body.saved_at),
             )
+            # остаются последние HISTORY_KEEP версий и последняя версия каждого дня:
+            # поток сохранений не вытеснит из истории прошлые дни
             conn.execute(
                 "delete from roadmap_history where revision not in"
-                " (select revision from roadmap_history order by revision desc limit %s)",
+                " (select revision from roadmap_history order by revision desc limit %s)"
+                " and revision not in (select max(revision) from roadmap_history group by saved_at::date)",
                 (HISTORY_KEEP,),
             )
     return {"revision": revision, "updated_at": iso(saved[0])}
 
 
-@app.get("/api/history", dependencies=[Depends(require_key)])
-def list_history(limit: int = 20):
+@app.get("/api/history")
+def list_history(limit: int = 20, daily: int = 30):
+    """Последние версии и последняя версия каждого из прошлых дней (не больше daily дней)."""
     limit = max(1, min(limit, HISTORY_KEEP))
+    daily = max(0, min(daily, 366))
     with db() as conn:
         rows = conn.execute(
             """
             select revision, client_saved_at, saved_at,
                    (select count(*) from jsonb_object_keys(data -> 'days')) as days
-            from roadmap_history order by revision desc limit %s
+            from roadmap_history
+            where revision in (select revision from roadmap_history order by revision desc limit %s)
+               or revision in (select max(revision) from roadmap_history group by saved_at::date
+                               order by 1 desc limit %s)
+            order by revision desc
             """,
-            (limit,),
+            (limit, daily),
         ).fetchall()
     return [
         {"revision": r[0], "saved_at": iso(r[1]), "stored_at": iso(r[2]), "days": r[3]}
@@ -232,7 +231,7 @@ def list_history(limit: int = 20):
     ]
 
 
-@app.get("/api/history/{revision}", dependencies=[Depends(require_key)])
+@app.get("/api/history/{revision}")
 def get_history(revision: int):
     with db() as conn:
         row = conn.execute(

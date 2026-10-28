@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="description" content="Персональный roadmap Python Backend в формате игры: 9 миров, 44 недели, 220 занятий, журнал доказательств, повторения, проверки недель и испытания этапов.">
+<meta name="robots" content="noindex,nofollow">
 <title>Python Backend Quest</title>
 <meta name="application-name" content="Python Backend Quest">
 <meta name="mobile-web-app-capable" content="yes">
@@ -738,8 +739,6 @@ textarea.answer{font:14px/1.55 var(--font-mono)!important;background:var(--surfa
 @media (max-width:620px){.hint-btns .hn{display:none}}
 /* the font shorthand on the editors resets ligature settings, so they are switched off here again */
 textarea.editor,textarea.answer,textarea.stdin{font-variant-ligatures:none!important;font-feature-settings:"liga" 0,"calt" 0!important}
-.install-ico.db-ico{display:grid;place-items:center;border-radius:14px;background:var(--surface);color:var(--blue);border:1px solid var(--line)}
-.install-ico.db-ico svg{width:26px;height:26px}
 
 </style>
 </head>
@@ -1161,7 +1160,7 @@ function viewToday(){
   const x=xpParts(),lv=levelInfo(x.total),st=streaks(),done=completed().length,assessed=W.filter(ww=>scoreTotal(state.scores[ww.n])!==null).length;
   const ach=achievements(),got=ach.filter(a=>a.got),next=ach.filter(a=>!a.got).sort((a,b)=>b.pct-a.pct);
   const nextRank=passedCount()<9?`Следующее звание «${RANKS[passedCount()+1]}» — за испытание мира ${passedCount()+1}.`:'Все девять миров пройдены.';
-  return`${dbCard()}${installCard()}<section class="quest" style="${wc(w.phase)}">
+  return`${installCard()}<section class="quest" style="${wc(w.phase)}">
     <div class="quest-band"><span class="emblem">${icon('w'+w.phase)}</span><span class="eyebrow">Мир ${w.phase} · ${esc(realm(w.phase))} · неделя ${pad2(w.n)}</span></div>
     <div class="quest-main">${main}</div>
     <aside class="quest-side">
@@ -1649,11 +1648,13 @@ async function cloudInit(){
 }
 
 /* ---------- sync with the roadmap database: FastAPI + PostgreSQL on Render (not inside claude.ai) ---------- */
-const API_DEFAULT='https://python-backend-quest-api.onrender.com';
-const srv={busy:false,timer:0,lastPull:0,asking:false,edits:0};
+/* on the website every device connects by itself; a page opened from a file keeps its records in this browser */
+const API_DEFAULT=window.PBQ_API_URL??'https://python-backend-quest-api.onrender.com';
+const SRV_AUTO=!IN_CLAUDE&&/^https?:$/.test(location.protocol)&&!!API_DEFAULT;
+const srv={busy:false,timer:0,lastPull:0,edits:0};
 /* the last version this device and the database agreed on (see merge3) */
 const srvBase=()=>{const b=loadBase('srv');return b&&b.rev===(ui.srv?.rev||0)?b.sig:null};
-const srvOn=()=>!IN_CLAUDE&&!!(ui.srv&&ui.srv.key&&ui.srv.url);
+const srvOn=()=>!IN_CLAUDE&&!!(ui.srv&&ui.srv.url);
 const syncNote=()=>cloud.on?' и в синхронизированной копии':srvOn()?' и в базе (прежняя версия останется в её истории)':'';
 const timeHM=s=>new Intl.DateTimeFormat('ru-RU',{hour:'2-digit',minute:'2-digit'}).format(new Date(s));
 const fmtDT=s=>new Intl.DateTimeFormat('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}).format(new Date(s));
@@ -1661,14 +1662,14 @@ const srvRevText=()=>`Версия в базе: <b class="num">${ui.srv.rev||0}<
 function srvStatus(kind,text){if(srvOn()){ui.srv.note=text;saveUI()}setSync(kind,text);const el=$('#srvNote');if(el)el.textContent=text;const rv=$('#srvRev');if(rv&&srvOn())rv.innerHTML=srvRevText()}
 async function api(path,{method='GET',body=null,timeout=75000,conn=ui.srv}={}){
   const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),timeout);
-  try{const res=await fetch(conn.url.replace(/\/+$/,'')+path,{method,cache:'no-store',signal:ctl.signal,headers:{Authorization:'Bearer '+conn.key,...(body?{'Content-Type':'application/json'}:{})},body:body?JSON.stringify(body):undefined});
+  try{const res=await fetch(conn.url.replace(/\/+$/,'')+path,{method,cache:'no-store',signal:ctl.signal,headers:body?{'Content-Type':'application/json'}:{},body:body?JSON.stringify(body):undefined});
     let data=null;try{data=await res.json()}catch(e){}
     return{status:res.status,data}}
   catch(e){return{status:0,data:null}}
   finally{clearTimeout(t)}
 }
 function srvFail(r){
-  srvStatus('',r.status===401?'Ключ синхронизации не подошёл — проверь его в настройках':r.status===503?'Сервер не подключён к базе — записи сохранены на устройстве':r.status===413?'Записи слишком большие для базы — сохранены на устройстве':'Нет связи с базой — записи сохранены на устройстве');
+  srvStatus('',r.status===503?'Сервер не подключён к базе — записи сохранены на устройстве':r.status===413?'Записи слишком большие для базы — сохранены на устройстве':'Нет связи с базой — записи сохранены на устройстве');
 }
 function srvAdopt(remote){
   let v;try{v=validate(remote.state)}catch(e){toast('В базе записи неверного формата: '+e.message);return false}
@@ -1701,7 +1702,7 @@ async function srvPush(tries=0){
   srvFail(r);
 }
 async function srvPull({initial=false}={}){
-  if(!srvOn()||srv.busy||srv.asking)return;
+  if(!srvOn()||srv.busy)return;
   srv.lastPull=Date.now();srv.busy=true;
   srvStatus('wait',initial?'Подключаюсь к базе… сервер может просыпаться до минуты':'Проверяю базу…');
   let r;try{r=await api('/api/state')}finally{srv.busy=false}
@@ -1710,40 +1711,19 @@ async function srvPull({initial=false}={}){
   if(!remote.revision){if(hasProgress(state)||ui.srv.dirty){ui.srv.rev=0;return srvPush()}srvStatus('on','База подключена · записей пока нет');return}
   if(remote.revision===known&&srvBase()){if(ui.srv.dirty)return srvPush();srvStatus('on','Синхронизировано с базой · '+timeHM(Date.now()));return}
   if(canon(remote.state)===canon(state)){ui.srv.rev=remote.revision;ui.srv.dirty=false;saveUI();saveBase('srv',signature(state),remote.revision);srvStatus('on','Синхронизировано с базой · '+timeHM(Date.now()));return}
-  if(!known&&hasProgress(state)){
-    // first connection of a device that already has its own records: the person decides
-    srv.asking=true;
-    const choice=await askConfirm({title:'В базе уже есть записи',text:`В базе версия ${remote.revision}${remote.saved_at?' от '+fmtDT(remote.saved_at):''}, а на этом устройстве — свои записи. Можно объединить их: разные записи сохранятся обе, а одинаковые — с более поздней правкой. Ничего не пропадёт: прежняя версия базы останется в её истории.`,ok:'Объединить',cancel:'Загрузить только из базы'});
-    srv.asking=false;
-    if(choice===true)srvMerge(remote);
-    else if(choice===false){srvAdopt(remote);toast('Загружены записи из базы.','recall')}
-    else srvStatus('','Синхронизация ждёт выбора — нажми «Синхронизировать» в настройках');
-    return;
-  }
+  // first sync of a device that already has its own records: both are kept
+  if(!known&&hasProgress(state))return srvMerge(remote);
   if(!ui.srv.dirty){srvAdopt(remote);toast(remote.revision===known?'Записи обновлены из базы.':known?'Подтянуты изменения с другого устройства.':'Загружены записи из базы.','recall');return}
   return srvMerge(remote);
 }
-function srvInit(){if(srvOn())srvPull({initial:true})}
+function srvInit(){if(SRV_AUTO&&!ui.srv){ui.srv={url:API_DEFAULT,rev:0,dirty:false};saveUI()}if(srvOn())srvPull({initial:true})}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&srvOn()&&Date.now()-srv.lastPull>20000)srvPull()});
 window.addEventListener('online',()=>{if(srvOn())srvPull()});
 function dbBlock(){
   if(IN_CLAUDE)return'';
-  if(!srvOn())return`<div class="block"><h3>${icon('w4')} База данных</h3><p class="small muted">Подключи базу PostgreSQL на Render — тогда в ней хранится всё: журнал, тесты, задачи и код, ответы разминки, отметки шагов проекта и черновики занятий, общие для всех устройств и браузеров. Ключ синхронизации: Render → python-backend-quest-api → Environment → SYNC_KEY.</p>
-    <form id="srvForm" class="stack" autocomplete="off"><div class="formgrid"><label class="full">Адрес сервера<input id="srv-url" name="url" type="url" value="${esc(ui.srvUrl||API_DEFAULT)}" required></label><label class="full">Ключ синхронизации<input id="srv-key" name="key" type="password" required placeholder="pbq-…"></label></div><div class="error" id="srvError" role="alert"></div><p class="formhint" id="srvWait" hidden>Проверяю ключ… бесплатный сервер на Render может просыпаться до минуты.</p><div><button class="btn btn-primary" id="srvBtn">Подключить</button></div></form></div>`;
-  return`<div class="block"><h3>${icon('w4')} База данных <span class="badge">${icon('check')} подключена</span></h3><p class="small muted" id="srvNote">${esc(ui.srv.note||'')}</p><p class="small" id="srvRev">${srvRevText()}</p>
-    <div class="row"><button class="btn btn-sm" data-action="srvSync">${icon('recall')} Синхронизировать</button><button class="btn btn-sm" data-action="srvHistory">${icon('clock')} История версий</button><button class="btn btn-sm" data-action="srvCopyKey">${icon('copy')} Скопировать ключ</button><button class="btn btn-sm btn-ghost" data-action="srvDisconnect">Отключить</button></div><div id="srvHistoryBox" class="stack"></div></div>`;
-}
-async function srvConnect(f){
-  const url=f.elements.url.value.trim(),key=f.elements.key.value.trim(),err=$('#srvError');err.textContent='';
-  if(!/^https:\/\//.test(url)&&!/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?/.test(url)){err.textContent='Адрес сервера должен начинаться с https://';return}
-  $('#srvWait').hidden=false;$('#srvBtn').disabled=true;
-  const r=await api('/api/state',{conn:{url,key}});
-  $('#srvWait').hidden=true;$('#srvBtn').disabled=false;
-  if(r.status===401){err.textContent='Ключ не подошёл. Скопируй его заново из Render → Environment → SYNC_KEY.';return}
-  if(r.status!==200&&r.status!==503){err.textContent='Сервер не ответил. Проверь адрес и интернет, потом попробуй ещё раз.';return}
-  ui.srv={url,key,rev:0,dirty:false};ui.srvUrl=url;saveUI();dropBase('srv');render();openSettings();
-  if(r.status===503){srvStatus('','Ключ подошёл, но сервер пока не подключён к базе (нет DATABASE_URL)');return}
-  toast('База подключена.','check');srvPull();
+  if(!srvOn())return`<div class="block"><h3>${icon('w4')} База данных</h3><p class="small muted">Файл, открытый с диска, хранит записи только в этом браузере. С базой синхронизируется сайт на Render — там ничего подключать не нужно.</p></div>`;
+  return`<div class="block"><h3>${icon('w4')} База данных <span class="badge">${icon('check')} синхронизация включена</span></h3><p class="small muted">Записи сами сохраняются в базе и подтягиваются на любом устройстве — подключать ничего не нужно.</p><p class="small muted" id="srvNote">${esc(ui.srv.note||'')}</p><p class="small" id="srvRev">${srvRevText()}</p>
+    <div class="row"><button class="btn btn-sm" data-action="srvSync">${icon('recall')} Синхронизировать</button><button class="btn btn-sm" data-action="srvHistory">${icon('clock')} История версий</button></div><div id="srvHistoryBox" class="stack"></div></div>`;
 }
 async function srvHistory(){
   const box=$('#srvHistoryBox');if(!box)return;box.innerHTML='<p class="small muted">Загружаю историю…</p>';
@@ -1794,9 +1774,7 @@ document.addEventListener('click',e=>{
   if(a==='quizRetry'){if(lessonContent&&lesson){$('#lessonQuiz').innerHTML=quizHtml(dkey(lesson.n,lesson.i),lessonContent);$('#lessonQuiz').scrollIntoView({block:'start'})}return}
   if(a==='fillEvidence'){fillEvidence();return}
   if(a==='srvSync'){srvPull();return}
-  if(a==='srvCopyKey'){navigator.clipboard.writeText(ui.srv.key).then(()=>toast('Ключ скопирован — вставь его на другом устройстве.'),()=>showCopy('Ключ синхронизации',ui.srv.key,'Скопируй ключ и вставь его в настройках на другом устройстве.'));return}
   if(a==='srvHistory'){srvHistory();return}
-  if(a==='srvDisconnect'){askConfirm({title:'Отключить базу на этом устройстве?',text:'Записи останутся в базе и в этом браузере. Ключ забудется только здесь.',ok:'Отключить'}).then(yes=>{if(!yes)return;delete ui.srv;saveUI();dropBase('srv');setSync('');render();openSettings()});return}
   if(a==='installLater'){ui.installDismissed=true;saveUI();render();return}
   if(a==='sound'){ui.sound=!ui.sound;saveUI();b.setAttribute('aria-pressed',String(ui.sound));b.innerHTML=`${icon('sound')} Звуки: ${ui.sound?'вкл':'выкл'}`;sfx('coin');return}
   if(a==='export'){exportState();return}
@@ -1824,7 +1802,7 @@ document.addEventListener('change',e=>{
   if(t.closest('#dayForm')){const f=t.closest('#dayForm'),data=Object.fromEntries(new FormData(f));data.completed=f.elements.completed.checked;state.notes.journal[f.dataset.id]=data;persistSoon()}
 });
 document.addEventListener('submit',e=>{
-  const f=e.target;if(f.id==='srvForm'){e.preventDefault();srvConnect(f);return}
+  const f=e.target;
   if(!['dayForm','scoreForm','settingsForm','pauseForm','reviewForm'].includes(f.id))return;e.preventDefault();
   const data=Object.fromEntries(new FormData(f));
   if(f.id==='dayForm'){
@@ -1882,10 +1860,6 @@ if(PWA_OK){
   window.addEventListener('online',()=>toast('Сеть снова есть.'));
 }
 /* on the site: until a database is connected, records live only in this browser — say so where it is seen every day */
-function dbCard(){
-  if(IN_CLAUDE||srvOn())return'';
-  return`<section class="install"><span class="install-ico db-ico">${icon('w4')}</span><div class="install-txt"><b>Записи пока только в этом браузере</b><span>Подключи базу — тогда журнал, тесты, задачи, код и черновики сохраняются в ней и доступны на любом устройстве.</span></div><div class="row"><button class="btn btn-primary btn-sm" data-action="settings">${icon('sliders')} Подключить базу</button></div></section>`;
-}
 function installCard(){
   if(!canInstall()||ui.installDismissed)return'';
   return`<section class="install"><span class="install-ico"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#brand"/></svg></span><div class="install-txt"><b>Установи Python Backend Quest как приложение</b><span>Значок на главном экране, свой экран без вкладок браузера и работа без интернета.</span></div><div class="row"><button class="btn btn-primary btn-sm" data-action="install">${icon('download')} ${installEvt?'Установить':'Как установить'}</button><button class="btn btn-ghost btn-sm" data-action="installLater">Не сейчас</button></div></section>`;
