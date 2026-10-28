@@ -738,6 +738,8 @@ textarea.answer{font:14px/1.55 var(--font-mono)!important;background:var(--surfa
 @media (max-width:620px){.hint-btns .hn{display:none}}
 /* the font shorthand on the editors resets ligature settings, so they are switched off here again */
 textarea.editor,textarea.answer,textarea.stdin{font-variant-ligatures:none!important;font-feature-settings:"liga" 0,"calt" 0!important}
+.install-ico.db-ico{display:grid;place-items:center;border-radius:14px;background:var(--surface);color:var(--blue);border:1px solid var(--line)}
+.install-ico.db-ico svg{width:26px;height:26px}
 
 </style>
 </head>
@@ -949,7 +951,9 @@ const VIEWS=[['today','Сегодня','tent'],['map','Карта','map'],['log'
 const LEGACY={overview:'today',plan:'map',progress:'log',method:'rules',resources:'library'};
 
 /* ---------- state: same format and rules as the original file ---------- */
-const initial=()=>({version:1,start:CURRICULUM.meta.start,activeWeek:1,theme:'light',pauses:[],days:{},reviews:{},scores:{},gates:{},passed:{},quiz:{},tasks:{}});
+const initial=()=>({version:1,start:CURRICULUM.meta.start,activeWeek:1,theme:'light',pauses:[],days:{},reviews:{},scores:{},gates:{},passed:{},quiz:{},tasks:{},notes:{recall:{},steps:{},code:{},journal:{}}});
+/* fields of an unsaved journal entry (the lesson form) */
+const JOURNAL_FIELDS=['date','minutes','independence','hint','outcome','evidence','tests','error','commit','docs','decision'];
 function validate(x){
   if(!x||typeof x!=='object'||x.version!==1||!dateValid(x.start)||new Date(x.start+'T12:00:00Z').getUTCDay()!==1)throw Error('Неверный формат или дата старта.');
   const d=initial(),text=v=>typeof v==='string'?v.slice(0,100000):'',validObj=v=>v&&typeof v==='object'&&!Array.isArray(v);
@@ -972,35 +976,53 @@ function validate(x){
   if(validObj(x.quiz))for(const[k,v]of Object.entries(x.quiz)){if(!/^w([1-9]|[1-3][0-9]|4[0-4])d[1-5]$/.test(k)||!validObj(v))continue;d.quiz[k]={first:pct(v.first),best:pct(v.best),last:pct(v.last),attempts:cnt(v.attempts),date:dateValid(v.date)?v.date:'',ver:text(v.ver).slice(0,40)}}
   if(validObj(x.tasks))for(const[k,v]of Object.entries(x.tasks)){if(!/^w([1-9]|[1-3][0-9]|4[0-4])d[1-5]t([1-9]|0[1-9]|b[1-9]|p)$/.test(k)||!validObj(v))continue;d.tasks[k]={passed:v.passed===true,attempts:cnt(v.attempts),hint:/^H[0-4]$/.test(v.hint)?v.hint:'H0',code:text(v.code).slice(0,5000),date:dateValid(v.date)?v.date:''}}
   if(validObj(x.reviews))for(const[k,v]of Object.entries(x.reviews)){if(!/^w([1-9]|[1-3][0-9]|4[0-4])d[1-5]@\d{4}-\d{2}-\d{2}\+(1|3|7|14)$/.test(k)||!validObj(v)||!dateValid(v.date))continue;d.reviews[k]={date:v.date,outcome:v.outcome==='passed'?'passed':'repeat',note:text(v.note),attempts:Array.isArray(v.attempts)?v.attempts.filter(a=>validObj(a)&&dateValid(a.date)).map(a=>({date:a.date,outcome:a.outcome==='passed'?'passed':'repeat',note:text(a.note)})):[]};}
+  /* learner notes: warm-up answers, project step ticks, code in the editors and unsaved journal entries */
+  const dayKey=/^w([1-9]|[1-3][0-9]|4[0-4])d[1-5]$/,taskKey=/^w([1-9]|[1-3][0-9]|4[0-4])d[1-5]t([1-9]|0[1-9]|b[1-9]|p)$/,nt=validObj(x.notes)?x.notes:{};
+  if(validObj(nt.recall))for(const[k,v]of Object.entries(nt.recall))if(dayKey.test(k)&&typeof v==='string'&&v)d.notes.recall[k]=v.slice(0,5000);
+  if(validObj(nt.steps))for(const[k,v]of Object.entries(nt.steps))if(dayKey.test(k)&&Array.isArray(v))d.notes.steps[k]=v.slice(0,12).map(b=>b===true);
+  if(validObj(nt.code))for(const[k,v]of Object.entries(nt.code))if(taskKey.test(k)&&typeof v==='string')d.notes.code[k]=v.slice(0,5000);
+  if(validObj(nt.journal))for(const[k,v]of Object.entries(nt.journal))if(dayKey.test(k)&&validObj(v)){const f={};for(const field of JOURNAL_FIELDS)f[field]=typeof v[field]==='string'?v[field].slice(0,20000):'';f.completed=v.completed===true;d.notes.journal[k]=f}
   d.pauses=Array.isArray(x.pauses)?x.pauses.filter(p=>validObj(p)&&Number.isInteger(p.fromWeek)&&p.fromWeek>=1&&p.fromWeek<=44&&Number.isInteger(p.weeks)&&p.weeks>=1&&p.weeks<=52).slice(0,30).map(p=>({fromWeek:p.fromWeek,weeks:p.weeks,reason:text(p.reason)})):[];return d;
 }
 const canon=s=>{try{return JSON.stringify(validate(s))}catch(e){return JSON.stringify(s)}};
-function hasProgress(s){return Object.keys(s.days).length>0||Object.keys(s.quiz||{}).length>0||Object.keys(s.tasks||{}).length>0||Object.keys(s.scores).length>0||Object.keys(s.reviews).length>0||s.pauses.length>0||Object.values(s.passed).some(Boolean)||Object.values(s.gates).some(g=>g&&Object.values(g).some(Boolean))||s.start!==CURRICULUM.meta.start||s.activeWeek!==1}
+function hasProgress(s){return Object.keys(s.days).length>0||Object.values(s.notes||{}).some(m=>Object.keys(m||{}).length>0)||Object.keys(s.quiz||{}).length>0||Object.keys(s.tasks||{}).length>0||Object.keys(s.scores).length>0||Object.keys(s.reviews).length>0||s.pauses.length>0||Object.values(s.passed).some(Boolean)||Object.values(s.gates).some(g=>g&&Object.values(g).some(Boolean))||s.start!==CURRICULUM.meta.start||s.activeWeek!==1}
 
-let state=initial(),storageOk=true,loadWarning='';
+let state=initial(),storageOk=true,loadWarning='',olderCopy=false;
 let view='today',phaseFilter='all',search='',statusFilter='all',lesson=null;
 (()=>{let saved=null;try{saved=localStorage.getItem(KEY)}catch(e){storageOk=false}
-  try{const embedded=JSON.parse($('#embeddedState').textContent);if(saved)state=validate(JSON.parse(saved));else if(embedded)state=validate(embedded)}
+  try{const embedded=JSON.parse($('#embeddedState').textContent);if(saved){const raw=JSON.parse(saved);olderCopy=!!raw&&typeof raw==='object'&&!('notes' in raw);state=validate(raw)}else if(embedded)state=validate(embedded)}
   catch(e){loadWarning='Не удалось прочитать прежние записи. Открыт чистый план; сохрани исходную резервную копию для проверки.'}})();
 
 /* per-device conveniences: theme, sound, list/map mode, unsent drafts */
 let ui={};try{ui=JSON.parse(localStorage.getItem(UIKEY))||{}}catch(e){ui={}}
 if(!['light','dark','system'].includes(ui.theme))ui.theme=state.theme==='dark'?'dark':'system';
-if(!ui.drafts||typeof ui.drafts!=='object')ui.drafts={};
+/* earlier versions kept these in this browser only; now they are part of the records and go to the database */
+if(ui.recall||ui.pcheck||ui.code||ui.drafts){const n=state.notes,obj=v=>v&&typeof v==='object'&&!Array.isArray(v)?v:{};let moved=false;
+  for(const[k,v]of Object.entries(obj(ui.recall)))if(n.recall[k]===undefined&&typeof v==='string'&&v){n.recall[k]=v;moved=true}
+  for(const[k,v]of Object.entries(obj(ui.pcheck)))if(n.steps[k]===undefined&&Array.isArray(v)){n.steps[k]=v;moved=true}
+  for(const[k,v]of Object.entries(obj(ui.code)))if(n.code[k]===undefined&&typeof v==='string'){n.code[k]=v;moved=true}
+  for(const[k,v]of Object.entries(obj(ui.drafts)))if(n.journal[k]===undefined&&v&&typeof v==='object'){n.journal[k]=v;moved=true}
+  delete ui.recall;delete ui.pcheck;delete ui.code;delete ui.drafts;
+  if(moved){try{state=validate(state)}catch(e){}ui.savedAt=new Date().toISOString();if(ui.srv)ui.srv.dirty=true;try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+  saveUI()}
 function saveUI(){try{localStorage.setItem(UIKEY,JSON.stringify(ui))}catch(e){}}
 function applyTheme(){const r=document.documentElement;if(ui.theme==='system'){if(HOST_THEME)r.setAttribute('data-theme',HOST_THEME);else r.removeAttribute('data-theme')}else r.setAttribute('data-theme',ui.theme);
   for(const m of document.querySelectorAll('meta[name="theme-color"]')){m.dataset.auto??=m.content;m.content=ui.theme==='system'?m.dataset.auto:ui.theme==='dark'?'#13213A':'#FFFFFF'}}
 const isDark=()=>{const t=document.documentElement.getAttribute('data-theme');return t?t==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches};
 applyTheme();
 
-function persist(){
+function persist(soft=false){
   reconcilePassed();ui.savedAt=new Date().toISOString();saveUI();
   if(!IN_CLAUDE&&!ui.persistAsked){ui.persistAsked=true;saveUI();try{navigator.storage?.persist?.().catch(()=>{})}catch(e){}}
   let ok=true;try{localStorage.setItem(KEY,JSON.stringify(state));storageOk=true}catch(e){storageOk=false;ok=false}
-  cloudPush();srvQueue();
+  cloudPush(soft);srvQueue(soft);
   if(!ok&&!cloud.on&&!srvOn())toast('Браузер не разрешил сохранение. Скачай резервную копию JSON.');
   return ok||cloud.on||srvOn();
 }
+
+/* typing in notes: the change is marked at once (a sync arriving meanwhile merges instead of replacing it) and saved after a short pause */
+let softTimer=0;
+function persistSoon(){if(srvOn()){ui.srv.dirty=true;srv.edits++}if(cloud.on)cloud.dirty=true;clearTimeout(softTimer);softTimer=setTimeout(()=>persist(true),600)}
 
 /* ---------- schedule & progress ---------- */
 const scheduled=(n,d=0)=>add(state.start,(n-1)*7+d+state.pauses.filter(p=>p.fromWeek<=n).reduce((a,p)=>a+p.weeks*7,0));
@@ -1139,7 +1161,7 @@ function viewToday(){
   const x=xpParts(),lv=levelInfo(x.total),st=streaks(),done=completed().length,assessed=W.filter(ww=>scoreTotal(state.scores[ww.n])!==null).length;
   const ach=achievements(),got=ach.filter(a=>a.got),next=ach.filter(a=>!a.got).sort((a,b)=>b.pct-a.pct);
   const nextRank=passedCount()<9?`Следующее звание «${RANKS[passedCount()+1]}» — за испытание мира ${passedCount()+1}.`:'Все девять миров пройдены.';
-  return`${installCard()}<section class="quest" style="${wc(w.phase)}">
+  return`${dbCard()}${installCard()}<section class="quest" style="${wc(w.phase)}">
     <div class="quest-band"><span class="emblem">${icon('w'+w.phase)}</span><span class="eyebrow">Мир ${w.phase} · ${esc(realm(w.phase))} · неделя ${pad2(w.n)}</span></div>
     <div class="quest-main">${main}</div>
     <aside class="quest-side">
@@ -1344,13 +1366,13 @@ function openWeek(n){
 
 const STEPS=(n,i)=>[['warm','Разминка','recall'],['theory',hasContent(n)?'Конспект':'Теория','bulb'],...(hasContent(n)?[['quiz','Тест','target']]:[]),['practice','Практика','code'],i===4?['boss','Босс','swords']:['project','Проект','hammer'],['log','Журнал','pen']];
 function openDay(n,i,step=0){
-  const w=W[n-1],d=w.days[i],id=dkey(n,i),saved=state.days[id]||{},draft=ui.drafts[id],l=draft?{...saved,...draft}:saved,help=l.hint||'',p=PH[w.phase-1];
+  const w=W[n-1],d=w.days[i],id=dkey(n,i),saved=state.days[id]||{},draft=state.notes.journal[id],l=draft?{...saved,...draft}:saved,help=l.hint||'',p=PH[w.phase-1];
   const steps=STEPS(n,i);if(typeof step==='string')step=Math.max(0,steps.findIndex(x=>x[0]===step));
   lesson={n,i,step};lessonContent=null;
   const panes={
     warm:`<div id="warmBox"><div class="note"><b>Зачем:</b> ${esc(w.goal)}<br><b>Результат недели:</b> ${esc(w.artifact)}</div>
       <div class="block"><h3>${icon('recall')} Повторение перед началом</h3><ul class="checks">${w.questions.map(q=>`<li>${icon('bulb')}<span>${esc(q)}</span></li>`).join('')}</ul><p class="small muted">Сначала ответ по памяти. Если тема новая — запиши предположение и вернись к вопросу после практики.</p></div></div>
-      ${hasContent(n)?`<div class="block"><label for="warmNotes">Твои ответы или предположения</label><textarea id="warmNotes" data-recall="${id}" rows="4" placeholder="Сначала по памяти. Если ответа нет — запиши вопрос и вернись к нему после практики.">${esc(ui.recall?.[id]||'')}</textarea><p class="xs muted">Хранится в этом браузере, в журнал не попадает.</p></div>`:''}`,
+      ${hasContent(n)?`<div class="block"><label for="warmNotes">Твои ответы или предположения</label><textarea id="warmNotes" data-recall="${id}" rows="4" placeholder="Сначала по памяти. Если ответа нет — запиши вопрос и вернись к нему после практики.">${esc(state.notes.recall[id]||'')}</textarea><p class="xs muted">Сохраняется вместе с записями — в базе и на всех устройствах.</p></div>`:''}`,
     theory:`${hasContent(n)?'<div id="lessonNotes" class="stack"><p class="small muted">Загружаю конспект…</p></div>':''}${hasContent(n)?`<details class="more"><summary>${icon('down')} Опора из плана недели</summary><div class="stack">`:''}<div class="block"><h3>${icon('bulb')} Тема и опорные понятия</h3><div class="chips">${d.learn.map(x=>`<span class="chip code">${esc(x)}</span>`).join('')}</div><p class="small">Найди соответствующую тему в текущем курсе или документации этапа. Кратко объясни идею, выпиши один пример и закрой его перед собственной попыткой. Не открывай несколько больших курсов.</p></div>
       <div class="block"><h3>${icon('book')} Короткая опора</h3><p class="prose">${esc(w.theory)}</p></div>
       <div class="block"><h3>${icon('out')} Материалы</h3><div class="chips">${p.resources.map(rid=>RES.find(r=>r.id===rid)).map(r=>`<a class="chip" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(r.name)} ${icon('out')}</a>`).join('')}</div></div>${hasContent(n)?'</div></details>':''}`,
@@ -1362,7 +1384,7 @@ function openDay(n,i,step=0){
     boss:`<div class="boss"><h3>${icon('swords')} Экзамен без подсказок до попытки</h3><p>${esc(w.exam)}</p><div><strong>Поиск ошибки</strong><p>${esc(w.debug)}</p></div></div>
       ${hasContent(n)?'<div id="lessonProject" class="stack"><p class="small muted">Загружаю проект…</p></div>':`<div class="block"><h3>${icon('hammer')} Проектные 45 минут</h3><p>${esc(w.project)}</p><p class="small muted">Сегодня защити результат, тесты, diff и следующий шаг.</p></div>`}${scheduleDetails(i)}`,
     log:`<div id="siteEvidence">${evidenceHtml(n,i)}</div><p class="small muted">Запиши результат и помощь честно. Занятие можно сохранить в работе. Для отметки «выполнено» нужны дата, время, результат, код/файл и проверенные случаи.</p>
-      ${draft?'<div class="note gold">Восстановлены несохранённые изменения из этого браузера. Сохрани запись или закрой без сохранения.</div>':''}
+      ${draft?'<div class="note gold">Восстановлен черновик этого занятия. Он хранится вместе с записями, пока ты не сохранишь занятие.</div>':''}
       <form id="dayForm" data-id="${id}" autocomplete="off"><div class="formgrid">
         <label>Фактическая дата<input id="f-date" name="date" type="date" max="${today()}" value="${esc(l.date||today())}"></label>
         <label>Фактическая работа, минут (без перерывов)<input id="f-min" name="minutes" type="number" min="0" max="1440" step="1" value="${esc(l.minutes??'')}" placeholder="Например, 220 или 90"></label>
@@ -1522,23 +1544,92 @@ function printPlan(){const el=$('#printDoc');el.innerHTML=`<h1>Python Backend ·
 async function copyFrom(id){const el=document.getElementById(id);if(!el)return;const text=el.value??el.textContent;try{await navigator.clipboard.writeText(text);toast('Скопировано.')}catch(e){if(el.select){el.focus();el.select()}else{const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r)}toast('Текст выделен — скопируй его вручную.')}}
 
 /* ---------- sync with the viewer's claude.ai account (only inside claude.ai) ---------- */
-const cloud={on:false,col:null,last:{},timer:0,busy:false,dirty:false,unsub:null};
+const cloud={on:false,col:null,last:{},timer:0,busy:false,dirty:false,unsub:null,missed:false};
 function setSync(kind,text){const el=$('#syncState');if(!el)return;el.className='sync '+(kind==='on'?'on':kind==='wait'?'wait':'');el.textContent=text||(kind==='on'?'Прогресс синхронизирован с аккаунтом':kind==='wait'?'Сохраняю…':'Прогресс хранится в этом браузере')}
-function splitDocs(s){const docs={core:{v:1,start:s.start,activeWeek:s.activeWeek,theme:s.theme,pauses:s.pauses,gates:s.gates,passed:s.passed,scores:s.scores,savedAt:ui.savedAt||''}};
-  for(const p of PH){const days={},reviews={};for(const[k,v]of Object.entries(s.days)){const n=Number(k.slice(1).split('d')[0]);if(n>=p.weeks[0]&&n<=p.weeks[1])days[k]=v}for(const[k,v]of Object.entries(s.reviews)){const n=Number(k.slice(1).split('d')[0]);if(n>=p.weeks[0]&&n<=p.weeks[1])reviews[k]=v}const quiz={},tasks={};for(const[k,v]of Object.entries(s.quiz||{})){const n=Number(k.slice(1).split('d')[0]);if(n>=p.weeks[0]&&n<=p.weeks[1])quiz[k]=v}for(const[k,v]of Object.entries(s.tasks||{})){const n=Number(k.slice(1).split('d')[0]);if(n>=p.weeks[0]&&n<=p.weeks[1])tasks[k]=v}docs['p'+p.id]={days,reviews,quiz,tasks:{}};docs['t'+p.id]={tasks}}
+/* ---------- merging: what changed on this device and in the storage since they last agreed is combined, not overwritten ---------- */
+const cj=x=>JSON.stringify(x,(k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.keys(v).sort().map(key=>[key,v[key]])):v);
+function h53(s){let a=0xdeadbeef,b=0x41c6ce57;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909);b=Math.imul(b^(b>>>16),2246822507)^Math.imul(a^(a>>>13),3266489909);return(4294967296*(2097151&b)+(a>>>0)).toString(36)}
+const sigOf=v=>v===undefined?'':h53(cj(v));
+const MERGE_ONE=['start','activeWeek','theme','pauses'],MERGE_MAPS=['days','reviews','quiz','tasks','scores','gates','passed'],MERGE_NOTES=['recall','steps','code','journal'];
+/* a signature keeps one short hash per record: enough to tell which side changed it since the last agreed version */
+function signature(s){const o={};for(const k of MERGE_ONE)o[k]=sigOf(s[k]);for(const k of MERGE_MAPS){o[k]={};for(const[key,v]of Object.entries(s[k]||{}))o[k][key]=sigOf(v)}for(const k of MERGE_NOTES){o['n.'+k]={};for(const[key,v]of Object.entries(s.notes?.[k]||{}))o['n.'+k][key]=sigOf(v)}return o}
+/* b: hash in the last agreed version; l, r: this device and the storage. Changed on one side → that side; on both → the later save */
+function pick3(b,l,r,localWins){const sl=sigOf(l),sr=sigOf(r);if(sl===sr||sl===b)return r;if(sr===b)return l;return localWins?l:r}
+function mergeMap(b,l,r,localWins){const out={};for(const k of new Set([...Object.keys(l||{}),...Object.keys(r||{})])){const v=pick3(b?.[k]??'',l?.[k],r?.[k],localWins);if(v!==undefined)out[k]=v}return out}
+function merge3(base,local,remote,localWins){
+  base=base||{};const out={...remote,notes:{}};
+  for(const k of MERGE_ONE)out[k]=pick3(base[k]??'',local[k],remote[k],localWins);
+  for(const k of MERGE_MAPS)out[k]=mergeMap(base[k],local[k],remote[k],localWins);
+  for(const k of MERGE_NOTES)out.notes[k]=mergeMap(base['n.'+k],local.notes?.[k],remote.notes?.[k],localWins);
+  try{return validate(out)}catch(e){return localWins?local:remote}
+}
+/* the last agreed version is remembered per storage as a signature, so it survives reloads */
+const baseKey=kind=>KEY+'_base_'+kind;
+function loadBase(kind){try{return JSON.parse(localStorage.getItem(baseKey(kind)))||null}catch(e){return null}}
+function saveBase(kind,sig,rev=0){try{localStorage.setItem(baseKey(kind),JSON.stringify({rev,sig}))}catch(e){}}
+function dropBase(kind){try{localStorage.removeItem(baseKey(kind))}catch(e){}}
+/* records last written by a version without notes (an older tab or installed app still open): the remembered versions no longer
+   describe them, so the next sync combines both sides instead of reading the missing notes as deleted */
+if(olderCopy){dropBase('srv');dropBase('cloud');try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+
+/* claude.ai storage: core + a document per week (w1…w44: journal, reviews, tests, tasks) and per week of notes (n1…n44),
+   so each stays far below the 256 KiB document limit. p1…p9 and t1…t9 are earlier layouts: read once, then emptied.
+   Saves write only the records that changed (a deleted one as null), so another device's save to other records survives. */
+const weekOf=k=>Number(k.slice(1).split('d')[0]);
+const blankDoc=v=>v==null||(typeof v==='object'&&(Array.isArray(v)?!v.length:Object.values(v).every(blankDoc)));
+function splitDocs(s){
+  const docs={core:{v:2,start:s.start,activeWeek:s.activeWeek,theme:s.theme,pauses:s.pauses,gates:s.gates,passed:s.passed,scores:s.scores,savedAt:ui.savedAt||''}};
+  for(const p of PH){docs['p'+p.id]={};docs['t'+p.id]={}}
+  for(let n=1;n<=44;n++){docs['w'+n]={days:{},reviews:{},quiz:{},tasks:{}};docs['n'+n]={recall:{},steps:{},code:{},journal:{}}}
+  for(const k of['days','reviews','quiz','tasks'])for(const[key,v]of Object.entries(s[k]||{}))docs['w'+weekOf(key)][k][key]=v;
+  for(const k of MERGE_NOTES)for(const[key,v]of Object.entries(s.notes?.[k]||{}))docs['n'+weekOf(key)][k][key]=v;
   return docs}
-function joinDocs(docs){const c=docs.core;if(!c)return null;const x={version:1,start:c.start,activeWeek:c.activeWeek,theme:c.theme,pauses:c.pauses||[],gates:c.gates||{},passed:c.passed||{},scores:c.scores||{},days:{},reviews:{},quiz:{},tasks:{}};for(const p of PH){const d=docs['p'+p.id];if(d){Object.assign(x.days,d.days||{});Object.assign(x.reviews,d.reviews||{});Object.assign(x.quiz,d.quiz||{});Object.assign(x.tasks,d.tasks||{})}const t=docs['t'+p.id];if(t)Object.assign(x.tasks,t.tasks||{})}return x}
+function joinDocs(docs){const c=docs.core;if(!c)return null;
+  const x={version:1,start:c.start,activeWeek:c.activeWeek,theme:c.theme,pauses:c.pauses||[],gates:c.gates||{},passed:c.passed||{},scores:c.scores||{},days:{},reviews:{},quiz:{},tasks:{},notes:{recall:{},steps:{},code:{},journal:{}}};
+  const put=(into,from)=>{for(const[key,v]of Object.entries(from||{}))if(v===null)delete into[key];else into[key]=v};
+  const add=d=>{if(d)for(const k of['days','reviews','quiz','tasks'])put(x[k],d[k])};
+  for(const p of PH){add(docs['p'+p.id]);add(docs['t'+p.id])}
+  for(let n=1;n<=44;n++){add(docs['w'+n]);const m=docs['n'+n];if(m)for(const k of MERGE_NOTES)put(x.notes[k],m[k])}
+  return x}
+const isMap=v=>v&&typeof v==='object'&&!Array.isArray(v);
+/* the fields and records that differ from the stored copy; null marks a removed record */
+function docPatch(prev,next){const out={};let any=false;
+  for(const k of new Set([...Object.keys(prev),...Object.keys(next)])){const a=prev[k],b=next[k];
+    if(isMap(a)&&isMap(b)){const sub={};let changed=false;for(const key of new Set([...Object.keys(a),...Object.keys(b)])){const x=a[key]??null,y=b[key]??null;if(cj(x)!==cj(y)){sub[key]=y;changed=true}}if(changed){out[k]=sub;any=true}}
+    else if(cj(a??null)!==cj(b??null)){out[k]=b??null;any=true}}
+  return any?out:null}
 const snapDocs=qs=>{const docs={};qs.docs.forEach(d=>{if(d.exists)docs[d.id]=d.data()});return docs};
-function adopt(v,docs){state=v;reconcilePassed();try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}ui.savedAt=String(docs.core?.savedAt||ui.savedAt||'');saveUI();for(const[id,b]of Object.entries(docs))cloud.last[id]=JSON.stringify(b);render()}
-function cloudPush(){if(!cloud.on)return;cloud.dirty=true;clearTimeout(cloud.timer);cloud.timer=setTimeout(cloudFlush,700)}
+function remember(docs){for(const[id,b]of Object.entries(docs))cloud.last[id]=cj(b)}
+function adopt(v,docs){state=v;reconcilePassed();try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}ui.savedAt=String(docs.core?.savedAt||ui.savedAt||'');saveUI();remember(docs);saveBase('cloud',signature(v));render()}
+/* both sides changed: keep the combined version here and save it to the storage */
+function cloudMerge(v,docs){
+  const merged=merge3(loadBase('cloud')?.sig,state,v,String(ui.savedAt||'')>String(docs.core?.savedAt||''));
+  remember(docs);saveBase('cloud',signature(v));
+  if(canon(merged)===canon(v)){adopt(v,docs);return}
+  state=merged;reconcilePassed();ui.savedAt=new Date().toISOString();saveUI();try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}render();cloudPush();
+}
+function cloudPush(soft=false){if(!cloud.on)return;cloud.dirty=true;clearTimeout(cloud.timer);cloud.timer=setTimeout(cloudFlush,soft?1500:700)}
 async function cloudFlush(){
   if(!cloud.on||cloud.busy)return;cloud.busy=true;cloud.dirty=false;setSync('wait');
-  try{for(const[id,body]of Object.entries(splitDocs(state))){const json=JSON.stringify(body);if(cloud.last[id]===json)continue;if(cloud.last[id]===undefined&&id!=='core'&&Object.values(body).every(v=>!Object.keys(v||{}).length)){cloud.last[id]=json;continue}
-      try{await cloud.col.doc(id).set(body)}catch(e){if(e&&e.code==='unavailable'){await new Promise(r=>setTimeout(r,400+Math.random()*600));await cloud.col.doc(id).set(body)}else throw e}
+  const sent=signature(state);let ok=false;
+  const write=async fn=>{try{await fn()}catch(e){if(e&&e.code==='unavailable'){await new Promise(r=>setTimeout(r,400+Math.random()*600));await fn()}else throw e}};
+  try{for(const[id,body]of Object.entries(splitDocs(state))){const json=cj(body),prev=cloud.last[id];if(prev===json)continue;
+      const ref=cloud.col.doc(id);
+      if(prev===undefined){if(id!=='core'&&blankDoc(body)){cloud.last[id]=json;continue}await write(()=>ref.set(body))}
+      else{const patch=docPatch(JSON.parse(prev),body);if(patch)await write(()=>ref.update(patch)).catch(e=>{if(e&&e.code==='invalid_argument')return ref.set(body);throw e})}
       cloud.last[id]=json}
-    setSync('on')}
+    ok=true;saveBase('cloud',sent);setSync('on')}
   catch(e){const code=e&&e.code;if(code==='quota_exceeded'||code==='invalid_argument'){toast('Синхронизация не приняла запись (слишком большой объём). Данные сохранены в этом браузере.');setSync('on','Синхронизация приостановлена — данные в браузере')}else if(code==='unavailable'||code==='resource_exhausted'){setSync('on','Синхронизация повторится при следующем сохранении')}else{cloud.on=false;setSync('local')}}
-  finally{cloud.busy=false;if(cloud.dirty&&cloud.on)cloudPush()}
+  finally{cloud.busy=false;
+    /* a change from another device that arrived during this save is read again now, so it is not skipped */
+    if(ok&&cloud.missed){cloud.missed=false;cloud.col.get().then(onCloudSnap).catch(()=>{})}
+    if(cloud.dirty&&cloud.on)cloudPush()}
+}
+function onCloudSnap(qs){
+  if(cloud.busy){cloud.missed=true;return}
+  const d=snapDocs(qs),r=joinDocs(d);if(!r)return;let v;try{v=validate(r)}catch(e){return}
+  if(canon(v)===canon(state)){remember(d);saveBase('cloud',signature(v));return}
+  if(!cloud.dirty)adopt(v,d);else cloudMerge(v,d);
 }
 async function cloudInit(){
   if(!IN_CLAUDE)return;
@@ -1549,21 +1640,19 @@ async function cloudInit(){
     cloud.col=db.collection('data/users/'+uid);
     const docs=snapDocs(await cloud.col.get()),remote=joinDocs(docs);let valid=null;
     if(remote){try{valid=validate(remote)}catch(e){valid=null}}
-    cloud.on=true;
-    if(valid){const remoteAt=String(docs.core.savedAt||''),localAt=String(ui.savedAt||'');
-      if(!hasProgress(state)||!localAt||remoteAt>=localAt){if(canon(valid)!==canon(state))adopt(valid,docs);else for(const[id,b]of Object.entries(docs))cloud.last[id]=JSON.stringify(b)}
-      else{for(const[id,b]of Object.entries(docs))cloud.last[id]=JSON.stringify(b);await cloudFlush()}}
+    cloud.on=true;remember(docs);
+    if(valid){if(canon(valid)===canon(state))saveBase('cloud',signature(valid));else if(!hasProgress(state))adopt(valid,docs);else cloudMerge(valid,docs)}
     else if(hasProgress(state))await cloudFlush();
-    setSync('on');
-    cloud.unsub=cloud.col.onSnapshot(qs=>{if(cloud.busy||cloud.dirty)return;const d=snapDocs(qs),r=joinDocs(d);if(!r)return;let v;try{v=validate(r)}catch(e){return}
-      if(canon(v)!==canon(state))adopt(v,d);else for(const[id,b]of Object.entries(d))cloud.last[id]=JSON.stringify(b)},
-      ()=>{cloud.on=false;setSync('local')});
+    if(!cloud.dirty)setSync('on');
+    cloud.unsub=cloud.col.onSnapshot(onCloudSnap,()=>{cloud.on=false;setSync('local')});
   }catch(e){cloud.on=false;setSync('local')}
 }
 
 /* ---------- sync with the roadmap database: FastAPI + PostgreSQL on Render (not inside claude.ai) ---------- */
 const API_DEFAULT='https://python-backend-quest-api.onrender.com';
-const srv={busy:false,timer:0,lastPull:0,asking:false};
+const srv={busy:false,timer:0,lastPull:0,asking:false,edits:0};
+/* the last version this device and the database agreed on (see merge3) */
+const srvBase=()=>{const b=loadBase('srv');return b&&b.rev===(ui.srv?.rev||0)?b.sig:null};
 const srvOn=()=>!IN_CLAUDE&&!!(ui.srv&&ui.srv.key&&ui.srv.url);
 const syncNote=()=>cloud.on?' и в синхронизированной копии':srvOn()?' и в базе (прежняя версия останется в её истории)':'';
 const timeHM=s=>new Intl.DateTimeFormat('ru-RU',{hour:'2-digit',minute:'2-digit'}).format(new Date(s));
@@ -1584,24 +1673,32 @@ function srvFail(r){
 function srvAdopt(remote){
   let v;try{v=validate(remote.state)}catch(e){toast('В базе записи неверного формата: '+e.message);return false}
   state=v;reconcilePassed();try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}
-  ui.srv.rev=remote.revision;ui.srv.dirty=false;if(remote.saved_at)ui.savedAt=remote.saved_at;saveUI();render();
+  ui.srv.rev=remote.revision;ui.srv.dirty=false;if(remote.saved_at)ui.savedAt=remote.saved_at;saveUI();saveBase('srv',signature(v),remote.revision);render();
   srvStatus('on','Синхронизировано с базой · '+timeHM(Date.now()));return true;
 }
-function srvQueue(){if(!srvOn())return;ui.srv.dirty=true;saveUI();clearTimeout(srv.timer);srv.timer=setTimeout(srvPush,1200)}
-async function srvPush(){
+/* this device and another one both changed the records: combine them (different records — both kept,
+   the same record — the later save wins), then save the result as a new version */
+function srvMerge(remote,tries=1){
+  let v;try{v=validate(remote.state)}catch(e){toast('В базе записи неверного формата: '+e.message);return}
+  const merged=merge3(srvBase(),state,v,String(ui.savedAt||'')>String(remote.saved_at||''));
+  ui.srv.rev=remote.revision;saveBase('srv',signature(v),remote.revision);
+  if(canon(merged)===canon(v)){srvAdopt(remote);toast('Подтянуты изменения с другого устройства.','recall');return}
+  state=merged;reconcilePassed();ui.savedAt=new Date().toISOString();ui.srv.dirty=true;saveUI();try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}render();
+  toast('Записи этого и другого устройства объединены.','recall');
+  return srvPush(tries);
+}
+function srvQueue(soft=false){if(!srvOn())return;ui.srv.dirty=true;srv.edits++;saveUI();clearTimeout(srv.timer);srv.timer=setTimeout(srvPush,soft?2500:1200)}
+async function srvPush(tries=0){
   if(!srvOn())return;
-  if(srv.busy){clearTimeout(srv.timer);srv.timer=setTimeout(srvPush,800);return}
+  if(srv.busy){clearTimeout(srv.timer);srv.timer=setTimeout(()=>srvPush(tries),800);return}
+  /* save only on top of a version this device remembers; otherwise (changed by an older version) read the database and combine first */
+  if(ui.srv.rev&&!srvBase())return srvPull();
   srv.busy=true;srvStatus('wait','Сохраняю в базу…');
-  try{
-    let r=await api('/api/state',{method:'PUT',body:{state,base_revision:ui.srv.rev||0,saved_at:ui.savedAt||null}});
-    if(r.status===409){
-      const remote=r.data?.detail||{};
-      if(remote.state&&String(remote.saved_at||'')>String(ui.savedAt||'')){srvAdopt(remote);toast('На другом устройстве изменения новее — загружены они. Прежняя версия есть в истории базы.');return}
-      r=await api('/api/state',{method:'PUT',body:{state,base_revision:remote.revision||0,saved_at:ui.savedAt||null}});
-    }
-    if(r.status===200){ui.srv.rev=r.data.revision;ui.srv.dirty=false;saveUI();srvStatus('on','Сохранено в базе · '+timeHM(Date.now()))}
-    else srvFail(r);
-  }finally{srv.busy=false}
+  const edits=srv.edits,sent=signature(state);let r;
+  try{r=await api('/api/state',{method:'PUT',body:{state,base_revision:ui.srv.rev||0,saved_at:ui.savedAt||null}})}finally{srv.busy=false}
+  if(r.status===200){ui.srv.rev=r.data.revision;if(srv.edits===edits)ui.srv.dirty=false;saveUI();saveBase('srv',sent,r.data.revision);srvStatus('on','Сохранено в базе · '+timeHM(Date.now()));return}
+  if(r.status===409&&r.data?.detail?.state&&tries<3)return srvMerge(r.data.detail,tries+1);
+  srvFail(r);
 }
 async function srvPull({initial=false}={}){
   if(!srvOn()||srv.busy||srv.asking)return;
@@ -1610,29 +1707,28 @@ async function srvPull({initial=false}={}){
   let r;try{r=await api('/api/state')}finally{srv.busy=false}
   if(r.status!==200){srvFail(r);return}
   const remote=r.data,known=ui.srv.rev||0;
-  if(!remote.revision){if(hasProgress(state)||ui.srv.dirty)return srvPush();srvStatus('on','База подключена · записей пока нет');return}
-  if(remote.revision===known){if(ui.srv.dirty)return srvPush();srvStatus('on','Синхронизировано с базой · '+timeHM(Date.now()));return}
-  if(canon(remote.state)===canon(state)){ui.srv.rev=remote.revision;ui.srv.dirty=false;saveUI();srvStatus('on','Синхронизировано с базой · '+timeHM(Date.now()));return}
+  if(!remote.revision){if(hasProgress(state)||ui.srv.dirty){ui.srv.rev=0;return srvPush()}srvStatus('on','База подключена · записей пока нет');return}
+  if(remote.revision===known&&srvBase()){if(ui.srv.dirty)return srvPush();srvStatus('on','Синхронизировано с базой · '+timeHM(Date.now()));return}
+  if(canon(remote.state)===canon(state)){ui.srv.rev=remote.revision;ui.srv.dirty=false;saveUI();saveBase('srv',signature(state),remote.revision);srvStatus('on','Синхронизировано с базой · '+timeHM(Date.now()));return}
   if(!known&&hasProgress(state)){
     // first connection of a device that already has its own records: the person decides
     srv.asking=true;
-    const choice=await askConfirm({title:'В базе уже есть записи',text:`В базе версия ${remote.revision}${remote.saved_at?' от '+fmtDT(remote.saved_at):''}, а на этом устройстве — свои записи. Что оставить? Ничего не пропадёт: заменённая версия останется в истории базы.`,ok:'Загрузить из базы',cancel:'Отправить с устройства'});
+    const choice=await askConfirm({title:'В базе уже есть записи',text:`В базе версия ${remote.revision}${remote.saved_at?' от '+fmtDT(remote.saved_at):''}, а на этом устройстве — свои записи. Можно объединить их: разные записи сохранятся обе, а одинаковые — с более поздней правкой. Ничего не пропадёт: прежняя версия базы останется в её истории.`,ok:'Объединить',cancel:'Загрузить только из базы'});
     srv.asking=false;
-    if(choice===true){srvAdopt(remote);toast('Загружены записи из базы.','recall')}
-    else if(choice===false){ui.srv.rev=remote.revision;ui.srv.dirty=true;saveUI();srvPush()}
+    if(choice===true)srvMerge(remote);
+    else if(choice===false){srvAdopt(remote);toast('Загружены записи из базы.','recall')}
     else srvStatus('','Синхронизация ждёт выбора — нажми «Синхронизировать» в настройках');
     return;
   }
-  if(!ui.srv.dirty){srvAdopt(remote);toast(known?'Подтянуты изменения с другого устройства.':'Загружены записи из базы.','recall');return}
-  if(String(remote.saved_at||'')>String(ui.savedAt||'')){srvAdopt(remote);toast('На другом устройстве изменения новее — загружены они. Прежняя версия есть в истории базы.');return}
-  ui.srv.rev=remote.revision;saveUI();return srvPush();
+  if(!ui.srv.dirty){srvAdopt(remote);toast(remote.revision===known?'Записи обновлены из базы.':known?'Подтянуты изменения с другого устройства.':'Загружены записи из базы.','recall');return}
+  return srvMerge(remote);
 }
 function srvInit(){if(srvOn())srvPull({initial:true})}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&srvOn()&&Date.now()-srv.lastPull>20000)srvPull()});
 window.addEventListener('online',()=>{if(srvOn())srvPull()});
 function dbBlock(){
   if(IN_CLAUDE)return'';
-  if(!srvOn())return`<div class="block"><h3>${icon('w4')} База данных</h3><p class="small muted">Записи можно хранить в базе PostgreSQL на Render — тогда они общие для всех устройств и браузеров. Ключ синхронизации: Render → python-backend-quest-api → Environment → SYNC_KEY.</p>
+  if(!srvOn())return`<div class="block"><h3>${icon('w4')} База данных</h3><p class="small muted">Подключи базу PostgreSQL на Render — тогда в ней хранится всё: журнал, тесты, задачи и код, ответы разминки, отметки шагов проекта и черновики занятий, общие для всех устройств и браузеров. Ключ синхронизации: Render → python-backend-quest-api → Environment → SYNC_KEY.</p>
     <form id="srvForm" class="stack" autocomplete="off"><div class="formgrid"><label class="full">Адрес сервера<input id="srv-url" name="url" type="url" value="${esc(ui.srvUrl||API_DEFAULT)}" required></label><label class="full">Ключ синхронизации<input id="srv-key" name="key" type="password" required placeholder="pbq-…"></label></div><div class="error" id="srvError" role="alert"></div><p class="formhint" id="srvWait" hidden>Проверяю ключ… бесплатный сервер на Render может просыпаться до минуты.</p><div><button class="btn btn-primary" id="srvBtn">Подключить</button></div></form></div>`;
   return`<div class="block"><h3>${icon('w4')} База данных <span class="badge">${icon('check')} подключена</span></h3><p class="small muted" id="srvNote">${esc(ui.srv.note||'')}</p><p class="small" id="srvRev">${srvRevText()}</p>
     <div class="row"><button class="btn btn-sm" data-action="srvSync">${icon('recall')} Синхронизировать</button><button class="btn btn-sm" data-action="srvHistory">${icon('clock')} История версий</button><button class="btn btn-sm" data-action="srvCopyKey">${icon('copy')} Скопировать ключ</button><button class="btn btn-sm btn-ghost" data-action="srvDisconnect">Отключить</button></div><div id="srvHistoryBox" class="stack"></div></div>`;
@@ -1645,7 +1741,7 @@ async function srvConnect(f){
   $('#srvWait').hidden=true;$('#srvBtn').disabled=false;
   if(r.status===401){err.textContent='Ключ не подошёл. Скопируй его заново из Render → Environment → SYNC_KEY.';return}
   if(r.status!==200&&r.status!==503){err.textContent='Сервер не ответил. Проверь адрес и интернет, потом попробуй ещё раз.';return}
-  ui.srv={url,key,rev:0,dirty:false};ui.srvUrl=url;saveUI();openSettings();
+  ui.srv={url,key,rev:0,dirty:false};ui.srvUrl=url;saveUI();dropBase('srv');render();openSettings();
   if(r.status===503){srvStatus('','Ключ подошёл, но сервер пока не подключён к базе (нет DATABASE_URL)');return}
   toast('База подключена.','check');srvPull();
 }
@@ -1700,7 +1796,7 @@ document.addEventListener('click',e=>{
   if(a==='srvSync'){srvPull();return}
   if(a==='srvCopyKey'){navigator.clipboard.writeText(ui.srv.key).then(()=>toast('Ключ скопирован — вставь его на другом устройстве.'),()=>showCopy('Ключ синхронизации',ui.srv.key,'Скопируй ключ и вставь его в настройках на другом устройстве.'));return}
   if(a==='srvHistory'){srvHistory();return}
-  if(a==='srvDisconnect'){askConfirm({title:'Отключить базу на этом устройстве?',text:'Записи останутся в базе и в этом браузере. Ключ забудется только здесь.',ok:'Отключить'}).then(yes=>{if(!yes)return;delete ui.srv;saveUI();setSync('');openSettings()});return}
+  if(a==='srvDisconnect'){askConfirm({title:'Отключить базу на этом устройстве?',text:'Записи останутся в базе и в этом браузере. Ключ забудется только здесь.',ok:'Отключить'}).then(yes=>{if(!yes)return;delete ui.srv;saveUI();dropBase('srv');setSync('');render();openSettings()});return}
   if(a==='installLater'){ui.installDismissed=true;saveUI();render();return}
   if(a==='sound'){ui.sound=!ui.sound;saveUI();b.setAttribute('aria-pressed',String(ui.sound));b.innerHTML=`${icon('sound')} Звуки: ${ui.sound?'вкл':'выкл'}`;sfx('coin');return}
   if(a==='export'){exportState();return}
@@ -1717,16 +1813,15 @@ document.addEventListener('input',e=>{
   if(t.dataset.recall){recallInput(t);return}
   if(t.id==='search'){search=t.value;const body=$('#mapBody');if(body){body.innerHTML=`<div class="stack">${listMode()?weeksList():mapBody()}</div>`;$$('.seg [data-mode]').forEach(x=>x.setAttribute('aria-pressed',String((x.dataset.mode==='list')===listMode())));if(!listMode())requestAnimationFrame(drawTrails)}return}
   if(t.closest('#scoreForm')){$('#scorePreview').innerHTML=gaugeHtml(Object.fromEntries(new FormData(t.closest('form'))));return}
-  const f=t.closest('#dayForm');if(f){clearTimeout(draftTimer);draftTimer=setTimeout(()=>{const data=Object.fromEntries(new FormData(f));data.completed=f.elements.completed.checked;ui.drafts[f.dataset.id]=data;saveUI()},400)}
+  const f=t.closest('#dayForm');if(f){const data=Object.fromEntries(new FormData(f));data.completed=f.elements.completed.checked;state.notes.journal[f.dataset.id]=data;persistSoon()}
 });
-let draftTimer=0;
 document.addEventListener('change',e=>{
   const t=e.target;
   if(t.id==='phaseFilter'){phaseFilter=t.value;if(!listMode()&&phaseFilter!=='all'){const id=phaseFilter;phaseFilter='all';document.getElementById('world-'+id)?.scrollIntoView({behavior:REDUCED.matches?'auto':'smooth',block:'start'});t.value='all'}else render();return}
   if(t.id==='statusFilter'){statusFilter=t.value;render();return}
   if(t.dataset.pstep){projectStep(t);return}
   if(t.dataset.gateCheck){const[p,i]=t.dataset.gateCheck.split(':');act(()=>{state.gates[p]??={};state.gates[p][i]=t.checked;if(!t.checked)state.passed[p]=false;persist()});const top=$('#gateDialog .sheet-body')?.scrollTop||0;openGate(Number(p));const body=$('#gateDialog .sheet-body');if(body)body.scrollTop=top;document.getElementById(`gate-${p}-${i}`)?.focus();return}
-  if(t.closest('#dayForm')){const f=t.closest('#dayForm'),data=Object.fromEntries(new FormData(f));data.completed=f.elements.completed.checked;ui.drafts[f.dataset.id]=data;saveUI()}
+  if(t.closest('#dayForm')){const f=t.closest('#dayForm'),data=Object.fromEntries(new FormData(f));data.completed=f.elements.completed.checked;state.notes.journal[f.dataset.id]=data;persistSoon()}
 });
 document.addEventListener('submit',e=>{
   const f=e.target;if(f.id==='srvForm'){e.preventDefault();srvConnect(f);return}
@@ -1738,7 +1833,7 @@ document.addEventListener('submit',e=>{
     if(complete&&!fieldsOk){$('#dayError').textContent='Для выполненного занятия укажи прошедшую/сегодняшнюю дату, минуты, результат, код/файл, проверки, помощь и самостоятельность.';return}
     if(data.date&&!dateValid(data.date)){$('#dayError').textContent='Проверь дату.';return}
     const was=state.days[f.dataset.id]?.completed,btn=document.querySelector('#dayDialog #stepNext'),r=btn?.getBoundingClientRect(),origin=r?{x:r.left+r.width/2,y:r.top}:null;
-    delete ui.drafts[f.dataset.id];
+    delete state.notes.journal[f.dataset.id];
     $('#dayDialog').close();lesson=null;
     act(()=>{state.days[f.dataset.id]=data;persist()},complete&&!was?origin:null);
     const w=W[Number(f.dataset.id.slice(1).split('d')[0])-1];
@@ -1785,6 +1880,11 @@ if(PWA_OK){
   window.addEventListener('appinstalled',()=>{installEvt=null;toast('Приложение установлено — его можно открыть с главного экрана.','check');render()});
   window.addEventListener('offline',()=>toast('Нет сети. Всё работает офлайн: записи сохраняются на этом устройстве.'));
   window.addEventListener('online',()=>toast('Сеть снова есть.'));
+}
+/* on the site: until a database is connected, records live only in this browser — say so where it is seen every day */
+function dbCard(){
+  if(IN_CLAUDE||srvOn())return'';
+  return`<section class="install"><span class="install-ico db-ico">${icon('w4')}</span><div class="install-txt"><b>Записи пока только в этом браузере</b><span>Подключи базу — тогда журнал, тесты, задачи, код и черновики сохраняются в ней и доступны на любом устройстве.</span></div><div class="row"><button class="btn btn-primary btn-sm" data-action="settings">${icon('sliders')} Подключить базу</button></div></section>`;
 }
 function installCard(){
   if(!canInstall()||ui.installDismissed)return'';
@@ -1892,7 +1992,7 @@ function taskHtml(n,i,t){
   const hintBtns=`<span class="hint-btns" role="group" aria-label="Подсказки">${t.hints.map((h,k)=>`<button class="btn btn-sm btn-ghost" data-hint="${id}:${k+1}" ${k+1<=shown||locked?'disabled':''} title="${locked?'Подсказки откроются после первой проверки':'H'+(k+1)+' · '+HINT_NAMES[k]}">H${k+1}<span class="hn"> · ${HINT_NAMES[k]}</span></button>`).join('')}</span>`;
   const hintBox=`<div class="hints">${t.hints.slice(0,shown).map((h,k)=>`<div class="note"><b>H${k+1} · ${HINT_NAMES[k]}.</b> ${md(h)}</div>`).join('')}</div>`;
   if(t.kind==='answer'){
-    const ans=ui.code?.[id]??rec?.code??'',canRun=PY_OK&&(!t.predict||tried),real=!PY_OK&&tried;
+    const ans=state.notes.code[id]??rec?.code??'',canRun=PY_OK&&(!t.predict||tried),real=!PY_OK&&tried;
     const snips=(t.snippets||[]).map((s,k)=>`<div class="snip">${codeBlock(s.code)}${canRun?`<div class="row"><button class="btn btn-sm" data-snip="${id}:${k}">${icon('play')} Запустить${t.snippets.length>1?' это выражение':''}</button></div>`:''}<div class="runout" id="snip-${id}-${k}" ${real?'':'hidden'}>${real?`<p class="xs muted">Так выполняется на самом деле:</p>${outHtml(s.out,s.err)}`:''}</div></div>`).join('');
     return`<section class="task-card ${rec?.passed?'solved':''}" id="task-${id}">${head}${snips}
       ${t.predict&&!tried?`<p class="xs muted">${icon('target')} Запуск откроется после первой проверки прогноза.</p>`:''}
@@ -1901,7 +2001,7 @@ function taskHtml(n,i,t){
       <div class="row task-actions"><button class="btn btn-sm btn-primary" data-answer="${id}">${icon('check')} Проверить ответ</button><span class="spacer"></span>${hintBtns}</div>
       ${hintBox}<div class="runout" id="out-${id}" hidden></div></section>`;
   }
-  const code=ui.code?.[id]??rec?.code??t.starter;
+  const code=state.notes.code[id]??rec?.code??t.starter;
   const examples=(t.tests.some(x=>x.shown)?t.tests.filter(x=>x.shown):t.tests.slice(0,2)).map(x=>t.kind==='io'?`<div class="ex"><div><span>ввод</span><pre>${esc(showIn(x.in))}</pre></div><div><span>вывод</span><pre>${esc(x.out)}</pre></div></div>`:`<div class="ex"><div><span>вызов</span><pre>${esc(t.fn)}(${esc(x.args_repr)})</pre></div><div><span>результат</span><pre>${esc(x.out_repr)}</pre></div></div>`).join('');
   return`<section class="task-card ${rec?.passed?'solved':''}" id="task-${id}">${head}
     <p class="xs muted">${t.kind==='fn'?`Напиши функцию <code>${esc(t.fn)}</code>. Вызывать её и читать input() не нужно: проверка сама вызовет функцию с разными аргументами.`:'Читай данные через input() без текста-подсказки, результат выводи через print(). Лишние подписи в выводе ломают проверку.'}${t.num?' Дробные числа сравниваются с точностью до миллионных.':''}</p>
@@ -2143,19 +2243,18 @@ function editorKey(e){
   if(e.key==='Enter'&&!e.shiftKey){const ls=v.lastIndexOf('\n',s-1)+1,line=v.slice(ls,s),ind=line.match(/^ */)[0]+(/:\s*$/.test(line)?'    ':'');
     if(ind){e.preventDefault();ta.setRangeText('\n'+ind,s,en,'end');ta.dispatchEvent(new Event('input',{bubbles:true}))}}
 }
-let codeTimer=0;
-function editorInput(ta){ui.code??={};ui.code[ta.dataset.editor]=ta.value;if(ta.matches('.editor'))ta.rows=Math.min(22,Math.max(6,ta.value.split('\n').length+1));clearTimeout(codeTimer);codeTimer=setTimeout(saveUI,400)}
-/* warm-up answers and project step ticks are personal notes: kept in this browser only */
-function recallInput(ta){ui.recall??={};ui.recall[ta.dataset.recall]=ta.value.slice(0,5000);clearTimeout(codeTimer);codeTimer=setTimeout(saveUI,400)}
-function projectStep(box){const[id,k]=box.dataset.pstep.split(':');ui.pcheck??={};const list=ui.pcheck[id]||[];list[Number(k)]=box.checked;ui.pcheck[id]=list;saveUI()}
+/* code in the editors, warm-up answers and project step ticks are part of the records: saved with them and synced to the database */
+function editorInput(ta){state.notes.code[ta.dataset.editor]=ta.value.slice(0,5000);if(ta.matches('.editor'))ta.rows=Math.min(22,Math.max(6,ta.value.split('\n').length+1));persistSoon()}
+function recallInput(ta){const id=ta.dataset.recall,v=ta.value.slice(0,5000);if(v)state.notes.recall[id]=v;else delete state.notes.recall[id];persistSoon()}
+function projectStep(box){const[id,k]=box.dataset.pstep.split(':'),list=(state.notes.steps[id]||[]).slice();list[Number(k)]=box.checked;state.notes.steps[id]=Array.from(list,b=>b===true);persist()}
 
 /* ----- the day's Pulse Lite project ----- */
 function projectHtml(n,i,L){
-  const p=L.project;if(!p)return'';const id=dkey(n,i),ticks=ui.pcheck?.[id]||[];
+  const p=L.project;if(!p)return'';const id=dkey(n,i),ticks=state.notes.steps[id]||[];
   return`<section class="block project-card"><span class="eyebrow">${icon('hammer')} Pulse Lite · ${i===4?'итоговый мини-проект недели':'шаг проекта, день '+(i+1)}</span><h3>${esc(p.title)}</h3><p>${md(p.brief)}</p>
     <h4>Порядок работы</h4><div class="psteps">${p.steps.map((s,k)=>`<label class="checkline"><input type="checkbox" data-pstep="${id}:${k}" ${ticks[k]?'checked':''}><span>${md(s)}</span></label>`).join('')}</div>
     ${p.deliver?.length?`<details class="more"><summary>${icon('down')} Что положить в папку сдачи</summary><div><ul>${p.deliver.map(x=>`<li>${md(x)}</li>`).join('')}</ul></div></details>`:''}
-    <div class="note">${md(p.link)}</div><p class="xs muted">Отметки шагов хранятся в этом браузере. Код проекта проверяет кнопка «Проверить тестами» ниже.</p></section>
+    <div class="note">${md(p.link)}</div><p class="xs muted">Отметки шагов сохраняются вместе с записями. Код проекта проверяет кнопка «Проверить тестами» ниже.</p></section>
     ${p.task?taskHtml(n,i,p.task):''}`;
 }
 

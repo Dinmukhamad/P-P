@@ -107,3 +107,53 @@ def test_without_database_the_api_explains_what_is_missing(monkeypatch):
         res = c.get("/api/state", headers=AUTH)
         assert res.status_code == 503 and "DATABASE_URL" in res.json()["detail"]
         assert c.get("/health").status_code == 503
+
+
+def test_notes_only_saves_update_the_newest_version(client):
+    base = state(1, {"w1d1": {}})
+    base["notes"] = {"recall": {}, "steps": {}, "code": {}, "journal": {}}
+    client.put("/api/state", headers=AUTH, json={"state": base, "base_revision": 0})
+    for rev in range(1, 4):
+        base["notes"]["code"]["w1d1t01"] = "print(%d)" % rev
+        saved = client.put("/api/state", headers=AUTH, json={"state": base, "base_revision": rev})
+        assert saved.status_code == 200 and saved.json()["revision"] == rev + 1
+    # one version, renumbered to the current revision and holding the latest notes
+    assert [h["revision"] for h in client.get("/api/history", headers=AUTH).json()] == [4]
+    newest = client.get("/api/history/4", headers=AUTH).json()
+    assert newest["state"]["notes"]["code"]["w1d1t01"] == "print(3)"
+    current = client.get("/api/state", headers=AUTH).json()
+    assert current["revision"] == 4 and current["state"]["notes"]["code"]["w1d1t01"] == "print(3)"
+    base["days"]["w1d2"] = {}
+    base["notes"]["code"]["w1d1t01"] = "print(4)"
+    client.put("/api/state", headers=AUTH, json={"state": base, "base_revision": 4})
+    assert [h["revision"] for h in client.get("/api/history", headers=AUTH).json()] == [5, 4]
+    # the earlier version keeps the notes it had when it was replaced
+    assert client.get("/api/history/4", headers=AUTH).json()["state"]["notes"]["code"]["w1d1t01"] == "print(3)"
+
+
+def test_a_save_without_notes_keeps_the_stored_notes(client):
+    # an earlier version of the site does not know about notes and sends the records without them
+    with_notes = state(1, {"w1d1": {}})
+    with_notes["notes"] = {"recall": {"w1d1": "ответ"}, "steps": {}, "code": {"w1d1t01": "x = 1"}, "journal": {}}
+    client.put("/api/state", headers=AUTH, json={"state": with_notes, "base_revision": 0})
+    saved = client.put("/api/state", headers=AUTH, json={"state": state(1, {"w1d1": {}, "w1d2": {}}), "base_revision": 1})
+    assert saved.status_code == 200
+    current = client.get("/api/state", headers=AUTH).json()["state"]
+    assert set(current["days"]) == {"w1d1", "w1d2"}
+    assert current["notes"] == with_notes["notes"]
+    assert client.get("/api/history/2", headers=AUTH).json()["state"]["notes"] == with_notes["notes"]
+
+
+def test_history_keeps_the_last_versions_by_count(client, monkeypatch):
+    import server.main
+    monkeypatch.setattr(server.main, "HISTORY_KEEP", 3)
+    for rev in range(5):
+        client.put("/api/state", headers=AUTH, json={"state": state(rev + 1), "base_revision": rev})
+    assert [h["revision"] for h in client.get("/api/history", headers=AUTH).json()] == [5, 4, 3]
+
+
+def test_rejects_notes_that_are_not_an_object(client):
+    bad = state()
+    bad["notes"] = ["x"]
+    res = client.put("/api/state", headers=AUTH, json={"state": bad, "base_revision": 0})
+    assert res.status_code == 422 and "notes" in res.json()["detail"]

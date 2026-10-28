@@ -3,6 +3,11 @@
 Хранит одно состояние roadmap (тот же JSON, что сайт экспортирует в резервную копию)
 и историю последних сохранений. Доступ — по ключу из переменной окружения SYNC_KEY.
 
+Раздел notes (код в редакторах, ответы разминки, отметки шагов проекта, черновики занятий)
+меняется при наборе текста, поэтому сохранение, в котором изменились только notes,
+не добавляет новую версию в историю, а обновляет последнюю. Прежние версии сайта
+не знают про notes и присылают записи без этого раздела — тогда notes в базе остаются как были.
+
 Переменные окружения:
     DATABASE_URL  строка подключения к PostgreSQL;
     SYNC_KEY      ключ синхронизации, который вводится на сайте.
@@ -20,7 +25,8 @@ from psycopg_pool import ConnectionPool
 from pydantic import BaseModel, Field
 
 MAX_BODY_BYTES = 3 * 1024 * 1024
-HISTORY_KEEP = 200
+HISTORY_KEEP = 200  # сколько последних версий хранит история
+NOTES_KEY = "notes"
 WRITE_LOCK_ID = 4401  # pg_advisory_xact_lock: сохранения выполняются строго по одному
 
 SCHEMA = [
@@ -116,6 +122,8 @@ def check_state(state: dict) -> None:
             problems.append(f"{key} должен быть объектом")
     if not isinstance(state.get("pauses"), list):
         problems.append("pauses должен быть списком")
+    if NOTES_KEY in state and not isinstance(state[NOTES_KEY], dict):
+        problems.append("notes должен быть объектом")
     if problems:
         raise HTTPException(422, "Неверный формат записей: " + "; ".join(problems) + ".")
 
@@ -167,6 +175,10 @@ def put_state(body: SaveRequest):
             conflict = snapshot(row) if row else {"state": None, "revision": 0, "saved_at": None, "updated_at": None}
             raise HTTPException(409, {"message": "В базе уже есть более новая версия.", **conflict})
         revision = current + 1
+        data = body.state
+        if NOTES_KEY not in data and row and isinstance(row[0].get(NOTES_KEY), dict):
+            # прежняя версия сайта не знает про notes: в базе они остаются как были
+            data = {**data, NOTES_KEY: row[0][NOTES_KEY]}
         saved = conn.execute(
             """
             insert into roadmap_state (id, data, revision, client_saved_at, updated_at)
@@ -176,13 +188,29 @@ def put_state(body: SaveRequest):
                     client_saved_at = excluded.client_saved_at, updated_at = now()
             returning updated_at
             """,
-            (Jsonb(body.state), revision, body.saved_at),
+            (Jsonb(data), revision, body.saved_at),
         ).fetchone()
-        conn.execute(
-            "insert into roadmap_history (revision, data, client_saved_at) values (%s, %s, %s)",
-            (revision, Jsonb(body.state), body.saved_at),
-        )
-        conn.execute("delete from roadmap_history where revision <= %s", (revision - HISTORY_KEEP,))
+        # изменились только notes (набор текста): последняя версия истории обновляется, новая не добавляется
+        last = conn.execute(
+            "select revision, (data - %s) = (%s::jsonb - %s) from roadmap_history order by revision desc limit 1",
+            (NOTES_KEY, Jsonb(data), NOTES_KEY),
+        ).fetchone()
+        if last and last[1]:
+            conn.execute(
+                "update roadmap_history set revision = %s, data = %s, client_saved_at = %s, saved_at = now()"
+                " where revision = %s",
+                (revision, Jsonb(data), body.saved_at, last[0]),
+            )
+        else:
+            conn.execute(
+                "insert into roadmap_history (revision, data, client_saved_at) values (%s, %s, %s)",
+                (revision, Jsonb(data), body.saved_at),
+            )
+            conn.execute(
+                "delete from roadmap_history where revision not in"
+                " (select revision from roadmap_history order by revision desc limit %s)",
+                (HISTORY_KEEP,),
+            )
     return {"revision": revision, "updated_at": iso(saved[0])}
 
 
