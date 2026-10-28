@@ -478,17 +478,80 @@ dialog::backdrop{background:var(--scrim);backdrop-filter:blur(3px);-webkit-backd
 .dayrow .xp{font:800 12px/1 var(--font-mono);color:var(--gold-ink);background:var(--gold-soft);padding:5px 8px;border-radius:8px;white-space:nowrap}
 .dayrow.done .xp{background:var(--ok-soft);color:var(--ok)}
 
-/* lesson stepper */
-.stepper{display:flex;gap:4px;padding:10px 22px 0;background:var(--surface);overflow-x:auto;scrollbar-width:none;flex:none;border-bottom:1px solid var(--line)}
-.stepper::-webkit-scrollbar{display:none}
-.step{position:relative;flex:1 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 12px 12px;border:0;background:transparent;color:var(--muted);font-weight:650;font-size:14px;white-space:nowrap}
-.step::after{content:"";position:absolute;left:8px;right:8px;bottom:-1px;height:3px;border-radius:3px;background:transparent}
-.step[aria-selected="true"]{color:var(--ink)}
-.step[aria-selected="true"]::after{background:var(--wc,var(--blue))}
-.step .sn{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:800 11px/1 var(--font-display);background:var(--bg-2);color:var(--muted)}
-.step[aria-selected="true"] .sn{background:var(--wc,var(--blue));color:var(--on-world)}
-.step.seen .sn{background:color-mix(in srgb,var(--wc,var(--blue)) 25%,var(--surface));color:var(--ink)}
-@media (max-width:560px){.step .lbl{display:none}.step[aria-selected="true"] .lbl{display:inline}}
+/* lesson page: course contents on the left, steps on top, like a Stepik lesson */
+.lesson-page{display:grid;grid-template-columns:290px minmax(0,1fr);gap:28px;align-items:start}
+.lesson-toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--hud-h,67px) + 14px);max-height:calc(100dvh - var(--hud-h,67px) - env(safe-area-inset-top,0px) - 28px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-l);padding:10px}
+.toc-head{position:sticky;top:-10px;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:8px;margin:-10px -10px 0;padding:14px 16px 8px;background:var(--surface)}
+.toc-close{display:none}
+.lesson-toc summary{list-style:none;cursor:pointer}
+.lesson-toc summary::-webkit-details-marker{display:none}
+.toc-world>summary{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px;border-radius:12px;font-size:14px;color:var(--ink)}
+.toc-world>summary:hover,.toc-week>summary:hover{background:var(--surface-2)}
+.toc-emb{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--wc);color:var(--on-world)}
+.toc-emb .i{width:17px;height:17px}
+.toc-wt{min-width:0;line-height:1.3}
+.toc-n{font:600 11px/1 var(--font-mono);color:var(--muted);white-space:nowrap}
+.toc-week{margin:0 0 2px 22px;border-left:2px solid var(--line)}
+.toc-week>summary{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;padding:7px 8px 7px 10px;border-radius:0 10px 10px 0;font-size:13.5px;color:var(--ink-2)}
+.toc-week[open]>summary{color:var(--ink);font-weight:650}
+.toc-wn{font:700 11px/1 var(--font-mono);color:var(--muted)}
+.toc-days{list-style:none;margin:0 0 6px;padding:0 0 0 6px;display:grid;gap:1px}
+.toc-day{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:9px;align-items:center;padding:6px 8px;border-radius:10px;color:var(--ink-2);text-decoration:none;font-size:13.5px;line-height:1.3}
+.toc-day:hover{background:var(--surface-2);color:var(--ink)}
+.toc-day.cur{background:color-mix(in srgb,var(--wc) 14%,var(--surface));color:var(--ink);font-weight:650}
+.toc-mark{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--line-2);font:800 10.5px/1 var(--font-display);color:var(--muted);background:var(--surface)}
+.toc-mark .i{width:13px;height:13px;stroke-width:2.6}
+.toc-day.part .toc-mark{border-color:var(--wc);color:var(--ink)}
+.toc-day.done .toc-mark{background:var(--ok);border-color:var(--ok);color:#fff}
+.toc-day.cur .toc-mark{box-shadow:0 0 0 3px color-mix(in srgb,var(--wc) 30%,transparent)}
+.toc-scrim,.toc-btn{display:none}
+.lesson-main{min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.lesson-main>*{min-width:0}
+.lesson-top{display:grid;gap:8px}
+.lesson-crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.lesson-crumbs .eyebrow{flex-wrap:wrap;gap:6px}
+.crumb{border:0;background:none;padding:0;font:inherit;color:inherit;letter-spacing:inherit;text-transform:inherit;text-decoration:underline;text-decoration-color:var(--line-2);text-underline-offset:3px}
+.crumb:hover{color:var(--ink);text-decoration-color:currentColor}
+.lesson-title{font-size:clamp(24px,3.4vw,36px)}
+.lesson-steps{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--hud-h,67px));z-index:20;display:flex;align-items:center;gap:8px;padding:8px;background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow-1)}
+.lesson-steps>.icon-btn{width:36px;height:36px;flex:none;border-radius:10px}
+.lesson-steps>.icon-btn:disabled{opacity:.4;cursor:default}
+.stiles{display:flex;gap:6px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none;padding:6px 4px}
+.stiles::-webkit-scrollbar{display:none}
+.stile{position:relative;flex:1 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:6px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface-2);color:var(--muted);font-weight:650;font-size:14px;white-space:nowrap;transition:border-color .15s,background .15s}
+.stile:hover{border-color:var(--line-2);color:var(--ink)}
+.stile-ic{display:grid;place-items:center}
+.stile-ic .i{width:19px;height:19px}
+.stile.part{background:var(--gold-soft);border-color:color-mix(in srgb,var(--gold-deep) 45%,var(--line));color:var(--gold-ink)}
+.stile.done{background:var(--ok-soft);border-color:color-mix(in srgb,var(--ok) 45%,var(--line));color:var(--ok)}
+.stile[aria-selected="true"]{border-color:var(--wc,var(--blue));box-shadow:0 0 0 3px color-mix(in srgb,var(--wc,var(--blue)) 28%,transparent);color:var(--ink)}
+.stile-ok{position:absolute;top:-6px;right:-6px;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;background:var(--ok);color:#fff;box-shadow:0 0 0 2px var(--surface)}
+.stile-ok .i{width:11px;height:11px;stroke-width:3.2}
+.lesson-cap{margin:0;font-size:13.5px;color:var(--muted)}
+.lesson-cap b{color:var(--ink)}
+.ok-text{display:inline-flex;align-items:center;gap:3px;color:var(--ok);font-weight:650}
+.ok-text .i{width:15px;height:15px}
+.lesson-body{display:grid;gap:20px;min-width:0}
+.lesson-foot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-top:16px;border-top:1px solid var(--line)}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+@media (max-width:1023px){
+  .lesson-page{grid-template-columns:minmax(0,1fr)}
+  .toc-btn{display:inline-flex}
+  .lesson-toc{position:fixed;z-index:46;top:0;bottom:0;left:0;width:min(88vw,360px);max-height:none;border-radius:0 22px 22px 0;border-left:0;padding:calc(10px + env(safe-area-inset-top,0px)) 10px calc(16px + env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-left,0px));transform:translateX(-104%);visibility:hidden;transition:transform .25s cubic-bezier(.2,.8,.2,1),visibility .25s}
+  .toc-open .lesson-toc{transform:none;visibility:visible;box-shadow:var(--shadow-2)}
+  .toc-close{display:inline-grid;width:38px;height:38px}
+  .toc-scrim{display:block;position:fixed;inset:0;z-index:45;background:var(--scrim)}
+  .lesson-steps{top:calc(env(safe-area-inset-top,0px) + var(--hud-h,61px))}
+}
+@media (max-width:640px){
+  .lesson-steps{padding:6px}
+  .lesson-steps>.icon-btn{display:none}
+  .stile{flex:1 1 0;min-width:40px;min-height:40px;padding:6px}
+  .stile .stile-lbl{display:none}
+  .lesson-foot .btn{flex:1 1 auto}
+  .lesson-foot .spacer{display:none}
+}
+@media (prefers-reduced-motion:reduce){.lesson-toc{transition:none}}
 .pane[hidden]{display:none}
 .pane{display:grid;gap:20px;animation:paneIn .25s ease both}
 @keyframes paneIn{from{transform:translateX(10px)}to{transform:none}}
@@ -816,7 +879,6 @@ textarea.editor,textarea.answer,textarea.stdin{font-variant-ligatures:none!impor
 <footer class="foot"><span>Персональный маршрут · 44 учебные недели · версия от 27.10.2026</span><span id="syncState" class="sync">Прогресс хранится в этом браузере</span><span>Навыки подтверждаются задачами, тестами и объяснением.</span></footer>
 <nav class="dock" id="dock" aria-label="Разделы"></nav>
 <dialog class="sheet" id="weekDialog" aria-labelledby="weekTitle"></dialog>
-<dialog class="sheet wide" id="dayDialog" aria-labelledby="dayTitle"></dialog>
 <dialog class="sheet" id="scoreDialog" aria-labelledby="scoreTitle"></dialog>
 <dialog class="sheet" id="gateDialog" aria-labelledby="gateTitle"></dialog>
 <dialog class="sheet narrow" id="reviewDialog" aria-labelledby="reviewTitle"></dialog>
@@ -950,7 +1012,7 @@ const VIEWS=[['today','Сегодня','tent'],['map','Карта','map'],['log'
 const LEGACY={overview:'today',plan:'map',progress:'log',method:'rules',resources:'library'};
 
 /* ---------- state: same format and rules as the original file ---------- */
-const initial=()=>({version:1,start:CURRICULUM.meta.start,activeWeek:1,theme:'light',pauses:[],days:{},reviews:{},scores:{},gates:{},passed:{},quiz:{},tasks:{},notes:{recall:{},steps:{},code:{},journal:{}}});
+const initial=()=>({version:1,start:CURRICULUM.meta.start,activeWeek:1,theme:'light',pauses:[],days:{},reviews:{},scores:{},gates:{},passed:{},quiz:{},tasks:{},notes:{recall:{},steps:{},code:{},journal:{},seen:{}}});
 /* fields of an unsaved journal entry (the lesson form) */
 const JOURNAL_FIELDS=['date','minutes','independence','hint','outcome','evidence','tests','error','commit','docs','decision'];
 function validate(x){
@@ -975,11 +1037,12 @@ function validate(x){
   if(validObj(x.quiz))for(const[k,v]of Object.entries(x.quiz)){if(!/^w([1-9]|[1-3][0-9]|4[0-4])d[1-5]$/.test(k)||!validObj(v))continue;d.quiz[k]={first:pct(v.first),best:pct(v.best),last:pct(v.last),attempts:cnt(v.attempts),date:dateValid(v.date)?v.date:'',ver:text(v.ver).slice(0,40)}}
   if(validObj(x.tasks))for(const[k,v]of Object.entries(x.tasks)){if(!/^w([1-9]|[1-3][0-9]|4[0-4])d[1-5]t([1-9]|0[1-9]|b[1-9]|p)$/.test(k)||!validObj(v))continue;d.tasks[k]={passed:v.passed===true,attempts:cnt(v.attempts),hint:/^H[0-4]$/.test(v.hint)?v.hint:'H0',code:text(v.code).slice(0,5000),date:dateValid(v.date)?v.date:''}}
   if(validObj(x.reviews))for(const[k,v]of Object.entries(x.reviews)){if(!/^w([1-9]|[1-3][0-9]|4[0-4])d[1-5]@\d{4}-\d{2}-\d{2}\+(1|3|7|14)$/.test(k)||!validObj(v)||!dateValid(v.date))continue;d.reviews[k]={date:v.date,outcome:v.outcome==='passed'?'passed':'repeat',note:text(v.note),attempts:Array.isArray(v.attempts)?v.attempts.filter(a=>validObj(a)&&dateValid(a.date)).map(a=>({date:a.date,outcome:a.outcome==='passed'?'passed':'repeat',note:text(a.note)})):[]};}
-  /* learner notes: warm-up answers, project step ticks, code in the editors and unsaved journal entries */
+  /* learner notes: warm-up answers, project step ticks, code in the editors, unsaved journal entries and opened lesson steps */
   const dayKey=/^w([1-9]|[1-3][0-9]|4[0-4])d[1-5]$/,taskKey=/^w([1-9]|[1-3][0-9]|4[0-4])d[1-5]t([1-9]|0[1-9]|b[1-9]|p)$/,nt=validObj(x.notes)?x.notes:{};
   if(validObj(nt.recall))for(const[k,v]of Object.entries(nt.recall))if(dayKey.test(k)&&typeof v==='string'&&v)d.notes.recall[k]=v.slice(0,5000);
   if(validObj(nt.steps))for(const[k,v]of Object.entries(nt.steps))if(dayKey.test(k)&&Array.isArray(v))d.notes.steps[k]=v.slice(0,12).map(b=>b===true);
   if(validObj(nt.code))for(const[k,v]of Object.entries(nt.code))if(taskKey.test(k)&&typeof v==='string')d.notes.code[k]=v.slice(0,5000);
+  if(validObj(nt.seen))for(const[k,v]of Object.entries(nt.seen))if(/^w([1-9]|[1-3][0-9]|4[0-4])d[1-5]:(warm|theory|quiz|practice|project|boss|log)$/.test(k)&&v===true)d.notes.seen[k]=true;
   if(validObj(nt.journal))for(const[k,v]of Object.entries(nt.journal))if(dayKey.test(k)&&validObj(v)){const f={};for(const field of JOURNAL_FIELDS)f[field]=typeof v[field]==='string'?v[field].slice(0,20000):'';f.completed=v.completed===true;d.notes.journal[k]=f}
   d.pauses=Array.isArray(x.pauses)?x.pauses.filter(p=>validObj(p)&&Number.isInteger(p.fromWeek)&&p.fromWeek>=1&&p.fromWeek<=44&&Number.isInteger(p.weeks)&&p.weeks>=1&&p.weeks<=52).slice(0,30).map(p=>({fromWeek:p.fromWeek,weeks:p.weeks,reason:text(p.reason)})):[];return d;
 }
@@ -1119,6 +1182,7 @@ function nav(){const html=VIEWS.map(([id,t,ic])=>`<button class="tab" data-view=
 const VIEW_FN={today:viewToday,map:viewMap,log:viewLog,projects:viewProjects,rules:viewRules,library:viewLibrary};
 function render(enter=false){
   nav();hud();
+  if(view==='lesson'){if(lesson){if($('#lessonPage'))lessonChrome();else mountLesson();return}view='today'}
   let html=VIEW_FN[view]();
   if(!storageOk&&!cloud.on)html=`<div class="note warn">Локальное сохранение недоступно. Используй экспорт JSON для сохранения записей.</div>`+html;
   if(loadWarning)html=`<div class="note warn">${esc(loadWarning)}</div>`+html;
@@ -1127,7 +1191,7 @@ function render(enter=false){
 }
 function go(v,{anchor=null,top=true}={}){
   v=LEGACY[v]||v;if(!VIEW_FN[v])v='today';
-  const changed=v!==view;view=v;
+  const changed=v!==view;if(changed)leaveLesson();view=v;
   if(location.hash.slice(1)!==v)location.hash=v;
   render(changed);
   if(anchor){requestAnimationFrame(()=>document.getElementById(anchor)?.scrollIntoView({behavior:REDUCED.matches?'auto':'smooth',block:'start'}))}
@@ -1144,7 +1208,7 @@ function viewToday(){
       <h1 class="quest-title">${esc(d.title)}</h1>
       <div class="chips">${d.learn.map(x=>`<span class="chip code">${esc(x)}</span>`).join('')}</div>
       <p class="quest-task">${esc(d.task)}</p>
-      <div class="quest-meta"><span>${icon('cal')} ${fmtDay(scheduled(w.n,i))}</span><span>${icon('clock')} ${i===4?'экзамен и защита':'от 4 часов'}</span><span>${icon('star')} +${dayXp(i)} XP</span>${hasContent(w.n)?`<span>${icon('target')} конспект, тест и задачи с автопроверкой</span>`:''}</div>`;
+      <div class="quest-meta"><span>${icon('cal')} ${fmtDay(scheduled(w.n,i))}</span><span>${icon('clock')} ${i===4?'экзамен и защита':'от 4 часов'}</span><span>${icon('star')} +${dayXp(i)} XP</span>${lessonProgress(w.n,i).done?`<span>${icon('list')} шагов пройдено: ${lessonProgress(w.n,i).done} из ${STEPS(w.n,i).length}</span>`:''}${hasContent(w.n)?`<span>${icon('target')} конспект, тест и задачи с автопроверкой</span>`:''}</div>`;
     cta=`<button class="btn btn-gold btn-big" data-day="${w.n}:${i}">${icon('play')} ${state.days[dkey(w.n,i)]?'Продолжить квест':'Начать квест'}</button><button class="btn" data-week="${w.n}">Вся неделя ${w.n}</button>`;
   }else if(score===null){
     main=`<span class="eyebrow">${icon('swords')} Босс недели</span><h1 class="quest-title">Пять занятий записаны. Пора на проверку недели</h1><p class="quest-task">${esc(w.exam)}</p><div class="quest-meta"><span>${icon('star')} до +${XP.boss} XP за 80+ баллов</span></div>`;
@@ -1363,11 +1427,60 @@ function openWeek(n){
   show('weekDialog');
 }
 
+/* ---------- lesson page: each lesson and step has its own address (#w1d2/quiz), like a lesson on Stepik ---------- */
 const STEPS=(n,i)=>[['warm','Разминка','recall'],['theory',hasContent(n)?'Конспект':'Теория','bulb'],...(hasContent(n)?[['quiz','Тест','target']]:[]),['practice','Практика','code'],i===4?['boss','Босс','swords']:['project','Проект','hammer'],['log','Журнал','pen']];
-function openDay(n,i,step=0){
-  const w=W[n-1],d=w.days[i],id=dkey(n,i),saved=state.days[id]||{},draft=state.notes.journal[id],l=draft?{...saved,...draft}:saved,help=l.hint||'',p=PH[w.phase-1];
-  const steps=STEPS(n,i);if(typeof step==='string')step=Math.max(0,steps.findIndex(x=>x[0]===step));
-  lesson={n,i,step};lessonContent=null;
+const LESSON_RE=/^w([1-9]|[1-3][0-9]|4[0-4])d([1-5])(?:\/([a-z]+))?$/;
+const lessonHash=(n,i,key)=>`w${n}d${i+1}${key?'/'+key:''}`;
+function parseLesson(h){const m=LESSON_RE.exec(h);return m?{n:Number(m[1]),i:Number(m[2])-1,key:m[3]||null}:null}
+const nextLesson=(n,i)=>i<4?[n,i+1]:n<44?[n+1,0]:null;
+const prevLesson=(n,i)=>i>0?[n,i-1]:n>1?[n-1,4]:null;
+/* how far a step is: 'done' — its check passed (a step to read: opened once), 'part' — started, '' — not yet */
+function stepState(n,i,k){
+  const id=dkey(n,i),day=state.days[id],seen=!!state.notes.seen[id+':'+k];
+  if(k==='warm')return seen||state.notes.recall[id]?'done':'';
+  if(k==='theory')return seen?'done':'';
+  if(k==='log')return day?.completed?'done':day||state.notes.journal[id]?'part':'';
+  if(!hasContent(n))return day?.completed?'done':seen?'part':'';
+  const c=contentData[n],L=c?.days?.[i];
+  if(k==='quiz'){const r=state.quiz[id];return!r?'':c&&r.best>=80&&(r.ver||'')===(c.version||'')?'done':'part'}
+  if(k==='practice'){const core=L?L.tasks.filter(t=>!t.bonus).map(t=>taskId(n,i,t)):[];
+    return core.length&&core.every(x=>state.tasks[x]?.passed)?'done':Object.keys(state.tasks).some(x=>x.startsWith(id+'t')&&x!==id+'tp')?'part':''}
+  const p=state.tasks[id+'tp'];return p?.passed?'done':p||(state.notes.steps[id]||[]).some(Boolean)?'part':'';
+}
+function lessonProgress(n,i){
+  const st=STEPS(n,i).map(([k])=>stepState(n,i,k));
+  return{done:st.filter(x=>x==='done').length,total:st.length,state:state.days[dkey(n,i)]?.completed?'done':st.some(Boolean)?'part':''};
+}
+/* where to continue: the first step that is not done yet */
+function resumeStep(n,i){const s=STEPS(n,i).findIndex(([k])=>stepState(n,i,k)!=='done');return s<0?0:s}
+function markSeen(n,i,k){const key=dkey(n,i)+':'+k;if(state.notes.seen[key])return;state.notes.seen[key]=true;persistSoon()}
+/* step: a step key or number; without it the lesson opens where the learner stopped */
+function openDay(n,i,step=null){
+  closeDlg('weekDialog');
+  const steps=STEPS(n,i),key=typeof step==='string'?step:steps[step]?.[0],h=lessonHash(n,i,steps.some(x=>x[0]===key)?key:null);
+  if(location.hash.slice(1)===h)route();else location.hash=h;
+}
+function route(){
+  const h=location.hash.slice(1),m=parseLesson(h);
+  if(m){showLesson(m.n,m.i,m.key);return}
+  const v=LEGACY[h]||h;
+  if(VIEW_FN[v]&&v!==view){leaveLesson();view=v;render(true);window.scrollTo({top:0,behavior:'instant'})}
+}
+function leaveLesson(){if(view!=='lesson')return;lesson=null;lessonContent=null;tocToggle(false)}
+let lessonWait=0;
+function showLesson(n,i,key){
+  const steps=STEPS(n,i),t=++lessonWait;
+  /* to continue where the learner stopped, the week's material must be known: it is small and usually loaded already */
+  if(!key&&hasContent(n)&&!contentData[n]&&location.protocol!=='file:'){loadContent(n).catch(()=>{}).then(()=>{if(t===lessonWait&&location.hash.slice(1)===lessonHash(n,i))showLesson(n,i,steps[resumeStep(n,i)][0])});return}
+  let s=key?steps.findIndex(x=>x[0]===key):-1;if(s<0)s=resumeStep(n,i);
+  const want=lessonHash(n,i,steps[s][0]);if(location.hash.slice(1)!==want){try{history.replaceState(null,'','#'+want)}catch(e){}}
+  if(view==='lesson'&&lesson?.n===n&&lesson?.i===i&&$('#lessonPage')){if(lesson.step!==s)applyStep(s);return}
+  view='lesson';lesson={n,i,step:s};nav();hud();mountLesson();window.scrollTo({top:0,behavior:'instant'});
+}
+function mountLesson(){
+  const{n,i}=lesson,w=W[n-1],d=w.days[i],id=dkey(n,i),saved=state.days[id]||{},draft=state.notes.journal[id],l=draft?{...saved,...draft}:saved,help=l.hint||'',p=PH[w.phase-1],steps=STEPS(n,i);
+  lessonContent=null;tocToggle(false);
+  const old=$('#lessonToc'),open=new Set([...(old?[...old.querySelectorAll('details[open]')].map(x=>x.dataset.k):[]),'p'+w.phase,'w'+n]);
   const panes={
     warm:`<div id="warmBox"><div class="note"><b>Зачем:</b> ${esc(w.goal)}<br><b>Результат недели:</b> ${esc(w.artifact)}</div>
       <div class="block"><h3>${icon('recall')} Повторение перед началом</h3><ul class="checks">${w.questions.map(q=>`<li>${icon('bulb')}<span>${esc(q)}</span></li>`).join('')}</ul><p class="small muted">Сначала ответ по памяти. Если тема новая — запиши предположение и вернись к вопросу после практики.</p></div></div>
@@ -1383,7 +1496,7 @@ function openDay(n,i,step=0){
     boss:`<div class="boss"><h3>${icon('swords')} Экзамен без подсказок до попытки</h3><p>${esc(w.exam)}</p><div><strong>Поиск ошибки</strong><p>${esc(w.debug)}</p></div></div>
       ${hasContent(n)?'<div id="lessonProject" class="stack"><p class="small muted">Загружаю проект…</p></div>':`<div class="block"><h3>${icon('hammer')} Проектные 45 минут</h3><p>${esc(w.project)}</p><p class="small muted">Сегодня защити результат, тесты, diff и следующий шаг.</p></div>`}${scheduleDetails(i)}`,
     log:`<div id="siteEvidence">${evidenceHtml(n,i)}</div><p class="small muted">Запиши результат и помощь честно. Занятие можно сохранить в работе. Для отметки «выполнено» нужны дата, время, результат, код/файл и проверенные случаи.</p>
-      ${draft?'<div class="note gold">Восстановлен черновик этого занятия. Он хранится вместе с записями, пока ты не сохранишь занятие.</div>':''}
+      ${draft?'<div class="note gold" id="draftNote">Восстановлен черновик этого занятия. Он хранится вместе с записями, пока ты не сохранишь занятие.</div>':''}
       <form id="dayForm" data-id="${id}" autocomplete="off"><div class="formgrid">
         <label>Фактическая дата<input id="f-date" name="date" type="date" max="${today()}" value="${esc(l.date||today())}"></label>
         <label>Фактическая работа, минут (без перерывов)<input id="f-min" name="minutes" type="number" min="0" max="1440" step="1" value="${esc(l.minutes??'')}" placeholder="Например, 220 или 90"></label>
@@ -1400,27 +1513,69 @@ function openDay(n,i,step=0){
         <label class="checkline" style="margin-top:14px"><input id="f-done" type="checkbox" name="completed" ${l.completed?'checked':''}>Занятие выполнено; результат и проверки записаны. Назначить повторения +1 / +3 / +7 / +14 дней.</label>
         <div class="error" id="dayError" role="alert" style="margin-top:10px"></div></form>
       <p class="small muted">Повторения считаются от фактической даты завершения, а не от плановой. Напоминания находятся внутри файла; внешние уведомления не создаются. Для проверки недели используй отдельную форму оценки.</p>`};
-  $('#dayDialog').innerHTML=`<div class="band" style="${wc(w.phase)}"></div>
-  <div class="sheet-head"><div class="t"><span class="eyebrow">Неделя ${n} / день ${i+1} · мир ${w.phase} · ${esc(realm(w.phase))}</span><h2 id="dayTitle">${esc(d.title)}</h2><div class="row small muted">${icon('cal')} План: ${fmtDay(scheduled(n,i))} · ${esc(p.title)} <span class="badge ${saved.completed?'':'gold'}">${saved.completed?icon('check')+' выполнено':'+'+dayXp(i)+' XP'}</span></div></div>${closeBtn('dayDialog')}</div>
-  <div class="stepper" role="tablist" aria-label="Шаги занятия" style="${wc(w.phase)}">${steps.map(([k,t,ic],s)=>`<button class="step" role="tab" id="tab-${k}" aria-controls="pane-${k}" aria-selected="${s===step}" data-step="${s}"><span class="sn">${s+1}</span><span class="lbl">${t}</span></button>`).join('')}</div>
-  <div class="sheet-body" style="${wc(w.phase)}">${steps.map(([k],s)=>`<section class="pane" role="tabpanel" id="pane-${k}" aria-labelledby="tab-${k}" ${s===step?'':'hidden'}>${panes[k]}</section>`).join('')}</div>
-  <div class="sheet-foot"><button class="btn" data-nav="prev">${icon('left')} Назад</button><span class="spacer"></span><span class="xs muted" id="stepCount"></span><button class="btn btn-primary" data-nav="next" id="stepNext">Далее ${icon('right')}</button></div>`;
-  setStep(step);show('dayDialog');
+  $('#view').innerHTML=`<div class="lesson-page" id="lessonPage" data-id="${id}" style="${wc(w.phase)}">
+    <aside class="lesson-toc" id="lessonToc" aria-label="Содержание курса">${tocHtml(open)}</aside>
+    <div class="toc-scrim" data-action="tocClose" hidden></div>
+    <article class="lesson-main" aria-labelledby="lessonTitle">
+      <header class="lesson-top">
+        <div class="lesson-crumbs"><button class="btn btn-sm toc-btn" data-action="toc" aria-controls="lessonToc" aria-expanded="false">${icon('list')} Содержание</button><span class="eyebrow"><button class="crumb" data-world="${w.phase}">Мир ${w.phase} · ${esc(realm(w.phase))}</button><span aria-hidden="true">›</span><button class="crumb" data-week="${n}">Неделя ${pad2(n)}</button><span aria-hidden="true">›</span><span>День ${i+1}${i===4?' · босс':''}</span></span></div>
+        <h1 class="lesson-title" id="lessonTitle">${esc(d.title)}</h1>
+        <div class="row small muted" id="lessonMeta"></div>
+      </header>
+      <nav class="lesson-steps" aria-label="Шаги урока"><button class="icon-btn" data-nav="prev" aria-label="Предыдущий шаг">${icon('left')}</button><div class="stiles" id="lessonSteps" role="tablist" aria-label="Шаги урока"></div><button class="icon-btn" data-nav="next" aria-label="Следующий шаг">${icon('right')}</button></nav>
+      <p class="lesson-cap" id="lessonCap"></p>
+      <div class="lesson-body">${steps.map(([k])=>`<section class="pane" role="tabpanel" id="pane-${k}" aria-labelledby="tab-${k}" hidden>${panes[k]}</section>`).join('')}</div>
+      <footer class="lesson-foot" id="lessonFoot"></footer>
+    </article></div>`;
+  const toc=$('#lessonToc'),cur=toc.querySelector('.toc-day.cur');if(cur)toc.scrollTop=Math.max(0,cur.offsetTop-toc.clientHeight/3);
+  applyStep(lesson.step,false);
   if(hasContent(n))fillLesson(n,i);
 }
 function scheduleDetails(i){return`<details class="more"><summary>${icon('down')} Показать расписание занятия</summary><div><div class="tabs-mini"><button class="btn btn-sm" aria-pressed="true" data-session="normal">Минимум · 4 ч</button><button class="btn btn-sm" aria-pressed="false" data-session="more">Продолжение · до 6 ч</button><button class="btn btn-sm" aria-pressed="false" data-session="heavy">Тяжёлый день · 90 мин</button></div><div id="sessionSchedule">${scheduleHtml(false,i===4)}</div></div></details>`}
-function setStep(s){
-  if(!lesson)return;const steps=STEPS(lesson.n,lesson.i);s=Math.max(0,Math.min(steps.length-1,s));lesson.step=s;
-  $$('#dayDialog .step').forEach((b,k)=>{b.setAttribute('aria-selected',String(k===s));if(k<s)b.classList.add('seen')});
-  $$('#dayDialog .pane').forEach((p,k)=>p.hidden=k!==s);
-  const last=s===steps.length-1,nx=$('#stepNext');
-  $('#stepCount').textContent=`${s+1} / ${steps.length}`;
-  $('#dayDialog [data-nav="prev"]').disabled=s===0;
-  if(last){nx.outerHTML=`<button class="btn btn-gold" type="submit" form="dayForm" id="stepNext">${icon('check')} Сохранить запись</button>`}
-  else{nx.outerHTML=`<button class="btn btn-primary" data-nav="next" id="stepNext">Далее ${icon('right')}</button>`}
-  $('#dayDialog .sheet-body').scrollTo(0,0);
-  $('#dayDialog .step[aria-selected="true"]')?.scrollIntoView({block:'nearest',inline:'nearest'});
+/* show a step: its content, then the step bar, contents, caption and buttons follow the records */
+function applyStep(s,scroll=true){
+  if(!lesson)return;const{n,i}=lesson,steps=STEPS(n,i);s=Math.max(0,Math.min(steps.length-1,s));lesson.step=s;
+  $$('#lessonPage .pane').forEach((p,j)=>p.hidden=j!==s);
+  markSeen(n,i,steps[s][0]);lessonChrome();
+  /* a new step starts at its top: the step bar right under the header */
+  const head=$('#lessonPage .lesson-top');if(scroll&&head){const top=Math.max(0,head.getBoundingClientRect().bottom+window.scrollY+(parseFloat(getComputedStyle(head.parentElement).rowGap)||0)-($('.hud')?.getBoundingClientRect().bottom||0));if(window.scrollY>top)window.scrollTo({top,behavior:'instant'})}
 }
+function setStep(s){
+  if(!lesson)return;const steps=STEPS(lesson.n,lesson.i);s=Math.max(0,Math.min(steps.length-1,s));
+  applyStep(s);const h=lessonHash(lesson.n,lesson.i,steps[s][0]);if(location.hash.slice(1)!==h)location.hash=h;
+}
+/* past the last step comes the next lesson; before the first, the last step of the previous one */
+function stepBy(d){
+  if(!lesson)return;const{n,i,step}=lesson,s=step+d;
+  if(s>=0&&s<STEPS(n,i).length){setStep(s);return}
+  const t=d>0?nextLesson(n,i):prevLesson(n,i);if(t)openDay(t[0],t[1],d<0?STEPS(t[0],t[1]).length-1:null);
+}
+function lessonChrome(){
+  const page=$('#lessonPage');if(!lesson||!page)return;
+  const{n,i,step}=lesson,steps=STEPS(n,i),st=stepState(n,i,steps[step][0]),onTile=!!document.activeElement?.closest?.('#lessonSteps');
+  $('#lessonSteps').innerHTML=steps.map(([k,t,ic],s)=>{const x=stepState(n,i,k),cur=s===step;return`<button class="stile ${x}" role="tab" id="tab-${k}" aria-controls="pane-${k}" aria-selected="${cur}" tabindex="${cur?0:-1}" data-step="${s}" title="Шаг ${s+1} · ${t}${x==='done'?' · пройден':x==='part'?' · начат':''}"><span class="stile-ic">${icon(ic)}</span><span class="stile-lbl">${t}</span>${x==='done'?`<span class="stile-ok">${icon('check')}<span class="sr">, пройден</span></span>`:''}</button>`}).join('');
+  if(onTile)$('#lessonSteps [aria-selected="true"]')?.focus();
+  $('#lessonCap').innerHTML=`Шаг ${step+1} из ${steps.length} · <b>${steps[step][1]}</b>${st==='done'?` · <span class="ok-text">${icon('check')} пройден</span>`:''}`;
+  const pv=prevLesson(n,i),nx=nextLesson(n,i),last=step===steps.length-1,done=state.days[dkey(n,i)]?.completed;
+  page.querySelector('.lesson-steps [data-nav="prev"]').disabled=step===0&&!pv;
+  page.querySelector('.lesson-steps [data-nav="next"]').disabled=last&&!nx;
+  $('#lessonMeta').innerHTML=`${icon('cal')} План: ${fmtDay(scheduled(n,i))} · ${esc(PH[W[n-1].phase-1].title)} <span class="badge ${done?'':'gold'}">${done?icon('check')+' выполнено':'+'+dayXp(i)+' XP'}</span><span class="badge neutral">пройдено ${lessonProgress(n,i).done} из ${steps.length}</span>`;
+  $('#lessonFoot').innerHTML=`<button class="btn" data-nav="prev" ${step===0&&!pv?'disabled':''}>${icon('left')} ${step>0?'Назад':'Предыдущий урок'}</button><span class="spacer"></span>${last
+    ?`<button class="btn ${done?'':'btn-gold'}" type="submit" form="dayForm" id="stepNext">${icon('check')} ${done?'Обновить запись':'Сохранить запись'}</button>${nx?`<button class="btn ${done?'btn-primary':''}" data-nav="next" id="nextLesson">Следующий урок ${icon('right')}</button>`:''}`
+    :`<button class="btn btn-primary" data-nav="next" id="stepNext">Следующий шаг ${icon('right')}</button>`}`;
+  const toc=$('#lessonToc'),top=toc.scrollTop;toc.innerHTML=tocHtml(new Set([...toc.querySelectorAll('details[open]')].map(x=>x.dataset.k)));toc.scrollTop=top;
+}
+/* the course contents: worlds → weeks → lessons, with what is done */
+function tocHtml(open){
+  const{n:cn,i:ci}=lesson;
+  return`<div class="toc-head"><span class="eyebrow">${icon('list')} Содержание курса</span><button class="icon-btn toc-close" data-action="tocClose" aria-label="Закрыть содержание">${icon('x')}</button></div>
+  ${PH.map(p=>{const ws=W.filter(x=>x.phase===p.id),done=ws.reduce((a,x)=>a+completeCount(x),0);
+    return`<details class="toc-world" data-k="p${p.id}" style="${wc(p.id)}" ${open.has('p'+p.id)?'open':''}><summary><span class="toc-emb">${icon('w'+p.id)}</span><span class="toc-wt"><b>Мир ${p.id}</b> · ${esc(realm(p.id))}</span><span class="toc-n">${done}/${ws.length*5}</span></summary>
+      ${ws.map(x=>`<details class="toc-week" data-k="w${x.n}" ${open.has('w'+x.n)?'open':''}><summary><span class="toc-wn">${pad2(x.n)}</span><span class="toc-wt">${esc(x.title)}</span><span class="toc-n">${completeCount(x)}/5</span></summary><ol class="toc-days">${x.days.map((d,k)=>{const pr=lessonProgress(x.n,k),here=x.n===cn&&k===ci;
+        return`<li><a class="toc-day ${pr.state} ${here?'cur':''}" href="#${lessonHash(x.n,k)}" ${here?'aria-current="page"':''}><span class="toc-mark">${pr.state==='done'?icon('check'):k===4?icon('swords'):k+1}</span><span class="toc-dt">${esc(d.title)}</span><span class="toc-n">${pr.done?pr.done+'/'+pr.total:''}</span></a></li>`}).join('')}</ol></details>`).join('')}</details>`}).join('')}`;
+}
+/* on phones and tablets the contents slide in from the left */
+function tocToggle(on){document.body.classList.toggle('toc-open',on);const b=$('#lessonPage .toc-btn');if(b)b.setAttribute('aria-expanded',String(on));const s=$('#lessonPage .toc-scrim');if(s)s.hidden=!on}
 
 function gaugeHtml(s){const n=scoreTotal(s),cls=n===null?'':n>=80?'g':n>=60?'y':'r';return`<div class="gauge ${cls}"><svg viewBox="0 0 100 56" aria-hidden="true"><path class="track" d="M10 50A40 40 0 0 1 90 50"/><path class="val" d="M10 50A40 40 0 0 1 90 50" pathLength="100" stroke-dasharray="100" stroke-dashoffset="${n===null?100:100-n}"/></svg><div><b class="num">${n===null?'—':n}<span class="xs muted">/100</span></b><small>${n===null?'Неполные поля — черновик без итоговой оценки':n>=80?'Зелёный · босс недели повержен':n>=60?'Жёлтый · адресное повторение':'Красный · повторить тему'}</small></div></div>`}
 function openScore(n){
@@ -1549,7 +1704,7 @@ function setSync(kind,text){const el=$('#syncState');if(!el)return;el.className=
 const cj=x=>JSON.stringify(x,(k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.keys(v).sort().map(key=>[key,v[key]])):v);
 function h53(s){let a=0xdeadbeef,b=0x41c6ce57;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909);b=Math.imul(b^(b>>>16),2246822507)^Math.imul(a^(a>>>13),3266489909);return(4294967296*(2097151&b)+(a>>>0)).toString(36)}
 const sigOf=v=>v===undefined?'':h53(cj(v));
-const MERGE_ONE=['start','activeWeek','theme','pauses'],MERGE_MAPS=['days','reviews','quiz','tasks','scores','gates','passed'],MERGE_NOTES=['recall','steps','code','journal'];
+const MERGE_ONE=['start','activeWeek','theme','pauses'],MERGE_MAPS=['days','reviews','quiz','tasks','scores','gates','passed'],MERGE_NOTES=['recall','steps','code','journal','seen'];
 /* a signature keeps one short hash per record: enough to tell which side changed it since the last agreed version */
 function signature(s){const o={};for(const k of MERGE_ONE)o[k]=sigOf(s[k]);for(const k of MERGE_MAPS){o[k]={};for(const[key,v]of Object.entries(s[k]||{}))o[k][key]=sigOf(v)}for(const k of MERGE_NOTES){o['n.'+k]={};for(const[key,v]of Object.entries(s.notes?.[k]||{}))o['n.'+k][key]=sigOf(v)}return o}
 /* b: hash in the last agreed version; l, r: this device and the storage. Changed on one side → that side; on both → the later save */
@@ -1579,12 +1734,12 @@ const blankDoc=v=>v==null||(typeof v==='object'&&(Array.isArray(v)?!v.length:Obj
 function splitDocs(s){
   const docs={core:{v:2,start:s.start,activeWeek:s.activeWeek,theme:s.theme,pauses:s.pauses,gates:s.gates,passed:s.passed,scores:s.scores,savedAt:ui.savedAt||''}};
   for(const p of PH){docs['p'+p.id]={};docs['t'+p.id]={}}
-  for(let n=1;n<=44;n++){docs['w'+n]={days:{},reviews:{},quiz:{},tasks:{}};docs['n'+n]={recall:{},steps:{},code:{},journal:{}}}
+  for(let n=1;n<=44;n++){docs['w'+n]={days:{},reviews:{},quiz:{},tasks:{}};docs['n'+n]={recall:{},steps:{},code:{},journal:{},seen:{}}}
   for(const k of['days','reviews','quiz','tasks'])for(const[key,v]of Object.entries(s[k]||{}))docs['w'+weekOf(key)][k][key]=v;
   for(const k of MERGE_NOTES)for(const[key,v]of Object.entries(s.notes?.[k]||{}))docs['n'+weekOf(key)][k][key]=v;
   return docs}
 function joinDocs(docs){const c=docs.core;if(!c)return null;
-  const x={version:1,start:c.start,activeWeek:c.activeWeek,theme:c.theme,pauses:c.pauses||[],gates:c.gates||{},passed:c.passed||{},scores:c.scores||{},days:{},reviews:{},quiz:{},tasks:{},notes:{recall:{},steps:{},code:{},journal:{}}};
+  const x={version:1,start:c.start,activeWeek:c.activeWeek,theme:c.theme,pauses:c.pauses||[],gates:c.gates||{},passed:c.passed||{},scores:c.scores||{},days:{},reviews:{},quiz:{},tasks:{},notes:{recall:{},steps:{},code:{},journal:{},seen:{}}};
   const put=(into,from)=>{for(const[key,v]of Object.entries(from||{}))if(v===null)delete into[key];else into[key]=v};
   const add=d=>{if(d)for(const k of['days','reviews','quiz','tasks'])put(x[k],d[k])};
   for(const p of PH){add(docs['p'+p.id]);add(docs['t'+p.id])}
@@ -1742,18 +1897,19 @@ async function srvRestore(rev){
 /* ---------- events ---------- */
 function closeDlg(id){const d=$('#'+id);if(d?.open)d.close()}
 document.addEventListener('click',e=>{
+  if(e.target.closest('.toc-day'))tocToggle(false);
   const rb=e.target.closest('[data-restore]');if(rb){srvRestore(Number(rb.dataset.restore));return}
   const lb=e.target.closest('[data-run],[data-check],[data-hint],[data-answer],[data-snip]');if(lb&&!lb.disabled){if(lb.dataset.run)runTask(lb.dataset.run);else if(lb.dataset.check)checkTask(lb.dataset.check);else if(lb.dataset.answer)checkAnswer(lb.dataset.answer);else if(lb.dataset.snip)runSnippet(lb.dataset.snip);else{const[id,lv]=lb.dataset.hint.split(':');showHint(id,Number(lv))}return}
   const b=e.target.closest('[data-close],[data-nav],[data-step],[data-session],[data-copy],[data-confirm],[data-view],[data-day],[data-week],[data-score],[data-gate],[data-current],[data-review],[data-world],[data-mode],[data-remove-pause],[data-pass],[data-theme-set],[data-action]');
   if(!b||b.disabled)return;const ds=b.dataset;
   if(ds.confirm)return;
   if(ds.close){closeDlg(ds.close);return}
-  if(ds.nav){setStep((lesson?.step||0)+(ds.nav==='next'?1:-1));return}
-  if(ds.step!==undefined&&b.closest('#dayDialog')){setStep(Number(ds.step));return}
+  if(ds.nav){stepBy(ds.nav==='next'?1:-1);return}
+  if(ds.step!==undefined&&b.closest('#lessonPage')){setStep(Number(ds.step));return}
   if(ds.session){const mode=ds.session==='normal'?false:ds.session;$('#sessionSchedule').innerHTML=scheduleHtml(mode,lesson?.i===4)+(mode==='more'?MORE_NOTE:'');$$('[data-session]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));return}
   if(ds.copy){copyFrom(ds.copy);return}
   if(ds.view){closeDlg('weekDialog');go(ds.view,{anchor:ds.anchor||null});return}
-  if(ds.day){const[n,i]=ds.day.split(':').map(Number);openDay(n,i,ds.step===undefined?0:/^\d+$/.test(ds.step)?Number(ds.step):ds.step);return}
+  if(ds.day){const[n,i]=ds.day.split(':').map(Number);openDay(n,i,ds.step===undefined?null:/^\d+$/.test(ds.step)?Number(ds.step):ds.step);return}
   if(ds.score){openScore(Number(ds.score));return}
   if(ds.gate&&!ds.gateCheck){openGate(Number(ds.gate));return}
   if(ds.week){openWeek(Number(ds.week));return}
@@ -1769,6 +1925,8 @@ document.addEventListener('click',e=>{
   const a=ds.action;
   if(a==='theme'){ui.theme=isDark()?'light':'dark';saveUI();applyTheme();hud();return}
   if(a==='settings'){openSettings();return}
+  if(a==='toc'){tocToggle(!document.body.classList.contains('toc-open'));return}
+  if(a==='tocClose'){tocToggle(false);return}
   if(a==='install'){installApp();return}
   if(a==='quizCheck'){checkQuiz();return}
   if(a==='quizRetry'){if(lessonContent&&lesson){$('#lessonQuiz').innerHTML=quizHtml(dkey(lesson.n,lesson.i),lessonContent);$('#lessonQuiz').scrollIntoView({block:'start'})}return}
@@ -1810,9 +1968,8 @@ document.addEventListener('submit',e=>{
     const fieldsOk=dateValid(data.date)&&data.date<=today()&&Number(data.minutes)>0&&Number(data.minutes)<=1440&&data.outcome.trim().length>=10&&data.evidence.trim().length>=2&&data.tests.trim().length>=5&&data.hint!==''&&data.independence!=='';
     if(complete&&!fieldsOk){$('#dayError').textContent='Для выполненного занятия укажи прошедшую/сегодняшнюю дату, минуты, результат, код/файл, проверки, помощь и самостоятельность.';return}
     if(data.date&&!dateValid(data.date)){$('#dayError').textContent='Проверь дату.';return}
-    const was=state.days[f.dataset.id]?.completed,btn=document.querySelector('#dayDialog #stepNext'),r=btn?.getBoundingClientRect(),origin=r?{x:r.left+r.width/2,y:r.top}:null;
-    delete state.notes.journal[f.dataset.id];
-    $('#dayDialog').close();lesson=null;
+    const was=state.days[f.dataset.id]?.completed,btn=$('#stepNext'),r=btn?.getBoundingClientRect(),origin=r?{x:r.left+r.width/2,y:r.top}:null;
+    delete state.notes.journal[f.dataset.id];$('#draftNote')?.remove();
     act(()=>{state.days[f.dataset.id]=data;persist()},complete&&!was?origin:null);
     const w=W[Number(f.dataset.id.slice(1).split('d')[0])-1];
     toast(complete?'Занятие записано. Повторения назначены от фактической даты.':'Черновик занятия сохранён.',complete?'check':null);
@@ -1841,9 +1998,15 @@ document.addEventListener('submit',e=>{
 });
 $('#importFile').addEventListener('change',async e=>{const file=e.target.files[0];if(!file)return;try{if(file.size>5*1024*1024){toast('Импорт не выполнен: Файл слишком большой. Лимит — 5 МБ.');return}await importData(await file.text())}finally{e.target.value=''}});
 for(const id of['weekDialog','gateDialog','celebrateDialog'])$('#'+id).addEventListener('click',e=>{if(e.target!==e.currentTarget)return;const r=e.currentTarget.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.currentTarget.close()});
-$('#dayDialog').addEventListener('close',()=>{if(!$('#dayDialog').open)lesson=null});
-$('#dayDialog').addEventListener('keydown',e=>{if(!e.target.closest('.stepper')||!lesson)return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();setStep(lesson.step+(e.key==='ArrowRight'?1:-1));$('#dayDialog .step[aria-selected="true"]')?.focus()}});
-window.addEventListener('hashchange',()=>{const v=LEGACY[location.hash.slice(1)]||location.hash.slice(1);if(VIEW_FN[v]&&v!==view){view=v;render(true);window.scrollTo({top:0,behavior:'instant'})}});
+/* step bar: arrow keys move between steps; Escape closes the contents on phones */
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&document.body.classList.contains('toc-open')){tocToggle(false);$('#lessonPage .toc-btn')?.focus();return}
+  if(!lesson||!e.target.closest?.('#lessonSteps'))return;
+  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();setStep(lesson.step+(e.key==='ArrowRight'?1:-1));$('#lessonSteps [aria-selected="true"]')?.focus()}
+});
+window.addEventListener('hashchange',route);
+/* the step bar sticks right under the header, whatever its height */
+{const h=$('.hud');if(h&&'ResizeObserver'in window)new ResizeObserver(()=>document.documentElement.style.setProperty('--hud-h',h.offsetHeight+'px')).observe(h)}
 window.matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',()=>hud());
 
 /* ---------- installable app (PWA): only on a regular website, never inside claude.ai ---------- */
@@ -1859,7 +2022,6 @@ if(PWA_OK){
   window.addEventListener('offline',()=>toast('Нет сети. Всё работает офлайн: записи сохраняются на этом устройстве.'));
   window.addEventListener('online',()=>toast('Сеть снова есть.'));
 }
-/* on the site: until a database is connected, records live only in this browser — say so where it is seen every day */
 function installCard(){
   if(!canInstall()||ui.installDismissed)return'';
   return`<section class="install"><span class="install-ico"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#brand"/></svg></span><div class="install-txt"><b>Установи Python Backend Quest как приложение</b><span>Значок на главном экране, свой экран без вкладок браузера и работа без интернета.</span></div><div class="row"><button class="btn btn-primary btn-sm" data-action="install">${icon('download')} ${installEvt?'Установить':'Как установить'}</button><button class="btn btn-ghost btn-sm" data-action="installLater">Не сейчас</button></div></section>`;
@@ -1867,12 +2029,12 @@ function installCard(){
 function appBlock(){
   if(!PWA_OK)return'';
   const st=isStandalone()?'<span class="badge">'+icon('check')+' Установлено</span>':installEvt?'<span class="badge blue">Можно установить</span>':'<span class="badge neutral">Через меню браузера</span>';
-  return`<div class="block"><h3>Приложение ${st}</h3><p class="small muted">${isStandalone()?'Открыто как приложение. Без интернета работает всё, кроме ссылок на материалы.':isIOS?'В Safari: «Поделиться» → «На экран „Домой“». У приложения на iPhone своё хранилище — прогресс из Safari перенеси через экспорт и импорт JSON.':'Установка добавит значок на главный экран или в меню приложений; без интернета работает всё, кроме ссылок на материалы.'}</p>${!isStandalone()?`<div><button class="btn btn-sm" data-action="install">${icon('download')} ${installEvt?'Установить приложение':'Как установить'}</button></div>`:''}</div>`;
+  return`<div class="block"><h3>Приложение ${st}</h3><p class="small muted">${isStandalone()?'Открыто как приложение. Без интернета работает всё, кроме ссылок на материалы.':isIOS?'В Safari: «Поделиться» → «На экран „Домой“». У приложения на iPhone своё хранилище, но записи общие через базу: приложение подтянет их само.':'Установка добавит значок на главный экран или в меню приложений; без интернета работает всё, кроме ссылок на материалы.'}</p>${!isStandalone()?`<div><button class="btn btn-sm" data-action="install">${icon('download')} ${installEvt?'Установить приложение':'Как установить'}</button></div>`:''}</div>`;
 }
 async function installApp(){
   if(installEvt){const evt=installEvt;installEvt=null;try{await evt.prompt();const r=await evt.userChoice;if(r.outcome!=='accepted')toast('Установку можно вернуть в настройках.')}catch(e){}render();if($('#settingsDialog').open)openSettings();return}
   const d=$('#confirmDialog');
-  d.innerHTML=`<div class="sheet-head"><div class="t"><span class="eyebrow">${icon('download')} Установка</span><h2 id="confirmTitle">Как установить приложение</h2></div>${closeBtn('confirmDialog')}</div><div class="sheet-body">${isIOS?`<ol class="steps"><li>Открой этот сайт в Safari.</li><li>Нажми «Поделиться» — квадрат со стрелкой вверх.</li><li>Выбери «На экран „Домой“» и нажми «Добавить».</li></ol><div class="note warn">У приложения на iPhone отдельное хранилище. Если уже есть записи в Safari, сначала сделай там «Скачать JSON», а в приложении — «Импортировать JSON».</div>`:`<ol class="steps"><li>Открой меню браузера (⋮ или значок установки в адресной строке).</li><li>Выбери «Установить приложение» или «Добавить на главный экран».</li><li>Подтверди установку.</li></ol><p class="small muted">Если пункта нет, обнови страницу и подожди пару секунд: браузеру нужно дозагрузить файлы приложения.</p>`}</div><div class="sheet-foot"><span class="spacer"></span><button class="btn btn-primary" data-close="confirmDialog">Понятно</button></div>`;
+  d.innerHTML=`<div class="sheet-head"><div class="t"><span class="eyebrow">${icon('download')} Установка</span><h2 id="confirmTitle">Как установить приложение</h2></div>${closeBtn('confirmDialog')}</div><div class="sheet-body">${isIOS?`<ol class="steps"><li>Открой этот сайт в Safari.</li><li>Нажми «Поделиться» — квадрат со стрелкой вверх.</li><li>Выбери «На экран „Домой“» и нажми «Добавить».</li></ol><div class="note">У приложения на iPhone своё хранилище, но записи общие через базу: приложение подтянет их само.</div>`:`<ol class="steps"><li>Открой меню браузера (⋮ или значок установки в адресной строке).</li><li>Выбери «Установить приложение» или «Добавить на главный экран».</li><li>Подтверди установку.</li></ol><p class="small muted">Если пункта нет, обнови страницу и подожди пару секунд: браузеру нужно дозагрузить файлы приложения.</p>`}</div><div class="sheet-foot"><span class="spacer"></span><button class="btn btn-primary" data-close="confirmDialog">Понятно</button></div>`;
   if(!d.open)d.showModal();
 }
 
@@ -1882,10 +2044,10 @@ const hasContent=n=>CONTENT_WEEKS.has(n);
 const PYODIDE_URL=window.PBQ_PYODIDE_URL||'https://cdn.jsdelivr.net/pyodide/v0.26.4/full/';
 const PY_OK=!IN_CLAUDE&&typeof Worker!=='undefined'&&typeof WebAssembly!=='undefined'&&location.protocol!=='file:';
 const SITE_URL='https://python-backend-quest-zycn.onrender.com';
-const contentCache={};
+const contentCache={},contentData={};
 function loadContent(n){
   if(location.protocol==='file:')return Promise.reject(Error('file'));
-  if(!contentCache[n])contentCache[n]=fetch(`content/w${pad2(n)}.json`).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()}).catch(e=>{delete contentCache[n];throw e});
+  if(!contentCache[n])contentCache[n]=fetch(`content/w${pad2(n)}.json`).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()}).then(c=>{contentData[n]=c;return c}).catch(e=>{delete contentCache[n];throw e});
   return contentCache[n];
 }
 const md=s=>esc(s).replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');
@@ -2249,7 +2411,7 @@ function fillLesson(n,i){
         ${core.map(t=>taskHtml(n,i,t)).join('')}
         ${extra.length?`<div class="subhead"><h3>${icon('star')} Дополнительно · если продолжаешь после 4 часов</h3><p class="small muted">Если обязательные задачи не получаются, используй это время для их разбора. Число решённых задач не заменяет понимание.</p></div>${extra.map(t=>taskHtml(n,i,t)).join('')}`:''}`}
     if(proj)proj.innerHTML=L.project?projectHtml(n,i,L):'';
-    refreshEvidence();
+    refreshEvidence();lessonChrome();
   }).catch(()=>{
     const msg=location.protocol==='file:'?'Материал открывается на сайте: в локальном файле браузер не даёт его загрузить.':'Материал не загрузился. Проверь интернет и открой занятие ещё раз.';
     ['#lessonNotes','#lessonQuiz','#lessonTasks','#lessonProject'].forEach(s=>{const el=$(s);if(el)el.innerHTML=`<div class="note warn">${msg}</div>`});
@@ -2287,10 +2449,12 @@ let booted=false;
 function boot(data){
   if(booted)return;booted=true;
   data=data&&typeof data==='object'?data:{};
-  const h=location.hash.slice(1),hv=LEGACY[h]||h;
+  const h=location.hash.slice(1),hv=LEGACY[h]||h,m=parseLesson(h);
   view=VIEW_FN[hv]?hv:VIEW_FN[data.view]?data.view:'today';
   reconcilePassed();render(true);
-  if(data.lesson&&Number.isInteger(data.lesson.n)&&W[data.lesson.n-1])openDay(data.lesson.n,data.lesson.i,data.lesson.step||0);
+  if(m)showLesson(m.n,m.i,m.key);
+  else if(data.lesson&&Number.isInteger(data.lesson.n)&&W[data.lesson.n-1])openDay(data.lesson.n,data.lesson.i,data.lesson.step||0);
+  if(hasContent(state.activeWeek)&&location.protocol!=='file:')loadContent(state.activeWeek).then(()=>lessonChrome()).catch(()=>{});
   if(Number.isFinite(data.scrollY))requestAnimationFrame(()=>window.scrollTo(0,data.scrollY));
   cloudInit();srvInit();
 }
