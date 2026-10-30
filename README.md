@@ -117,5 +117,6 @@
 | `public/content/` | Учебный материал: конспекты, тесты, задачи и проект, по файлу на неделю |
 | `public/icons/`, `public/screenshots/` | Иконки и скриншоты для окна установки |
 | `server/` | API синхронизации на FastAPI + PostgreSQL и его тесты |
+| `.claude/skills/backend-quest-lessons/SKILL.md` | Скилл для ИИ: как готовить и проверять материал недели (задачи трёх уровней, проект Pulse Lite, собеседование) и публиковать его |
 
 Render собирает сайт командой `mkdir -p public && cp index.html public/` и публикует папку `public/`. Если меняешь иконки или списки файлов в `sw.js` (`SHELL`, `CONTENT`), увеличь там `VERSION`, чтобы приложения обновили кэш.
