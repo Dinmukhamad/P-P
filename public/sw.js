@@ -1,7 +1,7 @@
 /* Python Backend Quest: offline support.
    The page is network-first (a new deploy shows up on the next open), with the cached copy as the
    offline fallback; icons and the manifest are cache-first; Google Fonts are stale-while-revalidate. */
-const VERSION = 'pbq-shell-v5';
+const VERSION = 'pbq-shell-v7-complete-course';
 const FONTS = 'pbq-fonts-v1';
 const PYODIDE = 'pbq-pyodide-0.26.4';
 const PYODIDE_PREFIX = 'https://cdn.jsdelivr.net/pyodide/v0.26.4/full/';
@@ -17,7 +17,7 @@ const SHELL = [
 ];
 // Study material (lesson notes, quizzes, tasks): small, so it is cached up front for offline study.
 // build.py checks that this list matches the published content files.
-const CONTENT = ['content/w01.json', 'content/w02.json', 'content/w03.json', 'content/w04.json', 'content/w05.json', 'content/w06.json'];
+const CONTENT = Array.from({length:44}, (_,i) => `content/w${String(i+1).padStart(2,'0')}.json`);
 const PAGE_TIMEOUT_MS = 4000;
 // Same stylesheet URL as the page's <link>; build.py checks that they match.
 const FONT_CSS = 'https://fonts.googleapis.com/css2?family=Golos+Text:wght@400..800&family=JetBrains+Mono:wght@500;600;700&family=Unbounded:wght@500..800&display=swap';

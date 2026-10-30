@@ -1,0 +1,86 @@
+"""Content contract and executable reference audit (no remote services)."""
+import contextlib, copy, io, json, signal, sys, time, re
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[2]
+sys.path.insert(0,str(Path(__file__).parent))
+from comparison import same
+def norm(value): return '\n'.join(line.strip() for line in str(value).replace('\r','').split('\n')).strip()
+def execute(code,stdin='',fn=None,args=None):
+    feed=io.StringIO(stdin); output=io.StringIO()
+    def read(prompt=''):
+        value=feed.readline()
+        if value=='': raise EOFError('input() exceeded the supplied input')
+        return value[:-1] if value.endswith('\n') else value
+    namespace={'__name__':'__main__','input':read}
+    error=None; value=None
+    signal.setitimer(signal.ITIMER_REAL,2)
+    try:
+        with contextlib.redirect_stdout(output):
+            exec(compile(code,'solution.py','exec'),namespace)
+            if fn: value=namespace[fn](*copy.deepcopy(args))
+    except SystemExit: pass
+    except BaseException as exc: error=f'{type(exc).__name__}: {exc}'
+    finally: signal.setitimer(signal.ITIMER_REAL,0)
+    return (value if fn else output.getvalue()),error
+def timeout(*_): raise TimeoutError('reference exceeded 2 seconds')
+signal.signal(signal.SIGALRM,timeout)
+def equivalent(task,actual,expected):
+    if task['kind']=='fn': return same(actual,expected)
+    if norm(actual)==norm(expected): return True
+    if not task.get('num'): return False
+    aa=norm(actual).splitlines(); bb=norm(expected).splitlines()
+    if len(aa)!=len(bb): return False
+    for a,b in zip(aa,bb):
+        if len(a.split())!=len(b.split()): return False
+        for x,y in zip(a.split(),b.split()):
+            if x==y: continue
+            try:
+                if abs(float(x)-float(y))>1e-6*max(1,abs(float(y))): return False
+            except ValueError: return False
+    return True
+def passes(t,code,test):
+    got,err=execute(code,test.get('in',''),t.get('fn'),test.get('args'))
+    return not err and equivalent(t,got,test['out']),got,err
+errors=[]; count=checks=quiz_count=0; started=time.monotonic()
+for n in range(1,45):
+    path=ROOT/f'public/content/w{n:02}.json'; w=json.loads(path.read_text())
+    assert w['week']==n and len(w['days'])==5
+    for d,day in enumerate(w['days'],1):
+        key=f'w{n}d{d}'; ids=[t['id'] for t in day['tasks']]
+        assert len(ids)==len(set(ids)) and 'p' not in ids
+        assert len(day['interview'])>=3
+        assert 7<=len(day['quiz'])<=8
+        assert len(day['resources'])<=2
+        for t in day['tasks']+[day['project']['task']]:
+            count+=1; name=key+'t'+t['id']; assert len(t['hints'])==3
+            assert t.get('solution') and t['solution'].get('steps')
+            if t['kind']=='answer': continue
+            if not t['solution'].get('code'): errors.append((name,'missing executable reference')); continue
+            if len(t['tests'])<4 and any(x.get('in','').strip() for x in t['tests']): errors.append((name,'too few tests'))
+            starter_fails=False
+            for i,test in enumerate(t['tests']):
+                checks+=1; ok,got,err=passes(t,t['solution']['code'],test)
+                if not ok: errors.append((name,i,'expected',test['out'],'got',err or got))
+                if not starter_fails: starter_fails=not passes(t,t.get('starter',''),test)[0]
+            if not starter_fails: errors.append((name,'starter passes all tests'))
+        for q in day['quiz']:
+            quiz_count+=1
+            if q['t']=='out' and 'input(' not in q['code']:
+                got,err=execute(q['code']); actual=err.split(':')[0] if err else got
+                if norm(actual) not in [norm(a) for a in q['a']]: errors.append((key,'quiz',actual,q['a']))
+        for b in day['notes']:
+            if 'code' not in b or b.get('native') or 'input(' in b['code']: continue
+            if b.get('out') is None and not b.get('err'): continue
+            got,err=execute(b['code'])
+            if b.get('err'):
+                if not err or err.split(':')[0]!=b['err'].split(':')[0]: errors.append((key,'note error',err,b['err']))
+            elif err or norm(got)!=norm(b['out']): errors.append((key,'note output',err or got,b['out']))
+    if n>=7:
+        for d,day in enumerate(w['days'],1):
+            expected=[3,2,1] if d==5 else [5,3,1]
+            assert [sum(t['level']==k for t in day['tasks']) for k in [1,2,3]]==expected
+            assert all(t['exam']==(d==5) for t in day['tasks'])
+print(json.dumps(dict(weeks=44,lessons=220,tasks=count,test_cases=checks,quiz_questions=quiz_count,seconds=round(time.monotonic()-started,2),errors=errors),ensure_ascii=False,indent=2))
+(ROOT/'work').mkdir(exist_ok=True)
+(ROOT/'work/validation.json').write_text(json.dumps(dict(weeks=44,lessons=220,tasks=count,test_cases=checks,quiz_questions=quiz_count,errors=errors),ensure_ascii=False,indent=2))
+sys.exit(bool(errors))
