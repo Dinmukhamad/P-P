@@ -613,7 +613,7 @@ details.iv[open]>summary{border-bottom:1px solid var(--line);background:var(--su
 .formgrid label,.field{display:grid;gap:6px;font-size:13.5px;font-weight:650;color:var(--ink-2);min-width:0}
 .formgrid .full{grid-column:1/-1}
 @media (max-width:640px){.formgrid{grid-template-columns:minmax(0,1fr)}}
-input[type=text],input[type=number],input[type=date],select,textarea{width:100%;min-width:0;border:1.5px solid var(--line-2);border-radius:12px;background:var(--surface);padding:10px 12px;font-size:15.5px;font-weight:450;color:var(--ink)}
+input[type=text],input[type=number],input[type=date],input[type=email],input[type=password],select,textarea{width:100%;min-width:0;border:1.5px solid var(--line-2);border-radius:12px;background:var(--surface);padding:10px 12px;font-size:15.5px;font-weight:450;color:var(--ink)}
 textarea{min-height:92px;resize:vertical;line-height:1.5}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 4px color-mix(in srgb,var(--blue) 22%,transparent)}
 .checkline{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:14px;border:1.5px solid var(--line-2);background:var(--surface-2);font-size:15px;font-weight:600;cursor:pointer}
@@ -855,6 +855,23 @@ textarea.answer{font:14px/1.55 var(--font-mono)!important;background:var(--surfa
 /* the font shorthand on the editors resets ligature settings, so they are switched off here again */
 textarea.editor,textarea.answer,textarea.stdin{font-variant-ligatures:none!important;font-feature-settings:"liga" 0,"calt" 0!important}
 
+/* accounts: the sign-in screen and the group sheet */
+body.locked .hud,body.locked main,body.locked .foot,body.locked .dock,body.locked .skip{display:none}
+.auth-gate{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:32px 16px;background:var(--bg)}
+.auth-gate[hidden]{display:none}
+.auth-card{width:100%;max-width:420px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-l);padding:28px 24px;display:grid;gap:16px;box-shadow:var(--shadow-2)}
+.auth-card h1{font-size:24px;margin:4px 0 0}
+.auth-card .btn-primary{width:100%}
+.auth-brand{display:flex;gap:12px;align-items:center}
+.auth-brand svg{width:44px;height:44px;flex:none}
+.auth-brand span{display:grid;gap:2px}
+.auth-brand small{color:var(--muted);font-size:13px}
+.field small{font-weight:500}
+.link{border:0;background:none;padding:0;color:var(--blue);font:inherit;text-decoration:underline;cursor:pointer}
+.mini-form{display:contents}
+.row.nowrap{flex-wrap:nowrap}
+.row.nowrap input{flex:1;min-width:0}
+
 </style>
 </head>
 <body>
@@ -918,6 +935,7 @@ textarea.editor,textarea.answer,textarea.stdin{font-variant-ligatures:none!impor
 </defs>
 </svg>
 <a class="skip" href="#main">К содержанию</a>
+<div class="auth-gate" id="authGate" hidden></div>
 <header class="hud">
   <div class="hud-in">
     <a class="brand" href="#today" aria-label="Python Backend Quest — на экран «Сегодня»">
@@ -936,6 +954,7 @@ textarea.editor,textarea.answer,textarea.stdin{font-variant-ligatures:none!impor
 <dialog class="sheet" id="gateDialog" aria-labelledby="gateTitle"></dialog>
 <dialog class="sheet narrow" id="reviewDialog" aria-labelledby="reviewTitle"></dialog>
 <dialog class="sheet" id="settingsDialog" aria-labelledby="settingsTitle"></dialog>
+<dialog class="sheet" id="groupDialog" aria-labelledby="groupTitle"></dialog>
 <dialog class="sheet narrow" id="confirmDialog" aria-labelledby="confirmTitle"></dialog>
 <dialog class="celebrate" id="celebrateDialog" aria-labelledby="celTitle"></dialog>
 <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
@@ -1022,9 +1041,19 @@ const CURRICULUM={
 {"n":43,"phase":9,"title":"Портфолио, README и собеседование","goal":"Показывать реальный вклад и объяснять решения без приписывания навыков.","artifact":"Репозиторий, демонстрация, описание проекта и ответы на технические вопросы.","project":"Описать именно самостоятельно понятые и проверенные функции Pulse Lite; вклад ИИ и ограничения не скрывать.","days":[{"title":"Репозиторий","learn":["структура","история","секреты и данные"],"task":"Приведи учебный репозиторий к читаемому виду и проверь, что в истории нет раскрытых секретов.","checks":["Нет настоящих персональных данных","Коммиты осмысленны","Лицензии зависимостей по необходимости"]},{"title":"README","learn":["быстрый запуск","архитектура","примеры"],"task":"Опиши задачу, возможности, ограничения, запуск, миграции и тесты. Добавь понятную схему данных.","checks":["Другой человек запускает","Нет недоказанных обещаний","Ссылки работают"]},{"title":"Демонстрация","learn":["сценарий показа","ошибка и права","вклад"],"task":"Подготовь короткий показ: вход, оператор, начисление, история, рейтинг и запрещённое действие.","checks":["Нет ручных скрытых исправлений","Есть тестовые данные","Понятен твой вклад"]},{"title":"Пробное интервью","learn":["Python","HTTP","SQL","проект"],"task":"Ответь на вопросы с примерами из своего кода. Неизвестное объясни через план проверки.","checks":["Не заученные определения","Есть код/SQL-пример","Границы знания обозначены"]},{"title":"Разбор интервью","learn":["слабые ответы","самостоятельная задача","план исправления"],"task":"Выполни новое небольшое задание и составь список фактических сильных и слабых сторон.","checks":["Оценка по доказательствам","Нет гарантии найма","Повторения запланированы"]}],"exam":"Представить проект за 5–7 минут, объяснить транзакцию, права и тесты и выполнить небольшое изменение по уточнению интервьюера.","debug":"README описывает возможность, которой в API нет, или резюме перечисляет технологию, которую не можешь применить.","questions":["Как объяснить свой вклад?","Как показать надёжность функции?","Что делать при незнакомом вопросе?"],"theory":"Портфолио показывает воспроизводимый результат и реальный вклад. Хорошее объяснение связывает задачу, выбранное решение, проверки и ограничения. Технологию стоит указывать как навык, когда можешь применить её в новой задаче и объяснить свой код.","drill":{"easy":[{"t":"README проекта с описанием, запуском и демонстрацией"},{"t":"Резюме на одну страницу с проектами"},{"t":"Рассказ о проекте за 2 минуты"}],"medium":[{"t":"Пробное собеседование: 30 вопросов по Python и backend","u":"https://leetcode.com/studyplan/top-interview-150/"},{"t":"Live coding: две средние задачи за 45 минут"},{"t":"Мини-проектирование: сервис начисления коинов"}],"hard":[{"t":"Полное пробное собеседование на 60 минут с разбором ошибок"}]},"interview":[{"q":"Расскажи о себе.","a":"2 минуты: кто ты, что изучил, ключевой проект и твой вклад, чему научился, чего хочешь на позиции. Без пересказа резюме — с фактами и результатами."},{"q":"Расскажи о самой сложной ошибке, которую ты исправлял.","a":"Ситуация, как воспроизвёл, гипотезы, как нашёл причину, исправление и тест, который теперь её ловит, — и вывод на будущее."},{"q":"Какие вопросы задать работодателю?","a":"Как устроена работа команды и ревью, как вводят новичков, какие задачи на первые месяцы, как измеряют результат, какой стек и процесс релизов."}]},
 {"n":44,"phase":9,"title":"Финальная защита и следующие 90 дней","goal":"Подтвердить самостоятельность и составить следующий план по реальным пробелам.","artifact":"Финальный отчёт с доказательствами, защищённый проект и план следующих шагов.","project":"Отдельная новая функция Pulse Lite: от требований до маленького PR, без полной реализации от ИИ.","days":[{"title":"Независимая функция","learn":["требования","контракт","модель и тесты"],"task":"Самостоятельно подготовь описание новой небольшой функции: роли, сценарии, ограничения, API, план и DoD.","checks":["Требования конкретны","Ошибки и границы","Сначала план"]},{"title":"Реализация и проверка","learn":["маленькая ветка","миграция по необходимости","тесты"],"task":"Реализуй согласованную функцию, сохрани ход отладки и проверки.","checks":["Код понятен","Права и данные проверены","Нет огромного коммита"]},{"title":"Чистый запуск","learn":["репозиторий","окружение","данные"],"task":"Покажи запуск, миграции, тесты и демонстрацию на чистой учебной среде.","checks":["Нет скрытых действий","Результат воспроизводится","Инструкция актуальна"]},{"title":"Техническая защита","learn":["код","SQL","HTTP","архитектура"],"task":"Защити весь запрос, транзакцию и ограничения; исправь небольшую ошибку под наблюдением.","checks":["Объяснение без шаблона","Тест подтверждает правку","Риски названы"]},{"title":"Итог и следующий цикл","learn":["карта навыков","план 90 дней","следующая цель"],"task":"Запиши подтверждённые навыки, повторяемые ошибки, состояние проекта и 2–3 приоритетных направления на следующий цикл.","checks":["Баллы только при доказательствах","Нет автоматического статуса Junior","План опирается на результат"]}],"exam":"Полный цикл небольшой функции: уточнение → алгоритм/контракт → реализация → тесты → Git → объяснение → изменение требования. Помощь учитывается явно.","debug":"Получить небольшой дефект в знакомом проекте, найти причину по фактам и защитить минимальную правку.","questions":["Что можешь сделать самостоятельно сейчас?","Какие навыки ещё требуют подтверждения?","Какой следующий шаг даст измеримый результат?"],"theory":"Финальная проверка объединяет весь цикл: уточнить требование, спроектировать контракт, реализовать, проверить, показать diff и защитить решение. Следующий учебный план строится по обнаруженным пробелам. Окончание календаря само по себе не присваивает профессиональный уровень.","drill":{"easy":[{"t":"План следующих 90 дней"},{"t":"Список пробелов с честной оценкой"},{"t":"Демонстрация Pulse Lite"}],"medium":[{"t":"Новая функция Pulse Lite от требований до маленького PR"},{"t":"Защита архитектуры и тестов"},{"t":"Ответы на вопросы по SQL, API и безопасности"}],"hard":[{"t":"Финальная защита перед проверяющим без подсказок"}]},"interview":[{"q":"Что ты будешь делать первые 90 дней на работе?","a":"Разобраться в продукте и коде, закрыть первые маленькие задачи с ревью, освоить процессы релиза и мониторинга, найти ментора и регулярно получать обратную связь."},{"q":"Какие у тебя слабые места и как ты над ними работаешь?","a":"Назови реальные пробелы (например, асинхронность или проектирование больших систем) и конкретный план: курс, практика, проект, сроки."},{"q":"Почему backend и Python?","a":"Своими словами: что нравится в работе с данными и API, где применял Python, какой результат проекта Pulse Lite тебе важен."}]}
 ]};
-const KEY='dinmukhamad_python_roadmap_44_v1', UIKEY=KEY+'_ui';
+const LEGACY_KEY='dinmukhamad_python_roadmap_44_v1';
 const PH=CURRICULUM.phases, W=CURRICULUM.weeks, RES=CURRICULUM.resources, ME=CURRICULUM.meta.person;
 const IN_CLAUDE=!!(window.claude&&typeof window.claude.use==='function');
+/* on the website every learner signs in: the records live in the database under the account and on the device under its id.
+   A page opened from a file and the page inside claude.ai keep one set of records without an account. */
+const API_DEFAULT=window.PBQ_API_URL??'https://python-backend-quest-api.onrender.com';
+const SRV_AUTO=!IN_CLAUDE&&/^https?:$/.test(location.protocol)&&!!API_DEFAULT;
+const AUTH_KEY='pbq_auth', KEY_PARTS=['','_ui','_base_srv','_base_cloud'];
+let auth=null;if(SRV_AUTO){try{const a=JSON.parse(localStorage.getItem(AUTH_KEY));if(a&&typeof a.token==='string'&&a.user&&Number.isInteger(a.user.id))auth=a}catch(e){}}
+const KEY=!SRV_AUTO?LEGACY_KEY:auth?LEGACY_KEY+'_u'+auth.user.id:LEGACY_KEY+'_guest', UIKEY=KEY+'_ui';
+/* records kept on this device before accounts belong to the first administrator: they move into that account once */
+if(auth?.user?.legacy){try{if(localStorage.getItem(LEGACY_KEY)!==null&&localStorage.getItem(KEY)===null)for(const p of KEY_PARTS){const v=localStorage.getItem(LEGACY_KEY+p);if(v!==null)localStorage.setItem(KEY+p,v);localStorage.removeItem(LEGACY_KEY+p)}}catch(e){}}
+const personName=()=>auth?.user?.name||ME;
 const HOST_THEME=document.documentElement.getAttribute('data-theme');
 const REDUCED=window.matchMedia('(prefers-reduced-motion: reduce)');
 document.documentElement.lang='ru';
@@ -1295,7 +1324,7 @@ function viewToday(){
       <p class="xs muted">Повторение — active recall: сначала ответ или решение по памяти, затем сверка.</p>
     </section>
     <section class="panel hero-card">
-      <div class="hero-top"><span class="avatar">${shield()}<b>${esc(ME[0])}</b></span><div><h3>${esc(ME)}</h3><div class="rank">${esc(rank())} · уровень ${lv.L}</div><div class="xs muted num">${num(x.total)} XP всего · лучшая серия ${st.best} ${plural(st.best,'день','дня','дней')}</div></div></div>
+      <div class="hero-top"><span class="avatar">${shield()}<b>${esc(personName()[0])}</b></span><div><h3>${esc(personName())}</h3><div class="rank">${esc(rank())} · уровень ${lv.L}</div><div class="xs muted num">${num(x.total)} XP всего · лучшая серия ${st.best} ${plural(st.best,'день','дня','дней')}</div></div></div>
       <div class="meter gold" aria-label="До следующего уровня ${num(lv.need-lv.into)} XP"><span style="width:${(lv.pct*100).toFixed(1)}%"></span></div>
       <div class="kv"><div><b>${done}<span class="xs muted">/220</span></b><span>занятий</span></div><div><b>${num(hours())}</b><span>часов</span></div><div><b>${assessed}<span class="xs muted">/44</span></b><span>проверок недель</span></div></div>
       <div class="stack" style="gap:8px"><span class="eyebrow">Маршрут · ${passedCount()}/9 миров</span><div class="route">${PH.map(pp=>{const tot=(pp.weeks[1]-pp.weeks[0]+1)*5,c=completed().filter(z=>z.w.phase===pp.id).length;return`<button class="${state.passed[pp.id]?'passed':''}" style="${wc(pp.id)}" data-world="${pp.id}" aria-label="Мир ${pp.id}: ${esc(realm(pp.id))}, ${c} из ${tot} занятий"><span style="width:${(c/tot*100).toFixed(1)}%"></span></button>`}).join('')}</div></div>
@@ -1691,10 +1720,11 @@ function openSettings(){
   $('#settingsDialog').innerHTML=`<div class="sheet-head"><div class="t"><span class="eyebrow">${icon('sliders')} Твой режим</span><h2 id="settingsTitle">Расписание и сохранение</h2></div>${closeBtn('settingsDialog')}</div>
   <div class="sheet-body">
     <form id="settingsForm" class="stack"><div class="formgrid"><label>Первый понедельник плана<input id="set-start" name="start" type="date" value="${state.start}"></label><label>Текущая учебная неделя<select id="set-week" name="activeWeek">${W.map(w=>`<option value="${w.n}" ${w.n===state.activeWeek?'selected':''}>${w.n}. ${esc(w.title)}</option>`).join('')}</select></label></div>
-      <p class="small muted">Начальный ориентир: 26 октября 2026 — 29 августа 2027. Это 44 учебные недели при пяти занятиях по четыре часа. Меняя старт, ты меняешь только будущие плановые даты; фактический журнал и повторения сохраняются.</p><div class="error" id="settingsError" role="alert"></div><div><button class="btn btn-primary">Сохранить расписание</button></div></form>
+      <p class="small muted">Сейчас план идёт с ${fmt(state.start)} по ${fmt(scheduled(44,6))}. Это 44 учебные недели при пяти занятиях по четыре часа. Меняя старт, ты меняешь только будущие плановые даты; фактический журнал и повторения сохраняются.</p><div class="error" id="settingsError" role="alert"></div><div><button class="btn btn-primary">Сохранить расписание</button></div></form>
     <div class="block"><h3>Пауза без двойной нагрузки</h3><p class="small muted">Сдвинь выбранную и все следующие недели на целое число недель. Пройденные занятия остаются в журнале. Сейчас конец плана: <b>${fmt(scheduled(44,6))}</b>.</p>
       <form id="pauseForm" class="stack"><div class="formgrid"><label>С какой недели<select id="p-from" name="fromWeek">${W.map(w=>`<option value="${w.n}" ${w.n===state.activeWeek?'selected':''}>${w.n}. ${esc(w.title)}</option>`).join('')}</select></label><label>На сколько недель<input id="p-weeks" type="number" min="1" max="52" name="weeks" value="1"></label><label class="full">Причина<input id="p-reason" type="text" name="reason" placeholder="Отпуск / повторение темы / нагрузка"></label></div><div><button class="btn">Добавить паузу</button></div></form>
       ${state.pauses.map((p,i)=>`<div class="paused-item"><div>С недели ${p.fromWeek}: +${p.weeks} нед.<small style="display:block" class="muted">${esc(p.reason||'Причина не указана')}</small></div><span class="spacer"></span><button class="btn btn-sm" data-remove-pause="${i}">Убрать</button></div>`).join('')}</div>
+    ${accountBlock()}
     ${dbBlock()}
     ${appBlock()}
     <div class="block"><h3>Оформление</h3><div class="row"><div class="seg" role="group" aria-label="Тема">${[['system','Как в системе'],['light','Светлая'],['dark','Тёмная']].map(([k,t])=>`<button data-theme-set="${k}" aria-pressed="${ui.theme===k}">${t}</button>`).join('')}</div><button class="btn btn-sm" data-action="sound" aria-pressed="${!!ui.sound}">${icon('sound')} Звуки: ${ui.sound?'вкл':'выкл'}</button></div></div>
@@ -1768,7 +1798,7 @@ async function importData(raw){
   if(!await askConfirm({title:'Заменить записи?',text:'Импорт заменит текущие записи в этом браузере'+syncNote()+'. Продолжить?',ok:'Импортировать'}))return;
   state=imported;persist();$$('dialog[open]').forEach(d=>d.close());render();toast('Прогресс импортирован.');
 }
-function printPlan(){const el=$('#printDoc');el.innerHTML=`<h1>Python Backend · подробный roadmap</h1><p>${esc(ME)} · ${fmt(state.start)} — ${fmt(scheduled(44,6))}<br>44 учебные недели · 220 занятий · 5 × от 4 часов. Даты — ориентир, переход — по результатам проверки.</p><h2>Как заниматься</h2><p>Самостоятельность: 0 — скопировано/не понято; 1 — готовые фрагменты; 2 — несколько подсказок; 3 — самостоятельно; 4 — самостоятельно с ошибочными случаями и альтернативами. Подсказки: H0–H4. После H3/H4 объяснить, закрыть пример, написать заново, решить похожее и назвать ошибку.</p><p>Повторения: +1, +3, +7, +14 дней от фактической даты. Экзамен: 80–100 зелёный; 60–79 адресное повторение; ниже 60 повтор темы. Важные темы подтверждаются в разные дни.</p>${PH.map(p=>`<section class="print-phase"><h2>${p.id}. ${esc(p.title)}</h2><p>${phasePeriod(p)}. ${esc(p.goal)}</p><p><b>Результат:</b> ${esc(p.artifact)}</p><ul>${p.gate.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>${W.filter(w=>w.phase===p.id).map(w=>`<article class="print-week"><h3>Неделя ${w.n}. ${esc(w.title)}</h3><p>${period(w)}</p><p>${esc(w.goal)}</p><p><b>Что показать:</b> ${esc(w.artifact)}</p><p><b>Проект:</b> ${esc(w.project)}</p>${w.days.map((d,i)=>`<section class="print-day"><h4>День ${i+1}. ${esc(d.title)} · ${fmt(scheduled(w.n,i))}</h4><p><b>Темы:</b> ${esc(d.learn.join('; '))}</p><p><b>Практика:</b> ${esc(d.task)}</p><p><b>Проверить:</b> ${esc(d.checks.join('; '))}</p><p><b>Журнал:</b> дата, минуты, первая попытка, код, проверки, ошибка, помощь, самостоятельность, commit и следующий шаг.</p></section>`).join('')}<h4>Экзамен недели</h4><p>${esc(w.exam)}</p><p><b>Поиск ошибки:</b> ${esc(w.debug)}</p><ul>${w.questions.map(q=>`<li>${esc(q)}</li>`).join('')}</ul></article>`).join('')}</section>`).join('')}<section class="print-phase"><h2>Материалы</h2>${RES.map(r=>`<p><b>${esc(r.name)}</b><br>${esc(r.url)}<br>${esc(r.role)}</p>`).join('')}</section>`;window.print()}
+function printPlan(){const el=$('#printDoc');el.innerHTML=`<h1>Python Backend · подробный roadmap</h1><p>${esc(personName())} · ${fmt(state.start)} — ${fmt(scheduled(44,6))}<br>44 учебные недели · 220 занятий · 5 × от 4 часов. Даты — ориентир, переход — по результатам проверки.</p><h2>Как заниматься</h2><p>Самостоятельность: 0 — скопировано/не понято; 1 — готовые фрагменты; 2 — несколько подсказок; 3 — самостоятельно; 4 — самостоятельно с ошибочными случаями и альтернативами. Подсказки: H0–H4. После H3/H4 объяснить, закрыть пример, написать заново, решить похожее и назвать ошибку.</p><p>Повторения: +1, +3, +7, +14 дней от фактической даты. Экзамен: 80–100 зелёный; 60–79 адресное повторение; ниже 60 повтор темы. Важные темы подтверждаются в разные дни.</p>${PH.map(p=>`<section class="print-phase"><h2>${p.id}. ${esc(p.title)}</h2><p>${phasePeriod(p)}. ${esc(p.goal)}</p><p><b>Результат:</b> ${esc(p.artifact)}</p><ul>${p.gate.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>${W.filter(w=>w.phase===p.id).map(w=>`<article class="print-week"><h3>Неделя ${w.n}. ${esc(w.title)}</h3><p>${period(w)}</p><p>${esc(w.goal)}</p><p><b>Что показать:</b> ${esc(w.artifact)}</p><p><b>Проект:</b> ${esc(w.project)}</p>${w.days.map((d,i)=>`<section class="print-day"><h4>День ${i+1}. ${esc(d.title)} · ${fmt(scheduled(w.n,i))}</h4><p><b>Темы:</b> ${esc(d.learn.join('; '))}</p><p><b>Практика:</b> ${esc(d.task)}</p><p><b>Проверить:</b> ${esc(d.checks.join('; '))}</p><p><b>Журнал:</b> дата, минуты, первая попытка, код, проверки, ошибка, помощь, самостоятельность, commit и следующий шаг.</p></section>`).join('')}<h4>Экзамен недели</h4><p>${esc(w.exam)}</p><p><b>Поиск ошибки:</b> ${esc(w.debug)}</p><ul>${w.questions.map(q=>`<li>${esc(q)}</li>`).join('')}</ul></article>`).join('')}</section>`).join('')}<section class="print-phase"><h2>Материалы</h2>${RES.map(r=>`<p><b>${esc(r.name)}</b><br>${esc(r.url)}<br>${esc(r.role)}</p>`).join('')}</section>`;window.print()}
 async function copyFrom(id){const el=document.getElementById(id);if(!el)return;const text=el.value??el.textContent;try{await navigator.clipboard.writeText(text);toast('Скопировано.')}catch(e){if(el.select){el.focus();el.select()}else{const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r)}toast('Текст выделен — скопируй его вручную.')}}
 
 /* ---------- sync with the viewer's claude.ai account (only inside claude.ai) ---------- */
@@ -1878,8 +1908,6 @@ async function cloudInit(){
 
 /* ---------- sync with the roadmap database: FastAPI + PostgreSQL on Render (not inside claude.ai) ---------- */
 /* on the website every device connects by itself; a page opened from a file keeps its records in this browser */
-const API_DEFAULT=window.PBQ_API_URL??'https://python-backend-quest-api.onrender.com';
-const SRV_AUTO=!IN_CLAUDE&&/^https?:$/.test(location.protocol)&&!!API_DEFAULT;
 const srv={busy:false,timer:0,lastPull:0,edits:0};
 /* the last version this device and the database agreed on (see merge3) */
 const srvBase=()=>{const b=loadBase('srv');return b&&b.rev===(ui.srv?.rev||0)?b.sig:null};
@@ -1891,13 +1919,15 @@ const srvRevText=()=>`Версия в базе: <b class="num">${ui.srv.rev||0}<
 function srvStatus(kind,text){if(srvOn()){ui.srv.note=text;saveUI()}setSync(kind,text);const el=$('#srvNote');if(el)el.textContent=text;const rv=$('#srvRev');if(rv&&srvOn())rv.innerHTML=srvRevText()}
 async function api(path,{method='GET',body=null,timeout=75000,conn=ui.srv}={}){
   const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),timeout);
-  try{const res=await fetch(conn.url.replace(/\/+$/,'')+path,{method,cache:'no-store',signal:ctl.signal,headers:body?{'Content-Type':'application/json'}:{},body:body?JSON.stringify(body):undefined});
+  const headers={...(body?{'Content-Type':'application/json'}:{}),...(auth?{Authorization:'Bearer '+auth.token}:{})};
+  try{const res=await fetch((conn?.url||API_DEFAULT).replace(/\/+$/,'')+path,{method,cache:'no-store',signal:ctl.signal,headers,body:body?JSON.stringify(body):undefined});
     let data=null;try{data=await res.json()}catch(e){}
     return{status:res.status,data}}
   catch(e){return{status:0,data:null}}
   finally{clearTimeout(t)}
 }
 function srvFail(r){
+  if(r.status===401){sessionEnded();return}
   srvStatus('',r.status===503?'Сервер не подключён к базе — записи сохранены на устройстве':r.status===413?'Записи слишком большие для базы — сохранены на устройстве':'Нет связи с базой — записи сохранены на устройстве');
 }
 function srvAdopt(remote){
@@ -1945,18 +1975,19 @@ async function srvPull({initial=false}={}){
   if(!ui.srv.dirty){srvAdopt(remote);toast(remote.revision===known?'Записи обновлены из базы.':known?'Подтянуты изменения с другого устройства.':'Загружены записи из базы.','recall');return}
   return srvMerge(remote);
 }
-function srvInit(){if(SRV_AUTO&&!ui.srv){ui.srv={url:API_DEFAULT,rev:0,dirty:false};saveUI()}if(srvOn())srvPull({initial:true})}
+function srvInit(){if(SRV_AUTO&&!auth)return;if(SRV_AUTO&&!ui.srv){ui.srv={url:API_DEFAULT,rev:0,dirty:false};saveUI()}if(srvOn()){srvPull({initial:true});if(auth)refreshMe()}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&srvOn()&&Date.now()-srv.lastPull>20000)srvPull()});
 window.addEventListener('online',()=>{if(srvOn())srvPull()});
 function dbBlock(){
   if(IN_CLAUDE)return'';
   if(!srvOn())return`<div class="block"><h3>${icon('w4')} База данных</h3><p class="small muted">Файл, открытый с диска, хранит записи только в этом браузере. С базой синхронизируется сайт на Render — там ничего подключать не нужно.</p></div>`;
-  return`<div class="block"><h3>${icon('w4')} База данных <span class="badge">${icon('check')} синхронизация включена</span></h3><p class="small muted">Записи сами сохраняются в базе и подтягиваются на любом устройстве — подключать ничего не нужно.</p><p class="small muted" id="srvNote">${esc(ui.srv.note||'')}</p><p class="small" id="srvRev">${srvRevText()}</p>
+  return`<div class="block"><h3>${icon('w4')} База данных <span class="badge">${icon('check')} синхронизация включена</span></h3><p class="small muted">${auth?'Записи сами сохраняются в базе под твоим аккаунтом и подтягиваются на любом устройстве после входа. Чужие записи никому не видны, администратору тоже.':'Записи сами сохраняются в базе и подтягиваются на любом устройстве — подключать ничего не нужно.'}</p><p class="small muted" id="srvNote">${esc(ui.srv.note||'')}</p><p class="small" id="srvRev">${srvRevText()}</p>
     <div class="row"><button class="btn btn-sm" data-action="srvSync">${icon('recall')} Синхронизировать</button><button class="btn btn-sm" data-action="srvHistory">${icon('clock')} История версий</button></div><div id="srvHistoryBox" class="stack"></div></div>`;
 }
 async function srvHistory(){
   const box=$('#srvHistoryBox');if(!box)return;box.innerHTML='<p class="small muted">Загружаю историю…</p>';
   const r=await api('/api/history?limit=15');
+  if(r.status===401){sessionEnded();return}
   if(r.status!==200){box.innerHTML='<p class="small muted">История недоступна: нет связи с базой.</p>';return}
   box.innerHTML=r.data.length?r.data.map(h=>`<div class="paused-item"><div><b class="num">Версия ${h.revision}</b><small style="display:block" class="muted">${fmtDT(h.saved_at||h.stored_at)} · ${h.days} ${plural(h.days,'запись','записи','записей')} занятий</small></div><span class="spacer"></span>${h.revision===ui.srv.rev?'<span class="badge neutral">текущая</span>':`<button class="btn btn-sm" data-restore="${h.revision}">Вернуть</button>`}</div>`).join(''):'<p class="small muted">В базе ещё нет сохранённых версий.</p>';
 }
@@ -1968,11 +1999,165 @@ async function srvRestore(rev){
   act(()=>{state=v;persist()});openSettings();toast(`Версия ${rev} восстановлена.`,'recall');
 }
 
+/* ---------- accounts: sign-in, invitations, password reset and the group (only on the website) ---------- */
+const AUTH_CODE='pbq_code';
+const errText=r=>r.status===0?'Нет связи с сервером. Проверь интернет и попробуй снова.':r.status===429||typeof r.data?.detail==='string'?String(r.data?.detail||'Слишком много попыток. Подожди 15 минут.'):'Не получилось. Попробуй ещё раз.';
+const brandName=()=>{const el=$('#brandSub');if(el)el.textContent=personName()+' · 44 недели'};
+function saveAuth(){try{localStorage.setItem(AUTH_KEY,JSON.stringify(auth))}catch(e){}}
+/* #invite=… and #reset=… links: the code leaves the address bar at once and waits in this tab until it is used */
+function authLink(){
+  const m=location.hash.match(/^#(invite|reset)=([A-Za-z0-9_-]{8,200})$/);
+  if(m){history.replaceState(null,'',location.pathname+location.search);try{sessionStorage.setItem(AUTH_CODE,JSON.stringify({kind:m[1],code:m[2]}))}catch(e){}return{kind:m[1],code:m[2]}}
+  try{const v=JSON.parse(sessionStorage.getItem(AUTH_CODE));if(v&&/^(invite|reset)$/.test(v.kind)&&typeof v.code==='string')return v}catch(e){}
+  return null}
+const nextMonday=()=>{const t=today(),d=weekday(t);return add(t,d===1?0:(8-d)%7)};
+async function authCall(path,body=null){
+  const slow=setTimeout(()=>{const el=$('#authWait');if(el)el.hidden=false},2500);
+  try{return await api(path,{method:body?'POST':'GET',body,conn:{url:API_DEFAULT}})}
+  finally{clearTimeout(slow);const el=$('#authWait');if(el)el.hidden=true}}
+async function authGate(link){
+  document.body.classList.add('locked');$('#authGate').hidden=false;
+  let msg='';try{msg=sessionStorage.getItem('pbq_msg')||'';sessionStorage.removeItem('pbq_msg')}catch(e){}
+  if(!link){authView('login',{msg});return}
+  authView('check');
+  const r=await authCall((link.kind==='invite'?'/api/invites/':'/api/reset/')+encodeURIComponent(link.code));
+  if(r.status===200){authView(link.kind==='invite'?'register':'reset',{info:r.data,code:link.code});return}
+  if(r.status!==0)try{sessionStorage.removeItem(AUTH_CODE)}catch(e){}
+  if(auth&&r.status!==0){location.reload();return}
+  authView('login',{msg:r.status===0?'Нет связи с сервером. Проверь интернет и обнови страницу — ссылка сохранена.':errText(r),bad:true})}
+function authView(mode,{msg='',bad=false,info=null,code=''}={}){
+  const wait=`<p class="small muted" id="authWait" hidden>${icon('clock')} Сервер просыпается — первый ответ может занять до минуты.</p>`;
+  const note=msg?`<div class="${bad?'error':'note'}" role="status">${esc(msg)}</div>`:'';
+  const signed=auth?`<p class="small muted">Сейчас на этом устройстве открыт аккаунт <b>${esc(auth.user.name)}</b>. <button type="button" class="link" data-action="authBack">Вернуться к нему</button></p>`:'';
+  const pass=(label,name='password',ac='new-password')=>`<label class="field">${label}<input type="password" name="${name}" autocomplete="${ac}" required></label>`;
+  let body='';
+  if(mode==='check')body=`<h1>Проверяю ссылку…</h1>${wait}`;
+  else if(mode==='login')body=`<h1>Вход</h1>${note}<form id="authForm" data-mode="login" class="stack" novalidate>
+    <label class="field">Email<input type="email" name="email" autocomplete="username" required></label>${pass('Пароль','password','current-password')}
+    <div class="error" id="authError" role="alert"></div>${wait}<button class="btn btn-primary">Войти</button></form>
+    <p class="small muted">Зарегистрироваться можно по приглашению: ссылку присылает администратор группы. Забыл пароль — попроси у администратора ссылку для сброса.</p>`;
+  else if(mode==='register')body=`<h1>${info.admin?'Аккаунт администратора':'Регистрация'}</h1>${info.admin?'<div class="note">Это первый вход: аккаунт станет администратором группы, а записи, которые уже есть в базе, перейдут в него.</div>':info.note?`<div class="note">Приглашение: ${esc(info.note)}</div>`:''}${signed}
+    <form id="authForm" data-mode="register" data-code="${esc(code)}" data-admin="${info.admin?'1':''}" class="stack" novalidate>
+    <label class="field">Имя — его увидит администратор группы<input type="text" name="name" autocomplete="name" maxlength="60" required></label>
+    <label class="field">Email<input type="email" name="email" autocomplete="username" required></label>${pass('Пароль · минимум 8 символов')}
+    ${info.admin?'':`<label class="field">Первый понедельник плана<input type="date" name="start" value="${nextMonday()}" required><small class="muted">От него считаются даты всех 44 недель. Потом его можно поменять в настройках.</small></label>`}
+    <div class="error" id="authError" role="alert"></div>${wait}<button class="btn btn-primary">Создать аккаунт</button></form>`;
+  else if(mode==='reset')body=`<h1>Новый пароль</h1><p class="small">Аккаунт <b>${esc(info.name)}</b> · ${esc(info.email)}. После смены пароля другие устройства выйдут из аккаунта.</p>${signed}
+    <form id="authForm" data-mode="reset" data-code="${esc(code)}" class="stack" novalidate><input type="email" name="email" value="${esc(info.email)}" autocomplete="username" hidden>
+    ${pass('Новый пароль · минимум 8 символов')}${pass('Ещё раз','password2')}
+    <div class="error" id="authError" role="alert"></div>${wait}<button class="btn btn-primary">Сохранить пароль</button></form>`;
+  $('#authGate').innerHTML=`<div class="auth-card"><div class="auth-brand"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#brand"/></svg><span><b>Python Backend Quest</b><small>Учебная платформа · Python Backend за 44 недели</small></span></div>${body}</div>`;
+  $('#authGate input:not([hidden])')?.focus()}
+async function authSubmit(f){
+  const d=Object.fromEntries(new FormData(f)),mode=f.dataset.mode,err=$('#authError'),btn=f.querySelector('.btn-primary');
+  const fail=t=>{err.textContent=t;btn.disabled=false};
+  err.textContent='';
+  if(mode!=='reset'&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(String(d.email||'').trim()))return fail('Проверь email: он должен выглядеть как name@example.com.');
+  if(mode==='register'&&!String(d.name||'').trim())return fail('Напиши имя.');
+  if(mode==='login'&&!d.password)return fail('Напиши пароль.');
+  if(mode!=='login'&&String(d.password||'').length<8)return fail('Пароль — минимум 8 символов.');
+  if(mode==='reset'&&d.password!==d.password2)return fail('Пароли не совпадают.');
+  if(mode==='register'&&!f.dataset.admin&&!dateValid(d.start))return fail('Выбери дату старта.');
+  btn.disabled=true;
+  const r=mode==='login'?await authCall('/api/auth/login',{email:d.email,password:d.password})
+    :mode==='register'?await authCall('/api/auth/register',{code:f.dataset.code,email:d.email,name:d.name,password:d.password})
+    :await authCall('/api/auth/reset',{code:f.dataset.code,password:d.password});
+  if(r.status!==200)return fail(errText(r));
+  signIn(r.data,mode==='register'&&!f.dataset.admin?d.start:null)}
+function signIn(data,start){
+  const k=LEGACY_KEY+'_u'+data.user.id;
+  try{
+    localStorage.setItem(AUTH_KEY,JSON.stringify({token:data.token,user:data.user}));
+    /* a new account starts its plan on the chosen Monday; the database gets it with the first sync */
+    if(start&&localStorage.getItem(k)===null){const s=initial();s.start=start;localStorage.setItem(k,JSON.stringify(s));localStorage.setItem(k+'_ui',JSON.stringify({theme:ui.theme,savedAt:new Date().toISOString(),srv:{url:API_DEFAULT,rev:0,dirty:true}}))}
+    sessionStorage.removeItem(AUTH_CODE)}catch(e){}
+  history.replaceState(null,'',location.pathname+location.search+'#today');location.reload()}
+function sessionEnded(){
+  if(!auth)return;
+  try{localStorage.removeItem(AUTH_KEY);sessionStorage.setItem('pbq_msg','Сессия закончилась — войди снова. Записи этого устройства сохранены и уйдут в базу после входа.')}catch(e){}
+  location.reload()}
+async function refreshMe(){
+  const r=await api('/api/me');
+  if(r.status===401){sessionEnded();return}
+  if(r.status===200&&r.data?.id===auth.user.id){auth.user=r.data;saveAuth();brandName();if(view==='today')render()}}
+function accountBlock(){
+  if(!auth)return'';const u=auth.user;
+  return`<div class="block"><h3>${icon('shield')} Аккаунт ${u.is_admin?'<span class="badge blue">администратор группы</span>':''}</h3><p class="small"><b>${esc(u.name)}</b> · ${esc(u.email)}</p>
+    <div class="row">${u.is_admin?`<button class="btn btn-sm btn-primary" data-action="group">${icon('crown')} Группа и приглашения</button>`:''}<button class="btn btn-sm" data-action="rename">Изменить имя</button><button class="btn btn-sm" data-action="password">Сменить пароль</button><button class="btn btn-sm" data-action="logout">Выйти</button></div></div>`}
+/* a small form in the confirmation sheet; submit returns an error text or '' */
+function formDialog({title,fields,ok,submit}){
+  const d=$('#confirmDialog');
+  d.innerHTML=`<form class="mini-form" novalidate><div class="sheet-head"><div class="t"><h2 id="confirmTitle">${esc(title)}</h2></div>${closeBtn('confirmDialog')}</div><div class="sheet-body stack">${fields}<div class="error" id="miniError" role="alert"></div></div><div class="sheet-foot"><button type="button" class="btn" data-close="confirmDialog">Отмена</button><span class="spacer"></span><button class="btn btn-primary">${esc(ok)}</button></div></form>`;
+  const f=d.querySelector('form');
+  f.addEventListener('submit',async e=>{e.preventDefault();const b=f.querySelector('.btn-primary');b.disabled=true;let msg='';try{msg=await submit(Object.fromEntries(new FormData(f)))}finally{b.disabled=false}if(msg){$('#miniError').textContent=msg;return}if(d.open)d.close()});
+  if(!d.open)d.showModal();f.querySelector('input')?.focus()}
+function renameAccount(){
+  formDialog({title:'Имя в аккаунте',ok:'Сохранить',fields:`<label class="field">Имя<input type="text" name="name" maxlength="60" value="${esc(auth.user.name)}" required></label>`,
+    submit:async d=>{if(!String(d.name||'').trim())return'Напиши имя.';const r=await api('/api/me',{method:'PATCH',body:{name:d.name}});
+      if(r.status===401){sessionEnded();return''}if(r.status!==200)return errText(r);
+      auth.user=r.data;saveAuth();brandName();render();openSettings();toast('Имя сохранено.','check');return''}})}
+function changePassword(){
+  formDialog({title:'Сменить пароль',ok:'Сменить',fields:`<input type="email" name="email" value="${esc(auth.user.email)}" autocomplete="username" hidden><label class="field">Текущий пароль<input type="password" name="current" autocomplete="current-password" required></label><label class="field">Новый пароль · минимум 8 символов<input type="password" name="new" autocomplete="new-password" required></label><label class="field">Ещё раз<input type="password" name="new2" autocomplete="new-password" required></label><p class="small muted">Другие устройства выйдут из аккаунта, это останется.</p>`,
+    submit:async d=>{if(String(d.new||'').length<8)return'Новый пароль — минимум 8 символов.';if(d.new!==d.new2)return'Пароли не совпадают.';
+      const r=await api('/api/me/password',{method:'POST',body:{current:d.current,new:d.new}});
+      if(r.status===401){sessionEnded();return''}if(r.status!==200)return errText(r);toast('Пароль изменён.','check');return''}})}
+async function logout(){
+  if(srvOn()&&ui.srv.dirty)await srvPush();
+  const unsent=srvOn()&&ui.srv.dirty;
+  if(unsent&&!await askConfirm({title:'Выйти без отправки?',text:'Часть изменений ещё не дошла до базы: нет связи. Они останутся на этом устройстве и уйдут в базу, когда ты снова войдёшь здесь.',ok:'Выйти'}))return;
+  await api('/api/auth/logout',{method:'POST',timeout:8000});
+  /* on a shared computer nothing personal stays behind, unless it has not reached the database yet */
+  try{if(!unsent)for(const p of KEY_PARTS)localStorage.removeItem(KEY+p);localStorage.removeItem(AUTH_KEY)}catch(e){}
+  history.replaceState(null,'',location.pathname+location.search);location.reload()}
+/* the administrator: invitations, students, password reset links, switching a student off */
+let groupLink=null;
+async function openGroup(){
+  const d=$('#groupDialog');groupLink=null;
+  d.innerHTML=`<div class="sheet-head"><div class="t"><span class="eyebrow">${icon('crown')} Администратор</span><h2 id="groupTitle">Группа</h2></div>${closeBtn('groupDialog')}</div><div class="sheet-body stack" id="groupBody"><p class="small muted">Загружаю…</p></div>`;
+  if(!d.open)d.showModal();
+  await groupRender()}
+const inviteState={active:['','действует'],used:['neutral','использовано'],expired:['neutral','истекло']};
+async function groupRender(){
+  const[u,i]=await Promise.all([api('/api/admin/users'),api('/api/admin/invites')]);
+  const box=$('#groupBody');if(!box)return;
+  if(u.status===401||i.status===401){sessionEnded();return}
+  if(u.status!==200||i.status!==200){box.innerHTML=`<p class="small muted">${esc(errText(u.status!==200?u:i))}</p>`;return}
+  const link=groupLink?`<div class="note stack"><b>${esc(groupLink.title)}</b><div class="row nowrap"><input type="text" id="groupLink" readonly value="${esc(groupLink.url)}"><button class="btn btn-sm" data-copy="groupLink">${icon('copy')} Копировать</button></div><span class="small">${esc(groupLink.hint)}</span></div>`:'';
+  box.innerHTML=`<div class="block"><h3>Пригласить ученика</h3><p class="small muted">Ссылка работает один раз и 14 дней. Отправь её лично: по ней создают аккаунт в группе.</p>
+    <form id="inviteForm" class="row nowrap"><input type="text" name="note" maxlength="200" placeholder="Для кого: имя или заметка" aria-label="Для кого приглашение"><button class="btn btn-primary btn-sm">Создать ссылку</button></form>${link}</div>
+    <div class="block"><h3>Ученики · ${u.data.length}</h3>${u.data.map(x=>`<div class="paused-item"><div><b>${esc(x.name)}</b> ${x.is_admin?'<span class="badge blue">админ</span>':''}${x.is_active?'':' <span class="badge neutral">отключён</span>'}<small style="display:block" class="muted">${esc(x.email)} · в группе с ${fmt(x.created_at.slice(0,10))} · ${x.last_seen_at?'последний вход '+fmtDT(x.last_seen_at):'ещё не входил в аккаунт'}</small></div><span class="spacer"></span>${x.id===auth.user.id?'':`<div class="row"><button class="btn btn-sm" data-group-reset="${x.id}" data-name="${esc(x.name)}">Сброс пароля</button><button class="btn btn-sm" data-group-active="${x.id}" data-on="${x.is_active?'0':'1'}" data-name="${esc(x.name)}">${x.is_active?'Отключить':'Включить'}</button></div>`}</div>`).join('')}
+      <p class="small muted">Записи учеников видят только они сами. Здесь — только аккаунты.</p></div>
+    <div class="block"><h3>Приглашения</h3>${i.data.length?i.data.map(x=>`<div class="paused-item"><div><b>${esc(x.note||'Без заметки')}</b> <span class="badge ${inviteState[x.status][0]}">${inviteState[x.status][1]}</span><small style="display:block" class="muted">создано ${fmtDT(x.created_at)} · ${x.status==='used'?'использовано '+fmtDT(x.used_at)+(x.used_by?' · '+esc(x.used_by.name):''):x.status==='expired'?'истекло '+fmtDT(x.expires_at):'действует до '+fmtDT(x.expires_at)}</small></div><span class="spacer"></span>${x.status==='active'?`<button class="btn btn-sm" data-group-revoke="${x.id}">Отозвать</button>`:''}</div>`).join(''):'<p class="small muted">Приглашений ещё не было.</p>'}</div>`}
+const siteUrl=()=>location.origin+location.pathname;
+async function createInvite(f){
+  const note=String(new FormData(f).get('note')||'').trim(),b=f.querySelector('button');b.disabled=true;
+  const r=await api('/api/admin/invites',{method:'POST',body:{note}});b.disabled=false;
+  if(r.status===401){sessionEnded();return}
+  if(r.status!==200){toast(errText(r));return}
+  groupLink={title:'Приглашение'+(note?' · '+note:''),url:siteUrl()+'#invite='+r.data.code,hint:'Работает один раз, до '+fmtDT(r.data.expires_at)+'. Ссылку видно только сейчас: в базе хранится лишь её отпечаток.'};
+  await groupRender();$('#groupLink')?.select()}
+async function groupAction(b){
+  const ds=b.dataset;let r;b.disabled=true;
+  if(ds.groupReset){
+    r=await api(`/api/admin/users/${ds.groupReset}/reset`,{method:'POST'});
+    if(r.status===200)groupLink={title:'Сброс пароля · '+ds.name,url:siteUrl()+'#reset='+r.data.code,hint:'Работает один раз и 72 часа. После сброса ученик выйдет из аккаунта на всех устройствах; записи сохранятся.'}}
+  else if(ds.groupActive){
+    const on=ds.on==='1';
+    if(!on&&!await askConfirm({title:`Отключить: ${ds.name}?`,text:'Ученик выйдет на всех устройствах и не сможет войти, пока ты не включишь аккаунт снова. Записи сохранятся.',ok:'Отключить',danger:true})){b.disabled=false;return}
+    r=await api('/api/admin/users/'+ds.groupActive,{method:'PATCH',body:{is_active:on}})}
+  else if(ds.groupRevoke){
+    r=await api('/api/admin/invites/'+ds.groupRevoke,{method:'DELETE'});groupLink=null}
+  if(r.status===401){sessionEnded();return}
+  if(r.status!==200){b.disabled=false;toast(errText(r));return}
+  await groupRender();if(ds.groupReset)$('#groupLink')?.select()}
+document.addEventListener('submit',e=>{const f=e.target;if(f.id==='authForm'){e.preventDefault();authSubmit(f)}else if(f.id==='inviteForm'){e.preventDefault();createInvite(f)}});
+
 /* ---------- events ---------- */
 function closeDlg(id){const d=$('#'+id);if(d?.open)d.close()}
 document.addEventListener('click',e=>{
   if(e.target.closest('.toc-day'))tocToggle(false);
   const rb=e.target.closest('[data-restore]');if(rb){srvRestore(Number(rb.dataset.restore));return}
+  const gb=e.target.closest('[data-group-reset],[data-group-active],[data-group-revoke]');if(gb&&!gb.disabled){groupAction(gb);return}
   const lb=e.target.closest('[data-run],[data-check],[data-hint],[data-answer],[data-snip],[data-qcheck]');if(lb&&!lb.disabled){if(lb.dataset.qcheck!==undefined)checkQuestion(Number(lb.dataset.qcheck));else if(lb.dataset.run)runTask(lb.dataset.run);else if(lb.dataset.check)checkTask(lb.dataset.check);else if(lb.dataset.answer)checkAnswer(lb.dataset.answer);else if(lb.dataset.snip)runSnippet(lb.dataset.snip);else{const[id,lv]=lb.dataset.hint.split(':');showHint(id,Number(lv))}return}
   const b=e.target.closest('[data-close],[data-nav],[data-step],[data-session],[data-copy],[data-confirm],[data-view],[data-day],[data-week],[data-score],[data-gate],[data-current],[data-review],[data-world],[data-mode],[data-remove-pause],[data-pass],[data-theme-set],[data-action]');
   if(!b||b.disabled)return;const ds=b.dataset;
@@ -2004,6 +2189,11 @@ document.addEventListener('click',e=>{
   if(a==='install'){installApp();return}
   if(a==='fillEvidence'){fillEvidence();return}
   if(a==='srvSync'){srvPull();return}
+  if(a==='rename'){renameAccount();return}
+  if(a==='password'){changePassword();return}
+  if(a==='logout'){logout();return}
+  if(a==='group'){openGroup();return}
+  if(a==='authBack'){try{sessionStorage.removeItem(AUTH_CODE)}catch(e){}location.reload();return}
   if(a==='srvHistory'){srvHistory();return}
   if(a==='installLater'){ui.installDismissed=true;saveUI();render();return}
   if(a==='sound'){ui.sound=!ui.sound;saveUI();b.setAttribute('aria-pressed',String(ui.sound));b.innerHTML=`${icon('sound')} Звуки: ${ui.sound?'вкл':'выкл'}`;sfx('coin');return}
@@ -2103,12 +2293,12 @@ function installCard(){
 function appBlock(){
   if(!PWA_OK)return'';
   const st=isStandalone()?'<span class="badge">'+icon('check')+' Установлено</span>':installEvt?'<span class="badge blue">Можно установить</span>':'<span class="badge neutral">Через меню браузера</span>';
-  return`<div class="block"><h3>Приложение ${st}</h3><p class="small muted">${isStandalone()?'Открыто как приложение. Без интернета работает всё, кроме ссылок на материалы.':isIOS?'В Safari: «Поделиться» → «На экран „Домой“». У приложения на iPhone своё хранилище, но записи общие через базу: приложение подтянет их само.':'Установка добавит значок на главный экран или в меню приложений; без интернета работает всё, кроме ссылок на материалы.'}</p>${!isStandalone()?`<div><button class="btn btn-sm" data-action="install">${icon('download')} ${installEvt?'Установить приложение':'Как установить'}</button></div>`:''}</div>`;
+  return`<div class="block"><h3>Приложение ${st}</h3><p class="small muted">${isStandalone()?'Открыто как приложение. Без интернета работает всё, кроме ссылок на материалы.':isIOS?'В Safari: «Поделиться» → «На экран „Домой“». У приложения на iPhone своё хранилище: войди в нём в аккаунт, и записи подтянутся из базы.':'Установка добавит значок на главный экран или в меню приложений; без интернета работает всё, кроме ссылок на материалы.'}</p>${!isStandalone()?`<div><button class="btn btn-sm" data-action="install">${icon('download')} ${installEvt?'Установить приложение':'Как установить'}</button></div>`:''}</div>`;
 }
 async function installApp(){
   if(installEvt){const evt=installEvt;installEvt=null;try{await evt.prompt();const r=await evt.userChoice;if(r.outcome!=='accepted')toast('Установку можно вернуть в настройках.')}catch(e){}render();if($('#settingsDialog').open)openSettings();return}
   const d=$('#confirmDialog');
-  d.innerHTML=`<div class="sheet-head"><div class="t"><span class="eyebrow">${icon('download')} Установка</span><h2 id="confirmTitle">Как установить приложение</h2></div>${closeBtn('confirmDialog')}</div><div class="sheet-body">${isIOS?`<ol class="steps"><li>Открой этот сайт в Safari.</li><li>Нажми «Поделиться» — квадрат со стрелкой вверх.</li><li>Выбери «На экран „Домой“» и нажми «Добавить».</li></ol><div class="note">У приложения на iPhone своё хранилище, но записи общие через базу: приложение подтянет их само.</div>`:`<ol class="steps"><li>Открой меню браузера (⋮ или значок установки в адресной строке).</li><li>Выбери «Установить приложение» или «Добавить на главный экран».</li><li>Подтверди установку.</li></ol><p class="small muted">Если пункта нет, обнови страницу и подожди пару секунд: браузеру нужно дозагрузить файлы приложения.</p>`}</div><div class="sheet-foot"><span class="spacer"></span><button class="btn btn-primary" data-close="confirmDialog">Понятно</button></div>`;
+  d.innerHTML=`<div class="sheet-head"><div class="t"><span class="eyebrow">${icon('download')} Установка</span><h2 id="confirmTitle">Как установить приложение</h2></div>${closeBtn('confirmDialog')}</div><div class="sheet-body">${isIOS?`<ol class="steps"><li>Открой этот сайт в Safari.</li><li>Нажми «Поделиться» — квадрат со стрелкой вверх.</li><li>Выбери «На экран „Домой“» и нажми «Добавить».</li></ol><div class="note">У приложения на iPhone своё хранилище: войди в нём в аккаунт, и записи подтянутся из базы.</div>`:`<ol class="steps"><li>Открой меню браузера (⋮ или значок установки в адресной строке).</li><li>Выбери «Установить приложение» или «Добавить на главный экран».</li><li>Подтверди установку.</li></ol><p class="small muted">Если пункта нет, обнови страницу и подожди пару секунд: браузеру нужно дозагрузить файлы приложения.</p>`}</div><div class="sheet-foot"><span class="spacer"></span><button class="btn btn-primary" data-close="confirmDialog">Понятно</button></div>`;
   if(!d.open)d.showModal();
 }
 
@@ -2555,6 +2745,9 @@ let booted=false;
 function boot(data){
   if(booted)return;booted=true;
   data=data&&typeof data==='object'?data:{};
+  const link=SRV_AUTO?authLink():null;
+  if(SRV_AUTO&&(!auth||link)){authGate(link);return}
+  brandName();
   const h=location.hash.slice(1),hv=LEGACY[h]||h,m=parseLesson(h);
   view=VIEW_FN[hv]?hv:VIEW_FN[data.view]?data.view:'today';
   reconcilePassed();render(true);
