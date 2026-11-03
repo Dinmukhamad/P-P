@@ -48,8 +48,8 @@ EASY=['grade','max3','sign_product','is_leap','even_digit_count','running_sum','
 MEDIUM=['is_prime','median','sorted_squares','plus_one','valid_brackets','max_profit','max_profit_many','common_prefix','first_palindrome','search_range']
 HARD=['merge_intervals','three_sum','trap','spiral','rotate_matrix','except_self','valid_sudoku']
 solutions={}
-def solution(code,steps,complexity='Разбери число проходов по данным; учти вложенные циклы и используемую память.'):
-    if code: code=ast.unparse(ast.parse(code))+'\n'
+def solution(code,steps,complexity='Разбери число проходов по данным; учти вложенные циклы и используемую память.',lang='python'):
+    if code and lang=='python': code=ast.unparse(ast.parse(code))+'\n'
     return dict(code=code,steps=steps,complexity=complexity,
         retry='Закрой разбор. Объясни каждую важную строку, напиши заново и реши аналогичный вариант. Назови свою ошибку и отметь помощь H4; скопированный код не подтверждает самостоятельность.')
 def fn_task(key,ident,title,contract,code,fn,args,level,exam=False,hints=None):
@@ -186,7 +186,8 @@ for n in AUTHORED:
         day['resources']=day.get('resources',[])[:2]
         for t in day['tasks']+[day['project']['task']]:
             code=SOL.get(f'w{n}d{d}t{t["id"]}') or REVIEW.get(t.get('fn'))
-            t['solution']=solution(code,[t['text'],*t['hints'],'Сверь объяснение с показанными примерами, затем проверь скрытые границы своим тестом.'])
+            sql=dict(complexity='Оцени, сколько строк просматривает запрос и какой индекс его ускорит.',lang='sql') if t['kind']=='sql' else {}
+            t['solution']=solution(code,[t['text'],*t['hints'],'Сверь объяснение с показанными примерами, затем проверь скрытые границы своим тестом.'],**sql)
             if t['kind']=='answer': t['solution']['answer']=t['answer']
             if code: solutions[f'w{n}d{d}t{t["id"]}']=code
         # Existing interviews are retained; week 1 predates that feature.

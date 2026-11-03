@@ -38,7 +38,27 @@ def equivalent(task,actual,expected):
                 if abs(float(x)-float(y))>1e-6*max(1,abs(float(y))): return False
             except ValueError: return False
     return True
+def sql_run(db,code,check):
+    import sqlite3
+    con=sqlite3.connect(':memory:')
+    try:
+        con.executescript(db)
+        if check: con.executescript(code); cur=con.execute(check)
+        else: cur=con.execute(code)
+        return dict(cols=[d[0] for d in cur.description] if cur.description else [],rows=[list(r) for r in cur.fetchall()]),None
+    except Exception as exc: return None,f'{type(exc).__name__}: {exc}'
+    finally: con.close()
+def sql_key(row): return json.dumps([float(v) if isinstance(v,(int,float)) and not isinstance(v,bool) else v for v in row],ensure_ascii=False)
+def sql_same(t,got,expected):
+    if got is None or len(got['cols'])!=len(expected['cols']): return False
+    if t.get('cols') and [c.lower() for c in got['cols']]!=[c.lower() for c in expected['cols']]: return False
+    a,b=got['rows'],expected['rows']
+    if not t.get('ordered'): a,b=sorted(a,key=sql_key),sorted(b,key=sql_key)
+    return same(a,b)
 def passes(t,code,test):
+    if t['kind']=='sql':
+        got,err=sql_run(test['db'],code,t.get('check'))
+        return not err and sql_same(t,got,test['out']),got,err
     got,err=execute(code,test.get('in',''),t.get('fn'),test.get('args'))
     return not err and equivalent(t,got,test['out']),got,err
 errors=[]; count=checks=quiz_count=0; started=time.monotonic()
