@@ -2458,7 +2458,7 @@ function taskHtml(n,i,t){
     <details class="st-tests-box" open><summary>${t.id==='p'?'Проверки контракта':'Тестовые данные'}<span class="st-dot ${rec?.passed?'ok':''}" aria-hidden="true"></span></summary>
       <div class="table-wrap"><table class="st-tests"><thead><tr><th>№</th><th>${sql?'База':io?'Входные данные':'Вызов'}</th><th>${sql?'Ожидаемый результат':io?'Выходные данные':'Результат'}</th></tr></thead><tbody>${tests.map((x,k)=>`<tr><td>${k+1}</td><td><pre>${esc(sql?x.db_view:io?showIn(x.in):`${t.fn}(${x.args_repr})`)}</pre></td><td><pre>${esc(sql?x.out_view:io?x.out:x.out_repr)}</pre></td></tr>`).join('')}</tbody></table></div></details>
     <div class="st-card"><h3>${sql?'Напиши SQL':'Напиши программу'}</h3>
-      <div class="st-info">${icon('target')}<span>${sql?`Для каждого теста создаётся новая база SQLite с таблицами из примера, затем выполняется твой SQL. ${t.check?`Твой SQL меняет данные, а проверка смотрит результат запросом <code>${esc(t.check)}</code>.`:'Нужен ровно один запрос; результат сравнивается с ожидаемой таблицей'+(t.ordered?' с учётом порядка строк.':' без учёта порядка строк.')}${t.cols?' Имена столбцов тоже проверяются.':''}`:t.kind==='fn'?`Проверка сама вызывает функцию <code>${esc(t.fn)}</code> с разными аргументами: вызывать её и читать input() не нужно.`:'Тестируется через stdin → stdout: читай данные через input() без текста-подсказки, результат выводи через print(). Лишние подписи в выводе ломают проверку.'}<br>${t.tests.length} ${plural(t.tests.length,'тест','теста','тестов')}${hidden?`, из них скрытых: ${hidden}`:''} · все тесты — не дольше 8 секунд${t.num?' · дробные числа сравниваются с точностью до миллионных':''}</span></div>
+      <div class="st-info">${icon('target')}<span>${sql?`Для каждого теста создаётся новая база SQLite с таблицами из примера, затем выполняется твой SQL. ${t.probes?`После твоего SQL выполняются проверочные команды (внешние ключи включены); для каждой видно, прошла она (<code>ok</code>), отклонена базой (<code>ошибка</code>) или что вернул запрос.<br>${t.probes.map(([l,q])=>`<code>${esc(l)}</code>: <code>${esc(q)}</code>`).join('<br>')}<br>`:t.check?`Твой SQL меняет данные, а проверка смотрит результат запросом <code>${esc(t.check)}</code>.${t.tolerate?' Если твой SQL остановится на ошибке, незавершённая транзакция откатывается — как при обрыве соединения, — и проверка смотрит, что осталось в базе.':''}`:'Нужен ровно один запрос; результат сравнивается с ожидаемой таблицей'+(t.ordered?' с учётом порядка строк.':' без учёта порядка строк.')}${t.cols?' Имена столбцов тоже проверяются.':''}`:t.kind==='fn'?`Проверка сама вызывает функцию <code>${esc(t.fn)}</code> с разными аргументами: вызывать её и читать input() не нужно.`:'Тестируется через stdin → stdout: читай данные через input() без текста-подсказки, результат выводи через print(). Лишние подписи в выводе ломают проверку.'}<br>${t.tests.length} ${plural(t.tests.length,'тест','теста','тестов')}${hidden?`, из них скрытых: ${hidden}`:''} · все тесты — не дольше 8 секунд${t.num?' · дробные числа сравниваются с точностью до миллионных':''}</span></div>
       <div class="code-ed"><pre class="gutter" aria-hidden="true">${lineNums(code)}</pre><textarea class="editor" id="ed-${id}" data-editor="${id}" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" rows="${Math.min(22,Math.max(6,code.split('\n').length+1))}" aria-label="${sql?'SQL-запрос':'Код решения'}">${esc(code)}</textarea></div>
       ${io?`<details class="more"><summary>${icon('down')} Свой ввод для кнопки «Запустить»</summary><div><textarea class="stdin" id="in-${id}" rows="3" spellcheck="false" placeholder="Каждая строка — один вызов input()">${esc(t.tests[0].in)}</textarea></div></details>`:''}
       <div class="row task-actions"><button class="btn st-submit" data-check="${id}">Отправить на проверку</button><button class="btn btn-sm" data-run="${id}">${icon('play')} Запустить</button><span class="spacer"></span>${hintBtns}</div>
@@ -2589,7 +2589,18 @@ def _out_same(got, exp, num):
                 return False
     return True
 
-def _sql_exec(db, code, check):
+def _sql_probe(con, sql):
+    import sqlite3
+    try:
+        cur = con.execute(sql)
+    except sqlite3.Error:
+        return 'ошибка'
+    if cur.description:
+        row = cur.fetchone()
+        return 'NULL' if row is None or row[0] is None else str(row[0])
+    return 'ok'
+
+def _sql_exec(db, code, check, probes=None, tolerate=False):
     import sqlite3
     con = sqlite3.connect(':memory:')
     try:
@@ -2598,8 +2609,19 @@ def _sql_exec(db, code, check):
         except Exception as e:
             return None, f'база теста не создалась: {e}'
         try:
-            if check:
+            if probes:
+                con.execute('PRAGMA foreign_keys = ON')
                 con.executescript(code)
+                return {'cols': ['проверка', 'результат'], 'rows': [[label, _sql_probe(con, sql)] for label, sql in probes]}, None
+            if check:
+                if tolerate:
+                    try:
+                        con.executescript(code)
+                    except sqlite3.Error:
+                        if con.in_transaction:
+                            con.rollback()
+                else:
+                    con.executescript(code)
                 cur = con.execute(check)
             else:
                 cur = con.execute(code)
@@ -2643,11 +2665,11 @@ def _sql_same(got, exp, ordered, strict):
 def _sql_job(job):
     code = job['code']
     if job['mode'] == 'run':
-        res, err = _sql_exec(job['db'], code, job.get('check'))
+        res, err = _sql_exec(job['db'], code, job.get('check'), job.get('probes'), job.get('tolerate'))
         return json.dumps({'out': _sql_table(res) if res else '', 'err': err}, ensure_ascii=False)
     results = []
     for t in job['tests']:
-        res, err = _sql_exec(t['db'], code, job.get('check'))
+        res, err = _sql_exec(t['db'], code, job.get('check'), job.get('probes'), job.get('tolerate'))
         ok = err is None and _sql_same(res, t['out'], job.get('ordered'), job.get('cols'))
         results.append({'ok': ok, 'got': _sql_table(res)[:3000] if res else '', 'err': err})
     return json.dumps({'results': results}, ensure_ascii=False)
@@ -2712,7 +2734,7 @@ const loadingNote=()=>PY.state==='ready'?'Выполняю…':'Загружаю
 async function runTask(id){
   const t=findTask(id);if(!t||!PY_OK)return;
   setOut(id,`<p class="small muted">${loadingNote()}</p>`);
-  const job=t.kind==='sql'?{mode:'run',kind:'sql',code:codeOf(id),db:t.tests[0].db,check:t.check||null}:{mode:'run',code:codeOf(id),stdin:$('#in-'+id)?.value??''};
+  const job=t.kind==='sql'?{mode:'run',kind:'sql',code:codeOf(id),db:t.tests[0].db,check:t.check||null,probes:t.probes||null,tolerate:!!t.tolerate}:{mode:'run',code:codeOf(id),stdin:$('#in-'+id)?.value??''};
   let r;try{r=await pyRun(job,t.kind==='sql'?20000:6000)}catch(e){setOut(id,`<p class="error">Python не загрузился: ${esc(e.message)}. Проверь интернет и попробуй ещё раз.</p>`);return}
   if(r.timeout){setOut(id,'<p class="error">Время вышло: код работает дольше 6 секунд. Скорее всего, цикл не заканчивается.</p>','bad');return}
   if(r.fatal){setOut(id,`<p class="error">${esc(r.fatal)}</p>`,'bad');return}
@@ -2723,7 +2745,7 @@ async function checkTask(id){
   if(t.kind==='answer'){checkAnswer(id);return}
   const code=codeOf(id);
   setOut(id,`<p class="small muted">${loadingNote()}</p>`);
-  const job=t.kind==='sql'?{mode:'test',kind:'sql',code,check:t.check||null,ordered:!!t.ordered,cols:!!t.cols,tests:t.tests.map(x=>({db:x.db,out:x.out}))}
+  const job=t.kind==='sql'?{mode:'test',kind:'sql',code,check:t.check||null,probes:t.probes||null,tolerate:!!t.tolerate,ordered:!!t.ordered,cols:!!t.cols,tests:t.tests.map(x=>({db:x.db,out:x.out}))}
     :{mode:'test',kind:t.kind,fn:t.fn,num:!!t.num,code,tests:t.tests.map(x=>t.kind==='io'?{in:x.in,out:x.out}:{args:x.args,out:x.out})};
   let r;try{r=await pyRun(job,t.kind==='sql'?20000:8000)}catch(e){setOut(id,`<p class="error">Python не загрузился: ${esc(e.message)}. Проверь интернет и попробуй ещё раз.</p>`);return}
   const prev=state.tasks[id]||{passed:false,attempts:0,hint:'H0',code:'',date:''};

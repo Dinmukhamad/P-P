@@ -38,12 +38,27 @@ def equivalent(task,actual,expected):
                 if abs(float(x)-float(y))>1e-6*max(1,abs(float(y))): return False
             except ValueError: return False
     return True
-def sql_run(db,code,check):
+def sql_probe(con,sql):
+    import sqlite3
+    try: cur=con.execute(sql)
+    except sqlite3.Error: return 'ошибка'
+    if cur.description:
+        row=cur.fetchone(); return 'NULL' if row is None or row[0] is None else str(row[0])
+    return 'ok'
+def sql_run(db,code,check,probes=None,tolerate=False):
     import sqlite3
     con=sqlite3.connect(':memory:')
     try:
         con.executescript(db)
-        if check: con.executescript(code); cur=con.execute(check)
+        if probes:
+            con.execute('PRAGMA foreign_keys = ON'); con.executescript(code)
+            return dict(cols=['проверка','результат'],rows=[[label,sql_probe(con,q)] for label,q in probes]),None
+        if check:
+            try: con.executescript(code)
+            except sqlite3.Error:
+                if not tolerate: raise
+                if con.in_transaction: con.rollback()
+            cur=con.execute(check)
         else: cur=con.execute(code)
         return dict(cols=[d[0] for d in cur.description] if cur.description else [],rows=[list(r) for r in cur.fetchall()]),None
     except Exception as exc: return None,f'{type(exc).__name__}: {exc}'
@@ -57,7 +72,7 @@ def sql_same(t,got,expected):
     return same(a,b)
 def passes(t,code,test):
     if t['kind']=='sql':
-        got,err=sql_run(test['db'],code,t.get('check'))
+        got,err=sql_run(test['db'],code,t.get('check'),t.get('probes'),t.get('tolerate'))
         return not err and sql_same(t,got,test['out']),got,err
     got,err=execute(code,test.get('in',''),t.get('fn'),test.get('args'))
     return not err and equivalent(t,got,test['out']),got,err
