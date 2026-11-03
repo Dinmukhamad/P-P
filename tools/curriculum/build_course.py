@@ -26,6 +26,12 @@ def same(a,b):
 def dump(path,data):
     path.parent.mkdir(parents=True,exist_ok=True)
     path.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
+def authored(n):
+    # Weeks written lesson by lesson (marked "authored") are kept as written; this script only attaches
+    # the H4 walkthroughs from SOL. Weeks 1–6 predate the mark and are always kept.
+    path=ROOT/f'public/content/w{n:02}.json'
+    return n<=6 or (path.exists() and json.loads(path.read_text()).get('authored') is True)
+AUTHORED=[n for n in range(1,45) if authored(n)]
 bank={}; legacy=[]
 for n in range(1,7):
     content=json.loads((ROOT/f'public/content/w{n:02}.json').read_text()); legacy.append(content)
@@ -75,6 +81,7 @@ def definition(term,week):
     return next((value for name,value in TERMS.items() if len(name)>3 and name.lower() in lower),None)
 
 for n in range(7,45):
+    if n in AUTHORED: continue
     w=C['weeks'][n-1]; g=GUIDES[n]; days=[]
     for d,plan in enumerate(w['days'],1):
         key=f'w{n}d{d}'; p=TOPICS[n,d]; exam=d==5; seq=(n-7)*5+d-1
@@ -173,7 +180,8 @@ for n in range(7,45):
 
 # Preserve every published task id and quiz version. Only attach the requested
 # post-attempt walkthrough; known executable references are verified above.
-for n,content in enumerate(legacy,1):
+for n in AUTHORED:
+    content=legacy[n-1] if n<=6 else json.loads((ROOT/f'public/content/w{n:02}.json').read_text())
     for d,day in enumerate(content['days'],1):
         day['resources']=day.get('resources',[])[:2]
         for t in day['tasks']+[day['project']['task']]:
