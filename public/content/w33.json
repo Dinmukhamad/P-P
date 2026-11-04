@@ -1,6 +1,6 @@
 {
   "week": 33,
-  "version": "w33-2026-11-04-authored",
+  "version": "w33-2026-11-04-authored-r2",
   "days": [
     {
       "notes": [
@@ -2463,7 +2463,7 @@
           "id": "06",
           "kind": "fn",
           "title": "logging с контекстом запроса",
-          "text": "Напиши `run_logged(requests)` на модуле `logging`: request_id хранится в `contextvars.ContextVar` (по умолчанию `-`), фильтр добавляет его в каждую запись, обработчик складывает строки формата `%(levelname)s [%(request_id)s] %(message)s` в список. Логгер создай отдельный (`logging.Logger(...)`), уровень INFO. Для каждого запроса `[rid, op_id, amount]`: установи rid; INFO `начисление op=OP amount=N`; op_id None — ERROR `нет оператора`; amount > 100 — WARNING `сумма больше лимита`; иначе INFO `готово`. В конце верни rid к `-` и запиши INFO `пачка: N запросов`. Верни список строк.",
+          "text": "Напиши `run_logged(requests)` на модуле `logging`: request_id хранится в `contextvars.ContextVar` (по умолчанию `-`), фильтр добавляет его в каждую запись, обработчик складывает строки формата `%(levelname)s [%(request_id)s] %(message)s` в список. Логгер создай отдельный (`logging.Logger(...)`), уровень INFO. Для каждого запроса `[rid, op_id, amount]`: установи rid; INFO `начисление op=OP amount=N`; op_id None — ERROR `нет оператора`; amount > 100 — WARNING `сумма больше лимита`; иначе INFO `готово`. В конце верни rid к `-` и запиши INFO `пачка: запросов N`. Верни список строк.",
           "starter": "def run_logged(requests):\n    # Сначала контракт: вход, выход, пустой и граничный случаи.\n    pass\n",
           "tests": [
             {
@@ -2493,10 +2493,10 @@
                 "ERROR [r2] нет оператора",
                 "INFO [r3] начисление op=2 amount=150",
                 "WARNING [r3] сумма больше лимита",
-                "INFO [-] пачка: 3 запросов"
+                "INFO [-] пачка: запросов 3"
               ],
               "args_repr": "[['r1', 1, 30], ['r2', None, 10], ['r3', 2, 150]]",
-              "out_repr": "['INFO [r1] начисление op=1 amount=30', 'INFO [r1] готово', 'INFO [r2] начисление op=None amount=10', 'ERROR [r2] нет оператора', 'INFO [r3] начисление op=2 amount=150', 'WARNING [r3] сумма больше лимита', 'INFO [-] пачка: 3 запросов']",
+              "out_repr": "['INFO [r1] начисление op=1 amount=30', 'INFO [r1] готово', 'INFO [r2] начисление op=None amount=10', 'ERROR [r2] нет оператора', 'INFO [r3] начисление op=2 amount=150', 'WARNING [r3] сумма больше лимита', 'INFO [-] пачка: запросов 3']",
               "shown": true
             },
             {
@@ -2504,10 +2504,10 @@
                 []
               ],
               "out": [
-                "INFO [-] пачка: 0 запросов"
+                "INFO [-] пачка: запросов 0"
               ],
               "args_repr": "[]",
-              "out_repr": "['INFO [-] пачка: 0 запросов']",
+              "out_repr": "['INFO [-] пачка: запросов 0']",
               "shown": true
             },
             {
@@ -2523,10 +2523,10 @@
               "out": [
                 "INFO [x] начисление op=5 amount=100",
                 "INFO [x] готово",
-                "INFO [-] пачка: 1 запросов"
+                "INFO [-] пачка: запросов 1"
               ],
               "args_repr": "[['x', 5, 100]]",
-              "out_repr": "['INFO [x] начисление op=5 amount=100', 'INFO [x] готово', 'INFO [-] пачка: 1 запросов']"
+              "out_repr": "['INFO [x] начисление op=5 amount=100', 'INFO [x] готово', 'INFO [-] пачка: запросов 1']"
             },
             {
               "args": [
@@ -2541,10 +2541,10 @@
               "out": [
                 "INFO [a] начисление op=None amount=500",
                 "ERROR [a] нет оператора",
-                "INFO [-] пачка: 1 запросов"
+                "INFO [-] пачка: запросов 1"
               ],
               "args_repr": "[['a', None, 500]]",
-              "out_repr": "['INFO [a] начисление op=None amount=500', 'ERROR [a] нет оператора', 'INFO [-] пачка: 1 запросов']"
+              "out_repr": "['INFO [a] начисление op=None amount=500', 'ERROR [a] нет оператора', 'INFO [-] пачка: запросов 1']"
             }
           ],
           "hints": [
@@ -2557,9 +2557,9 @@
           "fn": "run_logged",
           "level": 2,
           "solution": {
-            "code": "import contextvars\nimport logging\nrequest_id = contextvars.ContextVar('request_id', default='-')\n\nclass RequestIdFilter(logging.Filter):\n\n    def filter(self, record):\n        record.request_id = request_id.get()\n        return True\n\nclass ListHandler(logging.Handler):\n\n    def __init__(self):\n        super().__init__()\n        self.lines = []\n\n    def emit(self, record):\n        self.lines.append(self.format(record))\n\ndef run_logged(requests):\n    handler = ListHandler()\n    handler.setFormatter(logging.Formatter('%(levelname)s [%(request_id)s] %(message)s'))\n    handler.addFilter(RequestIdFilter())\n    log = logging.Logger('pulse.batch', level=logging.INFO)\n    log.addHandler(handler)\n    for rid, op_id, amount in requests:\n        token = request_id.set(rid)\n        log.info('начисление op=%s amount=%s', op_id, amount)\n        if op_id is None:\n            log.error('нет оператора')\n        elif amount > 100:\n            log.warning('сумма больше лимита')\n        else:\n            log.info('готово')\n        request_id.reset(token)\n    log.info('пачка: %s запросов', len(requests))\n    return handler.lines\n",
+            "code": "import contextvars\nimport logging\nrequest_id = contextvars.ContextVar('request_id', default='-')\n\nclass RequestIdFilter(logging.Filter):\n\n    def filter(self, record):\n        record.request_id = request_id.get()\n        return True\n\nclass ListHandler(logging.Handler):\n\n    def __init__(self):\n        super().__init__()\n        self.lines = []\n\n    def emit(self, record):\n        self.lines.append(self.format(record))\n\ndef run_logged(requests):\n    handler = ListHandler()\n    handler.setFormatter(logging.Formatter('%(levelname)s [%(request_id)s] %(message)s'))\n    handler.addFilter(RequestIdFilter())\n    log = logging.Logger('pulse.batch', level=logging.INFO)\n    log.addHandler(handler)\n    for rid, op_id, amount in requests:\n        token = request_id.set(rid)\n        log.info('начисление op=%s amount=%s', op_id, amount)\n        if op_id is None:\n            log.error('нет оператора')\n        elif amount > 100:\n            log.warning('сумма больше лимита')\n        else:\n            log.info('готово')\n        request_id.reset(token)\n    log.info('пачка: запросов %s', len(requests))\n    return handler.lines\n",
             "steps": [
-              "Напиши `run_logged(requests)` на модуле `logging`: request_id хранится в `contextvars.ContextVar` (по умолчанию `-`), фильтр добавляет его в каждую запись, обработчик складывает строки формата `%(levelname)s [%(request_id)s] %(message)s` в список. Логгер создай отдельный (`logging.Logger(...)`), уровень INFO. Для каждого запроса `[rid, op_id, amount]`: установи rid; INFO `начисление op=OP amount=N`; op_id None — ERROR `нет оператора`; amount > 100 — WARNING `сумма больше лимита`; иначе INFO `готово`. В конце верни rid к `-` и запиши INFO `пачка: N запросов`. Верни список строк.",
+              "Напиши `run_logged(requests)` на модуле `logging`: request_id хранится в `contextvars.ContextVar` (по умолчанию `-`), фильтр добавляет его в каждую запись, обработчик складывает строки формата `%(levelname)s [%(request_id)s] %(message)s` в список. Логгер создай отдельный (`logging.Logger(...)`), уровень INFO. Для каждого запроса `[rid, op_id, amount]`: установи rid; INFO `начисление op=OP amount=N`; op_id None — ERROR `нет оператора`; amount > 100 — WARNING `сумма больше лимита`; иначе INFO `готово`. В конце верни rid к `-` и запиши INFO `пачка: запросов N`. Верни список строк.",
               "Почему фильтр, а не extra в каждом вызове?",
               "Код сервиса не должен помнить про request id: фильтр подставляет его автоматически.",
               "ContextVar, фильтр, обработчик-список и цикл по запросам.",
@@ -2573,7 +2573,7 @@
           "id": "07",
           "kind": "fn",
           "title": "Схлопнуть повторы",
-          "text": "Напиши `dedupe(records, window)`: records — `[секунда, сообщение]` по времени. Одинаковые подряд сообщения, пришедшие не позже чем через window секунд от первого в группе, схлопываются. Верни строки `СЕКУНДА сообщение` для групп из одной записи и `СЕКУНДА сообщение (повторено N раз)` для больших (секунда первой записи).",
+          "text": "Напиши `dedupe(records, window)`: records — `[секунда, сообщение]` по времени. Одинаковые подряд сообщения, пришедшие не позже чем через window секунд от первого в группе, схлопываются. Верни строки `СЕКУНДА сообщение` для групп из одной записи и `СЕКУНДА сообщение (повторов: N)` для больших (секунда первой записи).",
           "starter": "def dedupe(records, window):\n    # Сначала контракт: вход, выход, пустой и граничный случаи.\n    pass\n",
           "tests": [
             {
@@ -2607,12 +2607,12 @@
                 10
               ],
               "out": [
-                "0 таймаут базы (повторено 3 раз)",
+                "0 таймаут базы (повторов: 3)",
                 "3 повтор",
-                "12 таймаут базы (повторено 2 раз)"
+                "12 таймаут базы (повторов: 2)"
               ],
               "args_repr": "[[0, 'таймаут базы'], [1, 'таймаут базы'], [2, 'таймаут базы'], [3, 'повтор'], [12, 'таймаут базы'], [13, 'таймаут базы']], 10",
-              "out_repr": "['0 таймаут базы (повторено 3 раз)', '3 повтор', '12 таймаут базы (повторено 2 раз)']",
+              "out_repr": "['0 таймаут базы (повторов: 3)', '3 повтор', '12 таймаут базы (повторов: 2)']",
               "shown": true
             },
             {
@@ -2643,11 +2643,11 @@
                 10
               ],
               "out": [
-                "0 a (повторено 2 раз)",
+                "0 a (повторов: 2)",
                 "11 a"
               ],
               "args_repr": "[[0, 'a'], [5, 'a'], [11, 'a']], 10",
-              "out_repr": "['0 a (повторено 2 раз)', '11 a']"
+              "out_repr": "['0 a (повторов: 2)', '11 a']"
             },
             {
               "args": [
@@ -2686,9 +2686,9 @@
           "fn": "dedupe",
           "level": 2,
           "solution": {
-            "code": "def dedupe(records, window):\n    groups = []\n    for sec, msg in records:\n        if groups and groups[-1][1] == msg and (sec - groups[-1][0] <= window):\n            groups[-1][2] += 1\n        else:\n            groups.append([sec, msg, 1])\n    return [f'{sec} {msg}' + (f' (повторено {n} раз)' if n > 1 else '') for sec, msg, n in groups]\n",
+            "code": "def dedupe(records, window):\n    groups = []\n    for sec, msg in records:\n        if groups and groups[-1][1] == msg and (sec - groups[-1][0] <= window):\n            groups[-1][2] += 1\n        else:\n            groups.append([sec, msg, 1])\n    return [f'{sec} {msg}' + (f' (повторов: {n})' if n > 1 else '') for sec, msg, n in groups]\n",
             "steps": [
-              "Напиши `dedupe(records, window)`: records — `[секунда, сообщение]` по времени. Одинаковые подряд сообщения, пришедшие не позже чем через window секунд от первого в группе, схлопываются. Верни строки `СЕКУНДА сообщение` для групп из одной записи и `СЕКУНДА сообщение (повторено N раз)` для больших (секунда первой записи).",
+              "Напиши `dedupe(records, window)`: records — `[секунда, сообщение]` по времени. Одинаковые подряд сообщения, пришедшие не позже чем через window секунд от первого в группе, схлопываются. Верни строки `СЕКУНДА сообщение` для групп из одной записи и `СЕКУНДА сообщение (повторов: N)` для больших (секунда первой записи).",
               "Почему третье `a` — новая группа?",
               "Оно пришло через 11 секунд после первого: окно 10 секунд закончилось — значит, проблема продолжается, и это важно видеть.",
               "Группы [начало, сообщение, счётчик].",

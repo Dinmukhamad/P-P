@@ -1,6 +1,6 @@
 {
   "week": 32,
-  "version": "w32-2026-11-04-authored",
+  "version": "w32-2026-11-04-authored-r2",
   "days": [
     {
       "notes": [
@@ -2373,7 +2373,7 @@
           "id": "07",
           "kind": "fn",
           "title": "Отказы по эндпоинтам",
-          "text": "Напиши `deny_stats(log)`: log — `[эндпоинт, статус]`. Для эндпоинтов по алфавиту: `E: N запросов, 4xx K (P%), 5xx M` — P округляется до целого. В конце для эндпоинтов, где 5xx больше 0, — `проверь E: 5xx`.",
+          "text": "Напиши `deny_stats(log)`: log — `[эндпоинт, статус]`. Для эндпоинтов по алфавиту: `E: запросов N, 4xx K (P%), 5xx M` — P округляется до целого. В конце для эндпоинтов, где 5xx больше 0, — `проверь E: 5xx`.",
           "starter": "def deny_stats(log):\n    # Сначала контракт: вход, выход, пустой и граничный случаи.\n    pass\n",
           "tests": [
             {
@@ -2406,13 +2406,13 @@
                 ]
               ],
               "out": [
-                "DELETE /ledger/{id}: 1 запросов, 4xx 1 (100%), 5xx 0",
-                "GET /rating: 1 запросов, 4xx 0 (0%), 5xx 0",
-                "POST /accruals: 4 запросов, 4xx 2 (50%), 5xx 1",
+                "DELETE /ledger/{id}: запросов 1, 4xx 1 (100%), 5xx 0",
+                "GET /rating: запросов 1, 4xx 0 (0%), 5xx 0",
+                "POST /accruals: запросов 4, 4xx 2 (50%), 5xx 1",
                 "проверь POST /accruals: 5xx"
               ],
               "args_repr": "[['POST /accruals', 201], ['POST /accruals', 403], ['POST /accruals', 422], ['DELETE /ledger/{id}', 405], ['POST /accruals', 500], ['GET /rating', 200]]",
-              "out_repr": "['DELETE /ledger/{id}: 1 запросов, 4xx 1 (100%), 5xx 0', 'GET /rating: 1 запросов, 4xx 0 (0%), 5xx 0', 'POST /accruals: 4 запросов, 4xx 2 (50%), 5xx 1', 'проверь POST /accruals: 5xx']",
+              "out_repr": "['DELETE /ledger/{id}: запросов 1, 4xx 1 (100%), 5xx 0', 'GET /rating: запросов 1, 4xx 0 (0%), 5xx 0', 'POST /accruals: запросов 4, 4xx 2 (50%), 5xx 1', 'проверь POST /accruals: 5xx']",
               "shown": true
             },
             {
@@ -2441,10 +2441,10 @@
                 ]
               ],
               "out": [
-                "GET /me: 3 запросов, 4xx 2 (67%), 5xx 0"
+                "GET /me: запросов 3, 4xx 2 (67%), 5xx 0"
               ],
               "args_repr": "[['GET /me', 401], ['GET /me', 401], ['GET /me', 200]]",
-              "out_repr": "['GET /me: 3 запросов, 4xx 2 (67%), 5xx 0']"
+              "out_repr": "['GET /me: запросов 3, 4xx 2 (67%), 5xx 0']"
             },
             {
               "args": [
@@ -2464,12 +2464,12 @@
                 ]
               ],
               "out": [
-                "GET /a: 1 запросов, 4xx 1 (100%), 5xx 0",
-                "POST /x: 2 запросов, 4xx 0 (0%), 5xx 2",
+                "GET /a: запросов 1, 4xx 1 (100%), 5xx 0",
+                "POST /x: запросов 2, 4xx 0 (0%), 5xx 2",
                 "проверь POST /x: 5xx"
               ],
               "args_repr": "[['POST /x', 503], ['POST /x', 500], ['GET /a', 404]]",
-              "out_repr": "['GET /a: 1 запросов, 4xx 1 (100%), 5xx 0', 'POST /x: 2 запросов, 4xx 0 (0%), 5xx 2', 'проверь POST /x: 5xx']"
+              "out_repr": "['GET /a: запросов 1, 4xx 1 (100%), 5xx 0', 'POST /x: запросов 2, 4xx 0 (0%), 5xx 2', 'проверь POST /x: 5xx']"
             }
           ],
           "hints": [
@@ -2482,9 +2482,9 @@
           "fn": "deny_stats",
           "level": 2,
           "solution": {
-            "code": "def deny_stats(log):\n    stats = {}\n    for endpoint, status in log:\n        s = stats.setdefault(endpoint, [0, 0, 0])\n        s[0] += 1\n        if 400 <= status < 500:\n            s[1] += 1\n        elif status >= 500:\n            s[2] += 1\n    lines = [f'{e}: {n} запросов, 4xx {k} ({round(100 * k / n)}%), 5xx {m}' for e, (n, k, m) in sorted(stats.items())]\n    lines += [f'проверь {e}: 5xx' for e, (_, _, m) in sorted(stats.items()) if m]\n    return lines\n",
+            "code": "def deny_stats(log):\n    stats = {}\n    for endpoint, status in log:\n        s = stats.setdefault(endpoint, [0, 0, 0])\n        s[0] += 1\n        if 400 <= status < 500:\n            s[1] += 1\n        elif status >= 500:\n            s[2] += 1\n    lines = [f'{e}: запросов {n}, 4xx {k} ({round(100 * k / n)}%), 5xx {m}' for e, (n, k, m) in sorted(stats.items())]\n    lines += [f'проверь {e}: 5xx' for e, (_, _, m) in sorted(stats.items()) if m]\n    return lines\n",
             "steps": [
-              "Напиши `deny_stats(log)`: log — `[эндпоинт, статус]`. Для эндпоинтов по алфавиту: `E: N запросов, 4xx K (P%), 5xx M` — P округляется до целого. В конце для эндпоинтов, где 5xx больше 0, — `проверь E: 5xx`.",
+              "Напиши `deny_stats(log)`: log — `[эндпоинт, статус]`. Для эндпоинтов по алфавиту: `E: запросов N, 4xx K (P%), 5xx M` — P округляется до целого. В конце для эндпоинтов, где 5xx больше 0, — `проверь E: 5xx`.",
               "Зачем смотреть долю 4xx?",
               "Резкий рост 403 — признак перебора прав или сломанного клиента.",
               "Счётчики по эндпоинтам.",
