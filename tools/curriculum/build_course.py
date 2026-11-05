@@ -187,7 +187,8 @@ for n in AUTHORED:
         for t in day['tasks']+[day['project']['task']]:
             code=SOL.get(f'w{n}d{d}t{t["id"]}') or REVIEW.get(t.get('fn'))
             sql=dict(complexity='Оцени, сколько строк просматривает запрос и какой индекс его ускорит.',lang='sql') if t['kind']=='sql' else {}
-            t['solution']=solution(code,[t['text'],*t['hints'],'Сверь объяснение с показанными примерами, затем проверь скрытые границы своим тестом.'],**sql)
+            # An authored walkthrough ("explain", e.g. the H4 text of a supplied textbook) becomes its own step.
+            t['solution']=solution(code,[t['text'],*t['hints'],*([t['explain']] if t.get('explain') else []),'Сверь объяснение с показанными примерами, затем проверь скрытые границы своим тестом.'],**sql)
             if t['kind']=='answer': t['solution']['answer']=t['answer']
             if code: solutions[f'w{n}d{d}t{t["id"]}']=code
         # Existing interviews are retained; week 1 predates that feature.

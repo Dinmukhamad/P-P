@@ -5,7 +5,15 @@ ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(Path(__file__).parent))
 from comparison import same
 def norm(value): return '\n'.join(line.strip() for line in str(value).replace('\r','').split('\n')).strip()
-def execute(code,stdin='',fn=None,args=None):
+def materialize(args):
+    # {"$fn": source, "$name": name} in test arguments is a function: a correct or a deliberately broken version
+    out=[]
+    for a in args or []:
+        if isinstance(a,dict) and '$fn' in a:
+            ns={'__name__':'impl'}; exec(compile(a['$fn'],'impl.py','exec'),ns); a=ns[a['$name']]
+        out.append(a)
+    return out
+def execute(code,stdin='',fn=None,args=None,raises=None):
     feed=io.StringIO(stdin); output=io.StringIO()
     def read(prompt=''):
         value=feed.readline()
@@ -17,9 +25,12 @@ def execute(code,stdin='',fn=None,args=None):
     try:
         with contextlib.redirect_stdout(output):
             exec(compile(code,'solution.py','exec'),namespace)
-            if fn: value=namespace[fn](*copy.deepcopy(args))
+            if fn: value=namespace[fn](*materialize(copy.deepcopy(args)))
+            if fn and raises: error=f'expected {raises}, got a value'
     except SystemExit: pass
-    except BaseException as exc: error=f'{type(exc).__name__}: {exc}'
+    except BaseException as exc:
+        if fn and raises and isinstance(exc,Exception) and any(c.__name__==raises for c in type(exc).__mro__): value='raised '+raises
+        else: error=f'{type(exc).__name__}: {exc}'
     finally: signal.setitimer(signal.ITIMER_REAL,0)
     return (value if fn else output.getvalue()),error
 def timeout(*_): raise TimeoutError('reference exceeded 2 seconds')
@@ -74,7 +85,8 @@ def passes(t,code,test):
     if t['kind']=='sql':
         got,err=sql_run(test['db'],code,t.get('check'),t.get('probes'),t.get('tolerate'))
         return not err and sql_same(t,got,test['out']),got,err
-    got,err=execute(code,test.get('in',''),t.get('fn'),test.get('args'))
+    got,err=execute(code,test.get('in',''),t.get('fn'),test.get('args'),test.get('raises'))
+    if test.get('raises'): return not err and got=='raised '+test['raises'],got,err
     return not err and equivalent(t,got,test['out']),got,err
 errors=[]; count=checks=quiz_count=0; started=time.monotonic()
 for n in range(1,45):
