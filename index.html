@@ -2502,7 +2502,7 @@ async function runSnippet(ref){
 
 /* ----- Python in a Web Worker (Pyodide), with a time limit ----- */
 const PY_HARNESS=String.raw`
-import sys, io, json, copy, traceback
+import sys, io, json, copy, traceback, os, shutil, tempfile
 
 def _line(e):
     line = None
@@ -2540,11 +2540,57 @@ def _exec(code, stdin):
     return g, out.getvalue(), err
 
 def _plain(x):
+    if isinstance(x, (set, frozenset)):
+        return {'$set': sorted((_plain(v) for v in x), key=repr)}
     if isinstance(x, (list, tuple)):
         return [_plain(v) for v in x]
     if isinstance(x, dict):
         return {str(k): _plain(v) for k, v in x.items()}
     return x
+
+def _decode(x, dirs):
+    """Test arguments keep their Python types; {"$fn"} is a function, {"$dir"} a fresh folder with files."""
+    if isinstance(x, list):
+        return [_decode(v, dirs) for v in x]
+    if isinstance(x, dict):
+        if '$fn' in x:
+            ns = {'__name__': 'impl'}
+            exec(compile(x['$fn'], 'impl.py', 'exec'), ns)
+            return ns[x['$name']]
+        if '$dict' in x:
+            return {_decode(k, dirs): _decode(v, dirs) for k, v in x['$dict']}
+        if '$tuple' in x:
+            return tuple(_decode(v, dirs) for v in x['$tuple'])
+        if '$set' in x:
+            return set(_decode(v, dirs) for v in x['$set'])
+        if '$dir' in x:
+            root = tempfile.mkdtemp()
+            for rel, content in x['$dir'].items():
+                path = os.path.join(root, *rel.split('/'))
+                os.makedirs(os.path.dirname(path), exist_ok=True)
+                data = bytes(content['$bytes']) if isinstance(content, dict) else content.encode('utf-8')
+                with open(path, 'wb') as fh:
+                    fh.write(data)
+            dirs.append(root)
+            return root
+        return {k: _decode(v, dirs) for k, v in x.items()}
+    return x
+
+
+def _snapshot(root):
+    files = {}
+    for base, _, names in os.walk(root):
+        for name in names:
+            path = os.path.join(base, name)
+            rel = os.path.relpath(path, root).replace(os.sep, '/')
+            with open(path, 'rb') as fh:
+                data = fh.read()
+            try:
+                files[rel] = data.decode('utf-8')
+            except UnicodeDecodeError:
+                files[rel] = {'$bytes': list(data)}
+    return dict(sorted(files.items()))
+
 
 def _same(a, b):
     a, b = _plain(a), _plain(b)
@@ -2694,12 +2740,31 @@ def run_job(raw):
             if not callable(f):
                 err = f"Функция {job['fn']} не найдена: проверь имя после def"
             else:
+                want, dirs = t.get('raises'), []
                 try:
-                    got = f(*copy.deepcopy(t.get('args', [])))
-                    results.append({'ok': _same(got, t['out']), 'got': repr(got)[:3000], 'err': None})
+                    args = _decode(copy.deepcopy(t.get('args', [])), dirs)
+                    raised = None
+                    try:
+                        got = f(*args)
+                    except Exception as e:
+                        if not (want and any(c.__name__ == want for c in type(e).__mro__)):
+                            raise
+                        got, raised = None, want
+                    if want and raised is None:
+                        results.append({'ok': False, 'got': repr(got)[:3000], 'err': f'ожидалось исключение {want}, а функция вернула значение'})
+                        continue
+                    shown = f'исключение {raised}' if raised else repr(got)
+                    if t.get('files'):
+                        snap = _snapshot(dirs[0]) if dirs else {}
+                        got = [got, snap]
+                        shown += '\nфайлы после вызова: ' + repr(snap)
+                    results.append({'ok': _same(got, t['out']), 'got': shown[:3000], 'err': None})
                     continue
                 except BaseException as e:
                     err = _err(e)
+                finally:
+                    for d in dirs:
+                        shutil.rmtree(d, ignore_errors=True)
         results.append({'ok': False, 'got': '', 'err': err})
     return json.dumps({'results': results})
 `;
@@ -2746,7 +2811,7 @@ async function checkTask(id){
   const code=codeOf(id);
   setOut(id,`<p class="small muted">${loadingNote()}</p>`);
   const job=t.kind==='sql'?{mode:'test',kind:'sql',code,check:t.check||null,probes:t.probes||null,tolerate:!!t.tolerate,ordered:!!t.ordered,cols:!!t.cols,tests:t.tests.map(x=>({db:x.db,out:x.out}))}
-    :{mode:'test',kind:t.kind,fn:t.fn,num:!!t.num,code,tests:t.tests.map(x=>t.kind==='io'?{in:x.in,out:x.out}:{args:x.args,out:x.out})};
+    :{mode:'test',kind:t.kind,fn:t.fn,num:!!t.num,code,tests:t.tests.map(x=>t.kind==='io'?{in:x.in,out:x.out}:{args:x.args,out:x.out,raises:x.raises||null,files:!!x.files})};
   let r;try{r=await pyRun(job,t.kind==='sql'?20000:8000)}catch(e){setOut(id,`<p class="error">Python не загрузился: ${esc(e.message)}. Проверь интернет и попробуй ещё раз.</p>`);return}
   const prev=state.tasks[id]||{passed:false,attempts:0,hint:'H0',code:'',date:''};
   if(r.timeout||r.fatal){setOut(id,`<p class="error">${r.timeout?'Время вышло: код работает дольше 8 секунд на всех тестах. Скорее всего, цикл не заканчивается.':esc(r.fatal)}</p>`,'bad');act(()=>{state.tasks[id]={...prev,attempts:prev.attempts+1,code:code.slice(0,5000),date:today()};persist()});rerenderTask(id,false);return}

@@ -5,15 +5,41 @@ ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(Path(__file__).parent))
 from comparison import same
 def norm(value): return '\n'.join(line.strip() for line in str(value).replace('\r','').split('\n')).strip()
-def materialize(args):
-    # {"$fn": source, "$name": name} in test arguments is a function: a correct or a deliberately broken version
-    out=[]
-    for a in args or []:
-        if isinstance(a,dict) and '$fn' in a:
-            ns={'__name__':'impl'}; exec(compile(a['$fn'],'impl.py','exec'),ns); a=ns[a['$name']]
-        out.append(a)
-    return out
-def execute(code,stdin='',fn=None,args=None,raises=None):
+def decode(x,dirs):
+    # Test arguments keep Python types across JSON; {"$fn"} is a function (a correct or a broken version),
+    # {"$dir"} a fresh temporary folder with files.
+    if isinstance(x,list): return [decode(v,dirs) for v in x]
+    if isinstance(x,dict):
+        if '$fn' in x:
+            ns={'__name__':'impl'}; exec(compile(x['$fn'],'impl.py','exec'),ns); return ns[x['$name']]
+        if '$dict' in x: return {decode(k,dirs):decode(v,dirs) for k,v in x['$dict']}
+        if '$tuple' in x: return tuple(decode(v,dirs) for v in x['$tuple'])
+        if '$set' in x: return set(decode(v,dirs) for v in x['$set'])
+        if '$dir' in x:
+            import os,tempfile
+            root=tempfile.mkdtemp()
+            for rel,content in x['$dir'].items():
+                path=os.path.join(root,*rel.split('/')); os.makedirs(os.path.dirname(path),exist_ok=True)
+                with open(path,'wb') as fh: fh.write(bytes(content['$bytes']) if isinstance(content,dict) else content.encode('utf-8'))
+            dirs.append(root); return root
+        return {k:decode(v,dirs) for k,v in x.items()}
+    return x
+def snapshot(root):
+    import os
+    files={}
+    for base,_,names in os.walk(root):
+        for name in names:
+            path=os.path.join(base,name); rel=os.path.relpath(path,root).replace(os.sep,'/')
+            data=open(path,'rb').read()
+            try: files[rel]=data.decode('utf-8')
+            except UnicodeDecodeError: files[rel]={'$bytes':list(data)}
+    return dict(sorted(files.items()))
+def plainv(x):
+    if isinstance(x,(set,frozenset)): return {'$set':sorted((plainv(v) for v in x),key=repr)}
+    if isinstance(x,(list,tuple)): return [plainv(v) for v in x]
+    if isinstance(x,dict): return {str(k):plainv(v) for k,v in x.items()}
+    return x
+def execute(code,stdin='',fn=None,args=None,raises=None,files=False):
     feed=io.StringIO(stdin); output=io.StringIO()
     def read(prompt=''):
         value=feed.readline()
@@ -25,12 +51,22 @@ def execute(code,stdin='',fn=None,args=None,raises=None):
     try:
         with contextlib.redirect_stdout(output):
             exec(compile(code,'solution.py','exec'),namespace)
-            if fn: value=namespace[fn](*materialize(copy.deepcopy(args)))
-            if fn and raises: error=f'expected {raises}, got a value'
+            if fn:
+                dirs=[]
+                try:
+                    try:
+                        value=namespace[fn](*decode(copy.deepcopy(args),dirs))
+                        if raises: error=f'expected {raises}, got a value'
+                    except Exception as exc:
+                        if not (raises and any(c.__name__==raises for c in type(exc).__mro__)): raise
+                        value=None
+                    if files: value=[value,snapshot(dirs[0]) if dirs else {}]
+                    value=plainv(value)
+                finally:
+                    import shutil
+                    for d in dirs: shutil.rmtree(d,ignore_errors=True)
     except SystemExit: pass
-    except BaseException as exc:
-        if fn and raises and isinstance(exc,Exception) and any(c.__name__==raises for c in type(exc).__mro__): value='raised '+raises
-        else: error=f'{type(exc).__name__}: {exc}'
+    except BaseException as exc: error=f'{type(exc).__name__}: {exc}'
     finally: signal.setitimer(signal.ITIMER_REAL,0)
     return (value if fn else output.getvalue()),error
 def timeout(*_): raise TimeoutError('reference exceeded 2 seconds')
@@ -85,8 +121,7 @@ def passes(t,code,test):
     if t['kind']=='sql':
         got,err=sql_run(test['db'],code,t.get('check'),t.get('probes'),t.get('tolerate'))
         return not err and sql_same(t,got,test['out']),got,err
-    got,err=execute(code,test.get('in',''),t.get('fn'),test.get('args'),test.get('raises'))
-    if test.get('raises'): return not err and got=='raised '+test['raises'],got,err
+    got,err=execute(code,test.get('in',''),t.get('fn'),test.get('args'),test.get('raises'),test.get('files',False))
     return not err and equivalent(t,got,test['out']),got,err
 errors=[]; count=checks=quiz_count=0; started=time.monotonic()
 for n in range(1,45):
@@ -125,8 +160,10 @@ for n in range(1,45):
     if n>=7:
         for d,day in enumerate(w['days'],1):
             expected=[3,2,1] if d==5 else [5,3,1]
-            assert [sum(t['level']==k for t in day['tasks']) for k in [1,2,3]]==expected
-            assert all(t['exam']==(d==5) for t in day['tasks'])
+            # optional tasks ("Дополнительно", e.g. the transfer task after H3/H4) have no level and are never an exam
+            main=[t for t in day['tasks'] if not t.get('bonus')]
+            assert [sum(t['level']==k for t in main) for k in [1,2,3]]==expected
+            assert all(t['exam']==(d==5) for t in main)
 print(json.dumps(dict(weeks=44,lessons=220,tasks=count,test_cases=checks,quiz_questions=quiz_count,seconds=round(time.monotonic()-started,2),errors=errors),ensure_ascii=False,indent=2))
 (ROOT/'work').mkdir(exist_ok=True)
 (ROOT/'work/validation.json').write_text(json.dumps(dict(weeks=44,lessons=220,tasks=count,test_cases=checks,quiz_questions=quiz_count,errors=errors),ensure_ascii=False,indent=2))
