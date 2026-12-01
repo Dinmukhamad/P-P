@@ -156,13 +156,13 @@ mark{background:var(--gold-soft);color:var(--ink);border-radius:4px;padding:0 2p
 
 /* ---------- HUD ---------- */
 .hud{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
-.hud-in{max-width:1440px;margin:0 auto;display:flex;align-items:center;gap:18px;min-height:66px;padding-block:8px;padding-left:var(--gutter-l);padding-right:var(--gutter-r)}
+.hud-in{max-width:1440px;margin:0 auto;display:flex;align-items:center;gap:14px;min-height:66px;padding-block:8px;padding-left:var(--gutter-l);padding-right:var(--gutter-r)}
 .brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink);flex:none}
 .brand-mark{width:40px;height:40px;flex:none}
 .brand b{display:block;font:700 14.5px/1.15 var(--font-display);letter-spacing:-.01em}
 .brand small{display:block;font:600 10.5px/1.4 var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .tabs{display:flex;gap:2px;margin:0 auto}
-.tab{display:inline-flex;align-items:center;gap:7px;padding:9px 12px;border-radius:12px;border:0;background:transparent;color:var(--muted);font-weight:650;font-size:14.5px;white-space:nowrap}
+.tab{display:inline-flex;align-items:center;gap:7px;padding:9px 10px;border-radius:12px;border:0;background:transparent;color:var(--muted);font-weight:650;font-size:14.5px;white-space:nowrap}
 .tab:hover{color:var(--ink);background:var(--surface-2)}
 .tab[aria-current="page"]{color:var(--blue-ink);background:var(--blue-soft)}
 .tab .i{width:18px;height:18px}
@@ -187,8 +187,8 @@ mark{background:var(--gold-soft);color:var(--ink);border-radius:4px;padding:0 2p
 
 /* ---------- dock (phones, tablets) ---------- */
 .dock{display:none}
-@media (max-width:1320px){.brand-text{display:none}}
-@media (max-width:1180px){.tab .i{display:none}.tab{padding:9px 11px}}
+@media (max-width:1560px){.brand-text{display:none}}
+@media (max-width:1260px){.tab .i{display:none}.tab{padding:9px 8px}.lvl-info{min-width:100px}}
 @media (max-width:1023px){
   .tab .i{display:inline}
   .tabs{display:none}
@@ -197,12 +197,13 @@ mark{background:var(--gold-soft);color:var(--ink);border-radius:4px;padding:0 2p
   .lvl-info{min-width:0;flex:1}
   .hud-stats{flex:1;justify-content:flex-end}
   .lvl{flex:1;max-width:260px}
-  .dock{display:grid;grid-template-columns:repeat(6,1fr);position:fixed;z-index:30;left:0;right:0;bottom:0;padding:6px var(--gutter-r) calc(6px + env(safe-area-inset-bottom,0px)) var(--gutter-l);background:color-mix(in srgb,var(--surface) 94%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+  .dock{display:grid;grid-template-columns:repeat(7,1fr);position:fixed;z-index:30;left:0;right:0;bottom:0;padding:6px var(--gutter-r) calc(6px + env(safe-area-inset-bottom,0px)) var(--gutter-l);background:color-mix(in srgb,var(--surface) 94%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line)}
   .dock .tab{flex-direction:column;gap:3px;padding:6px 2px;font-size:10.5px;letter-spacing:-.01em;border-radius:12px;justify-content:center}
   .dock .tab .i{width:22px;height:22px}
   body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
 }
 @media (max-width:420px){.streak{padding:0 9px}.hud-stats{gap:7px}}
+@media (max-width:400px){.dock{padding-left:6px;padding-right:6px}.dock .tab{font-size:9.5px;letter-spacing:-.02em}}
 @media (max-width:360px){.lvl-info small .num{display:none}.brand-mark{width:34px;height:34px}.lvl{padding-right:8px}}
 
 /* ---------- page frame ---------- */
@@ -701,6 +702,49 @@ details.more>div{padding:0 14px 14px;display:grid;gap:12px}
 .res .tag{--wc:var(--w1);font:700 11px/1 var(--font-mono);padding:5px 8px;border-radius:7px;background:color-mix(in srgb,var(--wc) 16%,var(--surface));color:var(--ink-2);border:1px solid color-mix(in srgb,var(--wc) 35%,var(--line))}
 .res a{display:inline-flex;align-items:center;gap:6px;font-weight:650;font-size:14.5px}
 .res a .i{width:16px;height:16px}
+/* roadmap: Python topics from roadmap.sh, tied to the weeks of the course */
+.rm-groups{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:16px;align-items:start}
+.rm-card{--wc:var(--w1);display:grid;gap:12px;padding:16px 16px 18px 20px;border-radius:20px;background:var(--surface);border:1px solid var(--line);position:relative;overflow:hidden;scroll-margin-top:90px}
+.rm-card::before{content:"";position:absolute;inset:0 auto 0 0;width:5px;background:var(--wc)}
+.rm-card p{margin:0;font-size:14px;line-height:1.5;color:var(--ink-2)}
+.rm-head{display:flex;gap:10px;align-items:flex-start}
+.rm-name{flex:1;min-width:0;display:grid;gap:2px;text-align:left;background:none;border:0;padding:0;color:inherit}
+.rm-name b{font:700 17px/1.3 var(--font-body)}
+.rm-name small{font:600 11.5px/1.3 var(--font-mono);color:var(--muted);letter-spacing:.02em}
+.rm-name:hover b{color:var(--blue-ink)}
+.rm-count{flex:none;padding-top:4px;font:800 12px/1 var(--font-mono);color:var(--muted);white-space:nowrap}
+.rm-tick{flex:none;width:26px;height:26px;padding:0;border-radius:50%;border:2px solid var(--line-2);background:var(--surface);display:grid;place-items:center;color:transparent}
+.rm-tick .i{width:15px;height:15px}
+.rm-tick:hover:not(:disabled){border-color:var(--wc)}
+.rm-tick[aria-pressed="true"]{background:var(--wc);border-color:var(--wc);color:var(--on-world)}
+.rm-tick:disabled{cursor:default}
+.rm-tick.auto{border-style:dashed}
+.rm-chips{display:flex;flex-wrap:wrap;gap:6px}
+.rm-chip{display:inline-flex;align-items:center;max-width:100%;border-radius:999px;border:1.5px solid var(--line);background:var(--surface-2)}
+.rm-chip .rm-tick{width:22px;height:22px;margin:3px 0 3px 3px;border-width:1.5px}
+.rm-chip .rm-tick .i{width:13px;height:13px}
+.rm-chip .nm{min-width:0;border:0;background:none;padding:5px 11px 5px 7px;font-size:13.5px;line-height:1.3;color:var(--ink);text-align:left}
+.rm-chip .nm:hover{color:var(--blue-ink)}
+.rm-chip.done{border-color:color-mix(in srgb,var(--wc) 55%,var(--line));background:color-mix(in srgb,var(--wc) 12%,var(--surface))}
+.rm-chip.part{border-color:color-mix(in srgb,var(--gold-deep) 55%,var(--line))}
+.rm-chip.out{border-style:dashed}
+.rm-chip.out .nm{color:var(--muted)}
+.rm-legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted)}
+.rm-legend span{display:inline-flex;align-items:center;gap:6px}
+.rm-legend i{width:12px;height:12px;border-radius:50%;border:2px solid var(--line-2);display:inline-block}
+.rm-legend .d{background:var(--w1);border-color:var(--w1)}.rm-legend .a{border-style:dashed;border-color:var(--w1)}.rm-legend .o{border-style:dashed}
+.rm-links{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.rm-link{display:grid;gap:6px;align-content:start;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:inherit;text-decoration:none;min-width:0}
+.rm-link:hover{border-color:var(--blue);background:var(--surface-2)}
+.rm-link b{font:650 14.5px/1.35 var(--font-body);overflow-wrap:anywhere}
+.rm-link small{font-size:12.5px;color:var(--muted);overflow-wrap:anywhere}
+.rm-link small .i{width:13px;height:13px;vertical-align:-2px}
+#roadmapDialog .sheet-body{grid-template-columns:minmax(0,1fr)}
+.rm-course{display:flex;flex-wrap:wrap;gap:8px;min-width:0}
+.rm-course .btn{justify-content:flex-start;text-align:left;white-space:normal;height:auto;max-width:100%}
+.rm-course .btn.done{border-color:var(--ok);background:var(--ok-soft)}
+.rm-check{display:inline-flex;align-items:center;gap:10px;font-weight:650;font-size:15px;cursor:pointer}
+.rm-check input{width:20px;height:20px;accent-color:var(--blue)}
 
 /* log */
 .heat-wrap{overflow-x:auto;padding-bottom:6px}
@@ -935,6 +979,7 @@ textarea.editor,textarea.answer,textarea.stdin{font-variant-ligatures:none!impor
 <footer class="foot"><span>Персональный маршрут · 44 учебные недели · версия от 27.10.2026</span><span id="syncState" class="sync">Прогресс хранится в этом браузере</span><span>Навыки подтверждаются задачами, тестами и объяснением.</span></footer>
 <nav class="dock" id="dock" aria-label="Разделы"></nav>
 <dialog class="sheet" id="weekDialog" aria-labelledby="weekTitle"></dialog>
+<dialog class="sheet" id="roadmapDialog" aria-labelledby="rmTitle"></dialog>
 <dialog class="sheet" id="scoreDialog" aria-labelledby="scoreTitle"></dialog>
 <dialog class="sheet" id="gateDialog" aria-labelledby="gateTitle"></dialog>
 <dialog class="sheet narrow" id="reviewDialog" aria-labelledby="reviewTitle"></dialog>
@@ -1065,11 +1110,11 @@ const XP={lesson:100,exam:150,ind:10,review:15,boss:200,partial:80,fail:30,world
 const TASK_XP={core:[20,15,10],extra:[10,5,5],project:[30,20,10],old:[XP.task,XP.taskHint,XP.taskH3],1:[10,8,5],2:[20,15,10],3:[40,30,20]};
 const taskKind=k=>/tp$/.test(k)?'project':/tb\d$/.test(k)?'extra':/t(0\d|1\d)$/.test(k)?'core':'old';
 const taskXp=(k,t)=>TASK_XP[t.lvl&&!/tp$/.test(k)?t.lvl:taskKind(k)][t.hint==='H0'?0:t.hint==='H3'||t.hint==='H4'?2:1];
-const VIEWS=[['today','Сегодня','tent'],['map','Карта','map'],['log','Журнал','journal'],['projects','Проекты','cube'],['rules','Правила','dice'],['library','Материалы','book']];
+const VIEWS=[['today','Сегодня','tent'],['map','Карта','map'],['roadmap','Roadmap','flag'],['log','Журнал','journal'],['projects','Проекты','cube'],['rules','Правила','dice'],['library','Материалы','book']];
 const LEGACY={overview:'today',plan:'map',progress:'log',method:'rules',resources:'library'};
 
 /* ---------- state: same format and rules as the original file ---------- */
-const initial=()=>({version:1,start:CURRICULUM.meta.start,activeWeek:1,theme:'light',pauses:[],days:{},reviews:{},scores:{},gates:{},passed:{},quiz:{},tasks:{},notes:{recall:{},steps:{},code:{},journal:{},seen:{}}});
+const initial=()=>({version:1,start:CURRICULUM.meta.start,activeWeek:1,theme:'light',pauses:[],days:{},reviews:{},scores:{},gates:{},passed:{},quiz:{},tasks:{},notes:{recall:{},steps:{},code:{},journal:{},seen:{},roadmap:{}}});
 /* fields of an unsaved journal entry (the lesson form) */
 const JOURNAL_FIELDS=['date','minutes','independence','hint','outcome','evidence','tests','error','commit','docs','decision'];
 function validate(x){
@@ -1100,6 +1145,8 @@ function validate(x){
   if(validObj(nt.steps))for(const[k,v]of Object.entries(nt.steps))if(dayKey.test(k)&&Array.isArray(v))d.notes.steps[k]=v.slice(0,12).map(b=>b===true);
   if(validObj(nt.code))for(const[k,v]of Object.entries(nt.code))if(taskKey.test(k)&&typeof v==='string')d.notes.code[k]=v.slice(0,5000);
   if(validObj(nt.seen))for(const[k,v]of Object.entries(nt.seen))if(/^w([1-9]|[1-3][0-9]|4[0-4])d[1-5]:(warm|theory|quiz|practice|project|boss|iv|log|q\d{1,2}|t(0[1-9]|1[0-9]|b[1-9]))$/.test(k)&&v===true)d.notes.seen[k]=true;
+  /* Python roadmap topics ticked as learned: topic id from roadmap/python.json → true */
+  if(validObj(nt.roadmap))for(const[k,v]of Object.entries(nt.roadmap))if(/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(k)&&k.length<=48&&v===true)d.notes.roadmap[k]=true;
   if(validObj(nt.journal))for(const[k,v]of Object.entries(nt.journal))if(dayKey.test(k)&&validObj(v)){const f={};for(const field of JOURNAL_FIELDS)f[field]=typeof v[field]==='string'?v[field].slice(0,20000):'';f.completed=v.completed===true;d.notes.journal[k]=f}
   d.pauses=Array.isArray(x.pauses)?x.pauses.filter(p=>validObj(p)&&Number.isInteger(p.fromWeek)&&p.fromWeek>=1&&p.fromWeek<=44&&Number.isInteger(p.weeks)&&p.weeks>=1&&p.weeks<=52).slice(0,30).map(p=>({fromWeek:p.fromWeek,weeks:p.weeks,reason:text(p.reason)})):[];return d;
 }
@@ -1237,7 +1284,7 @@ function hud(){
     <button class="icon-btn" data-action="settings" aria-label="Настройки и резервная копия">${icon('sliders')}</button>`;
 }
 function nav(){const html=VIEWS.map(([id,t,ic])=>`<button class="tab" data-view="${id}" ${view===id?'aria-current="page"':''}>${icon(ic)}<span>${t}</span></button>`).join('');$('#tabs').innerHTML=html;$('#dock').innerHTML=html}
-const VIEW_FN={today:viewToday,map:viewMap,log:viewLog,projects:viewProjects,rules:viewRules,library:viewLibrary};
+const VIEW_FN={today:viewToday,map:viewMap,roadmap:viewRoadmap,log:viewLog,projects:viewProjects,rules:viewRules,library:viewLibrary};
 function render(enter=false){
   nav();hud();
   if(view==='lesson'){if(lesson){if($('#lessonPage'))lessonChrome();else mountLesson();return}view='today'}
@@ -1465,6 +1512,110 @@ function viewLibrary(){
   <div class="note">Ссылки на официальные руководства проверены 27.10.2026. Версию языка и библиотек выбирай по учебному окружению и зависимостям проекта. Страница latest может отличаться от закреплённой версии проекта.</div>
   <div class="grid-3">${RES.map(r=>{const ps=PH.filter(p=>p.resources.includes(r.id));return`<article class="res" style="--c1:var(--w${ps[0]?.id||3});--c2:var(--w${ps[ps.length-1]?.id||3})"><div class="tags">${ps.map(p=>`<span class="tag" style="${wc(p.id)}">Мир ${p.id}</span>`).join('')}</div><h3>${esc(r.name)}</h3><p>${esc(r.role)}</p><a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">Открыть материал ${icon('out')}</a></article>`}).join('')}</div>
   <section class="panel stack"><h2>Как работать с документацией</h2><ol class="steps"><li>Сформулируй конкретный вопрос и проверь версию проекта.</li><li>Найди нужный раздел; выпиши ограничение или контракт.</li><li>Воспроизведи минимальный пример в учебной среде.</li><li>Закрой пример и примени идею в своей задаче.</li><li>Запиши ссылку, собственный вывод и проверку результата.</li></ol><p class="small muted">Учебные задания и сроки — персональный план, а не требования авторов курса. Устройство существующего Pulse и корпоративного Flask подтверждается только предоставленными файлами.</p></section>`;
+}
+
+/* ---------- view: roadmap (Python topics from roadmap.sh, tied to the weeks of the course) ---------- */
+/* roadmap/python.json is public: titles, own short summaries and the weeks of the course. The texts and links of roadmap.sh itself
+   are in roadmap/python.full.json, which exists only on the owner's computer: the licence of roadmap.sh forbids publishing them. */
+const RM={data:null,idx:new Map(),full:null,err:'',busy:false,q:'',flt:'all',cur:null};
+const RM_SITE='https://roadmap.sh/python';
+const RM_KIND={official:'Документация',article:'Статья',video:'Видео',opensource:'Open source',roadmap:'roadmap.sh'};
+function rmLoad(){
+  if(RM.data||RM.busy||RM.err)return;
+  if(location.protocol==='file:'){RM.err='file';return}
+  RM.busy=true;
+  fetch('roadmap/python.json').then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()}).then(d=>{
+    const idx=new Map();
+    d.groups.forEach((g,k)=>{g.n=k;g.all=[g,...g.items];for(const it of g.all){it.group=g;it.hay=(it.title+' '+it.en+' '+it.id+' '+it.about).toLowerCase();idx.set(it.id,it)}});
+    RM.data=d;RM.idx=idx;
+  }).catch(e=>{RM.err=e.message||'error'}).finally(()=>{RM.busy=false;if(view==='roadmap')render()});
+  /* the optional local file with the original descriptions: a 404 on the public site is the normal case */
+  fetch('roadmap/python.full.json').then(r=>r.ok?r.json():null).then(f=>{if(f&&f.items){RM.full=f.items;if(view==='roadmap'&&RM.data)render()}}).catch(()=>{});
+}
+/* days of the course a topic is taught on, as week*10+day; a whole week is five days */
+function rmDays(it){const s=new Set();for(const[w,d]of it.refs){if(d)s.add(w*10+d);else for(let k=1;k<=5;k++)s.add(w*10+k)}return[...s]}
+/* learned = ticked by hand, or every lesson of the course on the topic is completed (then the tick is automatic) */
+function rmState(it){
+  const days=rmDays(it),done=days.filter(x=>state.days[dkey(Math.floor(x/10),x%10-1)]?.completed).length,manual=!!state.notes.roadmap[it.id],auto=days.length>0&&done===days.length;
+  return{days,done,manual,auto,isDone:manual||auto,part:!manual&&!auto&&done>0,out:days.length===0};
+}
+function weeksText(ws){const a=[...new Set(ws)].sort((x,y)=>x-y),out=[];for(let i=0;i<a.length;){let j=i;while(a[j+1]===a[j]+1)j++;out.push(j>i+1?`${a[i]}–${a[j]}`:a.slice(i,j+1).join(', '));i=j+1}return out.join(', ')}
+function rmMatch(it){
+  const q=RM.q.trim().toLowerCase();if(q&&!it.hay.includes(q))return false;
+  if(RM.flt==='all')return true;
+  const s=rmState(it);
+  return RM.flt==='todo'?!s.isDone:RM.flt==='done'?s.isDone:RM.flt==='course'?!s.out:s.out;
+}
+const rmTick=(it,s)=>`<button class="rm-tick${s.auto?' auto':''}" type="button" data-rm-tick="${it.id}" aria-pressed="${s.isDone}" ${s.auto?'disabled':''} aria-label="${s.auto?'Засчитано по курсу':s.isDone?'Снять отметку':'Отметить изученным'}: ${esc(it.title)}" ${s.auto?'title="Все занятия курса по теме выполнены"':''}>${icon('check')}</button>`;
+const rmChip=it=>{const s=rmState(it);return`<span class="rm-chip${s.isDone?' done':s.part?' part':''}${s.out&&!s.isDone?' out':''}">${rmTick(it,s)}<button class="nm" type="button" data-rm-open="${it.id}">${esc(it.title)}</button></span>`};
+function rmCard(g){
+  const sts=g.all.map(rmState),done=sts.filter(s=>s.isDone).length,s0=sts[0],kids=g.items.filter(rmMatch),weeks=weeksText(g.refs.map(r=>r[0]));
+  return`<article class="rm-card" id="rm-${g.id}" style="--wc:var(--w${g.n%9+1})">
+    <div class="rm-head">${rmTick(g,s0)}<button class="rm-name" type="button" data-rm-open="${g.id}"><b>${esc(g.title)}</b><small>${esc(g.en)}</small></button><span class="rm-count">${done}/${g.all.length}</span></div>
+    <p>${esc(g.about)}</p>
+    <div class="meter" role="img" aria-label="Изучено ${done} из ${g.all.length}"><span style="width:${(done/g.all.length*100).toFixed(1)}%"></span></div>
+    ${kids.length?`<div class="rm-chips">${kids.map(rmChip).join('')}</div>`:''}
+    <small class="muted">${weeks?`В курсе: ${weeks.includes(',')||weeks.includes('–')?'недели':'неделя'} ${weeks} · ${s0.done}/${s0.days.length} занятий`:'Вне курса'}</small>
+  </article>`;
+}
+function rmBody(){
+  const cards=RM.data.groups.filter(g=>g.all.some(rmMatch));
+  return`<div class="stack"><div class="rm-legend"><span><i class="d"></i>изучено</span><span><i class="a"></i>засчитано по курсу</span><span><i class="o"></i>вне курса</span></div>
+    ${cards.length?`<div class="rm-groups">${cards.map(rmCard).join('')}</div>`:'<div class="empty">Ничего не найдено. Измени запрос или фильтр.</div>'}</div>`;
+}
+function viewRoadmap(){
+  rmLoad();
+  const head=`<header class="view-head"><span class="eyebrow">${icon('flag')} roadmap.sh · Python Developer</span><h1>Roadmap Python</h1>
+    <p class="lead">Карта тем Python с roadmap.sh. У каждой темы указано, в какие недели курса она разбирается; отметки «изучено» сохраняются вместе с остальными записями.</p></header>`;
+  if(RM.err==='file')return head+`<div class="note warn">Из локального файла браузер не загружает данные раздела. Открой сайт по ссылке на Render или запусти его локально (см. README).</div>`;
+  if(RM.err)return head+`<div class="note warn">Не удалось загрузить темы (${esc(RM.err)}). <button class="btn btn-sm" data-action="rmRetry">Повторить</button></div>`;
+  if(!RM.data)return head+`<div class="empty">Загружаю темы…</div>`;
+  const all=[...RM.idx.values()],sts=all.map(rmState),done=sts.filter(s=>s.isDone).length,inCourse=sts.filter(s=>!s.out).length;
+  return head+`<div class="stats"><div class="stat"><strong class="num">${done}<small>/${all.length}</small></strong><span>тем отмечено изученными</span></div><div class="stat"><strong class="num">${inCourse}</strong><span>тем разбираются в 44 неделях курса</span></div><div class="stat"><strong class="num">${all.length-inCourse}</strong><span>тем вне курса: на потом, по необходимости</span></div><div class="stat"><strong class="num">${RM.data.groups.length}</strong><span>разделов roadmap</span></div></div>
+  <div class="map-tools">
+    <label class="search"><span class="sr">Поиск по темам roadmap</span>${icon('search')}<input type="search" id="rmSearch" placeholder="Найти тему: декораторы, pytest, Flask…" value="${esc(RM.q)}" autocomplete="off"></label>
+    <select class="select" id="rmFilter" aria-label="Какие темы показать">${[['all','Все темы'],['todo','Ещё не изучено'],['done','Изучено'],['course','Входят в курс'],['out','Вне курса']].map(([v,t])=>`<option value="${v}" ${RM.flt===v?'selected':''}>${t}</option>`).join('')}</select>
+    <a class="btn" href="${RM_SITE}" target="_blank" rel="noopener noreferrer">Открыть roadmap.sh ${icon('out')}</a>
+  </div>
+  <div id="rmBody">${rmBody()}</div>
+  ${RM.full?`<div class="note gold">Описания и ссылки на материалы взяты из локального файла roadmap.sh. Они защищены авторским правом и разрешены только для личного использования: не выкладывай этот файл на публичный сайт.</div>`:`<div class="note">Названия, русские пояснения и связь с курсом написаны для этого сайта. Оригинальные описания и ссылки на материалы смотри на <a href="${RM_SITE}" target="_blank" rel="noopener noreferrer">roadmap.sh</a>: лицензия не разрешает выкладывать их на другие сайты.</div>`}`;
+}
+const rmMd=s=>md(s).replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,'<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+const rmLink=l=>{if(!/^https?:\/\//.test(l.url))return'';let host='';try{host=new URL(l.url).hostname.replace(/^www\./,'')}catch(e){}
+  return`<a class="rm-link" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer"><span class="chip sm">${esc(RM_KIND[l.kind]||l.kind)}</span><b>${esc(l.title)}</b><small>${esc(host)} ${icon('out')}</small></a>`};
+function rmOpen(id,keepScroll=false){
+  const it=RM.idx.get(id);if(!it)return;
+  RM.cur=id;
+  const g=it.group,s=rmState(it),full=RM.full?.[id],dlg=$('#roadmapDialog'),top=keepScroll?dlg.querySelector('.sheet-body')?.scrollTop||0:0;
+  const dayDone=(w,d)=>!!state.days[dkey(w,d-1)]?.completed;
+  const course=it.refs.map(([w,d])=>d
+    ?`<button class="btn btn-sm${dayDone(w,d)?' done':''}" type="button" data-rm-day="${w}:${d-1}">${icon(dayDone(w,d)?'check':'play')} Неделя ${w} · день ${d}: ${esc(W[w-1].days[d-1].title)}</button>`
+    :`<button class="btn btn-sm${completeCount(W[w-1])===5?' done':''}" type="button" data-rm-week="${w}">${icon(completeCount(W[w-1])===5?'check':'map')} Неделя ${w}: ${esc(W[w-1].title)}</button>`).join('');
+  dlg.innerHTML=`<div class="band" style="--wc:var(--w${g.n%9+1})"></div>
+  <div class="sheet-head"><div class="t"><span class="eyebrow">${icon('flag')} Roadmap Python · ${esc(g.title)}</span><h2 id="rmTitle">${esc(it.title)}</h2><div class="row small muted"><span>${esc(it.en)}</span>${s.isDone?`<span class="badge">${icon('check')} ${s.auto&&!s.manual?'засчитано по курсу':'изучено'}</span>`:s.part?`<span class="badge yellow">в процессе по курсу</span>`:''}</div></div>${closeBtn('roadmapDialog')}</div>
+  <div class="sheet-body">
+    <p class="lead" style="font-size:17px">${esc(it.about)}</p>
+    <div class="block"><h3>${icon('map')} В курсе</h3>${course?`<div class="rm-course">${course}</div><p class="small muted">Тема засчитывается автоматически, когда выполнены все перечисленные занятия. Занятие открывается по кнопке.</p>`:'<p class="small">Эта тема в 44 недели не входит. Изучай её по необходимости или после курса — отметить можно вручную.</p>'}</div>
+    ${full?`<div class="block"><h3>${icon('book')} Описание и материалы roadmap.sh</h3>${full.text.map(p=>`<p>${rmMd(p)}</p>`).join('')}${full.links.length?`<div class="rm-links">${full.links.map(rmLink).join('')}</div>`:''}</div>`
+      :`<div class="note">Оригинальное описание и ссылки на материалы roadmap.sh здесь не показаны: лицензия roadmap.sh разрешает только личное использование, поэтому на публичный сайт их не выкладывают. Они открываются на <a href="${RM_SITE}" target="_blank" rel="noopener noreferrer">roadmap.sh</a>. Чтобы подключить их на своём компьютере: <code>python tools/roadmap/build_roadmap.py --full</code> (см. README).</div>`}
+  </div>
+  <div class="sheet-foot"><label class="rm-check"><input type="checkbox" data-rm-check="${id}" ${s.isDone?'checked':''} ${s.auto?'disabled':''}> ${s.auto?'Засчитано по курсу':'Изучено'}</label><span class="spacer"></span><a class="btn" href="${RM_SITE}" target="_blank" rel="noopener noreferrer">Открыть roadmap.sh ${icon('out')}</a></div>`;
+  show('roadmapDialog');
+  if(keepScroll)dlg.querySelector('.sheet-body').scrollTop=top;
+}
+function rmToggle(id){
+  const it=RM.idx.get(id);if(!it||rmState(it).auto)return;
+  if(state.notes.roadmap[id])delete state.notes.roadmap[id];else state.notes.roadmap[id]=true;
+  const inDialog=$('#roadmapDialog').open;
+  persist();render();
+  if(inDialog){rmOpen(id,true);$(`[data-rm-check="${id}"]`)?.focus()}else $(`[data-rm-tick="${id}"]`)?.focus();
+}
+function rmClick(b){
+  const d=b.dataset;
+  if(d.rmTick!==undefined)rmToggle(d.rmTick);
+  else if(d.rmOpen!==undefined)rmOpen(d.rmOpen);
+  else if(d.rmDay!==undefined){const[n,i]=d.rmDay.split(':').map(Number);closeDlg('roadmapDialog');openDay(n,i)}
+  else if(d.rmWeek!==undefined){closeDlg('roadmapDialog');openWeek(Number(d.rmWeek))}
 }
 
 /* ---------- dialogs ---------- */
@@ -1782,7 +1933,7 @@ function setSync(kind,text){const el=$('#syncState');if(!el)return;el.className=
 const cj=x=>JSON.stringify(x,(k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.keys(v).sort().map(key=>[key,v[key]])):v);
 function h53(s){let a=0xdeadbeef,b=0x41c6ce57;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909);b=Math.imul(b^(b>>>16),2246822507)^Math.imul(a^(a>>>13),3266489909);return(4294967296*(2097151&b)+(a>>>0)).toString(36)}
 const sigOf=v=>v===undefined?'':h53(cj(v));
-const MERGE_ONE=['start','activeWeek','theme','pauses'],MERGE_MAPS=['days','reviews','quiz','tasks','scores','gates','passed'],MERGE_NOTES=['recall','steps','code','journal','seen'];
+const MERGE_ONE=['start','activeWeek','theme','pauses'],MERGE_MAPS=['days','reviews','quiz','tasks','scores','gates','passed'],WEEK_NOTES=['recall','steps','code','journal','seen'],MERGE_NOTES=[...WEEK_NOTES,'roadmap'];
 /* a signature keeps one short hash per record: enough to tell which side changed it since the last agreed version */
 function signature(s){const o={};for(const k of MERGE_ONE)o[k]=sigOf(s[k]);for(const k of MERGE_MAPS){o[k]={};for(const[key,v]of Object.entries(s[k]||{}))o[k][key]=sigOf(v)}for(const k of MERGE_NOTES){o['n.'+k]={};for(const[key,v]of Object.entries(s.notes?.[k]||{}))o['n.'+k][key]=sigOf(v)}return o}
 /* b: hash in the last agreed version; l, r: this device and the storage. Changed on one side → that side; on both → the later save */
@@ -1814,14 +1965,16 @@ function splitDocs(s){
   for(const p of PH){docs['p'+p.id]={};docs['t'+p.id]={}}
   for(let n=1;n<=44;n++){docs['w'+n]={days:{},reviews:{},quiz:{},tasks:{}};docs['n'+n]={recall:{},steps:{},code:{},journal:{},seen:{}}}
   for(const k of['days','reviews','quiz','tasks'])for(const[key,v]of Object.entries(s[k]||{}))docs['w'+weekOf(key)][k][key]=v;
-  for(const k of MERGE_NOTES)for(const[key,v]of Object.entries(s.notes?.[k]||{}))docs['n'+weekOf(key)][k][key]=v;
+  for(const k of WEEK_NOTES)for(const[key,v]of Object.entries(s.notes?.[k]||{}))docs['n'+weekOf(key)][k][key]=v;
+  /* roadmap ticks are not tied to a week: they go into the core document */
+  if(Object.keys(s.notes?.roadmap||{}).length)docs.core.roadmap=s.notes.roadmap;
   return docs}
 function joinDocs(docs){const c=docs.core;if(!c)return null;
-  const x={version:1,start:c.start,activeWeek:c.activeWeek,theme:c.theme,pauses:c.pauses||[],gates:c.gates||{},passed:c.passed||{},scores:c.scores||{},days:{},reviews:{},quiz:{},tasks:{},notes:{recall:{},steps:{},code:{},journal:{},seen:{}}};
+  const x={version:1,start:c.start,activeWeek:c.activeWeek,theme:c.theme,pauses:c.pauses||[],gates:c.gates||{},passed:c.passed||{},scores:c.scores||{},days:{},reviews:{},quiz:{},tasks:{},notes:{recall:{},steps:{},code:{},journal:{},seen:{},roadmap:{...(c.roadmap||{})}}};
   const put=(into,from)=>{for(const[key,v]of Object.entries(from||{}))if(v===null)delete into[key];else into[key]=v};
   const add=d=>{if(d)for(const k of['days','reviews','quiz','tasks'])put(x[k],d[k])};
   for(const p of PH){add(docs['p'+p.id]);add(docs['t'+p.id])}
-  for(let n=1;n<=44;n++){add(docs['w'+n]);const m=docs['n'+n];if(m)for(const k of MERGE_NOTES)put(x.notes[k],m[k])}
+  for(let n=1;n<=44;n++){add(docs['w'+n]);const m=docs['n'+n];if(m)for(const k of WEEK_NOTES)put(x.notes[k],m[k])}
   return x}
 const isMap=v=>v&&typeof v==='object'&&!Array.isArray(v);
 /* the fields and records that differ from the stored copy; null marks a removed record */
@@ -2013,6 +2166,7 @@ function closeDlg(id){const d=$('#'+id);if(d?.open)d.close()}
 document.addEventListener('click',e=>{
   if(e.target.closest('.toc-day'))tocToggle(false);
   const rb=e.target.closest('[data-restore]');if(rb){srvRestore(Number(rb.dataset.restore));return}
+  const rm=e.target.closest('[data-rm-tick],[data-rm-open],[data-rm-day],[data-rm-week]');if(rm){if(!rm.disabled)rmClick(rm);return}
   const lb=e.target.closest('[data-run],[data-check],[data-hint],[data-solution],[data-answer],[data-snip],[data-qcheck]');if(lb&&!lb.disabled){if(lb.dataset.qcheck!==undefined)checkQuestion(Number(lb.dataset.qcheck));else if(lb.dataset.solution)showSolution(lb.dataset.solution);else if(lb.dataset.run)runTask(lb.dataset.run);else if(lb.dataset.check)checkTask(lb.dataset.check);else if(lb.dataset.answer)checkAnswer(lb.dataset.answer);else if(lb.dataset.snip)runSnippet(lb.dataset.snip);else{const[id,lv]=lb.dataset.hint.split(':');showHint(id,Number(lv))}return}
   const b=e.target.closest('[data-close],[data-nav],[data-step],[data-session],[data-copy],[data-confirm],[data-view],[data-day],[data-week],[data-score],[data-gate],[data-current],[data-review],[data-world],[data-mode],[data-remove-pause],[data-pass],[data-theme-set],[data-action]');
   if(!b||b.disabled)return;const ds=b.dataset;
@@ -2044,6 +2198,7 @@ document.addEventListener('click',e=>{
   if(a==='install'){installApp();return}
   if(a==='fillEvidence'){fillEvidence();return}
   if(a==='srvSync'){srvPull();return}
+  if(a==='rmRetry'){RM.err='';render();return}
   if(a==='stepik'){openStepik();return}
   if(a==='srvHistory'){srvHistory();return}
   if(a==='installLater'){ui.installDismissed=true;saveUI();render();return}
@@ -2058,6 +2213,7 @@ document.addEventListener('click',e=>{
 document.addEventListener('keydown',editorKey);
 document.addEventListener('input',e=>{
   const t=e.target;
+  if(t.id==='rmSearch'){RM.q=t.value;const body=$('#rmBody');if(body)body.innerHTML=rmBody();return}
   if(t.matches('textarea.editor,textarea.answer')){editorInput(t);return}
   if(t.dataset.recall){recallInput(t);return}
   if(t.id==='search'){search=t.value;const body=$('#mapBody');if(body){body.innerHTML=`<div class="stack">${listMode()?weeksList():mapBody()}</div>`;$$('.seg [data-mode]').forEach(x=>x.setAttribute('aria-pressed',String((x.dataset.mode==='list')===listMode())));if(!listMode())requestAnimationFrame(drawTrails)}return}
@@ -2068,6 +2224,8 @@ document.addEventListener('change',e=>{
   const t=e.target;
   if(t.id==='phaseFilter'){phaseFilter=t.value;if(!listMode()&&phaseFilter!=='all'){const id=phaseFilter;phaseFilter='all';document.getElementById('world-'+id)?.scrollIntoView({behavior:REDUCED.matches?'auto':'smooth',block:'start'});t.value='all'}else render();return}
   if(t.id==='statusFilter'){statusFilter=t.value;render();return}
+  if(t.id==='rmFilter'){RM.flt=t.value;const body=$('#rmBody');if(body)body.innerHTML=rmBody();return}
+  if(t.dataset.rmCheck){rmToggle(t.dataset.rmCheck);return}
   if(t.dataset.pstep){projectStep(t);return}
   if(t.dataset.gateCheck){const[p,i]=t.dataset.gateCheck.split(':');act(()=>{state.gates[p]??={};state.gates[p][i]=t.checked;if(!t.checked)state.passed[p]=false;persist()});const top=$('#gateDialog .sheet-body')?.scrollTop||0;openGate(Number(p));const body=$('#gateDialog .sheet-body');if(body)body.scrollTop=top;document.getElementById(`gate-${p}-${i}`)?.focus();return}
   if(t.closest('#dayForm')){const f=t.closest('#dayForm'),data=Object.fromEntries(new FormData(f));data.completed=f.elements.completed.checked;state.notes.journal[f.dataset.id]=data;persistSoon()}
@@ -2112,7 +2270,7 @@ document.addEventListener('submit',e=>{
   }
 });
 $('#importFile').addEventListener('change',async e=>{const file=e.target.files[0];if(!file)return;try{if(file.size>5*1024*1024){toast('Импорт не выполнен: Файл слишком большой. Лимит — 5 МБ.');return}await importData(await file.text())}finally{e.target.value=''}});
-for(const id of['weekDialog','gateDialog','celebrateDialog'])$('#'+id).addEventListener('click',e=>{if(e.target!==e.currentTarget)return;const r=e.currentTarget.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.currentTarget.close()});
+for(const id of['weekDialog','roadmapDialog','gateDialog','celebrateDialog'])$('#'+id).addEventListener('click',e=>{if(e.target!==e.currentTarget)return;const r=e.currentTarget.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.currentTarget.close()});
 /* step squares: arrow keys move between steps; Enter sends a written answer; Escape closes the contents on phones */
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape'&&document.body.classList.contains('toc-open')){tocToggle(false);$('#lessonPage .toc-btn')?.focus();return}
