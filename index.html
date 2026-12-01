@@ -745,6 +745,60 @@ details.more>div{padding:0 14px 14px;display:grid;gap:12px}
 .rm-course .btn.done{border-color:var(--ok);background:var(--ok-soft)}
 .rm-check{display:inline-flex;align-items:center;gap:10px;font-weight:650;font-size:15px;cursor:pointer}
 .rm-check input{width:20px;height:20px;accent-color:var(--blue)}
+/* roadmap tree: an own layout in the spirit of roadmap.sh — a spine of sections, subtopics branching left and right.
+   Wide screens: three columns (left subtopics · section · right subtopics), lines drawn in an SVG under the boxes.
+   Phones and narrow tablets (up to 899px): one column, the subtopics of a section in a dashed box under it. */
+.rtv{--rt-topic-bg:#FFE34D;--rt-topic-fg:#111;--rt-sub-bg:#FFF4C2;--rt-sub-fg:#1A1A1A;--rt-sub-b:#1A1A1A;--rt-b:#1A1A1A;--rt-line:#2B78E4;--rt-done-bg:#CDEFD9;--rt-done-fg:#0B3A21;--rt-done-b:#17905F;--rt-sec:color-mix(in srgb,#2B78E4 5%,var(--surface))}
+:root[data-theme="dark"] .rtv{--rt-topic-bg:#F2D13B;--rt-topic-fg:#111;--rt-sub-bg:#36301A;--rt-sub-fg:#F4EAC4;--rt-sub-b:#8C7A2E;--rt-b:#000;--rt-line:#5FA0EA;--rt-done-bg:#12392A;--rt-done-fg:#C4F1D8;--rt-done-b:#3CC68B;--rt-sec:color-mix(in srgb,#5FA0EA 7%,var(--surface))}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .rtv{--rt-topic-bg:#F2D13B;--rt-topic-fg:#111;--rt-sub-bg:#36301A;--rt-sub-fg:#F4EAC4;--rt-sub-b:#8C7A2E;--rt-b:#000;--rt-line:#5FA0EA;--rt-done-bg:#12392A;--rt-done-fg:#C4F1D8;--rt-done-b:#3CC68B;--rt-sec:color-mix(in srgb,#5FA0EA 7%,var(--surface))}}
+.rt{--rt-wide:1;position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:26px;padding:6px 0 28px}
+.rt-lines{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
+.rt-lines path{fill:none;stroke:var(--rt-line);stroke-linecap:round}
+.rt-lines .sp{stroke-width:3}
+.rt-lines .br{stroke-width:2.6;stroke-dasharray:.1 7}
+.rt-title{justify-self:center;display:grid;justify-items:center;gap:6px;position:relative;z-index:1;padding:0 18px 6px}
+.rt-title b{font:800 clamp(30px,4.4vw,44px)/1 var(--font-display);letter-spacing:-.02em}
+.rt-title small{font:600 11.5px/1.3 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.rt-row{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-template-areas:"l t r";column-gap:56px;align-items:center}
+.rt-row.solo .rt-topic{transform:translateX(var(--zx,0px))}
+.rt-kids{display:contents}
+.rt-side{display:flex;flex-direction:column;gap:8px;min-width:0;position:relative;z-index:1}
+.rt-side.l{grid-area:l;justify-self:end;align-items:flex-end}
+.rt-side.r{grid-area:r;justify-self:start;align-items:flex-start}
+.rt-side.many{display:grid;justify-self:stretch;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:12px;border:2px dashed var(--rt-line);border-radius:12px;background:var(--rt-sec)}
+.rt-side.many .rt-node{width:100%}
+.rt-node{display:inline-flex;align-items:center;gap:7px;max-width:100%;padding:5px 10px 5px 6px;border:2px solid var(--rt-sub-b);border-radius:7px;background:var(--rt-sub-bg);--rt-fg:var(--rt-sub-fg);color:var(--rt-fg);position:relative;z-index:1;transition:transform .15s,box-shadow .15s,opacity .2s}
+.rt-node:hover{transform:translateY(-1px);box-shadow:0 3px 0 color-mix(in srgb,var(--rt-b) 22%,transparent)}
+.rt-row.solo .rt-topic:hover{transform:translateX(var(--zx,0px)) translateY(-1px)}
+.rt-node .nm{min-width:0;border:0;background:none;padding:2px 0;color:inherit;font:550 13.5px/1.3 var(--font-body);text-align:left}
+.rt-topic{grid-area:t;justify-self:center;min-width:180px;max-width:340px;justify-content:center;padding:8px 14px 8px 8px;border-color:var(--rt-b);background:var(--rt-topic-bg);--rt-fg:var(--rt-topic-fg)}
+.rt-topic .nm{font:700 15px/1.3 var(--font-body)}
+.rt-node .ct{font:700 11px/1 var(--font-mono);opacity:.7;white-space:nowrap}
+.rt-node .rm-tick{--wc:var(--rt-done-b);width:20px;height:20px;border-width:2px;border-color:color-mix(in srgb,var(--rt-fg) 55%,transparent);background:transparent}
+.rt-node .rm-tick .i{width:12px;height:12px}
+.rt-node .rm-tick[aria-pressed="true"]{background:var(--rt-done-b);border-color:var(--rt-done-b);color:#fff}
+.rt-node.done{background:var(--rt-done-bg);--rt-fg:var(--rt-done-fg);border-color:var(--rt-done-b)}
+.rt-node.auto{border-style:dashed}
+.rt-node.out:not(.done){border-style:dashed}
+.rt-node.out:not(.done) .nm{opacity:.75}
+.rt-node.part{box-shadow:0 0 0 3px color-mix(in srgb,var(--gold-deep) 40%,transparent)}
+.rt-node.dim{opacity:.28}
+.rt-node.hit{outline:3px solid var(--blue);outline-offset:2px}
+.rm-legend i.rt-lg{width:18px;height:13px;border-radius:3px;border:2px solid var(--rt-sub-b);background:var(--rt-sub-bg)}
+.rm-legend i.rt-lg.t{background:var(--rt-topic-bg);border-color:var(--rt-b)}
+.rm-legend i.rt-lg.d{background:var(--rt-done-bg);border-color:var(--rt-done-b)}
+.rm-legend i.rt-lg.a,.rm-legend i.rt-lg.o{border-style:dashed}
+@media (max-width:1099px){.rt-side.many{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:899px){
+  .rt{--rt-wide:0;gap:22px}
+  .rt-row{grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "k";row-gap:12px}
+  .rt-row.solo{margin-block:0}
+  .rt-row.solo .rt-topic,.rt-row.solo .rt-topic:hover{transform:none}
+  .rt-kids{grid-area:k;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:12px;border:2px dashed var(--rt-line);border-radius:12px;background:var(--rt-sec);position:relative;z-index:1}
+  .rt-side,.rt-side.many{display:contents}
+  .rt-side.many .rt-node{width:auto}
+  .rt-topic{max-width:100%}
+}
 
 /* log */
 .heat-wrap{overflow-x:auto;padding-bottom:6px}
@@ -1293,6 +1347,7 @@ function render(enter=false){
   if(loadWarning)html=`<div class="note warn">${esc(loadWarning)}</div>`+html;
   const v=$('#view');v.innerHTML=`<div class="view" style="${enter?'':'animation:none'}">${html}</div>`;
   if(view==='map')requestAnimationFrame(drawTrails);
+  if(view==='roadmap')requestAnimationFrame(rmDraw);
 }
 function go(v,{anchor=null,top=true}={}){
   v=LEGACY[v]||v;if(!VIEW_FN[v])v='today';
@@ -1432,7 +1487,7 @@ function drawTrails(){
     const reach=Number(wrap.dataset.reach);svg.querySelector('.prog').setAttribute('d',reach>0?curve(pts.slice(0,reach+1)):'');
   }
 }
-let trailRaf=0;const redraw=()=>{cancelAnimationFrame(trailRaf);trailRaf=requestAnimationFrame(()=>{if(view==='map')drawTrails()})};
+let trailRaf=0;const redraw=()=>{cancelAnimationFrame(trailRaf);trailRaf=requestAnimationFrame(()=>{if(view==='map')drawTrails();else if(view==='roadmap')rmDraw()})};
 window.addEventListener('resize',redraw);
 if('ResizeObserver'in window)new ResizeObserver(redraw).observe(document.querySelector('#view'));
 document.fonts?.ready?.then(redraw);
@@ -1558,11 +1613,60 @@ function rmCard(g){
     <small class="muted">${weeks?`В курсе: ${weeks.includes(',')||weeks.includes('–')?'недели':'неделя'} ${weeks} · ${s0.done}/${s0.days.length} занятий`:'Вне курса'}</small>
   </article>`;
 }
+/* tree view: the same topics drawn as a roadmap — sections on a spine, subtopics branching to both sides.
+   The layout is our own (CSS grid); only the hierarchy comes from the data, not the picture of roadmap.sh. */
+const rmFiltering=()=>!!RM.q.trim()||RM.flt!=='all';
+function rmNode(it,cls){
+  const s=rmState(it),f=rmFiltering(),topic=cls==='rt-topic';
+  let ct='';if(topic&&it.items?.length){const n=it.all.filter(x=>rmState(x).isDone).length;ct=`<span class="ct" aria-label="Изучено ${n} из ${it.all.length}">${n}/${it.all.length}</span>`}
+  return`<div class="rt-node ${cls}${s.isDone?' done':s.part?' part':''}${s.auto&&!s.manual?' auto':''}${s.out&&!s.isDone?' out':''}${f?(rmMatch(it)?' hit':' dim'):''}" id="rt-${it.id}">${rmTick(it,s)}<button class="nm" type="button" data-rm-open="${it.id}">${esc(it.title)}</button>${ct}</div>`;
+}
+function rmTree(){
+  let solo=0;
+  const rows=RM.data.groups.map(g=>{
+    const kids=g.items,n=kids.length,nl=g.n%2?Math.floor(n/2):Math.ceil(n/2);
+    const side=(arr,c)=>arr.length?`<div class="rt-side ${c}${arr.length>5?' many':''}">${arr.map(k=>rmNode(k,'rt-sub')).join('')}</div>`:'';
+    /* sections without subtopics zigzag a little, so a run of them does not read as one long column */
+    const zx=n?'':` style="--zx:${solo++%2?80:-80}px"`;
+    return`<div class="rt-row${n?'':' solo'}"${zx}>${rmNode(g,'rt-topic')}${n?`<div class="rt-kids">${side(kids.slice(0,nl),'l')}${side(kids.slice(nl),'r')}</div>`:''}</div>`;
+  }).join('');
+  return`<div class="rt" id="rtTree" aria-label="Дерево тем roadmap Python"><svg class="rt-lines" aria-hidden="true"><path class="sp"/><path class="br"/></svg><div class="rt-title"><b>Python</b><small>roadmap.sh · ${RM.idx.size} тем · ${RM.data.groups.length} разделов</small></div>${rows}</div>`;
+}
+/* lines are measured from the boxes after layout: the spine through the sections, dotted branches to the subtopics
+   (one branch to the dashed box when a side holds many). On phones only the spine: subtopics sit in a box under their section. */
+function rmDraw(){
+  const wrap=$('#rtTree');if(!wrap)return;
+  const svg=wrap.querySelector('.rt-lines'),box=wrap.getBoundingClientRect();if(!box.width)return;
+  const R=el=>{const r=el.getBoundingClientRect();return{l:r.left-box.left,r:r.right-box.left,t:r.top-box.top,b:r.bottom-box.top,cx:r.left-box.left+r.width/2,cy:r.top-box.top+r.height/2}};
+  const wide=getComputedStyle(wrap).getPropertyValue('--rt-wide').trim()==='1',f=v=>v.toFixed(1),spine=[];
+  let br='';
+  const title=R(wrap.querySelector('.rt-title'));spine.push([title.cx,title.b]);
+  for(const row of wrap.querySelectorAll('.rt-row')){
+    const t=R(row.querySelector('.rt-topic'));spine.push([t.cx,t.cy]);
+    if(!wide)continue;
+    for(const side of row.querySelectorAll('.rt-side')){
+      const left=side.classList.contains('l'),x1=left?t.l:t.r;
+      for(const el of side.classList.contains('many')?[side]:side.querySelectorAll('.rt-node')){
+        const c=R(el),x2=left?c.r:c.l,mx=(x1+x2)/2;
+        br+=`M${f(x1)} ${f(t.cy)}C${f(mx)} ${f(t.cy)} ${f(mx)} ${f(c.cy)} ${f(x2)} ${f(c.cy)}`;
+      }
+    }
+  }
+  svg.setAttribute('width',f(box.width));svg.setAttribute('height',f(box.height));svg.setAttribute('viewBox',`0 0 ${f(box.width)} ${f(box.height)}`);
+  svg.querySelector('.sp').setAttribute('d',curve(spine));svg.querySelector('.br').setAttribute('d',br);
+}
 function rmBody(){
+  if(ui.rmMode!=='cards'){
+    const hits=rmFiltering()?[...RM.idx.values()].filter(rmMatch).length:-1;
+    return`<div class="stack rtv"><div class="rm-legend"><span><i class="rt-lg t"></i>раздел</span><span><i class="rt-lg"></i>подтема</span><span><i class="rt-lg d"></i>изучено</span><span><i class="rt-lg d a"></i>засчитано по курсу</span><span><i class="rt-lg o"></i>вне курса</span></div>
+      ${hits>=0?`<p class="small muted">${hits?`Найдено тем: ${hits} — они выделены рамкой, остальные приглушены.`:'Ничего не найдено. Измени запрос или фильтр.'}</p>`:''}${rmTree()}</div>`;
+  }
   const cards=RM.data.groups.filter(g=>g.all.some(rmMatch));
   return`<div class="stack"><div class="rm-legend"><span><i class="d"></i>изучено</span><span><i class="a"></i>засчитано по курсу</span><span><i class="o"></i>вне курса</span></div>
     ${cards.length?`<div class="rm-groups">${cards.map(rmCard).join('')}</div>`:'<div class="empty">Ничего не найдено. Измени запрос или фильтр.</div>'}</div>`;
 }
+/* lines are drawn at once, not on the next frame: while typing in the search the tree never shows without them */
+function rmRefresh(){const body=$('#rmBody');if(!body)return;body.innerHTML=rmBody();rmDraw()}
 function viewRoadmap(){
   rmLoad();
   const head=`<header class="view-head"><span class="eyebrow">${icon('flag')} roadmap.sh · Python Developer</span><h1>Roadmap Python</h1>
@@ -1575,6 +1679,7 @@ function viewRoadmap(){
   <div class="map-tools">
     <label class="search"><span class="sr">Поиск по темам roadmap</span>${icon('search')}<input type="search" id="rmSearch" placeholder="Найти тему: декораторы, pytest, Flask…" value="${esc(RM.q)}" autocomplete="off"></label>
     <select class="select" id="rmFilter" aria-label="Какие темы показать">${[['all','Все темы'],['todo','Ещё не изучено'],['done','Изучено'],['course','Входят в курс'],['out','Вне курса']].map(([v,t])=>`<option value="${v}" ${RM.flt===v?'selected':''}>${t}</option>`).join('')}</select>
+    <div class="seg" role="group" aria-label="Вид roadmap"><button type="button" data-rm-mode="tree" aria-pressed="${ui.rmMode!=='cards'}">${icon('map')} Дерево</button><button type="button" data-rm-mode="cards" aria-pressed="${ui.rmMode==='cards'}">${icon('list')} Карточки</button></div>
     <a class="btn" href="${RM_SITE}" target="_blank" rel="noopener noreferrer">Открыть roadmap.sh ${icon('out')}</a>
   </div>
   <div id="rmBody">${rmBody()}</div>
@@ -1616,6 +1721,7 @@ function rmClick(b){
   else if(d.rmOpen!==undefined)rmOpen(d.rmOpen);
   else if(d.rmDay!==undefined){const[n,i]=d.rmDay.split(':').map(Number);closeDlg('roadmapDialog');openDay(n,i)}
   else if(d.rmWeek!==undefined){closeDlg('roadmapDialog');openWeek(Number(d.rmWeek))}
+  else if(d.rmMode!==undefined){ui.rmMode=d.rmMode==='cards'?'cards':'tree';saveUI();$$('[data-rm-mode]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.rmMode===ui.rmMode)));rmRefresh()}
 }
 
 /* ---------- dialogs ---------- */
@@ -2166,7 +2272,7 @@ function closeDlg(id){const d=$('#'+id);if(d?.open)d.close()}
 document.addEventListener('click',e=>{
   if(e.target.closest('.toc-day'))tocToggle(false);
   const rb=e.target.closest('[data-restore]');if(rb){srvRestore(Number(rb.dataset.restore));return}
-  const rm=e.target.closest('[data-rm-tick],[data-rm-open],[data-rm-day],[data-rm-week]');if(rm){if(!rm.disabled)rmClick(rm);return}
+  const rm=e.target.closest('[data-rm-tick],[data-rm-open],[data-rm-day],[data-rm-week],[data-rm-mode]');if(rm){if(!rm.disabled)rmClick(rm);return}
   const lb=e.target.closest('[data-run],[data-check],[data-hint],[data-solution],[data-answer],[data-snip],[data-qcheck]');if(lb&&!lb.disabled){if(lb.dataset.qcheck!==undefined)checkQuestion(Number(lb.dataset.qcheck));else if(lb.dataset.solution)showSolution(lb.dataset.solution);else if(lb.dataset.run)runTask(lb.dataset.run);else if(lb.dataset.check)checkTask(lb.dataset.check);else if(lb.dataset.answer)checkAnswer(lb.dataset.answer);else if(lb.dataset.snip)runSnippet(lb.dataset.snip);else{const[id,lv]=lb.dataset.hint.split(':');showHint(id,Number(lv))}return}
   const b=e.target.closest('[data-close],[data-nav],[data-step],[data-session],[data-copy],[data-confirm],[data-view],[data-day],[data-week],[data-score],[data-gate],[data-current],[data-review],[data-world],[data-mode],[data-remove-pause],[data-pass],[data-theme-set],[data-action]');
   if(!b||b.disabled)return;const ds=b.dataset;
@@ -2213,7 +2319,7 @@ document.addEventListener('click',e=>{
 document.addEventListener('keydown',editorKey);
 document.addEventListener('input',e=>{
   const t=e.target;
-  if(t.id==='rmSearch'){RM.q=t.value;const body=$('#rmBody');if(body)body.innerHTML=rmBody();return}
+  if(t.id==='rmSearch'){RM.q=t.value;rmRefresh();return}
   if(t.matches('textarea.editor,textarea.answer')){editorInput(t);return}
   if(t.dataset.recall){recallInput(t);return}
   if(t.id==='search'){search=t.value;const body=$('#mapBody');if(body){body.innerHTML=`<div class="stack">${listMode()?weeksList():mapBody()}</div>`;$$('.seg [data-mode]').forEach(x=>x.setAttribute('aria-pressed',String((x.dataset.mode==='list')===listMode())));if(!listMode())requestAnimationFrame(drawTrails)}return}
@@ -2224,7 +2330,7 @@ document.addEventListener('change',e=>{
   const t=e.target;
   if(t.id==='phaseFilter'){phaseFilter=t.value;if(!listMode()&&phaseFilter!=='all'){const id=phaseFilter;phaseFilter='all';document.getElementById('world-'+id)?.scrollIntoView({behavior:REDUCED.matches?'auto':'smooth',block:'start'});t.value='all'}else render();return}
   if(t.id==='statusFilter'){statusFilter=t.value;render();return}
-  if(t.id==='rmFilter'){RM.flt=t.value;const body=$('#rmBody');if(body)body.innerHTML=rmBody();return}
+  if(t.id==='rmFilter'){RM.flt=t.value;rmRefresh();return}
   if(t.dataset.rmCheck){rmToggle(t.dataset.rmCheck);return}
   if(t.dataset.pstep){projectStep(t);return}
   if(t.dataset.gateCheck){const[p,i]=t.dataset.gateCheck.split(':');act(()=>{state.gates[p]??={};state.gates[p][i]=t.checked;if(!t.checked)state.passed[p]=false;persist()});const top=$('#gateDialog .sheet-body')?.scrollTop||0;openGate(Number(p));const body=$('#gateDialog .sheet-body');if(body)body.scrollTop=top;document.getElementById(`gate-${p}-${i}`)?.focus();return}
