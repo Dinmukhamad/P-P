@@ -451,7 +451,9 @@ dialog::backdrop{background:var(--scrim);backdrop-filter:blur(3px);-webkit-backd
 .sheet-head{display:flex;gap:14px;align-items:flex-start;padding:20px 22px 16px;border-bottom:1px solid var(--line);background:var(--surface);flex:none}
 .sheet-head .t{flex:1;min-width:0;display:grid;gap:6px}
 .sheet-head h2{font-size:clamp(19px,2.6vw,25px)}
-.sheet-body{padding:20px 22px 26px;overflow-y:auto;overscroll-behavior:contain;display:grid;gap:20px;flex:1;min-height:0;align-content:start}
+/* flex-basis auto, not 0: the dialog has only a max-height, and Safari sizes a column flexbox with a 0 basis to nothing,
+   which collapsed the body to one line. With auto the body takes its content height and shrinks to scroll past max-height. */
+.sheet-body{padding:20px 22px 26px;overflow-y:auto;overscroll-behavior:contain;display:grid;gap:20px;flex:1 1 auto;min-height:0;align-content:start}
 .sheet-foot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:14px 22px calc(14px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:var(--surface-2);flex:none}
 .sheet .band{height:8px;background:var(--wc,var(--blue));flex:none}
 .block{display:grid;gap:10px}
@@ -1570,9 +1572,10 @@ function viewLibrary(){
 }
 
 /* ---------- view: roadmap (Python topics from roadmap.sh, tied to the weeks of the course) ---------- */
-/* roadmap/python.json is public: titles, own short summaries and the weeks of the course. The texts and links of roadmap.sh itself
-   are in roadmap/python.full.json, which exists only on the owner's computer: the licence of roadmap.sh forbids publishing them. */
-const RM={data:null,idx:new Map(),full:null,err:'',busy:false,q:'',flt:'all',cur:null};
+/* roadmap/python.json: titles, own short summaries and the weeks of the course. roadmap/python.full.json: the descriptions and
+   links of roadmap.sh for the topic window. The licence of roadmap.sh allows personal use only: the site is personal and its
+   address is not shared (see README «Roadmap Python»). */
+const RM={data:null,idx:new Map(),full:null,fullBusy:false,err:'',busy:false,q:'',flt:'all',cur:null};
 const RM_SITE='https://roadmap.sh/python';
 const RM_KIND={official:'Документация',article:'Статья',video:'Видео',opensource:'Open source',roadmap:'roadmap.sh'};
 function rmLoad(){
@@ -1584,8 +1587,19 @@ function rmLoad(){
     d.groups.forEach((g,k)=>{g.n=k;g.all=[g,...g.items];for(const it of g.all){it.group=g;it.hay=(it.title+' '+it.en+' '+it.id+' '+it.about).toLowerCase();idx.set(it.id,it)}});
     RM.data=d;RM.idx=idx;
   }).catch(e=>{RM.err=e.message||'error'}).finally(()=>{RM.busy=false;if(view==='roadmap')render()});
-  /* the optional local file with the original descriptions: a 404 on the public site is the normal case */
-  fetch('roadmap/python.full.json').then(r=>r.ok?r.json():null).then(f=>{if(f&&f.items){RM.full=f.items;if(view==='roadmap'&&RM.data)render()}}).catch(()=>{});
+  rmLoadFull();
+}
+/* descriptions and links load separately: the tree does not wait for them, and a failed load (no network) is tried again
+   when a topic window is opened */
+function rmLoadFull(){
+  if(RM.full||RM.fullBusy||location.protocol==='file:')return;
+  RM.fullBusy=true;
+  fetch('roadmap/python.full.json').then(r=>r.ok?r.json():null).then(f=>{if(f&&f.items)RM.full=f.items}).catch(()=>{}).finally(()=>{
+    RM.fullBusy=false;
+    if(RM.full&&view==='roadmap'&&RM.data)render();
+    /* the open topic window shows the materials, or says they did not load; it does not start another attempt itself */
+    if($('#roadmapDialog').open&&RM.cur)rmOpen(RM.cur,true,false);
+  });
 }
 /* days of the course a topic is taught on, as week*10+day; a whole week is five days */
 function rmDays(it){const s=new Set();for(const[w,d]of it.refs){if(d)s.add(w*10+d);else for(let k=1;k<=5;k++)s.add(w*10+k)}return[...s]}
@@ -1683,14 +1697,14 @@ function viewRoadmap(){
     <a class="btn" href="${RM_SITE}" target="_blank" rel="noopener noreferrer">Открыть roadmap.sh ${icon('out')}</a>
   </div>
   <div id="rmBody">${rmBody()}</div>
-  ${RM.full?`<div class="note gold">Описания и ссылки на материалы взяты из локального файла roadmap.sh. Они защищены авторским правом и разрешены только для личного использования: не выкладывай этот файл на публичный сайт.</div>`:`<div class="note">Названия, русские пояснения и связь с курсом написаны для этого сайта. Оригинальные описания и ссылки на материалы смотри на <a href="${RM_SITE}" target="_blank" rel="noopener noreferrer">roadmap.sh</a>: лицензия не разрешает выкладывать их на другие сайты.</div>`}`;
+  <div class="note">Описания и ссылки на материалы — с <a href="${RM_SITE}" target="_blank" rel="noopener noreferrer">roadmap.sh</a> (© Kamran Ahmed), их лицензия разрешает только личное использование: сайт личный, ссылкой на него не делись. Русские пояснения и связь с курсом написаны для этого сайта.</div>`;
 }
 const rmMd=s=>md(s).replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,'<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
 const rmLink=l=>{if(!/^https?:\/\//.test(l.url))return'';let host='';try{host=new URL(l.url).hostname.replace(/^www\./,'')}catch(e){}
   return`<a class="rm-link" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer"><span class="chip sm">${esc(RM_KIND[l.kind]||l.kind)}</span><b>${esc(l.title)}</b><small>${esc(host)} ${icon('out')}</small></a>`};
-function rmOpen(id,keepScroll=false){
+function rmOpen(id,keepScroll=false,load=true){
   const it=RM.idx.get(id);if(!it)return;
-  RM.cur=id;
+  RM.cur=id;if(load)rmLoadFull();
   const g=it.group,s=rmState(it),full=RM.full?.[id],dlg=$('#roadmapDialog'),top=keepScroll?dlg.querySelector('.sheet-body')?.scrollTop||0:0;
   const dayDone=(w,d)=>!!state.days[dkey(w,d-1)]?.completed;
   const course=it.refs.map(([w,d])=>d
@@ -1702,7 +1716,7 @@ function rmOpen(id,keepScroll=false){
     <p class="lead" style="font-size:17px">${esc(it.about)}</p>
     <div class="block"><h3>${icon('map')} В курсе</h3>${course?`<div class="rm-course">${course}</div><p class="small muted">Тема засчитывается автоматически, когда выполнены все перечисленные занятия. Занятие открывается по кнопке.</p>`:'<p class="small">Эта тема в 44 недели не входит. Изучай её по необходимости или после курса — отметить можно вручную.</p>'}</div>
     ${full?`<div class="block"><h3>${icon('book')} Описание и материалы roadmap.sh</h3>${full.text.map(p=>`<p>${rmMd(p)}</p>`).join('')}${full.links.length?`<div class="rm-links">${full.links.map(rmLink).join('')}</div>`:''}</div>`
-      :`<div class="note">Оригинальное описание и ссылки на материалы roadmap.sh здесь не показаны: лицензия roadmap.sh разрешает только личное использование, поэтому на публичный сайт их не выкладывают. Они открываются на <a href="${RM_SITE}" target="_blank" rel="noopener noreferrer">roadmap.sh</a>. Чтобы подключить их на своём компьютере: <code>python tools/roadmap/build_roadmap.py --full</code> (см. README).</div>`}
+      :`<div class="note">Описание и ссылки на материалы roadmap.sh ${RM.fullBusy?'загружаются…':'не загрузились: проверь интернет и открой тему ещё раз'}. Их можно посмотреть и на <a href="${RM_SITE}" target="_blank" rel="noopener noreferrer">roadmap.sh</a>.</div>`}
   </div>
   <div class="sheet-foot"><label class="rm-check"><input type="checkbox" data-rm-check="${id}" ${s.isDone?'checked':''} ${s.auto?'disabled':''}> ${s.auto?'Засчитано по курсу':'Изучено'}</label><span class="spacer"></span><a class="btn" href="${RM_SITE}" target="_blank" rel="noopener noreferrer">Открыть roadmap.sh ${icon('out')}</a></div>`;
   show('roadmapDialog');

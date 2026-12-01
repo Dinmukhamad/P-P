@@ -4,9 +4,9 @@
 Проверяет, что
   * public/roadmap/python.json собран из python_roadmap_ru.py (после правки данных запусти build_roadmap.py);
   * темы не повторяются, привязки к неделям курса существуют, у каждой темы есть русское название и пояснение;
-  * полный файл roadmap.sh (если он есть) покрывает ровно те же темы и ссылки в нём только http(s);
-  * полный файл не отслеживается git и игнорируется, то есть не попадёт на Render;
-  * service worker кэширует public/roadmap/python.json.
+  * файл с текстами и ссылками roadmap.sh есть, покрывает ровно те же темы, ссылки в нём только http(s),
+    и он не в .gitignore — иначе на Render окно темы останется без материалов;
+  * service worker кэширует оба файла для работы без интернета.
 """
 import json
 import re
@@ -75,28 +75,30 @@ def main():
         if built != b.build_public():
             problems.append("python.json устарел: запусти python tools/roadmap/build_roadmap.py")
 
-    # 3. полный файл (необязательный, только локально)
+    # 3. тексты и ссылки roadmap.sh: окно темы показывает их на сайте, поэтому файл обязателен и должен попасть в git
     rel = FULL.relative_to(ROOT).as_posix()
-    if FULL.exists():
+    if not FULL.exists():
+        problems.append(f"нет {rel}: запусти python tools/roadmap/build_roadmap.py --full")
+    else:
         full = json.loads(FULL.read_text(encoding="utf-8"))["items"]
         if set(full) != set(NODES):
             problems.append("python.full.json не совпадает с темами в NODES: запусти build_roadmap.py --full")
         for slug, v in full.items():
             if not v.get("text"):
                 problems.append(f"{slug}: в полном файле нет описания")
+            if not v.get("links"):
+                problems.append(f"{slug}: в полном файле нет ссылок на материалы")
             for link in v.get("links", []):
                 if not re.match(r"^https?://", link["url"]):
                     problems.append(f"{slug}: недопустимая ссылка {link['url']!r}")
-        tracked = subprocess.run(["git", "ls-files", "--error-unmatch", rel], cwd=ROOT, capture_output=True).returncode == 0
-        ignored = subprocess.run(["git", "check-ignore", "-q", rel], cwd=ROOT).returncode == 0
-        if tracked:
-            problems.append(f"{rel} лежит в git: это тексты roadmap.sh, их нельзя публиковать (git rm --cached {rel})")
-        if not ignored:
-            problems.append(f"{rel} не в .gitignore: он может случайно попасть на Render")
+        if subprocess.run(["git", "check-ignore", "-q", rel], cwd=ROOT).returncode == 0:
+            problems.append(f"{rel} в .gitignore: на Render он не попадёт, и окно темы останется без материалов")
 
-    # 4. офлайн
-    if "roadmap/python.json" not in (ROOT / "public" / "sw.js").read_text(encoding="utf-8"):
-        problems.append("public/sw.js не кэширует roadmap/python.json")
+    # 4. офлайн: оба файла в кэше приложения
+    sw = (ROOT / "public" / "sw.js").read_text(encoding="utf-8")
+    for name in ("roadmap/python.json", "roadmap/python.full.json"):
+        if f"'{name}'" not in sw:
+            problems.append(f"public/sw.js не кэширует {name}")
 
     count = sum(1 + len(kids) for _, kids in GROUPS)
     in_course = sum(1 for v in NODES.values() if v[3].strip())
@@ -106,7 +108,7 @@ def main():
             print(" -", p)
         sys.exit(1)
     print(f"Roadmap в порядке: {count} тем в {len(GROUPS)} разделах, {in_course} из них входят в курс, "
-          f"{count - in_course} вне курса; полный файл: {'есть' if FULL.exists() else 'нет (так и должно быть на Render)'}.")
+          f"{count - in_course} вне курса; тексты и ссылки roadmap.sh на месте.")
 
 
 if __name__ == "__main__":

@@ -4,7 +4,5 @@ __pycache__/
 
 work/
 
-# Roadmap Python: полные тексты roadmap.sh — только для личного использования (см. tools/roadmap/build_roadmap.py)
-public/roadmap/python.full.json
 # Копия index.html для локального запуска (Render делает её сам при сборке)
 public/index.html

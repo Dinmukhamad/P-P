@@ -2,15 +2,16 @@
 """Сборка данных раздела «Roadmap» (Python с roadmap.sh).
 
     python tools/roadmap/build_roadmap.py          # public/roadmap/python.json  — идёт в git и на Render
-    python tools/roadmap/build_roadmap.py --full   # public/roadmap/python.full.json — только на этом компьютере
+    python tools/roadmap/build_roadmap.py --full   # + public/roadmap/python.full.json — тексты и ссылки roadmap.sh
 
 Что в каком файле.
   python.json       названия тем, русские пояснения, привязка к неделям курса и ссылка на roadmap.sh.
                     Всё это написано в python_roadmap_ru.py, чужих текстов здесь нет. Сеть не нужна.
-  python.full.json  оригинальные описания и ссылки на материалы из репозитория roadmap.sh.
-                    Лицензия roadmap.sh разрешает такое использование только лично, а публиковать содержимое нельзя
-                    без согласия автора. Поэтому файл лежит в .gitignore и на Render не попадает.
-                    Скачанные исходники кэшируются в work/roadmap/ (тоже вне git); --offline берёт их оттуда.
+  python.full.json  оригинальные описания и ссылки на материалы из репозитория roadmap.sh — их показывает окно темы.
+                    Лицензия roadmap.sh разрешает только личное использование. Владелец решил (01.12.2026): сайт личный,
+                    ссылкой на него он не делится, репозиторий приватный — поэтому файл лежит в git и на Render.
+                    Если репозиторий или сайт станут публичными, этот файл нужно убрать (или получить согласие автора).
+                    Скачанные исходники кэшируются в work/roadmap/ (вне git); --offline берёт их оттуда.
 
 Если roadmap.sh добавил или убрал тему, --full остановится и скажет, что поправить в python_roadmap_ru.py.
 """
@@ -168,8 +169,8 @@ def build_full(offline):
         "generated": date.today().isoformat(),
         "roadmapUpdated": graph.get("updatedAt", ""),
         "source": "https://github.com/nilbuild/developer-roadmap",
-        "notice": "Содержимое roadmap.sh защищено авторским правом (Kamran Ahmed). Лицензия разрешает личное использование "
-                  "и запрещает публикацию: не добавляй этот файл в git и не выкладывай на сайт без согласия автора.",
+        "notice": "Содержимое roadmap.sh защищено авторским правом (Kamran Ahmed); лицензия разрешает только личное "
+                  "использование. Файл лежит в приватном репозитории и на личном сайте: не делай их публичными с этим файлом.",
         "items": items,
     }
 
