@@ -11,6 +11,7 @@
 
 Переменные окружения:
     DATABASE_URL  строка подключения к PostgreSQL.
+    ИИ-проверка заданий (POST /api/ai/check): ANTHROPIC_API_KEY, AI_CHECK_KEY, AI_DAILY_LIMIT — см. server/ai_check.py.
 """
 import os
 from contextlib import asynccontextmanager
@@ -22,6 +23,8 @@ from fastapi.responses import JSONResponse
 from psycopg.types.json import Jsonb
 from psycopg_pool import ConnectionPool
 from pydantic import BaseModel, Field
+
+from server.ai_check import make_router
 
 MAX_BODY_BYTES = 3 * 1024 * 1024
 HISTORY_KEEP = 200  # сколько последних версий хранит история
@@ -44,6 +47,13 @@ SCHEMA = [
         data jsonb not null,
         client_saved_at timestamptz,
         saved_at timestamptz not null default now()
+    )
+    """,
+    # сколько ИИ-проверок сделано за сутки (UTC): для лимита AI_DAILY_LIMIT
+    """
+    create table if not exists ai_usage (
+        day date primary key,
+        checks integer not null
     )
     """,
 ]
@@ -80,10 +90,25 @@ app = FastAPI(title="Python Backend Quest API", lifespan=lifespan)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
-    allow_methods=["GET", "PUT", "OPTIONS"],
-    allow_headers=["Authorization", "Content-Type"],
+    allow_methods=["GET", "PUT", "POST", "OPTIONS"],
+    allow_headers=["Authorization", "Content-Type", "X-AI-Key"],
     max_age=86400,
 )
+
+
+def reserve_ai_check(limit: int) -> int:
+    """Засчитывает ИИ-проверку за сегодня (UTC). Если лимит исчерпан — 429, и счётчик не растёт."""
+    with db() as conn, conn.transaction():
+        used = conn.execute(
+            "insert into ai_usage (day, checks) values ((now() at time zone 'utc')::date, 1)"
+            " on conflict (day) do update set checks = ai_usage.checks + 1 returning checks"
+        ).fetchone()[0]
+        if used > limit:
+            raise HTTPException(429, f"На сегодня лимит ИИ-проверок исчерпан ({limit}). Он обновится в 00:00 UTC.")
+    return used
+
+
+app.include_router(make_router(reserve_ai_check))
 
 
 @app.middleware("http")

@@ -624,6 +624,12 @@ details.iv[open]>summary{border-bottom:1px solid var(--line);background:var(--su
 input[type=text],input[type=number],input[type=date],select,textarea{width:100%;min-width:0;border:1.5px solid var(--line-2);border-radius:12px;background:var(--surface);padding:10px 12px;font-size:15.5px;font-weight:450;color:var(--ink)}
 textarea{min-height:92px;resize:vertical;line-height:1.5}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 4px color-mix(in srgb,var(--blue) 22%,transparent)}
+/* одинаковая высота и вид у полей и списков: нативный select и date в Safari иначе выходят разной высоты */
+input[type=text],input[type=number],input[type=date],select{min-height:46px;font-family:inherit;line-height:1.3}
+input[type=date]{-webkit-appearance:none;appearance:none;display:block}
+input[type=date]::-webkit-date-and-time-value{text-align:left;min-height:1.3em}
+select{-webkit-appearance:none;appearance:none;padding-right:40px;cursor:pointer;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 21px) 50%,calc(100% - 15px) 50%;background-size:6px 6px,6px 6px;background-repeat:no-repeat}
+.formgrid{align-items:end}
 .checkline{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:14px;border:1.5px solid var(--line-2);background:var(--surface-2);font-size:15px;font-weight:600;cursor:pointer}
 .checkline input{width:22px;height:22px;flex:none;margin-top:1px;accent-color:var(--ok)}
 .error{color:var(--bad);font-weight:650;font-size:14.5px}
@@ -654,6 +660,14 @@ details.more>summary::-webkit-details-marker{display:none}
 details.more>summary .i{transition:transform .2s;color:var(--muted)}
 details.more[open]>summary .i{transform:rotate(180deg)}
 details.more>div{padding:0 14px 14px;display:grid;gap:12px}
+/* настройки: каждый раздел — отдельная карточка */
+#settingsDialog .sheet-body{gap:14px}
+#settingsDialog .sheet-body>.block{padding:18px 18px 20px;border:1px solid var(--line);border-radius:18px;background:var(--surface-2);gap:14px}
+#settingsDialog .sheet-body>.block h3{font-size:17px}
+#settingsDialog .sheet-body>.block>.small{margin:-6px 0 0}
+#settingsDialog .paused-item,#settingsDialog details.more{background:var(--surface)}
+#settingsDialog .sheet-body>details.more{background:var(--surface-2)}
+@media (max-width:520px){#settingsDialog .sheet-body>.block{padding:14px}}
 .paused-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);font-size:14.5px}
 .copybox{display:grid;gap:8px}
 .copybox textarea{font-family:var(--font-mono);font-size:12.5px;min-height:150px}
@@ -758,6 +772,13 @@ details.more>div{padding:0 14px 14px;display:grid;gap:12px}
 .rm-course .btn.done{border-color:var(--ok);background:var(--ok-soft)}
 .rm-check{display:inline-flex;align-items:center;gap:10px;font-weight:650;font-size:15px;cursor:pointer}
 .rm-check input{width:20px;height:20px;accent-color:var(--blue)}
+/* AI review under a task, the warm-up or the interview answers */
+.ai-box{display:grid;gap:10px;margin-top:14px;padding-top:14px;border-top:1px dashed var(--line-2)}
+.ai-res{display:grid;gap:8px;padding:12px 14px;border-radius:14px;background:var(--surface-2);border:1px solid var(--line)}
+.ai-text p,.ai-text li{font-size:14.5px;line-height:1.55;margin:0}
+.ai-text{display:grid;gap:6px}
+.ai-msg:empty{display:none}
+.ai-msg{color:var(--ink-2)}
 /* roadmap tree: an own layout in the spirit of roadmap.sh — a spine of sections, subtopics branching left and right.
    Wide screens: three columns (left subtopics · section · right subtopics), lines drawn in an SVG under the boxes.
    Phones and narrow tablets (up to 899px): one column, the subtopics of a section in a dashed box under it. */
@@ -1183,7 +1204,7 @@ const VIEWS=[['today','Сегодня','tent'],['map','Карта','map'],['road
 const LEGACY={overview:'today',plan:'map',progress:'log',method:'rules',resources:'library'};
 
 /* ---------- state: same format and rules as the original file ---------- */
-const initial=()=>({version:1,start:CURRICULUM.meta.start,activeWeek:1,theme:'light',pauses:[],days:{},reviews:{},scores:{},gates:{},passed:{},quiz:{},tasks:{},notes:{recall:{},steps:{},code:{},journal:{},seen:{},roadmap:{}}});
+const initial=()=>({version:1,start:CURRICULUM.meta.start,activeWeek:1,theme:'light',pauses:[],days:{},reviews:{},scores:{},gates:{},passed:{},quiz:{},tasks:{},notes:{recall:{},steps:{},code:{},journal:{},seen:{},roadmap:{},ai:{},iv:{}}});
 /* fields of an unsaved journal entry (the lesson form) */
 const JOURNAL_FIELDS=['date','minutes','independence','hint','outcome','evidence','tests','error','commit','docs','decision'];
 function validate(x){
@@ -1210,6 +1231,10 @@ function validate(x){
   if(validObj(x.reviews))for(const[k,v]of Object.entries(x.reviews)){if(!/^w([1-9]|[1-3][0-9]|4[0-4])d[1-5]@\d{4}-\d{2}-\d{2}\+(1|3|7|14)$/.test(k)||!validObj(v)||!dateValid(v.date))continue;d.reviews[k]={date:v.date,outcome:v.outcome==='passed'?'passed':'repeat',note:text(v.note),attempts:Array.isArray(v.attempts)?v.attempts.filter(a=>validObj(a)&&dateValid(a.date)).map(a=>({date:a.date,outcome:a.outcome==='passed'?'passed':'repeat',note:text(a.note)})):[]};}
   /* learner notes: warm-up answers, project step ticks, code in the editors, unsaved journal entries and opened lesson steps */
   const dayKey=/^w([1-9]|[1-3][0-9]|4[0-4])d[1-5]$/,taskKey=/^w([1-9]|[1-3][0-9]|4[0-4])d[1-5]t([1-9]|0[1-9]|1[0-9]|b[1-9]|p)$/,nt=validObj(x.notes)?x.notes:{};
+  /* AI review of a task (w1d2t03), the warm-up (w1d2:warm) or the interview answers (w1d2:iv): verdict, feedback, next step, date, hash of the checked answer */
+  if(validObj(nt.ai))for(const[k,v]of Object.entries(nt.ai))if(/^w([1-9]|[1-3][0-9]|4[0-4])d[1-5](t([1-9]|0[1-9]|1[0-9]|b[1-9]|p)|:(warm|iv))$/.test(k)&&validObj(v)&&['верно','частично','неверно'].includes(v.v)&&typeof v.f==='string')d.notes.ai[k]={v:v.v,f:v.f.slice(0,3000),s:typeof v.s==='string'?v.s.slice(0,1000):'',d:dateValid(v.d)?v.d:'',a:typeof v.a==='string'?v.a.slice(0,20):''};
+  /* written answers to the interview questions of a lesson */
+  if(validObj(nt.iv))for(const[k,v]of Object.entries(nt.iv))if(dayKey.test(k)&&typeof v==='string'&&v)d.notes.iv[k]=v.slice(0,5000);
   if(validObj(nt.recall))for(const[k,v]of Object.entries(nt.recall))if(dayKey.test(k)&&typeof v==='string'&&v)d.notes.recall[k]=v.slice(0,5000);
   if(validObj(nt.steps))for(const[k,v]of Object.entries(nt.steps))if(dayKey.test(k)&&Array.isArray(v))d.notes.steps[k]=v.slice(0,12).map(b=>b===true);
   if(validObj(nt.code))for(const[k,v]of Object.entries(nt.code))if(taskKey.test(k)&&typeof v==='string')d.notes.code[k]=v.slice(0,5000);
@@ -1852,11 +1877,11 @@ function mountLesson(){
 /* what a step shows: the week's material when there is one, the plan of the week otherwise */
 function stepHtml(k,kind,x){
   const{n,i}=lesson,w=W[n-1],d=w.days[i],id=dkey(n,i),L=lessonContent;
-  if(k==='warm')return`<h2 class="st-title">Разминка</h2>${L?`${warmHtml(L)}<div class="block"><label for="warmNotes">Твои ответы или предположения</label><textarea id="warmNotes" data-recall="${id}" rows="4" placeholder="Сначала по памяти. Если ответа нет — запиши вопрос и вернись к нему после практики.">${esc(state.notes.recall[id]||'')}</textarea><p class="xs muted">Сохраняется вместе с записями — в базе и на всех устройствах.</p></div>`:planWarm(w)}`;
+  if(k==='warm')return`<h2 class="st-title">Разминка</h2>${L?`${warmHtml(L)}<div class="block"><label for="warmNotes">Твои ответы или предположения</label><textarea id="warmNotes" data-recall="${id}" rows="4" placeholder="Сначала по памяти. Если ответа нет — запиши вопрос и вернись к нему после практики.">${esc(state.notes.recall[id]||'')}</textarea><p class="xs muted">Сохраняется вместе с записями — в базе и на всех устройствах.</p>${aiBox(id+':warm')}</div>`:planWarm(w)}`;
   if(k==='theory')return`<h2 class="st-title">${L?'Конспект':'Теория'}</h2>${L?`${notesHtml(L)}<details class="more"><summary>${icon('down')} Опора из плана недели</summary><div class="stack">${planTheory(w,d)}</div></details>`:planTheory(w,d)}`;
   if(/^q\d+$/.test(k))return questionHtml(id,L,x);
   if(/^t/.test(k))return taskStepHtml(n,i,x);
-  if(k==='iv')return interviewHtml(L?L.interview:W[n-1].interview,!L);
+  if(k==='iv')return interviewHtml(L?L.interview:W[n-1].interview,!L)+(L&&L.interview?.length?ivAnswerHtml(id):'');
   if(k==='practice')return`<h2 class="st-title">Практика</h2><div class="block"><h3>${icon('code')} Самостоятельная практика</h3><p class="task">${esc(d.task)}</p><ol class="steps"><li>Перескажи условие; укажи вход и выход.</li><li>Приведи минимум два обычных примера и граничные/ошибочные случаи.</li><li>Напиши алгоритм словами, затем первую попытку кода.</li><li>Проверь ожидание и факт. При ошибке сформулируй гипотезу.</li></ol></div>${checksHtml(d)}${drillHtml(w)}`;
   if(k==='project'||k==='boss')return`<h2 class="st-title">${k==='boss'?(L?'Итоговый проект':'Босс недели'):'Проект'}</h2>${k==='boss'&&!L?`<div class="boss"><h3>${icon('swords')} Экзамен без подсказок до попытки</h3><p>${esc(w.exam)}</p><div><strong>Поиск ошибки</strong><p>${esc(w.debug)}</p></div></div>`:''}
     ${L?projectHtml(n,i,L):`<div class="block"><h3>${icon('hammer')} Проектные 45 минут</h3><p>${esc(w.project)}</p><p class="small muted">${['Сегодня зафиксируй поведение, входы, выходы и ограничения.','Сегодня составь план и разбери один маленький фрагмент, соответствующий теме.','Сегодня проследи данные и проверь смешанный сценарий; неизвестные части пометь явно.','Сегодня закончи один небольшой шаг и проверь ошибки.','Сегодня защити результат, тесты, diff и следующий шаг.'][i]}</p></div>`}${scheduleDetails(i)}`;
@@ -1974,16 +1999,17 @@ function openReview(key){
 function openSettings(){
   $('#settingsDialog').innerHTML=`<div class="sheet-head"><div class="t"><span class="eyebrow">${icon('sliders')} Твой режим</span><h2 id="settingsTitle">Расписание и сохранение</h2></div>${closeBtn('settingsDialog')}</div>
   <div class="sheet-body">
-    <form id="settingsForm" class="stack"><div class="formgrid"><label>Первый понедельник плана<input id="set-start" name="start" type="date" value="${state.start}"></label><label>Текущая учебная неделя<select id="set-week" name="activeWeek">${W.map(w=>`<option value="${w.n}" ${w.n===state.activeWeek?'selected':''}>${w.n}. ${esc(w.title)}</option>`).join('')}</select></label></div>
-      <p class="small muted">Начальный ориентир: 26 октября 2026 — 29 августа 2027. Это 44 учебные недели при пяти занятиях по четыре часа. Меняя старт, ты меняешь только будущие плановые даты; фактический журнал и повторения сохраняются.</p><div class="error" id="settingsError" role="alert"></div><div><button class="btn btn-primary">Сохранить расписание</button></div></form>
-    <div class="block"><h3>Пауза без двойной нагрузки</h3><p class="small muted">Сдвинь выбранную и все следующие недели на целое число недель. Пройденные занятия остаются в журнале. Сейчас конец плана: <b>${fmt(scheduled(44,6))}</b>.</p>
-      <form id="pauseForm" class="stack"><div class="formgrid"><label>С какой недели<select id="p-from" name="fromWeek">${W.map(w=>`<option value="${w.n}" ${w.n===state.activeWeek?'selected':''}>${w.n}. ${esc(w.title)}</option>`).join('')}</select></label><label>На сколько недель<input id="p-weeks" type="number" min="1" max="52" name="weeks" value="1"></label><label class="full">Причина<input id="p-reason" type="text" name="reason" placeholder="Отпуск / повторение темы / нагрузка"></label></div><div><button class="btn">Добавить паузу</button></div></form>
+    <form id="settingsForm" class="stack block"><h3>${icon('cal')} Старт и текущая неделя</h3><div class="formgrid"><label>Первый понедельник плана<input id="set-start" name="start" type="date" value="${state.start}"></label><label>Текущая учебная неделя<select id="set-week" name="activeWeek">${W.map(w=>`<option value="${w.n}" ${w.n===state.activeWeek?'selected':''}>${w.n}. ${esc(w.title)}</option>`).join('')}</select></label></div>
+      <p class="small muted">Начальный ориентир: 26 октября 2026 — 29 августа 2027. Это 44 учебные недели при пяти занятиях по четыре часа. Меняя старт, ты меняешь только будущие плановые даты; фактический журнал и повторения сохраняются.</p><div class="error" id="settingsError" role="alert"></div><div class="row"><button class="btn btn-primary">Сохранить расписание</button></div></form>
+    <div class="block"><h3>${icon('clock')} Пауза без двойной нагрузки</h3><p class="small muted">Сдвинь выбранную и все следующие недели на целое число недель. Пройденные занятия остаются в журнале. Сейчас конец плана: <b>${fmt(scheduled(44,6))}</b></p>
+      <form id="pauseForm" class="stack"><div class="formgrid"><label>С какой недели<select id="p-from" name="fromWeek">${W.map(w=>`<option value="${w.n}" ${w.n===state.activeWeek?'selected':''}>${w.n}. ${esc(w.title)}</option>`).join('')}</select></label><label>На сколько недель<input id="p-weeks" type="number" min="1" max="52" name="weeks" value="1"></label><label class="full">Причина<input id="p-reason" type="text" name="reason" placeholder="Отпуск / повторение темы / нагрузка"></label></div><div class="row"><button class="btn">Добавить паузу</button></div></form>
       ${state.pauses.map((p,i)=>`<div class="paused-item"><div>С недели ${p.fromWeek}: +${p.weeks} нед.<small style="display:block" class="muted">${esc(p.reason||'Причина не указана')}</small></div><span class="spacer"></span><button class="btn btn-sm" data-remove-pause="${i}">Убрать</button></div>`).join('')}</div>
     ${stepikBlock()}
     ${dbBlock()}
+    ${aiSettingsBlock()}
     ${appBlock()}
-    <div class="block"><h3>Оформление</h3><div class="row"><div class="seg" role="group" aria-label="Тема">${[['system','Как в системе'],['light','Светлая'],['dark','Тёмная']].map(([k,t])=>`<button data-theme-set="${k}" aria-pressed="${ui.theme===k}">${t}</button>`).join('')}</div><button class="btn btn-sm" data-action="sound" aria-pressed="${!!ui.sound}">${icon('sound')} Звуки: ${ui.sound?'вкл':'выкл'}</button></div></div>
-    <div class="block"><h3>Резервная копия</h3><p class="small">${cloud.on?'Записи синхронизируются с твоим аккаунтом claude.ai: открой эту же ссылку на телефоне или компьютере — прогресс будет общим. Копия также хранится в этом браузере.':'Записи сохраняются только в этом браузере. Они не меняют исходный HTML и не синхронизируются между устройствами. Для переноса скачай JSON и импортируй его на другом устройстве.'}</p>
+    <div class="block"><h3>${icon('sun')} Оформление</h3><div class="row"><div class="seg" role="group" aria-label="Тема">${[['system','Как в системе'],['light','Светлая'],['dark','Тёмная']].map(([k,t])=>`<button data-theme-set="${k}" aria-pressed="${ui.theme===k}">${t}</button>`).join('')}</div><button class="btn btn-sm" data-action="sound" aria-pressed="${!!ui.sound}">${icon('sound')} Звуки: ${ui.sound?'вкл':'выкл'}</button></div></div>
+    <div class="block"><h3>${icon('download')} Резервная копия</h3><p class="small">${cloud.on?'Записи синхронизируются с твоим аккаунтом claude.ai: открой эту же ссылку на телефоне или компьютере — прогресс будет общим. Копия также хранится в этом браузере.':'Записи сохраняются только в этом браузере. Они не меняют исходный HTML и не синхронизируются между устройствами. Для переноса скачай JSON и импортируй его на другом устройстве.'}</p>
       <div class="row"><button class="btn" data-action="export">${icon('download')} Скачать JSON</button><button class="btn" data-action="import">${icon('upload')} Импортировать JSON</button><button class="btn" data-action="snapshot">${icon('download')} HTML с текущим прогрессом</button>${IN_CLAUDE?'':`<button class="btn" data-action="print">${icon('print')} Печать плана</button>`}</div>
       <details class="more"><summary>${icon('down')} Вставить JSON текстом</summary><div><textarea id="pasteJson" placeholder="Вставь сюда содержимое файла Python_Roadmap_Progress_….json"></textarea><div><button class="btn btn-sm" data-action="importText">Импортировать из текста</button></div></div></details>
       <p class="formhint">Импорт заменяет текущие записи после подтверждения. Перед ним можно экспортировать текущие данные. В HTML-снимке записи встроены, но локальная сохранённая версия того же браузера имеет приоритет.</p></div>
@@ -2063,7 +2089,7 @@ function setSync(kind,text){const el=$('#syncState');if(!el)return;el.className=
 const cj=x=>JSON.stringify(x,(k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.keys(v).sort().map(key=>[key,v[key]])):v);
 function h53(s){let a=0xdeadbeef,b=0x41c6ce57;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909);b=Math.imul(b^(b>>>16),2246822507)^Math.imul(a^(a>>>13),3266489909);return(4294967296*(2097151&b)+(a>>>0)).toString(36)}
 const sigOf=v=>v===undefined?'':h53(cj(v));
-const MERGE_ONE=['start','activeWeek','theme','pauses'],MERGE_MAPS=['days','reviews','quiz','tasks','scores','gates','passed'],WEEK_NOTES=['recall','steps','code','journal','seen'],MERGE_NOTES=[...WEEK_NOTES,'roadmap'];
+const MERGE_ONE=['start','activeWeek','theme','pauses'],MERGE_MAPS=['days','reviews','quiz','tasks','scores','gates','passed'],WEEK_NOTES=['recall','steps','code','journal','seen','ai','iv'],MERGE_NOTES=[...WEEK_NOTES,'roadmap'];
 /* a signature keeps one short hash per record: enough to tell which side changed it since the last agreed version */
 function signature(s){const o={};for(const k of MERGE_ONE)o[k]=sigOf(s[k]);for(const k of MERGE_MAPS){o[k]={};for(const[key,v]of Object.entries(s[k]||{}))o[k][key]=sigOf(v)}for(const k of MERGE_NOTES){o['n.'+k]={};for(const[key,v]of Object.entries(s.notes?.[k]||{}))o['n.'+k][key]=sigOf(v)}return o}
 /* b: hash in the last agreed version; l, r: this device and the storage. Changed on one side → that side; on both → the later save */
@@ -2093,14 +2119,14 @@ const blankDoc=v=>v==null||(typeof v==='object'&&(Array.isArray(v)?!v.length:Obj
 function splitDocs(s){
   const docs={core:{v:2,start:s.start,activeWeek:s.activeWeek,theme:s.theme,pauses:s.pauses,gates:s.gates,passed:s.passed,scores:s.scores,savedAt:ui.savedAt||''}};
   for(const p of PH){docs['p'+p.id]={};docs['t'+p.id]={}}
-  for(let n=1;n<=44;n++){docs['w'+n]={days:{},reviews:{},quiz:{},tasks:{}};docs['n'+n]={recall:{},steps:{},code:{},journal:{},seen:{}}}
+  for(let n=1;n<=44;n++){docs['w'+n]={days:{},reviews:{},quiz:{},tasks:{}};docs['n'+n]={recall:{},steps:{},code:{},journal:{},seen:{},ai:{},iv:{}}}
   for(const k of['days','reviews','quiz','tasks'])for(const[key,v]of Object.entries(s[k]||{}))docs['w'+weekOf(key)][k][key]=v;
   for(const k of WEEK_NOTES)for(const[key,v]of Object.entries(s.notes?.[k]||{}))docs['n'+weekOf(key)][k][key]=v;
   /* roadmap ticks are not tied to a week: they go into the core document */
   if(Object.keys(s.notes?.roadmap||{}).length)docs.core.roadmap=s.notes.roadmap;
   return docs}
 function joinDocs(docs){const c=docs.core;if(!c)return null;
-  const x={version:1,start:c.start,activeWeek:c.activeWeek,theme:c.theme,pauses:c.pauses||[],gates:c.gates||{},passed:c.passed||{},scores:c.scores||{},days:{},reviews:{},quiz:{},tasks:{},notes:{recall:{},steps:{},code:{},journal:{},seen:{},roadmap:{...(c.roadmap||{})}}};
+  const x={version:1,start:c.start,activeWeek:c.activeWeek,theme:c.theme,pauses:c.pauses||[],gates:c.gates||{},passed:c.passed||{},scores:c.scores||{},days:{},reviews:{},quiz:{},tasks:{},notes:{recall:{},steps:{},code:{},journal:{},seen:{},ai:{},iv:{},roadmap:{...(c.roadmap||{})}}};
   const put=(into,from)=>{for(const[key,v]of Object.entries(from||{}))if(v===null)delete into[key];else into[key]=v};
   const add=d=>{if(d)for(const k of['days','reviews','quiz','tasks'])put(x[k],d[k])};
   for(const p of PH){add(docs['p'+p.id]);add(docs['t'+p.id])}
@@ -2235,6 +2261,75 @@ async function srvPull({initial=false}={}){
 function srvInit(){if(SRV_AUTO&&!ui.srv){ui.srv={url:API_DEFAULT,rev:0,dirty:false};saveUI()}if(srvOn())srvPull({initial:true})}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&srvOn()&&Date.now()-srv.lastPull>20000)srvPull()});
 window.addEventListener('online',()=>{if(srvOn())srvPull()});
+/* ---------- AI review: Claude Haiku 5.5 through the site's API (server/ai_check.py) ---------- */
+/* The check comes after one's own attempt (and the autotests for code). The review names what is wrong and the next step;
+   it never gives the finished solution. The password lives only on this device (ui.aiKey), never in the shared records. */
+const aiOk=()=>!IN_CLAUDE&&/^https?:$/.test(location.protocol)&&!!API_DEFAULT;
+const AI_VERDICT={'верно':'','частично':'yellow','неверно':'red'};
+const aiDomId=key=>'ai-'+key.replace(/:/g,'-');
+function aiResultHtml(r){
+  if(!r)return'';
+  return`<div class="ai-res"><div class="row"><span class="badge ${AI_VERDICT[r.v]??'neutral'}">${icon('sparkle')} ИИ: ${esc(r.v)}</span>${r.d?`<span class="xs muted">${fmt(r.d)}</span>`:''}</div><div class="ai-text">${paras(r.f)}</div>${r.s?`<p class="small"><b>Следующий шаг:</b> ${md(r.s)}</p>`:''}</div>`;
+}
+function aiBox(key){
+  if(!aiOk())return'';
+  const r=state.notes.ai[key];
+  return`<div class="ai-box" id="${aiDomId(key)}">${aiResultHtml(r)}<div class="row"><button class="btn btn-sm" type="button" data-ai="${key}">${icon('sparkle')} ${r?'Проверить ИИ ещё раз':'Проверить ИИ'}</button><span class="xs muted">Отзыв без готового решения</span></div><div class="ai-msg small" role="status"></div></div>`;
+}
+const numbered=list=>(list||[]).map((x,k)=>`${k+1}. ${typeof x==='string'?x:x.q}`).join('\n');
+/* what goes to the reviewer: the task, one's own answer, autotest results and the reference (the reviewer must not show it) */
+function aiPayload(key){
+  if(!lesson||!lessonContent)return{err:'Открой занятие с материалом.'};
+  const{n,i}=lesson,L=lessonContent,id=dkey(n,i),topic=W[n-1].days[i].title;
+  if(key===id+':warm'){
+    const answer=(state.notes.recall[id]||'').trim();
+    if(!answer)return{err:'Сначала запиши ответы на вопросы разминки.'};
+    return{kind:'warm',topic,task:numbered(L.recall),answer};
+  }
+  if(key===id+':iv'){
+    const answer=(state.notes.iv[id]||'').trim();
+    if(!answer)return{err:'Сначала запиши свои ответы на вопросы.'};
+    return{kind:'interview',topic,task:numbered(L.interview),reference:(L.interview||[]).map((x,k)=>`${k+1}. ${x.a}`).join('\n'),answer};
+  }
+  const t=findTask(key);if(!t)return{err:'Задача не найдена в этом занятии.'};
+  const rec=state.tasks[key];
+  if(!(rec?.attempts>0))return{err:'Сначала своя попытка: нажми «Отправить на проверку», затем проси отзыв ИИ.'};
+  const task=[t.title,t.text,t.input?`Вход: ${t.input}`:'',t.output?`Выход: ${t.output}`:''].filter(Boolean).join('\n\n');
+  if(t.kind==='answer'){
+    const answer=($('#ans-'+key)?.value??state.notes.code[key]??rec.code??'').trim();
+    if(!answer)return{err:'Сначала впиши ответ.'};
+    const want=Array.isArray(t.answer)?t.answer.map(x=>Array.isArray(x)?x.join(' / '):x).join('\n'):String(t.answer??'');
+    return{kind:'answer',topic,task,answer,reference:want,tests:rec.passed?'Автопроверка: ответ совпал с ожидаемым.':`Автопроверка: ответ пока не совпал (попыток: ${rec.attempts}).`};
+  }
+  const answer=($('#ed-'+key)?.value??state.notes.code[key]??rec.code??'').trim();
+  if(!answer)return{err:'Сначала напиши код.'};
+  return{kind:'code',topic,task,answer,reference:t.solution?.code||'',tests:rec.passed?'Автотесты пройдены.':`Автотесты не пройдены (попыток: ${rec.attempts}).`};
+}
+async function aiCheck(key){
+  const box=document.getElementById(aiDomId(key)),btn=box?.querySelector('[data-ai]'),msg=box?.querySelector('.ai-msg');
+  if(!box)return;
+  if(!ui.aiKey){msg.innerHTML=`Укажи пароль ИИ-проверки в настройках. <button class="btn btn-sm" type="button" data-action="settings">Открыть настройки</button>`;return}
+  const body=aiPayload(key);if(body.err){msg.textContent=body.err;return}
+  btn.disabled=true;msg.textContent='Проверяю… Первый запрос после паузы может идти до минуты: сервер просыпается.';
+  const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),120000);
+  try{
+    const r=await fetch(API_DEFAULT+'/api/ai/check',{method:'POST',headers:{'Content-Type':'application/json','X-AI-Key':ui.aiKey},body:JSON.stringify(body),signal:ctl.signal});
+    const data=await r.json().catch(()=>({}));
+    if(!r.ok)throw Error(typeof data.detail==='string'?data.detail:`Ошибка ${r.status}`);
+    state.notes.ai[key]={v:data.verdict,f:data.feedback,s:data.next_step||'',d:today(),a:h53(body.answer)};
+    persist();
+    box.outerHTML=aiBox(key);
+    const left=data.today?data.today.limit-data.today.used:null;
+    if(left!==null&&left<=10)toast(`ИИ-проверок на сегодня осталось: ${Math.max(0,left)}.`);
+  }catch(e){
+    msg.textContent=e.name==='AbortError'?'Сервер не ответил за 2 минуты. Попробуй ещё раз.':e instanceof TypeError?'Нет связи с сервером. Проверь интернет и попробуй ещё раз.':e.message;
+  }finally{clearTimeout(timer);if(btn&&btn.isConnected)btn.disabled=false}
+}
+function aiSettingsBlock(){
+  if(!aiOk())return'';
+  return`<div class="block"><h3>${icon('sparkle')} ИИ-проверка заданий</h3><p class="small muted">Кнопка «Проверить ИИ» в задачах, разминке и собеседовании отправляет твой ответ модели Claude Haiku 5.5 и показывает отзыв: что не так и какой следующий шаг, без готового решения. Пароль — значение <code>AI_CHECK_KEY</code> из настроек API на Render. Он хранится только на этом устройстве и в базу не попадает.</p>
+    <form id="aiKeyForm" class="row"><label class="field" style="flex:1 1 240px">Пароль ИИ-проверки<input id="set-aikey" type="password" autocomplete="off" placeholder="${ui.aiKey?'сохранён на этом устройстве':'вставь пароль'}"></label><button class="btn btn-sm" type="submit">Сохранить</button>${ui.aiKey?`<button class="btn btn-sm btn-ghost" type="button" data-action="aiKeyClear">Удалить с устройства</button>`:''}</form></div>`;
+}
 function dbBlock(){
   if(IN_CLAUDE)return'';
   if(!srvOn())return`<div class="block"><h3>${icon('w4')} База данных</h3><p class="small muted">Файл, открытый с диска, хранит записи только в этом браузере. С базой синхронизируется сайт на Render — там ничего подключать не нужно.</p></div>`;
@@ -2296,6 +2391,7 @@ function closeDlg(id){const d=$('#'+id);if(d?.open)d.close()}
 document.addEventListener('click',e=>{
   if(e.target.closest('.toc-day'))tocToggle(false);
   const rb=e.target.closest('[data-restore]');if(rb){srvRestore(Number(rb.dataset.restore));return}
+  const aib=e.target.closest('[data-ai]');if(aib){if(!aib.disabled)aiCheck(aib.dataset.ai);return}
   const rm=e.target.closest('[data-rm-tick],[data-rm-open],[data-rm-day],[data-rm-week],[data-rm-mode]');if(rm){if(!rm.disabled)rmClick(rm);return}
   const lb=e.target.closest('[data-run],[data-check],[data-hint],[data-solution],[data-answer],[data-snip],[data-qcheck]');if(lb&&!lb.disabled){if(lb.dataset.qcheck!==undefined)checkQuestion(Number(lb.dataset.qcheck));else if(lb.dataset.solution)showSolution(lb.dataset.solution);else if(lb.dataset.run)runTask(lb.dataset.run);else if(lb.dataset.check)checkTask(lb.dataset.check);else if(lb.dataset.answer)checkAnswer(lb.dataset.answer);else if(lb.dataset.snip)runSnippet(lb.dataset.snip);else{const[id,lv]=lb.dataset.hint.split(':');showHint(id,Number(lv))}return}
   const b=e.target.closest('[data-close],[data-nav],[data-step],[data-session],[data-copy],[data-confirm],[data-view],[data-day],[data-week],[data-score],[data-gate],[data-current],[data-review],[data-world],[data-mode],[data-remove-pause],[data-pass],[data-theme-set],[data-action]');
@@ -2329,6 +2425,7 @@ document.addEventListener('click',e=>{
   if(a==='fillEvidence'){fillEvidence();return}
   if(a==='srvSync'){srvPull();return}
   if(a==='rmRetry'){RM.err='';render();return}
+  if(a==='aiKeyClear'){delete ui.aiKey;saveUI();openSettings();toast('Пароль ИИ-проверки удалён с устройства.');return}
   if(a==='stepik'){openStepik();return}
   if(a==='srvHistory'){srvHistory();return}
   if(a==='installLater'){ui.installDismissed=true;saveUI();render();return}
@@ -2346,6 +2443,7 @@ document.addEventListener('input',e=>{
   if(t.id==='rmSearch'){RM.q=t.value;rmRefresh();return}
   if(t.matches('textarea.editor,textarea.answer')){editorInput(t);return}
   if(t.dataset.recall){recallInput(t);return}
+  if(t.dataset.ivans){const v=t.value.slice(0,5000);if(v)state.notes.iv[t.dataset.ivans]=v;else delete state.notes.iv[t.dataset.ivans];persistSoon();return}
   if(t.id==='search'){search=t.value;const body=$('#mapBody');if(body){body.innerHTML=`<div class="stack">${listMode()?weeksList():mapBody()}</div>`;$$('.seg [data-mode]').forEach(x=>x.setAttribute('aria-pressed',String((x.dataset.mode==='list')===listMode())));if(!listMode())requestAnimationFrame(drawTrails)}return}
   if(t.closest('#scoreForm')){$('#scorePreview').innerHTML=gaugeHtml(Object.fromEntries(new FormData(t.closest('form'))));return}
   const f=t.closest('#dayForm');if(f){const data=Object.fromEntries(new FormData(f));data.completed=f.elements.completed.checked;state.notes.journal[f.dataset.id]=data;persistSoon()}
@@ -2362,6 +2460,7 @@ document.addEventListener('change',e=>{
 });
 document.addEventListener('submit',e=>{
   const f=e.target;
+  if(f.id==='aiKeyForm'){e.preventDefault();const v=$('#set-aikey').value.trim();if(!v){toast('Вставь пароль.');return}ui.aiKey=v;saveUI();openSettings();toast('Пароль ИИ-проверки сохранён на этом устройстве.');return}
   if(!['dayForm','scoreForm','settingsForm','pauseForm','reviewForm'].includes(f.id))return;e.preventDefault();
   const data=Object.fromEntries(new FormData(f));
   if(f.id==='dayForm'){
@@ -2551,7 +2650,7 @@ function taskHtml(n,i,t){
       <div class="st-card"><h3><label for="ans-${id}">${esc(t.field||'Напиши ответ')}</label></h3>
         <textarea class="answer" id="ans-${id}" data-editor="${id}" spellcheck="false" autocapitalize="off" rows="${Math.max(3,(t.mode==='keywords'?t.answer.length:normOut(t.answer).split('\n').length)+1)}" placeholder="Напиши ответ здесь…">${esc(ans)}</textarea>
         <div class="row task-actions"><button class="btn st-submit" data-answer="${id}">Отправить на проверку</button><span class="spacer"></span>${hintBtns}</div>
-        ${hintBox}${solutionHtml(id,t)}<div class="runout" id="out-${id}" hidden></div></div>${foot}</section>`;
+        ${hintBox}${solutionHtml(id,t)}<div class="runout" id="out-${id}" hidden></div>${aiBox(id)}</div>${foot}</section>`;
   }
   const code=state.notes.code[id]??rec?.code??t.starter,io=t.kind==='io',sql=t.kind==='sql';
   const tests=t.tests.some(x=>x.shown)?t.tests.filter(x=>x.shown):t.tests.slice(0,2);
@@ -2565,6 +2664,7 @@ function taskHtml(n,i,t){
       <div class="row task-actions"><button class="btn st-submit" data-check="${id}">Отправить на проверку</button><button class="btn btn-sm" data-run="${id}">${icon('play')} Запустить</button><span class="spacer"></span>${hintBtns}</div>
       ${hintBox}${solutionHtml(id,t)}<div class="runout" id="out-${id}" hidden></div>
       ${PY_OK?'':`<p class="xs muted">Запуск кода работает на сайте <a href="${SITE_URL}" target="_blank" rel="noopener noreferrer">${SITE_URL.replace('https://','')}</a>. Здесь можно прочитать задачу и подсказки.</p>`}
+      ${aiBox(id)}
     </div>${foot}</section>`;
 }
 /* the task level goes into the record when the task is solved for the first time (experience depends on it) */
@@ -3044,6 +3144,10 @@ function fillEvidence(){
 }
 
 /* ----- interview: how the topic is asked at a junior interview; answer aloud first, then compare ----- */
+/* interview answers in writing: kept with the records, the AI reviews them against the answers of the lesson */
+function ivAnswerHtml(id){
+  return`<div class="block"><label for="ivNotes">Твои ответы — коротко, своими словами</label><textarea id="ivNotes" data-ivans="${id}" rows="6" placeholder="1. …&#10;2. …">${esc(state.notes.iv[id]||'')}</textarea><p class="xs muted">Сначала ответь сам, потом открывай ответы выше. Сохраняется вместе с записями.</p>${aiBox(id+':iv')}</div>`;
+}
 function interviewHtml(list,weekly){
   return`<h2 class="st-title">Собеседование</h2><div class="note">${weekly?'Вопросы недели, которые задают на собеседовании Junior Python-разработчика.':'Так эту тему спрашивают на собеседовании Junior Python-разработчика.'} Ответь вслух за 1–2 минуты — своими словами и с примером, — затем открой ответ и сравни. Что не получилось, запиши в журнал и повтори завтра.</div>
   <div class="iv-list">${(list||[]).map((x,k)=>`<details class="iv"><summary><span class="iv-n">${k+1}</span><span>${md(x.q)}</span></summary><div class="iv-a">${md(x.a)}</div></details>`).join('')}</div>`;
