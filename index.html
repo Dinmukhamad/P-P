@@ -15,9 +15,9 @@
 <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#13213A" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
-<link rel="icon" href="icons/favicon-32.png" type="image/png" sizes="32x32">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="icons/favicon-32.png?v=2" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400..800&family=JetBrains+Mono:wght@500;600;700&family=Unbounded:wght@500..800&display=swap">
@@ -1052,6 +1052,7 @@ textarea.editor,textarea.answer,textarea.stdin{font-variant-ligatures:none!impor
 <symbol id="i-w9" viewBox="0 0 24 24"><path d="m2.5 20 7-11.5 3.6 6 2.4-3.8L21.5 20z"/><path d="M15.5 10.7V3.5l4 1.6-4 1.6"/></symbol>
 <symbol id="brand" viewBox="0 0 40 40"><rect x="1" y="1" width="38" height="38" rx="11" fill="url(#g-blue)"/><path d="M9 29c5-1 6-6 11-7s6-6 11-7" fill="none" stroke="#FFD04A" stroke-width="3" stroke-linecap="round" stroke-dasharray=".1 6"/><circle cx="9" cy="29" r="3.2" fill="#fff"/><circle cx="20" cy="22" r="3.2" fill="#fff"/><path d="M29 8.5v9" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path d="M29.5 8.5h6l-1.6 2.4 1.6 2.4h-6z" fill="#FFD04A"/></symbol>
 <linearGradient id="g-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE17A"/><stop offset="1" stop-color="#E9A815"/></linearGradient>
+<linearGradient id="g-night" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#23406A"/><stop offset="1" stop-color="#0E1C34"/></linearGradient>
 <linearGradient id="g-blue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4C8FD8"/><stop offset="1" stop-color="#2A5E9E"/></linearGradient>
 </defs>
 </svg>
@@ -1059,7 +1060,7 @@ textarea.editor,textarea.answer,textarea.stdin{font-variant-ligatures:none!impor
 <header class="hud">
   <div class="hud-in">
     <a class="brand" href="#today" aria-label="Python Backend Quest — на экран «Сегодня»">
-      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="11" fill="url(#g-blue)"/><path d="M9 29c5-1 6-6 11-7s6-6 11-7" fill="none" stroke="#FFD04A" stroke-width="3" stroke-linecap="round" stroke-dasharray=".1 6"/><circle cx="9" cy="29" r="3.2" fill="#fff"/><circle cx="20" cy="22" r="3.2" fill="#fff"/><path d="M29 8.5v9" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path d="M29.5 8.5h6l-1.6 2.4 1.6 2.4h-6z" fill="#FFD04A"/></svg>
+      <svg class="brand-mark" viewBox="0 0 512 512" aria-hidden="true"><rect x="8" y="8" width="496" height="496" rx="132" fill="url(#g-night)" stroke="#5FA0EA" stroke-opacity=".45" stroke-width="12"/><path d="M128 156l112 100-112 100" fill="none" stroke="#fff" stroke-width="52" stroke-linecap="round" stroke-linejoin="round"/><rect x="268" y="336" width="128" height="48" rx="24" fill="#FFD04A"/></svg>
       <span class="brand-text"><b>Python Backend Quest</b><small id="brandSub">Динмухамад · 44 недели</small></span>
     </a>
     <nav class="tabs" id="tabs" aria-label="Разделы"></nav>
