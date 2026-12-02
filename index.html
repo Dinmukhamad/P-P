@@ -778,6 +778,7 @@ details.more>div{padding:0 14px 14px;display:grid;gap:12px}
 .ai-text p,.ai-text li{font-size:14.5px;line-height:1.55;margin:0}
 .ai-text{display:grid;gap:6px}
 .ai-msg:empty{display:none}
+.ai-draft{display:grid;gap:8px;margin:4px 0 14px;padding:12px 14px;border-radius:14px;border:1px dashed var(--line-2)}
 .ai-msg{color:var(--ink-2)}
 /* roadmap tree: an own layout in the spirit of roadmap.sh — a spine of sections, subtopics branching left and right.
    Wide screens: three columns (left subtopics · section · right subtopics), lines drawn in an SVG under the boxes.
@@ -1897,6 +1898,7 @@ const checksHtml=d=>`<div class="block"><h3>${icon('list')} Что провер�
 function logHtml(n,i){
   const d=W[n-1].days[i],id=dkey(n,i),saved=state.days[id]||{},draft=state.notes.journal[id],l=draft?{...saved,...draft}:saved,help=l.hint||'';
   return`<h2 class="st-title">Журнал занятия</h2>${lessonContent?checksHtml(d):''}<div id="siteEvidence">${evidenceHtml(n,i)}</div><p class="small muted">Запиши результат и помощь честно. Занятие можно сохранить в работе. Для отметки «выполнено» нужны дата, время, результат, код/файл и проверенные случаи.</p>
+    ${aiDraftHtml(id)}
     ${draft?'<div class="note gold" id="draftNote">Восстановлен черновик этого занятия. Он хранится вместе с записями, пока ты не сохранишь занятие.</div>':''}
     <form id="dayForm" class="st-card" data-id="${id}" autocomplete="off"><div class="formgrid">
       <label>Фактическая дата<input id="f-date" name="date" type="date" max="${today()}" value="${esc(l.date||today())}"></label>
@@ -2280,6 +2282,15 @@ function aiBox(key){
 const numbered=list=>(list||[]).map((x,k)=>`${k+1}. ${typeof x==='string'?x:x.q}`).join('\n');
 /* what goes to the reviewer: the task, one's own answer, autotest results and the reference (the reviewer must not show it) */
 const field=(form,name)=>String(form?.elements[name]?.value??'').trim();
+const cut=(v,max)=>{v=String(v??'').trim();return v.length>max?v.slice(0,max)+'…':v};
+const DAY_STATE=l=>l?.completed?'выполнено':l?'в работе':'не начато';
+/* the week the lesson belongs to: its goal, what to show by the end, every lesson and its state, and (for the journal) earlier entries */
+function weekContext(n,withJournal=false,uptoDay=5){
+  const w=W[n-1];
+  const days=w.days.map((d,i)=>{const l=state.days[dkey(n,i)];
+    return`${i+1}) ${d.title} — ${d.learn.join('; ')} [${DAY_STATE(l)}]${withJournal&&i<uptoDay&&l?.outcome?`\n   Журнал: ${cut(l.outcome,300)}${l.error?` | Ошибка: ${cut(l.error,200)}`:''}`:''}`});
+  return[`Неделя ${n} из 44: ${w.title}`,`Цель недели: ${w.goal}`,`Показать к концу недели: ${w.artifact}`,`Проект недели: ${w.project}`,'Занятия недели:',...days].join('\n');
+}
 /* facts the site knows about a lesson or a week: the reviewer checks the written record against them */
 function dayFacts(n,i){
   const id=dkey(n,i),tasks=Object.entries(state.tasks).filter(([k])=>k.startsWith(id+'t')),q=state.quiz[id],l=state.days[id];
@@ -2301,7 +2312,7 @@ function aiPayload(key){
     if(!f)return{err:'Открой форму проверки недели.'};
     const scores=weights.map(([k,t,m])=>`${t}: ${field(f,k)||'нет оценки'} из ${m}`).join('\n'),ev=field(f,'evidence');
     if(!ev)return{err:'Сначала впиши доказательства по критериям.'};
-    return{kind:'week',topic:`Неделя ${n}: ${w.title}`,task:[`Цель недели: ${w.goal}`,`Что показать: ${w.artifact}`,`Самостоятельная задача: ${w.exam}`,`Поиск ошибки: ${w.debug}`,`Объяснить: ${w.questions.join('; ')}`].join('\n'),
+    return{kind:'week',week:weekContext(n,true),topic:`Неделя ${n}: ${w.title}`,task:[`Цель недели: ${w.goal}`,`Что показать: ${w.artifact}`,`Самостоятельная задача: ${w.exam}`,`Поиск ошибки: ${w.debug}`,`Объяснить: ${w.questions.join('; ')}`].join('\n'),
       answer:[scores,`Доказательства: ${ev}`,`Решение: ${field(f,'decision')}`,`Повторяющаяся ошибка и план: ${field(f,'next')||'не записано'}`,`Кто проверял: ${field(f,'reviewer')||'не указано'}`].join('\n'),tests:weekFacts(n)};
   }
   if(!lesson)return{err:'Открой занятие.'};
@@ -2311,7 +2322,7 @@ function aiPayload(key){
     const outcome=field(f,'outcome');
     if(!outcome)return{err:'Сначала запиши, что сделал и какой результат получил.'};
     const ind=field(f,'independence');
-    return{kind:'journal',topic:d.title,task:[`Темы: ${d.learn.join('; ')}`,`Практика: ${d.task}`,`Что проверить: ${d.checks.join('; ')}`].join('\n'),
+    return{kind:'journal',week:weekContext(n,true,i),topic:d.title,task:[`Темы: ${d.learn.join('; ')}`,`Практика: ${d.task}`,`Что проверить: ${d.checks.join('; ')}`].join('\n'),
       answer:[`Дата: ${field(f,'date')}, минут: ${field(f,'minutes')||'не указано'}`,`Самостоятельность: ${ind===''?'не оценена':ind+'/4'}`,`Максимальная помощь: ${field(f,'hint')||'не записана'}`,
         `Результат: ${outcome}`,`Доказательство: ${field(f,'evidence')||'нет'}`,`Проверки: ${field(f,'tests')||'нет'}`,`Ошибка и причина: ${field(f,'error')||'нет'}`,
         `Commit: ${field(f,'commit')||'нет'}`,`Документация: ${field(f,'docs')||'нет'}`,`Следующее действие: ${field(f,'decision')}`].join('\n'),tests:dayFacts(n,i)};
@@ -2347,20 +2358,79 @@ async function aiCheck(key){
   if(!box)return;
   if(!ui.aiKey){msg.innerHTML=`Укажи пароль ИИ-проверки в настройках. <button class="btn btn-sm" type="button" data-action="settings">Открыть настройки</button>`;return}
   const body=aiPayload(key);if(body.err){msg.textContent=body.err;return}
+  if(!body.week&&lesson)body.week=weekContext(lesson.n);
   btn.disabled=true;msg.textContent='Проверяю… Первый запрос после паузы может идти до минуты: сервер просыпается.';
-  const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),120000);
   try{
-    const r=await fetch(API_DEFAULT+'/api/ai/check',{method:'POST',headers:{'Content-Type':'application/json','X-AI-Key':ui.aiKey},body:JSON.stringify(body),signal:ctl.signal});
-    const data=await r.json().catch(()=>({}));
-    if(!r.ok)throw Error(typeof data.detail==='string'?data.detail:`Ошибка ${r.status}`);
+    const data=await aiPost('/api/ai/check',body);
     state.notes.ai[key]={v:data.verdict,f:data.feedback,s:data.next_step||'',d:today(),a:h53(body.answer)};
     persist();
     box.outerHTML=aiBox(key);
     const left=data.today?data.today.limit-data.today.used:null;
     if(left!==null&&left<=10)toast(`ИИ-проверок на сегодня осталось: ${Math.max(0,left)}.`);
+  }catch(e){msg.textContent=e.message}
+  finally{if(btn&&btn.isConnected)btn.disabled=false}
+}
+/* one request to the AI part of the API; errors come back as readable messages */
+async function aiPost(path,body){
+  const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),120000);
+  try{
+    const r=await fetch(API_DEFAULT+path,{method:'POST',headers:{'Content-Type':'application/json','X-AI-Key':ui.aiKey},body:JSON.stringify(body),signal:ctl.signal});
+    const data=await r.json().catch(()=>({}));
+    if(!r.ok)throw Error(typeof data.detail==='string'?data.detail:`Ошибка ${r.status}`);
+    const left=data.today?data.today.limit-data.today.used:null;
+    if(left!==null&&left<=10)toast(`ИИ-запросов на сегодня осталось: ${Math.max(0,left)}.`);
+    return data;
   }catch(e){
-    msg.textContent=e.name==='AbortError'?'Сервер не ответил за 2 минуты. Попробуй ещё раз.':e instanceof TypeError?'Нет связи с сервером. Проверь интернет и попробуй ещё раз.':e.message;
-  }finally{clearTimeout(timer);if(btn&&btn.isConnected)btn.disabled=false}
+    if(e.name==='AbortError')throw Error('Сервер не ответил за 2 минуты. Попробуй ещё раз.');
+    if(e instanceof TypeError)throw Error('Нет связи с сервером. Проверь интернет и попробуй ещё раз.');
+    throw e;
+  }finally{clearTimeout(timer)}
+}
+
+/* ---------- journal draft: the AI writes the entry from what the site knows; the learner checks it and adds the rest ---------- */
+const HINT_RANK=h=>HINT_ORDER.indexOf(h||'H0');
+/* everything the site knows about one lesson: tasks with their code, the test, project steps, warm-up and interview answers, AI reviews */
+function lessonFacts(n,i){
+  const L=lessonContent,id=dkey(n,i),out=[];
+  lessonTasks(L).forEach((t,k)=>{const tid=taskId(n,i,t),r=state.tasks[tid],code=state.notes.code[tid]??r?.code??'';
+    const name=`${t.id==='p'?'Задача проекта':'Задача '+(k+1)} «${t.title}»${t.level?` (уровень ${t.level})`:''}`;
+    if(!r?.attempts){out.push(`${name}: не начата.`);return}
+    out.push(`${name}: ${r.passed?`решена${r.attempts>1?` с ${r.attempts}-й попытки`:' с первой попытки'}`:`не решена, попыток ${r.attempts}`}, максимальная помощь ${r.hint||'H0'}.${code.trim()?`\nИтоговый ${t.kind==='answer'?'ответ':'код'}:\n${cut(code,1200)}`:''}`);
+    const ai=state.notes.ai[tid];if(ai)out.push(`  Отзыв ИИ: ${ai.v} — ${cut(ai.f,250)}`);
+  });
+  const q=state.quiz[id];out.push(q?`Тест занятия: лучший ${q.best}%, с первой попытки ${q.first}%, попыток ${q.attempts}.`:'Тест занятия не пройден.');
+  if(L.project?.steps){const ticks=state.notes.steps[id]||[];out.push(`Шаги проекта: отмечено ${L.project.steps.filter((_,k)=>ticks[k]).length} из ${L.project.steps.length}.${L.project.steps.map((x,k)=>ticks[k]?`\n  ✓ ${cut(x,160)}`:'').join('')}`)}
+  if(state.notes.recall[id])out.push(`Ответы разминки (по памяти): ${cut(state.notes.recall[id],600)}`);
+  if(state.notes.iv[id])out.push(`Ответы на вопросы собеседования: ${cut(state.notes.iv[id],600)}`);
+  for(const k of[':warm',':iv'])if(state.notes.ai[id+k])out.push(`Отзыв ИИ (${k==':warm'?'разминка':'собеседование'}): ${state.notes.ai[id+k].v} — ${cut(state.notes.ai[id+k].f,200)}`);
+  return cut(out.join('\n'),19000);
+}
+const DRAFT_FIELDS=[['outcome','f-out','результат'],['evidence','f-ev','доказательство'],['tests','f-tests','проверки'],['error','f-err','ошибка'],['docs','f-docs','документация']];
+function aiDraftHtml(id){
+  if(!aiOk()||!lessonContent)return'';
+  return`<div class="ai-draft" id="aidraft-${id}"><div class="row"><button class="btn btn-sm" type="button" data-ai-draft="${id}">${icon('sparkle')} Черновик журнала с ИИ</button><span class="xs muted">Только из фактов сайта; чего сайт не знает — пометка «[допиши: …]». Заполненные тобой поля не меняются.</span></div><div class="ai-msg small" role="status"></div></div>`;
+}
+async function aiDraft(id){
+  const box=document.getElementById('aidraft-'+id),btn=box?.querySelector('[data-ai-draft]'),msg=box?.querySelector('.ai-msg'),f=$('#dayForm');
+  if(!box||!f||!lesson)return;
+  if(!ui.aiKey){msg.innerHTML=`Укажи пароль ИИ-проверки в настройках. <button class="btn btn-sm" type="button" data-action="settings">Открыть настройки</button>`;return}
+  const{n,i}=lesson,d=W[n-1].days[i];
+  const notes=[['Результат','outcome'],['Доказательство','evidence'],['Проверки','tests'],['Ошибка','error'],['Commit','commit'],['Документация','docs']].map(([t,k])=>field(f,k)?`${t}: ${field(f,k)}`:'').filter(Boolean).join('\n');
+  const body={topic:d.title,week:weekContext(n,true,i),lesson:[`Темы: ${d.learn.join('; ')}`,`Практика: ${d.task}`,`Что проверить: ${d.checks.join('; ')}`].join('\n'),facts:lessonFacts(n,i),notes};
+  btn.disabled=true;msg.textContent='Собираю черновик… Первый запрос после паузы может идти до минуты.';
+  try{
+    const data=await aiPost('/api/ai/draft',body),filled=[];
+    for(const[k,elId,name]of DRAFT_FIELDS){const el=$('#'+elId);if(el&&!el.value.trim()&&data[k]){el.value=data[k];filled.push(name)}}
+    /* the decision always has a value in the form (the unsaved draft keeps the default too); it follows the draft until the entry is saved */
+    const saved=state.days[id]?.decision;
+    if(!saved&&data.decision&&$('#f-dec')){$('#f-dec').value=data.decision;filled.push('следующее действие')}
+    /* the highest help actually used on the site's tasks, when the field is still empty */
+    const ranks=lessonTasks(lessonContent).map(t=>state.tasks[taskId(n,i,t)]).filter(r=>r?.attempts).map(r=>HINT_RANK(r.hint));
+    if($('#f-hint')&&!$('#f-hint').value&&ranks.length){$('#f-hint').value=HINT_ORDER[Math.max(...ranks)];filled.push('максимальная помощь')}
+    f.dispatchEvent(new Event('input',{bubbles:true}));
+    msg.innerHTML=filled.length?`Заполнено: ${esc(filled.join(', '))}. Проверь каждое поле и исправь своими словами.${data.missing?.length?`<br><b>Допиши сам:</b> ${esc(data.missing.join('; '))}.`:''} Самостоятельность выбери сам.`:'Все поля уже заполнены тобой — черновик ничего не изменил.';
+  }catch(e){msg.textContent=e.message}
+  finally{if(btn&&btn.isConnected)btn.disabled=false}
 }
 function aiSettingsBlock(){
   if(!aiOk())return'';
@@ -2429,6 +2499,7 @@ document.addEventListener('click',e=>{
   if(e.target.closest('.toc-day'))tocToggle(false);
   const rb=e.target.closest('[data-restore]');if(rb){srvRestore(Number(rb.dataset.restore));return}
   const aib=e.target.closest('[data-ai]');if(aib){if(!aib.disabled)aiCheck(aib.dataset.ai);return}
+  const aid=e.target.closest('[data-ai-draft]');if(aid){if(!aid.disabled)aiDraft(aid.dataset.aiDraft);return}
   const rm=e.target.closest('[data-rm-tick],[data-rm-open],[data-rm-day],[data-rm-week],[data-rm-mode]');if(rm){if(!rm.disabled)rmClick(rm);return}
   const lb=e.target.closest('[data-run],[data-check],[data-hint],[data-solution],[data-answer],[data-snip],[data-qcheck]');if(lb&&!lb.disabled){if(lb.dataset.qcheck!==undefined)checkQuestion(Number(lb.dataset.qcheck));else if(lb.dataset.solution)showSolution(lb.dataset.solution);else if(lb.dataset.run)runTask(lb.dataset.run);else if(lb.dataset.check)checkTask(lb.dataset.check);else if(lb.dataset.answer)checkAnswer(lb.dataset.answer);else if(lb.dataset.snip)runSnippet(lb.dataset.snip);else{const[id,lv]=lb.dataset.hint.split(':');showHint(id,Number(lv))}return}
   const b=e.target.closest('[data-close],[data-nav],[data-step],[data-session],[data-copy],[data-confirm],[data-view],[data-day],[data-week],[data-score],[data-gate],[data-current],[data-review],[data-world],[data-mode],[data-remove-pause],[data-pass],[data-theme-set],[data-action]');

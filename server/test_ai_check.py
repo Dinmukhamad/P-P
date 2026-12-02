@@ -21,8 +21,15 @@ class FakeMessages:
 
     def parse(self, **kwargs):
         self.calls.append(kwargs)
-        out = ai_check.Review(verdict="частично", feedback=" Сумма считается без `n`. ",
-                              next_step=" Проверь, какое последнее число даёт `range(n)`. ") if self.parsed else None
+        if not self.parsed:
+            out = None
+        elif kwargs["output_format"] is ai_check.JournalDraft:
+            out = ai_check.JournalDraft(outcome=" Решил 3 задачи из 4. ", evidence="Задачи на сайте 1.1", tests="5/5 тестов",
+                                        error="Задача 2 прошла с 3-й попытки. [допиши: причина]", docs="[допиши: что читал]",
+                                        decision="частично повторить", missing=["минуты", " ", "причина ошибки"])
+        else:
+            out = ai_check.Review(verdict="частично", feedback=" Сумма считается без `n`. ",
+                                  next_step=" Проверь, какое последнее число даёт `range(n)`. ")
         usage = SimpleNamespace(input_tokens=900, cache_read_input_tokens=1100, cache_creation_input_tokens=0, output_tokens=350)
         return SimpleNamespace(stop_reason=self.stop_reason, parsed_output=out, usage=usage, model=kwargs["model"])
 
@@ -124,6 +131,48 @@ def test_journal_and_week_kinds(setup):
         r = post(c, {"kind": kind, "task": "Неделя 3", "answer": "Теория: 18/20", "tests": "Выполнено занятий: 5 из 5"})
         assert r.status_code == 200
         assert f"<kind>{kind}</kind>" in fake.calls[-1]["messages"][0]["content"]
+
+
+DRAFT = {"topic": "Ввод и типы", "week": "Неделя 1: Опора. Выполнено 0 из 5.", "lesson": "Темы: str, int",
+         "facts": "Задача «Сложение»: решена со 2-й попытки, помощь H1.", "notes": ""}
+
+
+def test_journal_draft(setup):
+    c, fake, used = setup
+    r = c.post("/api/ai/draft", json=DRAFT, headers={"X-AI-Key": "secret"})
+    assert r.status_code == 200
+    data = r.json()
+    assert data["outcome"] == "Решил 3 задачи из 4."
+    assert data["decision"] == "частично повторить"
+    assert data["missing"] == ["минуты", "причина ошибки"]
+    call = fake.calls[-1]
+    assert call["output_format"] is ai_check.JournalDraft
+    assert call["system"][0]["text"] == ai_check.DRAFT_SYSTEM
+    msg = call["messages"][0]["content"]
+    for tag in ("<week>", "<lesson>", "<facts>", "<notes>"):
+        assert tag in msg
+    assert "ученик пока ничего не вписал" in msg
+
+
+def test_draft_needs_password_and_shares_the_limit(setup, monkeypatch):
+    c, fake, used = setup
+    assert c.post("/api/ai/draft", json=DRAFT).status_code == 401
+    monkeypatch.setenv("AI_DAILY_LIMIT", "1")
+    assert post(c).status_code == 200
+    assert c.post("/api/ai/draft", json=DRAFT, headers={"X-AI-Key": "secret"}).status_code == 429
+
+
+def test_week_context_goes_to_the_reviewer(setup):
+    c, fake, used = setup
+    post(c, {**BODY, "week": "Неделя 2: цикл for. Выполнено 3 из 5."})
+    msg = fake.calls[-1]["messages"][0]["content"]
+    assert "<week>\nНеделя 2: цикл for." in msg and msg.index("<week>") < msg.index("<task>")
+
+
+def test_decision_options_match_the_site():
+    html = open("index.html", encoding="utf-8").read()
+    for d in ai_check.DECISIONS:
+        assert f"'{d}'" in html
 
 
 def test_optional_parts_are_left_out():
