@@ -118,6 +118,14 @@ def test_validates_the_request(setup):
     assert fake.calls == []
 
 
+def test_journal_and_week_kinds(setup):
+    c, fake, used = setup
+    for kind in ("journal", "week"):
+        r = post(c, {"kind": kind, "task": "Неделя 3", "answer": "Теория: 18/20", "tests": "Выполнено занятий: 5 из 5"})
+        assert r.status_code == 200
+        assert f"<kind>{kind}</kind>" in fake.calls[-1]["messages"][0]["content"]
+
+
 def test_optional_parts_are_left_out():
     req = ai_check.CheckRequest(kind="warm", task="1. Что такое список?", answer="Изменяемая коллекция.")
     msg = ai_check.build_user_message(req)

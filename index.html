@@ -1231,8 +1231,8 @@ function validate(x){
   if(validObj(x.reviews))for(const[k,v]of Object.entries(x.reviews)){if(!/^w([1-9]|[1-3][0-9]|4[0-4])d[1-5]@\d{4}-\d{2}-\d{2}\+(1|3|7|14)$/.test(k)||!validObj(v)||!dateValid(v.date))continue;d.reviews[k]={date:v.date,outcome:v.outcome==='passed'?'passed':'repeat',note:text(v.note),attempts:Array.isArray(v.attempts)?v.attempts.filter(a=>validObj(a)&&dateValid(a.date)).map(a=>({date:a.date,outcome:a.outcome==='passed'?'passed':'repeat',note:text(a.note)})):[]};}
   /* learner notes: warm-up answers, project step ticks, code in the editors, unsaved journal entries and opened lesson steps */
   const dayKey=/^w([1-9]|[1-3][0-9]|4[0-4])d[1-5]$/,taskKey=/^w([1-9]|[1-3][0-9]|4[0-4])d[1-5]t([1-9]|0[1-9]|1[0-9]|b[1-9]|p)$/,nt=validObj(x.notes)?x.notes:{};
-  /* AI review of a task (w1d2t03), the warm-up (w1d2:warm) or the interview answers (w1d2:iv): verdict, feedback, next step, date, hash of the checked answer */
-  if(validObj(nt.ai))for(const[k,v]of Object.entries(nt.ai))if(/^w([1-9]|[1-3][0-9]|4[0-4])d[1-5](t([1-9]|0[1-9]|1[0-9]|b[1-9]|p)|:(warm|iv))$/.test(k)&&validObj(v)&&['верно','частично','неверно'].includes(v.v)&&typeof v.f==='string')d.notes.ai[k]={v:v.v,f:v.f.slice(0,3000),s:typeof v.s==='string'?v.s.slice(0,1000):'',d:dateValid(v.d)?v.d:'',a:typeof v.a==='string'?v.a.slice(0,20):''};
+  /* AI review of a task (w1d2t03), the warm-up (w1d2:warm), the interview answers (w1d2:iv), the lesson journal (w1d2:log) or the week check (w3d5:week): verdict, feedback, next step, date, hash of the checked answer */
+  if(validObj(nt.ai))for(const[k,v]of Object.entries(nt.ai))if(/^w([1-9]|[1-3][0-9]|4[0-4])d[1-5](t([1-9]|0[1-9]|1[0-9]|b[1-9]|p)|:(warm|iv|log|week))$/.test(k)&&validObj(v)&&['верно','частично','неверно'].includes(v.v)&&typeof v.f==='string')d.notes.ai[k]={v:v.v,f:v.f.slice(0,3000),s:typeof v.s==='string'?v.s.slice(0,1000):'',d:dateValid(v.d)?v.d:'',a:typeof v.a==='string'?v.a.slice(0,20):''};
   /* written answers to the interview questions of a lesson */
   if(validObj(nt.iv))for(const[k,v]of Object.entries(nt.iv))if(dayKey.test(k)&&typeof v==='string'&&v)d.notes.iv[k]=v.slice(0,5000);
   if(validObj(nt.recall))for(const[k,v]of Object.entries(nt.recall))if(dayKey.test(k)&&typeof v==='string'&&v)d.notes.recall[k]=v.slice(0,5000);
@@ -1913,7 +1913,7 @@ function logHtml(n,i){
       <div class="note"><b>После H3/H4:</b> объяснить решение, закрыть пример, написать заново, решить похожую задачу, назвать ошибку. Отметка занятия не заменяет проверку этих действий.</div>
       <label class="checkline"><input id="f-done" type="checkbox" name="completed" ${l.completed?'checked':''}>Занятие выполнено; результат и проверки записаны. Назначить повторения +1 / +3 / +7 / +14 дней.</label>
       <div class="error" id="dayError" role="alert"></div>
-      <div class="row"><button class="btn st-submit" type="submit" id="saveDay">${icon('check')} ${saved.completed?'Обновить запись':'Сохранить запись'}</button></div></form>
+      <div class="row"><button class="btn st-submit" type="submit" id="saveDay">${icon('check')} ${saved.completed?'Обновить запись':'Сохранить запись'}</button></div>${aiBox(id+':log')}</form>
     <p class="small muted">Повторения считаются от фактической даты завершения, а не от плановой. Напоминания находятся внутри файла; внешние уведомления не создаются. Для проверки недели используй отдельную форму оценки.</p>`;
 }
 function scheduleDetails(i){return`<details class="more"><summary>${icon('down')} Показать расписание занятия</summary><div><div class="tabs-mini"><button class="btn btn-sm" aria-pressed="true" data-session="normal">Минимум · 4 ч</button><button class="btn btn-sm" aria-pressed="false" data-session="more">Продолжение · до 6 ч</button><button class="btn btn-sm" aria-pressed="false" data-session="heavy">Тяжёлый день · 90 мин</button></div><div id="sessionSchedule">${scheduleHtml(false,i===4)}</div></div></details>`}
@@ -1969,6 +1969,7 @@ function openScore(n){
     <details class="more"><summary>${icon('down')} Задачи проверки и что передать</summary><div><ul class="small"><li>Темы, фактические часы, первую самостоятельную попытку и уровень помощи.</li><li>Код, обычные и ошибочные тесты, главное затруднение.</li><li>Участок проекта, commit/diff и использованную документацию, если они были.</li></ul><p class="small"><b>Задача:</b> ${esc(w.exam)}</p><p class="small"><b>Поиск ошибки:</b> ${esc(w.debug)}</p></div></details>
     <form id="scoreForm" data-week="${n}" autocomplete="off"><div class="formgrid"><label>Дата проверки<input id="s-date" name="date" type="date" max="${today()}" value="${esc(s.date||today())}"></label><label>Кто проверил<input id="s-rev" name="reviewer" type="text" placeholder="Наставник / преподаватель / самопроверка" value="${esc(s.reviewer||'')}"></label>${weights.map(([k,t,m])=>`<label>${t} · максимум ${m}<input id="s-${k}" type="number" name="${k}" min="0" max="${m}" step="1" value="${esc(s[k]??'')}" placeholder="Нет оценки"></label>`).join('')}<label class="full">Доказательства по критериям<textarea id="s-ev" name="evidence" placeholder="Ссылки/файлы и факты: задача, код, проверки, отладка, объяснение, помощь, документация.">${esc(s.evidence||'')}</textarea></label><label class="full">Решение по результату<select id="s-dec" name="decision">${['провести диагностику','двигаться дальше','частично повторить','повторить тему','уменьшить сложность','увеличить сложность'].map(t=>`<option ${s.decision===t?'selected':''}>${t}</option>`).join('')}</select></label><label class="full">Повторяющаяся ошибка и план пяти следующих занятий<textarea id="s-next" name="next">${esc(s.next||'')}</textarea></label></div>
     <div id="scorePreview" style="margin-top:14px">${gaugeHtml(s)}</div><div class="error" id="scoreError" role="alert" style="margin-top:10px"></div></form>
+    ${aiBox(`w${n}d5:week`)}
     <p class="formhint">Неполные поля сохраняются как черновик без итоговой оценки. При красном результате решение «двигаться дальше» недопустимо. Жёлтый результат требует адресного повторения.</p></div>
   <div class="sheet-foot"><button class="btn" data-close="scoreDialog">Закрыть</button><span class="spacer"></span><button class="btn btn-gold" type="submit" form="scoreForm">${icon('check')} Сохранить проверку</button></div>`;
   show('scoreDialog');
@@ -2278,8 +2279,44 @@ function aiBox(key){
 }
 const numbered=list=>(list||[]).map((x,k)=>`${k+1}. ${typeof x==='string'?x:x.q}`).join('\n');
 /* what goes to the reviewer: the task, one's own answer, autotest results and the reference (the reviewer must not show it) */
+const field=(form,name)=>String(form?.elements[name]?.value??'').trim();
+/* facts the site knows about a lesson or a week: the reviewer checks the written record against them */
+function dayFacts(n,i){
+  const id=dkey(n,i),tasks=Object.entries(state.tasks).filter(([k])=>k.startsWith(id+'t')),q=state.quiz[id],l=state.days[id];
+  return[`Задач с автопроверкой решено: ${tasks.filter(([,t])=>t.passed).length} из ${tasks.length} начатых${tasks.length?` (помощь: ${tasks.map(([,t])=>t.hint).join(', ')})`:''}.`,
+    q?`Тест занятия: лучший результат ${q.best}%, с первой попытки ${q.first}%.`:'Тест занятия не пройден.',
+    l?.completed?'Занятие уже отмечено выполненным.':'Занятие ещё не отмечено выполненным.'].join('\n');
+}
+function weekFacts(n){
+  const w=W[n-1],done=completeCount(w),logs=w.days.map((_,i)=>state.days[dkey(n,i)]).filter(l=>l?.completed),ind=logs.filter(l=>l.independence!=='').map(l=>Number(l.independence));
+  const tasks=Object.entries(state.tasks).filter(([k])=>new RegExp(`^w${n}d[1-5]t`).test(k));
+  return[`Выполнено занятий: ${done} из 5.`,ind.length?`Самостоятельность по журналу: ${ind.join(', ')} (средняя ${(ind.reduce((a,b)=>a+b,0)/ind.length).toFixed(1)}).`:'Самостоятельность в журнале не записана.',
+    `Задач с автопроверкой решено: ${tasks.filter(([,t])=>t.passed).length} из ${tasks.length} начатых, без подсказок — ${tasks.filter(([,t])=>t.passed&&t.hint==='H0').length}.`,
+    ...w.days.map((_,i)=>{const q=state.quiz[dkey(n,i)];return q?`Тест дня ${i+1}: лучший ${q.best}%.`:''}).filter(Boolean)].join('\n');
+}
 function aiPayload(key){
-  if(!lesson||!lessonContent)return{err:'Открой занятие с материалом.'};
+  const wk=key.match(/^w(\d+)d5:week$/);
+  if(wk){
+    const n=Number(wk[1]),w=W[n-1],f=$('#scoreForm');
+    if(!f)return{err:'Открой форму проверки недели.'};
+    const scores=weights.map(([k,t,m])=>`${t}: ${field(f,k)||'нет оценки'} из ${m}`).join('\n'),ev=field(f,'evidence');
+    if(!ev)return{err:'Сначала впиши доказательства по критериям.'};
+    return{kind:'week',topic:`Неделя ${n}: ${w.title}`,task:[`Цель недели: ${w.goal}`,`Что показать: ${w.artifact}`,`Самостоятельная задача: ${w.exam}`,`Поиск ошибки: ${w.debug}`,`Объяснить: ${w.questions.join('; ')}`].join('\n'),
+      answer:[scores,`Доказательства: ${ev}`,`Решение: ${field(f,'decision')}`,`Повторяющаяся ошибка и план: ${field(f,'next')||'не записано'}`,`Кто проверял: ${field(f,'reviewer')||'не указано'}`].join('\n'),tests:weekFacts(n)};
+  }
+  if(!lesson)return{err:'Открой занятие.'};
+  if(key===dkey(lesson.n,lesson.i)+':log'){
+    const{n,i}=lesson,d=W[n-1].days[i],f=$('#dayForm');
+    if(!f)return{err:'Открой журнал занятия.'};
+    const outcome=field(f,'outcome');
+    if(!outcome)return{err:'Сначала запиши, что сделал и какой результат получил.'};
+    const ind=field(f,'independence');
+    return{kind:'journal',topic:d.title,task:[`Темы: ${d.learn.join('; ')}`,`Практика: ${d.task}`,`Что проверить: ${d.checks.join('; ')}`].join('\n'),
+      answer:[`Дата: ${field(f,'date')}, минут: ${field(f,'minutes')||'не указано'}`,`Самостоятельность: ${ind===''?'не оценена':ind+'/4'}`,`Максимальная помощь: ${field(f,'hint')||'не записана'}`,
+        `Результат: ${outcome}`,`Доказательство: ${field(f,'evidence')||'нет'}`,`Проверки: ${field(f,'tests')||'нет'}`,`Ошибка и причина: ${field(f,'error')||'нет'}`,
+        `Commit: ${field(f,'commit')||'нет'}`,`Документация: ${field(f,'docs')||'нет'}`,`Следующее действие: ${field(f,'decision')}`].join('\n'),tests:dayFacts(n,i)};
+  }
+  if(!lessonContent)return{err:'Открой занятие с материалом.'};
   const{n,i}=lesson,L=lessonContent,id=dkey(n,i),topic=W[n-1].days[i].title;
   if(key===id+':warm'){
     const answer=(state.notes.recall[id]||'').trim();
