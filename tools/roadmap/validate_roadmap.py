@@ -88,6 +88,10 @@ def main():
                 problems.append(f"{slug}: в полном файле нет описания")
             if not v.get("links"):
                 problems.append(f"{slug}: в полном файле нет ссылок на материалы")
+            if not v.get("text_ru") or len(v["text_ru"]) != len(v["text"]):
+                problems.append(f"{slug}: нет перевода описания (python_full_ru.json, затем build_roadmap.py --full --offline)")
+            if any(not l.get("title_ru") for l in v.get("links", [])):
+                problems.append(f"{slug}: не все названия ссылок переведены")
             for link in v.get("links", []):
                 if not re.match(r"^https?://", link["url"]):
                     problems.append(f"{slug}: недопустимая ссылка {link['url']!r}")

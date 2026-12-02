@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated": "2026-12-01",
+ "generated": "2026-12-02",
  "roadmapUpdated": "2026-11-20T17:20:51.158Z",
  "source": "https://github.com/nilbuild/developer-roadmap",
  "notice": "Содержимое roadmap.sh защищено авторским правом (Kamran Ahmed); лицензия разрешает только личное использование. Файл лежит в приватном репозитории и на личном сайте: не делай их публичными с этим файлом.",
@@ -14,18 +14,24 @@
     {
      "kind": "article",
      "title": "Tutorial Series: How to Code in Python",
-     "url": "https://www.digitalocean.com/community/tutorials/how-to-write-your-first-python-3-program"
+     "url": "https://www.digitalocean.com/community/tutorials/how-to-write-your-first-python-3-program",
+     "title_ru": "Серия уроков: как программировать на Python"
     },
     {
      "kind": "article",
      "title": "Google's Python Class",
-     "url": "https://developers.google.com/edu/python"
+     "url": "https://developers.google.com/edu/python",
+     "title_ru": "Курс Python от Google"
     },
     {
      "kind": "video",
      "title": "Learn Python - Full Course",
-     "url": "https://www.youtube.com/watch?v=4M87qBgpafk"
+     "url": "https://www.youtube.com/watch?v=4M87qBgpafk",
+     "title_ru": "Изучаем Python: полный курс"
     }
+   ],
+   "text_ru": [
+    "Python — высокоуровневый интерпретируемый язык программирования общего назначения. Его философия ставит на первое место читаемость кода, а блоки в нём задаются значимыми отступами. Python использует динамическую типизацию и автоматическую сборку мусора."
    ]
   },
   "basic-syntax": {
@@ -37,23 +43,30 @@
     {
      "kind": "article",
      "title": "Python Basics",
-     "url": "https://www.tutorialspoint.com/python/python_basic_syntax.htm"
+     "url": "https://www.tutorialspoint.com/python/python_basic_syntax.htm",
+     "title_ru": "Основы Python"
     },
     {
      "kind": "article",
      "title": "Fix \"Invalid Syntax\" in Python (8 Common Causes)",
-     "url": "https://roadmap.sh/python/invalid-syntax"
+     "url": "https://roadmap.sh/python/invalid-syntax",
+     "title_ru": "Как исправить «Invalid Syntax» в Python: 8 частых причин"
     },
     {
      "kind": "article",
      "title": "Python Print New Line: Methods, Examples, and Best Practices",
-     "url": "https://roadmap.sh/python/print-new-line"
+     "url": "https://roadmap.sh/python/print-new-line",
+     "title_ru": "Перевод строки в print в Python: способы, примеры и лучшие практики"
     },
     {
      "kind": "video",
      "title": "Python for Beginners - Learn Python in 1 Hour",
-     "url": "https://www.youtube.com/watch?v=kqtD5dpn9C8"
+     "url": "https://www.youtube.com/watch?v=kqtD5dpn9C8",
+     "title_ru": "Python для начинающих: изучаем Python за 1 час"
     }
+   ],
+   "text_ru": [
+    "Синтаксис Python задуман читаемым и лаконичным. Вместо фигурных скобок блоки кода задаются отступами (по соглашению — четыре пробела). Строка, которая открывает блок, например оператор `if`, цикл или определение функции, заканчивается двоеточием. Инструкция обычно заканчивается вместе со строкой, точка с запятой не нужна. Комментарии начинаются с `#`. Переменная создаётся простым присваиванием, объявлять тип не требуется. Идентификаторы чувствительны к регистру. Официальное руководство по стилю PEP 8 описывает соглашения, например имена в стиле `snake_case` для переменных и функций."
    ]
   },
   "variables-and-data-types": {
@@ -65,28 +78,36 @@
     {
      "kind": "article",
      "title": "Variables in Python",
-     "url": "https://realpython.com/python-variables"
+     "url": "https://realpython.com/python-variables",
+     "title_ru": "Переменные в Python"
     },
     {
      "kind": "article",
      "title": "Python for Beginners: Data Types",
-     "url": "https://thenewstack.io/python-for-beginners-data-types/"
+     "url": "https://thenewstack.io/python-for-beginners-data-types/",
+     "title_ru": "Python для начинающих: типы данных"
     },
     {
      "kind": "article",
      "title": "Python Null (None): Guide to Missing Values and NoneType",
-     "url": "https://roadmap.sh/python/null"
+     "url": "https://roadmap.sh/python/null",
+     "title_ru": "Null в Python (None): отсутствующие значения и NoneType"
     },
     {
      "kind": "article",
      "title": "Python Max Int: Understanding Arbitrary Precision Integers",
-     "url": "https://roadmap.sh/python/max-int"
+     "url": "https://roadmap.sh/python/max-int",
+     "title_ru": "Максимальное int в Python: целые числа произвольной точности"
     },
     {
      "kind": "video",
      "title": "Python Variables and Data Types",
-     "url": "https://www.youtube.com/playlist?list=PLBlnK6fEyqRhN-sfWgCU1z_Qhakc1AGOn"
+     "url": "https://www.youtube.com/playlist?list=PLBlnK6fEyqRhN-sfWgCU1z_Qhakc1AGOn",
+     "title_ru": "Переменные и типы данных в Python"
     }
+   ],
+   "text_ru": [
+    "Переменные хранят информацию, к которой программа обращается и которую изменяет. Они также дают данным понятное имя, поэтому программу легче понять и читателю, и самому автору. Переменную удобно представлять как контейнер с информацией. Её единственная задача — обозначить данные и хранить их в памяти. Затем эти данные можно использовать в любом месте программы."
    ]
   },
   "operators": {
@@ -98,33 +119,42 @@
     {
      "kind": "article",
      "title": "Python Operators",
-     "url": "https://www.w3schools.com/python/python_operators.asp"
+     "url": "https://www.w3schools.com/python/python_operators.asp",
+     "title_ru": "Операторы в Python"
     },
     {
      "kind": "article",
      "title": "Python Division: Operators, Floor Division, and Examples",
-     "url": "https://roadmap.sh/python/division"
+     "url": "https://roadmap.sh/python/division",
+     "title_ru": "Деление в Python: операторы, целочисленное деление и примеры"
     },
     {
      "kind": "article",
      "title": "Python Modulo Operator (%): Complete Guide with Examples",
-     "url": "https://roadmap.sh/python/modulo"
+     "url": "https://roadmap.sh/python/modulo",
+     "title_ru": "Оператор остатка от деления (%) в Python: полное руководство с примерами"
     },
     {
      "kind": "article",
      "title": "Python not Operator: The Complete Guide to Logical Negation",
-     "url": "https://roadmap.sh/python/not-operator"
+     "url": "https://roadmap.sh/python/not-operator",
+     "title_ru": "Оператор not в Python: полное руководство по логическому отрицанию"
     },
     {
      "kind": "article",
      "title": "The or Operator in Python: Complete Guide with Examples",
-     "url": "https://roadmap.sh/python/or"
+     "url": "https://roadmap.sh/python/or",
+     "title_ru": "Оператор or в Python: полное руководство с примерами"
     },
     {
      "kind": "article",
      "title": "Python Exponent: 5 Methods for Exponentiation + Applications",
-     "url": "https://roadmap.sh/python/exponent"
+     "url": "https://roadmap.sh/python/exponent",
+     "title_ru": "Возведение в степень в Python: 5 способов и применение"
     }
+   ],
+   "text_ru": [
+    "Операторы — это символы или ключевые слова, которые выполняют действия над значениями и переменными. В Python есть несколько видов операторов. Арифметические (+, -, *, /) нужны для вычислений. Операторы сравнения (==, !=, <, >) проверяют отношения между значениями. Логические операторы (and, or, not) объединяют условия. Кроме того, есть операторы присваивания (=, +=, -=) для сохранения и обновления значений, побитовые операторы для работы с двоичными данными и операторы принадлежности (in, not in), которые проверяют, есть ли значение в последовательности, например в списке или строке."
    ]
   },
   "matmul": {
@@ -136,13 +166,18 @@
     {
      "kind": "official",
      "title": "A dedicated infix operator for matrix multiplication",
-     "url": "https://peps.python.org/pep-0465/"
+     "url": "https://peps.python.org/pep-0465/",
+     "title_ru": "Отдельный инфиксный оператор для матричного умножения"
     },
     {
      "kind": "article",
      "title": "Matrix Multiplication in Python: The Complete Decision Guide",
-     "url": "https://roadmap.sh/python-data-analysis/matrix-multiplication"
+     "url": "https://roadmap.sh/python-data-analysis/matrix-multiplication",
+     "title_ru": "Матричное умножение в Python: полное руководство по выбору способа"
     }
+   ],
+   "text_ru": [
+    "Символ @ — бинарный оператор матричного умножения двух объектов, например массивов NumPy или обычных списков Python, преобразованных в матрицы. Он появился в PEP 465 и даёт чистый, читаемый синтаксис, который отличает матричное умножение от обычного поэлементного умножения. Поэлементное умножение обычно выполняет оператор звёздочка (*)."
    ]
   },
   "type-casting": {
@@ -154,13 +189,18 @@
     {
      "kind": "article",
      "title": "Type Conversion and Casting",
-     "url": "https://www.programiz.com/python-programming/type-conversion-and-casting"
+     "url": "https://www.programiz.com/python-programming/type-conversion-and-casting",
+     "title_ru": "Преобразование и приведение типов"
     },
     {
      "kind": "article",
      "title": "Python Division: Operators, Floor Division, and Examples",
-     "url": "https://roadmap.sh/python/division"
+     "url": "https://roadmap.sh/python/division",
+     "title_ru": "Деление в Python: операторы, целочисленное деление и примеры"
     }
+   ],
+   "text_ru": [
+    "Преобразование значения одного типа данных (целого числа, строки, числа с плавающей точкой и т. д.) в другой тип называется преобразованием типов. В Python есть два вида преобразования типов: неявное и явное."
    ]
   },
   "working-with-strings": {
@@ -172,23 +212,30 @@
     {
      "kind": "official",
      "title": "string — Common string operations",
-     "url": "https://docs.python.org/3/library/string.html"
+     "url": "https://docs.python.org/3/library/string.html",
+     "title_ru": "string — стандартные операции со строками"
     },
     {
      "kind": "article",
      "title": "Python Print New Line: Methods, Examples, and Best Practices",
-     "url": "https://roadmap.sh/python/print-new-line"
+     "url": "https://roadmap.sh/python/print-new-line",
+     "title_ru": "Перевод строки в print в Python: способы, примеры и лучшие практики"
     },
     {
      "kind": "article",
      "title": "Python Multiline Strings: The Complete Guide",
-     "url": "https://roadmap.sh/python/multiline-strings"
+     "url": "https://roadmap.sh/python/multiline-strings",
+     "title_ru": "Многострочные строки в Python: полное руководство"
     },
     {
      "kind": "video",
      "title": "String methods in Python are easy 〰️",
-     "url": "https://www.youtube.com/watch?v=tb6EYiHtcXU"
+     "url": "https://www.youtube.com/watch?v=tb6EYiHtcXU",
+     "title_ru": "Методы строк в Python — это просто 〰️"
     }
+   ],
+   "text_ru": [
+    "Строки в Python — это последовательности символов, которые представляют текст. Строку создают, заключая символы в одинарные, двойные или тройные кавычки. Строки неизменяемы: после создания их значение нельзя изменить напрямую. Типичные операции — доступ к отдельным символам по индексу, срезы для получения подстрок, конкатенация оператором `+` и встроенные методы для обработки и форматирования текста."
    ]
   },
   "conditionals": {
@@ -200,28 +247,36 @@
     {
      "kind": "article",
      "title": "Conditional Statements in Python",
-     "url": "https://realpython.com/python-conditional-statements/"
+     "url": "https://realpython.com/python-conditional-statements/",
+     "title_ru": "Условные операторы в Python"
     },
     {
      "kind": "article",
      "title": "Python Switch Statement 101: Match-case and alternatives",
-     "url": "https://roadmap.sh/python/switch"
+     "url": "https://roadmap.sh/python/switch",
+     "title_ru": "Switch в Python: match-case и альтернативы"
     },
     {
      "kind": "article",
      "title": "How to Use a Match Statement in Python",
-     "url": "https://learnpython.com/blog/python-match-case-statement/"
+     "url": "https://learnpython.com/blog/python-match-case-statement/",
+     "title_ru": "Как использовать оператор match в Python"
     },
     {
      "kind": "article",
      "title": "Python not Operator: The Complete Guide to Logical Negation",
-     "url": "https://roadmap.sh/python/not-operator"
+     "url": "https://roadmap.sh/python/not-operator",
+     "title_ru": "Оператор not в Python: полное руководство по логическому отрицанию"
     },
     {
      "kind": "article",
      "title": "The or Operator in Python: Complete Guide with Examples",
-     "url": "https://roadmap.sh/python/or"
+     "url": "https://roadmap.sh/python/or",
+     "title_ru": "Оператор or в Python: полное руководство с примерами"
     }
+   ],
+   "text_ru": [
+    "Условные операторы в Python выполняют разные действия в зависимости от того, истинно или ложно определённое условие. Для этого в Python есть конструкции _if-elif-else_ и MATCH-CASE."
    ]
   },
   "loops": {
@@ -233,18 +288,24 @@
     {
      "kind": "article",
      "title": "Python \"while\" Loops (Indefinite Iteration)",
-     "url": "https://realpython.com/python-while-loop/"
+     "url": "https://realpython.com/python-while-loop/",
+     "title_ru": "Циклы while в Python (неопределённое число итераций)"
     },
     {
      "kind": "article",
      "title": "Python \"for\" Loops (Definite Iteration)",
-     "url": "https://realpython.com/python-for-loop/#the-guts-of-the-python-for-loop"
+     "url": "https://realpython.com/python-for-loop/#the-guts-of-the-python-for-loop",
+     "title_ru": "Циклы for в Python (определённое число итераций)"
     },
     {
      "kind": "video",
      "title": "Python For Loops",
-     "url": "https://www.youtube.com/watch?v=KWgYha0clzw"
+     "url": "https://www.youtube.com/watch?v=KWgYha0clzw",
+     "title_ru": "Циклы for в Python"
     }
+   ],
+   "text_ru": [
+    "Циклы — это конструкции, которые многократно выполняют блок кода, пока условие остаётся истинным, или заданное число раз. В Python два основных вида циклов. Цикл `for` обычно служит для перебора последовательности, например списка, кортежа или строки. Цикл `while` выполняется до тех пор, пока заданное логическое условие не станет ложным. Циклы необходимы, чтобы автоматизировать повторяющиеся действия и эффективно обрабатывать наборы данных."
    ]
   },
   "lists": {
@@ -256,23 +317,30 @@
     {
      "kind": "official",
      "title": "Python Official Documentation on Lists",
-     "url": "https://docs.python.org/3/tutorial/introduction.html#lists"
+     "url": "https://docs.python.org/3/tutorial/introduction.html#lists",
+     "title_ru": "Официальная документация Python о списках"
     },
     {
      "kind": "article",
      "title": "Python for Beginners: Lists",
-     "url": "https://thenewstack.io/python-for-beginners-lists/"
+     "url": "https://thenewstack.io/python-for-beginners-lists/",
+     "title_ru": "Python для начинающих: списки"
     },
     {
      "kind": "article",
      "title": "Python Remove from List: Full Guide + Examples",
-     "url": "https://roadmap.sh/python/remove-item-from-list"
+     "url": "https://roadmap.sh/python/remove-item-from-list",
+     "title_ru": "Удаление из списка в Python: полное руководство с примерами"
     },
     {
      "kind": "video",
      "title": "Lists in Python",
-     "url": "https://www.youtube.com/playlist?list=PLBlnK6fEyqRjSgal6OIEfzK4upXvkHSxW"
+     "url": "https://www.youtube.com/playlist?list=PLBlnK6fEyqRjSgal6OIEfzK4upXvkHSxW",
+     "title_ru": "Списки в Python"
     }
+   ],
+   "text_ru": [
+    "Списки — базовая структура данных Python для хранения упорядоченного набора элементов. Элементы могут быть разных типов: числа, строки и даже другие списки. Списки изменяемы: после создания в них можно добавлять, удалять и изменять элементы. Список записывают в квадратных скобках `[]`, элементы разделяют запятыми."
    ]
   },
   "tuples": {
@@ -284,23 +352,30 @@
     {
      "kind": "official",
      "title": "Tuples Documentation",
-     "url": "https://docs.python.org/3/tutorial/datastructures.html#tuples-and-sequences"
+     "url": "https://docs.python.org/3/tutorial/datastructures.html#tuples-and-sequences",
+     "title_ru": "Документация о кортежах"
     },
     {
      "kind": "article",
      "title": "When and How to Use Tuples",
-     "url": "https://thenewstack.io/python-for-beginners-when-and-how-to-use-tuples/"
+     "url": "https://thenewstack.io/python-for-beginners-when-and-how-to-use-tuples/",
+     "title_ru": "Когда и как использовать кортежи"
     },
     {
      "kind": "article",
      "title": "Python Return Multiple Values: 4 Methods & Examples",
-     "url": "https://roadmap.sh/python/return-multiple-values"
+     "url": "https://roadmap.sh/python/return-multiple-values",
+     "title_ru": "Возврат нескольких значений в Python: 4 способа и примеры"
     },
     {
      "kind": "video",
      "title": "why are Tuples even a thing?",
-     "url": "https://www.youtube.com/watch?v=fR_D_KIAYrE"
+     "url": "https://www.youtube.com/watch?v=fR_D_KIAYrE",
+     "title_ru": "Зачем вообще нужны кортежи?"
     }
+   ],
+   "text_ru": [
+    "Кортеж — упорядоченный неизменяемый набор элементов в Python. В отличие от списка, кортеж нельзя изменить после создания. Поэтому кортежи удобны для фиксированных данных, которые не должны меняться: координат, параметров конфигурации, записей. Кортежи поддерживают индексацию, перебор и распаковку. Кортеж можно использовать как ключ словаря, только если все его элементы хешируемы. Кортежем также удобно группировать несколько значений, возвращаемых из функции."
    ]
   },
   "sets": {
@@ -312,18 +387,24 @@
     {
      "kind": "official",
      "title": "Python Official Documentation on Sets",
-     "url": "https://docs.python.org/3/tutorial/datastructures.html#sets"
+     "url": "https://docs.python.org/3/tutorial/datastructures.html#sets",
+     "title_ru": "Официальная документация Python о множествах"
     },
     {
      "kind": "article",
      "title": "An In-Depth Guide to Working with Python Sets",
-     "url": "https://learnpython.com/blog/python-sets/"
+     "url": "https://learnpython.com/blog/python-sets/",
+     "title_ru": "Подробное руководство по работе с множествами в Python"
     },
     {
      "kind": "video",
      "title": "Python Sets tutorial for Beginners",
-     "url": "https://www.youtube.com/watch?v=t9j8lCUGZXo"
+     "url": "https://www.youtube.com/watch?v=t9j8lCUGZXo",
+     "title_ru": "Множества в Python: руководство для начинающих"
     }
+   ],
+   "text_ru": [
+    "Множество в Python — неупорядоченная коллекция, которая поддерживает перебор, изменяема и не содержит повторяющихся элементов. Порядок элементов во множестве не определён, при этом элементы могут быть разными. Главное преимущество множества перед списком — очень быстрая проверка того, содержится ли в нём конкретный элемент."
    ]
   },
   "dictionaries": {
@@ -335,23 +416,30 @@
     {
      "kind": "official",
      "title": "Dictionaries in Python",
-     "url": "https://docs.python.org/3/tutorial/datastructures.html#dictionaries"
+     "url": "https://docs.python.org/3/tutorial/datastructures.html#dictionaries",
+     "title_ru": "Словари в Python"
     },
     {
      "kind": "article",
      "title": "Dictionaries in Python",
-     "url": "https://realpython.com/python-dicts/"
+     "url": "https://realpython.com/python-dicts/",
+     "title_ru": "Словари в Python"
     },
     {
      "kind": "article",
      "title": "Hashmaps in Python: Master Implementation and Use Cases",
-     "url": "https://roadmap.sh/python/hashmap"
+     "url": "https://roadmap.sh/python/hashmap",
+     "title_ru": "Хеш-таблицы в Python: реализация и сценарии использования"
     },
     {
      "kind": "article",
      "title": "Python KeyError Exceptions: Causes and Fixes",
-     "url": "https://roadmap.sh/python/keyerror"
+     "url": "https://roadmap.sh/python/keyerror",
+     "title_ru": "Исключение KeyError в Python: причины и решения"
     }
+   ],
+   "text_ru": [
+    "Словарь в Python — встроенный тип данных для хранения пар «ключ — значение». Каждый ключ в словаре уникален и связан со своим значением. Начиная с Python 3.7, словари сохраняют порядок добавления элементов."
    ]
   },
   "functions-builtin-functions": {
@@ -363,28 +451,36 @@
     {
      "kind": "official",
      "title": "Built-in Functions in Python",
-     "url": "https://docs.python.org/3/library/functions.html"
+     "url": "https://docs.python.org/3/library/functions.html",
+     "title_ru": "Встроенные функции в Python"
     },
     {
      "kind": "article",
      "title": "Defining Python Functions",
-     "url": "https://realpython.com/defining-your-own-python-function/"
+     "url": "https://realpython.com/defining-your-own-python-function/",
+     "title_ru": "Определение функций в Python"
     },
     {
      "kind": "article",
      "title": "How to Return Multiple Values in Python (and When to Use Each Method)",
-     "url": "https://roadmap.sh/python/return-multiple-values"
+     "url": "https://roadmap.sh/python/return-multiple-values",
+     "title_ru": "Как вернуть несколько значений в Python (и когда какой способ выбрать)"
     },
     {
      "kind": "article",
      "title": "Master Python Filter: Syntax, Examples, and Best Practices",
-     "url": "https://roadmap.sh/python/filter"
+     "url": "https://roadmap.sh/python/filter",
+     "title_ru": "filter в Python: синтаксис, примеры и лучшие практики"
     },
     {
      "kind": "article",
      "title": "Python reduce(): The Complete Guide (With Examples)",
-     "url": "https://roadmap.sh/python/reduce"
+     "url": "https://roadmap.sh/python/reduce",
+     "title_ru": "reduce() в Python: полное руководство с примерами"
     }
+   ],
+   "text_ru": [
+    "Функция — это переиспользуемый блок кода, который выполняет определённую задачу при вызове. Функции есть в каждом языке программирования: они делают код модульным и позволяют использовать его повторно. В Python функцию определяют ключевым словом `def`, после которого пишут идентификатор (имя) функции, круглые скобки и двоеточие."
    ]
   },
   "exceptions": {
@@ -396,23 +492,30 @@
     {
      "kind": "official",
      "title": "Exceptions Documentation",
-     "url": "https://docs.python.org/3/tutorial/errors.html#exceptions"
+     "url": "https://docs.python.org/3/tutorial/errors.html#exceptions",
+     "title_ru": "Документация об исключениях"
     },
     {
      "kind": "article",
      "title": "Python KeyError Exceptions: Causes and Fixes Explained",
-     "url": "https://roadmap.sh/python/keyerror"
+     "url": "https://roadmap.sh/python/keyerror",
+     "title_ru": "Исключение KeyError в Python: причины и решения"
     },
     {
      "kind": "article",
      "title": "Fix \"Invalid Syntax\" in Python (8 Common Causes)",
-     "url": "https://roadmap.sh/python/invalid-syntax"
+     "url": "https://roadmap.sh/python/invalid-syntax",
+     "title_ru": "Как исправить «Invalid Syntax» в Python: 8 частых причин"
     },
     {
      "kind": "video",
      "title": "Exception Handling in Python",
-     "url": "https://www.youtube.com/watch?v=V_NXT2-QIlE"
+     "url": "https://www.youtube.com/watch?v=V_NXT2-QIlE",
+     "title_ru": "Обработка исключений в Python"
     }
+   ],
+   "text_ru": [
+    "Исключения — это ошибки, которые возникают в Python во время выполнения программы. Python не обязательно сразу останавливает программу: такие ошибки можно обработать блоками `try`, `except`, `else` и `finally`. Правильная обработка исключений помогает справляться с непредвиденными ситуациями, например некорректным вводом, отсутствующими файлами или сбоями сети. Так программа становится надёжнее, а приложение при сбое завершается корректно."
    ]
   },
   "comments": {
@@ -424,13 +527,18 @@
     {
      "kind": "official",
      "title": "Docstring Conventions",
-     "url": "https://peps.python.org/pep-0257/"
+     "url": "https://peps.python.org/pep-0257/",
+     "title_ru": "Соглашения о строках документации"
     },
     {
      "kind": "article",
      "title": "Python Comments",
-     "url": "https://www.w3schools.com/python/python_comments.asp"
+     "url": "https://www.w3schools.com/python/python_comments.asp",
+     "title_ru": "Комментарии в Python"
     }
+   ],
+   "text_ru": [
+    "Строки документации (docstrings) и комментарии описывают, что делает код и почему. Строка документации — это строковый литерал сразу после определения функции, класса или модуля. Она доступна через атрибут объекта `__doc__`, и инструменты используют её для автоматической генерации документации. Комментарии начинаются с # и поясняют отдельные строки или блоки кода; интерпретатор их игнорирует. Строка документации обычно описывает назначение функции, её параметры и возвращаемое значение. Комментарии же поясняют сложную логику или причины выбора конкретной реализации."
    ]
   },
   "type-annot": {
@@ -442,13 +550,18 @@
     {
      "kind": "official",
      "title": "Type Annotations",
-     "url": "https://typing.python.org/en/latest/spec/annotations.html"
+     "url": "https://typing.python.org/en/latest/spec/annotations.html",
+     "title_ru": "Аннотации типов"
     },
     {
      "kind": "article",
      "title": "Understanding type annotation in Python",
-     "url": "https://blog.logrocket.com/understanding-type-annotation-python/"
+     "url": "https://blog.logrocket.com/understanding-type-annotation-python/",
+     "title_ru": "Аннотации типов в Python: как они устроены"
     }
+   ],
+   "text_ru": [
+    "Аннотации типов позволяют указать ожидаемые типы переменных, параметров функций и возвращаемых значений в Python. Интерпретатор не проверяет эти подсказки во время выполнения, но инструменты вроде mypy и pyright используют их, чтобы находить ошибки типов до запуска. Например, функция может быть объявлена как def add(a: int, b: int) -> int: — это значит, что она принимает целые числа и возвращает целое число. Аннотации типов делают код понятнее и помогают находить ошибки раньше, особенно в больших проектах."
    ]
   },
   "data-structures-algorithms": {
@@ -460,23 +573,30 @@
     {
      "kind": "roadmap",
      "title": "Visit Dedicated DSA Roadmap",
-     "url": "https://roadmap.sh/datastructures-and-algorithms"
+     "url": "https://roadmap.sh/datastructures-and-algorithms",
+     "title_ru": "Отдельный roadmap по структурам данных и алгоритмам"
     },
     {
      "kind": "article",
      "title": "Hashmaps in Python: Master Implementation and Use Cases",
-     "url": "https://roadmap.sh/python/hashmap"
+     "url": "https://roadmap.sh/python/hashmap",
+     "title_ru": "Хеш-таблицы в Python: реализация и сценарии использования"
     },
     {
      "kind": "article",
      "title": "Binary search in Python 101: Implementation and use cases",
-     "url": "https://roadmap.sh/python/binary-search"
+     "url": "https://roadmap.sh/python/binary-search",
+     "title_ru": "Бинарный поиск в Python: реализация и сценарии использования"
     },
     {
      "kind": "video",
      "title": "Learn Data Structures and Algorithms in Python with Visualizations",
-     "url": "https://www.youtube.com/watch?v=ybe6EGe_wjo"
+     "url": "https://www.youtube.com/watch?v=ybe6EGe_wjo",
+     "title_ru": "Структуры данных и алгоритмы на Python с визуализациями"
     }
+   ],
+   "text_ru": [
+    "Структура данных — это именованное место для хранения и организации данных. Алгоритм — это последовательность шагов для решения определённой задачи. Знание структур данных и алгоритмов позволяет писать эффективные и оптимизированные программы."
    ]
   },
   "arrays-and-linked-lists": {
@@ -488,23 +608,30 @@
     {
      "kind": "article",
      "title": "Arrays in Python",
-     "url": "https://www.edureka.co/blog/arrays-in-python/"
+     "url": "https://www.edureka.co/blog/arrays-in-python/",
+     "title_ru": "Массивы в Python"
     },
     {
      "kind": "article",
      "title": "Linked Lists vs Python Lists: When to Use Each",
-     "url": "https://roadmap.sh/python/linked-list"
+     "url": "https://roadmap.sh/python/linked-list",
+     "title_ru": "Связные списки и списки Python: когда что использовать"
     },
     {
      "kind": "video",
      "title": "Array Data Structure | Illustrated Data Structures",
-     "url": "https://www.youtube.com/watch?v=QJNwK2uJyGs"
+     "url": "https://www.youtube.com/watch?v=QJNwK2uJyGs",
+     "title_ru": "Массив | Структуры данных в иллюстрациях"
     },
     {
      "kind": "video",
      "title": "Linked List Data Structure | Illustrated Data Structures",
-     "url": "https://www.youtube.com/watch?v=odW9FU8jPRQ"
+     "url": "https://www.youtube.com/watch?v=odW9FU8jPRQ",
+     "title_ru": "Связный список | Структуры данных в иллюстрациях"
     }
+   ],
+   "text_ru": [
+    "Массив хранит элементы в непрерывной области памяти. Поэтому адрес каждого элемента легко вычислить, и доступ к элементу по индексу быстрый. Связный список устроен гибче: его элементы обычно лежат в памяти не подряд, поэтому каждый элемент хранит дополнительную ссылку на следующий. От этой разницы в способе хранения зависит, какая структура данных лучше подходит в конкретной ситуации."
    ]
   },
   "hashmaps": {
@@ -516,23 +643,30 @@
     {
      "kind": "article",
      "title": "Hashmaps in Python: Master Implementation and Use Cases",
-     "url": "https://roadmap.sh/python/hashmap"
+     "url": "https://roadmap.sh/python/hashmap",
+     "title_ru": "Хеш-таблицы в Python: реализация и сценарии использования"
     },
     {
      "kind": "article",
      "title": "Build a Hash Table in Python",
-     "url": "https://realpython.com/python-hash-table/"
+     "url": "https://realpython.com/python-hash-table/",
+     "title_ru": "Создаём хеш-таблицу на Python"
     },
     {
      "kind": "article",
      "title": "Hash Tables and Hashmaps in Python",
-     "url": "https://www.edureka.co/blog/hash-tables-and-hashmaps-in-python/"
+     "url": "https://www.edureka.co/blog/hash-tables-and-hashmaps-in-python/",
+     "title_ru": "Хеш-таблицы в Python"
     },
     {
      "kind": "video",
      "title": "Hash Table Data Structure | Illustrated Data Structures",
-     "url": "https://www.youtube.com/watch?v=jalSiaIi8j4"
+     "url": "https://www.youtube.com/watch?v=jalSiaIi8j4",
+     "title_ru": "Хеш-таблица | Структуры данных в иллюстрациях"
     }
+   ],
+   "text_ru": [
+    "HashMap, HashTable, Map, Dictionary, ассоциативный массив — всё это названия одной и той же структуры данных. Она реализует абстрактный тип данных, который сопоставляет ключам значения."
    ]
   },
   "heaps-stacks-and-queues": {
@@ -544,18 +678,24 @@
     {
      "kind": "article",
      "title": "Heaps, Stacks, Queues",
-     "url": "https://stephanosterburg.gitbook.io/scrapbook/coding/coding-interview/data-structures/heaps-stacks-queues"
+     "url": "https://stephanosterburg.gitbook.io/scrapbook/coding/coding-interview/data-structures/heaps-stacks-queues",
+     "title_ru": "Кучи, стеки, очереди"
     },
     {
      "kind": "article",
      "title": "How to Implement Python Stack?",
-     "url": "https://realpython.com/how-to-implement-python-stack/"
+     "url": "https://realpython.com/how-to-implement-python-stack/",
+     "title_ru": "Как реализовать стек в Python?"
     },
     {
      "kind": "article",
      "title": "Python Stacks, Queues, and Priority Queues in Practice",
-     "url": "https://realpython.com/queue-in-python/"
+     "url": "https://realpython.com/queue-in-python/",
+     "title_ru": "Стеки, очереди и очереди с приоритетом в Python на практике"
     }
+   ],
+   "text_ru": [
+    "Кучи, стеки и очереди — базовые структуры данных, которые эффективно организуют данные по определённым правилам доступа. Стек работает по принципу LIFO («последним пришёл — первым вышел»): последний добавленный элемент извлекается первым, как в стопке тарелок. Очередь работает по принципу FIFO («первым пришёл — первым вышел»): первый добавленный элемент извлекается первым, как в очереди людей. Куча — особая древовидная структура, которая поддерживает определённый порядок. Обычно она позволяет быстро получить наименьший или наибольший элемент, поэтому хорошо подходит для задач с приоритетами."
    ]
   },
   "binary-search-tree": {
@@ -567,23 +707,30 @@
     {
      "kind": "article",
      "title": "Binary search in Python 101: Implementation and use cases",
-     "url": "https://roadmap.sh/python/binary-search"
+     "url": "https://roadmap.sh/python/binary-search",
+     "title_ru": "Бинарный поиск в Python: реализация и сценарии использования"
     },
     {
      "kind": "article",
      "title": "How to Implement Binary Search Tree in Python",
-     "url": "https://web.archive.org/web/20230601181553/https://www.section.io/engineering-education/implementing-binary-search-tree-using-python/"
+     "url": "https://web.archive.org/web/20230601181553/https://www.section.io/engineering-education/implementing-binary-search-tree-using-python/",
+     "title_ru": "Как реализовать бинарное дерево поиска в Python"
     },
     {
      "kind": "article",
      "title": "Binary Search Tree in Python",
-     "url": "https://www.pythonforbeginners.com/data-structures/binary-search-tree-in-python"
+     "url": "https://www.pythonforbeginners.com/data-structures/binary-search-tree-in-python",
+     "title_ru": "Бинарное дерево поиска в Python"
     },
     {
      "kind": "video",
      "title": "Tree Data Structure | Illustrated Data Structures",
-     "url": "https://www.youtube.com/watch?v=S2W3SXGPVyU"
+     "url": "https://www.youtube.com/watch?v=S2W3SXGPVyU",
+     "title_ru": "Дерево | Структуры данных в иллюстрациях"
     }
+   ],
+   "text_ru": [
+    "Бинарное дерево поиска, или упорядоченное (отсортированное) бинарное дерево, — это корневое бинарное дерево, в котором ключ каждого внутреннего узла больше всех ключей в его левом поддереве и меньше всех ключей в правом поддереве."
    ]
   },
   "recursion": {
@@ -595,18 +742,24 @@
     {
      "kind": "article",
      "title": "Recursion in Python: An Introduction",
-     "url": "https://realpython.com/python-recursion/"
+     "url": "https://realpython.com/python-recursion/",
+     "title_ru": "Рекурсия в Python: введение"
     },
     {
      "kind": "article",
      "title": "Binary search in Python 101: Implementation and use cases",
-     "url": "https://roadmap.sh/python/binary-search"
+     "url": "https://roadmap.sh/python/binary-search",
+     "title_ru": "Бинарный поиск в Python: реализация и применение"
     },
     {
      "kind": "article",
      "title": "Merge Sort in Python: Step-by-Step Guide + Code",
-     "url": "https://roadmap.sh/python/merge-sort"
+     "url": "https://roadmap.sh/python/merge-sort",
+     "title_ru": "Сортировка слиянием в Python: пошаговое руководство с кодом"
     }
+   ],
+   "text_ru": [
+    "Рекурсия — способ решения вычислительной задачи, при котором решение зависит от решений меньших экземпляров той же задачи. Такие рекурсивные задачи решаются с помощью функций, которые вызывают сами себя в собственном коде."
    ]
   },
   "sorting-algorithms": {
@@ -618,18 +771,24 @@
     {
      "kind": "article",
      "title": "Sorting Algorithms in Python",
-     "url": "https://realpython.com/sorting-algorithms-python/"
+     "url": "https://realpython.com/sorting-algorithms-python/",
+     "title_ru": "Алгоритмы сортировки в Python"
     },
     {
      "kind": "article",
      "title": "Python - Sorting Algorithms",
-     "url": "https://www.tutorialspoint.com/python_data_structure/python_sorting_algorithms.htm"
+     "url": "https://www.tutorialspoint.com/python_data_structure/python_sorting_algorithms.htm",
+     "title_ru": "Python: алгоритмы сортировки"
     },
     {
      "kind": "article",
      "title": "Merge Sort in Python: Step-by-Step Guide + Code",
-     "url": "https://roadmap.sh/python/merge-sort"
+     "url": "https://roadmap.sh/python/merge-sort",
+     "title_ru": "Сортировка слиянием в Python: пошаговое руководство с кодом"
     }
+   ],
+   "text_ru": [
+    "Сортировка — это упорядочивание данных по определённому правилу. Алгоритм сортировки задаёт способ, которым данные располагаются в нужном порядке. Чаще всего это числовой или лексикографический порядок. Сортировка важна потому, что поиск в отсортированных данных можно очень сильно ускорить."
    ]
   },
   "modules": {
@@ -641,13 +800,18 @@
     {
      "kind": "official",
      "title": "Python Modules",
-     "url": "https://docs.python.org/3/tutorial/modules.html"
+     "url": "https://docs.python.org/3/tutorial/modules.html",
+     "title_ru": "Модули Python"
     },
     {
      "kind": "article",
      "title": "Modules in Python",
-     "url": "https://www.programiz.com/python-programming/modules"
+     "url": "https://www.programiz.com/python-programming/modules",
+     "title_ru": "Модули в Python"
     }
+   ],
+   "text_ru": [
+    "Модуль — это файл с инструкциями и определениями на Python. Файл с кодом на Python, например `example.py`, называется модулем, а имя модуля в этом случае — example. Модули позволяют разбить большую программу на небольшие, удобные и упорядоченные файлы. Кроме того, они дают возможность повторно использовать код."
    ]
   },
   "builtin": {
@@ -659,23 +823,30 @@
     {
      "kind": "official",
      "title": "Python Module Index",
-     "url": "https://docs.python.org/3/py-modindex.html"
+     "url": "https://docs.python.org/3/py-modindex.html",
+     "title_ru": "Указатель модулей Python"
     },
     {
      "kind": "article",
      "title": "Python Modules",
-     "url": "https://www.digitalocean.com/community/tutorials/python-modules"
+     "url": "https://www.digitalocean.com/community/tutorials/python-modules",
+     "title_ru": "Модули Python"
     },
     {
      "kind": "article",
      "title": "Python - Built-In Modules",
-     "url": "https://www.knowledgehut.com/tutorials/python-tutorial/python-built-in-modules"
+     "url": "https://www.knowledgehut.com/tutorials/python-tutorial/python-built-in-modules",
+     "title_ru": "Python: встроенные модули"
     },
     {
      "kind": "article",
      "title": "How to Set Environment Variables in Python (Step-by-Step)",
-     "url": "https://roadmap.sh/python/set-environment-variable"
+     "url": "https://roadmap.sh/python/set-environment-variable",
+     "title_ru": "Как задать переменные окружения в Python: пошаговое руководство"
     }
+   ],
+   "text_ru": [
+    "В Python есть богатая стандартная библиотека встроенных модулей с самой разной функциональностью. Среди самых популярных встроенных модулей: sys, os, math, datetime, random, re, itertools и другие."
    ]
   },
   "custom": {
@@ -687,18 +858,24 @@
     {
      "kind": "official",
      "title": "Python Modules",
-     "url": "https://docs.python.org/3/tutorial/modules.html"
+     "url": "https://docs.python.org/3/tutorial/modules.html",
+     "title_ru": "Модули Python"
     },
     {
      "kind": "article",
      "title": "Modules in Python",
-     "url": "https://www.programiz.com/python-programming/modules"
+     "url": "https://www.programiz.com/python-programming/modules",
+     "title_ru": "Модули в Python"
     },
     {
      "kind": "article",
      "title": "Python Modules and Packages",
-     "url": "https://realpython.com/python-modules-packages/"
+     "url": "https://realpython.com/python-modules-packages/",
+     "title_ru": "Модули и пакеты Python"
     }
+   ],
+   "text_ru": [
+    "Модуль — это файл с инструкциями и определениями на Python. Файл с кодом на Python, например `example.py`, называется модулем, а имя модуля в этом случае — example. Модули позволяют разбить большую программу на небольшие, удобные и упорядоченные файлы. Кроме того, они дают возможность повторно использовать код."
    ]
   },
   "error-handling": {
@@ -710,23 +887,30 @@
     {
      "kind": "official",
      "title": "Errors and Exceptions",
-     "url": "https://docs.python.org/3/tutorial/errors.html"
+     "url": "https://docs.python.org/3/tutorial/errors.html",
+     "title_ru": "Ошибки и исключения"
     },
     {
      "kind": "article",
      "title": "Python KeyError Exceptions: Causes and Fixes Explained",
-     "url": "https://roadmap.sh/python/keyerror"
+     "url": "https://roadmap.sh/python/keyerror",
+     "title_ru": "Исключение KeyError в Python: причины и способы исправления"
     },
     {
      "kind": "article",
      "title": "The Ultimate Guide to Error Handling in Python",
-     "url": "https://blog.miguelgrinberg.com/post/the-ultimate-guide-to-error-handling-in-python"
+     "url": "https://blog.miguelgrinberg.com/post/the-ultimate-guide-to-error-handling-in-python",
+     "title_ru": "Полное руководство по обработке ошибок в Python"
     },
     {
      "kind": "video",
      "title": "Learn Python EXCEPTION HANDLING in 5 minutes! 🚦",
-     "url": "https://www.youtube.com/watch?v=V_NXT2-QIlE"
+     "url": "https://www.youtube.com/watch?v=V_NXT2-QIlE",
+     "title_ru": "Обработка исключений в Python за 5 минут! 🚦"
     }
+   ],
+   "text_ru": [
+    "Обработка ошибок — это предвидение, обнаружение и устранение проблем, возникающих во время выполнения программы. С помощью блоков try, except, else и finally можно справляться с непредвиденными ситуациями — например, с некорректным вводом пользователя или отсутствующими файлами — и не давать приложению аварийно завершиться. Такой подход позволяет программе корректно восстанавливаться после ошибок или сообщать пользователю понятную причину сбоя. В результате код становится надёжнее и устойчивее."
    ]
   },
   "variable-scope": {
@@ -738,18 +922,24 @@
     {
      "kind": "article",
      "title": "Python Nonlocal Keyword Explained by Our Experts",
-     "url": "https://roadmap.sh/python/nonlocal"
+     "url": "https://roadmap.sh/python/nonlocal",
+     "title_ru": "Ключевое слово nonlocal в Python: объяснение от экспертов"
     },
     {
      "kind": "article",
      "title": "Python Scope",
-     "url": "https://www.w3schools.com/python/python_scope.asp"
+     "url": "https://www.w3schools.com/python/python_scope.asp",
+     "title_ru": "Область видимости в Python"
     },
     {
      "kind": "video",
      "title": "Python Tutorial: Variable Scope - Understanding the LEGB rule and global/nonlocal statements",
-     "url": "https://www.youtube.com/watch?v=QVdf0LgmICw"
+     "url": "https://www.youtube.com/watch?v=QVdf0LgmICw",
+     "title_ru": "Python: область видимости переменных — правило LEGB и инструкции global/nonlocal"
     }
+   ],
+   "text_ru": [
+    "Область видимости переменной — это часть программы, в которой к переменной можно обратиться. Она определяет, где переменная видна и сколько она живёт. Понимание областей видимости помогает избегать конфликтов имён и правильно использовать переменные в разных частях кода."
    ]
   },
   "lambdas": {
@@ -761,23 +951,30 @@
     {
      "kind": "article",
      "title": "How to use Lambda functions",
-     "url": "https://realpython.com/python-lambda/"
+     "url": "https://realpython.com/python-lambda/",
+     "title_ru": "Как использовать лямбда-функции"
     },
     {
      "kind": "article",
      "title": "Master Python Filter: Syntax, Examples, and Best Practices",
-     "url": "https://roadmap.sh/python/filter"
+     "url": "https://roadmap.sh/python/filter",
+     "title_ru": "Функция filter в Python: синтаксис, примеры и лучшие практики"
     },
     {
      "kind": "article",
      "title": "Python reduce(): The Complete Guide (With Examples)",
-     "url": "https://roadmap.sh/python/reduce"
+     "url": "https://roadmap.sh/python/reduce",
+     "title_ru": "reduce() в Python: полное руководство с примерами"
     },
     {
      "kind": "video",
      "title": "Python Lambda Functions",
-     "url": "https://www.youtube.com/watch?v=KR22jigJLok"
+     "url": "https://www.youtube.com/watch?v=KR22jigJLok",
+     "title_ru": "Лямбда-функции в Python"
     }
+   ],
+   "text_ru": [
+    "Лямбда-функции в Python — это анонимные функции, то есть функции без имени. Обычная функция в Python определяется ключевым словом def. Анонимная функция определяется аналогично, но ключевым словом lambda."
    ]
   },
   "list-comprehensions": {
@@ -789,18 +986,24 @@
     {
      "kind": "official",
      "title": "Python List Comprehensions",
-     "url": "https://docs.python.org/3/tutorial/datastructures.html#list-comprehensions"
+     "url": "https://docs.python.org/3/tutorial/datastructures.html#list-comprehensions",
+     "title_ru": "Списковые включения в Python"
     },
     {
      "kind": "article",
      "title": "Python List Comprehensions Quiz",
-     "url": "https://realpython.com/quizzes/list-comprehension-python/"
+     "url": "https://realpython.com/quizzes/list-comprehension-python/",
+     "title_ru": "Тест по списковым включениям в Python"
     },
     {
      "kind": "article",
      "title": "Master Python Filter: Syntax, Examples, and Best Practices",
-     "url": "https://roadmap.sh/python/filter"
+     "url": "https://roadmap.sh/python/filter",
+     "title_ru": "Функция filter в Python: синтаксис, примеры и лучшие практики"
     }
+   ],
+   "text_ru": [
+    "Списковые включения — лаконичный способ создать список одной строкой кода на Python. Это мощный инструмент для создания и обработки списков, который помогает упростить и сократить код."
    ]
   },
   "generator-expressions": {
@@ -812,23 +1015,30 @@
     {
      "kind": "official",
      "title": "Python Official Documentation on Generator Expressions",
-     "url": "https://docs.python.org/3/tutorial/classes.html#generator-expressions"
+     "url": "https://docs.python.org/3/tutorial/classes.html#generator-expressions",
+     "title_ru": "Официальная документация Python о генераторных выражениях"
     },
     {
      "kind": "article",
      "title": "Python Generator Expressions",
-     "url": "https://www.pythontutorial.net/advanced-python/python-generator-expressions/"
+     "url": "https://www.pythontutorial.net/advanced-python/python-generator-expressions/",
+     "title_ru": "Генераторные выражения в Python"
     },
     {
      "kind": "article",
      "title": "List Comprehensions in Python and Generator Expressions",
-     "url": "https://djangostars.com/blog/list-comprehensions-and-generator-expressions/"
+     "url": "https://djangostars.com/blog/list-comprehensions-and-generator-expressions/",
+     "title_ru": "Списковые включения и генераторные выражения в Python"
     },
     {
      "kind": "article",
      "title": "Master Python Filter: Syntax, Examples, and Best Practices",
-     "url": "https://roadmap.sh/python/filter"
+     "url": "https://roadmap.sh/python/filter",
+     "title_ru": "Функция filter в Python: синтаксис, примеры и лучшие практики"
     }
+   ],
+   "text_ru": [
+    "Генераторные выражения — лаконичный способ создать генератор одной строкой кода на Python. Они похожи на списковые включения, но вместо списка создают объект-генератор, который выдаёт значения по требованию, по мере необходимости. Генераторные выражения удобны для эффективного получения длинных последовательностей значений: генератор создаётся без того, чтобы держать всю последовательность в памяти сразу. Обычно это экономит память, особенно на больших последовательностях."
    ]
   },
   "iterators": {
@@ -840,23 +1050,30 @@
     {
      "kind": "official",
      "title": "Python Official Documentation on Iterators",
-     "url": "https://docs.python.org/3/tutorial/classes.html#iterators"
+     "url": "https://docs.python.org/3/tutorial/classes.html#iterators",
+     "title_ru": "Официальная документация Python об итераторах"
     },
     {
      "kind": "article",
      "title": "Python Iterators",
-     "url": "https://www.programiz.com/python-programming/iterator"
+     "url": "https://www.programiz.com/python-programming/iterator",
+     "title_ru": "Итераторы в Python"
     },
     {
      "kind": "article",
      "title": "Iterators and Iterables in Python",
-     "url": "https://realpython.com/python-iterators-iterables/"
+     "url": "https://realpython.com/python-iterators-iterables/",
+     "title_ru": "Итераторы и итерируемые объекты в Python"
     },
     {
      "kind": "article",
      "title": "Master Python Filter: Syntax, Examples, and Best Practices",
-     "url": "https://roadmap.sh/python/filter"
+     "url": "https://roadmap.sh/python/filter",
+     "title_ru": "Функция filter в Python: синтаксис, примеры и лучшие практики"
     }
+   ],
+   "text_ru": [
+    "Итератор — это объект, содержащий конечное число значений. По итератору можно проходить, то есть перебирать все его значения по очереди. Формально в Python итератор — это объект, реализующий протокол итератора, который состоит из методов `__iter__`() и `__next__`()."
    ]
   },
   "decorators": {
@@ -868,18 +1085,24 @@
     {
      "kind": "article",
      "title": "Learn Decorators in Python",
-     "url": "https://pythonbasics.org/decorators/"
+     "url": "https://pythonbasics.org/decorators/",
+     "title_ru": "Изучаем декораторы в Python"
     },
     {
      "kind": "video",
      "title": "Decorators in Python",
-     "url": "https://www.youtube.com/watch?v=FXUUSfJO_J4"
+     "url": "https://www.youtube.com/watch?v=FXUUSfJO_J4",
+     "title_ru": "Декораторы в Python"
     },
     {
      "kind": "video",
      "title": "Python Decorators in 1 Minute",
-     "url": "https://www.youtube.com/watch?v=BE-L7xu8pO4"
+     "url": "https://www.youtube.com/watch?v=BE-L7xu8pO4",
+     "title_ru": "Декораторы Python за 1 минуту"
     }
+   ],
+   "text_ru": [
+    "Декоратор — это паттерн проектирования в Python, который позволяет добавить существующему объекту новую функциональность, не меняя его структуру. Декоратор обычно указывают перед определением функции, которую нужно задекорировать."
    ]
   },
   "context-manager": {
@@ -891,18 +1114,24 @@
     {
      "kind": "official",
      "title": "Context Libraries",
-     "url": "https://docs.python.org/3/library/contextlib.html"
+     "url": "https://docs.python.org/3/library/contextlib.html",
+     "title_ru": "Библиотека contextlib"
     },
     {
      "kind": "article",
      "title": "Context Managers in Python",
-     "url": "https://www.freecodecamp.org/news/context-managers-in-python/"
+     "url": "https://www.freecodecamp.org/news/context-managers-in-python/",
+     "title_ru": "Контекстные менеджеры в Python"
     },
     {
      "kind": "article",
      "title": "Context Managers",
-     "url": "https://book.pythontips.com/en/latest/context_managers.html"
+     "url": "https://book.pythontips.com/en/latest/context_managers.html",
+     "title_ru": "Контекстные менеджеры"
     }
+   ],
+   "text_ru": [
+    "Контекстный менеджер — конструкция Python, которая подготавливает контекст для блока кода, а при выходе из блока автоматически выполняет очистку или освобождает ресурсы. Чаще всего контекстные менеджеры используют с инструкцией `with`."
    ]
   },
   "regular-expressions": {
@@ -914,18 +1143,24 @@
     {
      "kind": "official",
      "title": "Regular Expressions in Python",
-     "url": "https://docs.python.org/3/library/re.html"
+     "url": "https://docs.python.org/3/library/re.html",
+     "title_ru": "Регулярные выражения в Python"
     },
     {
      "kind": "article",
      "title": "Python Regular Expressions",
-     "url": "https://developers.google.com/edu/python/regular-expressions"
+     "url": "https://developers.google.com/edu/python/regular-expressions",
+     "title_ru": "Регулярные выражения Python"
     },
     {
      "kind": "article",
      "title": "Python - Regular Expressions",
-     "url": "https://www.tutorialspoint.com/python/python_reg_expressions.htm"
+     "url": "https://www.tutorialspoint.com/python/python_reg_expressions.htm",
+     "title_ru": "Python: регулярные выражения"
     }
+   ],
+   "text_ru": [
+    "Регулярное выражение — это последовательность символов, задающая шаблон для поиска в тексте. Обычно такие шаблоны используют алгоритмы поиска по строкам для операций «найти» или «найти и заменить», а также для проверки вводимых данных."
    ]
   },
   "paradigms": {
@@ -937,13 +1172,18 @@
     {
      "kind": "article",
      "title": "Python Paradigms",
-     "url": "https://opensource.com/article/19/10/python-programming-paradigms"
+     "url": "https://opensource.com/article/19/10/python-programming-paradigms",
+     "title_ru": "Парадигмы Python"
     },
     {
      "kind": "video",
      "title": "Learn Functional Programming - Python Course",
-     "url": "https://www.youtube.com/watch?v=5QZYGU0C2OA"
+     "url": "https://www.youtube.com/watch?v=5QZYGU0C2OA",
+     "title_ru": "Функциональное программирование: курс по Python"
     }
+   ],
+   "text_ru": [
+    "Парадигмы — это базовые стили или подходы к программированию, которые определяют, как разработчик организует и выполняет код. Они задают структурную логику программы и предлагают разные способы решения задач в зависимости от того, как представлены данные и функции. В Python парадигмы — например, объектно-ориентированное, процедурное и функциональное программирование — можно использовать по отдельности или сочетать. Это позволяет выбрать самую подходящую стратегию для конкретной задачи."
    ]
   },
   "object-oriented-programming": {
@@ -955,23 +1195,30 @@
     {
      "kind": "article",
      "title": "Object Oriented Programming in Python",
-     "url": "https://realpython.com/python3-object-oriented-programming/"
+     "url": "https://realpython.com/python3-object-oriented-programming/",
+     "title_ru": "Объектно-ориентированное программирование в Python"
     },
     {
      "kind": "article",
      "title": "Encapsulation in Python: All You Need to Know",
-     "url": "https://roadmap.sh/python/encapsulation"
+     "url": "https://roadmap.sh/python/encapsulation",
+     "title_ru": "Инкапсуляция в Python: всё, что нужно знать"
     },
     {
      "kind": "video",
      "title": "Object Oriented Programming (OOP) In Python - Beginner Crash Course",
-     "url": "https://www.youtube.com/watch?v=-pEs-Bss8Wc"
+     "url": "https://www.youtube.com/watch?v=-pEs-Bss8Wc",
+     "title_ru": "ООП в Python: экспресс-курс для начинающих"
     },
     {
      "kind": "video",
      "title": "Python OOP Tutorial",
-     "url": "https://www.youtube.com/watch?v=IbMDCwVm63M"
+     "url": "https://www.youtube.com/watch?v=IbMDCwVm63M",
+     "title_ru": "Python: руководство по ООП"
     }
+   ],
+   "text_ru": [
+    "Объектно-ориентированное программирование (ООП) в Python — это парадигма, в которой программа строится из объектов и классов. Её цель — воплотить в коде такие понятия, как наследование, полиморфизм, инкапсуляция и другие. Главная идея ООП — объединить данные и функции, которые с ними работают, в единое целое, чтобы никакая другая часть кода не могла обратиться к этим данным."
    ]
   },
   "classes": {
@@ -983,23 +1230,30 @@
     {
      "kind": "official",
      "title": "Classes in Python",
-     "url": "https://docs.python.org/3/tutorial/classes.html"
+     "url": "https://docs.python.org/3/tutorial/classes.html",
+     "title_ru": "Классы в Python"
     },
     {
      "kind": "article",
      "title": "Encapsulation in Python: All You Need to Know",
-     "url": "https://roadmap.sh/python/encapsulation"
+     "url": "https://roadmap.sh/python/encapsulation",
+     "title_ru": "Инкапсуляция в Python: всё, что нужно знать"
     },
     {
      "kind": "article",
      "title": "Python super() and init: Multiple Inheritance Guide",
-     "url": "https://roadmap.sh/python/super-init"
+     "url": "https://roadmap.sh/python/super-init",
+     "title_ru": "super() и __init__ в Python: руководство по множественному наследованию"
     },
     {
      "kind": "video",
      "title": "Python OOP Tutorial",
-     "url": "https://www.youtube.com/watch?v=ZDa-Z5JzLYM&list=PL-osiE80TeTsqhIuOqKhwlXsIBIdSeYtc"
+     "url": "https://www.youtube.com/watch?v=ZDa-Z5JzLYM&list=PL-osiE80TeTsqhIuOqKhwlXsIBIdSeYtc",
+     "title_ru": "Python: руководство по ООП"
     }
+   ],
+   "text_ru": [
+    "Класс — это пользовательский шаблон, или прототип, по которому создаются объекты. Классы позволяют объединить данные и функциональность. Создание нового класса создаёт новый тип объектов, и затем можно создавать экземпляры этого типа. У каждого экземпляра класса могут быть атрибуты, которые хранят его состояние. Кроме того, у экземпляров есть методы (определённые в классе), с помощью которых это состояние можно изменять."
    ]
   },
   "methods": {
@@ -1011,18 +1265,24 @@
     {
      "kind": "article",
      "title": "Method vs Function in Python",
-     "url": "https://www.tutorialspoint.com/difference-between-method-and-function-in-python"
+     "url": "https://www.tutorialspoint.com/difference-between-method-and-function-in-python",
+     "title_ru": "Метод и функция в Python: в чём разница"
     },
     {
      "kind": "article",
      "title": "Python - Magic or Dunder Methods",
-     "url": "https://www.tutorialsteacher.com/python/magic-methods-in-python"
+     "url": "https://www.tutorialsteacher.com/python/magic-methods-in-python",
+     "title_ru": "Python: магические, или дандер-методы"
     },
     {
      "kind": "article",
      "title": "Python super() and init: Multiple Inheritance Guide",
-     "url": "https://roadmap.sh/python/super-init"
+     "url": "https://roadmap.sh/python/super-init",
+     "title_ru": "super() и __init__ в Python: руководство по множественному наследованию"
     }
+   ],
+   "text_ru": [
+    "Методы — это функции, определённые внутри класса. Они описывают поведение объекта и действия, которые он может выполнять. Дандер-методы (от англ. «double underscore» — двойное подчёркивание) — это специальные встроенные методы, такие как `__init__` или `__str__`. Они определяют, как объекты взаимодействуют со встроенными операциями и синтаксисом Python. Реализуя эти методы, можно настроить, как объекты инициализируются, представляются в виде строки, сравниваются или участвуют в математических операциях."
    ]
   },
   "inheritance": {
@@ -1034,13 +1294,18 @@
     {
      "kind": "official",
      "title": "Python Official Documentation on Inheritance",
-     "url": "https://docs.python.org/3/tutorial/classes.html#inheritance"
+     "url": "https://docs.python.org/3/tutorial/classes.html#inheritance",
+     "title_ru": "Официальная документация Python о наследовании"
     },
     {
      "kind": "article",
      "title": "Python super() and init: Multiple Inheritance Guide",
-     "url": "https://roadmap.sh/python/super-init"
+     "url": "https://roadmap.sh/python/super-init",
+     "title_ru": "super() и __init__ в Python: руководство по множественному наследованию"
     }
+   ],
+   "text_ru": [
+    "Наследование — одна из основ объектно-ориентированного программирования: новый класс (дочерний класс, или подкласс) создаётся на основе существующего (родительского класса, или суперкласса). Дочерний класс наследует атрибуты и методы родительского. Это позволяет повторно использовать код и выстраивать иерархию классов. В итоге кодовая база становится упорядоченнее и проще в сопровождении: у неё появляется понятная структура и меньше дублирования."
    ]
   },
   "encapsulation": {
@@ -1052,18 +1317,24 @@
     {
      "kind": "article",
      "title": "Encapsulation in Python: All You Need to Know",
-     "url": "https://roadmap.sh/python/encapsulation"
+     "url": "https://roadmap.sh/python/encapsulation",
+     "title_ru": "Инкапсуляция в Python: всё, что нужно знать"
     },
     {
      "kind": "article",
      "title": "Encapsulation",
-     "url": "https://programming-25.mooc.fi/part-9/3-encapsulation"
+     "url": "https://programming-25.mooc.fi/part-9/3-encapsulation",
+     "title_ru": "Инкапсуляция"
     },
     {
      "kind": "video",
      "title": "Encapsulation - Advanced Python Tutorial #5",
-     "url": "https://www.youtube.com/watch?v=dzmYoSzL8ok"
+     "url": "https://www.youtube.com/watch?v=dzmYoSzL8ok",
+     "title_ru": "Инкапсуляция — продвинутый Python, урок 5"
     }
+   ],
+   "text_ru": [
+    "Инкапсуляция — это объединение данных (атрибутов) и методов, которые с ними работают, в единое целое — класс. Она ограничивает прямой доступ к части компонентов объекта и защищает данные от случайного изменения. Для этого некоторые атрибуты или методы объявляют приватными: обращаться к ним можно только изнутри самого класса."
    ]
   },
   "file-handling": {
@@ -1075,23 +1346,30 @@
     {
      "kind": "article",
      "title": "Python File open",
-     "url": "https://www.w3schools.com/python/python_file_handling.asp"
+     "url": "https://www.w3schools.com/python/python_file_handling.asp",
+     "title_ru": "Открытие файлов в Python"
     },
     {
      "kind": "article",
      "title": "Working With Files in Python",
-     "url": "https://realpython.com/working-with-files-in-python/"
+     "url": "https://realpython.com/working-with-files-in-python/",
+     "title_ru": "Работа с файлами в Python"
     },
     {
      "kind": "article",
      "title": "Python glob Module: File Pattern Matching Explained",
-     "url": "https://roadmap.sh/python/glob"
+     "url": "https://roadmap.sh/python/glob",
+     "title_ru": "Модуль glob в Python: поиск файлов по шаблону"
     },
     {
      "kind": "video",
      "title": "Python File Handling for Beginners",
-     "url": "https://www.youtube.com/watch?v=BRrem1k3904"
+     "url": "https://www.youtube.com/watch?v=BRrem1k3904",
+     "title_ru": "Работа с файлами в Python для начинающих"
     }
+   ],
+   "text_ru": [
+    "Работа с файлами в Python — это чтение данных из файлов и запись данных в них. Она позволяет программе взаимодействовать с файлами на диске компьютера. Файл можно открыть в разных режимах — например, для чтения, записи или дозаписи, — а затем прочитать всё содержимое целиком, читать построчно или записать новые данные. Часто приходится работать со структурированными данными. Для этого в Python есть встроенные модули, например `json`, который позволяет легко читать и записывать данные в формате JSON — одном из самых распространённых форматов обмена данными."
    ]
   },
   "glob": {
@@ -1103,13 +1381,18 @@
     {
      "kind": "article",
      "title": "Python glob Module: File Pattern Matching Explained",
-     "url": "https://roadmap.sh/python/glob"
+     "url": "https://roadmap.sh/python/glob",
+     "title_ru": "Модуль glob в Python: поиск файлов по шаблону"
     },
     {
      "kind": "article",
      "title": "glob",
-     "url": "https://realpython.com/ref/stdlib/glob/"
+     "url": "https://realpython.com/ref/stdlib/glob/",
+     "title_ru": "glob"
     }
+   ],
+   "text_ru": [
+    "Модуль `glob` в Python — удобный инструмент для поиска файлов и каталогов, имена которых соответствуют заданному шаблону. Он использует правила сопоставления с шаблоном из командной оболочки Unix. С его помощью легко найти файлы с определёнными расширениями, файлы, имена которых начинаются с определённой строки, или любые другие комбинации условий, заданные подстановочными символами. Главная функция модуля, которая тоже называется `glob`, принимает шаблон и возвращает список всех путей, которые ему соответствуют."
    ]
   },
   "testing": {
@@ -1121,13 +1404,18 @@
     {
      "kind": "official",
      "title": "Unit Testing in Python",
-     "url": "https://docs.python.org/3/library/unittest.html"
+     "url": "https://docs.python.org/3/library/unittest.html",
+     "title_ru": "Модульное тестирование в Python"
     },
     {
      "kind": "article",
      "title": "Python Testing Tutorial",
-     "url": "https://realpython.com/python-testing/"
+     "url": "https://realpython.com/python-testing/",
+     "title_ru": "Тестирование в Python: руководство"
     }
+   ],
+   "text_ru": [
+    "Тестирование в программировании — это проверка того, что код работает так, как задумано. Это систематический способ найти и исправить ошибки (баги) до того, как код попадёт в работу. Представьте, что вы строите красивый дом и не проверяете, ровные ли стены и не протекает ли крыша. Примерно так выглядит программирование без тестов."
    ]
   },
   "pytest": {
@@ -1139,23 +1427,30 @@
     {
      "kind": "official",
      "title": "Pytest Docs",
-     "url": "https://docs.pytest.org/"
+     "url": "https://docs.pytest.org/",
+     "title_ru": "Документация pytest"
     },
     {
      "kind": "article",
      "title": "Pytest Tutorial",
-     "url": "https://www.tutorialspoint.com/pytest/index.htm"
+     "url": "https://www.tutorialspoint.com/pytest/index.htm",
+     "title_ru": "pytest: руководство"
     },
     {
      "kind": "article",
      "title": "Effective Python Testing With Pytest",
-     "url": "https://realpython.com/pytest-python-testing/"
+     "url": "https://realpython.com/pytest-python-testing/",
+     "title_ru": "Эффективное тестирование Python-кода с pytest"
     },
     {
      "kind": "video",
      "title": "Pytest Tutorial – How to Test Python Code",
-     "url": "https://www.youtube.com/watch?v=cHYq1MRoyI0"
+     "url": "https://www.youtube.com/watch?v=cHYq1MRoyI0",
+     "title_ru": "pytest: как тестировать код на Python"
     }
+   ],
+   "text_ru": [
+    "pytest — популярный и полнофункциональный фреймворк для тестирования на Python. Тесты — это обычные функции, имена которых начинаются с `test_`. Они лежат в файлах с именами `test_*.py` или `*_test.py` и используют встроенную инструкцию `assert`. Если проверка не проходит, pytest подробно показывает, какие значения в ней участвовали. Фикстуры дают переиспользуемую подготовку и очистку окружения и передаются в тесты по имени. `@pytest.mark.parametrize` запускает один и тот же тест с разными входными данными. Большая экосистема плагинов добавляет, например, отчёты о покрытии кода и параллельный запуск тестов. pytest умеет запускать и уже написанные тесты в стиле `unittest`."
    ]
   },
   "unittest-pyunit": {
@@ -1167,13 +1462,18 @@
     {
      "kind": "article",
      "title": "How To Use unittest to Write a Test Case for a Function in Python",
-     "url": "https://www.digitalocean.com/community/tutorials/how-to-use-unittest-to-write-a-test-case-for-a-function-in-python"
+     "url": "https://www.digitalocean.com/community/tutorials/how-to-use-unittest-to-write-a-test-case-for-a-function-in-python",
+     "title_ru": "Как написать тест для функции на Python с помощью unittest"
     },
     {
      "kind": "article",
      "title": "A Gentle Introduction to Unit Testing in Python",
-     "url": "https://machinelearningmastery.com/a-gentle-introduction-to-unit-testing-in-python/"
+     "url": "https://machinelearningmastery.com/a-gentle-introduction-to-unit-testing-in-python/",
+     "title_ru": "Мягкое введение в модульное тестирование на Python"
     }
+   ],
+   "text_ru": [
+    "PyUnit — простой способ писать модульные тесты на Python. (На [docs.python.org](http://docs.python.org) используется название «unittest» — так же называется и сам модуль.)"
    ]
   },
   "doctest": {
@@ -1185,13 +1485,18 @@
     {
      "kind": "official",
      "title": "Doctest Module",
-     "url": "https://docs.python.org/3/library/doctest.html"
+     "url": "https://docs.python.org/3/library/doctest.html",
+     "title_ru": "Модуль doctest"
     },
     {
      "kind": "article",
      "title": "How To Write Doctests in Python",
-     "url": "https://www.digitalocean.com/community/tutorials/how-to-write-doctests-in-python"
+     "url": "https://www.digitalocean.com/community/tutorials/how-to-write-doctests-in-python",
+     "title_ru": "Как писать doctest-тесты в Python"
     }
+   ],
+   "text_ru": [
+    "В стандартной библиотеке Python есть модуль для тестирования — doctest. Он ищет в коде фрагменты текста в комментариях и строках документации, похожие на интерактивные сессии Python. Затем модуль выполняет эти сессии и проверяет, что код работает так, как в них показано."
    ]
   },
   "tox": {
@@ -1203,8 +1508,12 @@
     {
      "kind": "official",
      "title": "Tox Documentation",
-     "url": "https://tox.wiki/en/"
+     "url": "https://tox.wiki/en/",
+     "title_ru": "Документация Tox"
     }
+   ],
+   "text_ru": [
+    "Tox — инструмент, который автоматизирует управление тестовыми окружениями и запуск тестов на нескольких конфигурациях интерпретатора. Он особенно полезен для проектов, которые должны поддерживать несколько версий Python."
    ]
   },
   "package-managers": {
@@ -1216,8 +1525,12 @@
     {
      "kind": "opensource",
      "title": "pypa/pipx",
-     "url": "https://github.com/pypa/pipx"
+     "url": "https://github.com/pypa/pipx",
+     "title_ru": "pypa/pipx"
     }
+   ],
+   "text_ru": [
+    "Менеджеры пакетов помогают управлять зависимостями — сторонним кодом, написанным вами или кем-то ещё, без которого проект не будет правильно работать. Чаще всего используются `PyPI` и `Pip`, но есть и другие варианты."
    ]
   },
   "pip": {
@@ -1229,13 +1542,18 @@
     {
      "kind": "official",
      "title": "pip Documentation",
-     "url": "https://pip.pypa.io/en/stable/installation/"
+     "url": "https://pip.pypa.io/en/stable/installation/",
+     "title_ru": "Документация pip"
     },
     {
      "kind": "article",
      "title": "Using Pythons pip to Manage Your Projects Dependencies",
-     "url": "https://realpython.com/what-is-pip/"
+     "url": "https://realpython.com/what-is-pip/",
+     "title_ru": "Управление зависимостями проекта с помощью pip"
     }
+   ],
+   "text_ru": [
+    "Стандартный менеджер пакетов для Python — pip. Он позволяет устанавливать пакеты, которых нет в стандартной библиотеке Python, и управлять ими."
    ]
   },
   "pypi": {
@@ -1247,18 +1565,24 @@
     {
      "kind": "official",
      "title": "PyPI Website",
-     "url": "https://pypi.org/"
+     "url": "https://pypi.org/",
+     "title_ru": "Сайт PyPI"
     },
     {
      "kind": "article",
      "title": "How to Publish an Open-Source Python Package to PyPI",
-     "url": "https://realpython.com/pypi-publish-python-package/"
+     "url": "https://realpython.com/pypi-publish-python-package/",
+     "title_ru": "Как опубликовать открытый Python-пакет на PyPI"
     },
     {
      "kind": "video",
      "title": "Getting Started with Pip and PyPI in Python",
-     "url": "https://www.youtube.com/watch?v=bPSfNKvhooA"
+     "url": "https://www.youtube.com/watch?v=bPSfNKvhooA",
+     "title_ru": "Начало работы с pip и PyPI"
     }
+   ],
+   "text_ru": [
+    "PyPI (обычно произносится «пай-пи-ай») — репозиторий, в котором несколько сотен тысяч пакетов. Среди них есть всё: от простейших реализаций «Hello, World» до продвинутых библиотек глубокого обучения."
    ]
   },
   "conda": {
@@ -1270,8 +1594,12 @@
     {
      "kind": "official",
      "title": "Conda Documentation",
-     "url": "https://docs.conda.io/en/latest/"
+     "url": "https://docs.conda.io/en/latest/",
+     "title_ru": "Документация Conda"
     }
+   ],
+   "text_ru": [
+    "Conda — открытая система управления пакетами и окружениями. Она работает на Windows, macOS и Linux. Conda быстро устанавливает, запускает и обновляет пакеты вместе с их зависимостями. Она легко создаёт, сохраняет и загружает окружения на локальном компьютере и переключается между ними. Conda создавалась для программ на Python, но умеет упаковывать и распространять программы на любом языке."
    ]
   },
   "uv": {
@@ -1283,23 +1611,30 @@
     {
      "kind": "opensource",
      "title": "astral-sh/uv",
-     "url": "https://github.com/astral-sh/uv"
+     "url": "https://github.com/astral-sh/uv",
+     "title_ru": "astral-sh/uv"
     },
     {
      "kind": "article",
      "title": "How to Manage Python Environments with uv Instead of venv and pip",
-     "url": "https://towardsdatascience.com/how-to-manage-python-environments-with-uv-instead-of-venv-and-pip/"
+     "url": "https://towardsdatascience.com/how-to-manage-python-environments-with-uv-instead-of-venv-and-pip/",
+     "title_ru": "Как управлять окружениями Python с uv вместо venv и pip"
     },
     {
      "kind": "article",
      "title": "What makes uv slow?",
-     "url": "https://blog.schuetze.link/what-makes-uv-slow/"
+     "url": "https://blog.schuetze.link/what-makes-uv-slow/",
+     "title_ru": "Что замедляет uv?"
     },
     {
      "kind": "video",
      "title": "UV for Python",
-     "url": "https://www.youtube.com/watch?v=qh98qOND6MI&t"
+     "url": "https://www.youtube.com/watch?v=qh98qOND6MI&t",
+     "title_ru": "uv для Python"
     }
+   ],
+   "text_ru": [
+    "uv — очень быстрый установщик пакетов и резолвер зависимостей для Python. Он задуман как прямая замена pip и pip-tools. uv написан на Rust с упором на производительность. Он управляет зависимостями проекта, виртуальными окружениями и инструментами и заметно сокращает время на настройку окружения и синхронизацию пакетов."
    ]
   },
   "poetry": {
@@ -1311,13 +1646,18 @@
     {
      "kind": "official",
      "title": "Poetry Docs",
-     "url": "https://python-poetry.org/docs/"
+     "url": "https://python-poetry.org/docs/",
+     "title_ru": "Документация Poetry"
     },
     {
      "kind": "video",
      "title": "Python Poetry - Basics",
-     "url": "https://www.youtube.com/watch?v=Ji2XDxmXSOM"
+     "url": "https://www.youtube.com/watch?v=Ji2XDxmXSOM",
+     "title_ru": "Python Poetry: основы"
     }
+   ],
+   "text_ru": [
+    "Poetry — инструмент для управления зависимостями и упаковки проектов. Он собирает работу с библиотеками и сборкой проекта в одном конфигурационном файле. Poetry сам управляет виртуальными окружениями и использует lock-файл, чтобы все разработчики проекта работали с одними и теми же версиями зависимостей. Он даёт единый рабочий процесс даже для сложной структуры проекта."
    ]
   },
   "pdm": {
@@ -1329,18 +1669,24 @@
     {
      "kind": "official",
      "title": "pdm",
-     "url": "https://pdm-project.org/en/latest/"
+     "url": "https://pdm-project.org/en/latest/",
+     "title_ru": "pdm"
     },
     {
      "kind": "opensource",
      "title": "pdm",
-     "url": "https://github.com/pdm-project/pdm"
+     "url": "https://github.com/pdm-project/pdm",
+     "title_ru": "pdm"
     },
     {
      "kind": "article",
      "title": "Introduction to PDM: A Python Project and Dependency Manager",
-     "url": "https://betterstack.com/community/guides/scaling-python/pdm-explained/"
+     "url": "https://betterstack.com/community/guides/scaling-python/pdm-explained/",
+     "title_ru": "Знакомство с PDM: менеджер проектов и зависимостей для Python"
     }
+   ],
+   "text_ru": [
+    "PDM — современный менеджер пакетов для Python с поддержкой PEP 582. Этот стандарт позволяет устанавливать пакеты в каталог `__pypackages__` вместо привычного `site-packages`. PDM стремится сделать удобнее управление зависимостями, сборку и публикацию Python-проектов. В нём также есть разрешение зависимостей, управление виртуальными окружениями и создание заготовки проекта."
    ]
   },
   "pyprojecttoml": {
@@ -1352,8 +1698,12 @@
     {
      "kind": "official",
      "title": "Writing pyproject.toml files",
-     "url": "https://packaging.python.org/en/latest/guides/writing-pyproject-toml/"
+     "url": "https://packaging.python.org/en/latest/guides/writing-pyproject-toml/",
+     "title_ru": "Как писать файлы pyproject.toml"
     }
+   ],
+   "text_ru": [
+    "Этот файл описывает конфигурацию проекта и его зависимости. В нём хранятся метаданные проекта: имя, версия, зависимости и настройки сборки. Файл `pyproject.toml` используют такие инструменты, как `poetry` и `flit`, чтобы управлять Python-проектами и их зависимостями."
    ]
   },
   "pipenv": {
@@ -1365,8 +1715,12 @@
     {
      "kind": "official",
      "title": "Pipenv Documentation",
-     "url": "https://pipenv.pypa.io/en/latest/"
+     "url": "https://pipenv.pypa.io/en/latest/",
+     "title_ru": "Документация Pipenv"
     }
+   ],
+   "text_ru": [
+    "Pipenv (Pipeline Environment) — инструмент, который стремится собрать в Python лучшее из всех подходов к упаковке (bundled, requirements.txt, [setup.py](https://docs.python.org/3.11/distutils/setupscript.html), setup.cfg и т. д.). Он сам создаёт виртуальное окружение (virtualenv) для проекта и управляет им. При установке и удалении пакетов он добавляет их в Pipfile или убирает оттуда. Ещё он создаёт важнейший файл Pipfile.lock, который обеспечивает детерминированные сборки."
    ]
   },
   "virtualenv": {
@@ -1378,8 +1732,12 @@
     {
      "kind": "official",
      "title": "Virtual Environments",
-     "url": "https://virtualenv.pypa.io/en/latest/"
+     "url": "https://virtualenv.pypa.io/en/latest/",
+     "title_ru": "Виртуальные окружения"
     }
+   ],
+   "text_ru": [
+    "`virtualenv` — инструмент для создания изолированных окружений Python. Он создаёт папку со всеми исполняемыми файлами, которые нужны для работы с пакетами проекта."
    ]
   },
   "pyenv": {
@@ -1391,8 +1749,12 @@
     {
      "kind": "opensource",
      "title": "pyenv/pyenv",
-     "url": "https://github.com/pyenv/pyenv"
+     "url": "https://github.com/pyenv/pyenv",
+     "title_ru": "pyenv/pyenv"
     }
+   ],
+   "text_ru": [
+    "pyenv — инструмент для управления несколькими версиями Python в Unix-подобных системах. Он задаёт переменные окружения так, чтобы они указывали на каталог с нужной версией Python. Так можно переключаться между версиями Python, не трогая системную установку Python по умолчанию."
    ]
   },
   "common-packages": {
@@ -1404,38 +1766,48 @@
     {
      "kind": "official",
      "title": "requests",
-     "url": "https://docs.python-requests.org/en/latest/"
+     "url": "https://docs.python-requests.org/en/latest/",
+     "title_ru": "requests"
     },
     {
      "kind": "official",
      "title": "pathlib",
-     "url": "https://docs.python.org/3/library/pathlib.html"
+     "url": "https://docs.python.org/3/library/pathlib.html",
+     "title_ru": "pathlib"
     },
     {
      "kind": "official",
      "title": "asyncio",
-     "url": "https://docs.python.org/3/library/asyncio.html"
+     "url": "https://docs.python.org/3/library/asyncio.html",
+     "title_ru": "asyncio"
     },
     {
      "kind": "official",
      "title": "dataclasses",
-     "url": "https://docs.python.org/3/library/dataclasses.html"
+     "url": "https://docs.python.org/3/library/dataclasses.html",
+     "title_ru": "dataclasses"
     },
     {
      "kind": "official",
      "title": "python-dotenv",
-     "url": "https://pypi.org/project/python-dotenv/"
+     "url": "https://pypi.org/project/python-dotenv/",
+     "title_ru": "python-dotenv"
     },
     {
      "kind": "official",
      "title": "numpy",
-     "url": "https://numpy.org/doc/stable/"
+     "url": "https://numpy.org/doc/stable/",
+     "title_ru": "numpy"
     },
     {
      "kind": "official",
      "title": "pandas",
-     "url": "https://pandas.pydata.org/docs/"
+     "url": "https://pandas.pydata.org/docs/",
+     "title_ru": "pandas"
     }
+   ],
+   "text_ru": [
+    "У Python богатая экосистема пакетов и модулей, которые помогают выжать из языка максимум. Пакет — это, по сути, каталог с несколькими модулями и подпакетами. Модуль — это один файл с набором связанных функций, классов и переменных. Модули — основные строительные блоки для организации кода на Python. Модуль можно представить как контейнер, в котором собран связанный между собой код."
    ]
   },
   "static-typing": {
@@ -1447,8 +1819,12 @@
     {
      "kind": "official",
      "title": "Static Typing in Python",
-     "url": "https://typing.readthedocs.io/en/latest/index.html"
+     "url": "https://typing.readthedocs.io/en/latest/index.html",
+     "title_ru": "Статическая типизация в Python"
     }
+   ],
+   "text_ru": [
+    "Статическая типизация — мощный инструмент, который помогает ловить ошибки ещё до того, как они проявятся. Она также помогает разобраться в коде и упрощает его поддержку и рефакторинг."
    ]
   },
   "typing": {
@@ -1460,8 +1836,12 @@
     {
      "kind": "official",
      "title": "Typing Module",
-     "url": "https://docs.python.org/3/library/typing.html"
+     "url": "https://docs.python.org/3/library/typing.html",
+     "title_ru": "Модуль typing"
     }
+   ],
+   "text_ru": [
+    "Модуль `typing` поддерживает аннотации типов в Python. С их помощью можно указать ожидаемые типы данных для переменных, параметров функций и возвращаемых значений. Аннотации типов делают код понятнее, улучшают подсказки в редакторе и статический анализ и помогают рано находить ошибки. При этом они никак не меняют то, как Python выполняет программу."
    ]
   },
   "mypy": {
@@ -1473,13 +1853,18 @@
     {
      "kind": "official",
      "title": "mypy documentation",
-     "url": "https://mypy-lang.org/"
+     "url": "https://mypy-lang.org/",
+     "title_ru": "Документация mypy"
     },
     {
      "kind": "opensource",
      "title": "python/mypy",
-     "url": "https://github.com/python/mypy"
+     "url": "https://github.com/python/mypy",
+     "title_ru": "python/mypy"
     }
+   ],
+   "text_ru": [
+    "mypy — необязательный статический анализатор типов для Python. Он стремится объединить преимущества динамической («утиной») и статической типизации. mypy сочетает выразительность и удобство Python с мощной системой типов и проверкой типов до запуска программы. mypy проверяет обычные программы на Python. Запускать их можно на любой виртуальной машине Python практически без накладных расходов во время выполнения."
    ]
   },
   "pyright": {
@@ -1491,8 +1876,12 @@
     {
      "kind": "official",
      "title": "Pyright Documentation",
-     "url": "https://microsoft.github.io/pyright/"
+     "url": "https://microsoft.github.io/pyright/",
+     "title_ru": "Документация Pyright"
     }
+   ],
+   "text_ru": [
+    "pyright — статический анализатор типов для Python. Его разрабатывает Microsoft, написан он на TypeScript. pyright работает как языковой сервер и общается с редактором по протоколу Language Server Protocol (LSP). Это хорошая альтернатива mypy и pytype."
    ]
   },
   "pyre": {
@@ -1504,8 +1893,12 @@
     {
      "kind": "official",
      "title": "pyrefly Documentation",
-     "url": "https://pyrefly.org"
+     "url": "https://pyrefly.org",
+     "title_ru": "Документация pyrefly"
     }
+   ],
+   "text_ru": [
+    "pyrefly — статический анализатор типов для Python. Он помогает находить ошибки типов в коде на Python. Pyre задуман быстрым, масштабируемым и простым в использовании. В Facebook его применяют, чтобы разработчики ловили ошибки типов до того, как код попадёт в продакшен."
    ]
   },
   "pydantic": {
@@ -1517,23 +1910,30 @@
     {
      "kind": "official",
      "title": "Pydantic Documentation",
-     "url": "https://docs.pydantic.dev/latest/"
+     "url": "https://docs.pydantic.dev/latest/",
+     "title_ru": "Документация Pydantic"
     },
     {
      "kind": "article",
      "title": "Pydantic: Simplifying Data Validation in Python – Real Python",
-     "url": "https://realpython.com/python-pydantic/"
+     "url": "https://realpython.com/python-pydantic/",
+     "title_ru": "Pydantic: простая валидация данных в Python — Real Python"
     },
     {
      "kind": "article",
      "title": "How to Set Environment Variables in Python (Step-by-Step)",
-     "url": "https://roadmap.sh/python/set-environment-variable"
+     "url": "https://roadmap.sh/python/set-environment-variable",
+     "title_ru": "Как задать переменные окружения в Python: пошагово"
     },
     {
      "kind": "video",
      "title": "Pydantic Tutorial – Complete Python Data Validation (ArjanCodes)",
-     "url": "https://www.youtube.com/watch?v=XIdQ6gO3Anc"
+     "url": "https://www.youtube.com/watch?v=XIdQ6gO3Anc",
+     "title_ru": "Pydantic: полное руководство по валидации данных в Python (ArjanCodes)"
     }
+   ],
+   "text_ru": [
+    "Pydantic — библиотека Python для валидации данных и управления настройками на основе аннотаций типов. Она проверяет аннотации типов во время выполнения и выдаёт понятные сообщения об ошибках, если данные некорректны. Pydantic широко применяется в FastAPI для разбора тела запроса, а также в CLI-утилитах и инструментах конфигурации: через `BaseSettings` она читает переменные окружения и конфигурационные файлы. Основа работы простая: модель объявляется как подкласс `BaseModel`, а у полей указываются типы. Приведение типов, валидацию и сериализацию Pydantic выполняет автоматически."
    ]
   },
   "code-formatting": {
@@ -1545,13 +1945,18 @@
     {
      "kind": "official",
      "title": "Pylint for Python",
-     "url": "https://www.pylint.org/"
+     "url": "https://www.pylint.org/",
+     "title_ru": "Pylint для Python"
     },
     {
      "kind": "official",
      "title": "Black Documentation",
-     "url": "https://black.readthedocs.io/en/stable/"
+     "url": "https://black.readthedocs.io/en/stable/",
+     "title_ru": "Документация Black"
     }
+   ],
+   "text_ru": [
+    "Форматирование кода в Python важно: оно поддерживает читаемость и единообразие и помогает избегать ошибок. Black — форматтер кода для Python. Он автоматически приводит код в соответствие с руководством по стилю PEP 8. Black стоит использовать в своих проектах, чтобы код был отформатирован единообразно и правильно."
    ]
   },
   "black": {
@@ -1563,13 +1968,18 @@
     {
      "kind": "official",
      "title": "Getting Started with Black",
-     "url": "https://black.readthedocs.io/en/stable/getting_started.html"
+     "url": "https://black.readthedocs.io/en/stable/getting_started.html",
+     "title_ru": "Начало работы с Black"
     },
     {
      "kind": "official",
      "title": "Black Documentation",
-     "url": "https://black.readthedocs.io/en/stable/"
+     "url": "https://black.readthedocs.io/en/stable/",
+     "title_ru": "Документация Black"
     }
+   ],
+   "text_ru": [
+    "Black — форматтер кода для Python, который автоматически приводит код к единому стилю. Black снимает с разработчиков решения о форматировании. Благодаря этому кодовая база остаётся однородной, код легче читать, а на код-ревью меньше времени уходит на споры о стиле."
    ]
   },
   "ruff": {
@@ -1581,8 +1991,12 @@
     {
      "kind": "official",
      "title": "Ruff documentation",
-     "url": "https://docs.astral.sh/ruff/"
+     "url": "https://docs.astral.sh/ruff/",
+     "title_ru": "Документация Ruff"
     }
+   ],
+   "text_ru": [
+    "Ruff — быстрый линтер и инструмент контроля качества кода для Python, написанный на Rust. Он объединяет возможности нескольких линтеров и форматтеров в одной высокопроизводительной утилите. Ruff помогает находить ошибки, соблюдать стандарты кодирования и повышать качество кода, при этом работает значительно быстрее традиционных линтеров для Python."
    ]
   },
   "yapf": {
@@ -1594,8 +2008,12 @@
     {
      "kind": "opensource",
      "title": "google/yapf",
-     "url": "https://github.com/google/yapf"
+     "url": "https://github.com/google/yapf",
+     "title_ru": "google/yapf"
     }
+   ],
+   "text_ru": [
+    "yapf — форматтер для файлов Python. Он автоматически приводит код Python в соответствие с руководством по стилю PEP 8. yapf похож на Black, но предлагает больше настроек."
    ]
   },
   "sphinx": {
@@ -1607,8 +2025,12 @@
     {
      "kind": "official",
      "title": "Sphinx Website",
-     "url": "https://www.sphinx-doc.org/en/master/"
+     "url": "https://www.sphinx-doc.org/en/master/",
+     "title_ru": "Сайт Sphinx"
     }
+   ],
+   "text_ru": [
+    "Sphinx — инструмент, с которым легко создавать удобную и красивую документацию. Его автор — Георг Брандл, распространяется под лицензией BSD."
    ]
   },
   "concurrency": {
@@ -1620,18 +2042,24 @@
     {
      "kind": "official",
      "title": "Concurrent Execution",
-     "url": "https://docs.python.org/3/library/concurrency.html"
+     "url": "https://docs.python.org/3/library/concurrency.html",
+     "title_ru": "Конкурентное выполнение"
     },
     {
      "kind": "article",
      "title": "Python Concurrency",
-     "url": "https://realpython.com/python-concurrency/"
+     "url": "https://realpython.com/python-concurrency/",
+     "title_ru": "Конкурентность в Python"
     },
     {
      "kind": "article",
      "title": "Python Multithreading: The Most Practical Intro",
-     "url": "https://roadmap.sh/python/multithreading"
+     "url": "https://roadmap.sh/python/multithreading",
+     "title_ru": "Многопоточность в Python: самое практичное введение"
     }
+   ],
+   "text_ru": [
+    "Конкурентность в Python позволяет выполнять несколько задач одновременно, и для этого есть разные подходы. GIL (Global Interpreter Lock, глобальная блокировка интерпретатора) ограничивает выполнение потоков. Поэтому многопоточность малоэффективна для вычислительных задач, но подходит для ввода-вывода. Многопроцессность через модуль `multiprocessing` задействует несколько ядер и даёт настоящий параллелизм. Асинхронность через `asyncio` оптимальна для операций ввода-вывода: она позволяет обрабатывать тысячи соединений одновременно без блокировок. Выбор подхода зависит от характера задачи."
    ]
   },
   "threading": {
@@ -1643,18 +2071,24 @@
     {
      "kind": "official",
      "title": "Python Threading Library",
-     "url": "https://docs.python.org/3/library/threading.html"
+     "url": "https://docs.python.org/3/library/threading.html",
+     "title_ru": "Библиотека threading в Python"
     },
     {
      "kind": "article",
      "title": "Python Multithreading: The Most Practical Intro",
-     "url": "https://roadmap.sh/python/multithreading"
+     "url": "https://roadmap.sh/python/multithreading",
+     "title_ru": "Многопоточность в Python: самое практичное введение"
     },
     {
      "kind": "article",
      "title": "Introduction to Threading in Python",
-     "url": "https://realpython.com/intro-to-python-threading/"
+     "url": "https://realpython.com/intro-to-python-threading/",
+     "title_ru": "Введение в потоки в Python"
     }
+   ],
+   "text_ru": [
+    "[Многопоточность](https://roadmap.sh/python/multithreading) позволяет запускать несколько потоков внутри одного процесса. Однако из-за GIL потоки не могут выполняться параллельно на разных ядрах. Поэтому многопоточность подходит для задач ввода-вывода (например, сетевых запросов), но не для вычислительных задач."
    ]
   },
   "multiprocessing": {
@@ -1666,23 +2100,30 @@
     {
      "kind": "official",
      "title": "Python Documentation",
-     "url": "https://docs.python.org/3/library/multiprocessing.html"
+     "url": "https://docs.python.org/3/library/multiprocessing.html",
+     "title_ru": "Документация Python"
     },
     {
      "kind": "article",
      "title": "Python Multithreading: The Most Practical Intro",
-     "url": "https://roadmap.sh/python/multithreading"
+     "url": "https://roadmap.sh/python/multithreading",
+     "title_ru": "Многопоточность в Python: самое практичное введение"
     },
     {
      "kind": "article",
      "title": "Multiprocessing in Python with Example",
-     "url": "https://www.digitalocean.com/community/tutorials/python-multiprocessing-example"
+     "url": "https://www.digitalocean.com/community/tutorials/python-multiprocessing-example",
+     "title_ru": "Многопроцессность в Python на примере"
     },
     {
      "kind": "article",
      "title": "Multiprocessing in Python",
-     "url": "https://realpython.com/python-multiprocessing/"
+     "url": "https://realpython.com/python-multiprocessing/",
+     "title_ru": "Многопроцессность в Python"
     }
+   ],
+   "text_ru": [
+    "Многопроцессность использует несколько процессов, и у каждого из них свой GIL. Это позволяет полностью задействовать несколько ядер процессора, что эффективно для ресурсоёмких вычислительных задач. Модуль `multiprocessing` в Python позволяет создавать процессы и обмениваться данными между ними."
    ]
   },
   "asynchrony": {
@@ -1694,13 +2135,18 @@
     {
      "kind": "official",
      "title": "Python AsyncIO library",
-     "url": "https://docs.python.org/3/library/asyncio.html"
+     "url": "https://docs.python.org/3/library/asyncio.html",
+     "title_ru": "Библиотека asyncio в Python"
     },
     {
      "kind": "article",
      "title": "Async IO in Python: A Complete Walkthrough",
-     "url": "https://realpython.com/async-io-python/"
+     "url": "https://realpython.com/async-io-python/",
+     "title_ru": "Асинхронный ввод-вывод в Python: полное руководство"
     }
+   ],
+   "text_ru": [
+    "Асинхронное программирование, которое поддерживает `asyncio`, позволяет выполнять код без блокировок с помощью `async` и `await`. Это особенно полезно для задач ввода-вывода, например работы с сетью или файлами: можно обслуживать тысячи соединений, не блокируя основной поток."
    ]
   },
   "gil": {
@@ -1712,13 +2158,18 @@
     {
      "kind": "article",
      "title": "What is GIL?",
-     "url": "https://realpython.com/python-gil/"
+     "url": "https://realpython.com/python-gil/",
+     "title_ru": "Что такое GIL?"
     },
     {
      "kind": "article",
      "title": "Python Multithreading: The Most Practical Intro",
-     "url": "https://roadmap.sh/python/multithreading"
+     "url": "https://roadmap.sh/python/multithreading",
+     "title_ru": "Многопоточность в Python: самое практичное введение"
     }
+   ],
+   "text_ru": [
+    "GIL — механизм, который позволяет только одному потоку выполнять код Python в каждый момент времени. Это ограничение связано с управлением памятью в CPython и может снижать эффективность многопоточных приложений на многоядерных системах."
    ]
   },
   "learn-a-framework": {
@@ -1730,8 +2181,12 @@
     {
      "kind": "article",
      "title": "Pyscript: A Browser-Based Python Framework",
-     "url": "https://thenewstack.io/pyscript-a-browser-based-python-framework/"
+     "url": "https://thenewstack.io/pyscript-a-browser-based-python-framework/",
+     "title_ru": "PyScript: фреймворк для Python в браузере"
     }
+   ],
+   "text_ru": [
+    "Фреймворки берут на себя типовую реализацию распространённых решений. Благодаря этому можно сосредоточиться на логике приложения, а не на базовых рутинных процессах. Фреймворки упрощают жизнь веб-разработчиков: они задают структуру для разработки приложения и предлагают типовые шаблоны веб-приложения — быстрые, надёжные и удобные в сопровождении."
    ]
   },
   "fast-api": {
@@ -1743,13 +2198,18 @@
     {
      "kind": "official",
      "title": "FastAPI Documentation",
-     "url": "https://fastapi.tiangolo.com/"
+     "url": "https://fastapi.tiangolo.com/",
+     "title_ru": "Документация FastAPI"
     },
     {
      "kind": "video",
      "title": "Create an API with Fast-API (Full 19 Hour Course)",
-     "url": "https://www.youtube.com/watch?v=0sOvCWFmrtA"
+     "url": "https://www.youtube.com/watch?v=0sOvCWFmrtA",
+     "title_ru": "Создание API на FastAPI (полный курс на 19 часов)"
     }
+   ],
+   "text_ru": [
+    "FastAPI — современный веб-фреймворк на Python для создания высокопроизводительных API с автоматической документацией. Он использует аннотации типов Python для валидации запросов, сериализации и подсказок в редакторе. Благодаря этому API разрабатывается быстрее и с меньшим числом ошибок. FastAPI быстр и прост в использовании, поэтому его часто выбирают для бэкенд-сервисов, микросервисов и развёртывания моделей машинного обучения."
    ]
   },
   "django": {
@@ -1761,23 +2221,30 @@
     {
      "kind": "roadmap",
      "title": "Visit the Dedicated Django Roadmap",
-     "url": "https://roadmap.sh/django"
+     "url": "https://roadmap.sh/django",
+     "title_ru": "Отдельный roadmap по Django"
     },
     {
      "kind": "official",
      "title": "Getting Started",
-     "url": "https://www.djangoproject.com/start/"
+     "url": "https://www.djangoproject.com/start/",
+     "title_ru": "Начало работы"
     },
     {
      "kind": "article",
      "title": "Is Django Synchronous or Asynchronous?",
-     "url": "https://stackoverflow.com/questions/58548089/django-is-synchronous-or-asynchronous"
+     "url": "https://stackoverflow.com/questions/58548089/django-is-synchronous-or-asynchronous",
+     "title_ru": "Django синхронный или асинхронный?"
     },
     {
      "kind": "video",
      "title": "Python Django Tutorial for Beginners",
-     "url": "https://www.youtube.com/watch?v=rHux0gMZ3Eg"
+     "url": "https://www.youtube.com/watch?v=rHux0gMZ3Eg",
+     "title_ru": "Django для начинающих: руководство"
     }
+   ],
+   "text_ru": [
+    "Django — бесплатный веб-фреймворк с открытым исходным кодом на Python. Он следует архитектурному шаблону «модель — шаблон — представление» (MTV). Его поддерживает Django Software Foundation — независимая некоммерческая организация, зарегистрированная в США по статье 501."
    ]
   },
   "flask": {
@@ -1789,13 +2256,18 @@
     {
      "kind": "official",
      "title": "Flask Website",
-     "url": "https://flask.palletsprojects.com/"
+     "url": "https://flask.palletsprojects.com/",
+     "title_ru": "Сайт Flask"
     },
     {
      "kind": "official",
      "title": "Flask Tutorial",
-     "url": "https://flask.palletsprojects.com/en/3.0.x/tutorial/"
+     "url": "https://flask.palletsprojects.com/en/3.0.x/tutorial/",
+     "title_ru": "Руководство по Flask"
     }
+   ],
+   "text_ru": [
+    "Flask — микрофреймворк для веба, написанный на Python. Его называют микрофреймворком, потому что он не требует определённых инструментов или библиотек. В нём нет слоя абстракции базы данных, валидации форм и других компонентов, для которых уже есть готовые сторонние библиотеки. Вместо этого Flask даёт гибкость: лучшие библиотеки под нужды проекта выбирают и подключают самостоятельно."
    ]
   },
   "pyramid": {
@@ -1807,18 +2279,24 @@
     {
      "kind": "official",
      "title": "Pyramid Website",
-     "url": "https://trypyramid.com/"
+     "url": "https://trypyramid.com/",
+     "title_ru": "Сайт Pyramid"
     },
     {
      "kind": "official",
      "title": "Pyramid Documentation",
-     "url": "https://trypyramid.com/documentation.html"
+     "url": "https://trypyramid.com/documentation.html",
+     "title_ru": "Документация Pyramid"
     },
     {
      "kind": "article",
      "title": "Pyramid Framework Introduction",
-     "url": "https://www.tutorialspoint.com/python_web_development_libraries/python_web_development_libraries_pyramid_framework.htm"
+     "url": "https://www.tutorialspoint.com/python_web_development_libraries/python_web_development_libraries_pyramid_framework.htm",
+     "title_ru": "Введение во фреймворк Pyramid"
     }
+   ],
+   "text_ru": [
+    "Pyramid — универсальный фреймворк с открытым исходным кодом для разработки веб-приложений на Python. Он позволяет легко создавать веб-приложения. Pyramid лежит в основе корпоративной системы управления знаниями KARL (проект Джорджа Сороса)."
    ]
   },
   "plotly-dash": {
@@ -1830,13 +2308,18 @@
     {
      "kind": "official",
      "title": "Plotly Dash Documentation",
-     "url": "https://dash.plotly.com/"
+     "url": "https://dash.plotly.com/",
+     "title_ru": "Документация Plotly Dash"
     },
     {
      "kind": "official",
      "title": "20 Minutes Tutorial",
-     "url": "http://dash.plotly.com/tutorial"
+     "url": "http://dash.plotly.com/tutorial",
+     "title_ru": "Руководство за 20 минут"
     }
+   ],
+   "text_ru": [
+    "Plotly Dash — фреймворк на Python для создания аналитических веб-приложений. Это высокоуровневая библиотека: с ней можно строить интерактивные веб-дашборды с визуализацией данных без глубоких знаний веб-разработки."
    ]
   },
   "tornado": {
@@ -1848,18 +2331,24 @@
     {
      "kind": "official",
      "title": "Tornado Website",
-     "url": "https://www.tornadoweb.org/"
+     "url": "https://www.tornadoweb.org/",
+     "title_ru": "Сайт Tornado"
     },
     {
      "kind": "article",
      "title": "A Step-by-Step Tutorial on Python Tornado",
-     "url": "https://phrase.com/blog/posts/tornado-web-framework-i18n/"
+     "url": "https://phrase.com/blog/posts/tornado-web-framework-i18n/",
+     "title_ru": "Пошаговое руководство по Tornado в Python"
     },
     {
      "kind": "video",
      "title": "Tornado Python Framework",
-     "url": "https://www.youtube.com/watch?v=-gJ21qzpieA"
+     "url": "https://www.youtube.com/watch?v=-gJ21qzpieA",
+     "title_ru": "Фреймворк Tornado для Python"
     }
+   ],
+   "text_ru": [
+    "Tornado — масштабируемый неблокирующий веб-сервер и фреймворк для веб-приложений, написанный на Python. Его разработали для FriendFeed. В 2009 году компанию купил Facebook, и вскоре исходный код Tornado открыли."
    ]
   },
   "sanic": {
@@ -1871,18 +2360,24 @@
     {
      "kind": "official",
      "title": "Sanic Official Website",
-     "url": "https://sanic.dev/en/"
+     "url": "https://sanic.dev/en/",
+     "title_ru": "Официальный сайт Sanic"
     },
     {
      "kind": "official",
      "title": "Sanic User Guide – Getting Started",
-     "url": "https://sanic.dev/en/guide/getting-started.html"
+     "url": "https://sanic.dev/en/guide/getting-started.html",
+     "title_ru": "Руководство пользователя Sanic: начало работы"
     },
     {
      "kind": "opensource",
      "title": "Sanic on GitHub",
-     "url": "https://github.com/sanic-org/sanic"
+     "url": "https://github.com/sanic-org/sanic",
+     "title_ru": "Sanic на GitHub"
     }
+   ],
+   "text_ru": [
+    "Sanic — веб-сервер и веб-фреймворк для Python 3.8+, созданный ради скорости. Он полностью поддерживает синтаксис `async`/`await`, появившийся в Python 3.5. Это позволяет писать неблокирующие обработчики запросов, которые эффективно обслуживают тысячи одновременных соединений. В отличие от традиционных синхронных фреймворков, Sanic использует `uvloop` для цикла событий, поэтому он один из самых быстрых веб-фреймворков на Python. Он поддерживает Blueprints для группировки маршрутов, WebSockets, промежуточное ПО (middleware), потоковые ответы и встроенную раздачу статических файлов. Поэтому Sanic — хороший выбор для высокопроизводительных API и приложений реального времени."
    ]
   },
   "gevent": {
@@ -1894,18 +2389,24 @@
     {
      "kind": "official",
      "title": "gevent Website",
-     "url": "http://www.gevent.org/"
+     "url": "http://www.gevent.org/",
+     "title_ru": "Сайт gevent"
     },
     {
      "kind": "opensource",
      "title": "gevent/gevent",
-     "url": "https://github.com/gevent/gevent"
+     "url": "https://github.com/gevent/gevent",
+     "title_ru": "gevent/gevent"
     },
     {
      "kind": "article",
      "title": "gevent For the Working Python Developer",
-     "url": "https://sdiehl.github.io/gevent-tutorial/"
+     "url": "https://sdiehl.github.io/gevent-tutorial/",
+     "title_ru": "gevent для практикующего Python-разработчика"
     }
+   ],
+   "text_ru": [
+    "gevent — библиотека Python с высокоуровневым интерфейсом к циклу событий. Она основана на неблокирующем вводе-выводе (libevent/libev) и легковесных гринлетах (greenlets). Неблокирующий ввод-вывод означает, что запросы, ожидающие сетевого ввода-вывода, не блокируют другие запросы. Гринлеты позволяют по-прежнему писать код в синхронном стиле."
    ]
   },
   "aiohttp": {
@@ -1917,18 +2418,24 @@
     {
      "kind": "official",
      "title": "aiohttp docs",
-     "url": "https://docs.aiohttp.org/en/stable/"
+     "url": "https://docs.aiohttp.org/en/stable/",
+     "title_ru": "Документация aiohttp"
     },
     {
      "kind": "article",
      "title": "Creating a RESTful API with Python and aiohttp",
-     "url": "https://tutorialedge.net/python/create-rest-api-python-aiohttp/"
+     "url": "https://tutorialedge.net/python/create-rest-api-python-aiohttp/",
+     "title_ru": "Создание RESTful API на Python и aiohttp"
     },
     {
      "kind": "video",
      "title": "Python Asyncio, Requests, Aiohttp | Make faster API Calls",
-     "url": "https://www.youtube.com/watch?v=nFn4_nA_yk8"
+     "url": "https://www.youtube.com/watch?v=nFn4_nA_yk8",
+     "title_ru": "Asyncio, Requests и aiohttp в Python: ускоряем вызовы API"
     }
+   ],
+   "text_ru": [
+    "aiohttp — библиотека для Python 3.5+, которая предоставляет простую и мощную реализацию асинхронного HTTP-клиента и сервера."
    ]
   }
  }

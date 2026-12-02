@@ -14,6 +14,8 @@
                     Скачанные исходники кэшируются в work/roadmap/ (вне git); --offline берёт их оттуда.
 
 Если roadmap.sh добавил или убрал тему, --full остановится и скажет, что поправить в python_roadmap_ru.py.
+Перевод описаний и названий ссылок на русский лежит в python_full_ru.json и подставляется при сборке --full
+(--full --offline пересобирает без сети, например после правки перевода).
 """
 import argparse
 import json
@@ -30,6 +32,8 @@ from python_roadmap_ru import GROUPS, NODES  # noqa: E402
 ROOT = Path(__file__).resolve().parents[2]
 OUT_DIR = ROOT / "public" / "roadmap"
 CACHE = ROOT / "work" / "roadmap"
+# перевод описаний и названий ссылок на русский: {slug: {"text": [...], "links": [...]}} — правится вручную
+TRANSLATION = Path(__file__).resolve().parent / "python_full_ru.json"
 
 SITE = "https://roadmap.sh/python"
 GRAPH_URL = "https://roadmap.sh/python.json"
@@ -164,6 +168,10 @@ def build_full(offline):
         sys.exit("Roadmap изменился:\n  " + "\n  ".join(problems))
 
     items = {slug: parse_topic(src / by_slug[slug]) for slug in NODES}
+    stale = add_translation(items)
+    if stale:
+        print("Перевод не совпадает с оригиналом (там показывается английский текст), обнови python_full_ru.json:\n  "
+              + "\n  ".join(stale))
     return {
         "version": 1,
         "generated": date.today().isoformat(),
@@ -173,6 +181,22 @@ def build_full(offline):
                   "использование. Файл лежит в приватном репозитории и на личном сайте: не делай их публичными с этим файлом.",
         "items": items,
     }
+
+
+def add_translation(items):
+    """text_ru и title_ru из python_full_ru.json. Если на roadmap.sh поменялось число абзацев или ссылок,
+    перевод темы не подставляется (сайт покажет оригинал), а тема попадает в список устаревших."""
+    tr = json.loads(TRANSLATION.read_text(encoding="utf-8")) if TRANSLATION.exists() else {}
+    stale = []
+    for slug, item in items.items():
+        t = tr.get(slug)
+        if not t or len(t.get("text", [])) != len(item["text"]) or len(t.get("links", [])) != len(item["links"]):
+            stale.append(slug)
+            continue
+        item["text_ru"] = t["text"]
+        for link, title in zip(item["links"], t["links"]):
+            link["title_ru"] = title
+    return stale
 
 
 def write_json(path, data):
