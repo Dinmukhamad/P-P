@@ -705,8 +705,8 @@ details.more>div{padding:0 14px 14px;display:grid;gap:12px}
 .res a{display:inline-flex;align-items:center;gap:6px;font-weight:650;font-size:14.5px}
 .res a .i{width:16px;height:16px}
 /* roadmap: Python topics from roadmap.sh, tied to the weeks of the course */
-.rm-groups{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:16px;align-items:start}
-.rm-card{--wc:var(--w1);display:grid;gap:12px;padding:16px 16px 18px 20px;border-radius:20px;background:var(--surface);border:1px solid var(--line);position:relative;overflow:hidden;scroll-margin-top:90px}
+.rm-groups{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:16px;align-items:stretch}
+.rm-card{--wc:var(--w1);display:flex;flex-direction:column;gap:12px;padding:16px 16px 18px 20px;border-radius:20px;background:var(--surface);border:1px solid var(--line);position:relative;overflow:hidden;scroll-margin-top:90px}
 .rm-card::before{content:"";position:absolute;inset:0 auto 0 0;width:5px;background:var(--wc)}
 .rm-card p{margin:0;font-size:14px;line-height:1.5;color:var(--ink-2)}
 .rm-head{display:flex;gap:10px;align-items:flex-start}
@@ -721,11 +721,13 @@ details.more>div{padding:0 14px 14px;display:grid;gap:12px}
 .rm-tick[aria-pressed="true"]{background:var(--wc);border-color:var(--wc);color:var(--on-world)}
 .rm-tick:disabled{cursor:default}
 .rm-tick.auto{border-style:dashed}
-.rm-chips{display:flex;flex-wrap:wrap;gap:6px}
-.rm-chip{display:inline-flex;align-items:center;max-width:100%;border-radius:999px;border:1.5px solid var(--line);background:var(--surface-2)}
+/* subtopics in two equal columns: every chip the same width, so the card reads as a neat list */
+.rm-chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.rm-card>small{margin-top:auto}
+.rm-chip{display:flex;align-items:center;min-width:0;min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface-2)}
 .rm-chip .rm-tick{width:22px;height:22px;margin:3px 0 3px 3px;border-width:1.5px}
 .rm-chip .rm-tick .i{width:13px;height:13px}
-.rm-chip .nm{min-width:0;border:0;background:none;padding:5px 11px 5px 7px;font-size:13.5px;line-height:1.3;color:var(--ink);text-align:left}
+.rm-chip .nm{flex:1;min-width:0;border:0;background:none;padding:5px 11px 5px 7px;font-size:13.5px;line-height:1.3;color:var(--ink);text-align:left}
 .rm-chip .nm:hover{color:var(--blue-ink)}
 .rm-chip.done{border-color:color-mix(in srgb,var(--wc) 55%,var(--line));background:color-mix(in srgb,var(--wc) 12%,var(--surface))}
 .rm-chip.part{border-color:color-mix(in srgb,var(--gold-deep) 55%,var(--line))}
@@ -761,19 +763,23 @@ details.more>div{padding:0 14px 14px;display:grid;gap:12px}
 .rt-title{justify-self:center;display:grid;justify-items:center;gap:6px;position:relative;z-index:1;padding:0 18px 6px}
 .rt-title b{font:800 clamp(30px,4.4vw,44px)/1 var(--font-display);letter-spacing:-.02em}
 .rt-title small{font:600 11.5px/1.3 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.rt-row{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-template-areas:"l t r";column-gap:56px;align-items:center}
-.rt-row.solo .rt-topic{transform:translateX(var(--zx,0px))}
+/* every row has the same three columns, so sections stand on one straight line and the subtopics of all rows share edges */
+.rt{--rt-tw:270px;--rt-sw:230px}
+.rt-row{display:grid;grid-template-columns:minmax(0,1fr) var(--rt-tw) minmax(0,1fr);grid-template-areas:"l t r";column-gap:44px;align-items:center}
 .rt-kids{display:contents}
 .rt-side{display:flex;flex-direction:column;gap:8px;min-width:0;position:relative;z-index:1}
 .rt-side.l{grid-area:l;justify-self:end;align-items:flex-end}
 .rt-side.r{grid-area:r;justify-self:start;align-items:flex-start}
-.rt-side.many{display:grid;justify-self:stretch;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:12px;border:2px dashed var(--rt-line);border-radius:12px;background:var(--rt-sec)}
+.rt-side.many{display:grid;align-items:stretch;justify-self:stretch;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:12px;border:2px dashed var(--rt-line);border-radius:12px;background:var(--rt-sec)}
 .rt-side.many .rt-node{width:100%}
+/* one height for every box (room for two lines), so neighbours line up in rows */
+.rt-side:not(.many) .rt-node{width:var(--rt-sw);max-width:100%}
+.rt-sub{min-height:54px}
+.rt-topic{min-height:64px}
 .rt-node{display:inline-flex;align-items:center;gap:7px;max-width:100%;padding:5px 10px 5px 6px;border:2px solid var(--rt-sub-b);border-radius:7px;background:var(--rt-sub-bg);--rt-fg:var(--rt-sub-fg);color:var(--rt-fg);position:relative;z-index:1;transition:transform .15s,box-shadow .15s,opacity .2s}
 .rt-node:hover{transform:translateY(-1px);box-shadow:0 3px 0 color-mix(in srgb,var(--rt-b) 22%,transparent)}
-.rt-row.solo .rt-topic:hover{transform:translateX(var(--zx,0px)) translateY(-1px)}
 .rt-node .nm{min-width:0;border:0;background:none;padding:2px 0;color:inherit;font:550 13.5px/1.3 var(--font-body);text-align:left}
-.rt-topic{grid-area:t;justify-self:center;min-width:180px;max-width:340px;justify-content:center;padding:8px 14px 8px 8px;border-color:var(--rt-b);background:var(--rt-topic-bg);--rt-fg:var(--rt-topic-fg)}
+.rt-topic{grid-area:t;justify-self:stretch;justify-content:center;padding:8px 14px 8px 8px;border-color:var(--rt-b);background:var(--rt-topic-bg);--rt-fg:var(--rt-topic-fg)}
 .rt-topic .nm{font:700 15px/1.3 var(--font-body)}
 .rt-node .ct{font:700 11px/1 var(--font-mono);opacity:.7;white-space:nowrap}
 .rt-node .rm-tick{--wc:var(--rt-done-b);width:20px;height:20px;border-width:2px;border-color:color-mix(in srgb,var(--rt-fg) 55%,transparent);background:transparent}
@@ -793,13 +799,11 @@ details.more>div{padding:0 14px 14px;display:grid;gap:12px}
 @media (max-width:1099px){.rt-side.many{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:899px){
   .rt{--rt-wide:0;gap:22px}
-  .rt-row{grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "k";row-gap:12px}
-  .rt-row.solo{margin-block:0}
-  .rt-row.solo .rt-topic,.rt-row.solo .rt-topic:hover{transform:none}
-  .rt-kids{grid-area:k;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:12px;border:2px dashed var(--rt-line);border-radius:12px;background:var(--rt-sec);position:relative;z-index:1}
+  .rt-row{grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "k";row-gap:12px;justify-items:center}
+  .rt-kids{grid-area:k;justify-self:stretch;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:12px;border:2px dashed var(--rt-line);border-radius:12px;background:var(--rt-sec);position:relative;z-index:1}
   .rt-side,.rt-side.many{display:contents}
-  .rt-side.many .rt-node{width:auto}
-  .rt-topic{max-width:100%}
+  .rt-side .rt-node,.rt-side.many .rt-node,.rt-side:not(.many) .rt-node{width:100%}
+  .rt-topic{justify-self:center;width:min(var(--rt-tw),100%)}
 }
 
 /* log */
@@ -1636,13 +1640,10 @@ function rmNode(it,cls){
   return`<div class="rt-node ${cls}${s.isDone?' done':s.part?' part':''}${s.auto&&!s.manual?' auto':''}${s.out&&!s.isDone?' out':''}${f?(rmMatch(it)?' hit':' dim'):''}" id="rt-${it.id}">${rmTick(it,s)}<button class="nm" type="button" data-rm-open="${it.id}">${esc(it.title)}</button>${ct}</div>`;
 }
 function rmTree(){
-  let solo=0;
   const rows=RM.data.groups.map(g=>{
     const kids=g.items,n=kids.length,nl=g.n%2?Math.floor(n/2):Math.ceil(n/2);
     const side=(arr,c)=>arr.length?`<div class="rt-side ${c}${arr.length>5?' many':''}">${arr.map(k=>rmNode(k,'rt-sub')).join('')}</div>`:'';
-    /* sections without subtopics zigzag a little, so a run of them does not read as one long column */
-    const zx=n?'':` style="--zx:${solo++%2?80:-80}px"`;
-    return`<div class="rt-row${n?'':' solo'}"${zx}>${rmNode(g,'rt-topic')}${n?`<div class="rt-kids">${side(kids.slice(0,nl),'l')}${side(kids.slice(nl),'r')}</div>`:''}</div>`;
+    return`<div class="rt-row${n?'':' solo'}">${rmNode(g,'rt-topic')}${n?`<div class="rt-kids">${side(kids.slice(0,nl),'l')}${side(kids.slice(nl),'r')}</div>`:''}</div>`;
   }).join('');
   return`<div class="rt" id="rtTree" aria-label="Дерево тем roadmap Python"><svg class="rt-lines" aria-hidden="true"><path class="sp"/><path class="br"/></svg><div class="rt-title"><b>Python</b><small>roadmap.sh · ${RM.idx.size} тем · ${RM.data.groups.length} разделов</small></div>${rows}</div>`;
 }
