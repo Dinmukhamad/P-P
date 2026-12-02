@@ -266,9 +266,14 @@ mark{background:var(--gold-soft);color:var(--ink);border-radius:4px;padding:0 2p
 .pip:hover{transform:translateY(-2px)}
 .pip.done{background:var(--wc);border-color:color-mix(in srgb,var(--wc) 70%,#000);color:var(--on-world);box-shadow:0 3px 0 color-mix(in srgb,var(--wc) 55%,#000)}
 .pip.now{border-color:var(--wc);color:var(--ink);box-shadow:0 0 0 5px color-mix(in srgb,var(--wc) 25%,transparent),0 3px 0 var(--line-2)}
-.pip.boss{border-radius:12px;transform:rotate(45deg);width:40px;height:40px}
-.pip.boss>*{transform:rotate(-45deg)}
-.pip.boss:hover{transform:rotate(45deg) translateY(-2px)}
+/* boss day: the button stays upright (its size and shadow match the circles); the diamond is a rotated layer inside it,
+   so the shadow falls straight down, the icon sits in the middle and hover lifts it straight up like the other days */
+.pip.boss{border:0;background:none;box-shadow:none;border-radius:0;filter:drop-shadow(0 3px 0 var(--line-2))}
+.pip.boss::before{content:"";position:absolute;inset:6px;border-radius:8px;transform:rotate(45deg);border:3px solid var(--line-2);background:var(--surface)}
+.pip.boss>span{position:absolute;inset:0;z-index:1;display:grid;place-items:center}
+.pip.boss.done{filter:drop-shadow(0 3px 0 color-mix(in srgb,var(--wc) 55%,#000))}
+.pip.boss.done::before{background:var(--wc);border-color:color-mix(in srgb,var(--wc) 70%,#000)}
+.pip.boss.now::before{border-color:var(--wc);box-shadow:0 0 0 5px color-mix(in srgb,var(--wc) 25%,transparent)}
 .pip .i{width:18px;height:18px}
 .pips-label{display:flex;justify-content:space-between;font:600 11px/1 var(--font-mono);color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:8px}
 
