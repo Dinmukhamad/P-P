@@ -1,0 +1,718 @@
+{
+ "id": "7-4",
+ "num": "7.4",
+ "title": "Частые сценарии. Часть 2",
+ "section": "Циклы for и while",
+ "goal": "Урок 7.4 курса «Поколение Python». Задачи проверяются прямо здесь: эталоны и тесты написаны для этого сайта.",
+ "source": "https://stepik.org/lesson/294243/step/1",
+ "steps": [
+  {
+   "type": "task",
+   "title": "Количество чисел",
+   "html": "<h3>Количество чисел</h3>\n\n<p>На вход программе подаются два целых числа \\(a\\) и \\(b\\) \\((a \\le b)\\). Напишите программу, которая подсчитывает количество чисел в диапазоне от a до b (включительно), куб которых оканчивается на 4 или 9.</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаются два целых числа a и b (a \\le b).</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести одно целое число в соответствии с условием задачи.</p>\n\n<p><strong>Примечание.</strong> Куб числа a – это его третья степень \\(\\left(a^3\\right)\\).</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre><code>1\n10</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>2</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre><code>1\n100</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>20</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre><code>10\n1786</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>355</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre><code>4\n4</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>1</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>5</td>\n\t\t\t<td>\n\t\t\t<pre><code>4\n8</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>1</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>6</td>\n\t\t\t<td>\n\t\t\t<pre><code>4\n9</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>2</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>7</td>\n\t\t\t<td>\n\t\t\t<pre><code>19\n19</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>1</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>8</td>\n\t\t\t<td>\n\t\t\t<pre><code>20\n23</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>0</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "1\n10",
+     "out": "2",
+     "shown": true
+    },
+    {
+     "in": "1\n100",
+     "out": "20",
+     "shown": true
+    },
+    {
+     "in": "10\n1786",
+     "out": "355",
+     "shown": true
+    },
+    {
+     "in": "4\n4",
+     "out": "1",
+     "shown": false
+    },
+    {
+     "in": "4\n8",
+     "out": "1",
+     "shown": false
+    },
+    {
+     "in": "4\n9",
+     "out": "2",
+     "shown": false
+    },
+    {
+     "in": "19\n19",
+     "out": "1",
+     "shown": false
+    },
+    {
+     "in": "20\n23",
+     "out": "0",
+     "shown": false
+    },
+    {
+     "in": "1\n1",
+     "out": "0",
+     "shown": false
+    },
+    {
+     "in": "0\n0",
+     "out": "0",
+     "shown": false
+    },
+    {
+     "in": "1\n100000",
+     "out": "20000",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "a = int(input())\nb = int(input())\ncount = 0\nfor i in range(a, b + 1):\n    if i ** 3 % 10 == 4 or i ** 3 % 10 == 9:\n        count += 1\nprint(count)\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/294243/step/1",
+   "id": "t1"
+  },
+  {
+   "type": "task",
+   "title": "Сумма чисел",
+   "html": "<h3>Сумма чисел</h3>\n\n<p>На вход программе подаются натуральное число n, а затем n целых чисел, каждое на отдельной строке. Напишите программу, которая подсчитывает сумму введённых чисел (не включая само число n). </p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаются натуральное число n, а затем n целых чисел, каждое на отдельной строке.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести сумму введённых чисел (не включая само число n).</p>\n\n<p><strong>Примечание.</strong> Разберём 1-й тест. Первым числом поступает n, которое сигнализирует нам, сколько ещё чисел мы должны принять на вход. В нашем случае n = 5. Далее мы принимаем пять чисел (каждое на отдельной строке): 3, \\, 2, \\, 1, \\, 0, \\, -1. Ищем сумму этих чисел:</p>\n\n<p>\\[3 + 2 + 1 + 0 + (-1) = 5\\]Число \\(5\\) нужно вывести в качестве ответа на задачу.</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre><code>5\n3\n2\n1\n0\n-1</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>5</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre><code>6\n33\n-33\n79\n34365342\n-77664\n6789</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>34294546</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre><code>3\n-41\n-12\n-34</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>-87</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre><code>8\n1\n3\n4\n-66\n56\n4\n5\n6</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>13</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>5</td>\n\t\t\t<td>\n\t\t\t<pre><code>5\n3\n2\n1\n100\n-1</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>105</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>6</td>\n\t\t\t<td>\n\t\t\t<pre><code>5\n-4\n-77\n-8\n0\n4563</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>4474</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>7</td>\n\t\t\t<td>\n\t\t\t<pre><code>3\n0\n0\n0</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>0</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>8</td>\n\t\t\t<td>\n\t\t\t<pre><code>3\n0\n0\n1</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>1</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "5\n3\n2\n1\n0\n-1",
+     "out": "5",
+     "shown": true
+    },
+    {
+     "in": "6\n33\n-33\n79\n34365342\n-77664\n6789",
+     "out": "34294546",
+     "shown": false
+    },
+    {
+     "in": "3\n-41\n-12\n-34",
+     "out": "-87",
+     "shown": false
+    },
+    {
+     "in": "8\n1\n3\n4\n-66\n56\n4\n5\n6",
+     "out": "13",
+     "shown": false
+    },
+    {
+     "in": "5\n3\n2\n1\n100\n-1",
+     "out": "105",
+     "shown": false
+    },
+    {
+     "in": "5\n-4\n-77\n-8\n0\n4563",
+     "out": "4474",
+     "shown": false
+    },
+    {
+     "in": "3\n0\n0\n0",
+     "out": "0",
+     "shown": false
+    },
+    {
+     "in": "3\n0\n0\n1",
+     "out": "1",
+     "shown": false
+    },
+    {
+     "in": "1\n-5",
+     "out": "-5",
+     "shown": false
+    },
+    {
+     "in": "2\n1000000000\n1000000000",
+     "out": "2000000000",
+     "shown": false
+    },
+    {
+     "in": "10\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10",
+     "out": "55",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "n = int(input())\ntotal = 0\nfor i in range(n):\n    total += int(input())\nprint(total)\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/294243/step/2",
+   "id": "t2"
+  },
+  {
+   "type": "task",
+   "title": "Асимптотическое приближение 📉",
+   "html": "<h3>Асимптотическое приближение 📉</h3>\n\n<p>На вход программе подаётся натуральное число n. Напишите программу, которая вычисляет значение выражения\\[\\left(\\dfrac{1}{1} + \\dfrac12 + \\dfrac13 + \\ldots + \\dfrac{1}{n} \\right) - \\ln (n)\\]</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаётся натуральное число n.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести единственное число в соответствии с условием задачи.</p>\n\n<p><strong>Примечание.</strong> Для вычисления <a href=\"https://ru.wikipedia.org/wiki/%D0%9D%D0%B0%D1%82%D1%83%D1%80%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9_%D0%BB%D0%BE%D0%B3%D0%B0%D1%80%D0%B8%D1%84%D0%BC\" target=\"_blank\" rel=\"noopener noreferrer\">натурального логарифма</a> \\(\\ln (n)\\) воспользуйтесь функцией <code>log(n)</code>, которая находится в модуле <code>math</code>.</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>10</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>0.6263831609742079</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>1</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>1.0</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>100</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>0.5822073316515288</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "10",
+     "out": "0.6263831609742079",
+     "shown": true
+    },
+    {
+     "in": "1",
+     "out": "1.0",
+     "shown": true
+    },
+    {
+     "in": "100",
+     "out": "0.5822073316515288",
+     "shown": true
+    },
+    {
+     "in": "2",
+     "out": "0.8068528194400547",
+     "shown": false
+    },
+    {
+     "in": "5",
+     "out": "0.6738954208992329",
+     "shown": false
+    },
+    {
+     "in": "1000",
+     "out": "0.5777155815682065",
+     "shown": false
+    },
+    {
+     "in": "50000",
+     "out": "0.5772256648682212",
+     "shown": false
+    },
+    {
+     "in": "1000000",
+     "out": "0.5772161649007153",
+     "shown": false
+    }
+   ],
+   "num": true,
+   "starter": "",
+   "solution": "from math import log\n\nn = int(input())\ntotal = 0\nfor i in range(1, n + 1):\n    total += 1 / i\nprint(total - log(n))\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/294243/step/3",
+   "id": "t3"
+  },
+  {
+   "type": "task",
+   "title": "Сумма чисел 2",
+   "html": "<h3>Сумма чисел 2</h3>\n\n<p>На вход программе подаётся натуральное число n. Напишите программу, которая подсчитывает сумму тех чисел от 1 до n (включительно), квадрат которых оканчивается на 2, на 5 или на 8.</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаётся натуральное число n.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести единственное число в соответствии с условием задачи.</p>\n\n<p><strong>Примечание.</strong> Если таких чисел нет в указанном диапазоне, то следует вывести 0.</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>10</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>5</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>100</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>500</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>1992</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>198005</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>9999</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>5000000</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>5</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>4</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>0</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "10",
+     "out": "5",
+     "shown": true
+    },
+    {
+     "in": "100",
+     "out": "500",
+     "shown": true
+    },
+    {
+     "in": "1992",
+     "out": "198005",
+     "shown": true
+    },
+    {
+     "in": "9999",
+     "out": "5000000",
+     "shown": false
+    },
+    {
+     "in": "4",
+     "out": "0",
+     "shown": false
+    },
+    {
+     "in": "1",
+     "out": "0",
+     "shown": false
+    },
+    {
+     "in": "2",
+     "out": "0",
+     "shown": false
+    },
+    {
+     "in": "3",
+     "out": "0",
+     "shown": false
+    },
+    {
+     "in": "5",
+     "out": "5",
+     "shown": false
+    },
+    {
+     "in": "8",
+     "out": "5",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "n = int(input())\ntotal = 0\nfor i in range(1, n + 1):\n    last = i * i % 10\n    if last == 2 or last == 5 or last == 8:\n        total += i\nprint(total)\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/294243/step/4",
+   "id": "t4"
+  },
+  {
+   "type": "task",
+   "title": "Факториал ❗",
+   "html": "<h3><strong>Факториал ❗</strong></h3>\n\n<p>На вход программе подаётся натуральное число n. Напишите программу, которая вычисляет n!.</p>\n\n<p><strong>Входные данные </strong><br>\nНа вход программе подаётся натуральное число n.</p>\n\n<p><strong>Выходные данные</strong><br>\nПрограмма должна вывести единственное число в соответствии с условием задачи.</p>\n\n<p><strong>Примечание.</strong> Факториалом натурального числа n, называется произведение всех натуральных чисел от \\( 1 \\) до \\(n\\), то есть \\[n!=1\\cdot2\\cdot3\\cdot…\\cdot n\\]</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre><code>3</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>6</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre><code>1</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>1</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre><code>2</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>2</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre><code>4</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>24</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>5</td>\n\t\t\t<td>\n\t\t\t<pre><code>5</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>120</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>6</td>\n\t\t\t<td>\n\t\t\t<pre><code>6</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>720</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>7</td>\n\t\t\t<td>\n\t\t\t<pre><code>7</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>5040</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>8</td>\n\t\t\t<td>\n\t\t\t<pre><code>8</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>40320</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>9</td>\n\t\t\t<td>\n\t\t\t<pre><code>9</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>362880</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>10</td>\n\t\t\t<td>\n\t\t\t<pre><code>10</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>3628800</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>11</td>\n\t\t\t<td>\n\t\t\t<pre><code>11</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>39916800</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>12</td>\n\t\t\t<td>\n\t\t\t<pre><code>12</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>479001600</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "3",
+     "out": "6",
+     "shown": true
+    },
+    {
+     "in": "1",
+     "out": "1",
+     "shown": true
+    },
+    {
+     "in": "2",
+     "out": "2",
+     "shown": true
+    },
+    {
+     "in": "4",
+     "out": "24",
+     "shown": false
+    },
+    {
+     "in": "5",
+     "out": "120",
+     "shown": false
+    },
+    {
+     "in": "6",
+     "out": "720",
+     "shown": false
+    },
+    {
+     "in": "7",
+     "out": "5040",
+     "shown": false
+    },
+    {
+     "in": "8",
+     "out": "40320",
+     "shown": false
+    },
+    {
+     "in": "9",
+     "out": "362880",
+     "shown": false
+    },
+    {
+     "in": "10",
+     "out": "3628800",
+     "shown": false
+    },
+    {
+     "in": "11",
+     "out": "39916800",
+     "shown": false
+    },
+    {
+     "in": "12",
+     "out": "479001600",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "n = int(input())\nfact = 1\nfor i in range(1, n + 1):\n    fact *= i\nprint(fact)\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/294243/step/5",
+   "id": "t5"
+  },
+  {
+   "type": "task",
+   "title": "Без нулей 0️",
+   "html": "<h3>Без нулей 0️</h3>\n\n<p>Напишите программу, которая считывает 10 чисел и выводит произведение <strong>отличных от нуля</strong> чисел.</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаются 10 целых чисел, каждое на отдельной строке.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести единственное число в соответствии с условием задачи.</p>\n\n<p><strong>Примечание 1.</strong> Гарантируется, что хотя бы одно из 10 чисел является ненулевым.</p>\n\n<p><strong>Примечание 2.</strong> Отличные от нуля числа – те числа, которые не равны нулю.</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre><code>8\n0\n1\n2\n1\n0\n0\n5\n4\n12</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>3840</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre><code>1\n43\n2\n234\n78\n0\n1\n1\n23\n4</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>144409824</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre><code>3\n8\n66\n1110\n4\n2\n2\n1\n0\n0</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>28131840</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre><code>0\n122\n0\n0\n0\n0\n0\n0\n0\n1</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>122</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>5</td>\n\t\t\t<td>\n\t\t\t<pre><code>433232\n2345\n0\n0\n0\n0\n0\n0\n0\n0</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>1015929040</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>6</td>\n\t\t\t<td>\n\t\t\t<pre><code>1\n1\n1\n1\n1\n1\n1\n1\n1\n2</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>2</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>7</td>\n\t\t\t<td>\n\t\t\t<pre><code>-1\n2\n0\n0\n-2\n1\n1\n1\n1\n1</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>4</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "8\n0\n1\n2\n1\n0\n0\n5\n4\n12",
+     "out": "3840",
+     "shown": true
+    },
+    {
+     "in": "1\n43\n2\n234\n78\n0\n1\n1\n23\n4",
+     "out": "144409824",
+     "shown": true
+    },
+    {
+     "in": "3\n8\n66\n1110\n4\n2\n2\n1\n0\n0",
+     "out": "28131840",
+     "shown": true
+    },
+    {
+     "in": "0\n122\n0\n0\n0\n0\n0\n0\n0\n1",
+     "out": "122",
+     "shown": false
+    },
+    {
+     "in": "433232\n2345\n0\n0\n0\n0\n0\n0\n0\n0",
+     "out": "1015929040",
+     "shown": false
+    },
+    {
+     "in": "1\n1\n1\n1\n1\n1\n1\n1\n1\n2",
+     "out": "2",
+     "shown": false
+    },
+    {
+     "in": "-1\n2\n0\n0\n-2\n1\n1\n1\n1\n1",
+     "out": "4",
+     "shown": false
+    },
+    {
+     "in": "-1\n-1\n-1\n0\n0\n0\n0\n0\n0\n0",
+     "out": "-1",
+     "shown": false
+    },
+    {
+     "in": "0\n0\n0\n0\n0\n0\n0\n0\n0\n7",
+     "out": "7",
+     "shown": false
+    },
+    {
+     "in": "10\n10\n10\n10\n10\n10\n10\n10\n10\n10",
+     "out": "10000000000",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "prod = 1\nfor i in range(10):\n    x = int(input())\n    if x != 0:\n        prod *= x\nprint(prod)\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/294243/step/6",
+   "id": "t6"
+  },
+  {
+   "type": "task",
+   "title": "Сумма делителей",
+   "html": "<h3>Сумма делителей</h3>\n\n<p>На вход программе подаётся натуральное число n. Напишите программу, которая вычисляет сумму всех его делителей.</p>\n\n<p><strong>Входные данные </strong><br>\nНа вход программе подаётся натуральное число n.</p>\n\n<p><strong>Выходные данные</strong><br>\nПрограмма должна вывести единственное число в соответствии с условием задачи.</p>\n\n<p><strong>Примечание 1.</strong> Сумма делителей числа – это сумма всех чисел, на которые данное число делится без остатка. Например, делители числа \\(12\\) – это числа \\(1, \\, 2, \\, 3, \\, 4, \\, 6, \\, 12\\). Их сумма равна \\(1 + 2 + 3 + 4 + 6 + 12 = 28\\).</p>\n\n<p><strong>Примечание 2.</strong> Функция подсчёта суммы всех делителей числа является очень важной в теории чисел.</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre><code>10</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>18</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre><code>50</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>93</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre><code>3</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>4</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre><code>1000</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>2340</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>5</td>\n\t\t\t<td>\n\t\t\t<pre><code>2111131</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>2451456</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>6</td>\n\t\t\t<td>\n\t\t\t<pre><code>1</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>1</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>7</td>\n\t\t\t<td>\n\t\t\t<pre><code>17</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>18</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>8</td>\n\t\t\t<td>\n\t\t\t<pre><code>100</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>217</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "10",
+     "out": "18",
+     "shown": true
+    },
+    {
+     "in": "50",
+     "out": "93",
+     "shown": true
+    },
+    {
+     "in": "3",
+     "out": "4",
+     "shown": true
+    },
+    {
+     "in": "1000",
+     "out": "2340",
+     "shown": false
+    },
+    {
+     "in": "2111131",
+     "out": "2451456",
+     "shown": false
+    },
+    {
+     "in": "1",
+     "out": "1",
+     "shown": false
+    },
+    {
+     "in": "17",
+     "out": "18",
+     "shown": false
+    },
+    {
+     "in": "100",
+     "out": "217",
+     "shown": false
+    },
+    {
+     "in": "2",
+     "out": "3",
+     "shown": false
+    },
+    {
+     "in": "6",
+     "out": "12",
+     "shown": false
+    },
+    {
+     "in": "28",
+     "out": "56",
+     "shown": false
+    },
+    {
+     "in": "360360",
+     "out": "1572480",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "n = int(input())\ntotal = 0\nfor i in range(1, n + 1):\n    if n % i == 0:\n        total += i\nprint(total)\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/294243/step/7",
+   "id": "t7"
+  },
+  {
+   "type": "task",
+   "title": "Only even numbers",
+   "html": "<h3>Only even numbers</h3>\n\n<p>Напишите программу, которая считывает последовательность из \\(10\\) целых чисел и определяет, является ли каждое из них чётным или нет.</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаются \\(10\\) целых чисел, каждое на отдельной строке.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести текст «YES» (без кавычек), если все числа чётные, или «NO» (без кавычек) в противном случае.</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>2\n4\n6\n8\n10\n12\n14\n16\n18\n20</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>YES</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>1\n2\n3\n4\n5\n6\n7\n8\n9\n10</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>NO</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>2\n2\n2\n2\n2\n2\n2\n2\n2\n2</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>YES</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>1\n2\n2\n2\n2\n2\n2\n2\n2\n2</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>NO</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>5</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>2\n2\n2\n2\n2\n7\n4\n4\n4\n4</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>NO</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>6</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>6\n6\n6\n6\n6\n6\n6\n6\n6\n7</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>NO</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>7</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>1\n1\n1\n1\n1\n1\n1\n1\n1\n2</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>NO</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>8</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>3\n3\n3\n3\n3\n3\n3\n3\n3\n3</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>NO</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>9</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>4\n-44\n6\n2\n6\n8\n12\n18\n14\n-6</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>YES</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>10</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>-1\n-9\n-5\n43\n95\n43\n2\n5\n-4\n-3</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>NO</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "2\n4\n6\n8\n10\n12\n14\n16\n18\n20",
+     "out": "YES",
+     "shown": true
+    },
+    {
+     "in": "1\n2\n3\n4\n5\n6\n7\n8\n9\n10",
+     "out": "NO",
+     "shown": true
+    },
+    {
+     "in": "2\n2\n2\n2\n2\n2\n2\n2\n2\n2",
+     "out": "YES",
+     "shown": false
+    },
+    {
+     "in": "1\n2\n2\n2\n2\n2\n2\n2\n2\n2",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "2\n2\n2\n2\n2\n7\n4\n4\n4\n4",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "6\n6\n6\n6\n6\n6\n6\n6\n6\n7",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "1\n1\n1\n1\n1\n1\n1\n1\n1\n2",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "3\n3\n3\n3\n3\n3\n3\n3\n3\n3",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "4\n-44\n6\n2\n6\n8\n12\n18\n14\n-6",
+     "out": "YES",
+     "shown": false
+    },
+    {
+     "in": "-1\n-9\n-5\n43\n95\n43\n2\n5\n-4\n-3",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "0\n0\n0\n0\n0\n0\n0\n0\n0\n0",
+     "out": "YES",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "flag = True\nfor i in range(10):\n    x = int(input())\n    if x % 2 != 0:\n        flag = False\nif flag:\n    print('YES')\nelse:\n    print('NO')\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/294243/step/8",
+   "id": "t8"
+  },
+  {
+   "type": "task",
+   "title": "Знакочередующаяся сумма",
+   "html": "<h3>Знакочередующаяся сумма</h3>\n\n<p>На вход программе подаётся натуральное число n. Напишите программу вычисления знакочередующейся суммы:\\[1-2+3-4+5-6 + \\ldots + (-1)^{n+1} \\cdot n\\]</p>\n\n<p><strong>Входные данные </strong><br>\nНа вход программе подаётся натуральное число n.</p>\n\n<p><strong>Выходные данные</strong><br>\nПрограмма должна вывести единственное число в соответствии с условием задачи.</p>\n\n<p><strong>Примечание.</strong> Рассмотрим \\(2\\)-й тест. Для числа n = 5 у нас будет следующая сумма: 1 - 2 + 3 - 4 + 5 = 3.</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre><code>1</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>1</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre><code>5</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>3</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre><code>3</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>2</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre><code>2</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>-1</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>5</td>\n\t\t\t<td>\n\t\t\t<pre><code>10</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>-5</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>6</td>\n\t\t\t<td>\n\t\t\t<pre><code>100</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>-50</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>7</td>\n\t\t\t<td>\n\t\t\t<pre><code>9999</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>5000</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "1",
+     "out": "1",
+     "shown": true
+    },
+    {
+     "in": "5",
+     "out": "3",
+     "shown": true
+    },
+    {
+     "in": "3",
+     "out": "2",
+     "shown": true
+    },
+    {
+     "in": "2",
+     "out": "-1",
+     "shown": false
+    },
+    {
+     "in": "10",
+     "out": "-5",
+     "shown": false
+    },
+    {
+     "in": "100",
+     "out": "-50",
+     "shown": false
+    },
+    {
+     "in": "9999",
+     "out": "5000",
+     "shown": false
+    },
+    {
+     "in": "4",
+     "out": "-2",
+     "shown": false
+    },
+    {
+     "in": "7",
+     "out": "4",
+     "shown": false
+    },
+    {
+     "in": "1000000",
+     "out": "-500000",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "n = int(input())\ntotal = 0\nfor i in range(1, n + 1):\n    if i % 2 == 1:\n        total += i\n    else:\n        total -= i\nprint(total)\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/294243/step/9",
+   "id": "t9"
+  },
+  {
+   "type": "task",
+   "title": "Наибольшие числа 🌶️",
+   "html": "<h3>Наибольшие числа 🌶️</h3>\n\n<p>На вход программе подаются натуральное число \\(n \\, (n \\ge 2)\\), а затем n различных натуральных чисел последовательности, каждое на отдельной строке. Напишите программу, которая выводит наибольшее и второе наибольшее число последовательности.</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаются натуральное число \\(n \\, (n \\ge 2)\\), а затем n различных натуральных чисел, каждое на отдельной строке.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести два наибольших числа последовательности, каждое на отдельной строке.</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre><code>5\n1\n2\n3\n4\n5</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>5\n4</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre><code>8\n9\n7\n5\n4\n3\n2\n78\n1</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>78\n9</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre><code>13\n1\n2\n3\n5\n8\n233\n13\n21\n34\n377\n55\n89\n144</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>377\n233</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre><code>4\n53316291173\n225851433717\n86267571272\n139583862445</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>225851433717\n139583862445</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>5</td>\n\t\t\t<td>\n\t\t\t<pre><code>8\n9\n7\n5\n4\n78\n3\n2\n100</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>100\n78</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>6</td>\n\t\t\t<td>\n\t\t\t<pre><code>5\n10\n1\n3\n5\n9</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>10\n9</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "5\n1\n2\n3\n4\n5",
+     "out": "5\n4",
+     "shown": true
+    },
+    {
+     "in": "8\n9\n7\n5\n4\n3\n2\n78\n1",
+     "out": "78\n9",
+     "shown": true
+    },
+    {
+     "in": "13\n1\n2\n3\n5\n8\n233\n13\n21\n34\n377\n55\n89\n144",
+     "out": "377\n233",
+     "shown": true
+    },
+    {
+     "in": "4\n53316291173\n225851433717\n86267571272\n139583862445",
+     "out": "225851433717\n139583862445",
+     "shown": false
+    },
+    {
+     "in": "8\n9\n7\n5\n4\n78\n3\n2\n100",
+     "out": "100\n78",
+     "shown": false
+    },
+    {
+     "in": "5\n10\n1\n3\n5\n9",
+     "out": "10\n9",
+     "shown": false
+    },
+    {
+     "in": "2\n1\n2",
+     "out": "2\n1",
+     "shown": false
+    },
+    {
+     "in": "2\n5\n3",
+     "out": "5\n3",
+     "shown": false
+    },
+    {
+     "in": "3\n10\n20\n15",
+     "out": "20\n15",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "n = int(input())\nmax1 = 0\nmax2 = 0\nfor i in range(n):\n    x = int(input())\n    if x > max1:\n        max2 = max1\n        max1 = x\n    elif x > max2:\n        max2 = x\nprint(max1)\nprint(max2)\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/294243/step/10",
+   "id": "t10"
+  },
+  {
+   "type": "task",
+   "title": "Последовательность Фибоначчи 🌶️",
+   "html": "<h3>Последовательность Фибоначчи 🌶️</h3>\n\n<p>Напишите программу, которая считывает натуральное число n и выводит первые n чисел последовательности Фибоначчи.</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подается одно число \\(n \\, (n \\le 100)\\) – количество членов последовательности.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести члены последовательности Фибоначчи, отделенные символом пробела.</p>\n\n<p><strong>Примечание.</strong> Последовательность Фибоначчи – это последовательность натуральных чисел, где каждое последующее число является суммой двух предыдущих:</p>\n\n<p>\\[1,\\, 1,\\,2, \\,3, \\,5, \\,8, \\,13, \\,21,\\,34,\\,55, \\,89,\\, \\ldots\\]</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre><code>1</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>1</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre><code>5</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>1 1 2 3 5</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre><code>22</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>1 1 2 3 5 8 13 21 34 55 89 144 233 377 610 987 1597 2584 4181 6765 10946 17711</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre><code>2</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>1 1</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>5</td>\n\t\t\t<td>\n\t\t\t<pre><code>100</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>1 1 2 3 5 8 13 21 34 55 89 144 233 377 610 987 1597 2584 4181 6765 10946 17711 28657 46368 75025 121393 196418 317811 514229 832040 1346269 2178309 3524578 5702887 9227465 14930352 24157817 39088169 63245986 102334155 165580141 267914296 433494437 701408733 1134903170 1836311903 2971215073 4807526976 7778742049 12586269025 20365011074 32951280099 53316291173 86267571272 139583862445 225851433717 365435296162 591286729879 956722026041 1548008755920 2504730781961 4052739537881 6557470319842 10610209857723 17167680177565 27777890035288 44945570212853 72723460248141 117669030460994 190392490709135 308061521170129 498454011879264 806515533049393 1304969544928657 2111485077978050 3416454622906707 5527939700884757 8944394323791464 14472334024676221 23416728348467685 37889062373143906 61305790721611591 99194853094755497 160500643816367088 259695496911122585 420196140727489673 679891637638612258 1100087778366101931 1779979416004714189 2880067194370816120 4660046610375530309 7540113804746346429 12200160415121876738 19740274219868223167 31940434634990099905 51680708854858323072 83621143489848422977 135301852344706746049 218922995834555169026 354224848179261915075</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>6</td>\n\t\t\t<td>\n\t\t\t<pre><code>3</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>1 1 2</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "1",
+     "out": "1",
+     "shown": true
+    },
+    {
+     "in": "5",
+     "out": "1 1 2 3 5",
+     "shown": true
+    },
+    {
+     "in": "22",
+     "out": "1 1 2 3 5 8 13 21 34 55 89 144 233 377 610 987 1597 2584 4181 6765 10946 17711",
+     "shown": true
+    },
+    {
+     "in": "2",
+     "out": "1 1",
+     "shown": false
+    },
+    {
+     "in": "100",
+     "out": "1 1 2 3 5 8 13 21 34 55 89 144 233 377 610 987 1597 2584 4181 6765 10946 17711 28657 46368 75025 121393 196418 317811 514229 832040 1346269 2178309 3524578 5702887 9227465 14930352 24157817 39088169 63245986 102334155 165580141 267914296 433494437 701408733 1134903170 1836311903 2971215073 4807526976 7778742049 12586269025 20365011074 32951280099 53316291173 86267571272 139583862445 225851433717 365435296162 591286729879 956722026041 1548008755920 2504730781961 4052739537881 6557470319842 10610209857723 17167680177565 27777890035288 44945570212853 72723460248141 117669030460994 190392490709135 308061521170129 498454011879264 806515533049393 1304969544928657 2111485077978050 3416454622906707 5527939700884757 8944394323791464 14472334024676221 23416728348467685 37889062373143906 61305790721611591 99194853094755497 160500643816367088 259695496911122585 420196140727489673 679891637638612258 1100087778366101931 1779979416004714189 2880067194370816120 4660046610375530309 7540113804746346429 12200160415121876738 19740274219868223167 31940434634990099905 51680708854858323072 83621143489848422977 135301852344706746049 218922995834555169026 354224848179261915075",
+     "shown": false
+    },
+    {
+     "in": "3",
+     "out": "1 1 2",
+     "shown": false
+    },
+    {
+     "in": "10",
+     "out": "1 1 2 3 5 8 13 21 34 55",
+     "shown": false
+    },
+    {
+     "in": "50",
+     "out": "1 1 2 3 5 8 13 21 34 55 89 144 233 377 610 987 1597 2584 4181 6765 10946 17711 28657 46368 75025 121393 196418 317811 514229 832040 1346269 2178309 3524578 5702887 9227465 14930352 24157817 39088169 63245986 102334155 165580141 267914296 433494437 701408733 1134903170 1836311903 2971215073 4807526976 7778742049 12586269025",
+     "shown": false
+    },
+    {
+     "in": "4",
+     "out": "1 1 2 3",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "n = int(input())\na = 1\nb = 1\nfor i in range(n):\n    print(a, end=' ')\n    a, b = b, a + b\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/294243/step/11",
+   "id": "t11"
+  }
+ ]
+}

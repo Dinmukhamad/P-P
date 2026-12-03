@@ -1,0 +1,980 @@
+{
+ "id": "4-3",
+ "num": "4.3",
+ "title": "Вложенные и каскадные условия",
+ "section": "Условный оператор",
+ "goal": "Урок 4.3 курса «Поколение Python». Задачи проверяются прямо здесь: эталоны и тесты написаны для этого сайта.",
+ "source": "https://stepik.org/lesson/265082/step/1",
+ "steps": [
+  {
+   "type": "html",
+   "title": "Тема урока: условный оператор",
+   "html": "<ol>\n\t<li>Вложенные условия</li>\n\t<li>Каскадные условия</li>\n\t<li>Решение задач</li>\n</ol>\n\n<p><strong>Аннотация.</strong> Изучим вложенный и каскадный условный оператор.</p>\n\n<h3>Вложенный оператор</h3>\n\n<p>Внутри условного оператора можно использовать любые инструкции языка Python, в том числе и условный оператор. Получаем вложенное ветвление: после одной развилки в ходе исполнения программы появляется другая развилка. При этом вложенные блоки имеют больший размер отступа (+4 пробела для каждого следующего уровня).</p>\n\n<pre><code>if условие1:\n    блок кода\nelse:\n    if условие2:\n        блок кода\n    else:\n        if условие3:\n            блок кода            \n        ...</code></pre>\n\n<p>В предыдущем уроке мы разбирали задачу об определении координатной четверти точки. Программу можно переписать с использованием вложенного оператора:</p>\n\n<pre><code>x = int(input())\ny = int(input())\n\nif x &gt; 0:\n    if y &gt; 0:\n        print('Первая четверть')\n    else:\n        print('Четвертая четверть')\nelse:\n    if y &gt; 0:\n        print('Вторая четверть')\n    else:\n        print('Третья четверть')</code></pre>\n\n<p>В данном случае уровень вложенности равен двум, так что программа одинаково хорошо читается как с помощью использования логического оператора <code>and</code>, так и с помощью вложенного оператора.</p>\n\n<p>Рассмотрим программу, которая переводит стобалльную оценку в пятибалльную. Для ее реализации нужно воспользоваться вложенным условным оператором:</p>\n\n<pre><code>grade = int(input('Введите вашу отметку по 100-балльной системе: '))\n\nif grade &gt;= 90:\n    print(5)\nelse:\n    if grade &gt;= 80:\n        print(4)\n    else:\n        if grade &gt;= 70: \n            print(3)\n        else:\n            if grade &gt;= 60:\n                print(2)\n            else:\n                print(1)</code></pre>\n\n<p>В этом примере уровень вложенности настолько глубок, что код становится трудно понять.</p>\n\n<p>Выбор из нескольких альтернатив – это обычное дело, здесь имеет смысл избегать глубокого вложения. Для этого в Python есть <strong>каскадный условный оператор</strong>.</p>\n\n<h3>Каскадный условный оператор</h3>\n\n<p>Если требуется проверить несколько условий, в языке Python используется <strong>каскадный условный оператор</strong>.</p>\n\n<p>Синтаксис каскадного условного оператора имеет следующий вид:</p>\n\n<pre><code>if условие1:\n    блок кода\nelif условие2:\n    блок кода\n...\nelse:\n    блок кода</code></pre>\n\n<p><img src=\"https://ucarecdn.stepik.net/f78a70c7-5447-46af-a8ce-e1d735a1054b/\" alt=\"\" loading=\"lazy\"></p>\n\n<p>При исполнении такого условного оператора сначала проверяется условие1. Если оно является истинным, то исполняется блок кода, который следует сразу после него, вплоть до выражения <code>elif</code>. Остальная часть конструкции игнорируется. Однако если условие1 является ложным, то программа перескакивает непосредственно к следующему выражению <code>elif</code> и проверяет условие2. Если оно истинное, то исполняется блок кода, который следует сразу после него, вплоть до следующего выражения <code>elif</code>. И остальная часть условного оператора тогда игнорируется. Этот процесс продолжается до тех пор, пока не будет найдено условие, которое является истинным, либо пока больше не останется выражений <code>elif</code>. Если ни одно условие не является истинным, то исполняется блок кода после выражения <code>else</code>.</p>\n\n<p>Приведенный ниже фрагмент кода является примером каскадного условного оператора<code>if-elif-else</code>. Этот фрагмент кода работает так же, как предыдущий код, использующий вложенный условный оператор. </p>\n\n<pre><code>grade = int(input('Введите вашу отметку: '))\n\nif grade &gt;= 90:\n    print(5)\nelif grade &gt;= 80:\n    print(4)\nelif grade &gt;= 70:\n    print(3)\nelif grade &gt;= 60:\n    print(2)\nelse:\n    print(1)</code></pre>\n\n<p>Обратите внимание на выравнивание и выделение отступом, которые применены в инструкции <code>if-elif-else</code>: выражения <code>if</code>, <code>elif</code> и <code>else</code> выравнены и исполняемые по условию блоки выделены отступом.</p>\n\n<p>Инструкция <code>if-elif-else</code> не является обязательной, потому что ее логика может быть запрограммирована вложенными инструкциями <code>if-else</code>. Однако длинная серия вложенных инструкций <code>if-else</code> имеет два характерных недостатка:</p>\n\n<ul>\n\t<li>программный код может стать сложным и трудным для восприятия; </li>\n\t<li>из-за необходимого выделения отступом продолжительная серия вложенных инструкций <code>if-else</code> может стать слишком длинной, чтобы целиком уместиться на экране монитора без горизонтальной прокрутки.</li>\n</ul>\n\n<p>Логика инструкции <code>if-elif-else</code> обычно прослеживается легче, чем длинная серия вложенных инструкций <code>if-else</code>. И поскольку в инструкции <code>if-elif-else</code> все выражения выровнены, длина строк в данной инструкции, как правило, короче. </p>\n\n<p><img src=\"https://ucarecdn.stepik.net/73869411-9c07-4ad2-a938-f8282374e2a0/\" alt=\"\" loading=\"lazy\"><strong>  Запомни.</strong> Заключительный блок <code>else</code> в операторе <code>if-elif-else</code> является необязательным:</p>\n\n<pre><code>traffic_light_signal = input('Введите сигнал светофора: ')\n\nif traffic_light_signal == 'красный':\n    print('Стой!')\nelif traffic_light_signal == 'желтый':\n    print('Приготовься...')\nelif traffic_light_signal == 'зеленый':\n    print('Иди!')</code></pre>\n\n<p>В данном случае если будет введен некорректный сигнал светофора, программа ничего не выведет. Каждое условие будет проверено поочередно, и программа завершится без ошибок.</p>\n\n<h3>❤️ Happy Pythoning! 🐍</h3>",
+   "id": "r1"
+  },
+  {
+   "type": "html",
+   "title": "Решение задач",
+   "html": "<p><strong>Задача 1.</strong> Даны три целых числа. Определите, сколько среди них совпадающих. Программа должна вывести одно из чисел: 3 (если все совпадают), 2 (если два совпадает) или 0 (если все числа различны).</p>\n\n<p><strong>Решение.</strong> Программа, решающая поставленную задачу, может иметь следующий вид:</p>\n\n<p><strong>1 способ.</strong> Использование вложенного условного оператора.</p>\n\n<pre><code>a, b, c = int(input()), int(input()), int(input())\n\nif a == b:\n    if b == c:\n        print(3)\n    else:\n        print(2)\nelse:\n    if a == c:\n        print(2)\n    else:\n        if b == c:\n            print(2)\n        else:\n            print(0)</code></pre>\n\n<p><strong>2 способ.</strong> Использование каскадного условного оператора.</p>\n\n<pre><code>a, b, c = int(input()), int(input()), int(input())\n\nif a == b == c:\n    print(3)\nelif a == b:\n    print(2)\nelif b == c:\n    print(2)\nelif a == c:\n    print(2)\nelse:\n    print(0)</code></pre>\n\n<p><strong>3 способ.</strong> Использование каскадного условного оператора и логического оператора <code>or</code>.</p>\n\n<pre><code>a, b, c = int(input()), int(input()), int(input())\n\nif a == b == c:\n    print(3)\nelif a == b or b == c or a == c:\n    print(2)\nelse:\n    print(0)</code></pre>\n\n<h3>❤️ Happy Pythoning! 🐍</h3>",
+   "id": "r2"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>angle = 135\n\nif angle == 180:\n    print('Развёрнутый')\nelif 90 &lt; angle &lt; 180:\n    print('Тупой')\nelse:\n    print('Ни развёрнутый, ни тупой')\n</code></pre>",
+   "link": "https://stepik.org/lesson/265082/step/3",
+   "options": [
+    "<code>Развёрнутый</code>",
+    "<code>Тупой</code>",
+    "<code>Ни развёрнутый, ни тупой</code>",
+    "ничего не покажет",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    1
+   ],
+   "multiple": false,
+   "id": "q1"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>angle = 0\n\nif angle == 0:\n    print('Нулевой')\nelif 0 &lt; angle &lt; 90:\n    print('Острый')\n</code></pre>",
+   "link": "https://stepik.org/lesson/265082/step/4",
+   "options": [
+    "<code>Нулевой</code>",
+    "<code>Острый</code>",
+    "<code>Нулевой<br>Острый</code>",
+    "ничего не покажет",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    0
+   ],
+   "multiple": false,
+   "id": "q2"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>angle = 180\n\nif angle == 180:\n    print('Развёрнутый')\nelif 90 &lt; angle &lt; 180:\n    print('Тупой')\n</code></pre>",
+   "link": "https://stepik.org/lesson/265082/step/5",
+   "options": [
+    "<code>Развёрнутый</code>",
+    "<code>Тупой</code>",
+    "<code>Развёрнутый<br>Тупой</code>",
+    "ничего не покажет",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    0
+   ],
+   "multiple": false,
+   "id": "q3"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>angle = 108\n\nif angle == 180:\n    print('Развёрнутый')\nelif 90 &lt; angle &lt; 180:\n    print('Тупой')\n</code></pre>",
+   "link": "https://stepik.org/lesson/265082/step/6",
+   "options": [
+    "<code>Развёрнутый</code>",
+    "<code>Тупой</code>",
+    "<code>Развёрнутый<br>Тупой</code>",
+    "ничего не покажет",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    1
+   ],
+   "multiple": false,
+   "id": "q4"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>angle = 2\n\nif angle &gt; 30:\n    print('Больше 30')\nelif angle &lt; 60:\n    print('Меньше 60')\nif angle != 90:\n    print('Непрямой')</code></pre>",
+   "link": "https://stepik.org/lesson/265082/step/7",
+   "options": [
+    "<code>Больше 30</code>",
+    "<code>Меньше 60</code>",
+    "<code>Непрямой</code>",
+    "<code>Больше 30<br>Непрямой</code>",
+    "<code>Меньше 60<br>Непрямой</code>",
+    "ничего не покажет",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    4
+   ],
+   "multiple": false,
+   "id": "q5"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>angle = 11\n\nif angle &lt; 15:\n    print('Меньше 15')\nif angle &gt; 45:\n    print('Больше 45')\nelif angle &lt; 75:\n    print('Меньше 75')</code></pre>",
+   "link": "https://stepik.org/lesson/265082/step/8",
+   "options": [
+    "<code>Меньше 15</code>",
+    "<code>Больше 45</code>",
+    "<code>Меньше 75</code>",
+    "<code>Меньше 15<br>Меньше 75</code>",
+    "<code>Больше 45<br>Меньше 75</code>",
+    "ничего не покажет",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    3
+   ],
+   "multiple": false,
+   "id": "q6"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>angle = 89\n\nif angle &lt; 90:\n    print('Меньше 90')\nelif angle &gt; 180:\n    print('Больше 180')\nelif angle &lt; 270:\n    print('Меньше 270')\n</code></pre>",
+   "link": "https://stepik.org/lesson/265082/step/9",
+   "options": [
+    "<code>Меньше 90</code>",
+    "<code>Больше 180</code>",
+    "<code>Меньше 270</code>",
+    "<code>Меньше 90<br>Меньше 270</code>",
+    "ничего не покажет",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    0
+   ],
+   "multiple": false,
+   "id": "q7"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>angle = 236\n\nif angle &lt; 90:\n    print('Меньше 90')\nelif angle &gt; 270:\n    print('Больше 270')\nelif angle &lt; 180:\n    print('Меньше 180')\nelse:\n    print('Не меньше 180, не больше 270')</code></pre>",
+   "link": "https://stepik.org/lesson/265082/step/10",
+   "options": [
+    "<code>Меньше 90</code>",
+    "<code>Больше 270</code>",
+    "<code>Меньше 180</code>",
+    "<code>Не меньше 180, не больше 270</code>",
+    "ничего не покажет",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    3
+   ],
+   "multiple": false,
+   "id": "q8"
+  },
+  {
+   "type": "matching",
+   "title": "Соотнесите значение переменной angle с результатом вывода приведённого ниже кода",
+   "html": "<p>Соотнесите значение переменной <code>angle</code> с результатом вывода приведённого ниже кода.</p>\n\n<pre><code>angle = ...\n\nif angle % 90 == 0:\n    if angle == 0:\n        print('Нулевой')\n    elif angle == 90:\n        print('Прямой')\n    elif angle == 180:\n        print('Развёрнутый')\nelse:\n    if 0 &lt; angle &lt; 90:\n        print('Острый')\n    elif 90 &lt; angle &lt; 180:\n        print('Тупой')\n    elif 180 &lt; angle &lt; 270:\n        print('Выпуклый')\n    else:\n        print('Ни острый, ни тупой, ни выпуклый')</code></pre>",
+   "link": "https://stepik.org/lesson/265082/step/11",
+   "first": [
+    "<code>217</code>",
+    "<code>90</code>",
+    "<code>122</code>",
+    "<code>291</code>",
+    "<code>0</code>",
+    "<code>9</code>",
+    "<code>180</code>",
+    "<code>360</code>"
+   ],
+   "second": [
+    "<code>Прямой</code>",
+    "ничего не покажет",
+    "<code>Острый</code>",
+    "<code>Развёрнутый</code>",
+    "<code>Выпуклый</code>",
+    "<code>Нулевой</code>",
+    "<code>Тупой</code>",
+    "<code>Ни острый, ни тупой, ни выпуклый</code>"
+   ],
+   "second_text": [
+    "Прямой",
+    "ничего не покажет",
+    "Острый",
+    "Развёрнутый",
+    "Выпуклый",
+    "Нулевой",
+    "Тупой",
+    "Ни острый, ни тупой, ни выпуклый"
+   ],
+   "match": [
+    4,
+    0,
+    6,
+    7,
+    5,
+    2,
+    3,
+    1
+   ],
+   "id": "q9"
+  },
+  {
+   "type": "choice",
+   "title": "Выберите все корректные варианты использования условий if , else , elif",
+   "html": "<p>Выберите все корректные варианты использования условий <code>if</code>, <code>else</code>, <code>elif</code>.</p>\n\n<ol>\n\t<li>\n\t<pre><code>if ...:\n    ...</code></pre>\n\t</li>\n\t<li>\n\t<pre><code>if ...:\n    ...\nelif:\n    ...</code></pre>\n\t</li>\n\t<li>\n\t<pre><code>if ...:\n    ...\nelse ...:\n    ...</code></pre>\n\t</li>\n\t<li>\n\t<pre><code>if ...:\n    ...\nelif ...:\n    ...</code></pre>\n\t</li>\n\t<li>\n\t<pre><code>if ...:\n    ...\nelse:\n    ...</code></pre>\n\t</li>\n\t<li>\n\t<pre><code>else:\n    ...\nif:\n    ...</code></pre>\n\t</li>\n\t<li>\n\t<pre><code>elif ...:\n    ...\nif ...:\n    ...</code></pre>\n\t</li>\n</ol>\n\n<p><strong>Примечание.</strong> Считайте, что многоточиями <code>...</code> обозначены корректные условия или блоки кода.</p>",
+   "link": "https://stepik.org/lesson/265082/step/12",
+   "options": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7"
+   ],
+   "right": [
+    0,
+    3,
+    4
+   ],
+   "multiple": true,
+   "id": "q10"
+  },
+  {
+   "type": "choice",
+   "title": "Выберите все корректные варианты использования условий if , else , elif",
+   "html": "<p>Выберите все корректные варианты использования условий <code>if</code>, <code>else</code>, <code>elif</code>.</p>\n\n<ol>\n\t<li>\n\t<pre><code>if ...:\n    ...\nelse ...:\n    ...\nelif ...:\n    ...</code></pre>\n\t</li>\n\t<li>\n\t<pre><code>elif ...:\n    ...\nelse:\n    ...</code></pre>\n\t</li>\n\t<li>\n\t<pre><code>elif ...:\n    ...\nelse ...:\n    ...</code></pre>\n\t</li>\n\t<li>\n\t<pre><code>if ...:\n    ...\nelse:\n    ...\nelif ...:\n    ...</code></pre>\n\t</li>\n\t<li>\n\t<pre><code>if ...:\n    ...\nelif ...:\n    ...\nelse ...:\n    ...</code></pre>\n\t</li>\n\t<li>\n\t<pre><code>if ...:\n    ...\nelif ...:\n    ...\nelse:\n    ...</code></pre>\n\t</li>\n\t<li>\n\t<pre><code>if ...:\n    ...\nelif ...:\n    ...\nif ...:\n    ...</code></pre>\n\t</li>\n</ol>\n\n<p><strong>Примечание.</strong> Считайте, что многоточиями <code>...</code> обозначены корректные условия или блоки кода.</p>",
+   "link": "https://stepik.org/lesson/265082/step/13",
+   "options": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7"
+   ],
+   "right": [
+    5,
+    6
+   ],
+   "multiple": true,
+   "id": "q11"
+  },
+  {
+   "type": "task",
+   "title": "Гонка спидстеров",
+   "html": "<h3>Гонка спидстеров</h3>\n\n<p>Зум бросил вызов Флэшу и предложил ему честный поединок в виде гонки вокруг магнетара. В случае проигрыша эта нейтронная звезда зарядится и уничтожит мир, поэтому Флэш решил не рисковать без причины и узнать у своего друга Циско Рамона, есть ли смысл принимать вызов. Циско получил данные, что скорость Зума равна n, а скорость Флэша равна k.</p>\n\n<p>Напишите программу, которая должна вывести ответ Циско на вопрос Флэша.</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаются два целых числа n и k – скорости Зума и Флэша.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nЕсли Зум быстрее Флэша, нужно вывести «NO» (без кавычек), а если Флэш быстрее Зума, нужно вывести «YES» (без кавычек). В случае же если их скорости равны, нужно вывести «Don't know» (без кавычек).</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre><code>2204\n1505</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>NO</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre><code>2344\n4324</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>YES</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre><code>2500\n2500</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>Don't know</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre><code>1414\n4244</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>YES</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>5</td>\n\t\t\t<td>\n\t\t\t<pre><code>4\n4</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>Don't know</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>6</td>\n\t\t\t<td>\n\t\t\t<pre><code>943432\n122</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>NO</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "2204\n1505",
+     "out": "NO",
+     "shown": true
+    },
+    {
+     "in": "2344\n4324",
+     "out": "YES",
+     "shown": true
+    },
+    {
+     "in": "2500\n2500",
+     "out": "Don't know",
+     "shown": true
+    },
+    {
+     "in": "1414\n4244",
+     "out": "YES",
+     "shown": false
+    },
+    {
+     "in": "4\n4",
+     "out": "Don't know",
+     "shown": false
+    },
+    {
+     "in": "943432\n122",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "0\n0",
+     "out": "Don't know",
+     "shown": false
+    },
+    {
+     "in": "1\n2",
+     "out": "YES",
+     "shown": false
+    },
+    {
+     "in": "2\n1",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "1000000000\n999999999",
+     "out": "NO",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "n = int(input())\nk = int(input())\nif n > k:\n    print('NO')\nelif n < k:\n    print('YES')\nelse:\n    print(\"Don't know\")\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/265082/step/14",
+   "id": "t1"
+  },
+  {
+   "type": "task",
+   "title": "Вид треугольника 📐",
+   "html": "<h3>Вид треугольника 📐</h3>\n\n<p>Напишите программу, которая классифицирует треугольник на основе длин его сторон. Программа должна принимать три числа, каждое из которых представляет собой длину одной из его сторон. В результате программа должна определить, является ли треугольник равносторонним, равнобедренным или разносторонним.</p>\n\n<p><img src=\"https://ucarecdn.stepik.net/c2e79215-c75e-46d7-bf94-d08bd37e12aa/\" alt=\"\" loading=\"lazy\"></p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаются три числа (каждое на отдельной строке) – длины сторон существующего треугольника.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести на экран текст – тип треугольника («Равносторонний», «Равнобедренный» или «Разносторонний») (без кавычек).</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>145\n145\n139</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>Равнобедренный</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>59\n59\n59</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>Равносторонний</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>890\n199\n700</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>Разносторонний</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>578930\n694938\n499093</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>Разносторонний</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>5</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>38876\n38876\n10</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>Равнобедренный</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>6</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>2002\n2002\n2002</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>Равносторонний</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>7</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>56\n50\n56</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>Равнобедренный</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>8</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>4\n6\n6</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>Равнобедренный</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "145\n145\n139",
+     "out": "Равнобедренный",
+     "shown": true
+    },
+    {
+     "in": "59\n59\n59",
+     "out": "Равносторонний",
+     "shown": true
+    },
+    {
+     "in": "890\n199\n700",
+     "out": "Разносторонний",
+     "shown": true
+    },
+    {
+     "in": "578930\n694938\n499093",
+     "out": "Разносторонний",
+     "shown": false
+    },
+    {
+     "in": "38876\n38876\n10",
+     "out": "Равнобедренный",
+     "shown": false
+    },
+    {
+     "in": "2002\n2002\n2002",
+     "out": "Равносторонний",
+     "shown": false
+    },
+    {
+     "in": "56\n50\n56",
+     "out": "Равнобедренный",
+     "shown": false
+    },
+    {
+     "in": "4\n6\n6",
+     "out": "Равнобедренный",
+     "shown": false
+    },
+    {
+     "in": "1\n1\n1",
+     "out": "Равносторонний",
+     "shown": false
+    },
+    {
+     "in": "3\n4\n5",
+     "out": "Разносторонний",
+     "shown": false
+    },
+    {
+     "in": "5\n3\n5",
+     "out": "Равнобедренный",
+     "shown": false
+    },
+    {
+     "in": "1000000\n1000000\n1",
+     "out": "Равнобедренный",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "a = int(input())\nb = int(input())\nc = int(input())\nif a == b == c:\n    print('Равносторонний')\nelif a == b or b == c or a == c:\n    print('Равнобедренный')\nelse:\n    print('Разносторонний')\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/265082/step/15",
+   "id": "t2"
+  },
+  {
+   "type": "task",
+   "title": "Серединное число",
+   "html": "<h3>Серединное число</h3>\n\n<p>Даны три <strong>различных</strong> целых числа. Напишите программу, которая находит <strong>серединное значение</strong> из этих чисел.</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаются три различных целых числа, каждое на отдельной строке.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести <strong>серединное значение</strong> из набора трёх чисел.</p>\n\n<p><strong>Примечание.</strong> <a href=\"https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%B4%D0%B8%D0%B0%D0%BD%D0%B0_(%D1%81%D1%82%D0%B0%D1%82%D0%B8%D1%81%D1%82%D0%B8%D0%BA%D0%B0)\" target=\"_blank\" rel=\"noopener noreferrer\">Серединное значение</a> набора чисел – это число, которое находится в середине этого набора, если его упорядочить по возрастанию.</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre><code>1\n2\n3</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>2</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre><code>10\n30\n20</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>20</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre><code>67\n100\n54</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>67</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre><code>54\n34\n33</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>34</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>5</td>\n\t\t\t<td>\n\t\t\t<pre><code>300\n-27\n2</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>2</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>6</td>\n\t\t\t<td>\n\t\t\t<pre><code>6\n-4\n76</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>6</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "1\n2\n3",
+     "out": "2",
+     "shown": true
+    },
+    {
+     "in": "10\n30\n20",
+     "out": "20",
+     "shown": true
+    },
+    {
+     "in": "67\n100\n54",
+     "out": "67",
+     "shown": false
+    },
+    {
+     "in": "54\n34\n33",
+     "out": "34",
+     "shown": false
+    },
+    {
+     "in": "300\n-27\n2",
+     "out": "2",
+     "shown": false
+    },
+    {
+     "in": "6\n-4\n76",
+     "out": "6",
+     "shown": false
+    },
+    {
+     "in": "3\n2\n1",
+     "out": "2",
+     "shown": false
+    },
+    {
+     "in": "2\n1\n3",
+     "out": "2",
+     "shown": false
+    },
+    {
+     "in": "-1\n0\n1",
+     "out": "0",
+     "shown": false
+    },
+    {
+     "in": "-5\n-10\n-7",
+     "out": "-7",
+     "shown": false
+    },
+    {
+     "in": "1000000000\n-1000000000\n0",
+     "out": "0",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "a = int(input())\nb = int(input())\nc = int(input())\nif (b < a < c) or (c < a < b):\n    print(a)\nelif (a < b < c) or (c < b < a):\n    print(b)\nelse:\n    print(c)\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/265082/step/16",
+   "id": "t3"
+  },
+  {
+   "type": "task",
+   "title": "Количество дней 📅",
+   "html": "<h3>Количество дней 📅</h3>\n\n<p>Дан порядковый номер месяца \\((1, \\, 2, \\, \\ldots, \\, 12)\\). Напишите программу, которая выводит на экран количество дней в этом месяце. Принять, что год является невисокосным.</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаётся одно целое число – порядковый номер месяца.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести количество дней в этом месяце.</p>\n\n<p><strong>Примечание</strong>. Постарайтесь написать программу так, чтобы в ней было не более трёх условий.</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre><code>12</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>31</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre><code>5</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>31</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre><code>2</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>28</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre><code>6</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>30</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>5</td>\n\t\t\t<td>\n\t\t\t<pre><code>1</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>31</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>6</td>\n\t\t\t<td>\n\t\t\t<pre><code>9</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>30</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>7</td>\n\t\t\t<td>\n\t\t\t<pre><code>4</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>30</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>8</td>\n\t\t\t<td>\n\t\t\t<pre><code>3</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>31</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>9</td>\n\t\t\t<td>\n\t\t\t<pre><code>11</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>30</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>10</td>\n\t\t\t<td>\n\t\t\t<pre><code>7</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>31</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>11</td>\n\t\t\t<td>\n\t\t\t<pre><code>8</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>31</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>12</td>\n\t\t\t<td>\n\t\t\t<pre><code>10</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>31</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "12",
+     "out": "31",
+     "shown": true
+    },
+    {
+     "in": "5",
+     "out": "31",
+     "shown": true
+    },
+    {
+     "in": "2",
+     "out": "28",
+     "shown": true
+    },
+    {
+     "in": "6",
+     "out": "30",
+     "shown": false
+    },
+    {
+     "in": "1",
+     "out": "31",
+     "shown": false
+    },
+    {
+     "in": "9",
+     "out": "30",
+     "shown": false
+    },
+    {
+     "in": "4",
+     "out": "30",
+     "shown": false
+    },
+    {
+     "in": "3",
+     "out": "31",
+     "shown": false
+    },
+    {
+     "in": "11",
+     "out": "30",
+     "shown": false
+    },
+    {
+     "in": "7",
+     "out": "31",
+     "shown": false
+    },
+    {
+     "in": "8",
+     "out": "31",
+     "shown": false
+    },
+    {
+     "in": "10",
+     "out": "31",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "month = int(input())\nif month == 2:\n    print(28)\nelif month == 4 or month == 6 or month == 9 or month == 11:\n    print(30)\nelse:\n    print(31)\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/265082/step/17",
+   "id": "t4"
+  },
+  {
+   "type": "task",
+   "title": "Церемония взвешивания 🥊",
+   "html": "<h3><strong>Церемония взвешивания 🥊</strong></h3>\n\n<p>Известен вес боксёра-любителя (целое число). Известно, что вес таков, что боксер может быть отнесён к одной из трёх весовых категорий:</p>\n\n<ol>\n\t<li>Легкий вес – до 60 кг (невключительно);</li>\n\t<li>Первый полусредний вес – до 64 кг (невключительно);</li>\n\t<li>Полусредний вес – до 69 кг (невключительно).</li>\n</ol>\n\n<p>Напишите программу, определяющую, в какой категории будет выступать данный боксёр.</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаётся одно целое число.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести текст – название весовой категории.</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre><code>55</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>Легкий вес</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre><code>68</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>Полусредний вес</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre><code>60</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>Первый полусредний вес</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre><code>64</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>Полусредний вес</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>5</td>\n\t\t\t<td>\n\t\t\t<pre><code>59</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>Легкий вес</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>6</td>\n\t\t\t<td>\n\t\t\t<pre><code>63</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>Первый полусредний вес</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "55",
+     "out": "Легкий вес",
+     "shown": true
+    },
+    {
+     "in": "68",
+     "out": "Полусредний вес",
+     "shown": true
+    },
+    {
+     "in": "60",
+     "out": "Первый полусредний вес",
+     "shown": true
+    },
+    {
+     "in": "64",
+     "out": "Полусредний вес",
+     "shown": false
+    },
+    {
+     "in": "59",
+     "out": "Легкий вес",
+     "shown": false
+    },
+    {
+     "in": "63",
+     "out": "Первый полусредний вес",
+     "shown": false
+    },
+    {
+     "in": "40",
+     "out": "Легкий вес",
+     "shown": false
+    },
+    {
+     "in": "61",
+     "out": "Первый полусредний вес",
+     "shown": false
+    },
+    {
+     "in": "65",
+     "out": "Полусредний вес",
+     "shown": false
+    },
+    {
+     "in": "0",
+     "out": "Легкий вес",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "w = int(input())\nif w < 60:\n    print('Легкий вес')\nelif w < 64:\n    print('Первый полусредний вес')\nelse:\n    print('Полусредний вес')\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/265082/step/18",
+   "id": "t5"
+  },
+  {
+   "type": "task",
+   "title": "Самописный калькулятор 🌶️",
+   "html": "<h3>Самописный калькулятор 🌶️</h3>\n\n<p>Напишите программу, которая считывает с клавиатуры два целых числа и строку. Если эта строка является обозначением одной из четырёх математических операций (<code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>), то выведите результат применения этой операции к введённым ранее числам, в противном случае выведите «Неверная операция» (без кавычек). Если пользователь захочет поделить на ноль, выведите текст «На ноль делить нельзя!» (без кавычек).</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаются два целых числа и строка, все на отдельной строке.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести результат применения операции к введённым числам или соответствующий текст, если операция неверная либо если происходит деление на ноль.</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre><code>6104\n0\n/</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>На ноль делить нельзя!</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre><code>25\n5\n*</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>125</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre><code>89\n80\n-</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>9</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre><code>567\n433\n+</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>1000</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>5</td>\n\t\t\t<td>\n\t\t\t<pre><code>60\n3\n/</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>20.0</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>6</td>\n\t\t\t<td>\n\t\t\t<pre><code>690430976\n0\n*</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>0</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>7</td>\n\t\t\t<td>\n\t\t\t<pre><code>676865\n-87778\n+</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>589087</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>8</td>\n\t\t\t<td>\n\t\t\t<pre><code>-987\n-5\n-</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>-982</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>9</td>\n\t\t\t<td>\n\t\t\t<pre><code>6\n990\npython3</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>Неверная операция</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>10</td>\n\t\t\t<td>\n\t\t\t<pre><code>241\n88\n241</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>Неверная операция</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>11</td>\n\t\t\t<td>\n\t\t\t<pre><code>0\n0\n/</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>На ноль делить нельзя!</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>12</td>\n\t\t\t<td>\n\t\t\t<pre><code>0\n17\n/</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>0.0</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "6104\n0\n/",
+     "out": "На ноль делить нельзя!",
+     "shown": true
+    },
+    {
+     "in": "25\n5\n*",
+     "out": "125",
+     "shown": true
+    },
+    {
+     "in": "89\n80\n-",
+     "out": "9",
+     "shown": true
+    },
+    {
+     "in": "567\n433\n+",
+     "out": "1000",
+     "shown": true
+    },
+    {
+     "in": "60\n3\n/",
+     "out": "20.0",
+     "shown": false
+    },
+    {
+     "in": "690430976\n0\n*",
+     "out": "0",
+     "shown": false
+    },
+    {
+     "in": "676865\n-87778\n+",
+     "out": "589087",
+     "shown": false
+    },
+    {
+     "in": "-987\n-5\n-",
+     "out": "-982",
+     "shown": false
+    },
+    {
+     "in": "6\n990\npython3",
+     "out": "Неверная операция",
+     "shown": false
+    },
+    {
+     "in": "241\n88\n241",
+     "out": "Неверная операция",
+     "shown": false
+    },
+    {
+     "in": "0\n0\n/",
+     "out": "На ноль делить нельзя!",
+     "shown": false
+    },
+    {
+     "in": "0\n17\n/",
+     "out": "0.0",
+     "shown": false
+    },
+    {
+     "in": "7\n2\n/",
+     "out": "3.5",
+     "shown": false
+    },
+    {
+     "in": "0\n0\n+",
+     "out": "0",
+     "shown": false
+    },
+    {
+     "in": "5\n0\n%",
+     "out": "Неверная операция",
+     "shown": false
+    },
+    {
+     "in": "-9\n3\n/",
+     "out": "-3.0",
+     "shown": false
+    }
+   ],
+   "num": true,
+   "starter": "",
+   "solution": "a = int(input())\nb = int(input())\nop = input()\nif op == '+':\n    print(a + b)\nelif op == '-':\n    print(a - b)\nelif op == '*':\n    print(a * b)\nelif op == '/':\n    if b == 0:\n        print('На ноль делить нельзя!')\n    else:\n        print(a / b)\nelse:\n    print('Неверная операция')\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/265082/step/19",
+   "id": "t6"
+  },
+  {
+   "type": "task",
+   "title": "Цветовой микшер 🎨🌶️",
+   "html": "<h3>Цветовой микшер 🎨🌶️</h3>\n\n<p>Красный, синий и желтый называются основными цветами, потому что их нельзя получить путем смешения других цветов. При смешивании двух основных цветов получается вторичный цвет:</p>\n\n<ul>\n\t<li>если смешать красный и синий, то получится фиолетовый;</li>\n\t<li>если смешать красный и желтый, то получится оранжевый;</li>\n\t<li>если смешать синий и желтый, то получится зеленый.</li>\n</ul>\n\n<p>Напишите программу, которая считывает названия двух основных цветов для смешивания. Если пользователь вводит что-нибудь помимо названий «красный», «синий» или «желтый», то программа должна вывести сообщение об ошибке. В противном случае программа должна вывести название вторичного цвета, который получится в результате.</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаются две строки, каждая на отдельной строке.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести полученный цвет смешения либо сообщение «ошибка цвета» (без кавычек), если введён был не цвет.</p>\n\n<p><strong>Примечание 1.</strong> Если смешать красный и красный, то получится красный и т.д.</p>\n\n<p><strong>Примечание 2.</strong> Поиграйтесь с настоящим <a href=\"https://colorscheme.ru/color-names.html\" target=\"_blank\" rel=\"noopener noreferrer\">цветовым микшером</a>. 🙂</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre><code>красный\nсиний</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>фиолетовый</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre><code>красный\nблаблабла</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>ошибка цвета</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre><code>синий\nкрасный</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>фиолетовый</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre><code>красный\nжелтый</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>оранжевый</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>5</td>\n\t\t\t<td>\n\t\t\t<pre><code>желтый\nкрасный</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>оранжевый</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>6</td>\n\t\t\t<td>\n\t\t\t<pre><code>синий\nжелтый</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>зеленый</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>7</td>\n\t\t\t<td>\n\t\t\t<pre><code>желтый\nсиний</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>зеленый</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>8</td>\n\t\t\t<td>\n\t\t\t<pre><code>укакуук\nкрасный</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>ошибка цвета</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>9</td>\n\t\t\t<td>\n\t\t\t<pre><code>ошибка\nцвета</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>ошибка цвета</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>10</td>\n\t\t\t<td>\n\t\t\t<pre><code>желтый\nблабла90</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>ошибка цвета</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>11</td>\n\t\t\t<td>\n\t\t\t<pre><code>оаволуалйц\nжелтый</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>ошибка цвета</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>12</td>\n\t\t\t<td>\n\t\t\t<pre><code>синий\nлолцйуцуац</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>ошибка цвета</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>13</td>\n\t\t\t<td>\n\t\t\t<pre><code>лсьукльсуд\nсиний</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>ошибка цвета</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>14</td>\n\t\t\t<td>\n\t\t\t<pre><code>красный\nкрасный</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>красный</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>15</td>\n\t\t\t<td>\n\t\t\t<pre><code>синий\nсиний</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>синий</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>16</td>\n\t\t\t<td>\n\t\t\t<pre><code>желтый\nжелтый</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>желтый</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>17</td>\n\t\t\t<td>\n\t\t\t<pre><code>питон\nпитон</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>ошибка цвета</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "красный\nсиний",
+     "out": "фиолетовый",
+     "shown": true
+    },
+    {
+     "in": "красный\nблаблабла",
+     "out": "ошибка цвета",
+     "shown": true
+    },
+    {
+     "in": "синий\nкрасный",
+     "out": "фиолетовый",
+     "shown": false
+    },
+    {
+     "in": "красный\nжелтый",
+     "out": "оранжевый",
+     "shown": false
+    },
+    {
+     "in": "желтый\nкрасный",
+     "out": "оранжевый",
+     "shown": false
+    },
+    {
+     "in": "синий\nжелтый",
+     "out": "зеленый",
+     "shown": false
+    },
+    {
+     "in": "желтый\nсиний",
+     "out": "зеленый",
+     "shown": false
+    },
+    {
+     "in": "укакуук\nкрасный",
+     "out": "ошибка цвета",
+     "shown": false
+    },
+    {
+     "in": "ошибка\nцвета",
+     "out": "ошибка цвета",
+     "shown": false
+    },
+    {
+     "in": "желтый\nблабла90",
+     "out": "ошибка цвета",
+     "shown": false
+    },
+    {
+     "in": "оаволуалйц\nжелтый",
+     "out": "ошибка цвета",
+     "shown": false
+    },
+    {
+     "in": "синий\nлолцйуцуац",
+     "out": "ошибка цвета",
+     "shown": false
+    },
+    {
+     "in": "лсьукльсуд\nсиний",
+     "out": "ошибка цвета",
+     "shown": false
+    },
+    {
+     "in": "красный\nкрасный",
+     "out": "красный",
+     "shown": false
+    },
+    {
+     "in": "синий\nсиний",
+     "out": "синий",
+     "shown": false
+    },
+    {
+     "in": "желтый\nжелтый",
+     "out": "желтый",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "c1 = input()\nc2 = input()\ncolors = ['красный', 'синий', 'желтый']\nif c1 not in colors or c2 not in colors:\n    print('ошибка цвета')\nelif c1 == c2:\n    print(c1)\nelif (c1 == 'красный' and c2 == 'синий') or (c1 == 'синий' and c2 == 'красный'):\n    print('фиолетовый')\nelif (c1 == 'красный' and c2 == 'желтый') or (c1 == 'желтый' and c2 == 'красный'):\n    print('оранжевый')\nelse:\n    print('зеленый')\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/265082/step/20",
+   "id": "t7"
+  },
+  {
+   "type": "task",
+   "title": "Цвета колеса рулетки 🌶️",
+   "html": "<h3>Цвета колеса рулетки 🌶️</h3>\n\n<p>На колесе рулетки карманы пронумерованы от 0 до 36. Ниже приведены цвета карманов: </p>\n\n<ul>\n\t<li>карман 0 – зеленый;</li>\n\t<li>для карманов с 1 по 10 карманы с нечётным номером имеют красный цвет, карманы с чётным номером – черный;</li>\n\t<li>для карманов с 11 по 18 карманы с нечётным номером имеют черный цвет, карманы с чётным номером – красный;</li>\n\t<li>для карманов с 19 по 28 карманы с нечётным номером имеют красный цвет, карманы с чётным номером – черный;</li>\n\t<li>для карманов с 29 по 36 карманы с нечётным номером имеют черный цвет, карманы с чётным номером – красный.</li>\n</ul>\n\n<p>Напишите программу, которая считывает номер кармана и показывает, является ли этот карман зеленым, красным или черным. Программа должна вывести сообщение об ошибке, если пользователь вводит число, которое лежит вне диапазона от 0 до 36.</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаётся одно целое число.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести цвет кармана либо сообщение «ошибка ввода» (без кавычек), если введённое число лежит вне диапазона от 0 до 36.</p>\n\n<p><img src=\"https://ucarecdn.stepik.net/d53ddcd9-bebd-4413-a6f8-0a4cbc64963a/\" alt=\"\" loading=\"lazy\"></p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre><code>0</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>зеленый</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre><code>1</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>красный</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre><code>37</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>ошибка ввода</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre><code>2</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>черный</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>5</td>\n\t\t\t<td>\n\t\t\t<pre><code>3</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>красный</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>6</td>\n\t\t\t<td>\n\t\t\t<pre><code>4</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>черный</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>7</td>\n\t\t\t<td>\n\t\t\t<pre><code>5</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>красный</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>8</td>\n\t\t\t<td>\n\t\t\t<pre><code>6</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>черный</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>9</td>\n\t\t\t<td>\n\t\t\t<pre><code>7</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>красный</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>10</td>\n\t\t\t<td>\n\t\t\t<pre><code>8</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>черный</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>11</td>\n\t\t\t<td>\n\t\t\t<pre><code>9</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>красный</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>12</td>\n\t\t\t<td>\n\t\t\t<pre><code>10</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>черный</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>13</td>\n\t\t\t<td>\n\t\t\t<pre><code>11</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>черный</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>14</td>\n\t\t\t<td>\n\t\t\t<pre><code>12</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>красный</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>15</td>\n\t\t\t<td>\n\t\t\t<pre><code>13</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>черный</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>16</td>\n\t\t\t<td>\n\t\t\t<pre><code>14</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>красный</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>17</td>\n\t\t\t<td>\n\t\t\t<pre><code>15</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>черный</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>18</td>\n\t\t\t<td>\n\t\t\t<pre><code>16</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>красный</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>19</td>\n\t\t\t<td>\n\t\t\t<pre><code>17</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>черный</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>20</td>\n\t\t\t<td>\n\t\t\t<pre><code>18</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>красный</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>21</td>\n\t\t\t<td>\n\t\t\t<pre><code>19</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>красный</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>22</td>\n\t\t\t<td>\n\t\t\t<pre><code>20</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>черный</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>23</td>\n\t\t\t<td>\n\t\t\t<pre><code>21</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>красный</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>24</td>\n\t\t\t<td>\n\t\t\t<pre><code>22</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>черный</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>25</td>\n\t\t\t<td>\n\t\t\t<pre><code>23</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>красный</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>26</td>\n\t\t\t<td>\n\t\t\t<pre><code>24</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>черный</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>27</td>\n\t\t\t<td>\n\t\t\t<pre><code>25</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>красный</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>28</td>\n\t\t\t<td>\n\t\t\t<pre><code>26</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>черный</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>29</td>\n\t\t\t<td>\n\t\t\t<pre><code>27</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>красный</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>30</td>\n\t\t\t<td>\n\t\t\t<pre><code>28</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>черный</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>31</td>\n\t\t\t<td>\n\t\t\t<pre><code>29</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>черный</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>32</td>\n\t\t\t<td>\n\t\t\t<pre><code>30</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>красный</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>33</td>\n\t\t\t<td>\n\t\t\t<pre><code>31</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>черный</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>34</td>\n\t\t\t<td>\n\t\t\t<pre><code>32</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>красный</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>35</td>\n\t\t\t<td>\n\t\t\t<pre><code>33</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>черный</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>36</td>\n\t\t\t<td>\n\t\t\t<pre><code>34</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>красный</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>37</td>\n\t\t\t<td>\n\t\t\t<pre><code>35</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>черный</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>38</td>\n\t\t\t<td>\n\t\t\t<pre><code>36</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>красный</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>39</td>\n\t\t\t<td>\n\t\t\t<pre><code>-1</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>ошибка ввода</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>40</td>\n\t\t\t<td>\n\t\t\t<pre><code>56</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>ошибка ввода</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "0",
+     "out": "зеленый",
+     "shown": true
+    },
+    {
+     "in": "1",
+     "out": "красный",
+     "shown": true
+    },
+    {
+     "in": "37",
+     "out": "ошибка ввода",
+     "shown": true
+    },
+    {
+     "in": "2",
+     "out": "черный",
+     "shown": false
+    },
+    {
+     "in": "3",
+     "out": "красный",
+     "shown": false
+    },
+    {
+     "in": "4",
+     "out": "черный",
+     "shown": false
+    },
+    {
+     "in": "5",
+     "out": "красный",
+     "shown": false
+    },
+    {
+     "in": "6",
+     "out": "черный",
+     "shown": false
+    },
+    {
+     "in": "7",
+     "out": "красный",
+     "shown": false
+    },
+    {
+     "in": "8",
+     "out": "черный",
+     "shown": false
+    },
+    {
+     "in": "9",
+     "out": "красный",
+     "shown": false
+    },
+    {
+     "in": "10",
+     "out": "черный",
+     "shown": false
+    },
+    {
+     "in": "11",
+     "out": "черный",
+     "shown": false
+    },
+    {
+     "in": "12",
+     "out": "красный",
+     "shown": false
+    },
+    {
+     "in": "13",
+     "out": "черный",
+     "shown": false
+    },
+    {
+     "in": "14",
+     "out": "красный",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "n = int(input())\nif n < 0 or n > 36:\n    print('ошибка ввода')\nelif n == 0:\n    print('зеленый')\nelif (1 <= n <= 10) or (19 <= n <= 28):\n    if n % 2 == 1:\n        print('красный')\n    else:\n        print('черный')\nelse:\n    if n % 2 == 1:\n        print('черный')\n    else:\n        print('красный')\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/265082/step/21",
+   "id": "t8"
+  },
+  {
+   "type": "task",
+   "title": "Пересечение отрезков 🌶️🌶️",
+   "html": "<h3>Пересечение отрезков 🌶️🌶️</h3>\n\n<p>На числовой прямой даны два отрезка: \\([a_1; \\, b_1]\\) и \\([a_2; \\, b_2]\\). Напишите программу, которая находит их пересечение.</p>\n\n<p>Пересечением двух отрезков может быть:</p>\n\n<ul>\n\t<li>отрезок:</li>\n</ul>\n\n<p><img src=\"https://ucarecdn.stepik.net/67067971-5281-478c-9d14-a6f05715da42/\" alt=\"\" loading=\"lazy\"></p>\n\n<ul>\n\t<li>точка:</li>\n</ul>\n\n<p><img src=\"https://ucarecdn.stepik.net/ac19322f-64ea-4877-b064-295623d83179/\" alt=\"\" loading=\"lazy\"></p>\n\n<ul>\n\t<li>пустое множество:</li>\n</ul>\n\n<p><img src=\"https://ucarecdn.stepik.net/04e13a22-3eb0-48bc-bf89-bf5cbd1ab332/\" alt=\"\" loading=\"lazy\"></p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаются четыре целых числа \\(a_1, \\, b_1, \\, a_2, \\, b_2\\), каждое на отдельной строке. Гарантируется, что \\(a_1 &lt; b_1\\)​ и \\(a_2 &lt; b_2\\)​.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести на экран границы отрезка, являющегося пересечением, либо общую точку, либо текст «пустое множество» (без кавычек).</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre><code>1\n3\n2\n4</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>2 3</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre><code>1\n2\n3\n441</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>пустое множество</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre><code>5\n6\n6\n80</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>6</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre><code>4\n6\n4\n76</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>4 6</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>5</td>\n\t\t\t<td>\n\t\t\t<pre><code>9\n21\n7\n81</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>9 21</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>6</td>\n\t\t\t<td>\n\t\t\t<pre><code>4\n30\n22\n25</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>22 25</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>7</td>\n\t\t\t<td>\n\t\t\t<pre><code>10\n20\n0\n20</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>10 20</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>8</td>\n\t\t\t<td>\n\t\t\t<pre><code>0\n10\n0\n5</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>0 5</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>9</td>\n\t\t\t<td>\n\t\t\t<pre><code>20\n30\n25\n30</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>25 30</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>10</td>\n\t\t\t<td>\n\t\t\t<pre><code>7\n22\n7\n22</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>7 22</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>11</td>\n\t\t\t<td>\n\t\t\t<pre><code>8\n13\n5\n10</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>8 10</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>12</td>\n\t\t\t<td>\n\t\t\t<pre><code>6\n99\n2\n6</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>6</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>13</td>\n\t\t\t<td>\n\t\t\t<pre><code>12\n15\n3\n7</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>пустое множество</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>14</td>\n\t\t\t<td>\n\t\t\t<pre><code>-50\n-20\n-1000\n-1</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>-50 -20</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>15</td>\n\t\t\t<td>\n\t\t\t<pre><code>-666\n-444\n-555\n-444</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>-555 -444</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>16</td>\n\t\t\t<td>\n\t\t\t<pre><code>-8\n15\n-10\n-6</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>-8 -6</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>17</td>\n\t\t\t<td>\n\t\t\t<pre><code>-9\n3\n0\n1991</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>0 3</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>18</td>\n\t\t\t<td>\n\t\t\t<pre><code>-125669\n200136654\n177\n9999999999</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>177 200136654</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>19</td>\n\t\t\t<td>\n\t\t\t<pre><code>20000000\n31102002\n-999999999\n-88888888</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>пустое множество</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>20</td>\n\t\t\t<td>\n\t\t\t<pre><code>-666666\n55555\n-333\n7777777</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>-333 55555</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "1\n3\n2\n4",
+     "out": "2 3",
+     "shown": true
+    },
+    {
+     "in": "1\n2\n3\n441",
+     "out": "пустое множество",
+     "shown": true
+    },
+    {
+     "in": "5\n6\n6\n80",
+     "out": "6",
+     "shown": true
+    },
+    {
+     "in": "4\n6\n4\n76",
+     "out": "4 6",
+     "shown": false
+    },
+    {
+     "in": "9\n21\n7\n81",
+     "out": "9 21",
+     "shown": false
+    },
+    {
+     "in": "4\n30\n22\n25",
+     "out": "22 25",
+     "shown": false
+    },
+    {
+     "in": "10\n20\n0\n20",
+     "out": "10 20",
+     "shown": false
+    },
+    {
+     "in": "0\n10\n0\n5",
+     "out": "0 5",
+     "shown": false
+    },
+    {
+     "in": "20\n30\n25\n30",
+     "out": "25 30",
+     "shown": false
+    },
+    {
+     "in": "7\n22\n7\n22",
+     "out": "7 22",
+     "shown": false
+    },
+    {
+     "in": "8\n13\n5\n10",
+     "out": "8 10",
+     "shown": false
+    },
+    {
+     "in": "6\n99\n2\n6",
+     "out": "6",
+     "shown": false
+    },
+    {
+     "in": "12\n15\n3\n7",
+     "out": "пустое множество",
+     "shown": false
+    },
+    {
+     "in": "-50\n-20\n-1000\n-1",
+     "out": "-50 -20",
+     "shown": false
+    },
+    {
+     "in": "-666\n-444\n-555\n-444",
+     "out": "-555 -444",
+     "shown": false
+    },
+    {
+     "in": "-8\n15\n-10\n-6",
+     "out": "-8 -6",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "a1 = int(input())\nb1 = int(input())\na2 = int(input())\nb2 = int(input())\nleft = max(a1, a2)\nright = min(b1, b2)\nif left < right:\n    print(left, right)\nelif left == right:\n    print(left)\nelse:\n    print('пустое множество')\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/265082/step/22",
+   "id": "t9"
+  },
+  {
+   "type": "html",
+   "title": "Глоссарий",
+   "html": "<p><strong>✅ </strong>Внутри условного оператора можно размещать другие инструкции, в том числе и условный оператор. Это создаёт вложенное ветвление. Каждый уровень вложенности требует увеличенного отступа.</p>\n\n<pre><code>if условие1:\n    блок кода\nelse:\n    if условие2:\n        блок кода\n    else:\n        if условие3:\n            блок кода            \n        ...</code></pre>\n\n<p><strong>✅ Каскадный условный оператор</strong> используется, если требуется проверить несколько условий. Синтаксис каскадного условного оператора имеет следующий вид:</p>\n\n<pre><code>if условие1:\n    блок кода\nelif условие2:\n    блок кода\n...\nelse:\n    блок кода</code></pre>\n\n<h3>❤️ Happy Pythoning! 🐍</h3>",
+   "id": "r3"
+  }
+ ]
+}

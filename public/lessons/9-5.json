@@ -1,0 +1,383 @@
+{
+ "id": "9-5",
+ "num": "9.5",
+ "title": "Методы строк. Часть 3",
+ "section": "Строковый тип данных",
+ "goal": "Урок 9.5 курса «Поколение Python». Задачи проверяются прямо здесь: эталоны и тесты написаны для этого сайта.",
+ "source": "https://stepik.org/lesson/303084/step/1",
+ "steps": [
+  {
+   "type": "html",
+   "title": "Тема урока: строки",
+   "html": "<ol>\n\t<li>Методы строк <code>isalnum()</code></li>\n\t<li>Метод <code>isalpha()</code></li>\n\t<li>Метод <code>isdigit()</code></li>\n\t<li>Метод <code>islower()</code></li>\n\t<li>Метод <code>isupper()</code></li>\n\t<li>Метод <code>isspace()</code></li>\n\t<li>Решение задач</li>\n</ol>\n\n<p><strong>Аннотация.</strong> Строковый тип данных, основные методы классификации символов.</p>\n\n<h3>Классификация символов</h3>\n\n<p>Методы в этой группе классифицируют строку на основе содержащихся в ней символов.</p>\n\n<h4>Метод isalnum()</h4>\n\n<p>Метод <code>isalnum()</code> определяет, состоит ли исходная строка из буквенно-цифровых символов. Метод возвращает значение <code>True</code>, если исходная строка является непустой и состоит <strong>только</strong> из буквенно-цифровых символов, или <code>False</code> в противном случае.</p>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>s1 = 'abc123'\ns2 = 'abc$*123'\ns3 = ''\n\nprint(s1.isalnum())\nprint(s2.isalnum())\nprint(s3.isalnum())</code></pre>\n\n<p>выводит:</p>\n\n<pre><code>True\nFalse\nFalse</code></pre>\n\n<p>Обратите внимание, что метод <code>isalnum()</code> возвращает значение <code>True</code> даже в том случае, когда строка состоит только из буквенных или только из цифровых символов.</p>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>s1 = 'BEEGEEK'\ns2 = '2202'\n\nprint(s1.isalnum())\nprint(s2.isalnum())\n</code></pre>\n\n<p>выводит:</p>\n\n<pre><code>True\nTrue</code></pre>\n\n<h4>Метод isalpha()</h4>\n\n<p>Метод <code>isalpha()</code> определяет, состоит ли исходная строка из буквенных символов. Метод возвращает значение <code>True</code>, если исходная строка является непустой и состоит <strong>только</strong> из буквенных символов, или <code>False</code> в противном случае.</p>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>s1 = 'ABCabc'\ns2 = 'abc123'\ns3 = ''\n\nprint(s1.isalpha())\nprint(s2.isalpha())\nprint(s3.isalpha())</code></pre>\n\n<p>выводит:</p>\n\n<pre><code>True\nFalse\nFalse</code></pre>\n\n<h4>Метод isdigit()</h4>\n\n<p>Метод <code>isdigit()</code> определяет, состоит ли исходная строка <strong>только</strong> из цифровых символов. Метод возвращает значение <code>True</code>, если исходная строка является непустой и состоит <strong>только</strong> из цифровых символов, или <code>False</code> в противном случае.</p>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>s1 = '1234567'\ns2 = 'abc123'\ns3 = ''\n\nprint(s1.isdigit())\nprint(s2.isdigit())\nprint(s3.isdigit())</code></pre>\n\n<p>выводит:</p>\n\n<pre><code>True\nFalse\nFalse</code></pre>\n\n<h4>Метод islower()</h4>\n\n<p>Метод <code>islower()</code> определяет, являются ли <strong>все</strong> буквенные символы исходной строки строчными (имеют нижний регистр). Метод возвращает значение <code>True</code>, если все буквенные символы исходной строки являются строчными, или <code>False</code> в противном случае.</p>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>s1 = 'abc'\ns2 = 'abc1$d'\ns3 = 'Abc1$D'\n\nprint(s1.islower())\nprint(s2.islower())\nprint(s3.islower())</code></pre>\n\n<p>выводит:</p>\n\n<pre><code>True\nTrue\nFalse</code></pre>\n\n<p>Обратите внимание, что метод <code>islower()</code> <strong>игнорирует все небуквенные символы</strong>.</p>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>print('1234'.islower())\nprint('+-*/'.islower())\nprint('ab#%'.islower())\n</code></pre>\n\n<p>выводит:</p>\n\n<pre><code>False\nFalse\nTrue</code></pre>\n\n<p>В первом и втором случаях у нас в строках отсутствуют буквенные символы в нижнем регистре, поэтому метод <code>islower()</code> и возвращает значение <code>False</code>.</p>\n\n<h4>Метод isupper()</h4>\n\n<p>Метод <code>isupper()</code> определяет, являются ли <strong>все</strong> буквенные символы исходной строки заглавными (имеют верхний регистр). Метод возвращает значение <code>True</code>, если все буквенные символы исходной строки являются заглавными, или <code>False</code> в противном случае.</p>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>s1 = 'ABC'\ns2 = 'ABC1$D'\ns3 = 'Abc1$D'\n\nprint(s1.isupper())\nprint(s2.isupper())\nprint(s3.isupper())</code></pre>\n\n<p>выводит:</p>\n\n<pre><code>True\nTrue\nFalse</code></pre>\n\n<p>Обратите внимание, что метод <code>isupper()</code> <strong>игнорирует все небуквенные символы</strong>.</p>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>print('5678'.isupper())\nprint('!?_&amp;'.isupper())\nprint('AB%$'.isupper())\n</code></pre>\n\n<p>выводит:</p>\n\n<pre><code>False\nFalse\nTrue</code></pre>\n\n<p>В первом и втором случаях у нас в строках отсутствуют буквенные символы в верхнем регистре, поэтому метод <code>isupper()</code> и возвращает значение <code>False</code>.</p>\n\n<h4>Метод isspace()</h4>\n\n<p>Метод <code>isspace()</code> определяет, состоит ли исходная строка <strong>только</strong> из пробельных символов. Метод возвращает значение <code>True</code>, если строка состоит только из пробельных символов, или <code>False</code> в противном случае.</p>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>s1 = '       '\ns2 = 'abc1$d'\n\nprint(s1.isspace())\nprint(s2.isspace())</code></pre>\n\n<p>выводит:</p>\n\n<pre><code>True\nFalse</code></pre>\n\n<p>Для пустой строки метод <code>isspace()</code> также возвращает <code>False</code>, так как в этом случае строка не состоит из пробельных символов.</p>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>s1 = ''\nprint(s1.isspace())\n</code></pre>\n\n<p>выводит:</p>\n\n<pre><code>False</code></pre>\n\n<h3>❤️ Happy Pythoning! 🐍</h3>",
+   "id": "r1"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>s = 'aabbAA111ccDDaa'\nprint(s.isalnum())\nprint(s.isalpha())\nprint(s.isdigit())</code></pre>",
+   "link": "https://stepik.org/lesson/303084/step/2",
+   "options": [
+    "<code>True <br> False <br> False</code>",
+    "<code>False <br> False <br> False</code>",
+    "<code>True <br> True <br> False</code>",
+    "<code>True <br> True <br> True</code>",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    0
+   ],
+   "multiple": false,
+   "id": "q1"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>print('Cyberpunk 2077'.isalnum())</code></pre>",
+   "link": "https://stepik.org/lesson/303084/step/3",
+   "options": [
+    "<code>True</code>",
+    "<code>False</code>",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    1
+   ],
+   "multiple": false,
+   "id": "q2"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>print('Cyberpunk'.isalnum())\nprint('2077'.isalnum())</code></pre>",
+   "link": "https://stepik.org/lesson/303084/step/4",
+   "options": [
+    "<code>False<br>False</code>",
+    "<code>False<br>True</code>",
+    "<code>True<br>True</code>",
+    "<code>True<br>False</code>",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    2
+   ],
+   "multiple": false,
+   "id": "q3"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>s = 'aabb!@#$11cc'\nprint(s.islower())</code></pre>",
+   "link": "https://stepik.org/lesson/303084/step/5",
+   "options": [
+    "<code>False</code>",
+    "<code>True</code>",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    1
+   ],
+   "multiple": false,
+   "id": "q4"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>s = 'AAb!@#$11CC'\nprint(s.isupper())</code></pre>",
+   "link": "https://stepik.org/lesson/303084/step/6",
+   "options": [
+    "<code>False</code>",
+    "<code>True</code>",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    0
+   ],
+   "multiple": false,
+   "id": "q5"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>print('2024-05-19'.islower())\nprint('2024-05-19'.isupper())\n</code></pre>",
+   "link": "https://stepik.org/lesson/303084/step/7",
+   "options": [
+    "<code>True<br>True</code>",
+    "<code>True<br>False</code>",
+    "<code>False<br>True</code>",
+    "<code>False<br>False</code>",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    3
+   ],
+   "multiple": false,
+   "id": "q6"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>s = '    abbc    '\nprint(s.isspace())</code></pre>",
+   "link": "https://stepik.org/lesson/303084/step/8",
+   "options": [
+    "<code>False</code>",
+    "<code>True</code>"
+   ],
+   "right": [
+    0
+   ],
+   "multiple": false,
+   "id": "q7"
+  },
+  {
+   "type": "task",
+   "title": "Плохие комментарии&nbsp;😈",
+   "html": "<h3>Плохие комментарии 😈</h3>\n\n<p>На платформе Stepik пользователи оставляют комментарии, но не все из них соответствуют правилам. Так, например, модератор Сэм считает неуместными комментариями те, которые представляют собой пустую строку или состоят только из пробелов. Подобные комментарии он удаляет – нечего засорять курс бесполезным материалом!</p>\n\n<p>Ваша задача – написать программу, которая поможет Сэму проверять комментарии. Программа должна принимать на вход натуральное число n, а затем n строк, представляющих тексты комментариев. Для каждого комментария ваша программа должна выводить номер этого комментария (начиная с 1), затем двоеточие (<code>:</code>), затем через пробел его текст или сообщение «COMMENT SHOULD BE DELETED» (без кавычек), если комментарий должен быть удалён Сэмом.</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаются натуральное число n, а затем – n строк.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nДля каждого комментария программа должна вывести его текст или сообщение «COMMENT SHOULD BE DELETED» (без кавычек), если комментарий должен быть удалён.</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre><code>4\nНе проходит 7 тест, что у меня нет так?\nАвторы, вы надоели уже со своей математикой и шахматами!\n             \nПочему у меня выходит ошибка IndexError?</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>1: Не проходит 7 тест, что у меня нет так?\n2: Авторы, вы надоели уже со своей математикой и шахматами!\n3: COMMENT SHOULD BE DELETED\n4: Почему у меня выходит ошибка IndexError?</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre><code>4\n             \n\nПочему мне не начислили баллы за задачу?! Я ее с первого раза решила\nЯ крутой, я решил контрольную за 7 минут..</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>1: COMMENT SHOULD BE DELETED\n2: COMMENT SHOULD BE DELETED\n3: Почему мне не начислили баллы за задачу?! Я ее с первого раза решила\n4: Я крутой, я решил контрольную за 7 минут..</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre><code>3\n\n  \n </code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>1: COMMENT SHOULD BE DELETED\n2: COMMENT SHOULD BE DELETED\n3: COMMENT SHOULD BE DELETED</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre><code>5\n  Подскажите, где у меня ошибка?.. \nКто тоже проходит курс в 2024 году? Ставьте лайк \n\nТолько бы не шахматы..\n       </code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>1:   Подскажите, где у меня ошибка?.. \n2: Кто тоже проходит курс в 2024 году? Ставьте лайк \n3: COMMENT SHOULD BE DELETED\n4: Только бы не шахматы..\n5: COMMENT SHOULD BE DELETED</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "4\nНе проходит 7 тест, что у меня нет так?\nАвторы, вы надоели уже со своей математикой и шахматами!\n             \nПочему у меня выходит ошибка IndexError?",
+     "out": "1: Не проходит 7 тест, что у меня нет так?\n2: Авторы, вы надоели уже со своей математикой и шахматами!\n3: COMMENT SHOULD BE DELETED\n4: Почему у меня выходит ошибка IndexError?",
+     "shown": true
+    },
+    {
+     "in": "4\n             \n\nПочему мне не начислили баллы за задачу?! Я ее с первого раза решила\nЯ крутой, я решил контрольную за 7 минут..",
+     "out": "1: COMMENT SHOULD BE DELETED\n2: COMMENT SHOULD BE DELETED\n3: Почему мне не начислили баллы за задачу?! Я ее с первого раза решила\n4: Я крутой, я решил контрольную за 7 минут..",
+     "shown": true
+    },
+    {
+     "in": "3\n\n  \n ",
+     "out": "1: COMMENT SHOULD BE DELETED\n2: COMMENT SHOULD BE DELETED\n3: COMMENT SHOULD BE DELETED",
+     "shown": false
+    },
+    {
+     "in": "5\n  Подскажите, где у меня ошибка?.. \nКто тоже проходит курс в 2024 году? Ставьте лайк \n\nТолько бы не шахматы..\n       ",
+     "out": "1:   Подскажите, где у меня ошибка?..\n2: Кто тоже проходит курс в 2024 году? Ставьте лайк\n3: COMMENT SHOULD BE DELETED\n4: Только бы не шахматы..\n5: COMMENT SHOULD BE DELETED",
+     "shown": false
+    },
+    {
+     "in": "1\nПривет",
+     "out": "1: Привет",
+     "shown": false
+    },
+    {
+     "in": "1\n\n",
+     "out": "1: COMMENT SHOULD BE DELETED",
+     "shown": false
+    },
+    {
+     "in": "3\n   \nok\n ",
+     "out": "1: COMMENT SHOULD BE DELETED\n2: ok\n3: COMMENT SHOULD BE DELETED",
+     "shown": false
+    },
+    {
+     "in": "2\n  hi  \n\t",
+     "out": "1:   hi\n2: COMMENT SHOULD BE DELETED",
+     "shown": false
+    },
+    {
+     "in": "5\na\nb\nc\nd\ne",
+     "out": "1: a\n2: b\n3: c\n4: d\n5: e",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "n = int(input())\nfor i in range(1, n + 1):\n    s = input()\n    if s.strip() == '':\n        print(str(i) + ': COMMENT SHOULD BE DELETED')\n    else:\n        print(str(i) + ': ' + s)\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/303084/step/9",
+   "id": "t1"
+  },
+  {
+   "type": "task",
+   "title": "Проверь никнейм 👩🌶️",
+   "html": "<h3>Проверь никнейм 👩🌶️</h3>\n\n<p>Во время собеседования вам предложили решить задачу на валидацию имени пользователя. Пользователь пытается создать никнейм для своего аккаунта в соцсети Y. Правила для корректного никнейма в соцсети Y следующие:</p>\n\n<ul>\n\t<li>никнейм должен начинаться с символа <code>@</code></li>\n\t<li>никнейм должен содержать от 5 до 15 (включительно) символов (включая первый символ <code>@</code>)</li>\n\t<li>никнейм должен содержать только <strong>строчные</strong> буквы и (или) цифры (помимо первого символа <code>@</code>)</li>\n</ul>\n\n<p>Напишите программу, которая выводит «Correct» (без кавычек), если никнейм соответствует <strong>всем</strong> вышеприведенным правилам, или «Incorrect» (без кавычек) в противном случае.</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаётся одна строка – никнейм.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести текст в соответствии с условием задачи.</p>\n\n<p><strong>Примечание.</strong> Обратите внимание, что никнейму необязательно содержать строчные буквы и цифры <strong>одновременно</strong>, никнейм может содержать только строчные буквы или только цифры (помимо первого символа <code>@</code>). Например, следующие никнеймы считаются корректными:</p>\n\n<pre><code>@duncan\n@1111</code></pre>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre><code>@paul_atreides</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>Incorrect</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre><code>@chani7</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>Correct</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre><code>@stilgar</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>Correct</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre><code>@lisan_al_gaib</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>Incorrect</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>5</td>\n\t\t\t<td>\n\t\t\t<pre><code>leto</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>Incorrect</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>6</td>\n\t\t\t<td>\n\t\t\t<pre><code>@BaronVladimirHarkonnen</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>Incorrect</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>7</td>\n\t\t\t<td>\n\t\t\t<pre><code>@baronvladimirharkonnen</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>Incorrect</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>8</td>\n\t\t\t<td>\n\t\t\t<pre><code>@vladimir</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>Correct</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>9</td>\n\t\t\t<td>\n\t\t\t<pre><code>0feydrautha0</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>Incorrect</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>10</td>\n\t\t\t<td>\n\t\t\t<pre><code>@11112222333344</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>Correct</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>11</td>\n\t\t\t<td>\n\t\t\t<pre><code>@111122223333444</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>Incorrect</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>12</td>\n\t\t\t<td>\n\t\t\t<pre><code>@Rabban666</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>Incorrect</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>13</td>\n\t\t\t<td>\n\t\t\t<pre><code>@rabban666</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>Correct</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>14</td>\n\t\t\t<td>\n\t\t\t<pre><code>@1234</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>Correct</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>15</td>\n\t\t\t<td>\n\t\t\t<pre><code>@987</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>Incorrect</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>16</td>\n\t\t\t<td>\n\t\t\t<pre><code>@abc</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>Incorrect</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>17</td>\n\t\t\t<td>\n\t\t\t<pre><code>@ABCD</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>Incorrect</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>18</td>\n\t\t\t<td>\n\t\t\t<pre><code>@@ladyjessica</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>Incorrect</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "@paul_atreides",
+     "out": "Incorrect",
+     "shown": true
+    },
+    {
+     "in": "@chani7",
+     "out": "Correct",
+     "shown": true
+    },
+    {
+     "in": "@stilgar",
+     "out": "Correct",
+     "shown": false
+    },
+    {
+     "in": "@lisan_al_gaib",
+     "out": "Incorrect",
+     "shown": false
+    },
+    {
+     "in": "leto",
+     "out": "Incorrect",
+     "shown": false
+    },
+    {
+     "in": "@BaronVladimirHarkonnen",
+     "out": "Incorrect",
+     "shown": false
+    },
+    {
+     "in": "@baronvladimirharkonnen",
+     "out": "Incorrect",
+     "shown": false
+    },
+    {
+     "in": "@vladimir",
+     "out": "Correct",
+     "shown": false
+    },
+    {
+     "in": "0feydrautha0",
+     "out": "Incorrect",
+     "shown": false
+    },
+    {
+     "in": "@11112222333344",
+     "out": "Correct",
+     "shown": false
+    },
+    {
+     "in": "@111122223333444",
+     "out": "Incorrect",
+     "shown": false
+    },
+    {
+     "in": "@Rabban666",
+     "out": "Incorrect",
+     "shown": false
+    },
+    {
+     "in": "@rabban666",
+     "out": "Correct",
+     "shown": false
+    },
+    {
+     "in": "@1234",
+     "out": "Correct",
+     "shown": false
+    },
+    {
+     "in": "@987",
+     "out": "Incorrect",
+     "shown": false
+    },
+    {
+     "in": "@abc",
+     "out": "Incorrect",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "s = input()\nok = True\nif len(s) < 5 or len(s) > 15:\n    ok = False\nelif s[0] != '@':\n    ok = False\nelse:\n    for c in s[1:]:\n        if c not in 'abcdefghijklmnopqrstuvwxyz0123456789':\n            ok = False\nif ok:\n    print('Correct')\nelse:\n    print('Incorrect')\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/303084/step/10",
+   "id": "t2"
+  },
+  {
+   "type": "task",
+   "title": "Автомобильный номер 🚘🌶️",
+   "html": "<h3>Автомобильный номер 🚘🌶️</h3>\n\n<p>В службе по дорожному движению решили оптимизировать процесс создания автомобильных номеров: вместо человека генерацию автомобильных номеров поручили некоторой GPT (модели машинного обучения). Как мы знаем, искусственный интеллект ещё сыроват и делает много ошибок, поэтому его результаты следует тщательно проверять. Корректный автомобильный номер (в России) имеет следующий формат:</p>\n\n<p><img src=\"https://ucarecdn.stepik.net/4b3309f6-b75f-469a-8fab-c7d3e3c83448/\" alt=\"\" loading=\"lazy\"></p>\n\n<p>Напишите программу, которая принимает на вход строку и проверяет, является ли эта строка корректным автомобильным номером. Программа должна вывести «YES» (без кавычек), если искусственный интеллект справился со своей задачей, или «NO» (без кавычек) в противном случае. В нашей задаче корректным автомобильным номером будем считать следующие форматы:</p>\n\n<pre><code>&lt;БУКВА&gt;&lt;ЦИФРА&gt;&lt;ЦИФРА&gt;&lt;ЦИФРА&gt;&lt;БУКВА&gt;&lt;БУКВА&gt;<strong>_</strong>&lt;ЦИФРА&gt;&lt;ЦИФРА&gt;</code></pre>\n\n<pre><code>&lt;БУКВА&gt;&lt;ЦИФРА&gt;&lt;ЦИФРА&gt;&lt;ЦИФРА&gt;&lt;БУКВА&gt;&lt;БУКВА&gt;<strong>_</strong>&lt;ЦИФРА&gt;&lt;ЦИФРА&gt;&lt;ЦИФРА&gt;</code></pre>\n\n<p>где &lt;ЦИФРА&gt; – это любая цифра, а &lt;БУКВА&gt; – это одна из букв кириллицы <code>АВЕКМНОРСТУХ</code>.</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаётся одна строка – сгенерированный ИИ автомобильный номер.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести текст в соответствии с условием задачи.</p>\n\n<p><strong>Примечание.</strong> Подробнее почитать про автомобильные номера можно по <a href=\"https://ru.wikipedia.org/wiki/%D0%A0%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D0%BE%D0%BD%D0%BD%D1%8B%D0%B5_%D0%B7%D0%BD%D0%B0%D0%BA%D0%B8_%D1%82%D1%80%D0%B0%D0%BD%D1%81%D0%BF%D0%BE%D1%80%D1%82%D0%BD%D1%8B%D1%85_%D1%81%D1%80%D0%B5%D0%B4%D1%81%D1%82%D0%B2_%D0%B2_%D0%A0%D0%BE%D1%81%D1%81%D0%B8%D0%B8\" target=\"_blank\" rel=\"noopener noreferrer\">ссылке</a>.</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>А123ВС_45</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>YES</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>АЯ123В_45</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>NO</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>Please, try again later.</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>NO</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>Н142МВ_456</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>YES</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>5</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>У173РВ_02</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>YES</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>6</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>ЭЮЯ987_15</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>NO</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>7</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>Н000ЕТ777</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>NO</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>8</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>К745ОК_12Я</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>NO</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>9</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>к147ау_159</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>NO</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>10</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>К147АУ_159</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>YES</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>11</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>Г14ИПЕ_59</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>NO</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>12</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>НМВ10_105</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>NO</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>13</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>П152АУ_10</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>NO</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>14</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>У477ЦЯ_193</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>NO</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>15</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>А962СН_1</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>NO</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>16</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>ERROR</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>NO</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>17</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>Й96СН_1023</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>NO</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>18</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>А864СН_1085</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>NO</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>19</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>Х040СФ_59</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>NO</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>20</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>КЕАУ311АМ_100</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>NO</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "А123ВС_45",
+     "out": "YES",
+     "shown": true
+    },
+    {
+     "in": "АЯ123В_45",
+     "out": "NO",
+     "shown": true
+    },
+    {
+     "in": "Please, try again later.",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "Н142МВ_456",
+     "out": "YES",
+     "shown": false
+    },
+    {
+     "in": "У173РВ_02",
+     "out": "YES",
+     "shown": false
+    },
+    {
+     "in": "ЭЮЯ987_15",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "Н000ЕТ777",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "К745ОК_12Я",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "к147ау_159",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "К147АУ_159",
+     "out": "YES",
+     "shown": false
+    },
+    {
+     "in": "Г14ИПЕ_59",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "НМВ10_105",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "П152АУ_10",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "У477ЦЯ_193",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "А962СН_1",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "ERROR",
+     "out": "NO",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "s = input()\nletters = 'АВЕКМНОРСТУХ'\nok = True\nif len(s) != 9 and len(s) != 10:\n    ok = False\nelse:\n    if s[0] not in letters or s[4] not in letters or s[5] not in letters:\n        ok = False\n    for c in s[1:4] + s[7:]:\n        if c not in '0123456789':\n            ok = False\n    if s[6] != '_':\n        ok = False\nif ok:\n    print('YES')\nelse:\n    print('NO')\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/303084/step/11",
+   "id": "t3"
+  },
+  {
+   "type": "html",
+   "title": "Глоссарий",
+   "html": "<p><strong>✅ Метод <code>isalnum()</code></strong> определяет, состоит ли исходная строка из буквенно-цифровых символов. Метод возвращает значение <code>True</code>, если исходная строка является непустой и состоит <strong>только</strong> из буквенно-цифровых символов, или <code>False</code> в противном случае.</p>\n\n<p><strong>✅ Метод <code>isalpha()</code></strong> определяет, состоит ли исходная строка из буквенных символов. Метод возвращает значение <code>True</code>, если исходная строка является непустой и состоит <strong>только</strong> из буквенных символов, или <code>False</code> в противном случае.</p>\n\n<p><strong>✅ Метод <code>isdigit()</code></strong> определяет, состоит ли исходная строка <strong>только</strong> из цифровых символов. Метод возвращает значение <code>True</code>, если исходная строка является непустой и состоит <strong>только</strong> из цифровых символов, или <code>False</code> в противном случае.</p>\n\n<p><strong>✅ Метод <code>islower()</code></strong> определяет, являются ли <strong>все</strong> буквенные символы исходной строки строчными (имеют нижний регистр). Метод возвращает значение <code>True</code>, если все буквенные символы исходной строки являются строчными, или <code>False</code> в противном случае.</p>\n\n<p><strong>✅ Метод <code>isupper()</code></strong> определяет, являются ли <strong>все</strong> буквенные символы исходной строки заглавными (имеют верхний регистр). Метод возвращает значение <code>True</code>, если все буквенные символы исходной строки являются заглавными, или <code>False</code> в противном случае.</p>\n\n<p><strong>✅ Метод <code>isspace()</code></strong> определяет, состоит ли исходная строка <strong>только</strong> из пробельных символов. Метод возвращает значение <code>True</code>, если строка состоит только из пробельных символов, или <code>False</code> в противном случае.</p>\n\n<h3>❤️ Happy Pythoning! 🐍</h3>",
+   "id": "r2"
+  }
+ ]
+}

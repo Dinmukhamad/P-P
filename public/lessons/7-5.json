@@ -1,0 +1,860 @@
+{
+ "id": "7-5",
+ "num": "7.5",
+ "title": "Цикл while",
+ "section": "Циклы for и while",
+ "goal": "Урок 7.5 курса «Поколение Python». Задачи проверяются прямо здесь: эталоны и тесты написаны для этого сайта.",
+ "source": "https://stepik.org/lesson/265121/step/1",
+ "steps": [
+  {
+   "type": "html",
+   "title": "Тема урока: цикл while",
+   "html": "<ol>\n\t<li>Цикл <code>while</code></li>\n\t<li>Считывание данных до стоп значения</li>\n\t<li>Бесконечный цикл</li>\n</ol>\n\n<p><strong>Аннотация.</strong> Урок посвящен циклу <code>while</code>. Мы научимся создавать программы, повторяющие определенные действия, пока выполняется некоторое условие.</p>\n\n<h3>Цикл while</h3>\n\n<p>Как уже было сказано в предыдущем уроке, существуют две основные разновидности цикла:</p>\n\n<ul>\n\t<li>циклы, повторяющиеся определенное количество раз (<code>for</code>, счетные циклы, <strong>counting loops</strong>);</li>\n\t<li>циклы, повторяющиеся до наступления определенного события (<code>while</code>, условные циклы, <strong>conditional loops</strong>)</li>\n</ul>\n\n<p>Мы уже рассмотрели работу цикла <code>for</code>, который является счетным циклом. Цикл <code>for</code> замечательно работает, если мы заранее знаем, сколько повторений (итераций) нам потребуется сделать. Но иногда нужно, чтобы цикл выполнялся до наступления некоторого события, и количество итераций в этом случае заранее оценить просто невозможно. И здесь на помощь приходит цикл <code>while</code>.</p>\n\n<p>Структура цикла <code>while</code> в Python выглядит так:</p>\n\n<pre><code>while условие:\n    блок кода</code></pre>\n\n<p>Двоеточие <strong>(</strong><code>:</code><strong>)</strong> в конце строки с инструкцией <code>while</code> сообщает Python, что дальше находится <strong>блок команд</strong>. В блок входят все строки, расположенные с отступом от строки с инструкцией <code>while</code>, вплоть до следующей строки без отступа.</p>\n\n<p>Блок команд, который выполняется в цикле <code>while</code>, называется <strong>телом цикла.</strong></p>\n\n<p>Рассмотрим код, использующий цикл <code>while</code>, который распечатает 10 раз слово <code>Привет</code>:</p>\n\n<pre><code>i = 0\nwhile i &lt; 10:\n    print('Привет')\n    i += 1</code></pre>\n\n<p>Такой код можно легко заменить циклом <code>for</code>, поскольку мы заранее знаем, сколько раз нужно выполнить тело цикла. Однако так бывает не всегда.</p>\n\n<p>Напишем программу, которая считывает числа и выводит их квадраты, пока не будет введено -1. При такой постановке задачи мы не можем воспользоваться циклом <code>for</code>, так как не знаем, сколько чисел будет предшествовать числу -1.</p>\n\n<pre><code>num = int(input())\nwhile num != -1:\n    print('Квадрат вашего числа равен:', num * num)\n    num = int(input())</code></pre>\n\n<p>В качестве начального значения переменной <code>num</code>, мы используем первое из чисел. Далее, пока выполняется условие цикла, а именно пока введенное число не равно -1, мы исполняем тело цикла. В тело цикла входит две команды:</p>\n\n<ol>\n\t<li>напечатать квадрат введенного числа;</li>\n\t<li>считать следующее число. </li>\n</ol>\n\n<p>Важным являются два момента:</p>\n\n<ol>\n\t<li>правильная инициализация переменной <code>num</code>;</li>\n\t<li>изменение переменной <code>num</code> внутри цикла <code>while</code>.</li>\n</ol>\n\n<p><img src=\"https://ucarecdn.stepik.net/88c173ff-7caf-4b6a-8366-4073f7ec2af2/\" alt=\"\" loading=\"lazy\"><strong>Важно:</strong> если не изменять переменную <code>num</code> внутри цикла, то можно получить так называемый <strong>бесконечный цикл</strong>, который будет выполняться бесконечно много раз.</p>\n\n<p>Цикл <code>while</code> очень похож на условный оператор <code>if</code>. Разница заключается в том, что в случае с условным оператором соответствующий блок кода будет выполняться только один раз, тогда как с циклом <code>while</code> блок кода будет выполнен многократно.</p>\n\n<h3>Цикл for VS цикл while</h3>\n\n<p>Мы всегда можем заменить цикл <code>for</code> с помощью цикла <code>while</code>. Следующие две программы выводят числа от 0 до 100:</p>\n\n<pre><code># используем for\nfor i in range(101):\n    print(i)\n\n# используем while\ni = 0\nwhile i &lt; 101:\n    print(i)\n    i += 1</code></pre>\n\n<p>В первом цикле переменная <code>i</code> последовательно принимает значения от 0 до 100. Для цикла <code>while</code> нам пришлось завести самостоятельно переменную <code>i</code> и придать ей начальное значение. Тело цикла <code>while</code> содержит аналогичную инструкцию вывода <code>print(i)</code>, однако помимо этого мы самостоятельно увеличиваем значение переменной <code>i</code> на 1, что делается автоматически в случае с циклом <code>for</code>.</p>\n\n<p>Напишем программу, выводящую все числа, кратные 3, используя цикл <code>for</code> и <code>while</code>:</p>\n\n<pre><code># используем for\nfor i in range(0, 100, 3):\n    print(i)\n\n# используем while\ni = 0\nwhile i &lt; 100:\n    print(i)\n    i += 3</code></pre>\n\n<p>Не всегда, однако, удается заменить цикл <code>while</code> с помощью цикла <code>for</code>. Если заранее не известно количество итераций, то необходимо использовать цикл <code>while</code> и только его.</p>\n\n<h3>Считывание данных до стоп значения</h3>\n\n<p>Часто при решении задач на цикл <code>while</code> мы считываем данные до тех пор, пока пользователь не введет некоторое значение, которое называют <strong>стоп значением</strong>. Напишем программу, которая считывает числа и находит их сумму до тех пор, пока пользователь не введет слово <code>stop</code>:</p>\n\n<pre><code>text = input()\ntotal = 0\nwhile text != 'stop':\n    total += int(text)\n    text = input()\n\nprint('Сумма чисел равна', total)</code></pre>\n\n<p>Такой код будет часто использоваться при решении задач.</p>\n\n<h3>Бесконечный цикл</h3>\n\n<p>Всегда, кроме редких случаев, цикл <code>while</code> должен содержать возможность завершиться. То есть в цикле что-то должно сделать проверяемое условие ложным. Если цикл не имеет возможности завершиться, то он называется <strong>бесконечным циклом</strong>. Бесконечный цикл продолжает повторяться до тех пор, пока программа не будет прервана. Бесконечные циклы обычно появляются, когда программист забывает написать программный код внутри цикла, который делает проверяемое условие ложным. В большинстве случаев следует избегать применения бесконечных циклов.</p>\n\n<p>Пример бесконечного цикла:</p>\n\n<pre><code>i = 0\ntotal = 0\nwhile i &lt; 10:\n    total += i</code></pre>\n\n<p>Так как в теле цикла не происходит изменения переменной <code>i</code>, то условие <code>i &lt; 10</code> остается истинным и цикл выполняется бесконечно много раз.</p>\n\n<p>Бесконечные циклы можно использовать в связке с оператором прерывания <code>break</code>. Об этом будет рассказано в следующих уроках.</p>\n\n<h3>Примечания</h3>\n\n<p><strong>Примечание 1.</strong> Цикл <code>while</code> получил свое название из-за характера своей работы: он выполняет некую задачу до тех пор, <strong>пока</strong> условие является истинным. Слово <em>while </em>на английском означает как раз \"пока\".</p>\n\n<p><strong>Примечание 2.</strong> Цикл <code>while</code> называют циклом с <strong>предусловием</strong>, поскольку выполнению тела цикла предшествует проверка условия (сначала проверяется условие, а уже затем выполняется тело цикла).</p>\n\n<p><strong>Примечание 3.</strong> Однократное выполнение тела цикла называется <strong>итерацией</strong> цикла.</p>\n\n<p><strong>Примечание 4.</strong> Цикл <code>while</code> может не выполниться ни одного раза. Например, следующий код:</p>\n\n<pre><code>i = -1\nwhile i &gt; 0:\n    print('Hello world!')</code></pre>\n\n<p>не выведет текст, поскольку условие <code>i &gt; 0</code> ложно с самого начала.</p>\n\n<p><strong>Примечание 5.</strong> Графическое представление цикла <code>while</code> имеет вид:</p>\n\n<p><img src=\"https://ucarecdn.stepik.net/50b4594b-ca45-4428-8d87-7db384e00af8/\" alt=\"\" loading=\"lazy\"></p>\n\n<p><strong>Примечание 6.</strong> Условие в цикле <code>while</code>, как и в условном операторе <code>if</code>, может содержать логические операторы <code>or</code>, <code>and</code>, <code>not</code>:</p>\n\n<pre><code>name = input()\nwhile name != 'Валера' and name != 'Артур':\n    print('Доступ запрещен')\n    name = input()</code></pre>\n\n<p><strong>Примечание 7.</strong> Обратите внимание: в задачах нашего курса на написание кода есть лимит на время выполнения программы (обычно это \\(15\\) секунд). Если написанный вами код выполняется дольше этого лимита, то проверяющая система выводит сообщение об ошибке:</p>\n\n<pre><code>Failed test #№ of №. Time limit exceeded</code></pre>\n\n<p>Чаще всего данная ошибка возникает, когда студент отправляет решение, в котором запускается бесконечный цикл. 😵</p>\n\n<h3>❤️ Happy Pythoning! 🐍</h3>",
+   "id": "r1"
+  },
+  {
+   "type": "choice",
+   "title": "Выберите верные утверждения",
+   "html": "<p>Выберите верные утверждения.</p>",
+   "link": "https://stepik.org/lesson/265121/step/2",
+   "options": [
+    "Мы всегда можем заменить цикл <code>for</code> с помощью цикла <code>while</code>",
+    "Цикл <code>while</code> называют циклом с предусловием",
+    "Цикл <code>while</code> называют циклом с постусловием",
+    "Условие в цикле <code>while</code> может содержать логические операторы <code>or</code>, <code>and</code>, <code>not</code>",
+    "Если количество итераций заранее неизвестно, то необходимо использовать цикл <code>for</code> и только его",
+    "Мы всегда можем заменить цикл <code>while</code> с помощью цикла <code>for</code>"
+   ],
+   "right": [
+    0,
+    1,
+    3
+   ],
+   "multiple": true,
+   "id": "q1"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>name = input()\n\nwhile len(name) &gt; 3:\n    name = input()\n\nprint(name)</code></pre>\n\n<p>если на вход программе будут поданы следующие строки:</p>\n\n<pre><code>Lucy\nMaximus\nLee\nHank\nGhoul</code></pre>",
+   "link": "https://stepik.org/lesson/265121/step/3",
+   "options": [
+    "<code>Lucy</code>",
+    "<code>Maximus</code>",
+    "<code>Lee</code>",
+    "<code>Hank</code>",
+    "<code>Ghoul</code>",
+    "ничего не покажет",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    2
+   ],
+   "multiple": false,
+   "id": "q2"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>name = input()\ncounter = 0\n\nwhile 'S' not in name:\n    counter += 1\n    name = input()\n\nprint(counter)</code></pre>\n\n<p>если на вход программе будут поданы следующие строки:</p>\n\n<pre><code>Norm\nThaddeus\nBetty\nSteph\nBarb</code></pre>",
+   "link": "https://stepik.org/lesson/265121/step/4",
+   "options": [
+    "<code>0</code>",
+    "<code>1</code>",
+    "<code>2</code>",
+    "<code>3</code>",
+    "<code>4</code>",
+    "<code>5</code>",
+    "ничего не покажет",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    3
+   ],
+   "multiple": false,
+   "id": "q3"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>num = int(input())\ntotal = 0\n\nwhile abs(num) &lt;= 5:\n    total += num\n    num = int(input())\n\nprint(total)</code></pre>\n\n<p>если на вход программе будут поданы следующие числа:</p>\n\n<pre><code>2\n-1\n3\n5\n7</code></pre>",
+   "link": "https://stepik.org/lesson/265121/step/5",
+   "options": [
+    "<code>0</code>",
+    "<code>4</code>",
+    "<code>9</code>",
+    "<code>11</code>",
+    "ничего не покажет",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    2
+   ],
+   "multiple": false,
+   "id": "q4"
+  },
+  {
+   "type": "choice",
+   "title": "Сколько раз сообщение «Python awesome!» (без кавычек) будет…",
+   "html": "<p>Сколько раз сообщение «Python awesome!» (без кавычек) будет напечатано в результате выполнения приведённого ниже кода?</p>\n\n<pre><code>count = 10\nwhile count &lt; 1:\n    print('Python awesome!')</code></pre>",
+   "link": "https://stepik.org/lesson/265121/step/6",
+   "options": [
+    "0",
+    "1",
+    "2",
+    "9",
+    "10",
+    "бесконечно много раз"
+   ],
+   "right": [
+    0
+   ],
+   "multiple": false,
+   "id": "q5"
+  },
+  {
+   "type": "choice",
+   "title": "Сколько раз сообщение «Python awesome!» (без кавычек) будет…",
+   "html": "<p>Сколько раз сообщение «Python awesome!» (без кавычек) будет напечатано в результате выполнения приведённого ниже кода?</p>\n\n<pre><code>count = 1\nwhile count &lt; 10:\n    print('Python awesome!')\n    count += 1</code></pre>",
+   "link": "https://stepik.org/lesson/265121/step/7",
+   "options": [
+    "0",
+    "1",
+    "2",
+    "9",
+    "10",
+    "бесконечно много раз"
+   ],
+   "right": [
+    3
+   ],
+   "multiple": false,
+   "id": "q6"
+  },
+  {
+   "type": "choice",
+   "title": "Сколько раз сообщение «Python awesome!» (без кавычек) будет…",
+   "html": "<p>Сколько раз сообщение «Python awesome!» (без кавычек) будет напечатано в результате выполнения приведённого ниже кода?</p>\n\n<pre><code>count = 1\nwhile count &lt; 10:\n    print('Python awesome!')</code></pre>",
+   "link": "https://stepik.org/lesson/265121/step/8",
+   "options": [
+    "0",
+    "1",
+    "2",
+    "9",
+    "10",
+    "бесконечно много раз"
+   ],
+   "right": [
+    5
+   ],
+   "multiple": false,
+   "id": "q7"
+  },
+  {
+   "type": "input",
+   "title": "Какое число нужно написать вместо многоточия, чтобы цикл выполнился ровно $7$ раз?",
+   "html": "<p>Какое число нужно написать вместо многоточия, чтобы цикл выполнился ровно 7 раз?</p>\n\n<pre><code>i = 5\nwhile i &lt;= ...:\n    print('Python awesome!')\n    i += 1</code></pre>",
+   "answer": "11",
+   "numeric": true,
+   "id": "q8"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>num = int(input())\ncounter = 0\n\nwhile '0' not in str(num):\n    counter += 1\n    num = int(input())\n\nprint(counter)</code></pre>\n\n<p>если на вход программе будут поданы следующие числа:</p>\n\n<pre><code>7\n4\n-3\n-2\n20</code></pre>",
+   "link": "https://stepik.org/lesson/265121/step/10",
+   "options": [
+    "<code>0</code>",
+    "<code>1</code>",
+    "<code>2</code>",
+    "<code>3</code>",
+    "<code>4</code>",
+    "<code>5</code>",
+    "ничего не покажет",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    4
+   ],
+   "multiple": false,
+   "id": "q9"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>num = int(input())\ncounter = 0\n\nwhile '0' not in str(num):\n    counter += 1\n\nprint(counter)</code></pre>\n\n<p>если на вход программе будут поданы следующие числа:</p>\n\n<pre><code>1\n-5\n6\n10\n2</code></pre>",
+   "link": "https://stepik.org/lesson/265121/step/11",
+   "options": [
+    "<code>0</code>",
+    "<code>1</code>",
+    "<code>2</code>",
+    "<code>3</code>",
+    "<code>4</code>",
+    "<code>5</code>",
+    "ничего не покажет",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    6
+   ],
+   "multiple": false,
+   "id": "q10"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>num = int(input())\ntotal = 0\n\nwhile num &gt; -4:\n    num = int(input())\n    total += num\n\nprint(total)</code></pre>\n\n<p>если на вход программе будут поданы следующие числа:</p>\n\n<pre><code>-3\n4\n3\n-6\n-7\n</code></pre>",
+   "link": "https://stepik.org/lesson/265121/step/12",
+   "options": [
+    "<code>1</code>",
+    "<code>4</code>",
+    "<code>7</code>",
+    "<code>-2</code>",
+    "<code>0</code>",
+    "ничего не покажет",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    0
+   ],
+   "multiple": false,
+   "id": "q11"
+  },
+  {
+   "type": "input",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>i = 7\na = 5\nwhile i &lt; 11:\n    a += i\n    i += 2\n\nprint(a)</code></pre>",
+   "answer": "21",
+   "numeric": true,
+   "id": "q12"
+  },
+  {
+   "type": "input",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>total = 1\nwhile total &lt; 10:\n    num = int(input())\n    total *= num\n    print(total)</code></pre>\n\n<p>если на вход программе будут поданы числа:</p>\n\n<pre><code>-2\n-4\n1\n5\n7</code></pre>",
+   "answer": "-2\n8\n8\n40",
+   "numeric": false,
+   "id": "q13"
+  },
+  {
+   "type": "choice",
+   "title": "Выберите фрагменты кода, которые приводят к возникновению ошибки",
+   "html": "<p>Выберите фрагменты кода, которые приводят к возникновению ошибки.</p>\n\n<ol>\n\t<li>\n\t<pre><code>while name != 'END';\n    name = input()</code></pre>\n\t</li>\n\t<li>\n\t<pre><code>a = 10\nwhile a &gt; 0:\n    a -= 1</code></pre>\n\t</li>\n\t<li>\n\t<pre><code>while 2 * 2 == 4:\n    print('🐝')</code></pre>\n\t</li>\n\t<li>\n\t<pre><code>name = input()\nwhile len(name) &gt; 5\n    print(name)\n    name = input()</code></pre>\n\t</li>\n\t<li>\n\t<pre><code>total = 0\nwhile num &gt; 0 and num ** 2 % 10 == 4:\ntotal += num % 10\n    num //= 10</code></pre>\n\t</li>\n\t<li>\n\t<pre><code>while 5 &gt; 0:\n    print('while')\n      print('forever')</code></pre>\n\t</li>\n\t<li>\n\t<pre><code>while:\n    print('Bugs are everywhere.. 🐞🐞')</code></pre>\n\t</li>\n</ol>",
+   "link": "https://stepik.org/lesson/265121/step/15",
+   "options": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7"
+   ],
+   "right": [
+    0,
+    3,
+    4,
+    5,
+    6
+   ],
+   "multiple": true,
+   "id": "q14"
+  },
+  {
+   "type": "task",
+   "title": "До КОНЦА 1",
+   "html": "<h3>До КОНЦА 1</h3>\n\n<p>На вход программе подаётся последовательность слов, каждое слово на отдельной строке. Концом последовательности является слово «<strong>КОНЕЦ</strong>» (без кавычек). При этом само слово «<strong>КОНЕЦ</strong>» не входит в последовательность, лишь символизируя её окончание. Напишите программу, которая выводит члены данной последовательности.</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаётся последовательность слов, каждое слово на отдельной строке.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести члены данной последовательности.</p>\n<details><summary>Тестовые данные 🟢</summary>\n\n    <table>\n        <thead>\n            <tr>\n                <th>Номер теста</th>\n                <th>Входные данные</th>\n                <th>Выходные данные</th>\n            </tr>\n        </thead>\n        <tbody>\t\t<tr>\n            <td>1</td>\n            <td><pre><code>Fus\nRo\nКОНЕЦ\nDah</code></pre></td>\n            <td><pre><code>Fus\nRo</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>2</td>\n            <td><pre><code>По\nнебу\nполуночи\nКОНЕЦ\nангел\nлетел</code></pre></td>\n            <td><pre><code>По\nнебу\nполуночи</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>3</td>\n            <td><pre><code>Dead\nby\nDaylight\nКОНЕЦ\nGood Game</code></pre></td>\n            <td><pre><code>Dead\nby\nDaylight</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>4</td>\n            <td><pre><code>Тимур\nАртур\nВалера\nСвета\nАнтон\nконец\nАртур\nКОНЕЦ</code></pre></td>\n            <td><pre><code>Тимур\nАртур\nВалера\nСвета\nАнтон\nконец\nАртур</code></pre></td>\n        </tr>\n\t</tbody>\n    </table>\n    </details>",
+   "tests": [
+    {
+     "in": "Fus\nRo\nКОНЕЦ\nDah",
+     "out": "Fus\nRo",
+     "shown": true
+    },
+    {
+     "in": "По\nнебу\nполуночи\nКОНЕЦ\nангел\nлетел",
+     "out": "По\nнебу\nполуночи",
+     "shown": true
+    },
+    {
+     "in": "Dead\nby\nDaylight\nКОНЕЦ\nGood Game",
+     "out": "Dead\nby\nDaylight",
+     "shown": false
+    },
+    {
+     "in": "Тимур\nАртур\nВалера\nСвета\nАнтон\nконец\nАртур\nКОНЕЦ",
+     "out": "Тимур\nАртур\nВалера\nСвета\nАнтон\nконец\nАртур",
+     "shown": false
+    },
+    {
+     "in": "КОНЕЦ",
+     "out": "",
+     "shown": false
+    },
+    {
+     "in": "a\nКОНЕЦ",
+     "out": "a",
+     "shown": false
+    },
+    {
+     "in": "конец\nКОНЕЦ",
+     "out": "конец",
+     "shown": false
+    },
+    {
+     "in": "Hello world\nfoo bar\nКОНЕЦ",
+     "out": "Hello world\nfoo bar",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "word = input()\nwhile word != 'КОНЕЦ':\n    print(word)\n    word = input()\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/265121/step/16",
+   "id": "t1"
+  },
+  {
+   "type": "task",
+   "title": "До КОНЦА 2",
+   "html": "<h3>До КОНЦА 2</h3>\n\n<p>На вход программе подаётся последовательность слов, каждое слово на отдельной строке. Концом последовательности является слово «<strong>КОНЕЦ»</strong> или «<strong>конец»</strong> (без кавычек). При этом сами слова «<strong>КОНЕЦ</strong>» и «<strong>конец</strong>» не входят в последовательность, лишь символизируя её окончание. Напишите программу, которая выводит члены данной последовательности.</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаётся последовательность слов, каждое слово на отдельной строке.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести члены данной последовательности.</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre><code>JavaScript\nC++\nC#\nRuby\nPHP\nКОНЕЦ\nPython</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>JavaScript\nC++\nC#\nRuby\nPHP</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre><code>Великобритания\nСША\nКитай\nКОНЕЦ\nВатикан</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>Великобритания\nСША\nКитай</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre><code>for\nwhile\nконец\nfor while</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>for\nwhile</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "JavaScript\nC++\nC#\nRuby\nPHP\nКОНЕЦ\nPython",
+     "out": "JavaScript\nC++\nC#\nRuby\nPHP",
+     "shown": true
+    },
+    {
+     "in": "Великобритания\nСША\nКитай\nКОНЕЦ\nВатикан",
+     "out": "Великобритания\nСША\nКитай",
+     "shown": true
+    },
+    {
+     "in": "for\nwhile\nконец\nfor while",
+     "out": "for\nwhile",
+     "shown": true
+    },
+    {
+     "in": "конец",
+     "out": "",
+     "shown": false
+    },
+    {
+     "in": "КОНЕЦ",
+     "out": "",
+     "shown": false
+    },
+    {
+     "in": "a\nb\nc\nКонец\nконец",
+     "out": "a\nb\nc\nКонец",
+     "shown": false
+    },
+    {
+     "in": "x\nКОНЕЦ\nконец",
+     "out": "x",
+     "shown": false
+    },
+    {
+     "in": "one\ntwo\nконец",
+     "out": "one\ntwo",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "word = input()\nwhile word != 'КОНЕЦ' and word != 'конец':\n    print(word)\n    word = input()\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/265121/step/17",
+   "id": "t2"
+  },
+  {
+   "type": "task",
+   "title": "Количество членов",
+   "html": "<h3>Количество членов</h3>\n\n<p>На вход программе подаётся последовательность слов, каждое слово на отдельной строке. Концом последовательности является одно из трёх слов: «<strong>стоп»</strong>, «<strong>хватит»</strong>, «<strong>достаточно»</strong> (без кавычек). Сами эти слова в последовательность не входят, лишь символизируя её окончание. Напишите программу, которая выводит общее количество членов данной последовательности.</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаётся последовательность слов, каждое слово на отдельной строке.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести общее количество членов данной последовательности.</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre><code>Skyrim\nGTA\nMafia\nстоп\nBattlefield</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>3</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre><code>Yandex\nGoogle\nOpera\nSafari\nхватит\nMozilla</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>4</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre><code>Skype\nViber\nTelegram\nWhatsApp\nDiscord\nдостаточно</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>5</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre><code>C++\nC#\nPascal\nDelphi\nUnity\nJava\nHaskell\nF#\nдостаточно\nDiscord\nхватит\nуже не могу\nстоп</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>8</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>5</td>\n\t\t\t<td>\n\t\t\t<pre><code>Python\nстоп\nхватит\nавмав\nвавыыв\nываыаыв\nдостаточно\nцауццуацу</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>1</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>6</td>\n\t\t\t<td>\n\t\t\t<pre><code>ававпвап\nвапвапв\nсто\nываываыв\nдостаточ\nваываы\nхватит\nмяу</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>6</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "Skyrim\nGTA\nMafia\nстоп\nBattlefield",
+     "out": "3",
+     "shown": true
+    },
+    {
+     "in": "Yandex\nGoogle\nOpera\nSafari\nхватит\nMozilla",
+     "out": "4",
+     "shown": true
+    },
+    {
+     "in": "Skype\nViber\nTelegram\nWhatsApp\nDiscord\nдостаточно",
+     "out": "5",
+     "shown": true
+    },
+    {
+     "in": "C++\nC#\nPascal\nDelphi\nUnity\nJava\nHaskell\nF#\nдостаточно\nDiscord\nхватит\nуже не могу\nстоп",
+     "out": "8",
+     "shown": false
+    },
+    {
+     "in": "Python\nстоп\nхватит\nавмав\nвавыыв\nываыаыв\nдостаточно\nцауццуацу",
+     "out": "1",
+     "shown": false
+    },
+    {
+     "in": "ававпвап\nвапвапв\nсто\nываываыв\nдостаточ\nваываы\nхватит\nмяу",
+     "out": "6",
+     "shown": false
+    },
+    {
+     "in": "стоп",
+     "out": "0",
+     "shown": false
+    },
+    {
+     "in": "a\nb\nхватит",
+     "out": "2",
+     "shown": false
+    },
+    {
+     "in": "Стоп\nдостаточно",
+     "out": "1",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "count = 0\nword = input()\nwhile word != 'стоп' and word != 'хватит' and word != 'достаточно':\n    count += 1\n    word = input()\nprint(count)\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/265121/step/18",
+   "id": "t3"
+  },
+  {
+   "type": "task",
+   "title": "Пока делимся",
+   "html": "<h3>Пока делимся</h3>\n\n<p>На вход программе подаётся последовательность целых чисел делящихся на 7, каждое число на отдельной строке. Концом последовательности является любое число, <strong>не делящееся</strong> на 7 (само это число в последовательность не входит, лишь символизируя её конец). Напишите программу, которая выводит члены данной последовательности.</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаётся последовательность чисел, каждое число на отдельной строке.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести члены данной последовательности.</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre><code>49\n2401\n4809\n0\n2\n10\n100</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>49\n2401\n4809\n0</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre><code>7\n7\n14\n21\n13\n21\n12\n45\n56\n7\n7</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>7\n7\n14\n21</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre><code>7\n8\n9\n8</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>7</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre><code>7\n7\n9\n0</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>7\n7</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>5</td>\n\t\t\t<td>\n\t\t\t<pre><code>14\n14\n14\n14\n14\n36\n43\n12\n14\n7</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>14\n14\n14\n14\n14</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "49\n2401\n4809\n0\n2\n10\n100",
+     "out": "49\n2401\n4809\n0",
+     "shown": true
+    },
+    {
+     "in": "7\n7\n14\n21\n13\n21\n12\n45\n56\n7\n7",
+     "out": "7\n7\n14\n21",
+     "shown": true
+    },
+    {
+     "in": "7\n8\n9\n8",
+     "out": "7",
+     "shown": true
+    },
+    {
+     "in": "7\n7\n9\n0",
+     "out": "7\n7",
+     "shown": false
+    },
+    {
+     "in": "14\n14\n14\n14\n14\n36\n43\n12\n14\n7",
+     "out": "14\n14\n14\n14\n14",
+     "shown": false
+    },
+    {
+     "in": "1",
+     "out": "",
+     "shown": false
+    },
+    {
+     "in": "-7\n-14\n0\n5",
+     "out": "-7\n-14\n0",
+     "shown": false
+    },
+    {
+     "in": "70\n700\n7000\n1",
+     "out": "70\n700\n7000",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "num = int(input())\nwhile num % 7 == 0:\n    print(num)\n    num = int(input())\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/265121/step/19",
+   "id": "t4"
+  },
+  {
+   "type": "task",
+   "title": "Сумма чисел",
+   "html": "<h3>Сумма чисел</h3>\n\n<p>На вход программе подаётся последовательность целых чисел, каждое число на отдельной строке. Признаком окончания последовательности является любое отрицательное число, при этом в саму последовательность оно не входит. Напишите программу, которая выводит сумму всех членов данной последовательности.</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаётся последовательность чисел, каждое число на отдельной строке.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести сумму членов данной последовательности.</p>\n\n<p><strong>Примечание.</strong> Число 0 не является признаком окончания последовательности.</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre><code>1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n-5\n45\n2\n3</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>55</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre><code>4\n-5</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>4</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre><code>10\n10\n-6\n43</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>20</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre><code>345345\n34534534\n3453\n5657\n67876\n-6</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>34956865</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>5</td>\n\t\t\t<td>\n\t\t\t<pre><code>111111\n222222\n3333\n444\n55555\n6666677\n7777\n8888\n99999\n1212121\n234234\n435345\n-67\n9057706</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>9057706</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>6</td>\n\t\t\t<td>\n\t\t\t<pre><code>1\n2\n3\n4\n5\n6\n7\n8\n9\n0\n10\n-5\n45\n2\n3</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>55</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n-5\n45\n2\n3",
+     "out": "55",
+     "shown": true
+    },
+    {
+     "in": "4\n-5",
+     "out": "4",
+     "shown": true
+    },
+    {
+     "in": "10\n10\n-6\n43",
+     "out": "20",
+     "shown": true
+    },
+    {
+     "in": "345345\n34534534\n3453\n5657\n67876\n-6",
+     "out": "34956865",
+     "shown": false
+    },
+    {
+     "in": "111111\n222222\n3333\n444\n55555\n6666677\n7777\n8888\n99999\n1212121\n234234\n435345\n-67\n9057706",
+     "out": "9057706",
+     "shown": false
+    },
+    {
+     "in": "1\n2\n3\n4\n5\n6\n7\n8\n9\n0\n10\n-5\n45\n2\n3",
+     "out": "55",
+     "shown": false
+    },
+    {
+     "in": "-1",
+     "out": "0",
+     "shown": false
+    },
+    {
+     "in": "0\n0\n-3",
+     "out": "0",
+     "shown": false
+    },
+    {
+     "in": "1000000\n2000000\n-1",
+     "out": "3000000",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "total = 0\nnum = int(input())\nwhile num >= 0:\n    total += num\n    num = int(input())\nprint(total)\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/265121/step/20",
+   "id": "t5"
+  },
+  {
+   "type": "task",
+   "title": "Количество пятёрок 5️⃣",
+   "html": "<h3>Количество пятёрок 5️⃣</h3>\n\n<p>На вход программе подаётся последовательность целых чисел от 1 до 5, характеризующее оценку ученика, каждое число на отдельной строке. Концом последовательности является любое неположительное число либо число, большее 5. Напишите программу, которая выводит количество пятерок.</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаётся последовательность чисел, каждое число на отдельной строке.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести количество пятерок.</p>\n\n<p><strong>Примечание.</strong> Не забывайте, что неположительными числами являются все отрицательные числа и число 0. 😉</p>\n<details><summary>Тестовые данные 🟢</summary>\n\n    <table>\n        <thead>\n            <tr>\n                <th>Номер теста</th>\n                <th>Входные данные</th>\n                <th>Выходные данные</th>\n            </tr>\n        </thead>\n        <tbody>\t\t<tr>\n            <td>1</td>\n            <td><pre><code>1\n1\n2\n2\n3\n4\n4\n5\n5\n5\n5\n-17\n1\n2\n5\n4</code></pre></td>\n            <td><pre><code>4</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>2</td>\n            <td><pre><code>5\n5\n-9\n5\n5</code></pre></td>\n            <td><pre><code>2</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>3</td>\n            <td><pre><code>5\n1\n0\n5\n5\n3\n-2</code></pre></td>\n            <td><pre><code>1</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>4</td>\n            <td><pre><code>4\n3\n2\n1\n-6\n5</code></pre></td>\n            <td><pre><code>0</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>5</td>\n            <td><pre><code>4\n3\n2\n1\n-7\n4\n3\n2\n1</code></pre></td>\n            <td><pre><code>0</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>6</td>\n            <td><pre><code>5\n5\n5\n5\n5\n4\n5\n5\n5\n5\n5\n-90\n-87\n-54\n5\n5\n-9</code></pre></td>\n            <td><pre><code>10</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>7</td>\n            <td><pre><code>5\n4\n3\n2\n1\n90</code></pre></td>\n            <td><pre><code>1</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>8</td>\n            <td><pre><code>5\n5\n5\n5\n34\n5\n5\n5\n5</code></pre></td>\n            <td><pre><code>4</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>9</td>\n            <td><pre><code>1\n2\n3\n4\n55\n5</code></pre></td>\n            <td><pre><code>0</code></pre></td>\n        </tr>\n\t</tbody>\n    </table>\n    </details>",
+   "tests": [
+    {
+     "in": "1\n1\n2\n2\n3\n4\n4\n5\n5\n5\n5\n-17\n1\n2\n5\n4",
+     "out": "4",
+     "shown": true
+    },
+    {
+     "in": "5\n5\n-9\n5\n5",
+     "out": "2",
+     "shown": true
+    },
+    {
+     "in": "5\n1\n0\n5\n5\n3\n-2",
+     "out": "1",
+     "shown": true
+    },
+    {
+     "in": "4\n3\n2\n1\n-6\n5",
+     "out": "0",
+     "shown": false
+    },
+    {
+     "in": "4\n3\n2\n1\n-7\n4\n3\n2\n1",
+     "out": "0",
+     "shown": false
+    },
+    {
+     "in": "5\n5\n5\n5\n5\n4\n5\n5\n5\n5\n5\n-90\n-87\n-54\n5\n5\n-9",
+     "out": "10",
+     "shown": false
+    },
+    {
+     "in": "5\n4\n3\n2\n1\n90",
+     "out": "1",
+     "shown": false
+    },
+    {
+     "in": "5\n5\n5\n5\n34\n5\n5\n5\n5",
+     "out": "4",
+     "shown": false
+    },
+    {
+     "in": "1\n2\n3\n4\n55\n5",
+     "out": "0",
+     "shown": false
+    },
+    {
+     "in": "0",
+     "out": "0",
+     "shown": false
+    },
+    {
+     "in": "6",
+     "out": "0",
+     "shown": false
+    },
+    {
+     "in": "5\n5\n5\n6",
+     "out": "3",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "count = 0\nnum = int(input())\nwhile 1 <= num <= 5:\n    if num == 5:\n        count += 1\n    num = int(input())\nprint(count)\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/265121/step/21",
+   "id": "t6"
+  },
+  {
+   "type": "task",
+   "title": "Первый никнейм 👉",
+   "html": "<h3>Первый никнейм 👉</h3>\n\n<p>У Тимура есть список никнеймов соцсети FriendsGram. Напишите программу, которая выводит первый никнейм, не содержащий символ нижнего подчёркивания <code>_</code>.</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаются никнеймы, каждый на отдельной строке.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести первый никнейм, не содержащий символ нижнего подчёркивания <code>_</code>.</p>\n\n<p><strong>Примечание.</strong> Гарантируется, что хотя бы один никнейм не содержит символ нижнего подчёркивания <code>_</code>.</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>@monica_bing\n@how_you_doing1😎\n@divorce_guy💔\n@richard777\n@rachel_g</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>@richard777</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>@emily_geller😈\n@ReginaPhalange😵</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>@ReginaPhalange😵</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>@they_don't_know_that_we_know\n@chandler😬\n@jack-jack\n@july😃\n@GuntherNotG_y</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>@chandler😬</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>@ben-10\n@emma👶\n@janice_🤣</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>@ben-10</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>5</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>@PaulTheMan\n@d_avi_d\n@_aM_y\n@Ken_Adams\n@michaelme</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>@PaulTheMan</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "@monica_bing\n@how_you_doing1😎\n@divorce_guy💔\n@richard777\n@rachel_g",
+     "out": "@richard777",
+     "shown": true
+    },
+    {
+     "in": "@emily_geller😈\n@ReginaPhalange😵",
+     "out": "@ReginaPhalange😵",
+     "shown": true
+    },
+    {
+     "in": "@they_don't_know_that_we_know\n@chandler😬\n@jack-jack\n@july😃\n@GuntherNotG_y",
+     "out": "@chandler😬",
+     "shown": false
+    },
+    {
+     "in": "@ben-10\n@emma👶\n@janice_🤣",
+     "out": "@ben-10",
+     "shown": false
+    },
+    {
+     "in": "@PaulTheMan\n@d_avi_d\n@_aM_y\n@Ken_Adams\n@michaelme",
+     "out": "@PaulTheMan",
+     "shown": false
+    },
+    {
+     "in": "abc",
+     "out": "abc",
+     "shown": false
+    },
+    {
+     "in": "_a\nb_\nc",
+     "out": "c",
+     "shown": false
+    },
+    {
+     "in": "@a_b\n@c__d\n@ok",
+     "out": "@ok",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "nick = input()\nwhile '_' in nick:\n    nick = input()\nprint(nick)\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/265121/step/22",
+   "id": "t7"
+  },
+  {
+   "type": "task",
+   "title": "Сколько ждать? ⏱️",
+   "html": "<h3>Сколько ждать? ⏱️</h3>\n\n<p>На блиц-игру с шахматным компьютером AlphaZero выстроилась очередь людей. Сэм болеет за Александру и Левона и не хочет смотреть игры других участников. Сэму интересно, сколько людей стоят в очереди между Александрой и Левоном, потому что если придётся долго ждать, Сэм отлучится на перекус 🍔 в кафе. Также известно, что Александра пришла раньше Левона, поэтому будет стоять в очереди перед ним.</p>\n\n<p>Напишите программу, которая выводит, сколько людей стоят в очереди между Александрой и Левоном.</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаются имена участников, каждое на отдельной строке.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести единственное число.</p>\n\n<p><strong>Примечание 1.</strong> Гарантируется, что имена <code>Александра</code> и <code>Левон</code> присутствуют в последовательности и не повторяются.</p>\n\n<p><strong>Примечание 2.</strong> Если между именами <code>Александра</code> и <code>Левон</code> не будет имён, то нужно вывести <code>0</code>.</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>Иван\nАлександра\nПетр\nЛевон</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>1</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>Александра\nЯн\nСергей\nЛевон\nАлексей</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>2</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>Александр\nДин\nАниш\nКеймер\nАлександра\nЛевон</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>0</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>Екатерина\nХоу\nАлександра\nАнна\nВладислав\nЛевон</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>2</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>5</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>Магнус\nАлександра\nЮдит\nЯн\nМаксим\nВиши\nЛевон\nФабиано\nХикару</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>4</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>6</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>Сергей\nАлександра\nДавид\nДаниил\nЛевон\nПетр\nРуслан</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>2</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "Иван\nАлександра\nПетр\nЛевон",
+     "out": "1",
+     "shown": true
+    },
+    {
+     "in": "Александра\nЯн\nСергей\nЛевон\nАлексей",
+     "out": "2",
+     "shown": true
+    },
+    {
+     "in": "Александр\nДин\nАниш\nКеймер\nАлександра\nЛевон",
+     "out": "0",
+     "shown": false
+    },
+    {
+     "in": "Екатерина\nХоу\nАлександра\nАнна\nВладислав\nЛевон",
+     "out": "2",
+     "shown": false
+    },
+    {
+     "in": "Магнус\nАлександра\nЮдит\nЯн\nМаксим\nВиши\nЛевон\nФабиано\nХикару",
+     "out": "4",
+     "shown": false
+    },
+    {
+     "in": "Сергей\nАлександра\nДавид\nДаниил\nЛевон\nПетр\nРуслан",
+     "out": "2",
+     "shown": false
+    },
+    {
+     "in": "Александра\nЛевон",
+     "out": "0",
+     "shown": false
+    },
+    {
+     "in": "А\nБ\nАлександра\nX\nЛевон\nY\nZ",
+     "out": "1",
+     "shown": false
+    },
+    {
+     "in": "Александра\nа\nб\nв\nг\nд\nе\nж\nз\nЛевон",
+     "out": "8",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "name = input()\nwhile name != 'Александра':\n    name = input()\ncount = 0\nname = input()\nwhile name != 'Левон':\n    count += 1\n    name = input()\nprint(count)\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/265121/step/23",
+   "id": "t8"
+  },
+  {
+   "type": "task",
+   "title": "Ведьмаку заплатите чеканной монетой 💰",
+   "html": "<h3>Ведьмаку заплатите чеканной монетой 💰</h3>\n\n<p>Всем известно, что ведьмак способен одолеть любых чудовищ, однако его услуги обойдутся недешево. К тому же ведьмак не принимает купюры, он принимает только чеканные монеты. В мире ведьмака существуют монеты с номиналами 1, \\, 5, \\, 10, \\, 25.</p>\n\n<p>Напишите программу, которая определяет, какое минимальное количество чеканных монет нужно заплатить ведьмаку.</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаётся одно натуральное число – цена за услугу ведьмака.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести минимально возможное количество чеканных монет для оплаты.</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre><code>49</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>7</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre><code>1</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>1</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre><code>5</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>1</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre><code>10</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>1</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>5</td>\n\t\t\t<td>\n\t\t\t<pre><code>25</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>1</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>6</td>\n\t\t\t<td>\n\t\t\t<pre><code>2111</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>86</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>7</td>\n\t\t\t<td>\n\t\t\t<pre><code>4</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>4</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>8</td>\n\t\t\t<td>\n\t\t\t<pre><code>100</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>4</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>9</td>\n\t\t\t<td>\n\t\t\t<pre><code>499</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>25</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>10</td>\n\t\t\t<td>\n\t\t\t<pre><code>9</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>5</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "49",
+     "out": "7",
+     "shown": true
+    },
+    {
+     "in": "1",
+     "out": "1",
+     "shown": true
+    },
+    {
+     "in": "5",
+     "out": "1",
+     "shown": true
+    },
+    {
+     "in": "10",
+     "out": "1",
+     "shown": false
+    },
+    {
+     "in": "25",
+     "out": "1",
+     "shown": false
+    },
+    {
+     "in": "2111",
+     "out": "86",
+     "shown": false
+    },
+    {
+     "in": "4",
+     "out": "4",
+     "shown": false
+    },
+    {
+     "in": "100",
+     "out": "4",
+     "shown": false
+    },
+    {
+     "in": "499",
+     "out": "25",
+     "shown": false
+    },
+    {
+     "in": "9",
+     "out": "5",
+     "shown": false
+    },
+    {
+     "in": "26",
+     "out": "2",
+     "shown": false
+    },
+    {
+     "in": "99",
+     "out": "9",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "n = int(input())\ncount = 0\nwhile n >= 25:\n    n -= 25\n    count += 1\nwhile n >= 10:\n    n -= 10\n    count += 1\nwhile n >= 5:\n    n -= 5\n    count += 1\nwhile n >= 1:\n    n -= 1\n    count += 1\nprint(count)\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/265121/step/24",
+   "id": "t9"
+  },
+  {
+   "type": "task",
+   "title": "Временной промежуток ⏱️🌶️",
+   "html": "<h3>Временной промежуток ⏱️🌶️</h3>\n\n<p>На вход программе подаются четыре целых числа \\(h_1\\), \\(m_1\\), \\(h_2\\), \\(m_2\\), которые задают временной промежуток от <code>h₁:m₁</code> до <code>h₂:m₂</code>. Напишите программу, которая выводит все моменты времени между этими промежутками (включая границы) в формате <code>hh:mm</code> с интервалом в \\(1\\) минуту, каждый на отдельной строке.</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаются четыре целых числа \\(h_1\\), \\(m_1\\), \\(h_2\\), \\(m_2\\), каждое на отдельной строке.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести в формате <code>hh:mm</code> все моменты времени между началом и концом заданного промежутка в соответствии с условием задачи.</p>\n\n<p><strong>Примечание.</strong> Гарантируется, что время начала строго меньше времени конца, поэтому перехода через <code>00:00</code> не будет.</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>10\n23\n10\n25</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>10:23\n10:24\n10:25</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>0\n59\n1\n2</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>00:59\n01:00\n01:01\n01:02</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>20\n0\n21\n0</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>20:00\n20:01\n20:02\n20:03\n20:04\n20:05\n20:06\n20:07\n20:08\n20:09\n20:10\n20:11\n20:12\n20:13\n20:14\n20:15\n20:16\n20:17\n20:18\n20:19\n20:20\n20:21\n20:22\n20:23\n20:24\n20:25\n20:26\n20:27\n20:28\n20:29\n20:30\n20:31\n20:32\n20:33\n20:34\n20:35\n20:36\n20:37\n20:38\n20:39\n20:40\n20:41\n20:42\n20:43\n20:44\n20:45\n20:46\n20:47\n20:48\n20:49\n20:50\n20:51\n20:52\n20:53\n20:54\n20:55\n20:56\n20:57\n20:58\n20:59\n21:00</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>11\n58\n12\n2</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>11:58\n11:59\n12:00\n12:01\n12:02</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>5</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>20\n25\n20\n26</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>20:25\n20:26</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>6</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>14\n54\n14\n59</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>14:54\n14:55\n14:56\n14:57\n14:58\n14:59</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "10\n23\n10\n25",
+     "out": "10:23\n10:24\n10:25",
+     "shown": true
+    },
+    {
+     "in": "0\n59\n1\n2",
+     "out": "00:59\n01:00\n01:01\n01:02",
+     "shown": true
+    },
+    {
+     "in": "20\n0\n21\n0",
+     "out": "20:00\n20:01\n20:02\n20:03\n20:04\n20:05\n20:06\n20:07\n20:08\n20:09\n20:10\n20:11\n20:12\n20:13\n20:14\n20:15\n20:16\n20:17\n20:18\n20:19\n20:20\n20:21\n20:22\n20:23\n20:24\n20:25\n20:26\n20:27\n20:28\n20:29\n20:30\n20:31\n20:32\n20:33\n20:34\n20:35\n20:36\n20:37\n20:38\n20:39\n20:40\n20:41\n20:42\n20:43\n20:44\n20:45\n20:46\n20:47\n20:48\n20:49\n20:50\n20:51\n20:52\n20:53\n20:54\n20:55\n20:56\n20:57\n20:58\n20:59\n21:00",
+     "shown": false
+    },
+    {
+     "in": "11\n58\n12\n2",
+     "out": "11:58\n11:59\n12:00\n12:01\n12:02",
+     "shown": false
+    },
+    {
+     "in": "20\n25\n20\n26",
+     "out": "20:25\n20:26",
+     "shown": false
+    },
+    {
+     "in": "14\n54\n14\n59",
+     "out": "14:54\n14:55\n14:56\n14:57\n14:58\n14:59",
+     "shown": false
+    },
+    {
+     "in": "0\n0\n0\n1",
+     "out": "00:00\n00:01",
+     "shown": false
+    },
+    {
+     "in": "23\n58\n23\n59",
+     "out": "23:58\n23:59",
+     "shown": false
+    },
+    {
+     "in": "9\n59\n10\n1",
+     "out": "09:59\n10:00\n10:01",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "h1 = int(input())\nm1 = int(input())\nh2 = int(input())\nm2 = int(input())\nstart = h1 * 60 + m1\nend = h2 * 60 + m2\nwhile start <= end:\n    h = start // 60\n    m = start % 60\n    print(str(h).zfill(2) + ':' + str(m).zfill(2))\n    start += 1\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/265121/step/25",
+   "id": "t10"
+  },
+  {
+   "type": "html",
+   "title": "Глоссарий",
+   "html": "<p><strong>✅ </strong>Существуют две основные разновидности цикла:</p>\n\n<ul>\n\t<li>циклы, повторяющиеся определенное количество раз (<code>for</code>, счетные циклы, <strong>counting loops</strong>);</li>\n\t<li>циклы, повторяющиеся до наступления определенного события (<code>while</code>, условные циклы, <strong>conditional loops</strong>)</li>\n</ul>\n\n<p><strong>✅ </strong>Структура <strong>цикла <code>while</code></strong> в Python выглядит так:</p>\n\n<pre><code>while условие:\n    блок кода</code></pre>\n\n<p><strong>✅ </strong>Блок команд, который выполняется в цикле <code>while</code>, называется <strong>телом цикла.</strong></p>\n\n<p><strong>✅ Бесконечным </strong>называется<strong> </strong>цикл, который не имеет возможности завершиться.</p>\n\n<p><strong>✅ Итерация цикла </strong>– однократное выполнение тела цикла.</p>\n\n<p><strong>✅ </strong>Условие в цикле <code>while</code>, как и в условном операторе <code>if</code>, может содержать логические операторы <code>or</code>, <code>and</code>, <code>not</code>.</p>\n\n<h3>❤️ Happy Pythoning! 🐍</h3>",
+   "id": "r2"
+  }
+ ]
+}

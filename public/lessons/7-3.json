@@ -1,0 +1,403 @@
+{
+ "id": "7-3",
+ "num": "7.3",
+ "title": "Частые сценарии. Часть 1",
+ "section": "Циклы for и while",
+ "goal": "Урок 7.3 курса «Поколение Python». Задачи проверяются прямо здесь: эталоны и тесты написаны для этого сайта.",
+ "source": "https://stepik.org/lesson/1987893/step/1",
+ "steps": [
+  {
+   "type": "html",
+   "title": "Тема урока: частые сценарии",
+   "html": "<ol>\n\t<li>Подсчёт количества</li>\n\t<li>Вычисление суммы и произведения</li>\n\t<li>Определение максимума и минимума</li>\n\t<li>Обмен значений переменных</li>\n\t<li>Расширенные операторы присваивания (<code>+=</code>, <code>-=</code>, <code>//=</code> и т.д.)</li>\n\t<li>Сигнальные метки</li>\n</ol>\n\n<p><strong>Аннотация.</strong> Рассмотрим частые сценарии при написании циклов.</p>\n\n<h3>Подсчёт количества</h3>\n\n<p>Нередко нужно, чтобы наши программы подсчитывали, сколько раз что-либо произошло. К примеру, видеоигра может подсчитывать количество поворотов персонажа, или математическая программа может считать, как много чисел обладают некоторым свойством. Ключ к подсчёту – использование <strong>переменной счётчика</strong>.</p>\n\n<p>Напишем программу, которая считывает <code>10</code> чисел и определяет, сколько из них больше <code>10</code>.</p>\n\n<pre><code>counter = 0                                             # создаём переменную счётчика\nfor _ in range(10):\n    num = int(input())\n    if num &gt; 10:                                        # при выполнении условия \n        counter = counter + 1                           # увеличиваем значение cчётчика\n\nprint('Было введено', counter, 'чисел, больших 10.')</code></pre>\n\n<p>Каждый раз, когда мы считываем число, большее <code>10</code>, мы добавляем <code>1</code> к нашему текущему значению переменной <code>counter</code>. В программе это реализовано в строке <code>counter = counter + 1</code>. Обратите внимание на начальное значение переменной счетчика <code>counter = 0</code>. Без начального значения мы получили бы ошибку, поскольку, дойдя до строки <code>counter = counter + 1</code>, Python ничего не знал бы о переменной <code>counter</code>. Строка кода <code>counter = counter + 1</code> означает: возьми старое значение переменной <code>counter</code>, прибавь к нему <code>1</code> и переприсвой переменной это значение. Если не придать переменной начальное значение, то непонятно, к чему прибавлять <code>1</code> в самый первый раз.</p>\n\n<p><strong>Подсчёт количества</strong> – это очень частый сценарий. Он состоит из двух шагов:</p>\n\n<ol>\n\t<li>Создание <strong>переменной счётчика</strong>, и придание ей первоначального значения: <code>counter = 0</code>;</li>\n\t<li>Увеличение переменной счётчика на <code>1</code>: <code>counter = counter + 1</code>.</li>\n</ol>\n\n<p>Часто при написании программ требуется использовать несколько счётчиков. Модифицируем предыдущую программу: посчитаем ещё и количество нулей среди введённых чисел.</p>\n\n<pre><code>counter1 = 0\ncounter2 = 0\nfor _ in range(10):\n    num = int(input())\n    if num &gt; 10:\n        counter1 = counter1 + 1\n    if num == 0:\n        counter2 = counter2 + 1\n\nprint('Было введено', counter1, 'чисел, больших 10.')\nprint('Было введено', counter2, 'нулей.' )</code></pre>\n\n<p>Рассмотрим ещё один пример: подсчитать количество чисел из диапазона от <code>1</code> до <code>100</code> (включительно), квадрат которых оканчивается на <code>4</code>.</p>\n\n<pre><code>counter = 0\nfor i in range(1, 101):\n    if i**2 % 10 == 4:\n        counter = counter + 1\n\nprint(counter)</code></pre>\n\n<p>Мы используем функцию <code>range()</code> с двумя параметрами для генерации последовательности чисел от <code>1</code> до <code>100</code>. Каждый раз, когда переменная <code>i</code> последовательно принимает значения от <code>1</code> до <code>100</code>, мы проверяем условие: <code>i**2 % 10 == 4</code> (оканчивается ли квадрат числа <code>i</code> на <code>4</code>).</p>\n\n<p><img src=\"https://ucarecdn.stepik.net/d651ad87-8122-4da4-a657-3d2db3fb4e28/\" alt=\"\" loading=\"lazy\">   Для переменной счётчика удобно использовать имя <code>counter</code>.</p>\n\n<h3>Вычисление суммы и произведения</h3>\n\n<p>Наравне с подсчетом количества по частоте стоит задача вычисления суммы. К примеру, видеоигра должна считать сумму очков. В таком случае начальное значение переменной будет равно <code>0</code>, а далее оно будет увеличиваться на некоторое количество заработанных очков, скажем на <code>10</code>. Мы пишем следующий код:</p>\n\n<pre><code>score = 0\n...\nscore = score + 10</code></pre>\n\n<p>Напишем программу, которая считывает <code>10</code> чисел и определяет сумму тех из них, которые больше <code>10</code>.</p>\n\n<pre><code>total = 0\nfor _ in range(10):\n    num = int(input())\n    if num &gt; 10:\n        total = total + num\n\nprint('Сумма чисел больших 10 равна',  total)</code></pre>\n\n<p>Каждый раз, когда программа считывает число, большее <code>10</code>, она добавляет его к текущему значению переменной <code>total</code>. Это реализовано в строке <code>total = total + num</code>. Обратите внимание на начальное значение переменной-сумматора <code>total = 0</code>. Без начального значения мы получили бы ошибку, поскольку, дойдя до строки <code>total = total + num</code>, Python ничего не знал бы о переменной <code>total</code>. Строка кода <code>total = total + num</code> означает: возьми старое значение переменной <code>total</code>, прибавь к нему <code>num</code> и переприсвой переменной это значение. Если не придать переменной начальное значение, то не к чему прибавлять <code>num</code> в самый первый раз.</p>\n\n<p><strong>Подсчет суммы</strong> состоит из двух шагов:</p>\n\n<ol>\n\t<li>Создание переменной <strong>сумматора </strong>и придание ей первоначального значения: <code>total = 0</code>;</li>\n\t<li>Увеличение переменной сумматора на нужное число: <code>total = total + num</code>.</li>\n</ol>\n\n<p>Напишем программу, которая считает сумму натуральных чисел от <code>1</code> до <code>100</code>:</p>\n\n<pre><code>total = 0\nfor i in range(1, 101):\n    total = total + i\n\nprint('Сумма равна', total)</code></pre>\n\n<p>Рассмотрим еще один пример: напишем программу, которая запрашивает <code>10</code> целых чисел и находит их среднее значение:</p>\n\n<pre><code>total = 0\nfor _ in range(10):\n    num = int(input())\n    total = total + num\n\naverage = total / 10\nprint('Среднее значение равно', average)</code></pre>\n\n<p>Аналогичным образом вычисляется произведение. При вычислении произведения начальное значение переменной <strong>мультипликатора</strong> мы устанавливаем равным <code>1</code>, в отличие от сумматора, где оно равно <code>0</code>.</p>\n\n<p> <img src=\"https://ucarecdn.stepik.net/d651ad87-8122-4da4-a657-3d2db3fb4e28/\" alt=\"\" loading=\"lazy\">   Для переменной сумматора и мультипликатора удобно использовать имя <code>total</code>.</p>\n\n<h3>Максимум и минимум</h3>\n\n<p>Поиск наибольшего или наименьшего значения в некоторой последовательности чисел – также частая задача в программировании. Напишем программу, которая считывает <code>10</code><strong> положительных чисел</strong> и находит среди них наибольшее число.</p>\n\n<pre><code>largest = 0\nfor _ in range(10):\n    num = int(input())    \n    if num &gt; largest:\n        largest = num\n\nprint('Наибольшее число равно', largest) </code></pre>\n\n<p>Мы устанавливаем начальное значение переменной <code>largest</code> в <code>0</code>. Далее программа считывает <code>10</code> чисел, и если какое-то из них оказывается больше текущего значения <code>largest</code>, переприсваивает его. В качестве начального значения взято число <code>0</code>, поскольку мы знаем, что все числа положительны (а <code>0</code> является максимальным неположительным числом). Таким образом, уже первое сравнение приведет к переприсваиванию.</p>\n\n<p>Распространен подход, когда в качестве начального значения переменной сразу принимается первый элемент последовательности. Напишем программу, которая считывает <code>10</code> чисел (необязательно положительных) и находит среди них наибольшее:</p>\n\n<pre><code>largest = int(input())  # принимаем первое число за максимальное\nfor _ in range(9):\n    num = int(input())\n    if num &gt; largest:\n        largest = num\n\nprint('Наибольшее число равно', largest) </code></pre>\n\n<p>Для нахождения наименьшего значения последовательности следует поменять знак неравенства (<code>&gt;</code>) на противоположный (<code>&lt;</code>). В таком случае название переменной <code>largest</code> стоит заменить на <code>smallest</code>.</p>\n\n<p> <img src=\"https://ucarecdn.stepik.net/d651ad87-8122-4da4-a657-3d2db3fb4e28/\" alt=\"\" loading=\"lazy\">   Для переменных, хранящих наибольшее и наименьшее значения, подходят имена <code>largest</code> и <code>smallest </code>соответственно.</p>\n\n<h3>Примечания</h3>\n\n<p><strong>Примечание 1.</strong> Поскольку в Python есть встроенные функции <code>max()</code> и <code>min()</code>, то давать такие названия для максимального и минимального значения не очень хорошо. Куда лучше использовать названия <code>largest</code> и <code>smallest</code> или <code>maximum</code> и <code>minimum</code>.</p>\n\n<p><strong>Примечание 2.</strong> Сумму чисел от <code>1</code> до <code>100</code> можно вычислить и без цикла, используя формулу арифметической прогрессии:\\[1 + 2 + 3 + ... + 100 = \\frac{1+100}{2}\\cdot 100 = 101 \\cdot 50 = 5050\\]Действительно, числа от <code>1</code> до <code>100</code> можно разбить на <code>50</code> пар, сумма в которых равна <code>101</code>:\\[1+ 100 = 101, \\, 2 + 99 = 101, \\, 3 + 98 = 101, \\, \\ldots, \\, 50 + 51 = 101\\]В начальной школе, где учился математик <a href=\"https://ru.wikipedia.org/wiki/%D0%93%D0%B0%D1%83%D1%81%D1%81,_%D0%9A%D0%B0%D1%80%D0%BB_%D0%A4%D1%80%D0%B8%D0%B4%D1%80%D0%B8%D1%85\" target=\"_blank\" rel=\"noopener noreferrer\">Карл Фридрих Гаусс</a> (6 лет), учитель, чтобы занять класс на продолжительное время самостоятельной работой, дал задание ученикам <em>–</em> вычислить сумму всех натуральных чисел от <code>1</code>до <code>100</code>. Маленький Гаусс ответил на вопрос почти мгновенно, применив указанный способ подсчета, чем невероятно удивил всех и, прежде всего, учителя.</p>\n\n<p><img src=\"https://ucarecdn.stepik.net/d1420877-7ce0-43e0-bb72-7169e20de326/\" alt=\"\" loading=\"lazy\"></p>\n\n<h3>❤️ Happy Pythoning! 🐍</h3>",
+   "id": "r1"
+  },
+  {
+   "type": "fill-blanks",
+   "title": "Вопрос",
+   "html": "",
+   "link": "https://stepik.org/lesson/1987893/step/2",
+   "parts": [
+    {
+     "t": "text",
+     "html": "Начальное значение переменной для подсчёта количества"
+    },
+    {
+     "t": "input",
+     "options": [
+      "0",
+      "1"
+     ]
+    },
+    {
+     "t": "text",
+     "html": "<br>Начальное значение переменной для подсчёта суммы"
+    },
+    {
+     "t": "input",
+     "options": [
+      "0",
+      "1"
+     ]
+    },
+    {
+     "t": "text",
+     "html": "<br>Начальное значение переменной для подсчёта произведения"
+    },
+    {
+     "t": "input",
+     "options": [
+      "0",
+      "1"
+     ]
+    },
+    {
+     "t": "text",
+     "html": "<br>Подходящее имя переменной для подсчёта количества"
+    },
+    {
+     "t": "input",
+     "options": [
+      "counter",
+      "maximum",
+      "minimum",
+      "num",
+      "largest"
+     ]
+    },
+    {
+     "t": "text",
+     "html": "<br>Подходящее имя переменной для наибольшего значения в последовательности чисел"
+    },
+    {
+     "t": "input",
+     "options": [
+      "counter",
+      "minimum",
+      "total",
+      "num",
+      "largest"
+     ]
+    }
+   ],
+   "blanks": [
+    [
+     "0"
+    ],
+    [
+     "0"
+    ],
+    [
+     "1"
+    ],
+    [
+     "counter"
+    ],
+    [
+     "largest"
+    ]
+   ],
+   "id": "q1"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>maximum = int(input())\nfor _ in range(4):\n    num = int(input())\n    if num &gt; maximum:\n        maximum = num\n\nprint(maximum * 2)</code></pre>\n\n<p>если на вход программе будут поданы следующие числа:</p>\n\n<pre><code>7\n10\n4\n-2\n6</code></pre>",
+   "link": "https://stepik.org/lesson/1987893/step/3",
+   "options": [
+    "<code>10</code>",
+    "<code>20</code>",
+    "<code>7</code>",
+    "<code>14</code>",
+    "<code>-4</code>",
+    "<code>-2</code>",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    1
+   ],
+   "multiple": false,
+   "id": "q2"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>minimum = 100\nfor _ in range(5):\n    num = int(input())\n    if num &lt; minimum:\n        minimum = num\n\nprint(minimum)</code></pre>\n\n<p>если на вход программе будут поданы следующие числа:</p>\n\n<pre><code>1\n-4\n8\n6\n-5</code></pre>",
+   "link": "https://stepik.org/lesson/1987893/step/4",
+   "options": [
+    "<code>100</code>",
+    "<code>1</code>",
+    "<code>-4</code>",
+    "<code>8</code>",
+    "<code>6</code>",
+    "<code>-5</code>",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    5
+   ],
+   "multiple": false,
+   "id": "q3"
+  },
+  {
+   "type": "input",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>counter = 0\nfor i in range(1, 11):\n    if i % 2 == 1:\n        counter = counter + 1\n\nprint(counter)</code></pre>",
+   "answer": "5",
+   "numeric": true,
+   "id": "q4"
+  },
+  {
+   "type": "input",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>counter = 0\nfor i in range(20, 26):\n    if i &gt;= 10:\n        counter = counter + 1\n\nprint(counter)</code></pre>",
+   "answer": "6",
+   "numeric": true,
+   "id": "q5"
+  },
+  {
+   "type": "input",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>prod = 1\nfor i in range(-7, -3, 1):\n    if i &lt; -5:\n        prod = prod * i\n\nprint(prod)</code></pre>",
+   "answer": "42",
+   "numeric": true,
+   "id": "q6"
+  },
+  {
+   "type": "matching",
+   "title": "Соотнесите название переменной со значением, которое в ней…",
+   "html": "<p>Соотнесите название переменной со значением, которое в ней будет содержаться после выполнения приведённого ниже кода:</p>\n\n<pre><code>total = 0\ncounter = 0\neven = 0\ngreater_than_6 = 0\n\nfor i in range(10, 4, -1):\n    total = total + i\n    counter = counter + 1\n    last = i\n\n    if i % 2 == 0:\n        even = even + 1\n    if i &gt; 6:\n        greater_than_6 = greater_than_6 + 1\n</code></pre>",
+   "link": "https://stepik.org/lesson/1987893/step/8",
+   "first": [
+    "<code>total</code>",
+    "<code>counter</code>",
+    "<code>even</code>",
+    "<code>last</code>",
+    "<code>greater_than_6</code>"
+   ],
+   "second": [
+    "<code>45</code>",
+    "<code>3</code>",
+    "<code>6</code>",
+    "<code>5</code>",
+    "<code>4</code>"
+   ],
+   "second_text": [
+    "45",
+    "3",
+    "6",
+    "5",
+    "4"
+   ],
+   "match": [
+    0,
+    2,
+    1,
+    3,
+    4
+   ],
+   "id": "q7"
+  },
+  {
+   "type": "input",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>total_len = 0\nfor _ in range(3):\n    word = input()\n    total_len = total_len + len(word)\n\nprint(total_len)</code></pre>\n\n<p>если на вход программе будут поданы следующие строки:</p>\n\n<pre><code>Сириус\nКассиопея\nКаллисто</code></pre>",
+   "answer": "23",
+   "numeric": true,
+   "id": "q8"
+  },
+  {
+   "type": "input",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>counter = 0\nfor _ in range(5):\n    word = input()\n    if 'р' in word:\n        counter = counter + 1\n\nprint(counter)</code></pre>\n\n<p>если на вход программе будут поданы следующие строки:</p>\n\n<pre><code>Антарес\nСолнце\nАльтаир\nРегул\nСпика</code></pre>",
+   "answer": "2",
+   "numeric": true,
+   "id": "q9"
+  },
+  {
+   "type": "html",
+   "title": "Обмен значений переменных",
+   "html": "<p>Очень часто нам требуется обменять значения двух переменных <code>x</code> и <code>y</code>. Начинающие программисты иногда пишут такой код:</p>\n\n<pre><code>x = y\ny = x</code></pre>\n\n<p>Однако он не работает. Предположим, что <code>x = 3</code> и <code>y = 5</code>. Первая строка присвоит переменной <code>x</code> значение <code>5</code>, что правильно, однако вторая строка установит значение переменной <code>y</code> в <code>5</code>, поскольку значение <code>x</code> уже равно <code>5</code>. Для решения задачи мы можем использовать <strong>временную переменную</strong>:</p>\n\n<pre><code>temp = x\nx = y\ny = temp</code></pre>\n\n<p>Такой код пишут почти во всех языках программирования. Однако в Python есть и более простой способ. Мы можем написать так:</p>\n\n<pre><code>x, y = y, x</code></pre>\n\n<p>В результате выполнения такого кода Python поменяет значения переменных <code>x</code> и <code>y</code> местами.</p>\n\n<h3>Расширенные операторы присваивания</h3>\n\n<p>Довольно часто программы имеют инструкции присваивания, в которых переменная на левой стороне от оператора <code>=</code> также появляется на правой от него стороне. Например,</p>\n\n<pre><code>counter = counter + 1</code></pre>\n\n<p>На правой стороне оператора присваивания 1 прибавляется к переменной <code>counter</code>. Полученный результат затем присваивается переменной <code>counter</code>, заменяя первоначальное значение. По сути, это строка кода добавляет <code>1</code> к переменной <code>counter</code>. Ещё один пример такой инструкции мы видели при подсчёте суммы:</p>\n\n<pre><code>total = total + num</code></pre>\n\n<p>Эта инструкция присваивает значение выражения <code>total + num</code> переменной <code>total</code>. В результате исполнения этой инструкции число <code>num</code> прибавляется к переменной <code>total</code>.</p>\n\n<table>\n\t<caption>Различные инструкции присваивания (в каждой инструкции <code>x = 6</code>)</caption>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Инструкция</th>\n\t\t\t<th>Что она делает</th>\n\t\t\t<th>Значение x после инструкции</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td><code>x = x + 4</code></td>\n\t\t\t<td>Прибавляет 4 к <code>x</code></td>\n\t\t\t<td>10</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td><code>x = x - 3</code></td>\n\t\t\t<td>Вычитает 3 из <code>x</code></td>\n\t\t\t<td>3</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td><code>x = x * 10</code></td>\n\t\t\t<td>Умножает <code>x</code> на 10</td>\n\t\t\t<td>60</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td><code>x = x / 4</code></td>\n\t\t\t<td>Делит <code>x</code> на 4</td>\n\t\t\t<td>1.5</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td><code>x = x // 4</code></td>\n\t\t\t<td>Делит нацело <code>x</code> на 4</td>\n\t\t\t<td>1</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td><code>x = x % 4</code></td>\n\t\t\t<td>Находит остаток от деления <code>x</code> на 4</td>\n\t\t\t<td>2</td>\n\t\t</tr>\n\t</tbody>\n</table>\n\n<p>Эти типы операций находят широкое применение в программировании. Для удобства Python предлагает <strong>расширенные операторы присваивания</strong>. Расширенные операторы не требуют, чтобы программист дважды набирал имя переменной. Приведенную ниже инструкцию:</p>\n\n<pre><code>total = total + num</code></pre>\n\n<p> можно переписать как</p>\n\n<pre><code>total += num</code></pre>\n\n<p>Точно так же инструкцию</p>\n\n<pre><code>counter = counter + 1</code></pre>\n\n<p>можно переписать как</p>\n\n<pre><code>counter += 1</code></pre>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Оператор</th>\n\t\t\t<th>Пример использования</th>\n\t\t\t<th>Эквивалент</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td><code>+=</code></td>\n\t\t\t<td><code>x += 5</code></td>\n\t\t\t<td><code>x = x + 5</code></td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td><code>-=</code></td>\n\t\t\t<td><code>x -= 2</code></td>\n\t\t\t<td><code>x = x - 2</code></td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td><code>*=</code></td>\n\t\t\t<td><code>x *= 10</code></td>\n\t\t\t<td><code>x = x * 10</code></td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td><code>/=</code></td>\n\t\t\t<td><code>x /= 4</code></td>\n\t\t\t<td><code>x = x / 4</code></td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td><code>//=</code></td>\n\t\t\t<td><code>x //= 4</code></td>\n\t\t\t<td><code>x = x // 4</code></td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td><code>%=</code></td>\n\t\t\t<td><code>x %= 4</code></td>\n\t\t\t<td><code>x = x % 4</code></td>\n\t\t</tr>\n\t</tbody>\n</table>\n\n<h3>Сигнальные метки</h3>\n\n<p>Сигнальная метка (флажок) может использоваться, когда надо, чтобы одна часть программы узнала о происходящем в другой части программы.<br>\nНапишем программу, определяющую, что натуральное число является <a href=\"https://ru.wikipedia.org/wiki/%D0%9F%D1%80%D0%BE%D1%81%D1%82%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE\" target=\"_blank\" rel=\"noopener noreferrer\">простым</a>:</p>\n\n<pre><code>num = int(input())\nflag = True\n\nfor i in range(2, num):\n    if num % i == 0:  #  если исходное число делится на какое-либо отличное от 1 и самого себя\n        flag = False\n\nif num == 1:\n    print('Это единица, она не простая и не составная') \nelif flag == True:\n    print('Число простое')\nelse:\n    print('Число составное')</code></pre>\n\n<p>Напомним, что число является простым, если оно не имеет делителей, кроме <code>1</code> и самого себя. Вышеприведенная программа работает следующим образом: начальное значение переменной флага равно <code>True</code>, что говорит о том, что число является простым. Затем мы перебираем все числа от <code>2</code> до <code>num - 1</code> (включительно). Если одно из этих значений оказывается делителем числа <code>num</code>, тогда число <code>num</code> является составным и мы устанавливаем значение флага <code>False</code>. Как только цикл завершен, мы проверяем, установлен флаг в <code>True</code> или нет. Если это так, мы знаем, что делитель найден не был и число является простым. В противном случае число является составным.</p>\n\n<p>Флаговые переменные могут иметь более осмысленное название. Например, в случае с проверкой числа на простоту, название флаговой переменной могло бы быть <code>is_prime</code>.</p>\n\n<h3>Примечания</h3>\n\n<p><strong>Примечание 1.</strong> По аналогии с обменом значений двух переменных мы можем менять местами значения трёх и более переменных.</p>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>a, b, c, d = 1, 2, 3, 4\na, b, c, d = b, c, d, a\n\nprint(a, b, c, d)</code></pre>\n\n<p>выводит:</p>\n\n<pre><code>2 3 4 1</code></pre>\n\n<p><strong>Примечание 2.</strong> При множественном присваивании Python сначала вычисляет все выражения справа (в порядке слева направо), затем уже присваивает полученные значения переменным слева (тоже слева направо).</p>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>a, b = 3, 4\na, b = a + b, 2 * a\n\nprint(a, b)</code></pre>\n\n<p>выводит:</p>\n\n<pre><code>7 6</code></pre>\n\n<p>В приведённом выше примере сначала будут вычислены значения выражений <code>a + b</code> и <code>2 * a</code> – <code>7</code> и <code>6</code> соответственно. Далее переменной <code>a</code> будет присвоено значение <code>7</code>, а переменной <code>b</code> будет присвоено значение <code>6</code>.</p>\n\n<p><strong>Примечание 3.</strong> Очень часто сигнальные метки называют <code>flag</code>.</p>",
+   "id": "r2"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>a = 17\nb = 22\n\na, b = b, a\n\nprint(a, b)</code></pre>",
+   "link": "https://stepik.org/lesson/1987893/step/12",
+   "options": [
+    "<code>17 22</code>",
+    "<code>22 17</code>",
+    "<code>17 17</code>",
+    "<code>22 22</code>",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    1
+   ],
+   "multiple": false,
+   "id": "q10"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>a = 100\nb = 15\n\na, b = a + b, a - b\n\nprint(a, b)</code></pre>",
+   "link": "https://stepik.org/lesson/1987893/step/13",
+   "options": [
+    "<code>115 100</code>",
+    "<code>115 85</code>",
+    "<code>85 115</code>",
+    "<code>185 85</code>",
+    "<code>85 185</code>",
+    "<code>100 115</code>",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    1
+   ],
+   "multiple": false,
+   "id": "q11"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>a = 15\nb = 26\nc = 17\n\na, b, c = c, a, b\n\nprint(a, b, c)</code></pre>",
+   "link": "https://stepik.org/lesson/1987893/step/14",
+   "options": [
+    "<code>17 15 26</code>",
+    "<code>17 17 17</code>",
+    "<code>15 17 26</code>",
+    "<code>26 15 26</code>",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    0
+   ],
+   "multiple": false,
+   "id": "q12"
+  },
+  {
+   "type": "input",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>total = 0\nfor i in range(1, 10):\n    if i % 2 == 1:\n        total += i\n\nprint(total)</code></pre>",
+   "answer": "25",
+   "numeric": true,
+   "id": "q13"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>total1 = 0\ntotal2 = 0\n\nfor _ in range(5):\n    num = int(input())\n\n    if 2 &lt;= num &lt; 5:\n        total1 += num\n\n    if abs(num) &lt;= 3:\n        total2 += num\n\nprint(total1, total2)\n</code></pre>\n\n<p>если на вход программе будут поданы следующие числа:</p>\n\n<pre><code>4\n5\n-7\n2\n-3</code></pre>",
+   "link": "https://stepik.org/lesson/1987893/step/16",
+   "options": [
+    "<code>11 -1</code>",
+    "<code>6 -1</code>",
+    "<code>11 2</code>",
+    "<code>6 2</code>",
+    "<code>6 8</code>",
+    "<code>11 -8</code>",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    1
+   ],
+   "multiple": false,
+   "id": "q14"
+  },
+  {
+   "type": "input",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>num1 = 4\nnum2 = 6\nnum1 += num2\nnum1 *= num1\n\nprint(num1)</code></pre>",
+   "answer": "100",
+   "numeric": true,
+   "id": "q15"
+  },
+  {
+   "type": "input",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>total = 0\nfor i in range(1, 6):\n    total += i\n\nprint(total)</code></pre>",
+   "answer": "15",
+   "numeric": true,
+   "id": "q16"
+  },
+  {
+   "type": "input",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>total = 0\nfor i in range(1, 6):\n    total += i\n    print(total, end='')</code></pre>",
+   "answer": "1361015",
+   "numeric": false,
+   "id": "q17"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>flag = False\nfor _ in range(5):\n    word = input()\n    \n    if len(word) &lt; 5:\n        flag = True\n\nprint(flag)</code></pre>\n\n<p>если на вход программе будут поданы следующие строки:</p>\n\n<pre><code>Сатурн\nЮпитер\nМарс\nВенера\nНептун</code></pre>",
+   "link": "https://stepik.org/lesson/1987893/step/20",
+   "options": [
+    "<code>True</code>",
+    "<code>False</code>",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    0
+   ],
+   "multiple": false,
+   "id": "q18"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>flag1 = False\nflag2 = False\n\nfor _ in range(5):\n    word = input()\n    \n    if word == 'Плутон':\n        flag1 = True\n    if 'тер' in word:\n        flag2 = True\n\nprint(flag1)\nprint(flag2)</code></pre>\n\n<p>если на вход программе будут поданы следующие строки:</p>\n\n<pre><code>Меркурий\nЗемля\nСолнце\nУран\nПлутон</code></pre>",
+   "link": "https://stepik.org/lesson/1987893/step/21",
+   "options": [
+    "<code>True<br>True</code>",
+    "<code>True<br>False</code>",
+    "<code>False<br>False</code>",
+    "<code>False<br>True</code>",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    1
+   ],
+   "multiple": false,
+   "id": "q19"
+  },
+  {
+   "type": "matching",
+   "title": "Соотнесите значение переменной planet со значением, которое…",
+   "html": "<p>Соотнесите значение переменной <code>planet</code> со значением, которое будет присвоено переменной <code>flag</code> в результате выполнения приведённого ниже кода.</p>\n\n<pre><code>planet = ...\nflag = 'по умолчанию'\n\nif planet == 'Венера' or planet == 'Земля' or planet == 'Марс':\n    flag = 'планета земной группы'\nelif planet == 'Юпитер' or planet == 'Сатурн' or planet == 'Уран':\n    flag = 'планета-гигант'\nelif planet == 'Плутон' or planet == 'Макемаке' or planet == 'Эрида':\n    flag = 'транснептуновый объект'</code></pre>",
+   "link": "https://stepik.org/lesson/1987893/step/22",
+   "first": [
+    "<code>'Сатурн'</code>",
+    "<code>'Эрида'</code>",
+    "<code>'Венера'</code>",
+    "<code>'Меркурий'</code>"
+   ],
+   "second": [
+    "<code>'планета земной группы'</code>",
+    "<code>'планета-гигант'</code>",
+    "<code>'по умолчанию'</code>",
+    "<code>'транснептуновый объект'</code>"
+   ],
+   "second_text": [
+    "'планета земной группы'",
+    "'планета-гигант'",
+    "'по умолчанию'",
+    "'транснептуновый объект'"
+   ],
+   "match": [
+    1,
+    3,
+    0,
+    2
+   ],
+   "id": "q20"
+  },
+  {
+   "type": "html",
+   "title": "Глоссарий",
+   "html": "<p><strong>✅ Подсчёт количества</strong> состоит из двух шагов:</p>\n\n<ol>\n\t<li>Создание <strong>переменной счётчика</strong>, и придание ей первоначального значения: <code>counter = 0</code>;</li>\n\t<li>Увеличение переменной счётчика на 1: <code>counter = counter + 1</code>.</li>\n</ol>\n\n<p><strong>✅ Вычисление суммы</strong> состоит из двух шагов:</p>\n\n<ol>\n\t<li>Создание переменной <strong>сумматора </strong>и придание ей первоначального значения: <code>total = 0</code>;</li>\n\t<li>Увеличение переменной сумматора на нужное число: <code>total = total + num</code>.</li>\n</ol>\n\n<p><strong>✅ Вычисление произведения</strong> состоит из двух шагов:</p>\n\n<ol>\n\t<li>Создание переменной <strong>мультипликатора </strong>и придание ей первоначального значения: <code>product = 1</code>;</li>\n\t<li>Умножение переменной мультипликатора на нужное число: <code>product = product * num</code>.</li>\n</ol>\n\n<p><strong>✅ Поиск наибольшего или наименьшего значения</strong> в некоторой последовательности чисел выполняется с помощью перебора в цикле всех элементов и обновления текущего максимума или минимума при необходимости.</p>\n\n<p><strong>✅ Обмен значений переменных:</strong></p>\n\n<pre><code>x, y = y, x\na, b, c, d = b, c, d, a</code></pre>\n\n<p><strong>✅ Расширенные операторы присваивания</strong>:</p>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Оператор</th>\n\t\t\t<th>Пример использования</th>\n\t\t\t<th>Эквивалент</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td><code>+=</code></td>\n\t\t\t<td><code>x += 5</code></td>\n\t\t\t<td><code>x = x + 5</code></td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td><code>-=</code></td>\n\t\t\t<td><code>x -= 2</code></td>\n\t\t\t<td><code>x = x - 2</code></td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td><code>*=</code></td>\n\t\t\t<td><code>x *= 10</code></td>\n\t\t\t<td><code>x = x * 10</code></td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td><code>/=</code></td>\n\t\t\t<td><code>x /= 4</code></td>\n\t\t\t<td><code>x = x / 4</code></td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td><code>//=</code></td>\n\t\t\t<td><code>x //= 4</code></td>\n\t\t\t<td><code>x = x // 4</code></td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td><code>%=</code></td>\n\t\t\t<td><code>x %= 4</code></td>\n\t\t\t<td><code>x = x % 4</code></td>\n\t\t</tr>\n\t</tbody>\n</table>\n\n<p><strong>✅ Сигнальная метка (флажок)</strong> — это переменная, используемая для передачи информации между разными частями программы, чтобы одна часть могла узнать о состоянии или событии в другой части и действовать соответственно.</p>\n\n<h3>❤️ Happy Pythoning! 🐍</h3>",
+   "id": "r3"
+  }
+ ]
+}

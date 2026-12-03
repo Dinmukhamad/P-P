@@ -1,0 +1,569 @@
+{
+ "id": "2-2",
+ "num": "2.2",
+ "title": "Команды print() и input(), переменные",
+ "section": "Ввод-вывод данных",
+ "goal": "Урок 2.2 курса «Поколение Python». Задачи проверяются прямо здесь: эталоны и тесты написаны для этого сайта.",
+ "source": "https://stepik.org/lesson/265077/step/1",
+ "steps": [
+  {
+   "type": "html",
+   "title": "Тема урока: ввод-вывод данных, переменные",
+   "html": "<ol>\n\t<li>Вывод данных, команда <code>print()</code></li>\n\t<li>Ввод данных, команда <code>input()</code></li>\n\t<li>Переменные</li>\n\t<li>Частые ошибки</li>\n</ol>\n\n<p><strong>Аннотация.</strong> Ввод и вывод данных в языке Python. Несложные программы, которые умеют что-то выводить на экран (команда <code>print()</code>) и считывать информацию с клавиатуры (команда <code>input()</code>).</p>\n\n<h3>Вывод данных, команда print</h3>\n\n<p>Для вывода данных на экран используется команда <code>print()</code>.</p>\n\n<p>Внутри круглых скобок пишем, что хотим вывести на экран. Если это текст, то обязательно указываем его внутри кавычек. Кавычки могут быть одинарными (<code>'</code>) или двойными (<code>\"</code>). До и после текста мы ставим только одинаковые кавычки.</p>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>print('Мы изучаем язык Python')\n</code></pre>\n\n<p>выводит:</p>\n\n<pre><code>Мы изучаем язык Python</code></pre>\n\n<p>Если вы используете IDE VS Code, то вывод появится в окне <strong>TERMINAL</strong>:</p>\n\n<p><img src=\"https://ucarecdn.stepik.net/1400a237-47ac-4e80-8638-b84baed1bfa4/\" alt=\"\" loading=\"lazy\"></p>\n\n<p><img src=\"https://ucarecdn.stepik.net/a8a0e47e-7739-4331-b350-f67ce348c65b/\" alt=\"\" loading=\"lazy\"><strong>Запомни:</strong> кавычки могут быть или одинарными, или двойными. Следующие две строки делают одно и то же:</p>\n\n<pre><code>print('Python')\nprint(\"Python\")\n</code></pre>\n\n<h4>Аргументы команды print()</h4>\n\n<p>То, что мы пишем в круглых скобках у команды <code>print()</code>, называется <strong>аргументами</strong><strong> </strong>команды.</p>\n\n<p><img src=\"https://ucarecdn.stepik.net/3c474bd0-886e-46ca-990e-0379ca60a1a8/\" alt=\"\" loading=\"lazy\"></p>\n\n<p><strong>Аргументы</strong> – это конкретные значения, которые вы передаете функции при ее вызове.</p>\n\n<p>Команда <code>print()</code> позволяет указывать несколько аргументов, в таком случае <strong>их надо отделять запятыми</strong>.</p>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>print('Я', 'учусь', 'программировать', 'на', 'Python!')</code></pre>\n\n<p>выводит:</p>\n\n<pre><code>Я учусь программировать на Python!</code></pre>\n\n<p>Обратите внимание, в качестве разделителя при выводе данных между аргументами команды используется <strong>символ пробела</strong>. По умолчанию команда <code>print()</code> добавляет <strong>ровно один пробел</strong> между всеми своими аргументами.</p>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>print('1', '2', '4', '8', '16')</code></pre>\n\n<p>выводит:</p>\n\n<pre><code>1 2 4 8 16</code></pre>\n\n<p><img src=\"https://ucarecdn.stepik.net/a1b2e4a9-feb1-4749-8e58-2c64c78d8236/\" alt=\"\" loading=\"lazy\"><strong>Запомни:</strong> при написании кода между аргументами команды <code>print()</code> после запятой мы ставим один символ пробел. Это общепринятое соглашение в языке Python. Этот символ пробела не влияет на вывод данных. Это просто <strong>для читабельности кода</strong>.</p>\n\n<h3>Примечания</h3>\n\n<p><strong>Примечание 1.</strong> Команда <code>print()</code> записывается только маленькими буквами, другое написание недопустимо, так как в Python строчные и заглавные буквы <a href=\"https://ru.wikipedia.org/wiki/%D0%A7%D1%83%D0%B2%D1%81%D1%82%D0%B2%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE%D1%81%D1%82%D1%8C_%D0%BA_%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D1%83_%D1%81%D0%B8%D0%BC%D0%B2%D0%BE%D0%BB%D0%BE%D0%B2\" target=\"_blank\" rel=\"noopener noreferrer\">различны</a>.</p>\n\n<p><strong>Примечание 2.</strong> Каждая последующая команда <code>print()</code> выводит указанный текст<strong> с новой строки</strong>.</p>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>print('Какой хороший день!')\nprint('Работать мне не лень!')</code></pre>\n\n<p>выводит:</p>\n\n<pre><code>Какой хороший день! \nРаботать мне не лень!</code></pre>\n\n<p><strong>Примечание 3.</strong> Команда <code>print()</code> с пустым списком аргументов просто вставляет новую пустую строку.</p>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>print('Какой хороший день!')\nprint()\nprint('Работать мне не лень!')</code></pre>\n\n<p>выводит:</p>\n\n<pre><code>Какой хороший день!\n\nРаботать мне не лень!</code></pre>\n\n<p>Обратите внимание на то, что вторая строка пустая.</p>\n\n<p><strong>Примечание 4.</strong> Почему в Python можно использовать как одинарные, так и двойные кавычки для обрамления текста? Ответ очень прост — часто кавычки являются частью текста. И чтобы Python мог правильно распознать такой текст, пользуемся разными:</p>\n\n<ul>\n\t<li>если в тексте нужны одинарные кавычки, то для обрамления такого текста используем двойные кавычки;</li>\n\t<li>если в тексте нужны двойные кавычки, то обрамляем его одинарными.</li>\n</ul>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>print('В тексте есть \"двойные\" кавычки')\nprint(\"В тексте есть 'одинарные' кавычки\")</code></pre>\n\n<p>выводит:</p>\n\n<pre><code>В тексте есть \"двойные\" кавычки\nВ тексте есть 'одинарные' кавычки</code></pre>\n\n<p><strong>Примечание 5. </strong>Обратите внимание, что в одном <code>print()</code> мы можем комбинировать одинарные и двойные кавычки. Это делает наш код более гибким, позволяя легко включать кавычки и апострофы в наши строки.</p>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>print(\"I'm\", 'the', \"BAD\", 'guy')\n</code></pre>\n\n<p>выводит:</p>\n\n<pre><code>I'm the BAD guy</code></pre>\n\n<p>Python не делает различий между одинарными и двойными кавычками: они работают одинаково для определения строк.</p>\n\n<p><strong>Примечание 6</strong>. Мы не можем использовать одинарные кавычки в строке, если саму строку обрамляем одинарными кавычками. С двойными кавычками ситуация аналогичная.</p>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>print('12 ' 34')\n</code></pre>\n\n<p>приводит к возникновению ошибки:</p>\n\n<pre><code>SyntaxError: unterminated string literal (detected at line 1)</code></pre>\n\n<h3>❤️ Happy Pythoning! 🐍</h3>",
+   "id": "r1"
+  },
+  {
+   "type": "html",
+   "title": "&nbsp;Частые ошибки",
+   "html": "<h3> Частые ошибки</h3>\n\n<p>В этом степе мы обсуждаем ошибки, которые учащиеся нашего курса чаще всего совершают при освоении данной темы.</p>\n\n<p><img src=\"https://ucarecdn.stepik.net/01b620cb-3caa-47ea-aa37-c6b98ee512f5/\" alt=\"\" loading=\"lazy\"></p>\n\n<p>1. Отсутствие кавычек <code>''</code> для строк в команде <code>print()</code>.</p>\n\n<p><strong>❌ Неправильно:</strong></p>\n\n<pre><code>print(Я также люблю математику !)</code></pre>\n\n<p>и</p>\n\n<pre><code>print(Я, также, люблю, математику, !)</code></pre>\n\n<p><strong>✅ Правильно:</strong></p>\n\n<pre><code>print('Я также люблю математику !')\n</code></pre>\n\n<p>и</p>\n\n<pre><code>print('Я', 'также', 'люблю', 'математику', '!')</code></pre>\n\n<p>В Python строки всегда должны быть заключены в кавычки, иначе возникнет ошибка.</p>\n\n<p>2. Знак <code>=</code> после команды <code>print()</code>:</p>\n\n<p><strong>❌ Неправильно:</strong></p>\n\n<pre><code>print = ('Оппенгеймер vs Барби')</code></pre>\n\n<p><strong>✅ Правильно:</strong></p>\n\n<pre><code>print('Оппенгеймер vs Барби')</code></pre>\n\n<h3>❤️ Happy Pythoning! 🐍</h3>",
+   "id": "r2"
+  },
+  {
+   "type": "choice",
+   "title": "Команда print() используется для",
+   "html": "<p>Команда <code>print()</code> используется для</p>",
+   "link": "https://stepik.org/lesson/265077/step/3",
+   "options": [
+    "считывания данных с клавиатуры",
+    "вывода данных на экран"
+   ],
+   "right": [
+    1
+   ],
+   "multiple": false,
+   "id": "q1"
+  },
+  {
+   "type": "choice",
+   "title": "Как называют значения для вывода, указываемые через запятую в команде print() ?",
+   "html": "<p>Как называют значения для вывода, указываемые через запятую в команде <code>print()</code>?</p>",
+   "link": "https://stepik.org/lesson/265077/step/4",
+   "options": [
+    "строками",
+    "параметрами",
+    "символами",
+    "аргументами"
+   ],
+   "right": [
+    3
+   ],
+   "multiple": false,
+   "id": "q2"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>print(\"I'm\", 'Just', 'Ken', \"!\")</code></pre>",
+   "link": "https://stepik.org/lesson/265077/step/5",
+   "options": [
+    "<code>I'mJustKen!</code>",
+    "<code>Im Just Ken !</code>",
+    "<code>ImJustKen!</code>",
+    "<code>I'm Just Ken !</code>",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    3
+   ],
+   "multiple": false,
+   "id": "q3"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>print('Hello, it's me!')</code></pre>",
+   "link": "https://stepik.org/lesson/265077/step/6",
+   "options": [
+    "<code>Hello, it's me!</code>",
+    "<code>'Hello, it's me!'</code>",
+    "<code>Hello, it</code>",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    3
+   ],
+   "multiple": false,
+   "id": "q4"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>print(Перт, -, столица, штата, Западная, Австралия)</code></pre>",
+   "link": "https://stepik.org/lesson/265077/step/7",
+   "options": [
+    "<code>Перт - столица штата Западная Австралия</code>",
+    "<code>Перт-столицаштатаЗападнаяАвстралия</code>",
+    "<code>Перт, -, столица, штата, Западная, Австралия</code>",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    3
+   ],
+   "multiple": false,
+   "id": "q5"
+  },
+  {
+   "type": "task",
+   "title": "Здравствуй, мир! 🌏",
+   "html": "<h3>Здравствуй, мир! 🌏</h3>\n\n<p>Напишите программу, которая выводит на экран следующий текст:</p>\n\n<pre><code>Здравствуй, мир!</code></pre>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе ничего не подаётся.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести текст в соответствии с условием задачи.</p>\n\n<p><strong>Примечание 1.</strong> Проверяющая система будет сравнивать результат вашей программы и правильный ответ <strong>посимвольно</strong>. Это означает, что выводить нужно ровно такую строку, которая указана в условии задачи.</p>\n\n<p><strong>Примечание 2.</strong> Проверяющая система пользуется стандартным выводом (используйте команду <code>print()</code>).</p>",
+   "tests": [
+    {
+     "in": "",
+     "out": "Здравствуй, мир!",
+     "shown": true
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "print('Здравствуй, мир!')\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/265077/step/8",
+   "id": "t1"
+  },
+  {
+   "type": "task",
+   "title": "Счастливая последовательность 1&nbsp;🍀",
+   "html": "<h3>Счастливая последовательность 1 🍀</h3>\n\n<p>В популярном сериале «Остаться в живых» использовалась последовательность чисел «4 8 15 16 23 42», которая принесла героям удачу и помогла сорвать джекпот в лотерее. Напишите программу, которая выводит данную последовательность чисел с одним пробелом между ними.</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе ничего не подаётся.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести текст в соответствии с условием задачи.</p>\n\n<p><strong>Примечание.</strong> В чистом виде текст <code>'4 8 15 16 23 42'</code> нельзя использовать. Вместо этого воспользуйтесь возможностью команды <code>print()</code> выводить несколько аргументов, указанных через запятую.</p>",
+   "tests": [
+    {
+     "in": "",
+     "out": "4 8 15 16 23 42",
+     "shown": true
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "print(4, 8, 15, 16, 23, 42)\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/265077/step/9",
+   "id": "t2"
+  },
+  {
+   "type": "task",
+   "title": "Счастливая последовательность 2&nbsp;🍀",
+   "html": "<h3>Счастливая последовательность 2 🍀</h3>\n\n<p>Измените предыдущую программу так, чтобы каждое число последовательности «4 8 15 16 23 42» печаталось на отдельной строке.</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе ничего не подаётся.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести текст в соответствии с условием задачи.</p>\n\n<p><strong>Примечание.</strong> Каждая последующая команда <code>print()</code> выводит указанный текст, начиная с новой строки.</p>",
+   "tests": [
+    {
+     "in": "",
+     "out": "4\n8\n15\n16\n23\n42",
+     "shown": true
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "print(4)\nprint(8)\nprint(15)\nprint(16)\nprint(23)\nprint(42)\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/265077/step/10",
+   "id": "t3"
+  },
+  {
+   "type": "task",
+   "title": "Звёздный треугольник ⭐",
+   "html": "<h3>Звёздный треугольник ⭐</h3>\n\n<p>Напишите программу, которая выводит следующий треугольник, состоящий из звёздочек (<code>*</code>):</p>\n\n<pre><code>*\n**\n***\n****\n*****\n******\n*******</code></pre>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе ничего не подаётся.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести текст в соответствии с условием задачи.</p>",
+   "tests": [
+    {
+     "in": "",
+     "out": "*\n**\n***\n****\n*****\n******\n*******",
+     "shown": true
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "print('*')\nprint('**')\nprint('***')\nprint('****')\nprint('*****')\nprint('******')\nprint('*******')\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/265077/step/11",
+   "id": "t4"
+  },
+  {
+   "type": "html",
+   "title": "Ввод данных, команда input(), переменные",
+   "html": "<p>Все предыдущие программы выводили на экран текст, известный в момент написания программного кода. Однако программы могут работать с данными, которые станут известны только во время выполнения программы. Другими словами, программы могут <strong>считывать данные</strong>, а затем их использовать.</p>\n\n<p>Для считывания данных в языке Python используется команда <code>input()</code>.</p>\n\n<p>Рассмотрим следующую программу:</p>\n\n<pre><code>print('Как тебя зовут?')     # вывод текста\n\nprint('Привет,', input())    # ввод текста и вывод текста\n</code></pre>\n\n<p>Сначала программа распечатает текст на экран <code>'Как тебя зовут?'</code>. Далее программа будет ждать от пользователя ввода данных. Ввод данных реализуется с помощью команды <code>input()</code>. И в конце произойдет вывод текста вместе с введенными от пользователя данными.</p>\n\n<p>Команда <code>input()</code><strong> </strong>всегда пишется с круглыми скобками. Она работает так: когда программа доходит до места, где есть <code>input()</code>, она ждет, пока пользователь введет текст с клавиатуры (ввод завершается нажатием клавиши <strong>Enter</strong>). Введенная строка подставляется на место <code>input()</code>.</p>\n\n<p>Если вы используете IDE VS Code, то у вас ввод будет требоваться в окне<strong> TERMINAL</strong>. Сюда и нужно вводить текст:</p>\n\n<p><img src=\"https://ucarecdn.stepik.net/8d9b9f09-e98b-40a4-8bb9-6a85e762432e/\" alt=\"\" loading=\"lazy\"></p>\n\n<p>В VS Code после введения текста нужно нажать клавишу <strong>Enter</strong>:</p>\n\n<p><img src=\"https://ucarecdn.stepik.net/ecb8e7f7-3eb6-423c-8311-6cdb9b5cd7b4/\" alt=\"\" loading=\"lazy\"></p>\n\n<p>После нажатия клавиши <strong>Enter</strong> у нас был выведен текст <code>'Привет, Сэм'</code>, и программа завершила свою работу.</p>\n\n<p>Если вы ввели строку <code>Сэм</code>, программа дальше работала так же, словно на месте <code>input()</code> было написано <code>'Сэм'</code>.</p>\n\n<p>Таким образом, команда <code>input()</code> получает от пользователя (нас) какие-то данные и в место вызова подставляет <strong>строковое значение</strong>.</p>\n\n<p>Запоминаем:</p>\n\n<p><img src=\"https://ucarecdn.stepik.net/d21ef398-3cae-414b-ab9c-eed820c7bc21/\" alt=\"\" loading=\"lazy\">Команда <code>print()</code> <strong>выводит данные</strong> на экран.</p>\n\n<p>Команда <code>input()</code> <strong>считывает данные</strong>, введенные с клавиатуры.</p>\n\n<h3>Переменные</h3>\n\n<p>Команда <code>input()</code> обозначает: \"подожди, пока пользователь введет что-нибудь с клавиатуры, и запомни то, что он ввел\". Просто так просить \"запомнить\" довольно бессмысленно: нам ведь потом надо будет как-то сказать компьютеру, чтобы он вспомнил то, что запомнил! Для этого мы используем <strong>переменные</strong><strong> </strong>и пишем следующий код:</p>\n\n<pre><code>variable_name = input()\nprint('Вы ввели текст:', variable_name)</code></pre>\n\n<p>Данный код означает: \"Сохрани то, что ввел пользователь, в памяти, и дальше это место в памяти мы будем называть именем <code>variable_name</code>\". Соответственно, команда <code>print(variable_name)</code> означает: \"Посмотри, что лежит в памяти под именем <code>variable_name</code>, и выведи это на экран\".</p>\n\n<p>Вот такие \"места в памяти\" и называются переменными. Любая переменная имеет <strong>имя и значение</strong>.</p>\n\n<h4>Переменные в команде print()</h4>\n\n<p>Как вы заметили, мы можем использовать переменные в команде <code>print()</code>. Для этого мы просто указываем имя переменной без кавычек внутри круглых скобок как аргумент.</p>\n\n<p>Приведенный ниже код:</p>\n\n<pre><code>city = 'Тула'\nprint(city, '- мой город!')\n</code></pre>\n\n<p>выводит:</p>\n\n<pre><code>Тула - мой город!</code></pre>\n\n<p>Мы можем использовать несколько переменных в команде <code>print()</code>, нам это никто не запрещает. Только стоит помнить, что аргументы в команде <code>print()</code> <strong>нужно отделять запятыми</strong> друг от друга.</p>\n\n<p>Приведенный ниже код:</p>\n\n<pre><code>name = 'Алеша'\ncity = 'Тула'\nprint('Меня зовут', name, '.', city, '- мой город!')\n</code></pre>\n\n<p>выводит:</p>\n\n<pre><code>Меня зовут Алеша . Тула - мой город!</code></pre>\n\n<h4><strong>Имя переменной</strong></h4>\n\n<ol>\n\t<li>В имени переменной рекомендуется использовать только латинские буквы <code>a-z</code>, <code>A-Z</code>, цифры и символ нижнего подчеркивания (<code>_</code>)</li>\n\t<li>Имя переменной не может начинаться с цифры</li>\n\t<li>Имя переменной не может содержать пробелы</li>\n\t<li>Имя переменной по возможности должно отражать ее назначение</li>\n</ol>\n\n<p><img src=\"https://ucarecdn.stepik.net/489ca26a-9718-4958-bce2-1572299080a3/\" alt=\"\" loading=\"lazy\"><strong>Запомни<strong>:</strong></strong> Python – регистрочувствительный язык. Переменные <code>name</code> и <code>Name</code> – две совершенно разные переменные. </p>\n\n<p>Для именования переменных принято использовать стиль <code>lower_case_with_underscores</code><strong> </strong>(слова из маленьких букв с подчеркиваниями). Например, следующие имена для переменных хорошие:</p>\n\n<pre><code>server_response\nis_password_good\nusername\ncyberpunk_77</code></pre>\n\n<h4><strong>Значение переменной</strong></h4>\n\n<p>Значение переменной — это сохранённая в ней информация: текст, число и т.д.</p>\n\n<p>Символ <code>=</code> в языках программирования выступает в роли <strong>оператора присваивания</strong>. Он выполняет задачу связывания значения, расположенного справа от него, с именем переменной, указанной слева. Таким образом, переменная слева \"принимает\" или \"хранит\" значение, представленное выражением справа от знака <code>=</code>:</p>\n\n<p><img src=\"https://ucarecdn.stepik.net/c44abaf1-1fae-4e46-b558-cbc8a2c56f65/\" alt=\"\" loading=\"lazy\"></p>\n\n<p><img src=\"https://ucarecdn.stepik.net/612e0c2e-93f0-4a31-ac1a-15bc3ffdf9a8/\" alt=\"\" loading=\"lazy\"><strong>Запомни:</strong> интерпретатор ждет, что пользователь что-то введет с клавиатуры ровно столько раз, сколько команд <code>input()</code> встречается в программе. Каждый <code>input()</code> завершается нажатием <strong>Enter</strong> на клавиатуре.</p>\n\n<p>Значения переменной, естественно, можно менять (переприсваивать).</p>\n\n<pre><code>print('Как тебя зовут?')\n\nname = input()\nprint('Привет,', name)\n\nname = 'Timur'\nprint('Привет,', name)</code></pre>\n\n<p>Оператор присваивания сообщает переменной то или иное значение независимо от того, была ли эта переменная введена раньше. Вы можете менять значение переменной, записав еще один оператор присваивания. Если у нас имеется переменная, мы можем делать с ней все что угодно — например, присвоить другой переменной или изменить значение.</p>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>name1 = 'Тимур'\nname2 = name1\nname1 = 'Гвидо'\n\nprint(name1)\nprint(name2)</code></pre>\n\n<p>выводит:</p>\n\n<pre><code>Гвидо\nТимур</code></pre>\n\n<p><img src=\"https://ucarecdn.stepik.net/d397c1dd-2566-4d0e-9cc6-78c3422c6bc2/\" alt=\"\" loading=\"lazy\"><strong>Запомни:</strong> название переменной всегда должно быть <strong>слева от знака равенства</strong>.</p>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>'Timur' = name</code></pre>\n\n<p>приводит к возникновению ошибки:</p>\n\n<pre><code>SyntaxError: cannot assign to literal here. Maybe you meant '==' instead of '='?</code></pre>\n\n<h3>Примечания</h3>\n\n<p><strong>Примечание 1. </strong>Очень часто перед считыванием данных мы печатаем некоторый текст, чтобы пользователь, который вводит эти данные, понимал, что именно от него требуется. Например, в программе:</p>\n\n<pre><code>print('Как тебя зовут?')\nname = input()</code></pre>\n\n<p>Мы сначала выведем текст \"Как тебя зовут?\", а уже потом считаем данные.</p>\n\n<p>Поскольку это достаточно распространенный сценарий, то в языке Python можно выводить текст, передавая его в качестве аргумента в команду <code>input()</code>. Предыдущий код можно переписать так:</p>\n\n<pre><code># сначала тут печатается строка 'Как тебя зовут', а потом принимается на вход имя\nname = input('Как тебя зовут?')\n</code></pre>\n\n<p>То есть команда <code>input()</code> при наличии аргументов внутри нее отрабатывает одновременно как вывод текста, а потом ввод текста (именно в этом порядке). Однако в задачах нашего курса нужно использовать команду <code>input()</code> <strong>без аргументов</strong>! Так как это будет лишний вывод, ваша программа не будет проходить тесты.</p>\n\n<p><strong>Примечание 2</strong>. Имейте в виду, что мы можем принимать сразу несколько строк, а потом со всеми ними работать.</p>\n\n<pre><code>first = input()\nsecond = input()\n\nprint('I am', first, 'and', second)</code></pre>\n\n<p>Например, если на вход программе будут поданы строки:</p>\n\n<pre><code>cool\nI know it</code></pre>\n\n<p>то она выведет следующее:</p>\n\n<pre><code>I am cool and I know it</code></pre>\n\n<p><strong>Примечание 3.</strong> Переменные можно вводить в любой момент (не только в самом начале программы):</p>\n\n<pre><code>name_1 = input()                          # принимаем имя первого человека\nprint('Привет,', name_1, '!')             # делаем первый вывод\n\nname_2 = input()                          # принимаем имя второго человека\nprint('Здравствуйте,', name_2, '.')       # делаем второй вывод\n</code></pre>\n\n<p>Например, если на вход программе будут поданы строки:</p>\n\n<pre><code>Билл\nТед</code></pre>\n\n<p>то она выведет следующее:</p>\n\n<pre><code>Привет, Билл !\nЗдравствуйте, Тед .</code></pre>\n\n<p><strong>Примечание 4.</strong> Обратите внимание на то, что при попытке считать больше данных, чем поступает на вход, возникает ошибка <code>EOFError</code> (\"End-of-File Error\") – \"ошибка конца файла\".</p>\n\n<p>Если программе на вход будет подана строка:</p>\n\n<pre><code>Jensen Huang</code></pre>\n\n<p>а вы пытаетесь принять две строки:</p>\n\n<pre><code>name = input()\nsurname = input()</code></pre>\n\n<p>то возникает ошибка:</p>\n\n<pre><code>EOFError: EOF when reading a line</code></pre>\n\n<h3>❤️ Happy Pythoning! 🐍</h3>",
+   "id": "r3"
+  },
+  {
+   "type": "html",
+   "title": "Частые ошибки",
+   "html": "<p>В этом степе мы обсуждаем ошибки, которые учащиеся нашего курса чаще всего совершают при освоении данной темы.</p>\n\n<p><img src=\"https://ucarecdn.stepik.net/01b620cb-3caa-47ea-aa37-c6b98ee512f5/\" alt=\"\" loading=\"lazy\"></p>\n\n<p>1. Использование текста или других аргументов в команде <code>input()</code> при считывании данных:</p>\n\n<p><strong>❌ Неправильно:</strong></p>\n\n<pre><code>name = input('Введите свое имя:')</code></pre>\n\n<p><strong>✅ Правильно:</strong></p>\n\n<pre><code>name = input()</code></pre>\n\n<p>Хотя писать текст внутри команды <code>input()</code> допускается и иногда даже рекомендуется в программировании, так <strong>нельзя</strong> <strong>делать</strong> при решении наших задач, так как это произведёт лишний вывод в консоль, и ваша программа не пройдёт тесты.</p>\n\n<p>2. Использование пробелов в названии переменных:</p>\n\n<p><strong>❌ Неправильно:</strong></p>\n\n<pre><code>my name = input()</code></pre>\n\n<p><strong>✅ Правильно:</strong></p>\n\n<pre><code>my_name = input()</code></pre>\n\n<p>3. Оборачивание переменной в кавычки:</p>\n\n<p><strong>❌ Неправильно:</strong></p>\n\n<pre><code>name = input()\nprint('Меня зовут', 'name')</code></pre>\n\n<p>В данном случае вы выводите не само значения переменной <code>name</code>, а именно текст «name».</p>\n\n<p><strong>✅ Правильно:</strong></p>\n\n<pre><code>name = input()\nprint('Меня зовут', name)</code></pre>\n\n<p>4. Обработка частного случая, решение не в общем виде – отсутствие приёма входных данных через <code>input()</code>:</p>\n\n<p><strong>❌ Неправильно:</strong></p>\n\n<pre><code>print('Моего кота зовут', 'Томас')</code></pre>\n\n<p><strong>✅ Правильно:</strong></p>\n\n<pre><code>cat_name = input()\nprint('Моего кота зовут', cat_name)</code></pre>\n\n<p>Ваша программа должна решать задачу в общем виде. Мы изначально не знаем, какие входные данные поступают на вход, поэтому мы принимаем их через команду <code>input()</code> и записываем это в переменную. Далее эту переменную мы используем в программе для соответствующего вывода.</p>\n\n<p>5. Отсутствие круглых скобок для команды <code>input()</code>:</p>\n\n<p><strong>❌ Неправильно:</strong></p>\n\n<pre><code>name = input\nage = input\n\nprint('Мое имя –', name, 'и мне', age, 'лет!')</code></pre>\n\n<p><strong>✅ Правильно:</strong></p>\n\n<pre><code>name = input()\nage = input()\n\nprint('Мое имя –', name, 'и мне', age, 'лет!')</code></pre>\n\n<p>Если вы не будете писать круглые скобки, то команда <code>input()</code> не будет вызвана, и при выводе переменных <code>name</code> и <code>age</code> вы будете видеть текст <code>&lt;built-in function input&gt;</code>. Этот текст является лишь строковым представлением команды <code>input()</code> в Python.</p>\n\n<p>6. Отсутствие закрывающей скобки для команды <code>input()</code>:</p>\n\n<p><strong>❌ Неправильно:</strong></p>\n\n<pre><code>city = input(\nprint('Я живу в городе', city)</code></pre>\n\n<p><strong>✅ Правильно:</strong></p>\n\n<pre><code>city = input()\nprint('Я живу в городе', city)</code></pre>\n\n<p>Для вызова команды <code>input()</code> нужны две скобки – открывающая и закрывающая. Если скобок не будет хватать, Python воспримет это как ошибку синтаксиса, и ваш код не сработает.</p>\n\n<h3>❤️ Happy Pythoning! 🐍</h3>",
+   "id": "r4"
+  },
+  {
+   "type": "choice",
+   "title": "Команда input() используется для",
+   "html": "<p>Команда <code>input()</code> используется для</p>",
+   "link": "https://stepik.org/lesson/265077/step/14",
+   "options": [
+    "считывания данных с клавиатуры",
+    "вывода данных на экран"
+   ],
+   "right": [
+    0
+   ],
+   "multiple": false,
+   "id": "q6"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>a = input()\nb = input()\nc = input()\n\nprint(a, b, c)\n</code></pre>\n\n<p>если на вход программе будут поданы строки:</p>\n\n<pre><code>Perm\nMoscow\nChelyabinsk</code></pre>",
+   "link": "https://stepik.org/lesson/265077/step/15",
+   "options": [
+    "<code>Perm<br>Moscow<br>Chelyabinsk</code>",
+    "<code>input() input() input()</code>",
+    "<code>a b c</code>",
+    "<code>PermMoscowChelyabinsk</code>",
+    "<code>Perm Moscow Chelyabinsk</code>",
+    "<code>abc</code>",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    4
+   ],
+   "multiple": false,
+   "id": "q7"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>a = \"Don't worry\"\nb = 'Be happy'\n\nprint('a')\nprint('b')</code></pre>",
+   "link": "https://stepik.org/lesson/265077/step/16",
+   "options": [
+    "<code>Don't worry<br>Be happy</code>",
+    "<code>'a'<br>'b'</code>",
+    "<code>Don't worry Be happy</code>",
+    "<code>a<br>b</code>",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    3
+   ],
+   "multiple": false,
+   "id": "q8"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>a = 'Leave me alone'\nb = \"I'm coding\"\n\nprint(a)\nprint(b)</code></pre>",
+   "link": "https://stepik.org/lesson/265077/step/17",
+   "options": [
+    "<code>a<br>b</code>",
+    "<code>'Leave me alone'<br>\"I'm coding\"</code>",
+    "<code>Leave me alone<br>I'm coding</code>",
+    "<code>'a'<br>'b'</code>",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    2
+   ],
+   "multiple": false,
+   "id": "q9"
+  },
+  {
+   "type": "sorting",
+   "title": "Установите порядок действий при выполнении следующего кода",
+   "html": "<p>Установите порядок действий при выполнении следующего кода:</p>\n\n<pre><code>print('Какой язык программирования ты изучаешь?')\n\nlanguage = input()\n\nprint(language, '- отличный выбор!')</code></pre>",
+   "link": "https://stepik.org/lesson/265077/step/18",
+   "items": [
+    "Программа записывает введённый пользователем текст в переменную <code>language</code>",
+    "Пользователь нажимает клавишу <strong>Enter</strong>",
+    "Пользователь подаёт данные на вход программе (вводит текст)",
+    "Программа выводит введённый пользователем текст и далее через пробел текст «– отличный выбор» (без кавычек)",
+    "Программа выводит текст «Какой язык программирования ты изучаешь?» (без кавычек)"
+   ],
+   "order": [
+    4,
+    2,
+    1,
+    0,
+    3
+   ],
+   "id": "q10"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>a = '10'\nb = '20'\nc = '30'\n\nprint(a b c)\n</code></pre>",
+   "link": "https://stepik.org/lesson/265077/step/19",
+   "options": [
+    "<code>a b c</code>",
+    "<code>abc</code>",
+    "<code>102030</code>",
+    "<code>10 20 30</code>",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    4
+   ],
+   "multiple": false,
+   "id": "q11"
+  },
+  {
+   "type": "choice",
+   "title": "Какие&nbsp;из имён допустимы &nbsp;для названия переменных&nbsp;в Python?",
+   "html": "<p>Какие из имён <strong>допустимы</strong> для названия переменных в Python?</p>\n\n<p><strong>Примечание.</strong> Вариантов ответа может быть несколько.</p>",
+   "link": "https://stepik.org/lesson/265077/step/20",
+   "options": [
+    "<code>teacher_2</code>",
+    "<code>teacher 2</code>",
+    "<code>2teacher</code>",
+    "<code>teacher2</code>",
+    "<code>teacher</code>",
+    "<code>2 teacher</code>"
+   ],
+   "right": [
+    0,
+    3,
+    4
+   ],
+   "multiple": true,
+   "id": "q12"
+  },
+  {
+   "type": "task",
+   "title": "Приветствие 👋",
+   "html": "<h3>Приветствие 👋</h3>\n\n<p>На вход программе подаётся строка текста – имя человека. Напишите программу, которая принимает эту строку текста через стандартный поток ввода (команда <code>input()</code>). Далее программа должна выводить на экран приветствие в следующем формате:</p>\n\n<pre><code>Привет, &lt;имя человека&gt;</code></pre>\n\n<p>где &lt;имя человека&gt; – строка текста, которую ваша программа приняла на вход.</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаётся одна строка – имя человека.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести текст в соответствии с условием задачи.</p>\n\n<p><strong>Примечание 1.</strong> Для считывания текста используйте команду <code>input()</code>, для печати текста на экране используйте команду <code>print()</code>.</p>\n\n<p><strong>Примечание 2</strong>. Обратите внимание на то, что ваша программа прогоняется сразу на нескольких тестах. Поэтому решение должно быть универсальным, то есть оно должно выводить текст исходя из входных данных, которые поступают вашей программе на вход.</p>\n\n<details><summary>Подсказка</summary>\n\n<p>Вам надо принимать имя пользователя на вход через команду <code>input()</code> и присвоить это переменной:</p>\n\n<pre><code>name = input()</code></pre>\n\n<p>Далее вы используете значение переменной <code>name</code> в команде <code>print()</code> с соответствующим текстом.</p>\n</details>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre><code>Тимур</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>Привет, Тимур</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre><code>Гвидо</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>Привет, Гвидо</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre><code>Python</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>Привет, Python</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre><code>друг</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>Привет, друг</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>5</td>\n\t\t\t<td>\n\t\t\t<pre><code>МИР</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>Привет, МИР</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>6</td>\n\t\t\t<td>\n\t\t\t<pre><code>нечто из царства тьмы!</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>Привет, нечто из царства тьмы!</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "Тимур",
+     "out": "Привет, Тимур",
+     "shown": true
+    },
+    {
+     "in": "Гвидо",
+     "out": "Привет, Гвидо",
+     "shown": true
+    },
+    {
+     "in": "Python",
+     "out": "Привет, Python",
+     "shown": false
+    },
+    {
+     "in": "друг",
+     "out": "Привет, друг",
+     "shown": false
+    },
+    {
+     "in": "МИР",
+     "out": "Привет, МИР",
+     "shown": false
+    },
+    {
+     "in": "нечто из царства тьмы!",
+     "out": "Привет, нечто из царства тьмы!",
+     "shown": false
+    },
+    {
+     "in": "А",
+     "out": "Привет, А",
+     "shown": false
+    },
+    {
+     "in": "Анна-Мария",
+     "out": "Привет, Анна-Мария",
+     "shown": false
+    },
+    {
+     "in": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "out": "Привет, xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "name = input()\nprint('Привет,', name)\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/265077/step/21",
+   "id": "t5"
+  },
+  {
+   "type": "task",
+   "title": "Любимая команда&nbsp;⚽",
+   "html": "<h3>Любимая команда ⚽</h3>\n\n<p>На вход программе подаётся строка текста – название футбольной команды. Напишите программу, которая принимает через стандартный поток ввода (команда <code>input()</code>) эту строку и печатает предложение в следующем формате:</p>\n\n<pre><code>&lt;название футбольной команды&gt; - чемпион!</code></pre>\n\n<p>где &lt;название футбольной команды&gt; – строка текста, которую ваша программа приняла на вход.</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаётся название футбольной команды.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести текст в соответствии с условием задачи.</p>\n\n<p><strong>Примечание 1.</strong> Для считывания текста используйте команду <code>input()</code>, для печати текста на экране используйте команду <code>print()</code>.</p>\n\n<p><strong>Примечание 2</strong>. Обратите внимание на то, что ваша программа прогоняется сразу на нескольких тестах. Поэтому решение должно быть универсальным, то есть оно должно выводить текст исходя из входных данных, которые поступают вашей программе на вход.</p>\n<details><summary>Тестовые данные 🟢</summary>\n\n        <table>\n            <thead>\n                <tr>\n                    <th>Номер теста</th>\n                    <th>Входные данные</th>\n                    <th>Выходные данные</th>\n                </tr>\n            </thead>\n            <tbody>\t\t<tr>\n                <td>1</td>\n                <td><pre><code>Барселона</code></pre></td>\n                <td><pre><code>Барселона - чемпион!</code></pre></td>\n            </tr>\n\t\t<tr>\n                <td>2</td>\n                <td><pre><code>Ливерпуль</code></pre></td>\n                <td><pre><code>Ливерпуль - чемпион!</code></pre></td>\n            </tr>\n\t\t<tr>\n                <td>3</td>\n                <td><pre><code>Спартак</code></pre></td>\n                <td><pre><code>Спартак - чемпион!</code></pre></td>\n            </tr>\n\t\t<tr>\n                <td>4</td>\n                <td><pre><code>Реал</code></pre></td>\n                <td><pre><code>Реал - чемпион!</code></pre></td>\n            </tr>\n\t\t<tr>\n                <td>5</td>\n                <td><pre><code>Ювентус</code></pre></td>\n                <td><pre><code>Ювентус - чемпион!</code></pre></td>\n            </tr>\n\t</tbody>\n        </table>\n        </details>",
+   "tests": [
+    {
+     "in": "Барселона",
+     "out": "Барселона - чемпион!",
+     "shown": true
+    },
+    {
+     "in": "Ливерпуль",
+     "out": "Ливерпуль - чемпион!",
+     "shown": true
+    },
+    {
+     "in": "Спартак",
+     "out": "Спартак - чемпион!",
+     "shown": false
+    },
+    {
+     "in": "Реал",
+     "out": "Реал - чемпион!",
+     "shown": false
+    },
+    {
+     "in": "Ювентус",
+     "out": "Ювентус - чемпион!",
+     "shown": false
+    },
+    {
+     "in": "Зенит",
+     "out": "Зенит - чемпион!",
+     "shown": false
+    },
+    {
+     "in": "А",
+     "out": "А - чемпион!",
+     "shown": false
+    },
+    {
+     "in": "Манчестер Юнайтед",
+     "out": "Манчестер Юнайтед - чемпион!",
+     "shown": false
+    },
+    {
+     "in": "ЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКА",
+     "out": "ЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКАЦСКА - чемпион!",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "team = input()\nprint(team, '- чемпион!')\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/265077/step/22",
+   "id": "t6"
+  },
+  {
+   "type": "task",
+   "title": "Повторяй&nbsp;за мной 🔁",
+   "html": "<h3>Повторяй за мной 🔁</h3>\n\n<p>Напишите программу, которая принимает через стандартный поток ввода (команда <code>input()</code>) три строки, а затем выводит их в той же последовательности, каждую на отдельной строке.</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаются три строки, каждая на отдельной строке.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести введённые строки в той же последовательности, каждую на отдельной строке.</p>\n\n<p><strong>Примечание 1.</strong> Для считывания текста используйте команду <code>input()</code>, для печати текста на экране используйте команду <code>print()</code>.</p>\n\n<p><strong>Примечание 2</strong>. Обратите внимание на то, что ваша программа прогоняется сразу на нескольких тестах. Поэтому решение должно быть универсальным, то есть оно должно выводить текст исходя из входных данных, которые поступают вашей программе на вход.</p>\n<details><summary>Тестовые данные 🟢</summary>\n\n        <table>\n            <thead>\n                <tr>\n                    <th>Номер теста</th>\n                    <th>Входные данные</th>\n                    <th>Выходные данные</th>\n                </tr>\n            </thead>\n            <tbody>\t\t<tr>\n                <td>1</td>\n                <td><pre><code>I was\nborn\nthis way</code></pre></td>\n                <td><pre><code>I was\nborn\nthis way</code></pre></td>\n            </tr>\n\t\t<tr>\n                <td>2</td>\n                <td><pre><code>I love\nPython\nso much</code></pre></td>\n                <td><pre><code>I love\nPython\nso much</code></pre></td>\n            </tr>\n\t\t<tr>\n                <td>3</td>\n                <td><pre><code>Меня зовут\nТимур\nЯ люблю математику</code></pre></td>\n                <td><pre><code>Меня зовут\nТимур\nЯ люблю математику</code></pre></td>\n            </tr>\n\t</tbody>\n        </table>\n        </details>",
+   "tests": [
+    {
+     "in": "I was\nborn\nthis way",
+     "out": "I was\nborn\nthis way",
+     "shown": true
+    },
+    {
+     "in": "I love\nPython\nso much",
+     "out": "I love\nPython\nso much",
+     "shown": true
+    },
+    {
+     "in": "Меня зовут\nТимур\nЯ люблю математику",
+     "out": "Меня зовут\nТимур\nЯ люблю математику",
+     "shown": false
+    },
+    {
+     "in": "a\nb\nc",
+     "out": "a\nb\nc",
+     "shown": false
+    },
+    {
+     "in": "1\n2\n3",
+     "out": "1\n2\n3",
+     "shown": false
+    },
+    {
+     "in": "один\nдва\nтри",
+     "out": "один\nдва\nтри",
+     "shown": false
+    },
+    {
+     "in": "x\nyy\nzzz",
+     "out": "x\nyy\nzzz",
+     "shown": false
+    },
+    {
+     "in": "Привет мир\n!\nwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+     "out": "Привет мир\n!\nwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+     "shown": false
+    },
+    {
+     "in": "A B\nC D\nE F",
+     "out": "A B\nC D\nE F",
+     "shown": false
+    },
+    {
+     "in": "q\nq\nq",
+     "out": "q\nq\nq",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "s1 = input()\ns2 = input()\ns3 = input()\nprint(s1)\nprint(s2)\nprint(s3)\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/265077/step/23",
+   "id": "t7"
+  },
+  {
+   "type": "task",
+   "title": "Повторяй&nbsp;за мной 2 🔁",
+   "html": "<h3>Повторяй за мной 2 🔁</h3>\n\n<p>Напишите программу, которая принимает через стандартный поток ввода (команда <code>input()</code>) три строки, а затем выводит их в <strong>обратной</strong> последовательности, каждую на отдельной строке.</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаются три строки, каждая на отдельной строке.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести введённые строки в обратной последовательности, каждую на отдельной строке.</p>\n\n<p><strong>Примечание 1.</strong> Для считывания текста используйте команду <code>input()</code>, для печати текста на экране используйте команду <code>print()</code>.</p>\n\n<p><strong>Примечание 2</strong>. Обратите внимание на то, что ваша программа прогоняется сразу на нескольких тестах. Поэтому решение должно быть универсальным, то есть оно должно выводить текст исходя из входных данных, которые поступают вашей программе на вход.</p>\n\n<p><strong>Примечание 3</strong>. Например, если на вход программе будут поданы строки:</p>\n\n<pre><code>МИР!\nТРУД!\nМАЙ!</code></pre>\n\n<p>то она должна вывести следующее:</p>\n\n<pre><code>МАЙ!\nТРУД!\nМИР!</code></pre>\n\n<details><summary>Подсказка</summary>\n\n<p>В этой задаче вам нужно принять 3 строки на вход через команду <code>input()</code>, сохранить их в переменные, а потом вывести через команду <code>print()</code> в обратном порядке.</p>\n</details>\n<details><summary>Тестовые данные 🟢</summary>\n\n        <table>\n            <thead>\n                <tr>\n                    <th>Номер теста</th>\n                    <th>Входные данные</th>\n                    <th>Выходные данные</th>\n                </tr>\n            </thead>\n            <tbody>\t\t<tr>\n                <td>1</td>\n                <td><pre><code>Hello\nit's\nme</code></pre></td>\n                <td><pre><code>me\nit's\nHello</code></pre></td>\n            </tr>\n\t\t<tr>\n                <td>2</td>\n                <td><pre><code>I love\nPython\nso much</code></pre></td>\n                <td><pre><code>so much\nPython\nI love</code></pre></td>\n            </tr>\n\t\t<tr>\n                <td>3</td>\n                <td><pre><code>Меня зовут\nТимур\nЯ люблю математику</code></pre></td>\n                <td><pre><code>Я люблю математику\nТимур\nМеня зовут</code></pre></td>\n            </tr>\n\t</tbody>\n        </table>\n        </details>",
+   "tests": [
+    {
+     "in": "Hello\nit's\nme",
+     "out": "me\nit's\nHello",
+     "shown": true
+    },
+    {
+     "in": "I love\nPython\nso much",
+     "out": "so much\nPython\nI love",
+     "shown": true
+    },
+    {
+     "in": "Меня зовут\nТимур\nЯ люблю математику",
+     "out": "Я люблю математику\nТимур\nМеня зовут",
+     "shown": false
+    },
+    {
+     "in": "МИР!\nТРУД!\nМАЙ!",
+     "out": "МАЙ!\nТРУД!\nМИР!",
+     "shown": false
+    },
+    {
+     "in": "a\nb\nc",
+     "out": "c\nb\na",
+     "shown": false
+    },
+    {
+     "in": "1\n2\n3",
+     "out": "3\n2\n1",
+     "shown": false
+    },
+    {
+     "in": "один\nдва\nтри",
+     "out": "три\nдва\nодин",
+     "shown": false
+    },
+    {
+     "in": "x x\ny y\nz z",
+     "out": "z z\ny y\nx x",
+     "shown": false
+    },
+    {
+     "in": "q\nq\nq",
+     "out": "q\nq\nq",
+     "shown": false
+    },
+    {
+     "in": "A\nBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB\nC",
+     "out": "C\nBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB\nA",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "s1 = input()\ns2 = input()\ns3 = input()\nprint(s3)\nprint(s2)\nprint(s1)\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/265077/step/24",
+   "id": "t8"
+  },
+  {
+   "type": "html",
+   "title": "Глоссарий",
+   "html": "<p><strong>✅ Команда <code>print()</code></strong> используется для вывода данных на экран. В круглых скобках указываются данные, которые нужно вывести (аргументы). Если это текст, его нужно заключить в одинарные или двойные кавычки. Команда <code>print()</code> позволяет указывать несколько аргументов, в таком случае их надо отделять запятыми.</p>\n\n<p><strong>✅ Аргументы</strong> – это конкретные значения, которые передаются функции при ее вызове.</p>\n\n<p><strong>✅ Команда <code>input()</code> </strong>используется для считывания данных. Когда программа доходит до места, где есть <code>input()</code>, она ожидает, что пользователь введёт данные с клавиатуры и нажмёт Enter.</p>\n\n<p><strong>✅ Переменная </strong>– место в памяти, куда сохраняются данные. Любая переменная имеет имя и значение.</p>\n\n<p><strong>✅ Именование</strong> переменных:</p>\n\n<ul>\n\t<li>в имени переменной рекомендуется использовать только латинские буквы <code>a-z</code>, <code>A-Z</code>, цифры и символ нижнего подчеркивания (<code>_</code>)</li>\n\t<li>имя переменной не может начинаться с цифры</li>\n\t<li>имя переменной не может содержать пробелы</li>\n\t<li>имя переменной по возможности должно отражать ее назначение</li>\n</ul>\n\n<p>Для именования переменных принято использовать стиль <code>lower_case_with_underscores</code><strong> </strong>(слова из маленьких букв с подчеркиваниями).</p>\n\n<p><strong>✅ Значение переменной</strong> — это сохранённая в ней информация: текст, число и т.д.</p>\n\n<p><strong>✅ Символ <code>=</code></strong> в языках программирования выступает в роли <strong>оператора присваивания</strong>. Он выполняет задачу связывания значения, расположенного справа от него, с именем переменной, указанной слева.</p>\n\n<h3>❤️ Happy Pythoning! 🐍</h3>",
+   "id": "r5"
+  }
+ ]
+}

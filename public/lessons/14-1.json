@@ -1,0 +1,607 @@
+{
+ "id": "14-1",
+ "num": "14.1",
+ "title": "Задачи на программирование",
+ "section": "Итоговая работа на функции",
+ "goal": "Урок 14.1 курса «Поколение Python». Задачи проверяются прямо здесь: эталоны и тесты написаны для этого сайта.",
+ "source": "https://stepik.org/lesson/334152/step/1",
+ "steps": [
+  {
+   "type": "choice",
+   "title": "Какой программный код написан с ошибкой?",
+   "html": "<p>Какой программный код написан с ошибкой?</p>\n\n<ol>\n\t<li>\n\t<pre><code>def do_something():\n    a = 1\n    print(a)\n\na = 0\ndo_something()\nprint(a)\n</code></pre>\n\t</li>\n\t<li>\n\t<pre><code>def do_something():\n    a = 1\n\ndo_something()\nprint(a)\n</code></pre>\n\t</li>\n\t<li>\n\t<pre><code>a = 1\n\ndef do_something():\n    print(a)\n\ndo_something()\n</code></pre>\n\t</li>\n</ol>",
+   "link": "https://stepik.org/lesson/334152/step/1",
+   "options": [
+    "1",
+    "2",
+    "3"
+   ],
+   "right": [
+    1
+   ],
+   "multiple": true,
+   "id": "q1"
+  },
+  {
+   "type": "choice",
+   "title": "Какие из переменных в приведённом ниже коде являются локальными?",
+   "html": "<p>Какие из переменных в приведённом ниже коде являются локальными?</p>\n\n<pre><code>def factorial(n):\n    res = 1\n    for i in range(2, n + 1):\n        res *= i\n    return res\n\nnumber = int(input())\nf = factorial(number)</code></pre>",
+   "link": "https://stepik.org/lesson/334152/step/2",
+   "options": [
+    "<code>res</code>",
+    "<code>n</code>",
+    "<code>number</code>",
+    "<code>i</code>",
+    "<code>f</code>"
+   ],
+   "right": [
+    0,
+    1,
+    3
+   ],
+   "multiple": true,
+   "id": "q2"
+  },
+  {
+   "type": "fill-blanks",
+   "title": "Вставить в пропуски слова из списка",
+   "html": "<p>Вставить в пропуски слова из списка.</p>\n\n<p><strong>Примечание.</strong> Слова могут использоваться не все и могут повторяться.</p>",
+   "link": "https://stepik.org/lesson/334152/step/3",
+   "parts": [
+    {
+     "t": "text",
+     "html": "Python считает переменную"
+    },
+    {
+     "t": "input",
+     "options": [
+      "локальной",
+      "глобальной",
+      "значение",
+      "переменная",
+      "функции"
+     ]
+    },
+    {
+     "t": "text",
+     "html": "для данной"
+    },
+    {
+     "t": "input",
+     "options": [
+      "локальной",
+      "глобальной",
+      "значение",
+      "переменная",
+      "функции"
+     ]
+    },
+    {
+     "t": "text",
+     "html": ", если в её коде есть хотя бы одна инструкция, модифицирующая"
+    },
+    {
+     "t": "input",
+     "options": [
+      "локальной",
+      "глобальной",
+      "значение",
+      "переменная",
+      "функции"
+     ]
+    },
+    {
+     "t": "text",
+     "html": "переменной. В этом случае эта"
+    },
+    {
+     "t": "input",
+     "options": [
+      "локальной",
+      "глобальной",
+      "значение",
+      "переменная",
+      "функции"
+     ]
+    },
+    {
+     "t": "text",
+     "html": "считается"
+    },
+    {
+     "t": "input",
+     "options": [
+      "локальной",
+      "глобальной",
+      "значение",
+      "переменная",
+      "функции"
+     ]
+    },
+    {
+     "t": "text",
+     "html": "и не может быть использована до инициализации."
+    }
+   ],
+   "blanks": [
+    [
+     "локальной"
+    ],
+    [
+     "функции"
+    ],
+    [
+     "значение"
+    ],
+    [
+     "переменная"
+    ],
+    [
+     "локальной"
+    ]
+   ],
+   "id": "q3"
+  },
+  {
+   "type": "task",
+   "title": "Звёздный треугольник&nbsp;⭐🌶️",
+   "html": "<h3>Звёздный треугольник ⭐🌶️</h3>\n\n<p>Напишите функцию <code>draw_triangle()</code>, которая выводит звёздный равнобедренный треугольник с основанием и высотой, равными 15 и 8 соответственно:</p>\n\n<pre><code>       *\n      ***\n     *****\n    *******\n   *********\n  ***********\n *************\n***************</code></pre>\n\n<p><strong>Примечание 1.</strong> Для вывода треугольника используйте цикл <code>for</code>.</p>\n\n<p><strong>Примечание 2.</strong> Справа от звёздочек пробелов нет.</p>",
+   "tests": [
+    {
+     "in": "",
+     "out": "*\n      ***\n     *****\n    *******\n   *********\n  ***********\n *************\n***************",
+     "shown": true
+    }
+   ],
+   "num": false,
+   "starter": "# объявление функции\ndef draw_triangle():\n    pass\n\n# основная программа\ndraw_triangle()  # вызов функции",
+   "solution": "# объявление функции\ndef draw_triangle():\n    for i in range(1, 9):\n        print(' ' * (8 - i) + '*' * (2 * i - 1))\n\n# основная программа\ndraw_triangle()  # вызов функции\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/334152/step/4",
+   "id": "t1"
+  },
+  {
+   "type": "task",
+   "title": "Калькулятор доставки&nbsp;🛵",
+   "html": "<h3>Калькулятор доставки 🛵</h3>\n\n<p>Интернет-магазин осуществляет экспресс доставку для своих товаров по цене 1000 рублей за первый товар и 120 рублей за каждый последующий товар. Напишите функцию <code>get_shipping_cost(quantity)</code>, которая принимает в качестве аргумента натуральное число <code>quantity</code> – количество товаров в заказе – и возвращает стоимость доставки.</p>\n\n<p><strong>Примечание.</strong> Приведённый ниже код:</p>\n\n<pre><code>print(get_shipping_cost(1))\nprint(get_shipping_cost(3))</code></pre>\n\n<p>должен выводить:</p>\n\n<pre><code>1000\n1240\n</code></pre>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre><code>1</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>1000</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre><code>2</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>1120</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre><code>3</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>1240</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre><code>100</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>12880</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>5</td>\n\t\t\t<td>\n\t\t\t<pre><code>41</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>5800</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "1",
+     "out": "1000",
+     "shown": true
+    },
+    {
+     "in": "2",
+     "out": "1120",
+     "shown": true
+    },
+    {
+     "in": "3",
+     "out": "1240",
+     "shown": false
+    },
+    {
+     "in": "100",
+     "out": "12880",
+     "shown": false
+    },
+    {
+     "in": "41",
+     "out": "5800",
+     "shown": false
+    },
+    {
+     "in": "4",
+     "out": "1360",
+     "shown": false
+    },
+    {
+     "in": "10",
+     "out": "2080",
+     "shown": false
+    },
+    {
+     "in": "1000000",
+     "out": "120000880",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "# объявление функции\ndef get_shipping_cost(quantity):\n    pass\n\n# считываем данные\nn = int(input())\n\n# вызываем функцию\nprint(get_shipping_cost(n))",
+   "solution": "# объявление функции\ndef get_shipping_cost(quantity):\n    return 1000 + 120 * (quantity - 1)\n\n# считываем данные\nn = int(input())\n\n# вызываем функцию\nprint(get_shipping_cost(n))\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/334152/step/5",
+   "id": "t2"
+  },
+  {
+   "type": "task",
+   "title": "Биномиальный коэффициент&nbsp;🌶️",
+   "html": "<h3>Биномиальный коэффициент 🌶️</h3>\n\n<p>Напишите функцию <code>compute_binom(n, k)</code>, которая принимает в качестве аргументов два натуральных числа <code>n</code> и <code>k</code> и возвращает значение <a href=\"https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%BD%D0%BE%D0%BC%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9_%D0%BA%D0%BE%D1%8D%D1%84%D1%84%D0%B8%D1%86%D0%B8%D0%B5%D0%BD%D1%82\" target=\"_blank\" rel=\"noopener noreferrer\">биномиального коэффициента</a>, который вычисляется по формуле:</p>\n\n<p>\\[\\dfrac{n!}{k! (n-k)!}\\]<strong>Примечание 1.</strong> Факториалом натурального числа n, называется произведение всех натуральных чисел от \\( 1 \\) до \\(n\\), то есть:\\[n!=1\\cdot2\\cdot3\\cdot…\\cdot n\\]</p>\n\n<p><strong>Примечание 2.</strong> Реализуйте вспомогательную функцию <code>factorial(n)</code>, вычисляющую факториал числа, или воспользуйтесь уже готовой функцией из модуля <code>math</code>. Обратите внимание, что функция <code>compute_binom(n, k)</code> должна возвращать целое число.</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre><code>1\n1</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>1</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre><code>2\n1</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>2</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre><code>10\n1</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>10</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre><code>10\n2</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>45</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>5</td>\n\t\t\t<td>\n\t\t\t<pre><code>15\n2</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>105</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>6</td>\n\t\t\t<td>\n\t\t\t<pre><code>100\n3</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>161700</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>7</td>\n\t\t\t<td>\n\t\t\t<pre><code>64\n7</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>621216192</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "1\n1",
+     "out": "1",
+     "shown": true
+    },
+    {
+     "in": "2\n1",
+     "out": "2",
+     "shown": true
+    },
+    {
+     "in": "10\n1",
+     "out": "10",
+     "shown": false
+    },
+    {
+     "in": "10\n2",
+     "out": "45",
+     "shown": false
+    },
+    {
+     "in": "15\n2",
+     "out": "105",
+     "shown": false
+    },
+    {
+     "in": "100\n3",
+     "out": "161700",
+     "shown": false
+    },
+    {
+     "in": "64\n7",
+     "out": "621216192",
+     "shown": false
+    },
+    {
+     "in": "5\n5",
+     "out": "1",
+     "shown": false
+    },
+    {
+     "in": "20\n10",
+     "out": "184756",
+     "shown": false
+    },
+    {
+     "in": "1000\n500",
+     "out": "270288240945436569515614693625975275496152008446548287007392875106625428705522193898612483924502370165362606085021546104802209750050679917549894219699518475423665484263751733356162464079737887344364574161119497604571044985756287880514600994219426752366915856603136862602484428109296905863799821216320",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "# объявление функции\ndef compute_binom(n, k):\n    pass\n\n# считываем данные\nn = int(input())\nk = int(input())\n\n# вызываем функцию\nprint(compute_binom(n, k))",
+   "solution": "# объявление функции\ndef factorial(n):\n    result = 1\n    for i in range(1, n + 1):\n        result *= i\n    return result\n\n\ndef compute_binom(n, k):\n    return factorial(n) // (factorial(k) * factorial(n - k))\n\n# считываем данные\nn = int(input())\nk = int(input())\n\n# вызываем функцию\nprint(compute_binom(n, k))\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/334152/step/6",
+   "id": "t3"
+  },
+  {
+   "type": "task",
+   "title": "&nbsp;Число словами&nbsp;🌶️",
+   "html": "<h3> Число словами 🌶️</h3>\n\n<p>Напишите функцию <code>number_to_words(num)</code>, которая принимает в качестве аргумента натуральное число <code>num</code> и возвращает его словесное описание на русском языке.</p>\n\n<p><strong>Примечание 1.</strong> Считайте, что число \\(1 \\le num \\le 99\\).</p>\n\n<p><strong>Примечание 2.</strong> Приведённый ниже код:</p>\n\n<pre><code>print(number_to_words(7))\nprint(number_to_words(85))</code></pre>\n\n<p>должен выводить:</p>\n\n<pre><code>семь\nвосемьдесят пять</code></pre>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre><code>1</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>один</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre><code>2</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>два</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre><code>3</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>три</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre><code>4</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>четыре</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>5</td>\n\t\t\t<td>\n\t\t\t<pre><code>5</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>пять</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>6</td>\n\t\t\t<td>\n\t\t\t<pre><code>6</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>шесть</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>7</td>\n\t\t\t<td>\n\t\t\t<pre><code>7</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>семь</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>8</td>\n\t\t\t<td>\n\t\t\t<pre><code>8</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>восемь</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>9</td>\n\t\t\t<td>\n\t\t\t<pre><code>9</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>девять</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>10</td>\n\t\t\t<td>\n\t\t\t<pre><code>10</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>десять</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>11</td>\n\t\t\t<td>\n\t\t\t<pre><code>11</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>одиннадцать</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>12</td>\n\t\t\t<td>\n\t\t\t<pre><code>12</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>двенадцать</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>13</td>\n\t\t\t<td>\n\t\t\t<pre><code>13</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>тринадцать</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>14</td>\n\t\t\t<td>\n\t\t\t<pre><code>14</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>четырнадцать</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>15</td>\n\t\t\t<td>\n\t\t\t<pre><code>15</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>пятнадцать</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>16</td>\n\t\t\t<td>\n\t\t\t<pre><code>16</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>шестнадцать</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>17</td>\n\t\t\t<td>\n\t\t\t<pre><code>17</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>семнадцать</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>18</td>\n\t\t\t<td>\n\t\t\t<pre><code>18</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>восемнадцать</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>19</td>\n\t\t\t<td>\n\t\t\t<pre><code>19</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>девятнадцать</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>20</td>\n\t\t\t<td>\n\t\t\t<pre><code>20</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>двадцать</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>21</td>\n\t\t\t<td>\n\t\t\t<pre><code>25</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>двадцать пять</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>22</td>\n\t\t\t<td>\n\t\t\t<pre><code>29</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>двадцать девять</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>23</td>\n\t\t\t<td>\n\t\t\t<pre><code>30</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>тридцать</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>24</td>\n\t\t\t<td>\n\t\t\t<pre><code>34</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>тридцать четыре</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>25</td>\n\t\t\t<td>\n\t\t\t<pre><code>40</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>сорок</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>26</td>\n\t\t\t<td>\n\t\t\t<pre><code>47</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>сорок семь</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>27</td>\n\t\t\t<td>\n\t\t\t<pre><code>50</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>пятьдесят</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>28</td>\n\t\t\t<td>\n\t\t\t<pre><code>53</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>пятьдесят три</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>29</td>\n\t\t\t<td>\n\t\t\t<pre><code>58</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>пятьдесят восемь</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>30</td>\n\t\t\t<td>\n\t\t\t<pre><code>60</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>шестьдесят</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>31</td>\n\t\t\t<td>\n\t\t\t<pre><code>61</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>шестьдесят один</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>32</td>\n\t\t\t<td>\n\t\t\t<pre><code>69</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>шестьдесят девять</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>33</td>\n\t\t\t<td>\n\t\t\t<pre><code>70</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>семьдесят</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>34</td>\n\t\t\t<td>\n\t\t\t<pre><code>75</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>семьдесят пять</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>35</td>\n\t\t\t<td>\n\t\t\t<pre><code>78</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>семьдесят восемь</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>36</td>\n\t\t\t<td>\n\t\t\t<pre><code>80</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>восемьдесят</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>37</td>\n\t\t\t<td>\n\t\t\t<pre><code>87</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>восемьдесят семь</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>38</td>\n\t\t\t<td>\n\t\t\t<pre><code>90</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>девяносто</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>39</td>\n\t\t\t<td>\n\t\t\t<pre><code>93</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>девяносто три</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>40</td>\n\t\t\t<td>\n\t\t\t<pre><code>98</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>девяносто восемь</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>41</td>\n\t\t\t<td>\n\t\t\t<pre><code>99</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>девяносто девять</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "1",
+     "out": "один",
+     "shown": true
+    },
+    {
+     "in": "2",
+     "out": "два",
+     "shown": true
+    },
+    {
+     "in": "3",
+     "out": "три",
+     "shown": true
+    },
+    {
+     "in": "4",
+     "out": "четыре",
+     "shown": false
+    },
+    {
+     "in": "5",
+     "out": "пять",
+     "shown": false
+    },
+    {
+     "in": "6",
+     "out": "шесть",
+     "shown": false
+    },
+    {
+     "in": "7",
+     "out": "семь",
+     "shown": false
+    },
+    {
+     "in": "8",
+     "out": "восемь",
+     "shown": false
+    },
+    {
+     "in": "9",
+     "out": "девять",
+     "shown": false
+    },
+    {
+     "in": "10",
+     "out": "десять",
+     "shown": false
+    },
+    {
+     "in": "11",
+     "out": "одиннадцать",
+     "shown": false
+    },
+    {
+     "in": "12",
+     "out": "двенадцать",
+     "shown": false
+    },
+    {
+     "in": "13",
+     "out": "тринадцать",
+     "shown": false
+    },
+    {
+     "in": "14",
+     "out": "четырнадцать",
+     "shown": false
+    },
+    {
+     "in": "15",
+     "out": "пятнадцать",
+     "shown": false
+    },
+    {
+     "in": "16",
+     "out": "шестнадцать",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "# объявление функции\ndef number_to_words(num):\n    pass\n\n# считываем данные\nn = int(input())\n\n# вызываем функцию\nprint(number_to_words(n))",
+   "solution": "# объявление функции\ndef number_to_words(num):\n    units = ['', 'один', 'два', 'три', 'четыре', 'пять', 'шесть', 'семь', 'восемь', 'девять']\n    teens = ['десять', 'одиннадцать', 'двенадцать', 'тринадцать', 'четырнадцать',\n             'пятнадцать', 'шестнадцать', 'семнадцать', 'восемнадцать', 'девятнадцать']\n    tens = ['', '', 'двадцать', 'тридцать', 'сорок', 'пятьдесят',\n            'шестьдесят', 'семьдесят', 'восемьдесят', 'девяносто']\n    if num < 10:\n        return units[num]\n    if num < 20:\n        return teens[num - 10]\n    if num % 10 == 0:\n        return tens[num // 10]\n    return tens[num // 10] + ' ' + units[num % 10]\n\n# считываем данные\nn = int(input())\n\n# вызываем функцию\nprint(number_to_words(n))\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/334152/step/7",
+   "id": "t4"
+  },
+  {
+   "type": "task",
+   "title": "Искомый месяц&nbsp;📅",
+   "html": "<h3>Искомый месяц 📅</h3>\n\n<p>Напишите функцию <code>get_month(language, number)</code>, которая принимает на вход два аргумента <code>language</code> – язык <code>ru</code> или <code>en</code> и <code>number</code> – номер месяца (от \\(1\\) до \\(12\\) включительно) и возвращает название месяца на русском или английском языке.</p>\n\n<p><strong>Примечание.</strong> Приведённый ниже код:</p>\n\n<pre><code>print(get_month('ru', 1))\nprint(get_month('ru', 12))\nprint(get_month('en', 1))\nprint(get_month('en', 10))</code></pre>\n\n<p>должен выводить:</p>\n\n<pre><code>январь\nдекабрь\njanuary\noctober</code></pre>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre><code>ru\n1</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>январь</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre><code>ru\n2</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>февраль</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre><code>ru\n3</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>март</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre><code>ru\n4</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>апрель</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>5</td>\n\t\t\t<td>\n\t\t\t<pre><code>ru\n5</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>май</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>6</td>\n\t\t\t<td>\n\t\t\t<pre><code>ru\n6</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>июнь</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>7</td>\n\t\t\t<td>\n\t\t\t<pre><code>ru\n7</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>июль</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>8</td>\n\t\t\t<td>\n\t\t\t<pre><code>ru\n8</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>август</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>9</td>\n\t\t\t<td>\n\t\t\t<pre><code>ru\n9</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>сентябрь</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>10</td>\n\t\t\t<td>\n\t\t\t<pre><code>ru\n10</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>октябрь</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>11</td>\n\t\t\t<td>\n\t\t\t<pre><code>ru\n11</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>ноябрь</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>12</td>\n\t\t\t<td>\n\t\t\t<pre><code>ru\n12</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>декабрь</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>13</td>\n\t\t\t<td>\n\t\t\t<pre><code>en\n1</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>january</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>14</td>\n\t\t\t<td>\n\t\t\t<pre><code>en\n2</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>february</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>15</td>\n\t\t\t<td>\n\t\t\t<pre><code>en\n3</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>march</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>16</td>\n\t\t\t<td>\n\t\t\t<pre><code>en\n4</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>april</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>17</td>\n\t\t\t<td>\n\t\t\t<pre><code>en\n5</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>may</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>18</td>\n\t\t\t<td>\n\t\t\t<pre><code>en\n6</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>june</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>19</td>\n\t\t\t<td>\n\t\t\t<pre><code>en\n7</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>july</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>20</td>\n\t\t\t<td>\n\t\t\t<pre><code>en\n8</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>august</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>21</td>\n\t\t\t<td>\n\t\t\t<pre><code>en\n9</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>september</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>22</td>\n\t\t\t<td>\n\t\t\t<pre><code>en\n10</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>october</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>23</td>\n\t\t\t<td>\n\t\t\t<pre><code>en\n11</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>november</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>24</td>\n\t\t\t<td>\n\t\t\t<pre><code>en\n12</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>december</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "ru\n1",
+     "out": "январь",
+     "shown": true
+    },
+    {
+     "in": "ru\n2",
+     "out": "февраль",
+     "shown": true
+    },
+    {
+     "in": "ru\n3",
+     "out": "март",
+     "shown": false
+    },
+    {
+     "in": "ru\n4",
+     "out": "апрель",
+     "shown": false
+    },
+    {
+     "in": "ru\n5",
+     "out": "май",
+     "shown": false
+    },
+    {
+     "in": "ru\n6",
+     "out": "июнь",
+     "shown": false
+    },
+    {
+     "in": "ru\n7",
+     "out": "июль",
+     "shown": false
+    },
+    {
+     "in": "ru\n8",
+     "out": "август",
+     "shown": false
+    },
+    {
+     "in": "ru\n9",
+     "out": "сентябрь",
+     "shown": false
+    },
+    {
+     "in": "ru\n10",
+     "out": "октябрь",
+     "shown": false
+    },
+    {
+     "in": "ru\n11",
+     "out": "ноябрь",
+     "shown": false
+    },
+    {
+     "in": "ru\n12",
+     "out": "декабрь",
+     "shown": false
+    },
+    {
+     "in": "en\n1",
+     "out": "january",
+     "shown": false
+    },
+    {
+     "in": "en\n2",
+     "out": "february",
+     "shown": false
+    },
+    {
+     "in": "en\n3",
+     "out": "march",
+     "shown": false
+    },
+    {
+     "in": "en\n4",
+     "out": "april",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "# объявление функции\ndef get_month(language, number):\n    pass\n\n# считываем данные\nlan = input()\nnum = int(input())\n\n# вызываем функцию\nprint(get_month(lan, num))",
+   "solution": "# объявление функции\ndef get_month(language, number):\n    ru = ['январь', 'февраль', 'март', 'апрель', 'май', 'июнь',\n          'июль', 'август', 'сентябрь', 'октябрь', 'ноябрь', 'декабрь']\n    en = ['january', 'february', 'march', 'april', 'may', 'june',\n          'july', 'august', 'september', 'october', 'november', 'december']\n    if language == 'ru':\n        return ru[number - 1]\n    return en[number - 1]\n\n# считываем данные\nlan = input()\nnum = int(input())\n\n# вызываем функцию\nprint(get_month(lan, num))\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/334152/step/8",
+   "id": "t5"
+  },
+  {
+   "type": "task",
+   "title": "Магические&nbsp;даты&nbsp;✨",
+   "html": "<h3>Магические даты ✨</h3>\n\n<p>Магическая дата – это дата, когда день, умноженный на месяц, равен числу, образованному последними двумя цифрами года.</p>\n\n<p>Напишите функцию <code>is_magic(date)</code>, которая принимает в качестве аргумента строковое представление корректной даты и возвращает значение <code>True</code>, если дата является магической, или <code>False</code> в противном случае.</p>\n\n<p><strong>Примечание.</strong> Приведённый ниже код:</p>\n\n<pre><code>print(is_magic('10.06.1960'))\nprint(is_magic('11.06.1960'))</code></pre>\n\n<p>должен выводить:</p>\n\n<pre><code>True\nFalse</code></pre>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre><code>10.06.1960</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>True</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre><code>15.03.1945</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>True</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre><code>03.11.2033</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>True</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre><code>03.11.2032</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>False</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>5</td>\n\t\t\t<td>\n\t\t\t<pre><code>15.12.1234</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>False</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>6</td>\n\t\t\t<td>\n\t\t\t<pre><code>10.09.1990</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>True</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "10.06.1960",
+     "out": "True",
+     "shown": true
+    },
+    {
+     "in": "15.03.1945",
+     "out": "True",
+     "shown": true
+    },
+    {
+     "in": "03.11.2033",
+     "out": "True",
+     "shown": false
+    },
+    {
+     "in": "03.11.2032",
+     "out": "False",
+     "shown": false
+    },
+    {
+     "in": "15.12.1234",
+     "out": "False",
+     "shown": false
+    },
+    {
+     "in": "10.09.1990",
+     "out": "True",
+     "shown": false
+    },
+    {
+     "in": "11.06.1960",
+     "out": "False",
+     "shown": false
+    },
+    {
+     "in": "01.01.2001",
+     "out": "True",
+     "shown": false
+    },
+    {
+     "in": "01.01.2000",
+     "out": "False",
+     "shown": false
+    },
+    {
+     "in": "31.12.1999",
+     "out": "False",
+     "shown": false
+    },
+    {
+     "in": "25.04.2000",
+     "out": "False",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "# объявление функции\ndef is_magic(date):\n    pass\n\n# считываем данные\ndate = input()\n\n# вызываем функцию\nprint(is_magic(date))",
+   "solution": "# объявление функции\ndef is_magic(date):\n    day, month, year = date.split('.')\n    return int(day) * int(month) == int(year[-2:])\n\n# считываем данные\ndate = input()\n\n# вызываем функцию\nprint(is_magic(date))\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/334152/step/9",
+   "id": "t6"
+  },
+  {
+   "type": "task",
+   "title": "Панграммы&nbsp;🌶️",
+   "html": "<h3>Панграммы 🌶️</h3>\n\n<p>Панграмма – это фраза, содержащая в себе все буквы алфавита. Обычно панграммы используют для презентации шрифтов, чтобы можно было в одной фразе рассмотреть все <a href=\"https://ru.wikipedia.org/wiki/%D0%93%D0%BB%D0%B8%D1%84\" target=\"_blank\" rel=\"noopener noreferrer\">глифы</a>.</p>\n\n<p>Напишите функцию <code>is_pangram(text)</code>, которая принимает в качестве аргумента строку текста на английском языке и возвращает значение <code>True</code>, если текст является панграммой, или <code>False</code> в противном случае.</p>\n\n<p><strong>Примечание 1.</strong> Гарантируется, что введённая строка содержит только буквы английского алфавита и пробелы.</p>\n\n<p><strong>Примечание 2.</strong> Приведённый ниже код:</p>\n\n<pre><code>print(is_pangram('Jackdaws love my big sphinx of quartz'))\nprint(is_pangram('The jay pig fox zebra and my wolves quack'))\nprint(is_pangram('Hello world'))</code></pre>\n\n<p>должен выводить:</p>\n\n<pre><code>True\nTrue\nFalse</code></pre>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre><code>Jackdaws love my big sphinx of quartz</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>True</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre><code>The five boxing wizards jump quickly</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>True</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre><code>The quick brown fox jumps over the lazy dog</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>True</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre><code>Crazy Fredrick bought many very exquisite opal jewels</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>True</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>5</td>\n\t\t\t<td>\n\t\t\t<pre><code>jsdfhsadfhkljsad</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>False</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>6</td>\n\t\t\t<td>\n\t\t\t<pre><code>Crazy Fredrick bought many very exquisite opal jewel</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>True</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>7</td>\n\t\t\t<td>\n\t\t\t<pre><code>razy Fredrick bought many very exquisite opal</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>False</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "Jackdaws love my big sphinx of quartz",
+     "out": "True",
+     "shown": true
+    },
+    {
+     "in": "The five boxing wizards jump quickly",
+     "out": "True",
+     "shown": true
+    },
+    {
+     "in": "The quick brown fox jumps over the lazy dog",
+     "out": "True",
+     "shown": false
+    },
+    {
+     "in": "Crazy Fredrick bought many very exquisite opal jewels",
+     "out": "True",
+     "shown": false
+    },
+    {
+     "in": "jsdfhsadfhkljsad",
+     "out": "False",
+     "shown": false
+    },
+    {
+     "in": "Crazy Fredrick bought many very exquisite opal jewel",
+     "out": "True",
+     "shown": false
+    },
+    {
+     "in": "razy Fredrick bought many very exquisite opal",
+     "out": "False",
+     "shown": false
+    },
+    {
+     "in": "The jay pig fox zebra and my wolves quack",
+     "out": "True",
+     "shown": false
+    },
+    {
+     "in": "Hello world",
+     "out": "False",
+     "shown": false
+    },
+    {
+     "in": "a",
+     "out": "False",
+     "shown": false
+    },
+    {
+     "in": "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+     "out": "True",
+     "shown": false
+    },
+    {
+     "in": "abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy abcdefghijklmnopqrstuvwxy ",
+     "out": "False",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "# объявление функции\ndef is_pangram(text):\n    pass\n\n# считываем данные\ntext = input()\n\n# вызываем функцию\nprint(is_pangram(text))",
+   "solution": "# объявление функции\ndef is_pangram(text):\n    letters = set()\n    for c in text.lower():\n        if c != ' ':\n            letters.add(c)\n    return len(letters) == 26\n\n# считываем данные\ntext = input()\n\n# вызываем функцию\nprint(is_pangram(text))\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/334152/step/10",
+   "id": "t7"
+  }
+ ]
+}

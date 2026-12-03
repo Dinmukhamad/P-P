@@ -1,0 +1,515 @@
+{
+ "id": "7-2",
+ "num": "7.2",
+ "title": "Цикл for: функция range",
+ "section": "Циклы for и while",
+ "goal": "Урок 7.2 курса «Поколение Python». Задачи проверяются прямо здесь: эталоны и тесты написаны для этого сайта.",
+ "source": "https://stepik.org/lesson/265120/step/1",
+ "steps": [
+  {
+   "type": "html",
+   "title": "Тема урока: цикл for&nbsp;",
+   "html": "<h3>Тема урока: цикл for </h3>\n\n<ol>\n\t<li>Цикл <code>for</code></li>\n\t<li>Функции <code>range()</code> с одним параметром</li>\n\t<li>Функции <code>range()</code> с двумя параметрами</li>\n\t<li>Функции <code>range()</code> с тремя параметрами</li>\n\t<li>Решение задач</li>\n</ol>\n\n<p><strong>Аннотация.</strong> Урок посвящен циклу <code>for</code>, в частности функции <code>range()</code>, которая позволяет генерировать последовательность чисел. Изучим две дополнительные перегрузки функции <code>range()</code>, которые позволяют настраивать элементы последовательности.</p>\n\n<h3>Функция range() с одним параметром</h3>\n\n<p>Рассмотрим программный код:</p>\n\n<pre><code>for i in range(10):\n    print('Привет', i)</code></pre>\n\n<p>Значение, которое мы указываем в скобках у функции <code>range()</code> обозначает количество итераций цикла, при этом переменная <code>i</code> принимает последовательно значения: <code>0, 1, 2, 3, 4, 5, 6, 7, 8, 9</code>.</p>\n\n<p>Если быть более точным, то мы говорим, что функция <code>range(stop)</code> <strong>генерирует последовательность</strong> чисел от <code>0</code> до <code>stop - 1</code>, а цикл <code>for</code> последовательно перебирает эту последовательность.</p>\n\n<h3>Перегрузка range() с двумя параметрами</h3>\n\n<p>Если мы хотим начинать последовательность не с <code>0</code>, а с какого-то другого числа, то мы можем использовать <strong>перегрузку функции</strong> <code>range()</code> принимающую два параметра. Например, вызов функции <code>range(1, 5)</code> сгенерирует последовательность чисел <code>1, 2, 3, 4</code>  (будьте внимательны, правая граница не включительна). Если нам нужны числа от 1 до 5 включительно, то мы используем <code>range(1, 6)</code>.</p>\n\n<p>Таким образом:</p>\n\n<ul>\n\t<li><code>range(stop)</code>: создает последовательность чисел <code>0, 1, 2, 3, ..., stop - 1</code>;</li>\n\t<li><code>range(start, stop)</code>: создает последовательность чисел <code>start, start + 1, start + 2, ..., stop - 2, stop - 1</code>.</li>\n</ul>\n\n<p>Напишем программу, которая выводит те числа из промежутка [100; \\, 999], которые оканчиваются на 7.</p>\n\n<p>Используя функцию <code>range()</code> с двумя параметрами, получаем:</p>\n\n<pre><code>for i in range(100, 1000):  # перебираем числа от 100 до 999\n    if i % 10 == 7:         # используем остаток от деления на 10, для получения последней цифры\n        print(i)</code></pre>\n\n<p>Обратите внимание, в качестве второго параметра мы передали число 1000.</p>\n\n<p><img src=\"https://ucarecdn.stepik.net/3397ac02-89f8-43c9-9854-88f7d317ff6f/\" alt=\"\" loading=\"lazy\">Если первый параметр больше второго, то функция <code>range()</code> генерирует пустую последовательность. Например, вызов функции <code>range(10, 1)</code> приводит к генерации пустой последовательности.</p>\n\n<h3>Перегрузка range() с 3 параметрами</h3>\n\n<p>Передавая два параметра в функцию <code>range()</code> мы можем генерировать любую последовательность целых чисел с шагом 1. Но, что делать, если нужно поменять шаг? Как быть, если мы хотим сгенерировать последовательность чисел <code>5, 10, 15, 20, 25</code>? В этом случае существует еще одна перегрузка функции <code>range()</code>, принимающая три параметра: <code>range(start, stop, step)</code>. Первый параметр задает <strong>старт последовательности</strong>, второй параметр задает <strong>стоп последовательности</strong> и третий – <strong>шаг генерации</strong> чисел.</p>\n\n<p>Например, вызов функции <code>range(1, 10, 2)</code> создаст последовательность чисел <code>1, 3, 5, 7, 9</code>, а вызов функции <code>range(5, 30, 5)</code> сгенерирует последовательность <code>5, 10, 15, 20, 25</code>.</p>\n\n<p>Напишем программу, которая выводит все четные числа из промежутка [56; \\, 170].</p>\n\n<p>Используя функцию <code>range()</code> с тремя параметрами, получаем:</p>\n\n<pre><code>for i in range(56, 171, 2):\n    print(i)</code></pre>\n\n<p>Обратите внимание, мы можем использовать функцию <code>range()</code> с двумя параметрами:</p>\n\n<pre><code>for i in range(56, 171):\n    if i % 2 == 0:\n        print(i)</code></pre>\n\n<p>Однако такой код получается менее эффективным.</p>\n\n<h3>Отрицательный шаг генерации</h3>\n\n<p>Если шаг генерации является положительным числом, то генерируемая последовательность будет <strong>возрастать</strong>. Мы можем указать отрицательный шаг генерации (третий параметр), что приведет к генерированию <strong>убывающей </strong>последовательности.</p>\n\n<p>В случае отрицательного шага, мы должны гарантировать, что старт последовательности (первый параметр) больше чем конец последовательности (второй параметр).</p>\n\n<p>Например, вызов функции <code>range(20, 16, -1)</code> создаст последовательность чисел <code>20, 19, 18, 17</code>, а вызов функции <code>range(20, 10, -3)</code> сгенерирует последовательность <code>20, 17, 14, 11</code>.</p>\n\n<p>Напишем программу, которая отсчитывает от 5 до 1, а затем выводит текст <code>Взлетаем!!!</code>:</p>\n\n<pre><code>for i in range(5, 0, -1):\n    print(i, end=' ')\nprint('Взлетаем!!!')</code></pre>\n\n<p>Результатом будет:</p>\n\n<pre><code>5 4 3 2 1 Взлетаем!!!</code></pre>\n\n<p><img src=\"https://ucarecdn.stepik.net/56dd1870-103a-43e1-8a95-f842dfd65020/\" alt=\"\" loading=\"lazy\">Если величина шага отрицательна и первый параметр меньше второго, то функция <code>range()</code> генерирует пустую последовательность. Например, вызов функции <code>range(1, 10, -1)</code> приводит к генерации пустой последовательности.</p>\n\n<h3>Примеры использования функции range()</h3>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>  Вызов функции  </th>\n\t\t\t<th> Последовательность чисел   </th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td><code>range(10)</code></td>\n\t\t\t<td><code>0, 1, 2, 3, 4, 5, 6, 7, 8, 9</code></td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td><code>range(1, 10)</code></td>\n\t\t\t<td><code>1, 2, 3, 4, 5, 6, 7, 8, 9</code></td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td><code>range(3, 7)</code></td>\n\t\t\t<td><code>3, 4, 5, 6</code></td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td><code>range(7, 3)</code></td>\n\t\t\t<td>пустая последовательность</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td><code>range(2, 15, 3)</code></td>\n\t\t\t<td><code>2, 5, 8, 11, 14</code></td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td><code>range(9, 2, -1)</code></td>\n\t\t\t<td><code>9, 8, 7, 6, 5, 4, 3</code></td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td><code>range(3, 10, -2)</code></td>\n\t\t\t<td>пустая последовательность</td>\n\t\t</tr>\n\t</tbody>\n</table>\n\n<h3>Примечания</h3>\n\n<p><strong>Примечание 1.</strong> Функция <code>range()</code> может принимать от одного до трёх параметров: <code>range(stop), range(start, stop), range(start, stop, step)</code></p>\n\n<ul>\n\t<li>параметр <code>start</code> – это старт последовательности (включительно)</li>\n\t<li>параметр <code>stop</code> – это стоп последовательности (не включительно)</li>\n\t<li>параметр <code>step</code> – это величина шага</li>\n</ul>\n\n<p><strong>Примечание 2.</strong> Функция <code>range()</code> может генерировать только целые числа, включая отрицательные.</p>\n\n<p><strong>Примечание 3.</strong> Величина шага не может равняться нулю.</p>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>for i in range(1, 10, 0):\n    print(i)</code></pre>\n\n<p>приводит к возникновению ошибки:</p>\n\n<pre><code>ValueError: range() arg 3 must not be zero</code></pre>\n\n<h3>❤️ Happy Pythoning! 🐍</h3>",
+   "id": "r1"
+  },
+  {
+   "type": "choice",
+   "title": "Сколько итераций сделает цикл?",
+   "html": "<p>Сколько итераций сделает цикл?</p>\n\n<pre><code>for _ in range(1, 6):\n    print('Python rocks!')</code></pre>",
+   "link": "https://stepik.org/lesson/265120/step/2",
+   "options": [
+    "1",
+    "4",
+    "5",
+    "6"
+   ],
+   "right": [
+    2
+   ],
+   "multiple": false,
+   "id": "q1"
+  },
+  {
+   "type": "choice",
+   "title": "Какую последовательность чисел сгенерирует объект range(8) ?",
+   "html": "<p>Какую последовательность чисел сгенерирует объект <code>range(8)</code>?</p>",
+   "link": "https://stepik.org/lesson/265120/step/3",
+   "options": [
+    "пустая последовательность",
+    "0, 1, 2, 3, 4, 5, 6, 7",
+    "1, 2, 3, 4, 5, 6, 7, 8",
+    "0, 1, 2, 3, 4, 5, 6, 7, 8",
+    "1, 2, 3, 4, 5, 6, 7"
+   ],
+   "right": [
+    1
+   ],
+   "multiple": false,
+   "id": "q2"
+  },
+  {
+   "type": "choice",
+   "title": "Какую последовательность чисел сгенерирует объект range(1, 8) ?",
+   "html": "<p>Какую последовательность чисел сгенерирует объект <code>range(1, 8)</code>?</p>",
+   "link": "https://stepik.org/lesson/265120/step/4",
+   "options": [
+    "0, 1, 2, 3, 4, 5, 6, 7, 8",
+    "пустая последовательность",
+    "0, 1, 2, 3, 4, 5, 6, 7",
+    "1, 2, 3, 4, 5, 6, 7",
+    "1, 2, 3, 4, 5, 6, 7, 8"
+   ],
+   "right": [
+    3
+   ],
+   "multiple": false,
+   "id": "q3"
+  },
+  {
+   "type": "choice",
+   "title": "Какую последовательность чисел сгенерирует объект range(3, 11, 2) ?",
+   "html": "<p>Какую последовательность чисел сгенерирует объект <code>range(3, 11, 2)</code>?</p>",
+   "link": "https://stepik.org/lesson/265120/step/5",
+   "options": [
+    "3, 4, 5, 6, 7, 8, 9, 10, 11",
+    "3, 5, 7, 9",
+    "3, 5, 7, 9, 11",
+    "3, 4, 5, 6, 7, 8, 9, 10",
+    "пустая последовательность"
+   ],
+   "right": [
+    1
+   ],
+   "multiple": false,
+   "id": "q4"
+  },
+  {
+   "type": "choice",
+   "title": "Какую последовательность чисел сгенерирует объект range(10, 0, -2) ?",
+   "html": "<p>Какую последовательность чисел сгенерирует объект <code>range(10, 0, -2)</code>?</p>",
+   "link": "https://stepik.org/lesson/265120/step/6",
+   "options": [
+    "10, 8, 6, 4, 2, 0",
+    "2, 4, 6, 8, 10",
+    "0, 2, 4, 6, 8, 10",
+    "10, 9, 8, 7, 6, 5, 4, 3, 2, 1",
+    "10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0",
+    "10, 8, 6, 4, 2",
+    "пустая последовательность"
+   ],
+   "right": [
+    5
+   ],
+   "multiple": false,
+   "id": "q5"
+  },
+  {
+   "type": "input",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>for i in range(4, 8, 2):\n    print(i)</code></pre>",
+   "answer": "4\n6",
+   "numeric": false,
+   "id": "q6"
+  },
+  {
+   "type": "input",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>for i in range(12, 8, -1):\n    print(i)</code></pre>",
+   "answer": "12\n11\n10\n9",
+   "numeric": false,
+   "id": "q7"
+  },
+  {
+   "type": "input",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>for i in range(3, 7):\n    print(i, end='/')</code></pre>",
+   "answer": "3/4/5/6/",
+   "numeric": false,
+   "id": "q8"
+  },
+  {
+   "type": "input",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>for i in range(1, 10, 3):\n    print(i, sep='?')</code></pre>",
+   "answer": "1\n4\n7",
+   "numeric": false,
+   "id": "q9"
+  },
+  {
+   "type": "input",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>for i in range(2, 6, 2):\n    print(i, end=',')</code></pre>",
+   "answer": "2,4,",
+   "numeric": false,
+   "id": "q10"
+  },
+  {
+   "type": "input",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>for i in range(4, 1, -1):\n    print(i, sep='#')</code></pre>",
+   "answer": "4\n3\n2",
+   "numeric": false,
+   "id": "q11"
+  },
+  {
+   "type": "matching",
+   "title": "Соотнесите объект range() с той последовательностью чисел, которую он генерирует",
+   "html": "<p>Соотнесите объект <code>range()</code> с той последовательностью чисел, которую он генерирует.</p>",
+   "link": "https://stepik.org/lesson/265120/step/13",
+   "first": [
+    "<code>range(4, 10)</code>",
+    "<code>range(4, 11, 2)</code>",
+    "<code>range(3, 10, 2)</code>",
+    "<code>range(4, 10, 2)</code>",
+    "<code>range(4, 12, 3)</code>",
+    "<code>range(4, 11)</code>"
+   ],
+   "second": [
+    "3, \\, 5, \\, 7, \\, 9",
+    "4, \\, 6, \\, 8",
+    "4, \\, 7, \\, 10",
+    "4, \\, 5, \\, 6, \\, 7, \\, 8, \\, 9, \\, 10",
+    "4, \\, 6, \\, 8, \\, 10",
+    "4, \\, 5, \\, 6, \\, 7, \\, 8, \\, 9"
+   ],
+   "second_text": [
+    "3, \\, 5, \\, 7, \\, 9",
+    "4, \\, 6, \\, 8",
+    "4, \\, 7, \\, 10",
+    "4, \\, 5, \\, 6, \\, 7, \\, 8, \\, 9, \\, 10",
+    "4, \\, 6, \\, 8, \\, 10",
+    "4, \\, 5, \\, 6, \\, 7, \\, 8, \\, 9"
+   ],
+   "match": [
+    5,
+    4,
+    0,
+    1,
+    2,
+    3
+   ],
+   "id": "q12"
+  },
+  {
+   "type": "task",
+   "title": "Последовательность чисел 1",
+   "html": "<h3>Последовательность чисел 1</h3>\n\n<p>Даны два целых числа \\(m\\) и \\(n\\) (\\(m \\le n\\)). Напишите программу, которая выводит все целые числа от \\(m\\) до \\(n\\) включительно.</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаются два целых числа \\(m\\) и \\(n\\), каждое на отдельной строке.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести числа в соответствии с условием задачи.</p>\n<details><summary>Тестовые данные 🟢</summary>\n\n    <table>\n        <thead>\n            <tr>\n                <th>Номер теста</th>\n                <th>Входные данные</th>\n                <th>Выходные данные</th>\n            </tr>\n        </thead>\n        <tbody>\t\t<tr>\n            <td>1</td>\n            <td><pre><code>1\n9</code></pre></td>\n            <td><pre><code>1\n2\n3\n4\n5\n6\n7\n8\n9</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>2</td>\n            <td><pre><code>8\n31</code></pre></td>\n            <td><pre><code>8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n31</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>3</td>\n            <td><pre><code>-14\n-7</code></pre></td>\n            <td><pre><code>-14\n-13\n-12\n-11\n-10\n-9\n-8\n-7</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>4</td>\n            <td><pre><code>-5\n5</code></pre></td>\n            <td><pre><code>-5\n-4\n-3\n-2\n-1\n0\n1\n2\n3\n4\n5</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>5</td>\n            <td><pre><code>0\n5</code></pre></td>\n            <td><pre><code>0\n1\n2\n3\n4\n5</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>6</td>\n            <td><pre><code>8\n8</code></pre></td>\n            <td><pre><code>8</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>7</td>\n            <td><pre><code>2\n3</code></pre></td>\n            <td><pre><code>2\n3</code></pre></td>\n        </tr>\n\t</tbody>\n    </table>\n    </details>",
+   "tests": [
+    {
+     "in": "1\n9",
+     "out": "1\n2\n3\n4\n5\n6\n7\n8\n9",
+     "shown": true
+    },
+    {
+     "in": "8\n31",
+     "out": "8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n31",
+     "shown": false
+    },
+    {
+     "in": "-14\n-7",
+     "out": "-14\n-13\n-12\n-11\n-10\n-9\n-8\n-7",
+     "shown": false
+    },
+    {
+     "in": "-5\n5",
+     "out": "-5\n-4\n-3\n-2\n-1\n0\n1\n2\n3\n4\n5",
+     "shown": false
+    },
+    {
+     "in": "0\n5",
+     "out": "0\n1\n2\n3\n4\n5",
+     "shown": false
+    },
+    {
+     "in": "8\n8",
+     "out": "8",
+     "shown": false
+    },
+    {
+     "in": "2\n3",
+     "out": "2\n3",
+     "shown": false
+    },
+    {
+     "in": "-100\n100",
+     "out": "-100\n-99\n-98\n-97\n-96\n-95\n-94\n-93\n-92\n-91\n-90\n-89\n-88\n-87\n-86\n-85\n-84\n-83\n-82\n-81\n-80\n-79\n-78\n-77\n-76\n-75\n-74\n-73\n-72\n-71\n-70\n-69\n-68\n-67\n-66\n-65\n-64\n-63\n-62\n-61\n-60\n-59\n-58\n-57\n-56\n-55\n-54\n-53\n-52\n-51\n-50\n-49\n-48\n-47\n-46\n-45\n-44\n-43\n-42\n-41\n-40\n-39\n-38\n-37\n-36\n-35\n-34\n-33\n-32\n-31\n-30\n-29\n-28\n-27\n-26\n-25\n-24\n-23\n-22\n-21\n-20\n-19\n-18\n-17\n-16\n-15\n-14\n-13\n-12\n-11\n-10\n-9\n-8\n-7\n-6\n-5\n-4\n-3\n-2\n-1\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n31\n32\n33\n34\n35\n36\n37\n38\n39\n40\n41\n42\n43\n44\n45\n46\n47\n48\n49\n50\n51\n52\n53\n54\n55\n56\n57\n58\n59\n60\n61\n62\n63\n64\n65\n66\n67\n68\n69\n70\n71\n72\n73\n74\n75\n76\n77\n78\n79\n80\n81\n82\n83\n84\n85\n86\n87\n88\n89\n90\n91\n92\n93\n94\n95\n96\n97\n98\n99\n100",
+     "shown": false
+    },
+    {
+     "in": "0\n0",
+     "out": "0",
+     "shown": false
+    },
+    {
+     "in": "-1\n-1",
+     "out": "-1",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "m = int(input())\nn = int(input())\nfor i in range(m, n + 1):\n    print(i)\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/265120/step/14",
+   "id": "t1"
+  },
+  {
+   "type": "task",
+   "title": "Таблица умножения",
+   "html": "<h3>Таблица умножения</h3>\n\n<p>Дано натуральное число \\(n\\). Напишите программу, которая выводит таблицу умножения на \\(n\\) (от 1 до 10 включительно).</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаётся натуральное число.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести таблицу умножения на введённое число.</p>\n\n<p><strong>Примечание.</strong> В качестве знака умножения используйте английскую букву <code>x</code>.</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre><code>5</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>5 x 1 = 5\n5 x 2 = 10\n5 x 3 = 15\n5 x 4 = 20\n5 x 5 = 25\n5 x 6 = 30\n5 x 7 = 35\n5 x 8 = 40\n5 x 9 = 45\n5 x 10 = 50</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre><code>9</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>9 x 1 = 9\n9 x 2 = 18\n9 x 3 = 27\n9 x 4 = 36\n9 x 5 = 45\n9 x 6 = 54\n9 x 7 = 63\n9 x 8 = 72\n9 x 9 = 81\n9 x 10 = 90</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre><code>4</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>4 x 1 = 4\n4 x 2 = 8\n4 x 3 = 12\n4 x 4 = 16\n4 x 5 = 20\n4 x 6 = 24\n4 x 7 = 28\n4 x 8 = 32\n4 x 9 = 36\n4 x 10 = 40</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre><code>1</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>1 x 1 = 1\n1 x 2 = 2\n1 x 3 = 3\n1 x 4 = 4\n1 x 5 = 5\n1 x 6 = 6\n1 x 7 = 7\n1 x 8 = 8\n1 x 9 = 9\n1 x 10 = 10</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "5",
+     "out": "5 x 1 = 5\n5 x 2 = 10\n5 x 3 = 15\n5 x 4 = 20\n5 x 5 = 25\n5 x 6 = 30\n5 x 7 = 35\n5 x 8 = 40\n5 x 9 = 45\n5 x 10 = 50",
+     "shown": true
+    },
+    {
+     "in": "9",
+     "out": "9 x 1 = 9\n9 x 2 = 18\n9 x 3 = 27\n9 x 4 = 36\n9 x 5 = 45\n9 x 6 = 54\n9 x 7 = 63\n9 x 8 = 72\n9 x 9 = 81\n9 x 10 = 90",
+     "shown": true
+    },
+    {
+     "in": "4",
+     "out": "4 x 1 = 4\n4 x 2 = 8\n4 x 3 = 12\n4 x 4 = 16\n4 x 5 = 20\n4 x 6 = 24\n4 x 7 = 28\n4 x 8 = 32\n4 x 9 = 36\n4 x 10 = 40",
+     "shown": true
+    },
+    {
+     "in": "1",
+     "out": "1 x 1 = 1\n1 x 2 = 2\n1 x 3 = 3\n1 x 4 = 4\n1 x 5 = 5\n1 x 6 = 6\n1 x 7 = 7\n1 x 8 = 8\n1 x 9 = 9\n1 x 10 = 10",
+     "shown": false
+    },
+    {
+     "in": "2",
+     "out": "2 x 1 = 2\n2 x 2 = 4\n2 x 3 = 6\n2 x 4 = 8\n2 x 5 = 10\n2 x 6 = 12\n2 x 7 = 14\n2 x 8 = 16\n2 x 9 = 18\n2 x 10 = 20",
+     "shown": false
+    },
+    {
+     "in": "3",
+     "out": "3 x 1 = 3\n3 x 2 = 6\n3 x 3 = 9\n3 x 4 = 12\n3 x 5 = 15\n3 x 6 = 18\n3 x 7 = 21\n3 x 8 = 24\n3 x 9 = 27\n3 x 10 = 30",
+     "shown": false
+    },
+    {
+     "in": "10",
+     "out": "10 x 1 = 10\n10 x 2 = 20\n10 x 3 = 30\n10 x 4 = 40\n10 x 5 = 50\n10 x 6 = 60\n10 x 7 = 70\n10 x 8 = 80\n10 x 9 = 90\n10 x 10 = 100",
+     "shown": false
+    },
+    {
+     "in": "12",
+     "out": "12 x 1 = 12\n12 x 2 = 24\n12 x 3 = 36\n12 x 4 = 48\n12 x 5 = 60\n12 x 6 = 72\n12 x 7 = 84\n12 x 8 = 96\n12 x 9 = 108\n12 x 10 = 120",
+     "shown": false
+    },
+    {
+     "in": "100",
+     "out": "100 x 1 = 100\n100 x 2 = 200\n100 x 3 = 300\n100 x 4 = 400\n100 x 5 = 500\n100 x 6 = 600\n100 x 7 = 700\n100 x 8 = 800\n100 x 9 = 900\n100 x 10 = 1000",
+     "shown": false
+    },
+    {
+     "in": "999",
+     "out": "999 x 1 = 999\n999 x 2 = 1998\n999 x 3 = 2997\n999 x 4 = 3996\n999 x 5 = 4995\n999 x 6 = 5994\n999 x 7 = 6993\n999 x 8 = 7992\n999 x 9 = 8991\n999 x 10 = 9990",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "n = int(input())\nfor i in range(1, 11):\n    print(n, 'x', i, '=', n * i)\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/265120/step/15",
+   "id": "t2"
+  },
+  {
+   "type": "task",
+   "title": "Последовательность чисел 2",
+   "html": "<h3>Последовательность чисел 2</h3>\n\n<p>Даны два натуральных числа \\(m\\) и \\(n\\) (\\(m \\le n\\)). Напишите программу, которая выводит все целые числа от \\(m\\) до \\(n\\) (включительно), удовлетворяющие <strong>хотя бы одному</strong> из условий:</p>\n\n<ul>\n\t<li>число кратно 17</li>\n\t<li>число оканчивается на 9</li>\n\t<li>число кратно 3 и 5 одновременно</li>\n</ul>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаются два натуральных числа \\(m\\) и \\(n\\) (\\(m \\le n\\)), каждое на отдельной строке.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести числа в соответствии с условием задачи.</p>\n\n<p><strong>Примечание.</strong> Если нет чисел, удовлетворяющих условию, выводить ничего не надо.</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>1\n20</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>9\n15\n17\n19</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>17\n17</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>17</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>19\n19</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>19</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>15\n15</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>15</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>5</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>1\n10</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>9</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>6</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>1\n5</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n\n </pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>7</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>1\n51</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>9\n15\n17\n19\n29\n30\n34\n39\n45\n49\n51</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "1\n20",
+     "out": "9\n15\n17\n19",
+     "shown": true
+    },
+    {
+     "in": "17\n17",
+     "out": "17",
+     "shown": true
+    },
+    {
+     "in": "19\n19",
+     "out": "19",
+     "shown": true
+    },
+    {
+     "in": "15\n15",
+     "out": "15",
+     "shown": false
+    },
+    {
+     "in": "1\n10",
+     "out": "9",
+     "shown": false
+    },
+    {
+     "in": "1\n5",
+     "out": "",
+     "shown": false
+    },
+    {
+     "in": "1\n51",
+     "out": "9\n15\n17\n19\n29\n30\n34\n39\n45\n49\n51",
+     "shown": false
+    },
+    {
+     "in": "1\n1",
+     "out": "",
+     "shown": false
+    },
+    {
+     "in": "100\n200",
+     "out": "102\n105\n109\n119\n120\n129\n135\n136\n139\n149\n150\n153\n159\n165\n169\n170\n179\n180\n187\n189\n195\n199",
+     "shown": false
+    },
+    {
+     "in": "1\n1000",
+     "out": "9\n15\n17\n19\n29\n30\n34\n39\n45\n49\n51\n59\n60\n68\n69\n75\n79\n85\n89\n90\n99\n102\n105\n109\n119\n120\n129\n135\n136\n139\n149\n150\n153\n159\n165\n169\n170\n179\n180\n187\n189\n195\n199\n204\n209\n210\n219\n221\n225\n229\n238\n239\n240\n249\n255\n259\n269\n270\n272\n279\n285\n289\n299\n300\n306\n309\n315\n319\n323\n329\n330\n339\n340\n345\n349\n357\n359\n360\n369\n374\n375\n379\n389\n390\n391\n399\n405\n408\n409\n419\n420\n425\n429\n435\n439\n442\n449\n450\n459\n465\n469\n476\n479\n480\n489\n493\n495\n499\n509\n510\n519\n525\n527\n529\n539\n540\n544\n549\n555\n559\n561\n569\n570\n578\n579\n585\n589\n595\n599\n600\n609\n612\n615\n619\n629\n630\n639\n645\n646\n649\n659\n660\n663\n669\n675\n679\n680\n689\n690\n697\n699\n705\n709\n714\n719\n720\n729\n731\n735\n739\n748\n749\n750\n759\n765\n769\n779\n780\n782\n789\n795\n799\n809\n810\n816\n819\n825\n829\n833\n839\n840\n849\n850\n855\n859\n867\n869\n870\n879\n884\n885\n889\n899\n900\n901\n909\n915\n918\n919\n929\n930\n935\n939\n945\n949\n952\n959\n960\n969\n975\n979\n986\n989\n990\n999",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "m = int(input())\nn = int(input())\nfor i in range(m, n + 1):\n    if i % 17 == 0 or i % 10 == 9 or (i % 3 == 0 and i % 5 == 0):\n        print(i)\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/265120/step/16",
+   "id": "t3"
+  },
+  {
+   "type": "task",
+   "title": "Последовательность чисел 3 🌶️",
+   "html": "<h3>Последовательность чисел 3 🌶️</h3>\n\n<p>Даны два целых числа \\(m\\) и \\(n\\) \\((m &gt; n)\\). Напишите программу, которая выводит все нечётные целые числа от m до n (включительно) в порядке убывания.</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаются два целых числа \\(m\\) и \\(n\\) \\((m &gt; n)\\), каждое на отдельной строке.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести числа, каждое на отдельной строке, в соответствии с условием задачи.</p>\n\n<p><strong>Примечание.</strong> Попробуйте решить задачу двумя способами: с использованием условного оператора <code>if</code> и без него.</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>77\n62</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>77\n75\n73\n71\n69\n67\n65\n63</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>6\n-2</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>5\n3\n1\n-1</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>9980\n9972</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>9979\n9977\n9975\n9973</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>5\n-6</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>5\n3\n1\n-1\n-3\n-5</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>5</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>6\n5</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>5</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>6</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>1001\n1000</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>1001</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>7</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>200\n186</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>199\n197\n195\n193\n191\n189\n187</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>8</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>77\n63</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>77\n75\n73\n71\n69\n67\n65\n63</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "77\n62",
+     "out": "77\n75\n73\n71\n69\n67\n65\n63",
+     "shown": true
+    },
+    {
+     "in": "6\n-2",
+     "out": "5\n3\n1\n-1",
+     "shown": true
+    },
+    {
+     "in": "9980\n9972",
+     "out": "9979\n9977\n9975\n9973",
+     "shown": true
+    },
+    {
+     "in": "5\n-6",
+     "out": "5\n3\n1\n-1\n-3\n-5",
+     "shown": false
+    },
+    {
+     "in": "6\n5",
+     "out": "5",
+     "shown": false
+    },
+    {
+     "in": "1001\n1000",
+     "out": "1001",
+     "shown": false
+    },
+    {
+     "in": "200\n186",
+     "out": "199\n197\n195\n193\n191\n189\n187",
+     "shown": false
+    },
+    {
+     "in": "77\n63",
+     "out": "77\n75\n73\n71\n69\n67\n65\n63",
+     "shown": false
+    },
+    {
+     "in": "-1\n-10",
+     "out": "-1\n-3\n-5\n-7\n-9",
+     "shown": false
+    },
+    {
+     "in": "0\n-1",
+     "out": "-1",
+     "shown": false
+    },
+    {
+     "in": "2\n1",
+     "out": "1",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "m = int(input())\nn = int(input())\nif m % 2 == 0:\n    m = m - 1\nfor i in range(m, n - 1, -2):\n    print(i)\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/265120/step/17",
+   "id": "t4"
+  },
+  {
+   "type": "task",
+   "title": "Последовательность чисел 4 🌶️",
+   "html": "<h3>Последовательность чисел 4 🌶️</h3>\n\n<p>Даны два целых числа \\(m\\) и \\(n\\). Напишите программу, которая выводит все целые числа от \\(m\\) до \\(n\\) включительно в порядке возрастания, если \\(m &lt; n\\), или в порядке убывания в противном случае.</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаются два целых числа \\(m\\) и \\(n\\), каждое на отдельной строке.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести числа в соответствии с условием задачи.</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>1\n5</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>1\n2\n3\n4\n5</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>7\n1</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>7\n6\n5\n4\n3\n2\n1</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>100\n100</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>100</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>-14\n21</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>-14\n-13\n-12\n-11\n-10\n-9\n-8\n-7\n-6\n-5\n-4\n-3\n-2\n-1\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>5</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>12\n-5</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>12\n11\n10\n9\n8\n7\n6\n5\n4\n3\n2\n1\n0\n-1\n-2\n-3\n-4\n-5</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>6</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>-3\n-7</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>-3\n-4\n-5\n-6\n-7</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "1\n5",
+     "out": "1\n2\n3\n4\n5",
+     "shown": true
+    },
+    {
+     "in": "7\n1",
+     "out": "7\n6\n5\n4\n3\n2\n1",
+     "shown": true
+    },
+    {
+     "in": "100\n100",
+     "out": "100",
+     "shown": true
+    },
+    {
+     "in": "-14\n21",
+     "out": "-14\n-13\n-12\n-11\n-10\n-9\n-8\n-7\n-6\n-5\n-4\n-3\n-2\n-1\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21",
+     "shown": false
+    },
+    {
+     "in": "12\n-5",
+     "out": "12\n11\n10\n9\n8\n7\n6\n5\n4\n3\n2\n1\n0\n-1\n-2\n-3\n-4\n-5",
+     "shown": false
+    },
+    {
+     "in": "-3\n-7",
+     "out": "-3\n-4\n-5\n-6\n-7",
+     "shown": false
+    },
+    {
+     "in": "0\n0",
+     "out": "0",
+     "shown": false
+    },
+    {
+     "in": "-5\n5",
+     "out": "-5\n-4\n-3\n-2\n-1\n0\n1\n2\n3\n4\n5",
+     "shown": false
+    },
+    {
+     "in": "5\n-5",
+     "out": "5\n4\n3\n2\n1\n0\n-1\n-2\n-3\n-4\n-5",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "m = int(input())\nn = int(input())\nif m < n:\n    for i in range(m, n + 1):\n        print(i)\nelse:\n    for i in range(m, n - 1, -1):\n        print(i)\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/265120/step/18",
+   "id": "t5"
+  },
+  {
+   "type": "html",
+   "title": "Глоссарий",
+   "html": "<p><strong>✅ Функция <code>range()</code></strong> позволяет генерировать последовательность целых чисел.</p>\n\n<p><strong>✅ Функция <code>range()</code></strong> может принимать от одного до трёх параметров: <code>range(stop), range(start, stop), range(start, stop, step)</code></p>\n\n<ul>\n\t<li>параметр <code>start</code> – это старт последовательности (включительно)</li>\n\t<li>параметр <code>stop</code> – это стоп последовательности (не включительно)</li>\n\t<li>параметр <code>step</code> – это величина шага</li>\n</ul>\n\n<h3>❤️ Happy Pythoning! 🐍</h3>",
+   "id": "r2"
+  }
+ ]
+}

@@ -1,0 +1,180 @@
+{
+ "id": "10-1",
+ "num": "10.1",
+ "title": "Часть 1",
+ "section": "Итоговая работа на строки",
+ "goal": "Урок 10.1 курса «Поколение Python». Задачи проверяются прямо здесь: эталоны и тесты написаны для этого сайта.",
+ "source": "https://stepik.org/lesson/313232/step/1",
+ "steps": [
+  {
+   "type": "choice",
+   "title": "Первым индексом в строковом значении является",
+   "html": "<p>Первым индексом в строковом значении является</p>",
+   "link": "https://stepik.org/lesson/313232/step/1",
+   "options": [
+    "<code>1</code>",
+    "<code>-1</code>",
+    "<code>0</code>",
+    "<code>длина строки минус один</code>"
+   ],
+   "right": [
+    2
+   ],
+   "multiple": false,
+   "id": "q1"
+  },
+  {
+   "type": "choice",
+   "title": "Последним индексом в строковом значении является",
+   "html": "<p>Последним индексом в строковом значении является</p>",
+   "link": "https://stepik.org/lesson/313232/step/2",
+   "options": [
+    "99",
+    "1",
+    "длина строки минус один",
+    "0"
+   ],
+   "right": [
+    2
+   ],
+   "multiple": false,
+   "id": "q2"
+  },
+  {
+   "type": "choice",
+   "title": "Если попытаться использовать индекс, который находится за…",
+   "html": "<p>Если попытаться использовать индекс, который находится за пределами диапазона строкового значения, то</p>",
+   "link": "https://stepik.org/lesson/313232/step/3",
+   "options": [
+    "ничего не произойдет – недопустимый индекс будет проигнорирован",
+    "произойдет ошибка ValueError",
+    "произойдет ошибка IndexError",
+    "строковое значение будет стерто, и программа продолжит работу"
+   ],
+   "right": [
+    2
+   ],
+   "multiple": false,
+   "id": "q3"
+  },
+  {
+   "type": "choice",
+   "title": "Какой оператор определяет, содержится ли одно строковое значение в другом?",
+   "html": "<p>Какой оператор определяет, содержится ли одно строковое значение в другом?</p>",
+   "link": "https://stepik.org/lesson/313232/step/4",
+   "options": [
+    "<code>in</code>",
+    "<code>==</code>",
+    "<code>is_in</code>",
+    "<code>contains</code>"
+   ],
+   "right": [
+    0
+   ],
+   "multiple": false,
+   "id": "q4"
+  },
+  {
+   "type": "choice",
+   "title": "Какой строковый метод возвращает индекс первого вхождения подстроки в строку?",
+   "html": "<p>Какой строковый метод возвращает индекс первого вхождения подстроки в строку?</p>",
+   "link": "https://stepik.org/lesson/313232/step/5",
+   "options": [
+    "<code>locate()</code>",
+    "<code>find()</code>",
+    "<code>first_index_of()</code>",
+    "<code>index_of()</code>"
+   ],
+   "right": [
+    1
+   ],
+   "multiple": false,
+   "id": "q5"
+  },
+  {
+   "type": "choice",
+   "title": "Какой строковый метод возвращает копию строкового значения,…",
+   "html": "<p>Какой строковый метод возвращает копию строкового значения, в котором удалены <strong>все ведущие</strong> пробельные символы?</p>",
+   "link": "https://stepik.org/lesson/313232/step/6",
+   "options": [
+    "<code>lstrip()</code>",
+    "<code>remove()</code>",
+    "<code>rstrip()</code>",
+    "<code>strip_leading()</code>"
+   ],
+   "right": [
+    0
+   ],
+   "multiple": false,
+   "id": "q6"
+  },
+  {
+   "type": "choice",
+   "title": "Какой строковый метод возвращает копию строкового значения,…",
+   "html": "<p>Какой строковый метод возвращает копию строкового значения, в котором удалены <strong>все ведущие и замыкающие</strong> пробельные символы?</p>",
+   "link": "https://stepik.org/lesson/313232/step/7",
+   "options": [
+    "<code>clean()</code>",
+    "<code>strip()</code>",
+    "<code>rstrip()</code>",
+    "<code>remove_whitespace()</code>"
+   ],
+   "right": [
+    1
+   ],
+   "multiple": false,
+   "id": "q7"
+  },
+  {
+   "type": "choice",
+   "title": "Какой строковый метод возвращает истину, если строковое…",
+   "html": "<p>Какой строковый метод возвращает истину, если строковое значение содержит только буквы и имеет по крайней мере один символ?</p>",
+   "link": "https://stepik.org/lesson/313232/step/8",
+   "options": [
+    "<code>isalpha()</code>",
+    "<code>alpha()</code>",
+    "<code>alphabetic()</code>",
+    "<code>isletters()</code>"
+   ],
+   "right": [
+    0
+   ],
+   "multiple": false,
+   "id": "q8"
+  },
+  {
+   "type": "choice",
+   "title": "Какой строковый метод возвращает истину, если строковое…",
+   "html": "<p>Какой строковый метод возвращает истину, если строковое значение содержит только цифры и имеет по крайней мере один символ?</p>",
+   "link": "https://stepik.org/lesson/313232/step/9",
+   "options": [
+    "<code>digit()</code>",
+    "<code>isdigit()</code>",
+    "<code>numeric()</code>",
+    "<code>isnumber()</code>"
+   ],
+   "right": [
+    1
+   ],
+   "multiple": false,
+   "id": "q9"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>name = 'джо'\nprint(name.lower())\nprint(name.upper())\nprint(name)</code></pre>",
+   "link": "https://stepik.org/lesson/313232/step/10",
+   "options": [
+    "ДЖО<br>ДЖО<br>ДЖО",
+    "джо<br>ДЖО<br>джо",
+    "джо<br>ДЖО<br>ДЖО",
+    "джо<br>джо<br>джо"
+   ],
+   "right": [
+    1
+   ],
+   "multiple": false,
+   "id": "q10"
+  }
+ ]
+}

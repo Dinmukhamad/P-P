@@ -1,0 +1,1111 @@
+{
+ "8360465": {
+  "answer": "6"
+ },
+ "8360466": {
+  "answer": "53"
+ },
+ "8360468": {
+  "answer": "0+0+0+"
+ },
+ "8360490": {
+  "answer": "we will\nwe will\nrock you"
+ },
+ "1016856": {
+  "solution": "for i in range(10):\n    print('Python is awesome!')\n",
+  "tests": [
+   ""
+  ]
+ },
+ "1016796": {
+  "solution": "for i in range(6):\n    print('AAA')\nfor i in range(5):\n    print('BBBB')\nprint('E')\nfor i in range(9):\n    print('TTTTT')\nprint('G')\n",
+  "tests": [
+   ""
+  ]
+ },
+ "1016799": {
+  "solution": "text = input()\nn = int(input())\nfor i in range(n):\n    print(text)\n",
+  "tests": [
+   "Век живи - век учись.\n10",
+   "Время - деньги!\n5",
+   "Учение - путь к умению.\n21",
+   "Научитесь думать..\n7",
+   "a\n1",
+   "x\n3",
+   "Hello, World!\n2",
+   "Привет мир\n100"
+  ]
+ },
+ "1016795": {
+  "solution": "n = int(input())\nfor i in range(n):\n    print('*' * 19)\n",
+  "tests": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "19",
+   "20",
+   "10"
+  ]
+ },
+ "8360469": {
+  "answer": "0*1*2*3*"
+ },
+ "8360491": {
+  "answer": "0 1\n1 2\n2 3\n3 4"
+ },
+ "8360467": {
+  "answer": "3"
+ },
+ "8360492": {
+  "answer": "0\n-1\n-3"
+ },
+ "8360489": {
+  "answer": "1"
+ },
+ "1016804": {
+  "solution": "text = input()\nfor i in range(10):\n    print(i, text)\n",
+  "tests": [
+   "LeBron",
+   "Roman",
+   "Timur",
+   "a",
+   "Hello, World!",
+   "Привет мир",
+   "123",
+   "x y z"
+  ]
+ },
+ "1016800": {
+  "solution": "n = int(input())\nfor i in range(n + 1):\n    print('Квадрат числа', i, 'равен', i * i)\n",
+  "tests": [
+   "9",
+   "1",
+   "2",
+   "5",
+   "3",
+   "10",
+   "20",
+   "100"
+  ]
+ },
+ "1016802": {
+  "solution": "n = int(input())\nfor i in range(n, 0, -1):\n    print('*' * i)\n",
+  "tests": [
+   "3",
+   "11",
+   "7",
+   "5",
+   "2",
+   "4",
+   "20",
+   "50"
+  ]
+ },
+ "1039692": {
+  "solution": "m = int(input())\np = int(input())\nn = int(input())\nfor i in range(1, n + 1):\n    print(i, m)\n    m = m * (1 + p / 100)\n",
+  "tests": [
+   "10\n50\n6",
+   "100\n25\n1",
+   "120\n25\n4",
+   "7\n10\n20",
+   "100\n75\n15",
+   "10\n50\n7",
+   "1\n100\n3",
+   "5\n1\n10",
+   "1000\n3\n30"
+  ]
+ },
+ "8360546": {
+  "answer": "4\n6"
+ },
+ "8360547": {
+  "answer": "12\n11\n10\n9"
+ },
+ "8360548": {
+  "answer": "3/4/5/6/"
+ },
+ "8360550": {
+  "answer": "1\n4\n7"
+ },
+ "8360551": {
+  "answer": "2,4,"
+ },
+ "8360552": {
+  "answer": "4\n3\n2"
+ },
+ "1017270": {
+  "solution": "m = int(input())\nn = int(input())\nfor i in range(m, n + 1):\n    print(i)\n",
+  "tests": [
+   "1\n9",
+   "8\n31",
+   "-14\n-7",
+   "-5\n5",
+   "0\n5",
+   "8\n8",
+   "2\n3",
+   "-100\n100",
+   "0\n0",
+   "-1\n-1"
+  ]
+ },
+ "1017261": {
+  "solution": "n = int(input())\nfor i in range(1, 11):\n    print(n, 'x', i, '=', n * i)\n",
+  "tests": [
+   "5",
+   "9",
+   "4",
+   "1",
+   "2",
+   "3",
+   "10",
+   "12",
+   "100",
+   "999"
+  ]
+ },
+ "1017264": {
+  "solution": "m = int(input())\nn = int(input())\nfor i in range(m, n + 1):\n    if i % 17 == 0 or i % 10 == 9 or (i % 3 == 0 and i % 5 == 0):\n        print(i)\n",
+  "tests": [
+   "1\n20",
+   "17\n17",
+   "19\n19",
+   "15\n15",
+   "1\n10",
+   "1\n5",
+   "1\n51",
+   "1\n1",
+   "100\n200",
+   "1\n1000"
+  ]
+ },
+ "1017273": {
+  "solution": "m = int(input())\nn = int(input())\nif m % 2 == 0:\n    m = m - 1\nfor i in range(m, n - 1, -2):\n    print(i)\n",
+  "tests": [
+   "77\n62",
+   "6\n-2",
+   "9980\n9972",
+   "5\n-6",
+   "6\n5",
+   "1001\n1000",
+   "200\n186",
+   "77\n63",
+   "-1\n-10",
+   "0\n-1",
+   "2\n1"
+  ]
+ },
+ "1017268": {
+  "solution": "m = int(input())\nn = int(input())\nif m < n:\n    for i in range(m, n + 1):\n        print(i)\nelse:\n    for i in range(m, n - 1, -1):\n        print(i)\n",
+  "tests": [
+   "1\n5",
+   "7\n1",
+   "100\n100",
+   "-14\n21",
+   "12\n-5",
+   "-3\n-7",
+   "0\n0",
+   "-5\n5",
+   "5\n-5"
+  ]
+ },
+ "8363214": {
+  "answer": "5"
+ },
+ "8363216": {
+  "answer": "6"
+ },
+ "8363254": {
+  "answer": "42"
+ },
+ "8363242": {
+  "answer": "23"
+ },
+ "8363282": {
+  "answer": "2"
+ },
+ "8429113": {
+  "answer": "25"
+ },
+ "8429635": {
+  "answer": "100"
+ },
+ "8429644": {
+  "answer": "15"
+ },
+ "8429646": {
+  "answer": "1361015"
+ },
+ "1034477": {
+  "solution": "a = int(input())\nb = int(input())\ncount = 0\nfor i in range(a, b + 1):\n    if i ** 3 % 10 == 4 or i ** 3 % 10 == 9:\n        count += 1\nprint(count)\n",
+  "tests": [
+   "1\n10",
+   "1\n100",
+   "10\n1786",
+   "4\n4",
+   "4\n8",
+   "4\n9",
+   "19\n19",
+   "20\n23",
+   "1\n1",
+   "0\n0",
+   "1\n100000"
+  ]
+ },
+ "1037173": {
+  "solution": "n = int(input())\ntotal = 0\nfor i in range(n):\n    total += int(input())\nprint(total)\n",
+  "tests": [
+   "5\n3\n2\n1\n0\n-1",
+   "6\n33\n-33\n79\n34365342\n-77664\n6789",
+   "3\n-41\n-12\n-34",
+   "8\n1\n3\n4\n-66\n56\n4\n5\n6",
+   "5\n3\n2\n1\n100\n-1",
+   "5\n-4\n-77\n-8\n0\n4563",
+   "3\n0\n0\n0",
+   "3\n0\n0\n1",
+   "1\n-5",
+   "2\n1000000000\n1000000000",
+   "10\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10"
+  ]
+ },
+ "1034478": {
+  "solution": "from math import log\n\nn = int(input())\ntotal = 0\nfor i in range(1, n + 1):\n    total += 1 / i\nprint(total - log(n))\n",
+  "tests": [
+   "10",
+   "1",
+   "100",
+   "2",
+   "5",
+   "1000",
+   "50000",
+   "1000000"
+  ]
+ },
+ "1036596": {
+  "solution": "n = int(input())\ntotal = 0\nfor i in range(1, n + 1):\n    last = i * i % 10\n    if last == 2 or last == 5 or last == 8:\n        total += i\nprint(total)\n",
+  "tests": [
+   "10",
+   "100",
+   "1992",
+   "9999",
+   "4",
+   "1",
+   "2",
+   "3",
+   "5",
+   "8"
+  ]
+ },
+ "1036519": {
+  "solution": "n = int(input())\nfact = 1\nfor i in range(1, n + 1):\n    fact *= i\nprint(fact)\n",
+  "tests": [
+   "3",
+   "1",
+   "2",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "11",
+   "12"
+  ]
+ },
+ "1036592": {
+  "solution": "prod = 1\nfor i in range(10):\n    x = int(input())\n    if x != 0:\n        prod *= x\nprint(prod)\n",
+  "tests": [
+   "8\n0\n1\n2\n1\n0\n0\n5\n4\n12",
+   "1\n43\n2\n234\n78\n0\n1\n1\n23\n4",
+   "3\n8\n66\n1110\n4\n2\n2\n1\n0\n0",
+   "0\n122\n0\n0\n0\n0\n0\n0\n0\n1",
+   "433232\n2345\n0\n0\n0\n0\n0\n0\n0\n0",
+   "1\n1\n1\n1\n1\n1\n1\n1\n1\n2",
+   "-1\n2\n0\n0\n-2\n1\n1\n1\n1\n1",
+   "-1\n-1\n-1\n0\n0\n0\n0\n0\n0\n0",
+   "0\n0\n0\n0\n0\n0\n0\n0\n0\n7",
+   "10\n10\n10\n10\n10\n10\n10\n10\n10\n10"
+  ]
+ },
+ "1034865": {
+  "solution": "n = int(input())\ntotal = 0\nfor i in range(1, n + 1):\n    if n % i == 0:\n        total += i\nprint(total)\n",
+  "tests": [
+   "10",
+   "50",
+   "3",
+   "1000",
+   "2111131",
+   "1",
+   "17",
+   "100",
+   "2",
+   "6",
+   "28",
+   "360360"
+  ]
+ },
+ "1093872": {
+  "solution": "flag = True\nfor i in range(10):\n    x = int(input())\n    if x % 2 != 0:\n        flag = False\nif flag:\n    print('YES')\nelse:\n    print('NO')\n",
+  "tests": [
+   "2\n4\n6\n8\n10\n12\n14\n16\n18\n20",
+   "1\n2\n3\n4\n5\n6\n7\n8\n9\n10",
+   "2\n2\n2\n2\n2\n2\n2\n2\n2\n2",
+   "1\n2\n2\n2\n2\n2\n2\n2\n2\n2",
+   "2\n2\n2\n2\n2\n7\n4\n4\n4\n4",
+   "6\n6\n6\n6\n6\n6\n6\n6\n6\n7",
+   "1\n1\n1\n1\n1\n1\n1\n1\n1\n2",
+   "3\n3\n3\n3\n3\n3\n3\n3\n3\n3",
+   "4\n-44\n6\n2\n6\n8\n12\n18\n14\n-6",
+   "-1\n-9\n-5\n43\n95\n43\n2\n5\n-4\n-3",
+   "0\n0\n0\n0\n0\n0\n0\n0\n0\n0"
+  ]
+ },
+ "1034864": {
+  "solution": "n = int(input())\ntotal = 0\nfor i in range(1, n + 1):\n    if i % 2 == 1:\n        total += i\n    else:\n        total -= i\nprint(total)\n",
+  "tests": [
+   "1",
+   "5",
+   "3",
+   "2",
+   "10",
+   "100",
+   "9999",
+   "4",
+   "7",
+   "1000000"
+  ]
+ },
+ "1036520": {
+  "solution": "n = int(input())\nmax1 = 0\nmax2 = 0\nfor i in range(n):\n    x = int(input())\n    if x > max1:\n        max2 = max1\n        max1 = x\n    elif x > max2:\n        max2 = x\nprint(max1)\nprint(max2)\n",
+  "tests": [
+   "5\n1\n2\n3\n4\n5",
+   "8\n9\n7\n5\n4\n3\n2\n78\n1",
+   "13\n1\n2\n3\n5\n8\n233\n13\n21\n34\n377\n55\n89\n144",
+   "4\n53316291173\n225851433717\n86267571272\n139583862445",
+   "8\n9\n7\n5\n4\n78\n3\n2\n100",
+   "5\n10\n1\n3\n5\n9",
+   "2\n1\n2",
+   "2\n5\n3",
+   "3\n10\n20\n15"
+  ]
+ },
+ "1039739": {
+  "solution": "n = int(input())\na = 1\nb = 1\nfor i in range(n):\n    print(a, end=' ')\n    a, b = b, a + b\n",
+  "tests": [
+   "1",
+   "5",
+   "22",
+   "2",
+   "100",
+   "3",
+   "10",
+   "50",
+   "4"
+  ]
+ },
+ "1099180": {
+  "answer": "11"
+ },
+ "1099179": {
+  "answer": "21"
+ },
+ "8503333": {
+  "answer": "-2\n8\n8\n40"
+ },
+ "1039636": {
+  "solution": "word = input()\nwhile word != 'КОНЕЦ':\n    print(word)\n    word = input()\n",
+  "tests": [
+   "Fus\nRo\nКОНЕЦ\nDah",
+   "По\nнебу\nполуночи\nКОНЕЦ\nангел\nлетел",
+   "Dead\nby\nDaylight\nКОНЕЦ\nGood Game",
+   "Тимур\nАртур\nВалера\nСвета\nАнтон\nконец\nАртур\nКОНЕЦ",
+   "КОНЕЦ",
+   "a\nКОНЕЦ",
+   "конец\nКОНЕЦ",
+   "Hello world\nfoo bar\nКОНЕЦ"
+  ]
+ },
+ "1040673": {
+  "solution": "word = input()\nwhile word != 'КОНЕЦ' and word != 'конец':\n    print(word)\n    word = input()\n",
+  "tests": [
+   "JavaScript\nC++\nC#\nRuby\nPHP\nКОНЕЦ\nPython",
+   "Великобритания\nСША\nКитай\nКОНЕЦ\nВатикан",
+   "for\nwhile\nконец\nfor while",
+   "конец",
+   "КОНЕЦ",
+   "a\nb\nc\nКонец\nконец",
+   "x\nКОНЕЦ\nконец",
+   "one\ntwo\nконец"
+  ]
+ },
+ "1039633": {
+  "solution": "count = 0\nword = input()\nwhile word != 'стоп' and word != 'хватит' and word != 'достаточно':\n    count += 1\n    word = input()\nprint(count)\n",
+  "tests": [
+   "Skyrim\nGTA\nMafia\nстоп\nBattlefield",
+   "Yandex\nGoogle\nOpera\nSafari\nхватит\nMozilla",
+   "Skype\nViber\nTelegram\nWhatsApp\nDiscord\nдостаточно",
+   "C++\nC#\nPascal\nDelphi\nUnity\nJava\nHaskell\nF#\nдостаточно\nDiscord\nхватит\nуже не могу\nстоп",
+   "Python\nстоп\nхватит\nавмав\nвавыыв\nываыаыв\nдостаточно\nцауццуацу",
+   "ававпвап\nвапвапв\nсто\nываываыв\nдостаточ\nваываы\nхватит\nмяу",
+   "стоп",
+   "a\nb\nхватит",
+   "Стоп\nдостаточно"
+  ]
+ },
+ "1039634": {
+  "solution": "num = int(input())\nwhile num % 7 == 0:\n    print(num)\n    num = int(input())\n",
+  "tests": [
+   "49\n2401\n4809\n0\n2\n10\n100",
+   "7\n7\n14\n21\n13\n21\n12\n45\n56\n7\n7",
+   "7\n8\n9\n8",
+   "7\n7\n9\n0",
+   "14\n14\n14\n14\n14\n36\n43\n12\n14\n7",
+   "1",
+   "-7\n-14\n0\n5",
+   "70\n700\n7000\n1"
+  ]
+ },
+ "1039694": {
+  "solution": "total = 0\nnum = int(input())\nwhile num >= 0:\n    total += num\n    num = int(input())\nprint(total)\n",
+  "tests": [
+   "1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n-5\n45\n2\n3",
+   "4\n-5",
+   "10\n10\n-6\n43",
+   "345345\n34534534\n3453\n5657\n67876\n-6",
+   "111111\n222222\n3333\n444\n55555\n6666677\n7777\n8888\n99999\n1212121\n234234\n435345\n-67\n9057706",
+   "1\n2\n3\n4\n5\n6\n7\n8\n9\n0\n10\n-5\n45\n2\n3",
+   "-1",
+   "0\n0\n-3",
+   "1000000\n2000000\n-1"
+  ]
+ },
+ "1039700": {
+  "solution": "count = 0\nnum = int(input())\nwhile 1 <= num <= 5:\n    if num == 5:\n        count += 1\n    num = int(input())\nprint(count)\n",
+  "tests": [
+   "1\n1\n2\n2\n3\n4\n4\n5\n5\n5\n5\n-17\n1\n2\n5\n4",
+   "5\n5\n-9\n5\n5",
+   "5\n1\n0\n5\n5\n3\n-2",
+   "4\n3\n2\n1\n-6\n5",
+   "4\n3\n2\n1\n-7\n4\n3\n2\n1",
+   "5\n5\n5\n5\n5\n4\n5\n5\n5\n5\n5\n-90\n-87\n-54\n5\n5\n-9",
+   "5\n4\n3\n2\n1\n90",
+   "5\n5\n5\n5\n34\n5\n5\n5\n5",
+   "1\n2\n3\n4\n55\n5",
+   "0",
+   "6",
+   "5\n5\n5\n6"
+  ]
+ },
+ "8864600": {
+  "solution": "nick = input()\nwhile '_' in nick:\n    nick = input()\nprint(nick)\n",
+  "tests": [
+   "@monica_bing\n@how_you_doing1😎\n@divorce_guy💔\n@richard777\n@rachel_g",
+   "@emily_geller😈\n@ReginaPhalange😵",
+   "@they_don't_know_that_we_know\n@chandler😬\n@jack-jack\n@july😃\n@GuntherNotG_y",
+   "@ben-10\n@emma👶\n@janice_🤣",
+   "@PaulTheMan\n@d_avi_d\n@_aM_y\n@Ken_Adams\n@michaelme",
+   "abc",
+   "_a\nb_\nc",
+   "@a_b\n@c__d\n@ok"
+  ]
+ },
+ "8864608": {
+  "solution": "name = input()\nwhile name != 'Александра':\n    name = input()\ncount = 0\nname = input()\nwhile name != 'Левон':\n    count += 1\n    name = input()\nprint(count)\n",
+  "tests": [
+   "Иван\nАлександра\nПетр\nЛевон",
+   "Александра\nЯн\nСергей\nЛевон\nАлексей",
+   "Александр\nДин\nАниш\nКеймер\nАлександра\nЛевон",
+   "Екатерина\nХоу\nАлександра\nАнна\nВладислав\nЛевон",
+   "Магнус\nАлександра\nЮдит\nЯн\nМаксим\nВиши\nЛевон\nФабиано\nХикару",
+   "Сергей\nАлександра\nДавид\nДаниил\nЛевон\nПетр\nРуслан",
+   "Александра\nЛевон",
+   "А\nБ\nАлександра\nX\nЛевон\nY\nZ",
+   "Александра\nа\nб\nв\nг\nд\nе\nж\nз\nЛевон"
+  ]
+ },
+ "1098813": {
+  "solution": "n = int(input())\ncount = 0\nwhile n >= 25:\n    n -= 25\n    count += 1\nwhile n >= 10:\n    n -= 10\n    count += 1\nwhile n >= 5:\n    n -= 5\n    count += 1\nwhile n >= 1:\n    n -= 1\n    count += 1\nprint(count)\n",
+  "tests": [
+   "49",
+   "1",
+   "5",
+   "10",
+   "25",
+   "2111",
+   "4",
+   "100",
+   "499",
+   "9",
+   "26",
+   "99"
+  ]
+ },
+ "9096307": {
+  "solution": "h1 = int(input())\nm1 = int(input())\nh2 = int(input())\nm2 = int(input())\nstart = h1 * 60 + m1\nend = h2 * 60 + m2\nwhile start <= end:\n    h = start // 60\n    m = start % 60\n    print(str(h).zfill(2) + ':' + str(m).zfill(2))\n    start += 1\n",
+  "tests": [
+   "10\n23\n10\n25",
+   "0\n59\n1\n2",
+   "20\n0\n21\n0",
+   "11\n58\n12\n2",
+   "20\n25\n20\n26",
+   "14\n54\n14\n59",
+   "0\n0\n0\n1",
+   "23\n58\n23\n59",
+   "9\n59\n10\n1"
+  ]
+ },
+ "1039721": {
+  "answer": "120"
+ },
+ "1039720": {
+  "answer": "5"
+ },
+ "8863496": {
+  "answer": "5$2$7$"
+ },
+ "8863497": {
+  "answer": "6#\n8#\n5#"
+ },
+ "1039722": {
+  "solution": "n = int(input())\nwhile n > 0:\n    print(n % 10)\n    n = n // 10\n",
+  "tests": [
+   "12345",
+   "55690454",
+   "9673210458",
+   "58",
+   "163",
+   "1234567890",
+   "1",
+   "10",
+   "100",
+   "7"
+  ]
+ },
+ "1039764": {
+  "solution": "n = int(input())\nresult = 0\nwhile n > 0:\n    result = result * 10 + n % 10\n    n = n // 10\nprint(result)\n",
+  "tests": [
+   "5086334",
+   "450098",
+   "5088531157",
+   "352",
+   "87",
+   "44444",
+   "1",
+   "7",
+   "12345",
+   "123456789"
+  ]
+ },
+ "1039735": {
+  "solution": "n = int(input())\nmax_digit = 0\nmin_digit = 9\nwhile n > 0:\n    digit = n % 10\n    if digit > max_digit:\n        max_digit = digit\n    if digit < min_digit:\n        min_digit = digit\n    n = n // 10\nprint('Максимальная цифра равна', max_digit)\nprint('Минимальная цифра равна', min_digit)\n",
+  "tests": [
+   "26670",
+   "8945",
+   "7645897791",
+   "63",
+   "123",
+   "3333333",
+   "10",
+   "90",
+   "9081726354"
+  ]
+ },
+ "1039736": {
+  "solution": "n = int(input())\nlast = n % 10\ntotal = 0\ncount = 0\nproduct = 1\nwhile n > 0:\n    digit = n % 10\n    total += digit\n    count += 1\n    product *= digit\n    first = digit\n    n = n // 10\nprint(total)\nprint(count)\nprint(product)\nprint(total / count)\nprint(first)\nprint(first + last)\n",
+  "tests": [
+   "5678",
+   "132",
+   "75",
+   "33",
+   "1",
+   "10",
+   "999",
+   "123456789",
+   "100"
+  ]
+ },
+ "1039732": {
+  "solution": "n = int(input())\nwhile n >= 100:\n    n = n // 10\nprint(n % 10)\n",
+  "tests": [
+   "455672",
+   "59",
+   "123",
+   "7840",
+   "204070",
+   "45444444",
+   "10",
+   "11",
+   "55555555",
+   "1000000000000",
+   "98"
+  ]
+ },
+ "1040060": {
+  "solution": "n = int(input())\nlast = n % 10\nflag = True\nwhile n > 0:\n    if n % 10 != last:\n        flag = False\n    n = n // 10\nif flag:\n    print('YES')\nelse:\n    print('NO')\n",
+  "tests": [
+   "11111",
+   "11112111",
+   "1",
+   "77",
+   "56",
+   "999",
+   "899",
+   "989",
+   "998",
+   "666666666666666",
+   "6666667666666",
+   "177777777777777",
+   "77777777777777771",
+   "9999999999999999999999999999",
+   "1211111",
+   "1237564",
+   "231",
+   "132",
+   "1000000",
+   "44534"
+  ]
+ },
+ "1040059": {
+  "solution": "n = int(input())\nflag = True\nprev = n % 10\nn = n // 10\nwhile n > 0:\n    digit = n % 10\n    if digit < prev:\n        flag = False\n    prev = digit\n    n = n // 10\nif flag:\n    print('YES')\nelse:\n    print('NO')\n",
+  "tests": [
+   "5321",
+   "7820",
+   "9663",
+   "9876543210",
+   "987654329",
+   "12345",
+   "54332222221111",
+   "987654341",
+   "98768974321",
+   "987654328",
+   "111111111",
+   "6543211",
+   "6593211",
+   "12",
+   "55",
+   "87",
+   "101"
+  ]
+ },
+ "8863506": {
+  "solution": "n = input()\ncount = 0\nfor c in n:\n    if int(c) % 2 == 0:\n        count += 1\n        print(str(count) + '-я четная цифра равна', c)\nif count == 0:\n    print('Четных цифр в числе нет')\n",
+  "tests": [
+   "256",
+   "13",
+   "4683",
+   "47264",
+   "1876438942",
+   "1357913579",
+   "18652430",
+   "8500",
+   "120000",
+   "1",
+   "2",
+   "1000"
+  ]
+ },
+ "1043171": {
+  "answer": "0*1*2*3*4*5*6*7*"
+ },
+ "1043173": {
+  "answer": "100*80*60*"
+ },
+ "1043172": {
+  "answer": "9*8*7*6*5*4*3*1*0*"
+ },
+ "1099127": {
+  "answer": "25"
+ },
+ "1099126": {
+  "answer": "105"
+ },
+ "1039718": {
+  "solution": "n = int(input())\nfor i in range(2, n + 1):\n    if n % i == 0:\n        print(i)\n        break\n",
+  "tests": [
+   "15",
+   "17",
+   "67834658736534870",
+   "40099",
+   "40591",
+   "42589",
+   "527",
+   "4087",
+   "2",
+   "4",
+   "9",
+   "1000003"
+  ]
+ },
+ "1043174": {
+  "solution": "n = int(input())\nfor i in range(1, n + 1):\n    if 5 <= i <= 9 or 17 <= i <= 37 or 78 <= i <= 87:\n        continue\n    print(i)\n",
+  "tests": [
+   "10",
+   "20",
+   "1",
+   "4",
+   "100",
+   "9",
+   "17",
+   "37",
+   "78",
+   "80",
+   "87",
+   "88"
+  ]
+ },
+ "8915390": {
+  "answer": "Цикл завершен.\n8"
+ },
+ "8915389": {
+  "answer": "2\n3"
+ },
+ "8915392": {
+  "answer": "6\n8\n10\nЦикл завершен."
+ },
+ "8915388": {
+  "answer": "9"
+ },
+ "8915391": {
+  "answer": "3\n4"
+ },
+ "8915429": {
+  "answer": "00\n11\n22"
+ },
+ "1109041": {
+  "solution": "n = int(input())\nproduct = 1\nwhile n > 0:\n    digit = n % 10\n    product = product * digit\n    n //= 10\nprint(product)\n",
+  "tests": [
+   "83432",
+   "100323",
+   "99923234",
+   "21",
+   "10",
+   "1",
+   "7",
+   "999",
+   "5050"
+  ]
+ },
+ "1109049": {
+  "solution": "n = int(input())\nwhile n > 9:\n    n //= 10\nprint(n)\n",
+  "tests": [
+   "24545",
+   "6570",
+   "90",
+   "1",
+   "5659",
+   "12352",
+   "102",
+   "10",
+   "5",
+   "43",
+   "9999999",
+   "100000"
+  ]
+ },
+ "1109023": {
+  "solution": "s = 0\nfor i in range(7):\n    n = int(input())\n    if n % 2 == 0:\n        s = s + n\nprint(s)\n",
+  "tests": [
+   "4352\n5\n34673\n679\n78\n654\n678600",
+   "0\n0\n78\n66656\n432\n2\n4",
+   "-2433\n-343\n47\n554349\n466553\n45665\n7",
+   "-1256\n145\n1000000\n-7\n0\n-8\n-10",
+   "1\n3\n5\n7\n9\n11\n13",
+   "2\n2\n2\n2\n2\n2\n2",
+   "-2\n-4\n0\n1\n1\n1\n1",
+   "0\n0\n0\n0\n0\n0\n0"
+  ]
+ },
+ "1103840": {
+  "solution": "count = 0\np = 1\nfor i in range(10):\n    x = int(input())\n    if x >= 0:\n        p = p * x\n        count = count + 1\nif count > 0:\n    print(count)\n    print(p)\nelse:\n    print('NO')\n",
+  "tests": [
+   "6\n453\n455623\n25\n0\n65\n112\n44\n3\n90",
+   "-44334\n-5\n-1\n-66\n-2\n-566\n3422\n-5\n-232343\n-3",
+   "55\n32434\n-76\n786\n1\n-86\n453\n-8\n-676\n-878",
+   "4\n9\n0\n65\n4\n-88\n-67534\n-8\n56\n1",
+   "-5\n-434\n-4\n-5\n-64\n-334\n-34\n-4\n-4\n-6",
+   "-1\n-2\n-3\n-4\n-5\n0\n-6\n-7\n-8\n-9",
+   "2\n2\n2\n2\n2\n2\n2\n2\n2\n2",
+   "0\n0\n0\n0\n0\n0\n0\n0\n0\n0",
+   "-1\n-1\n-1\n-1\n-1\n-1\n-1\n-1\n-1\n5",
+   "1\n2\n3\n4\n5\n6\n7\n8\n9\n10"
+  ]
+ },
+ "1109035": {
+  "solution": "n = int(input())\nmax_digit = -1\nwhile n > 0:\n    digit = n % 10\n    if digit % 3 == 0:\n        if digit > max_digit:\n            max_digit = digit\n    n = n // 10\nif max_digit == -1:\n    print('NO')\nelse:\n    print(max_digit)\n",
+  "tests": [
+   "46993845",
+   "6654",
+   "230000",
+   "128875",
+   "108887",
+   "1203",
+   "3021",
+   "1",
+   "3",
+   "9",
+   "12457",
+   "30"
+  ]
+ },
+ "9096442": {
+  "solution": "s = input()\n\nwhile len(s) < 10:\n    if len(s) % 4 == 0:\n        s = s + 'x'\n    elif len(s) % 5 == 0:\n        s = s + 'y'\n    else:\n        s = 'z' + s\n\ns = '@' + s\nprint(s)\n",
+  "tests": [
+   "eleven",
+   "demogorgon",
+   "mike",
+   "Dr_Br",
+   "Jim",
+   "a",
+   "abcdefghij",
+   "abcdefghijklmn",
+   "abcd"
+  ]
+ },
+ "9096434": {
+  "solution": "num = int(input())\ncnt = 0\ntotal = 0\nwhile num % 100 != 11:\n    if len(str(num)) > 7:\n        cnt += 1\n\n    total += 1\n    num = int(input())\n\nif len(str(num)) > 7:\n    cnt += 1\ntotal += 1\nprint(cnt, '/', total, sep='')\n",
+  "tests": [
+   "496\n1232\n4444111184\n86427975\n156\n211",
+   "2234634\n210\n34758954111",
+   "469732158772\n45631897541\n232\n3111954\n11",
+   "411611411220\n544242\n2411",
+   "467212\n42172615333\n42167927\n214267\n2412769\n79643110\n1461672\n134975511721\n7542311",
+   "421626\n1641762\n796431\n1245473452\n1346978721\n18791111",
+   "11",
+   "12345678911",
+   "1\n2\n3\n211"
+  ]
+ },
+ "1109021": {
+  "solution": "mx = -10 ** 6 - 1\ns = 0\nfor i in range(10):\n    x = int(input())\n    if x < 0:\n        s = s + x\n    if x < 0 and x > mx:\n        mx = x\nif s < 0:\n    print(s)\n    print(mx)\nelse:\n    print('NO')\n",
+  "tests": [
+   "543534\n-42\n454\n4\n2\n13\n-56\n-7\n644\n4",
+   "0\n7\n544\n34\n-7656\n54\n443\n-4\n-23\n-2323",
+   "5\n340900\n434\n56\n78\n909787\n767344\n0\n0\n7",
+   "-89\n-8888\n-76\n-6\n-44565\n-35\n-343\n-534\n-42\n-3",
+   "-1000000\n-1000000\n-1000000\n-1000000\n-1000000\n-1000000\n-1000000\n-1000000\n-1000000\n-1000000",
+   "0\n0\n0\n0\n0\n0\n0\n0\n0\n-1",
+   "1\n2\n3\n4\n5\n6\n7\n8\n9\n10",
+   "-5\n5\n-5\n5\n-5\n5\n-5\n5\n-5\n5"
+  ]
+ },
+ "8915453": {
+  "answer": "0*/+/+1*/+/+"
+ },
+ "8915454": {
+  "answer": "*#*#%&%&%&\n*#*#%&%&%&"
+ },
+ "1099170": {
+  "answer": "455667"
+ },
+ "1099169": {
+  "answer": "8"
+ },
+ "1046835": {
+  "solution": "n = int(input())\nfor i in range(n):\n    for j in range(3):\n        print(n, end=' ')\n    print()\n",
+  "tests": [
+   "8",
+   "4",
+   "1",
+   "3",
+   "2",
+   "5",
+   "9",
+   "7"
+  ]
+ },
+ "1047450": {
+  "solution": "n = int(input())\nfor i in range(1, n + 1):\n    for j in range(5):\n        print(i, end=' ')\n    print()\n",
+  "tests": [
+   "3",
+   "6",
+   "1",
+   "9",
+   "2",
+   "4",
+   "5",
+   "7"
+  ]
+ },
+ "1047695": {
+  "solution": "n = int(input())\nfor i in range(1, n + 1):\n    for j in range(1, 10):\n        print(i, '+', j, '=', i + j)\n    print()\n",
+  "tests": [
+   "1",
+   "3",
+   "2",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9"
+  ]
+ },
+ "1040098": {
+  "solution": "n = int(input())\nfor i in range(1, n + 1):\n    for j in range(i):\n        print(i, end='')\n    print()\n",
+  "tests": [
+   "5",
+   "3",
+   "9",
+   "1",
+   "2",
+   "4",
+   "12",
+   "20"
+  ]
+ },
+ "1040097": {
+  "solution": "n = int(input())\nk = n // 2 + 1\nfor i in range(1, k + 1):\n    for j in range(i):\n        print('*', end='')\n    print()\nfor i in range(k - 1, 0, -1):\n    for j in range(i):\n        print('*', end='')\n    print()\n",
+  "tests": [
+   "3",
+   "5",
+   "11",
+   "1",
+   "7",
+   "9",
+   "21",
+   "41"
+  ]
+ },
+ "1056433": {
+  "answer": "498"
+ },
+ "1056217": {
+  "solution": "n = int(input())\nfor i in range(1, n + 1):\n    print(i, end='')\n    for j in range(1, i + 1):\n        if i % j == 0:\n            print('+', end='')\n    print()\n",
+  "tests": [
+   "5",
+   "19",
+   "1",
+   "2",
+   "10",
+   "50",
+   "3",
+   "12",
+   "100"
+  ]
+ },
+ "1098955": {
+  "solution": "n = int(input())\nnum = 1\nfor i in range(1, n + 1):\n    for j in range(i):\n        print(num, end=' ')\n        num += 1\n    print()\n",
+  "tests": [
+   "3",
+   "6",
+   "1",
+   "2",
+   "8",
+   "15",
+   "4",
+   "5",
+   "20"
+  ]
+ },
+ "1101461": {
+  "solution": "a = int(input())\nb = int(input())\nfor i in range(a, b + 1):\n    count = 0\n    for j in range(1, i + 1):\n        if i % j == 0:\n            count += 1\n    if count == 2:\n        print(i)\n",
+  "tests": [
+   "2\n15",
+   "1\n5",
+   "1\n2",
+   "1\n100",
+   "432\n987",
+   "2\n3",
+   "10\n20",
+   "14\n16",
+   "1000\n2000"
+  ]
+ },
+ "1094777": {
+  "solution": "n = int(input())\ntotal = 0\nfor i in range(1, n + 1):\n    fact = 1\n    for j in range(1, i + 1):\n        fact *= j\n    total += fact\nprint(total)\n",
+  "tests": [
+   "3",
+   "1",
+   "2",
+   "10",
+   "20",
+   "4",
+   "5",
+   "15",
+   "50"
+  ]
+ },
+ "9096464": {
+  "solution": "n = int(input())\nm = int(input())\nfound = False\nfor a in range(1, n):\n    for b in range(1, n):\n        for c in range(1, n):\n            if a + 3 * b + 2 * c == m:\n                print(a, ' + 3×', b, ' + 2×', c, ' = ', m, sep='')\n                found = True\nif not found:\n    print('При заданных n и m решений не существует.')\n",
+  "tests": [
+   "5\n9",
+   "6\n7",
+   "8\n45",
+   "8\n38",
+   "15\n176",
+   "15\n81",
+   "2\n6",
+   "1\n6",
+   "3\n12",
+   "10\n30",
+   "20\n100"
+  ]
+ },
+ "1056213": {
+  "solution": "a = int(input())\nb = int(input())\nbest = 0\nbest_sum = 0\nfor i in range(a, b + 1):\n    total = 0\n    for j in range(1, i + 1):\n        if i % j == 0:\n            total += j\n    if total >= best_sum:\n        best_sum = total\n        best = i\nprint(best, best_sum)\n",
+  "tests": [
+   "1\n10",
+   "1\n100",
+   "10\n20",
+   "1\n1000",
+   "101\n110",
+   "35\n36",
+   "1\n2",
+   "61\n71",
+   "49\n56",
+   "1\n2000",
+   "100\n101",
+   "17\n19"
+  ]
+ },
+ "1101420": {
+  "solution": "n = int(input())\nfor i in range(1, n + 1):\n    for j in range(1, i + 1):\n        print(j, end='')\n    for j in range(i - 1, 0, -1):\n        print(j, end='')\n    print()\n",
+  "tests": [
+   "2",
+   "3",
+   "5",
+   "1",
+   "4",
+   "6",
+   "9",
+   "33",
+   "7",
+   "10"
+  ]
+ },
+ "9272741": {
+  "solution": "n = int(input())\nfor h in range(24):\n    for m in range(60):\n        if h ** n == m:\n            print(str(h).zfill(2) + ':' + str(m).zfill(2))\n",
+  "tests": [
+   "3",
+   "4",
+   "8",
+   "2",
+   "5",
+   "1",
+   "6",
+   "7",
+   "10"
+  ]
+ },
+ "1056216": {
+  "solution": "n = int(input())\nwhile n > 9:\n    total = 0\n    while n > 0:\n        total += n % 10\n        n = n // 10\n    n = total\nprint(n)\n",
+  "tests": [
+   "192",
+   "6",
+   "9",
+   "10",
+   "11",
+   "1",
+   "26",
+   "29",
+   "7465473856834",
+   "11111111111111111",
+   "734573659783465783465978346593487",
+   "99999999"
+  ]
+ }
+}

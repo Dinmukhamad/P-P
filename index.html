@@ -799,6 +799,19 @@ button.ls-row.ready:hover .ls-title{color:var(--blue-ink)}
 .ls-opt{display:flex;gap:10px;align-items:center;padding:10px 14px;border:1.5px solid var(--line);border-radius:12px;cursor:pointer}
 .ls-opt code{font-family:var(--font-mono)}
 .ls-ok{background:var(--ok-soft)}
+.ls-opt{align-items:flex-start}.ls-opt .ls-html{font-size:15px}
+.ls-sort{display:grid;gap:8px;padding:0;list-style:none;counter-reset:s}
+.ls-sort li{display:flex;gap:12px;align-items:center;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);counter-increment:s}
+.ls-sort li::before{content:counter(s);font:700 13px/1 var(--font-mono);color:var(--muted);min-width:18px}
+.ls-sort li>.ls-html{flex:1;font-size:15px}
+.ls-sort-btns{display:flex;gap:6px}
+.ls-match{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 14px;align-items:center}
+@media (max-width:640px){.ls-match{grid-template-columns:minmax(0,1fr)}}
+.ls-match select{width:100%}
+.ls-fill{display:block;line-height:2.4}
+.ls-fill .ls-blank{display:inline-block;width:auto;min-width:90px;max-width:100%;height:36px;margin:0 4px;padding:0 8px;border-radius:8px;border:1.5px solid var(--line-2);background:var(--surface);color:inherit;font:500 15px var(--font-mono)}
+.ls-tbl{border-collapse:collapse}.ls-tbl th,.ls-tbl td{border:1px solid var(--line-2);padding:8px 12px;text-align:center}.ls-tbl td:first-child{text-align:left}
+.ls-tbl input{width:18px;height:18px;accent-color:var(--blue)}
 .ls-play{display:grid;grid-template-columns:2fr repeat(3,1fr);gap:10px}
 @media (max-width:640px){.ls-play{grid-template-columns:1fr 1fr 1fr}.ls-play label:first-child{grid-column:1/-1}}
 .ls-play input{width:100%;height:42px;padding:0 10px;border-radius:10px;border:1.5px solid var(--line-2);background:var(--surface);color:inherit}
@@ -809,6 +822,21 @@ button.ls-row.ready:hover .ls-title{color:var(--blue-ink)}
 .ls-cell i{font:700 10px/1 var(--font-mono);font-style:normal;min-height:10px;color:var(--blue-ink)}
 .ls-cell.on{background:var(--gold-soft);border-color:var(--gold-deep)}
 .ls-res{font-size:18px}
+.ls-html{display:grid;gap:10px;min-width:0;font-size:16px;line-height:1.6}
+.ls-html>*{margin:0}
+.ls-html h3{font-size:20px;margin-top:6px}.ls-html h4{font-size:17px}
+.ls-html img{max-width:100%;height:auto;border-radius:10px;background:#fff}
+.ls-html pre{overflow-x:auto;padding:12px 14px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);font:500 14px/1.5 var(--font-mono)}
+.ls-html code{font-family:var(--font-mono);font-size:.92em;background:var(--surface-2);padding:1px 5px;border-radius:6px}
+.ls-html pre code{background:none;padding:0;font-size:inherit}
+.ls-html table{border-collapse:collapse;display:block;overflow-x:auto;max-width:100%;font-size:14.5px}
+.ls-html th,.ls-html td{border:1px solid var(--line-2);padding:6px 10px;vertical-align:top;text-align:left}
+.ls-html th{background:var(--surface-2)}
+.ls-html td pre{margin:0;padding:4px 6px;border:0;background:none}
+.ls-html details{border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.ls-html summary{cursor:pointer;font-weight:650}
+.ls-html .note,.ls-html p.note{padding:12px 14px;border-radius:12px;background:var(--blue-soft)}
+.ls-html ul,.ls-html ol{padding-left:22px;display:grid;gap:4px}
 /* AI review under a task, the warm-up or the interview answers */
 .ai-box{display:grid;gap:10px;margin-top:14px;padding-top:14px;border-top:1px dashed var(--line-2)}
 .ai-res{display:grid;gap:8px;padding:12px 14px;border-radius:14px;background:var(--surface-2);border:1px solid var(--line)}
@@ -1669,7 +1697,8 @@ const lsKey=(id,step)=>`${id}:${step}`;
 const lsRec=(id,step)=>state.notes.st[lsKey(id,step)]||{};
 function lsSet(id,step,patch){const k=lsKey(id,step);state.notes.st[k]={...(state.notes.st[k]||{}),...patch}}
 const lsDone=(id,s)=>!!lsRec(id,s.id).ok;
-const lsScored=L=>L.steps.filter(s=>s.type==='predict'||s.type==='choice'||s.type==='task');
+const LS_QUIZ=new Set(['predict','choice','input','task','matching','sorting','fill-blanks','table']);  /* survey is read, not scored */
+const lsScored=L=>L.steps.filter(s=>LS_QUIZ.has(s.type));
 function lsPoints(L){const all=lsScored(L);return[all.filter(s=>lsDone(L.id,s)).length,all.length]}
 function lsGo(id,step){location.hash=id?`u${id}${step?'/'+(step+1):''}`:'lessons'}
 
@@ -1692,7 +1721,7 @@ function lsRowHtml(l,passed){
 }
 function lsLessonHtml(L){
   const step=Math.min(RL.step,L.steps.length-1),s=L.steps[step],[got,all]=lsPoints(L);
-  const strip=L.steps.map((x,k)=>{const icn=x.type==='task'?'code':x.type==='predict'||x.type==='choice'?'target':x.type==='playground'?'sliders':x.type==='done'?'flag':'book';
+  const strip=L.steps.map((x,k)=>{const icn=x.type==='task'?'code':LS_QUIZ.has(x.type)?'target':x.type==='playground'?'sliders':x.type==='done'?'flag':'book';
     return`<button class="ls-sq${k===step?' now':''}${x.id&&lsDone(L.id,x)?' done':''}" type="button" data-ls-step="${k}" aria-label="Шаг ${k+1}: ${esc(x.title)}" title="${esc(x.title)}">${icon(icn)}</button>`}).join('');
   return`<section class="ls-lesson"><div class="row"><button class="btn btn-sm" type="button" data-ls-back>${icon('left')} Оглавление</button><span class="spacer"></span><span class="small muted">${got} из ${all} баллов</span></div>
     <div><span class="eyebrow">${esc(L.section)} · урок ${esc(L.num)}</span><h1>${esc(L.title)}</h1></div>
@@ -1703,29 +1732,82 @@ function lsLessonHtml(L){
 function lsStepHtml(L,s,step){
   const h=`<h2 class="st-title">${esc(s.title)}</h2>`;
   if(s.type==='theory')return h+paras(s.text)+(s.code?codeBlock(s.code,s.out):'');
+  /* course steps: the HTML was cleaned at build time (tools/stepik/stepik_lessons.py), only safe tags and https links remain */
+  if(s.type==='html')return h+`<div class="ls-html">${s.html}</div>`;
   if(s.type==='playground')return h+lsPlayHtml(L.goal);
   const rec=lsRec(L.id,s.id);
   if(s.type==='predict')return h+`<p>Что выведет программа? Запиши вывод точно, как он появится.</p>${codeBlock(s.code)}
     <textarea class="answer" id="ls-ans" rows="2" spellcheck="false" autocapitalize="off" placeholder="Вывод программы…">${esc(rec.code||'')}</textarea>
     <div class="row"><button class="btn st-submit" type="button" data-ls-answer="${s.id}">Проверить</button></div>${lsVerdict(rec,s.explain)}`;
-  if(s.type==='choice')return h+`<p>${md(s.question)}</p><div class="ls-options" role="radiogroup">${s.options.map((o,k)=>`<label class="ls-opt"><input type="radio" name="ls-opt" value="${k}" ${rec.code===String(k)?'checked':''}><code>${esc(o)}</code></label>`).join('')}</div>
+  if(s.type==='choice'&&!s.html)return h+`<p>${md(s.question)}</p><div class="ls-options" role="radiogroup">${s.options.map((o,k)=>`<label class="ls-opt"><input type="radio" name="ls-opt" value="${k}" ${rec.code===String(k)?'checked':''}><code>${esc(o)}</code></label>`).join('')}</div>
     <div class="row"><button class="btn st-submit" type="button" data-ls-answer="${s.id}">Проверить</button></div>${lsVerdict(rec,s.explain)}`;
+  if(s.type==='input')return h+`<div class="ls-html">${s.html}</div>
+    <textarea class="answer" id="ls-ans" rows="2" spellcheck="false" autocapitalize="off" placeholder="${s.numeric?'Число…':'Ответ…'}">${esc(rec.code||'')}</textarea>
+    <div class="row"><button class="btn st-submit" type="button" data-ls-answer="${s.id}">Проверить</button></div>${lsVerdict(rec,rec.ok?`Ответ: <code>${esc(s.answer)}</code>.`:'')}`;
   if(s.type==='task')return h+lsTaskHtml(L,s,rec);
+  if(s.html&&LS_COURSE_QUIZ.has(s.type))return h+`<div class="ls-html">${s.html}</div>${lsQuizHtml(s,rec)}
+    <div class="row"><button class="btn st-submit" type="button" data-ls-answer="${s.id}">${s.type==='survey'?'Ответить':'Проверить'}</button>${s.link?`<span class="spacer"></span><a class="xs muted" href="${esc(s.link)}" target="_blank" rel="noopener noreferrer">Этот вопрос на Stepik</a>`:''}</div>
+    ${s.type==='survey'?(rec.n?'<div class="note ls-ok">Ответ сохранён. Это опрос: верного ответа нет.</div>':''):lsVerdict(rec,rec.ok?lsRightHtml(s):'')}`;
   const[got,all]=lsPoints(L);
   return h+`<p>${md(L.goal)}</p><p><b>Решено ${got} из ${all}.</b> ${got===all?'Урок закрыт полностью.':'Вернись к шагам без зелёной отметки.'}</p>
     <ul><li><code>s[a:b]</code> — от a до b, b не входит</li><li><code>s[:n]</code> — первые n, <code>s[-n:]</code> — последние n</li><li><code>s[::2]</code> — каждый второй, <code>s[::-1]</code> — наоборот</li><li>срез не падает за границей, строку изменить нельзя</li></ul>
     <div class="row"><button class="btn" type="button" data-ls-back>${icon('left')} К оглавлению</button><button class="btn" type="button" data-ls-week="4">Больше задач на строки: неделя 4</button></div>`;
 }
+/* course questions (choice with HTML options, sorting, matching, fill-blanks, table, survey): answers in lessons/*.json */
+const LS_COURSE_QUIZ=new Set(['choice','survey','sorting','matching','fill-blanks','table']);
+const lsSaved=rec=>{try{return JSON.parse(rec.code||'null')}catch(e){return null}};
+let lsSort=null;
+function lsQuizHtml(s,rec){
+  const was=lsSaved(rec);
+  if(s.type==='choice'||s.type==='survey'){const t=s.multiple?'checkbox':'radio',sel=new Set(Array.isArray(was)?was:[]);
+    return`${s.multiple?'<p class="small muted">Верных вариантов может быть несколько.</p>':''}<div class="ls-options">${s.options.map((o,k)=>`<label class="ls-opt"><input type="${t}" name="ls-opt" value="${k}" ${sel.has(k)?'checked':''}><span class="ls-html">${o}</span></label>`).join('')}</div>`}
+  if(s.type==='sorting'){lsSort=Array.isArray(was)&&was.length===s.items.length?was.slice():s.items.map((_,k)=>k);
+    return`<p class="small muted">Расставь по порядку кнопками ↑ и ↓.</p><ol class="ls-sort" id="ls-sort">${lsSortItems(s)}</ol>`}
+  if(s.type==='matching')return`<p class="small muted">Для каждого элемента слева выбери пару справа.</p><div class="ls-match">${s.first.map((f,i)=>`<div class="ls-html">${f}</div><select class="select" data-ls-m="${i}"><option value="">—</option>${s.second_text.map((t,j)=>`<option value="${j}" ${Array.isArray(was)&&was[i]===j?'selected':''}>${esc(t)}</option>`).join('')}</select>`).join('')}</div>`;
+  if(s.type==='fill-blanks'){let b=0;return`<div class="ls-fill ls-html">${s.parts.map(p=>{if(p.t==='text')return p.html;const k=b++,v=Array.isArray(was)?was[k]??'':'';
+    return p.options.length?`<select class="select ls-blank" data-ls-b="${k}"><option value="">—</option>${p.options.map(o=>`<option ${o===v?'selected':''}>${esc(o)}</option>`).join('')}</select>`:`<input class="qa-text ls-blank" data-ls-b="${k}" value="${esc(v)}" autocomplete="off" spellcheck="false" autocapitalize="off">`}).join('')}</div>`}
+  if(s.type==='table'){const t=s.checkbox?'checkbox':'radio';
+    return`<div class="table-wrap"><table class="ls-tbl"><thead><tr><th>${esc(s.desc||'')}</th>${s.cols.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${s.rows.map((r,i)=>`<tr><td class="ls-html">${r}</td>${s.cols.map((_,j)=>`<td><input type="${t}" name="ls-t${i}" data-ls-t="${i}:${j}" aria-label="строка ${i+1}, столбец ${j+1}" ${Array.isArray(was?.[i])&&was[i].includes(j)?'checked':''}></td>`).join('')}</tr>`).join('')}</tbody></table></div>`}
+  return'';
+}
+const lsSortItems=s=>lsSort.map((k,pos)=>`<li><span class="ls-html">${s.items[k]}</span><span class="ls-sort-btns"><button class="btn btn-sm" type="button" data-ls-move="${pos}:-1" ${pos?'':'disabled'} aria-label="Выше">↑</button><button class="btn btn-sm" type="button" data-ls-move="${pos}:1" ${pos<lsSort.length-1?'':'disabled'} aria-label="Ниже">↓</button></span></li>`).join('');
+function lsMove(pos,dir){const L=RL.lessons[RL.id],s=L.steps[RL.step],j=pos+dir;if(!lsSort||j<0||j>=lsSort.length)return;[lsSort[pos],lsSort[j]]=[lsSort[j],lsSort[pos]];$('#ls-sort').innerHTML=lsSortItems(s);$(`[data-ls-move="${j}:${dir}"]`)?.focus()}
+/* the right answer is shown after a correct answer only, as on the course */
+function lsRightHtml(s){
+  if(s.type==='choice')return'';
+  if(s.type==='sorting')return'';
+  if(s.type==='fill-blanks')return`Ответы: ${s.blanks.map(b=>`<code>${esc(b[0])}</code>`).join(', ')}.`;
+  return'';
+}
+/* what the learner chose, and whether it is right */
+function lsCollect(s){
+  if(s.type==='choice'||s.type==='survey'){const v=[...document.querySelectorAll('input[name="ls-opt"]:checked')].map(x=>Number(x.value));
+    if(!v.length)return{err:'Выбери вариант.'};return{v,ok:s.type==='survey'||v.length===s.right.length&&v.every(x=>s.right.includes(x))}}
+  if(s.type==='sorting')return{v:lsSort.slice(),ok:lsSort.every((k,i)=>k===s.order[i])};
+  if(s.type==='matching'){const v=s.first.map((_,i)=>{const x=$(`[data-ls-m="${i}"]`).value;return x===''?null:Number(x)});
+    if(v.some(x=>x===null))return{err:'Выбери пару для каждого элемента.'};return{v,ok:v.every((x,i)=>x===s.match[i])}}
+  if(s.type==='fill-blanks'){const v=s.blanks.map((_,k)=>$(`[data-ls-b="${k}"]`).value.trim());
+    if(v.some(x=>!x))return{err:'Заполни все пропуски.'};
+    const eq=(a,b)=>a===b.trim()||a.toLowerCase()===b.trim().toLowerCase()||(Number.isFinite(Number(a.replace(',','.')))&&Number(a.replace(',','.'))===Number(b));
+    return{v,ok:v.every((x,k)=>s.blanks[k].some(b=>eq(x,b)))}}
+  if(s.type==='table'){const v=s.rows.map((_,i)=>[...document.querySelectorAll(`[data-ls-t^="${i}:"]:checked`)].map(x=>Number(x.dataset.lsT.split(':')[1])));
+    if(!s.checkbox&&v.some(r=>!r.length))return{err:'Отметь ответ в каждой строке.'};
+    return{v,ok:v.every((r,i)=>r.length===s.cells[i].length&&r.every(j=>s.cells[i].includes(j)))}}
+  return{err:'Неизвестный вид вопроса.'};
+}
 const lsVerdict=(rec,explain)=>rec.n?rec.ok?`<div class="note ls-ok">${icon('check')} <b>Верно.</b> ${md(explain)}</div>`:`<div class="note warn">${WRONG}</div>`:'';
 function lsTaskHtml(L,s,rec){
   const id=lsKey(L.id,s.id),code=rec.code??s.starter,shown=rec.h||0,tried=rec.n>0;
   const hints=s.hints.slice(0,Math.min(shown,3)).map((t,k)=>`<div class="note"><b>H${k+1}.</b> ${md(t)}</div>`).join('');
-  const next=shown<3?`<button class="btn btn-sm btn-ghost" type="button" data-ls-hint="${s.id}" ${tried?'':'disabled'}>Подсказка H${shown+1}</button>`:`<button class="btn btn-sm btn-ghost" type="button" data-ls-hint="${s.id}" ${shown===3?'':'disabled'}>H4 · Решение</button>`;
-  return`<div class="task-text">${paras(s.text)}</div><h4 class="st-sub">Формат входных данных</h4><p>${md(s.input)}</p><h4 class="st-sub">Формат выходных данных</h4><p>${md(s.output)}</p>
-    <div class="table-wrap"><table class="st-tests"><thead><tr><th>№</th><th>Ввод</th><th>Вывод</th></tr></thead><tbody>${s.tests.filter(t=>t.shown).map((t,k)=>`<tr><td>${k+1}</td><td><pre>${esc(showIn(t.in))}</pre></td><td><pre>${esc(t.out)}</pre></td></tr>`).join('')}</tbody></table></div>
+  const nh=s.hints.length;
+  const next=shown<nh?`<button class="btn btn-sm btn-ghost" type="button" data-ls-hint="${s.id}" ${tried?'':'disabled'}>Подсказка H${shown+1}</button>`:`<button class="btn btn-sm btn-ghost" type="button" data-ls-hint="${s.id}" ${tried&&shown>=nh?'':'disabled'} title="${tried?'':'Откроется после своей попытки'}">H4 · Решение</button>`;
+  const statement=s.html?`<div class="ls-html">${s.html}</div>`:`<div class="task-text">${paras(s.text)}</div><h4 class="st-sub">Формат входных данных</h4><p>${md(s.input)}</p><h4 class="st-sub">Формат выходных данных</h4><p>${md(s.output)}</p>`;
+  const sampleTable=s.html&&/<table/i.test(s.html)?'':`<div class="table-wrap"><table class="st-tests"><thead><tr><th>№</th><th>Ввод</th><th>Вывод</th></tr></thead><tbody>${s.tests.filter(t=>t.shown).map((t,k)=>`<tr><td>${k+1}</td><td><pre>${esc(showIn(t.in))}</pre></td><td><pre>${esc(t.out)}</pre></td></tr>`).join('')}</tbody></table></div>`;
+  return`${statement}${sampleTable}
+    <p class="xs muted">${s.tests.length} ${s.tests.length===1?'тест':s.tests.length<5?'теста':'тестов'}, из них видимых: ${s.tests.filter(t=>t.shown).length}.${s.link?` <a href="${esc(s.link)}" target="_blank" rel="noopener noreferrer">Эта задача на Stepik</a>`:''}</p>
     <div class="code-ed"><pre class="gutter" aria-hidden="true">${lineNums(code)}</pre><textarea class="editor" id="ls-code" data-lcode="${s.id}" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" rows="${Math.min(22,Math.max(6,code.split('\n').length+1))}" aria-label="Код решения">${esc(code)}</textarea></div>
     <div class="row"><button class="btn st-submit" type="button" data-ls-check="${s.id}">Отправить на проверку</button><button class="btn btn-sm" type="button" data-ls-run="${s.id}">${icon('play')} Запустить на примере</button><span class="spacer"></span>${shown<4?next:''}</div>
-    ${hints}${shown===4?`<details class="more solution" open><summary>H4 · Решение</summary><div>${codeBlock(s.solution)}<div class="note warn">Закрой решение и напиши заново своими словами.</div></div></details>`:''}
+    ${hints}${shown>=4?`<details class="more solution" open><summary>H4 · Решение</summary><div>${codeBlock(s.solution)}<div class="note warn">Закрой решение и напиши заново своими словами.</div></div></details>`:''}
     <div class="runout" id="ls-out" hidden></div>${aiBox(`u${L.id}:${s.id}`)}${PY_OK?'':'<p class="xs muted">Запуск кода работает на сайте.</p>'}`;
 }
 /* Python slicing, as CPython computes it: the playground must show exactly what Python would */
@@ -1766,8 +1848,10 @@ function lsRefresh(focus){const y=window.scrollY;render();window.scrollTo({top:y
 function lsAnswer(sid){
   const L=RL.lessons[RL.id],s=lsStepById(L,sid),rec=lsRec(L.id,sid);
   let ok,given;
-  if(s.type==='choice'){const r=document.querySelector('input[name="ls-opt"]:checked');if(!r){toast('Выбери вариант.');return}given=r.value;ok=Number(r.value)===s.right}
-  else{given=$('#ls-ans').value;if(!given.trim()){toast('Сначала впиши ответ.');return}ok=normOut(given)===normOut(s.answer)}
+  if(LS_COURSE_QUIZ.has(s.type)&&s.html){const r=lsCollect(s);if(r.err){toast(r.err);return}given=JSON.stringify(r.v);ok=r.ok}
+  else if(s.type==='choice'){const r=document.querySelector('input[name="ls-opt"]:checked');if(!r){toast('Выбери вариант.');return}given=r.value;ok=Number(r.value)===s.right}
+  else{given=$('#ls-ans').value;if(!given.trim()){toast('Сначала впиши ответ.');return}
+    ok=normOut(given)===normOut(s.answer)||(s.numeric&&Number.isFinite(Number(given.trim().replace(',','.')))&&Math.abs(Number(given.trim().replace(',','.'))-Number(s.answer))<1e-9)}
   lsSet(L.id,sid,{code:given.slice(0,5000),n:(rec.n||0)+1,ok:!!rec.ok||ok});persist();lsRefresh();
 }
 const lsOut=(html,cls='')=>{const o=$('#ls-out');if(!o)return;o.hidden=false;o.className='runout '+cls;o.innerHTML=html};
@@ -1783,7 +1867,7 @@ async function lsCheck(sid){
   const L=RL.lessons[RL.id],s=lsStepById(L,sid);if(!PY_OK){toast('Проверка работает только на сайте.');return}
   const code=$('#ls-code').value,id=L.id;
   lsOut(`<p class="small muted">${loadingNote()}</p>`);
-  let r;try{r=await pyRun({mode:'test',kind:'io',code,tests:s.tests.map(t=>({in:t.in,out:t.out}))},8000)}catch(e){lsOut(`<p class="error">Python не загрузился: ${esc(e.message)}. Проверь интернет.</p>`);return}
+  let r;try{r=await pyRun({mode:'test',kind:'io',num:!!s.num,code,tests:s.tests.map(t=>({in:t.in,out:t.out}))},Math.max(8000,s.tests.length*800))}catch(e){lsOut(`<p class="error">Python не загрузился: ${esc(e.message)}. Проверь интернет.</p>`);return}
   const rec=lsRec(id,sid),n=(rec.n||0)+1;
   if(r.timeout||r.fatal){lsSet(id,sid,{code:code.slice(0,5000),n});persist();lsRefresh();lsOut(`<p class="error">${r.timeout?'Время вышло: скорее всего, бесконечный цикл или лишний input().':esc(r.fatal)}</p>`,'bad');return}
   const passed=r.results.filter(x=>x.ok).length,all=passed===r.results.length,bad=r.results.findIndex(x=>!x.ok);
@@ -1792,10 +1876,11 @@ async function lsCheck(sid){
   if(bad>=0){const t=s.tests[bad],res=r.results[bad];detail=`<div class="fail"><b>Тест ${bad+1}${t.shown?'':' (скрытый)'} не пройден.</b><div class="ex"><div><span>ввод</span><pre>${esc(showIn(t.in))}</pre></div><div><span>ожидалось</span><pre>${esc(t.out)}</pre></div><div><span>получено</span><pre>${esc(res.got)||'(пусто)'}</pre></div></div>${res.err?`<pre class="error">${esc(res.err)}</pre>`:''}</div>`}
   lsOut(`<p class="small"><b>${passed} из ${r.results.length}</b> ${all?'— все тесты пройдены. Задача решена!':'тестов пройдено.'}</p>${detail}`,all?'ok':'bad');
 }
-function lsHint(sid){const L=RL.lessons[RL.id],rec=lsRec(L.id,sid);if(!rec.n){toast('Сначала своя попытка.');return}lsSet(L.id,sid,{h:Math.min(4,(rec.h||0)+1)});persist();lsRefresh()}
+function lsHint(sid){const L=RL.lessons[RL.id],s=lsStepById(L,sid),rec=lsRec(L.id,sid);if(!rec.n){toast('Сначала своя попытка.');return}
+  const h=(rec.h||0)>=s.hints.length?4:(rec.h||0)+1;lsSet(L.id,sid,{h});persist();lsRefresh()}
 function lsStepTo(k){const L=RL.lessons[RL.id];if(!L||k<0||k>=L.steps.length)return;lsGo(L.id,k)}
 /* theory and playground count as read when opened */
-function lsMarkRead(){const L=RL.lessons[RL.id];if(!L||view!=='lessons')return;const s=L.steps[Math.min(RL.step,L.steps.length-1)];if((s.type==='theory'||s.type==='playground')&&!lsDone(L.id,s)){lsSet(L.id,s.id,{ok:true});persistSoon()}}
+function lsMarkRead(){const L=RL.lessons[RL.id];if(!L||view!=='lessons')return;const s=L.steps[Math.min(RL.step,L.steps.length-1)];if((s.type==='theory'||s.type==='html'||s.type==='playground')&&!lsDone(L.id,s)){lsSet(L.id,s.id,{ok:true});persistSoon()}}
 function lsClick(t){
   const d=t.dataset;
   if(d.lsOpen)lsGo(d.lsOpen,0);
@@ -1808,6 +1893,7 @@ function lsClick(t){
   else if(d.lsHint)lsHint(d.lsHint);
   else if(d.lsPreset!==undefined){const[a,b,c]=d.lsPreset.split(',');Object.assign(RL.play,{a,b,c});for(const el of $$('[data-ls-play]'))el.value=RL.play[el.dataset.lsPlay];const o=$('#ls-play-out');if(o)o.innerHTML=lsPlayOut()}
   else if('lsRetry'in d){RL.err='';render()}
+  else if(d.lsMove){const[pos,dir]=d.lsMove.split(':').map(Number);lsMove(pos,dir)}
 }
 
 /* ---------- view: roadmap (Python topics from roadmap.sh, tied to the weeks of the course) ---------- */
@@ -2520,7 +2606,7 @@ function aiPayload(key){
     if(!(rec.n>0))return{err:'Сначала своя попытка: нажми «Отправить на проверку», затем проси отзыв ИИ.'};
     const answer=($('#ls-code')?.value??rec.code??'').trim();
     if(!answer)return{err:'Сначала напиши код.'};
-    return{kind:'code',topic:`Урок ${L.num} «${L.title}»`,week:`Урок ${L.num} курса: ${L.title}. Цель: ${L.goal}`,task:[s.title,s.text,`Вход: ${s.input}`,`Выход: ${s.output}`].join('\n\n'),
+    return{kind:'code',topic:`Урок ${L.num} «${L.title}»`,week:`Урок ${L.num} курса: ${L.title}. Цель: ${L.goal}`,task:s.html?(()=>{const d=document.createElement('div');d.innerHTML=s.html;return d.textContent.replace(/\n{3,}/g,'\n\n').trim().slice(0,11000)})():[s.title,s.text,`Вход: ${s.input}`,`Выход: ${s.output}`].join('\n\n'),
       answer,reference:s.solution,tests:rec.ok?'Автотесты пройдены.':`Автотесты не пройдены (попыток: ${rec.n}).`};
   }
   const wk=key.match(/^w(\d+)d5:week$/);
@@ -2715,7 +2801,7 @@ function closeDlg(id){const d=$('#'+id);if(d?.open)d.close()}
 document.addEventListener('click',e=>{
   if(e.target.closest('.toc-day'))tocToggle(false);
   const rb=e.target.closest('[data-restore]');if(rb){srvRestore(Number(rb.dataset.restore));return}
-  const ls=e.target.closest('[data-ls-open],[data-ls-back],[data-ls-step],[data-ls-week],[data-ls-answer],[data-ls-check],[data-ls-run],[data-ls-hint],[data-ls-preset],[data-ls-retry]');if(ls){if(!ls.disabled)lsClick(ls);return}
+  const ls=e.target.closest('[data-ls-open],[data-ls-back],[data-ls-step],[data-ls-week],[data-ls-answer],[data-ls-check],[data-ls-run],[data-ls-hint],[data-ls-preset],[data-ls-retry],[data-ls-move]');if(ls){if(!ls.disabled)lsClick(ls);return}
   const aib=e.target.closest('[data-ai]');if(aib){if(!aib.disabled)aiCheck(aib.dataset.ai);return}
   const aid=e.target.closest('[data-ai-draft]');if(aid){if(!aid.disabled)aiDraft(aid.dataset.aiDraft);return}
   const rm=e.target.closest('[data-rm-tick],[data-rm-open],[data-rm-day],[data-rm-week],[data-rm-mode]');if(rm){if(!rm.disabled)rmClick(rm);return}

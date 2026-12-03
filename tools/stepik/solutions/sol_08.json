@@ -1,0 +1,95 @@
+{
+ "1099181": {
+  "answer": "4"
+ },
+ "1109825": {
+  "solution": "n = int(input())\ns = 0\nwhile n > 0:\n    if n % 2 == 0:\n        s += n % 10\n    n //= 10\nprint(s)\n",
+  "tests": [
+   "23",
+   "435645",
+   "339115",
+   "1101",
+   "6679756",
+   "1",
+   "2",
+   "8",
+   "10",
+   "2468024680",
+   "13579"
+  ]
+ },
+ "1109826": {
+  "solution": "n = 8\ncount = 0\nmaximum = -10 ** 13\nfor i in range(1, n + 1):\n    x = int(input())\n    if x % 4 == 0:\n        count += 1\n        if x > maximum:\n            maximum = x\nif count > 0:\n    print(count)\n    print(maximum)\nelse:\n    print('NO')\n",
+  "tests": [
+   "16\n12\n24\n32\n4\n-4\n0\n200",
+   "17\n465861\n1\n3\n33\n3455\n7\n900777",
+   "128\n36\n392\n2048\n355416\n399941644\n1\n323444556101",
+   "-17\n465861\n1\n-3\n33\n3455\n7\n-900777",
+   "-1\n-2\n-3\n-8\n-12\n3\n5\n10",
+   "1\n1\n1\n1\n-100\n-80\n-60\n-40",
+   "0\n0\n0\n0\n0\n0\n0\n0",
+   "-1000000000000\n1\n1\n1\n1\n1\n1\n1",
+   "1000000000000\n-1000000000000\n4\n8\n3\n5\n7\n9",
+   "1\n2\n3\n5\n6\n7\n9\n-4"
+  ]
+ },
+ "1109827": {
+  "solution": "n = 4\ncount = 0\nmaximum = -10 ** 9\nfor i in range(1, n + 1):\n    x = int(input())\n    if x % 2 != 0:\n        count += 1\n        if x > maximum:\n            maximum = x\nif count > 0:\n    print(count)\n    print(maximum)\nelse:\n    print('NO')\n",
+  "tests": [
+   "53342243\n567\n77651\n9",
+   "237\n2\n8\n439",
+   "645469\n5343\n111\n139",
+   "2\n980\n228\n4",
+   "-1\n-3\n-5\n-7",
+   "0\n0\n0\n0",
+   "-100000000\n100000000\n-99999999\n2",
+   "99999999\n1\n2\n3",
+   "-7\n4\n-3\n8"
+  ]
+ },
+ "1016830": {
+  "solution": "n = int(input())\nprint('*' * 19)\nfor i in range(n - 2):\n    print('*' + ' ' * 17 + '*')\nprint('*' * 19)\n",
+  "tests": [
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "10",
+   "18",
+   "19"
+  ]
+ },
+ "1040706": {
+  "solution": "n = int(input())\nwhile n > 999:\n    n //= 10\nprint(n % 10)\n",
+  "tests": [
+   "100000000",
+   "3459087654",
+   "134",
+   "6765409",
+   "289",
+   "1234",
+   "87654",
+   "100",
+   "999",
+   "1000",
+   "12345678901234567890"
+  ]
+ },
+ "1040707": {
+  "solution": "n = int(input())\nlast = n % 10\ncount3 = 0\ncount_last = 0\ncount_even = 0\nsum_big5 = 0\nprod_big7 = 1\ncount05 = 0\nwhile n > 0:\n    d = n % 10\n    if d == 3:\n        count3 += 1\n    if d == last:\n        count_last += 1\n    if d % 2 == 0:\n        count_even += 1\n    if d > 5:\n        sum_big5 += d\n    if d > 7:\n        prod_big7 *= d\n    if d == 0 or d == 5:\n        count05 += 1\n    n //= 10\nprint(count3)\nprint(count_last)\nprint(count_even)\nprint(sum_big5)\nprint(prod_big7)\nprint(count05)\n",
+  "tests": [
+   "56639",
+   "56689932106",
+   "255",
+   "79",
+   "7345673577347653745971746593724657983426578934697853",
+   "4375693476597384657923",
+   "1",
+   "10",
+   "3333",
+   "88889999",
+   "1000000"
+  ]
+ }
+}

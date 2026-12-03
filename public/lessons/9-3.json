@@ -1,0 +1,377 @@
+{
+ "id": "9-3",
+ "num": "9.3",
+ "title": "Методы строк. Часть 1",
+ "section": "Строковый тип данных",
+ "goal": "Урок 9.3 курса «Поколение Python». Задачи проверяются прямо здесь: эталоны и тесты написаны для этого сайта.",
+ "source": "https://stepik.org/lesson/296416/step/1",
+ "steps": [
+  {
+   "type": "html",
+   "title": "Тема урока: строки",
+   "html": "<ol>\n\t<li>Метод <code>capitalize()</code></li>\n\t<li>Метод <code>swapcase()</code></li>\n\t<li>Метод <code>title()</code></li>\n\t<li>Метод <code>lower()</code></li>\n\t<li>Метод <code>upper()</code></li>\n</ol>\n\n<p><strong>Аннотация.</strong> Строковый тип данных, основные методы конвертации регистра.</p>\n\n<h3>Методы и функции</h3>\n\n<p>Мы уже знакомы с некоторыми встроенными функциями: <code>min()</code>, <code>max()</code>, <code>len()</code>, <code>int()</code>, <code>float()</code> и так далее. Метод – специализированная функция, тесно связанная с объектом. Как и функция, метод вызывается для выполнения отдельной задачи, но он вызывается для определенного объекта и “знает” о своем целевом объекте во время выполнения.</p>\n\n<p>Таким образом: метод — функция, применяемая к объекту. В данном случае к строке. Метод вызывается в виде <code>имя_объекта.имя_метода(параметры)</code>.</p>\n\n<p>Например, <code>s.find('e')</code> — это применение к строке <code>s</code> метода <code>find</code> с одним параметром <code>'e'</code>.</p>\n\n<p>Методы строкового типа данных можно разделить на три группы:</p>\n\n<ol>\n\t<li><strong>Конвертация регистра;</strong></li>\n\t<li>Поиск и замена;</li>\n\t<li>Классификация символов.</li>\n</ol>\n\n<h3>Конвертация регистра</h3>\n\n<p>Методы в этой группе выполняют преобразование регистра для строк.</p>\n\n<h4>Метод capitalize()</h4>\n\n<p>Метод <code>capitalize()</code> возвращает копию строки <code>s</code>, в которой первый символ имеет верхний регистр, а все остальные символы имеют нижний регистр.</p>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>s = 'foO BaR BAZ quX'\nprint(s.capitalize())\n</code></pre>\n\n<p>выводит:</p>\n\n<pre><code>Foo bar baz qux</code></pre>\n\n<p>Символы, не являющиеся буквами алфавита, остаются неизменными.</p>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>s = 'foo123#BAR#.'\nprint(s.capitalize())</code></pre>\n\n<p>выводит:</p>\n\n<pre><code>Foo123#bar#.</code></pre>\n\n<h4>Метод swapcase()</h4>\n\n<p>Метод <code>swapcase()</code> возвращает копию строки <code>s</code>, в которой все символы, имеющие верхний регистр, преобразуются в символы нижнего регистра и наоборот.</p>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>s = 'FOO Bar 123 baz qUX'\nprint(s.swapcase())</code></pre>\n\n<p>выводит:</p>\n\n<pre><code>foo bAR 123 BAZ Qux</code></pre>\n\n<h4>Метод title()</h4>\n\n<p>Метод <code>title()</code> возвращает копию строки <code>s</code>, в которой первый символ каждого слова переводится в верхний регистр.</p>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>s = 'the sun also rises'\nprint(s.title())</code></pre>\n\n<p>выводит:</p>\n\n<pre><code>The Sun Also Rises</code></pre>\n\n<p>Этот метод использует довольно простой алгоритм: он не пытается различить важные и неважные слова и не обрабатывает аббревиатуры и апострофы.</p>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>s = \"what's happened to ted's IBM stock?\"\nprint(s.title())</code></pre>\n\n<p>выводит:</p>\n\n<pre><code>What'S Happened To Ted'S Ibm Stock?</code></pre>\n\n<h4> Метод lower()</h4>\n\n<p>Метод <code>lower()</code> возвращает копию строки <code>s</code>, в которой все символы имеют нижний регистр.</p>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>s = 'FOO Bar 123 baz qUX'\nprint(s.lower())</code></pre>\n\n<p>выводит:</p>\n\n<pre><code>foo bar 123 baz qux</code></pre>\n\n<h4>Метод upper()</h4>\n\n<p>Метод <code>upper()</code> возвращает копию строки <code>s</code>, в которой все символы имеют верхний регистр.</p>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>s = 'FOO Bar 123 baz qUX'\nprint(s.upper())</code></pre>\n\n<p>выводит:</p>\n\n<pre><code>FOO BAR 123 BAZ QUX</code></pre>\n\n<h3>Примечания</h3>\n\n<p><strong>Примечание 1.</strong> Обратите внимание на то, что строковые методы не изменяют исходную строку: вместо этого они возвращают новую строку.</p>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>song = 'the show must go on'\nsong.title()\n\nprint(song)</code></pre>\n\n<p>выводит:</p>\n\n<pre><code>the show must go on</code></pre>\n\n<p>Для изменения значения определённой переменной необходимо явно присвоить ей результат вызова строкового метода.</p>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>song = 'the show must go on'\nsong = song.title()\n\nprint(song)</code></pre>\n\n<ul>\n</ul>\n\n<p>выводит:</p>\n\n<pre><code>The Show Must Go On</code></pre>\n\n<p><strong>Примечание 2.</strong> Англо-русский словарик:</p>\n\n<ul>\n\t<li>capitalize – писать прописными буквами, закрепить</li>\n\t<li>swapcase – обменять регистр. swap – гл. обмениваться, case – случай, регистр, падеж, дело, расследование</li>\n\t<li>title – заголовок, титул</li>\n\t<li>lower – нижний</li>\n\t<li>upper – верхний</li>\n</ul>\n\n<h3>❤️ Happy Pythoning! 🐍</h3>",
+   "id": "r1"
+  },
+  {
+   "type": "input",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>s = 'i Learn Python language'\nprint(s.capitalize())</code></pre>",
+   "answer": "I learn python language",
+   "numeric": false,
+   "id": "q1"
+  },
+  {
+   "type": "input",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>s = 'i LEARN Python LAnguaGE'\nprint(s.lower())</code></pre>",
+   "answer": "i learn python language",
+   "numeric": false,
+   "id": "q2"
+  },
+  {
+   "type": "input",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>s = '$12344%^$#@!'\nprint(s.lower())</code></pre>",
+   "answer": "12344%^#@!",
+   "numeric": false,
+   "id": "q3"
+  },
+  {
+   "type": "input",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>s = 'i LEARN Python LAnguaGE'\nprint(s.upper())</code></pre>",
+   "answer": "I LEARN PYTHON LANGUAGE",
+   "numeric": false,
+   "id": "q4"
+  },
+  {
+   "type": "input",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>s = 'i LEARN Python LAnguaGE'\nprint(s.swapcase())</code></pre>",
+   "answer": "I learn pYTHON laNGUAge",
+   "numeric": false,
+   "id": "q5"
+  },
+  {
+   "type": "input",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>s1 = 'a'\ns2 = s1.upper()\n\nprint(s1, s2)</code></pre>\n\n<p><strong>Примечание.</strong> Гарантируется, что все буквенные символы в данной задаче являются буквами английского алфавита. </p>",
+   "answer": "a A",
+   "numeric": false,
+   "id": "q6"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>s = 'abc'\ns.upper()\n\nprint(s)</code></pre>\n\n<ul>\n</ul>",
+   "link": "https://stepik.org/lesson/296416/step/8",
+   "options": [
+    "<code>abc</code>",
+    "<code>ABC</code>",
+    "<code>Abc</code>",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    0
+   ],
+   "multiple": false,
+   "id": "q7"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>s = 'aBc'\ns = s.capitalize()\n\nprint(s)</code></pre>\n\n<ul>\n</ul>",
+   "link": "https://stepik.org/lesson/296416/step/9",
+   "options": [
+    "<code>aBc</code>",
+    "<code>Abc</code>",
+    "<code>ABc</code>",
+    "<code>ABC</code>",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    1
+   ],
+   "multiple": false,
+   "id": "q8"
+  },
+  {
+   "type": "task",
+   "title": "Заглавные буквы&nbsp;🔠",
+   "html": "<h3>Заглавные буквы 🔠</h3>\n\n<p>На вход программе подаётся строка, состоящая из имени и фамилии человека, разделённых одним пробелом. Напишите программу, которая проверяет, что имя и фамилия начинаются с заглавной буквы.</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаётся строка.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести «YES» (без кавычек), если имя и фамилия начинаются с заглавной буквы, или «NO» (без кавычек) в противном случае.</p>\n\n<p><strong>Примечание.</strong> Строка содержит только буквы и символ пробела.</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre><code>chris alan</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>NO</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre><code>Chris Alan</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>YES</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre><code>chris Alan</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>NO</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre><code>Chris alan</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>NO</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>5</td>\n\t\t\t<td>\n\t\t\t<pre><code>Tony Stark</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>YES</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>6</td>\n\t\t\t<td>\n\t\t\t<pre><code>gellert grindelwald</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>NO</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "chris alan",
+     "out": "NO",
+     "shown": true
+    },
+    {
+     "in": "Chris Alan",
+     "out": "YES",
+     "shown": true
+    },
+    {
+     "in": "chris Alan",
+     "out": "NO",
+     "shown": true
+    },
+    {
+     "in": "Chris alan",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "Tony Stark",
+     "out": "YES",
+     "shown": false
+    },
+    {
+     "in": "gellert grindelwald",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "A B",
+     "out": "YES",
+     "shown": false
+    },
+    {
+     "in": "a B",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "Иван Петров",
+     "out": "YES",
+     "shown": false
+    },
+    {
+     "in": "иван Петров",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "Anna maria",
+     "out": "NO",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "s = input()\nname, surname = s.split()\nif name[0].isupper() and surname[0].isupper():\n    print('YES')\nelse:\n    print('NO')\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/296416/step/10",
+   "id": "t1"
+  },
+  {
+   "type": "task",
+   "title": "Задача 2",
+   "html": "<h3>sWAP cASE 🔃</h3>\n\n<p>На вход программе подаётся строка. Напишите программу, которая меняет регистр символов – заменяет все строчные символы заглавными и наоборот.</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаётся строка.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести строку в соответствии с условием задачи.</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre><code>HTTPS://pygen.RU/</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>https://PYGEN.ru/</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre><code>Www.sTepik.com</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>wWW.StEPIK.COM</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre><code>Pythonist 2</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>pYTHONIST 2</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre><code>Swap Case</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>sWAP cASE</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "HTTPS://pygen.RU/",
+     "out": "https://PYGEN.ru/",
+     "shown": true
+    },
+    {
+     "in": "Www.sTepik.com",
+     "out": "wWW.StEPIK.COM",
+     "shown": true
+    },
+    {
+     "in": "Pythonist 2",
+     "out": "pYTHONIST 2",
+     "shown": true
+    },
+    {
+     "in": "Swap Case",
+     "out": "sWAP cASE",
+     "shown": false
+    },
+    {
+     "in": "\n",
+     "out": "",
+     "shown": false
+    },
+    {
+     "in": "a",
+     "out": "A",
+     "shown": false
+    },
+    {
+     "in": "Z",
+     "out": "z",
+     "shown": false
+    },
+    {
+     "in": "12345",
+     "out": "12345",
+     "shown": false
+    },
+    {
+     "in": "Привет МИР",
+     "out": "пРИВЕТ мир",
+     "shown": false
+    },
+    {
+     "in": "aBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBcaBc",
+     "out": "AbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbCAbC",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "s = input()\nprint(s.swapcase())\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/296416/step/11",
+   "id": "t2"
+  },
+  {
+   "type": "task",
+   "title": "Хороший оттенок&nbsp;👍",
+   "html": "<h3>Хороший оттенок 👍</h3>\n\n<p>На вход программе подаётся строка текста. Напишите программу, которая определяет, является ли оттенок текста хорошим или нет. Текст имеет хороший оттенок, если содержит подстроку «хорош» (без кавычек) во всевозможных регистрах.</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаётся строка текста.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести «YES» (без кавычек), если текст имеет хороший оттенок, или «NO» (без кавычек) в противном случае.</p>\n\n<p><strong>Примечание.</strong> Текст, содержащий «хорош», «ХОРОШ», «Хорош», «хОРОШ» и так далее также имеет хороший оттенок.</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre><code>я очень хороший текст =)</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>YES</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre><code>оыралоывало ХОРОШвмсва выарлво83кг834</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>YES</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre><code>Цвет настроения синий</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>NO</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre><code>оыралоывало хоРОШ выарлво83кг834</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>YES</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>5</td>\n\t\t\t<td>\n\t\t\t<pre><code>оыралоывало ХороШ выарлво83кг834</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>YES</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>6</td>\n\t\t\t<td>\n\t\t\t<pre><code>оыварлоыврдоыфвлоыв</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>NO</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>7</td>\n\t\t\t<td>\n\t\t\t<pre><code>оыралоывало ХОрОШ выарлво83кг834</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>YES</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "я очень хороший текст =)",
+     "out": "YES",
+     "shown": true
+    },
+    {
+     "in": "оыралоывало ХОРОШвмсва выарлво83кг834",
+     "out": "YES",
+     "shown": true
+    },
+    {
+     "in": "Цвет настроения синий",
+     "out": "NO",
+     "shown": true
+    },
+    {
+     "in": "оыралоывало хоРОШ выарлво83кг834",
+     "out": "YES",
+     "shown": false
+    },
+    {
+     "in": "оыралоывало ХороШ выарлво83кг834",
+     "out": "YES",
+     "shown": false
+    },
+    {
+     "in": "оыварлоыврдоыфвлоыв",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "оыралоывало ХОрОШ выарлво83кг834",
+     "out": "YES",
+     "shown": false
+    },
+    {
+     "in": "\n",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "хорош",
+     "out": "YES",
+     "shown": false
+    },
+    {
+     "in": "ХОРО",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "Хо-рош",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "плохой текст плохой текст плохой текст плохой текст плохой текст плохой текст плохой текст плохой текст плохой текст плохой текст плохой текст плохой текст плохой текст плохой текст плохой текст плохой текст плохой текст плохой текст плохой текст плохой текст плохой текст плохой текст плохой текст плохой текст плохой текст плохой текст плохой текст плохой текст плохой текст плохой текст плохой текст плохой текст плохой текст плохой текст плохой текст плохой текст плохой текст плохой текст плохой текст плохой текст плохой текст плохой текст плохой текст плохой текст плохой текст плохой текст плохой текст плохой текст плохой текст плохой текст плохой текст плохой текст плохой текст плохой текст плохой текст плохой текст плохой текст плохой текст плохой текст плохой текст плохой текст плохой текст плохой текст плохой текст плохой текст плохой текст плохой текст плохой текст плохой текст плохой текст плохой текст плохой текст плохой текст плохой текст плохой текст плохой текст плохой текст плохой текст плохой текст плохой текст плохой текст плохой текст плохой текст плохой текст плохой текст плохой текст плохой текст плохой текст плохой текст плохой текст плохой текст плохой текст плохой текст плохой текст плохой текст плохой текст плохой текст плохой текст плохой текст плохой текст ХоРоШо",
+     "out": "YES",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "s = input()\nif 'хорош' in s.lower():\n    print('YES')\nelse:\n    print('NO')\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/296416/step/12",
+   "id": "t3"
+  },
+  {
+   "type": "task",
+   "title": "Нижний регистр 🔽",
+   "html": "<h3>Нижний регистр 🔽</h3>\n\n<p>На вход программе подаётся строка. Напишите программу, которая подсчитывает количество буквенных символов в нижнем регистре.</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаётся строка.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести количество буквенных символов в нижнем регистре.</p>\n<details><summary>Тестовые данные 🟢</summary>\n\n    <table>\n        <thead>\n            <tr>\n                <th>Номер теста</th>\n                <th>Входные данные</th>\n                <th>Выходные данные</th>\n            </tr>\n        </thead>\n        <tbody>\t\t<tr>\n            <td>1</td>\n            <td><pre><code>abcABCD12345</code></pre></td>\n            <td><pre><code>3</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>2</td>\n            <td><pre><code>gggggggg1212321ABDCEFCE</code></pre></td>\n            <td><pre><code>8</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>3</td>\n            <td><pre><code>2376423745dhdhdPPPP</code></pre></td>\n            <td><pre><code>5</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>4</td>\n            <td><pre><code>1v2b3n4m5k6h7GDFGDFd</code></pre></td>\n            <td><pre><code>7</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>5</td>\n            <td><pre><code>a7+Fb-%fdD$</code></pre></td>\n            <td><pre><code>4</code></pre></td>\n        </tr>\n\t</tbody>\n    </table>\n    </details>",
+   "tests": [
+    {
+     "in": "abcABCD12345",
+     "out": "3",
+     "shown": true
+    },
+    {
+     "in": "gggggggg1212321ABDCEFCE",
+     "out": "8",
+     "shown": true
+    },
+    {
+     "in": "2376423745dhdhdPPPP",
+     "out": "5",
+     "shown": true
+    },
+    {
+     "in": "1v2b3n4m5k6h7GDFGDFd",
+     "out": "7",
+     "shown": false
+    },
+    {
+     "in": "a7+Fb-%fdD$",
+     "out": "4",
+     "shown": false
+    },
+    {
+     "in": "\n",
+     "out": "0",
+     "shown": false
+    },
+    {
+     "in": "12345",
+     "out": "0",
+     "shown": false
+    },
+    {
+     "in": "ABC",
+     "out": "0",
+     "shown": false
+    },
+    {
+     "in": "abc",
+     "out": "3",
+     "shown": false
+    },
+    {
+     "in": "Привет Мир",
+     "out": "7",
+     "shown": false
+    },
+    {
+     "in": "aBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaBaB",
+     "out": "500",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "s = input()\ncount = 0\nfor c in s:\n    if c.islower():\n        count += 1\nprint(count)\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/296416/step/13",
+   "id": "t4"
+  },
+  {
+   "type": "html",
+   "title": "Глоссарий",
+   "html": "<p><strong>✅ Метод</strong> — это функция, применяемая к объекту.</p>\n\n<p><strong>✅ Метод вызывается</strong> в виде:</p>\n\n<pre><code>имя_объекта.имя_метода(параметры)</code></pre>\n\n<p><strong>✅</strong> Методы строкового типа данных можно разделить на три группы:</p>\n\n<ol>\n\t<li>Конвертация регистра;</li>\n\t<li>Поиск и замена;</li>\n\t<li>Классификация символов.</li>\n</ol>\n\n<p><strong>✅</strong> <strong>Метод <code>capitalize()</code></strong> возвращает копию строки <code>s</code>, в которой первый символ имеет верхний регистр, а все остальные символы имеют нижний регистр.</p>\n\n<p><strong>✅ Метод <code>swapcase()</code></strong> возвращает копию строки <code>s</code>, в которой все символы, имеющие верхний регистр, преобразуются в символы нижнего регистра и наоборот.</p>\n\n<p><strong>✅ Метод <code>title()</code></strong> возвращает копию строки <code>s</code>, в которой первый символ каждого слова переводится в верхний регистр.</p>\n\n<p><strong>✅ Метод <code>lower()</code></strong> возвращает копию строки <code>s</code>, в которой все символы имеют нижний регистр.</p>\n\n<p><strong>✅ Метод <code>upper()</code></strong> возвращает копию строки <code>s</code>, в которой все символы имеют верхний регистр.</p>\n\n<p><strong>✅ </strong>Строковые методы не изменяют исходную строку: вместо этого они <strong>возвращают новую строку</strong>.</p>\n\n<h3>❤️ Happy Pythoning! 🐍</h3>",
+   "id": "r2"
+  }
+ ]
+}

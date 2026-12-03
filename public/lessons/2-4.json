@@ -1,0 +1,634 @@
+{
+ "id": "2-4",
+ "num": "2.4",
+ "title": "Целочисленная арифметика. Часть 1",
+ "section": "Ввод-вывод данных",
+ "goal": "Урок 2.4 курса «Поколение Python». Задачи проверяются прямо здесь: эталоны и тесты написаны для этого сайта.",
+ "source": "https://stepik.org/lesson/265079/step/1",
+ "steps": [
+  {
+   "type": "html",
+   "title": "Тема урока: работа с целыми числами",
+   "html": "<ol>\n\t<li>Целочисленный тип данных</li>\n\t<li>Преобразование строки к целому числу</li>\n\t<li>Операции над целыми числами</li>\n\t<li>Частые ошибки</li>\n</ol>\n\n<p><strong>Аннотация.</strong> Урок посвящен изучению работы с целыми числами. Изучим основные операции, а также научимся преобразовывать строки в числа.</p>\n\n<h3>Целые числа</h3>\n\n<p>Все предыдущие программы, которые мы писали, работали со строковыми данными. Действительно, команда <code>input()</code> считывает строку текста. Однако во многих случаях нам нужно работать именно с числами. Чтобы в Python создать переменную целого типа данных, нужно опустить кавычки при объявлении переменной. Рассмотрим следующий код:</p>\n\n<pre><code>num1 = 7                # num1 - это число\nnum2 = 10               # num2 - это число\nnum3 = num1 + num2      # num3 - это число\n\nprint(num3)</code></pre>\n\n<p>В результате выполнения такой программы будет выведено число <code>17</code>.</p>\n\n<p><img src=\"https://ucarecdn.stepik.net/430e5bef-526a-467c-a309-e0b7ec8ccc46/\" alt=\"\" loading=\"lazy\"><strong>   Запомни:</strong> числа обозначаются без кавычек, а строки — с кавычками.</p>\n\n<h3>Основные операции с числами</h3>\n\n<p>В языке Python, как и в математике, над числами можно совершать 4 основные операции (<code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>).</p>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>  Оператор  </th>\n\t\t\t<th>Описание</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td><code>+</code></td>\n\t\t\t<td>сложение</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td><code>-</code></td>\n\t\t\t<td>вычитание</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td><code>*</code></td>\n\t\t\t<td>умножение</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td><code>/</code></td>\n\t\t\t<td>деление</td>\n\t\t</tr>\n\t</tbody>\n</table>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>a = 3\nb = 2\n\nprint(a + b)\nprint(a - b)\nprint(a * b)\nprint(a / b)</code></pre>\n\n<p>выводит:</p>\n\n<pre><code>5\n1\n6\n1.5</code></pre>\n\n<h3>Порядок выполнения операций</h3>\n\n<p>В математике существует порядок выполнения операций, определяющий, какие операции должны выполняться раньше других, даже если в выражении они написаны правее. Порядок выполнения операций в Python аналогичен порядку выполнения операций, которые вы изучали на уроках математики.</p>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>num1 = 2 + 3 * 4\nnum2 = (2 + 3) * 4\n\nprint(num1)\nprint(num2)\n</code></pre>\n\n<p>выводит:</p>\n\n<pre><code>14\n20</code></pre>\n\n<p>В переменной <code>num1</code> будет храниться число <code>14</code>, поскольку первым делом выполняется умножение, а уже затем сложение. В переменной <code>num2</code> будет храниться число <code>20</code>, поскольку скобки изменили приоритет выполнения операций.</p>\n\n<p><img src=\"https://ucarecdn.stepik.net/db1d3ac9-0239-4208-9c7e-2fc5de562094/\" alt=\"\" loading=\"lazy\"><strong>Запомни:</strong> первым делом выполняется умножение или деление, затем сложение и вычитание. Для изменения порядка выполнения операций понадобятся скобки.</p>\n\n<h3>Преобразование типов</h3>\n\n<h4>Преобразование строки к целому числу</h4>\n\n<p>Для того чтобы преобразовать строку к целому числу, мы используем команду <code>int()</code>.</p>\n\n<p>Приведенный ниже код:</p>\n\n<pre><code>s = '1992'\nyear = int(s)\n\nprint(year)</code></pre>\n\n<p>выводит:</p>\n\n<pre><code>1992</code></pre>\n\n<p>Переменная <code>s</code> имеет строковый тип данных. С помощью команды <code>int()</code> мы преобразовали строку к целому числу и записали результат в переменную с именем <code>year</code>. Мы используем <strong>новую команду</strong> (точнее, функцию) –<strong> </strong><code>int()</code>. Она означает следующее: \"Возьми то, что указано в качестве аргумента в скобках, и преврати это в целое число\". Таким образом, переменная <code>year</code> имеет целочисленный тип данных, а переменная <code>s</code> – строковый тип данных.</p>\n\n<p>Теперь попробуем написать программу, которая считывает два целых числа и выводит на экран их сумму:</p>\n\n<pre><code>num1 = input()\nnum2 = input()\n\nprint(num1 + num2)</code></pre>\n\n<p>Приведенный выше код не дает нам желаемого результата, потому что Python считает, что в переменных <code>num1</code> и <code>num2</code> находится <strong>текст </strong>(строковый тип данных). Так происходит, поскольку команда <code>input()</code> по умолчанию считывает именно <strong>текст</strong>. Для того чтобы явно указать, что требуется работать с переменными целого типа, надо написать так:</p>\n\n<pre><code>num1 = int(input())\nnum2 = int(input())\n\nprint(num1 + num2)</code></pre>\n\n<p><img src=\"https://ucarecdn.stepik.net/665a7365-c46c-4b96-94e8-a557f1497438/\" alt=\"\" loading=\"lazy\"><strong>Запомни:</strong> для того чтобы считать одно целое число, мы пишем следующий код:</p>\n\n<pre><code>num = int(input())</code></pre>\n\n<h4>Преобразование целого числа к строке</h4>\n\n<p>Для того чтобы преобразовать целое число в строку, мы используем команду <code>str()</code>. Рассмотрим следующий код:</p>\n\n<pre><code>num = 17\ns = str(num)      # теперь в переменной s содержится строка '17'</code></pre>\n\n<p>Переменная <code>num</code> имеет целочисленный тип данных. С помощью команды <code>str()</code> мы преобразовали целое число в строку и записали результат в переменную <code>s</code>. Таким образом, переменная <code>num</code> имеет целочисленный тип данных, а переменная <code>s</code> – строковый тип данных.</p>\n\n<h3>Примечания</h3>\n\n<p><strong>Примечание 1.</strong> При работе с целочисленными переменными часто нужно осуществлять присвоение значению переменной целой математической формулы:</p>\n\n<pre><code>&lt;имя переменной&gt; = &lt;математическая формула&gt;</code></pre>\n\n<p><img src=\"https://ucarecdn.stepik.net/02f8d360-4f2d-44cc-8ccd-0c21f55f449e/\" alt=\"\" loading=\"lazy\"></p>\n\n<p><strong>Примечание 2.</strong> Сокращение <code>int</code> происходит от английского <strong>integer</strong> – целый.</p>\n\n<p><strong>Примечание 3.</strong> В большинстве языков программирования переменная <a href=\"https://ru.wikipedia.org/wiki/%D0%A6%D0%B5%D0%BB%D0%BE%D0%B5_(%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85)\" target=\"_blank\" rel=\"noopener noreferrer\">целого типа</a> имеет ограничения. Например, в языке C# переменная целого типа может принимать значения из диапазона \\(\\left[-2^{63}; \\, 2^{63} - 1\\right]\\). В Python реализована так называемая <strong>длинная арифметика,</strong><strong> </strong>то есть, по сути, переменная целого типа не имеет ограничений.</p>\n\n<p><strong>Примечание 4.</strong> Минус может использоваться для обозначения отрицательных чисел. А вот операции <code>+</code>, <code>/</code> и <code>*</code> всегда стоят между двумя переменными и что-то с ними делают.</p>\n\n<pre><code>num1 = -6        # унарный минус\nnum2 = 17 - 7    # бинарный минус</code></pre>\n\n<p><strong>Примечание 5.</strong> Обратите внимание: результат операции деления <code>/</code> всегда будет числом с плавающей точкой.</p>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>print(4 / 2)\nprint(1 / 1)</code></pre>\n\n<p>выводит:</p>\n\n<pre><code>2.0\n1.0</code></pre>\n\n<p>Подробнее числа с плавающей точкой мы изучим далее в курсе.</p>\n\n<h3>❤️ Happy Pythoning! 🐍</h3>",
+   "id": "r1"
+  },
+  {
+   "type": "html",
+   "title": "Частые ошибки",
+   "html": "<p>В этом степе мы обсуждаем ошибки, которые учащиеся нашего курса чаще всего совершают при освоении данной темы.</p>\n\n<p><img src=\"https://ucarecdn.stepik.net/01b620cb-3caa-47ea-aa37-c6b98ee512f5/\" alt=\"\" loading=\"lazy\"></p>\n\n<p>1. Ввод латиницы вместо кириллицы.</p>\n\n<p>Часто наши студенты путают раскладки клавиатуры и случайно вводят латинские символы вместо кириллических:</p>\n\n<pre><code>print('Не путать \"c\" латиницей и \"с\" кириллицей!!')</code></pre>\n\n<p>Однако проверяющая система смотрит на <strong>код каждого символа</strong>, а не на то, как символ выглядит. Поэтому будьте предельно внимательны при написании текста в программе.</p>\n\n<p>2. Отсутствие или избыток пробелов.</p>\n\n<p>Допустим, проверяющая система требует следующий вывод: \"Казнить нельзя, помиловать!\".</p>\n\n<p>❌ <strong>Неправильно:</strong></p>\n\n<pre><code>print('Казнить нельзя , помиловать !')</code></pre>\n\n<pre><code>print('Казнить нельзя,помиловать!')</code></pre>\n\n<p>✅<strong> Правильно:</strong></p>\n\n<pre><code>print('Казнить нельзя, помиловать!')</code></pre>\n\n<p>Проверка осуществляется посимвольно, и поэтому лишние пробелы или отсутствие пробелов являются ошибкой! 😲</p>\n\n<p>3. Некорректный формат вывода.</p>\n\n<p>Часто студенты вбивают текст для вывода вручную и допускают орфографические ошибки или опечатки. Например, по заданию требуется следующий вывод: \"Площадь поля составляет 75 квадратных метров\".</p>\n\n<p>❌ <strong>Неправильно:</strong></p>\n\n<pre><code>print('Плошадь поля состовляет 75 квадратных метров')</code></pre>\n\n<p>✅ <strong>Правильно:</strong></p>\n\n<pre><code>print('Площадь поля составляет 75 квадратных метров')</code></pre>\n\n<p>Еще раз напоминаем, что проверяющая система делает проверку посимвольно, поэтому неверный текст воспринимается как ошибка. Постарайтесь писать текст правильно или копируйте его из условия задачи. 😉</p>\n\n<h3>❤️ Happy Pythoning! 🐍</h3>",
+   "id": "r2"
+  },
+  {
+   "type": "matching",
+   "title": "В программе определены переменные",
+   "html": "<p>В программе определены переменные:</p>\n\n<pre><code>a = 7\nb = -3</code></pre>\n\n<p>Установите соответствие между арифметической операцией и её результатом.</p>",
+   "link": "https://stepik.org/lesson/265079/step/3",
+   "first": [
+    "<code>-a + b + 7</code>",
+    "<code>a + 2 * b</code>",
+    "<code>-a + b + 3</code>",
+    "<code>(a + b) / 4</code>",
+    "<code>(a + 2) / b</code>"
+   ],
+   "second": [
+    "<code>-7</code>",
+    "<code>-3</code>",
+    "<code>1</code>",
+    "<code>-3.0</code>",
+    "<code>1.0</code>"
+   ],
+   "second_text": [
+    "-7",
+    "-3",
+    "1",
+    "-3.0",
+    "1.0"
+   ],
+   "match": [
+    1,
+    2,
+    0,
+    4,
+    3
+   ],
+   "id": "q1"
+  },
+  {
+   "type": "input",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>s = 0\nk = 30\nd = k - 5\nk = 2 * d\ns = k - 100\n\nprint(s)</code></pre>",
+   "answer": "-50",
+   "numeric": true,
+   "id": "q2"
+  },
+  {
+   "type": "input",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>x = 3 \ny = 4 \nz = x + y \nz = z + 1 \nx = y \ny = 5\nx = z + y + 7\n\nprint(x)</code></pre>",
+   "answer": "20",
+   "numeric": true,
+   "id": "q3"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>a = 4\nprint(a, 'a')</code></pre>",
+   "link": "https://stepik.org/lesson/265079/step/6",
+   "options": [
+    "<code>4 4</code>",
+    "<code>a a</code>",
+    "<code>4 a</code>",
+    "<code>a 4</code>",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    2
+   ],
+   "multiple": false,
+   "id": "q4"
+  },
+  {
+   "type": "task",
+   "title": "Три последовательных числа",
+   "html": "<h3>Три последовательных числа</h3>\n\n<p>Напишите программу вывода на экран трёх последовательно идущих чисел, каждое на отдельной строке. Первое число вводит пользователь, остальные числа вы должны сами вычислять в программе.</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаётся одно целое число.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести три последовательно идущих числа, каждое на отдельной строке.</p>\n\n<details><summary>Подсказка</summary>\n\n<p>Пусть <code>a</code>, <code>b</code>, <code>c</code> – наши последовательные числа. Тогда переменные <code>b</code> и <code>c</code> должны вычисляться на основе переменной <code>a</code>:</p>\n\n<pre><code>b = a + 1\nc = a + 2</code></pre>\n</details>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre><code>8</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>8\n9\n10</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre><code>-341</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>-341\n-340\n-339</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre><code>-1</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>-1\n0\n1</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre><code>999</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>999\n1000\n1001</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>5</td>\n\t\t\t<td>\n\t\t\t<pre><code>3338</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>3338\n3339\n3340</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "8",
+     "out": "8\n9\n10",
+     "shown": true
+    },
+    {
+     "in": "-341",
+     "out": "-341\n-340\n-339",
+     "shown": true
+    },
+    {
+     "in": "-1",
+     "out": "-1\n0\n1",
+     "shown": true
+    },
+    {
+     "in": "999",
+     "out": "999\n1000\n1001",
+     "shown": false
+    },
+    {
+     "in": "3338",
+     "out": "3338\n3339\n3340",
+     "shown": false
+    },
+    {
+     "in": "0",
+     "out": "0\n1\n2",
+     "shown": false
+    },
+    {
+     "in": "-2",
+     "out": "-2\n-1\n0",
+     "shown": false
+    },
+    {
+     "in": "1",
+     "out": "1\n2\n3",
+     "shown": false
+    },
+    {
+     "in": "123456789012345",
+     "out": "123456789012345\n123456789012346\n123456789012347",
+     "shown": false
+    },
+    {
+     "in": "-1000000",
+     "out": "-1000000\n-999999\n-999998",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "a = int(input())\nb = a + 1\nc = a + 2\nprint(a)\nprint(b)\nprint(c)\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/265079/step/7",
+   "id": "t1"
+  },
+  {
+   "type": "task",
+   "title": "Сумма трёх чисел",
+   "html": "<h3>Сумма трёх чисел</h3>\n\n<p>Напишите программу, которая считывает три целых числа и выводит на экран их сумму. Каждое число записано в отдельной строке.</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаются три целых числа, каждое на отдельной строке.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести сумму введённых чисел.</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n        <tr>\n\t\t\t<td>1</td>\n\t\t\t<td><pre><code>9\n11\n2</code></pre></td>\n\t\t\t<td><pre><code>22</code></pre></td>\n        </tr>\n        <tr>\n\t\t\t<td>2</td>\n\t\t\t<td><pre><code>-1\n10\n1</code></pre></td>\n\t\t\t<td><pre><code>10</code></pre></td>\n        </tr>\n        <tr>\n\t\t\t<td>3</td>\n\t\t\t<td><pre><code>-7\n-10\n-3</code></pre></td>\n\t\t\t<td><pre><code>-20</code></pre></td>\n        </tr>\n        <tr>\n\t\t\t<td>4</td>\n\t\t\t<td><pre><code>40\n-20\n23</code></pre></td>\n\t\t\t<td><pre><code>43</code></pre></td>\n        </tr>\n        <tr>\n\t\t\t<td>5</td>\n\t\t\t<td><pre><code>133\n566\n-49</code></pre></td>\n\t\t\t<td><pre><code>650</code></pre></td>\n        </tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "9\n11\n2",
+     "out": "22",
+     "shown": true
+    },
+    {
+     "in": "-1\n10\n1",
+     "out": "10",
+     "shown": true
+    },
+    {
+     "in": "-7\n-10\n-3",
+     "out": "-20",
+     "shown": true
+    },
+    {
+     "in": "40\n-20\n23",
+     "out": "43",
+     "shown": false
+    },
+    {
+     "in": "133\n566\n-49",
+     "out": "650",
+     "shown": false
+    },
+    {
+     "in": "0\n0\n0",
+     "out": "0",
+     "shown": false
+    },
+    {
+     "in": "1\n1\n1",
+     "out": "3",
+     "shown": false
+    },
+    {
+     "in": "-5\n5\n0",
+     "out": "0",
+     "shown": false
+    },
+    {
+     "in": "1000000000\n2000000000\n3000000000",
+     "out": "6000000000",
+     "shown": false
+    },
+    {
+     "in": "-100\n-200\n-300",
+     "out": "-600",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "a = int(input())\nb = int(input())\nc = int(input())\nprint(a + b + c)\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/265079/step/8",
+   "id": "t2"
+  },
+  {
+   "type": "task",
+   "title": "Стоимость покупки 🛒",
+   "html": "<h3><strong>Стоимость покупки </strong>🛒</h3>\n\n<p>Напишите программу, которая считает стоимость <strong>трёх компьютеров</strong>, состоящих из монитора, системного блока, клавиатуры и мыши.</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаются четыре целых числа (каждое на отдельной строке): стоимость монитора, стоимость системного блока, стоимость клавиатуры, стоимость мыши.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести одно число – стоимость покупки (трёх компьютеров).</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre><code>9900\n55600\n3999\n2990</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>217467</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre><code>15700\n80550\n12050\n5890</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>342570</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre><code>44990\n123300\n19600\n8990</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>590640</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "9900\n55600\n3999\n2990",
+     "out": "217467",
+     "shown": true
+    },
+    {
+     "in": "15700\n80550\n12050\n5890",
+     "out": "342570",
+     "shown": true
+    },
+    {
+     "in": "44990\n123300\n19600\n8990",
+     "out": "590640",
+     "shown": true
+    },
+    {
+     "in": "0\n0\n0\n0",
+     "out": "0",
+     "shown": false
+    },
+    {
+     "in": "1\n1\n1\n1",
+     "out": "12",
+     "shown": false
+    },
+    {
+     "in": "100\n200\n300\n400",
+     "out": "3000",
+     "shown": false
+    },
+    {
+     "in": "999999\n999999\n999999\n999999",
+     "out": "11999988",
+     "shown": false
+    },
+    {
+     "in": "15000\n45000\n1500\n700",
+     "out": "186600",
+     "shown": false
+    },
+    {
+     "in": "10\n0\n0\n0",
+     "out": "30",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "monitor = int(input())\nunit = int(input())\nkeyboard = int(input())\nmouse = int(input())\nprint(3 * (monitor + unit + keyboard + mouse))\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/265079/step/9",
+   "id": "t3"
+  },
+  {
+   "type": "task",
+   "title": "Значение функции",
+   "html": "<h3>Значение функции <img src=\"https://ucarecdn.stepik.net/4f31110e-34c4-4399-8936-b3c2ab47ae38/\" alt=\"\" loading=\"lazy\"></h3>\n\n<p>Напишите программу, которая по введённым целым значениям a и b вычисляет значение следующего выражения:</p>\n\n<p><img src=\"https://ucarecdn.stepik.net/a9c5d304-60d6-41b2-8766-77965f3b8b0a/\" alt=\"\" loading=\"lazy\"></p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаются два целых числа (каждое на отдельной строке): a и b.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести значение функции по введённым числам a и b.</p>\n\n<p><strong>Примечание.</strong> Обратите внимание на то, что на данном этапе обучения мы ещё не знакомы с оператором возведения в степень. Поэтому мы будем использовать стандартное определение степени числа: число умножается само на себя указанное количество раз. Например:</p>\n\n<p>\\(a^4 = a \\cdot a \\cdot a \\cdot a\\)</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>1\n1</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>131</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>1\n0</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>-165</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>0\n1</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>237</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>10\n10</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>50189</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>5</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>-15\n100</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>4594239</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "1\n1",
+     "out": "131",
+     "shown": true
+    },
+    {
+     "in": "1\n0",
+     "out": "-165",
+     "shown": true
+    },
+    {
+     "in": "0\n1",
+     "out": "237",
+     "shown": true
+    },
+    {
+     "in": "10\n10",
+     "out": "50189",
+     "shown": false
+    },
+    {
+     "in": "-15\n100",
+     "out": "4594239",
+     "shown": false
+    },
+    {
+     "in": "0\n0",
+     "out": "-41",
+     "shown": false
+    },
+    {
+     "in": "-1\n-1",
+     "out": "337",
+     "shown": false
+    },
+    {
+     "in": "2\n-3",
+     "out": "2177",
+     "shown": false
+    },
+    {
+     "in": "1000\n1000",
+     "out": "24274872959",
+     "shown": false
+    },
+    {
+     "in": "-100\n50",
+     "out": "325159",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "a = int(input())\nb = int(input())\nprint(3 * (a + b) * (a + b) * (a + b) + 275 * b * b - 127 * a - 41)\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/265079/step/10",
+   "id": "t4"
+  },
+  {
+   "type": "task",
+   "title": "Следующее и предыдущее 🔢",
+   "html": "<h3>Следующее и предыдущее 🔢</h3>\n\n<p>Напишите программу, которая считывает целое число и выводит для него на экран следующее и предыдущее целые числа в следующем формате:</p>\n\n<pre><code>Следующее за числом &lt;текущее число&gt; число: &lt;следующее число&gt;\nДля числа &lt;текущее число&gt; предыдущее число: &lt;предыдущее число&gt;</code></pre>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаётся одно целое число.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести текст в соответствии с условием задачи.</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n        <tr>\n\t\t\t<td>1</td>\n\t\t\t<td><pre><code>20</code></pre></td>\n\t\t\t<td><pre><code>Следующее за числом 20 число: 21\nДля числа 20 предыдущее число: 19</code></pre></td>\n        </tr>\n        <tr>\n\t\t\t<td>2</td>\n\t\t\t<td><pre><code>0</code></pre></td>\n\t\t\t<td><pre><code>Следующее за числом 0 число: 1\nДля числа 0 предыдущее число: -1</code></pre></td>\n        </tr>\n        <tr>\n\t\t\t<td>3</td>\n\t\t\t<td><pre><code>-10</code></pre></td>\n\t\t\t<td><pre><code>Следующее за числом -10 число: -9\nДля числа -10 предыдущее число: -11</code></pre></td>\n        </tr>\n        <tr>\n\t\t\t<td>4</td>\n\t\t\t<td><pre><code>-50</code></pre></td>\n\t\t\t<td><pre><code>Следующее за числом -50 число: -49\nДля числа -50 предыдущее число: -51</code></pre></td>\n        </tr>\n        <tr>\n\t\t\t<td>5</td>\n\t\t\t<td><pre><code>100</code></pre></td>\n\t\t\t<td><pre><code>Следующее за числом 100 число: 101\nДля числа 100 предыдущее число: 99</code></pre></td>\n        </tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "20",
+     "out": "Следующее за числом 20 число: 21\nДля числа 20 предыдущее число: 19",
+     "shown": true
+    },
+    {
+     "in": "0",
+     "out": "Следующее за числом 0 число: 1\nДля числа 0 предыдущее число: -1",
+     "shown": true
+    },
+    {
+     "in": "-10",
+     "out": "Следующее за числом -10 число: -9\nДля числа -10 предыдущее число: -11",
+     "shown": true
+    },
+    {
+     "in": "-50",
+     "out": "Следующее за числом -50 число: -49\nДля числа -50 предыдущее число: -51",
+     "shown": false
+    },
+    {
+     "in": "100",
+     "out": "Следующее за числом 100 число: 101\nДля числа 100 предыдущее число: 99",
+     "shown": false
+    },
+    {
+     "in": "1",
+     "out": "Следующее за числом 1 число: 2\nДля числа 1 предыдущее число: 0",
+     "shown": false
+    },
+    {
+     "in": "-1",
+     "out": "Следующее за числом -1 число: 0\nДля числа -1 предыдущее число: -2",
+     "shown": false
+    },
+    {
+     "in": "999999999",
+     "out": "Следующее за числом 999999999 число: 1000000000\nДля числа 999999999 предыдущее число: 999999998",
+     "shown": false
+    },
+    {
+     "in": "7",
+     "out": "Следующее за числом 7 число: 8\nДля числа 7 предыдущее число: 6",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "n = int(input())\nprint('Следующее за числом', n, 'число:', n + 1)\nprint('Для числа', n, 'предыдущее число:', n - 1)\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/265079/step/11",
+   "id": "t5"
+  },
+  {
+   "type": "task",
+   "title": "Куб 🧊",
+   "html": "<h3>Куб 🧊</h3>\n\n<p>Напишите программу, которая вычисляет объем куба и площадь его полной поверхности по введённому значению длины ребра и выводит текст в следующем формате:</p>\n\n<pre><code>Объем = &lt;объем куба&gt;\nПлощадь полной поверхности = &lt;площадь полной поверхности куба&gt;</code></pre>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаётся одно целое число – длина ребра.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести текст в соответствии с условием задачи.</p>\n\n<p><strong>Примечание 1.</strong> Объем куба и площадь полной поверхности можно вычислить по формулам:</p>\n\n<p>\\[V = a^3 \\; \\\\ S = 6a^2\\]</p>\n\n<p><strong>Примечание 2.</strong> Обратите внимание на то, что на текущем этапе обучения мы не знаем про оператор возведения в степень, поэтому пользуемся определением степени числа – число умножается само на себя указанное количество раз. Например:</p>\n\n<p>\\[a^4 = a \\cdot a \\cdot a \\cdot a\\]</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre><code>25</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>Объем = 15625\nПлощадь полной поверхности = 3750</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre><code>13</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>Объем = 2197\nПлощадь полной поверхности = 1014</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre><code>56</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>Объем = 175616\nПлощадь полной поверхности = 18816 </code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre><code>7</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>Объем = 343\nПлощадь полной поверхности = 294</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "25",
+     "out": "Объем = 15625\nПлощадь полной поверхности = 3750",
+     "shown": true
+    },
+    {
+     "in": "13",
+     "out": "Объем = 2197\nПлощадь полной поверхности = 1014",
+     "shown": true
+    },
+    {
+     "in": "56",
+     "out": "Объем = 175616\nПлощадь полной поверхности = 18816",
+     "shown": true
+    },
+    {
+     "in": "7",
+     "out": "Объем = 343\nПлощадь полной поверхности = 294",
+     "shown": false
+    },
+    {
+     "in": "1",
+     "out": "Объем = 1\nПлощадь полной поверхности = 6",
+     "shown": false
+    },
+    {
+     "in": "0",
+     "out": "Объем = 0\nПлощадь полной поверхности = 0",
+     "shown": false
+    },
+    {
+     "in": "2",
+     "out": "Объем = 8\nПлощадь полной поверхности = 24",
+     "shown": false
+    },
+    {
+     "in": "10",
+     "out": "Объем = 1000\nПлощадь полной поверхности = 600",
+     "shown": false
+    },
+    {
+     "in": "1000000",
+     "out": "Объем = 1000000000000000000\nПлощадь полной поверхности = 6000000000000",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "a = int(input())\nprint('Объем =', a * a * a)\nprint('Площадь полной поверхности =', 6 * a * a)\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/265079/step/12",
+   "id": "t6"
+  },
+  {
+   "type": "task",
+   "title": "Арифметические операции&nbsp;👨‍💻",
+   "html": "<h3><strong>Арифметические операции 👨‍💻</strong></h3>\n\n<p>Напишите программу, которая принимает на вход два числа \\(a\\) и \\(b\\), вычисляет сумму, разность и произведение для этих чисел и выводит текст в следующем формате:</p>\n\n<pre><code>&lt;число a&gt; + &lt;число b&gt; = &lt;сумма чисел a и b&gt;\n&lt;число a&gt; - &lt;число b&gt; = &lt;разность чисел a и b&gt;\n&lt;число a&gt; * &lt;число b&gt; = &lt;произведение чисел a и b&gt;</code></pre>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаются два целых числа (каждое на отдельной строке): \\(a\\) и \\(b\\).</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести текст в соответствии с условием задачи.</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre><code>2\n7</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>2 + 7 = 9\n2 - 7 = -5\n2 * 7 = 14</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre><code>5\n8</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>5 + 8 = 13\n5 - 8 = -3\n5 * 8 = 40</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre><code>10\n10</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>10 + 10 = 20\n10 - 10 = 0\n10 * 10 = 100</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre><code>6\n3</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>6 + 3 = 9\n6 - 3 = 3\n6 * 3 = 18</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>5</td>\n\t\t\t<td>\n\t\t\t<pre><code>10\n70</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>10 + 70 = 80\n10 - 70 = -60\n10 * 70 = 700</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "2\n7",
+     "out": "2 + 7 = 9\n2 - 7 = -5\n2 * 7 = 14",
+     "shown": true
+    },
+    {
+     "in": "5\n8",
+     "out": "5 + 8 = 13\n5 - 8 = -3\n5 * 8 = 40",
+     "shown": true
+    },
+    {
+     "in": "10\n10",
+     "out": "10 + 10 = 20\n10 - 10 = 0\n10 * 10 = 100",
+     "shown": true
+    },
+    {
+     "in": "6\n3",
+     "out": "6 + 3 = 9\n6 - 3 = 3\n6 * 3 = 18",
+     "shown": false
+    },
+    {
+     "in": "10\n70",
+     "out": "10 + 70 = 80\n10 - 70 = -60\n10 * 70 = 700",
+     "shown": false
+    },
+    {
+     "in": "0\n0",
+     "out": "0 + 0 = 0\n0 - 0 = 0\n0 * 0 = 0",
+     "shown": false
+    },
+    {
+     "in": "-3\n4",
+     "out": "-3 + 4 = 1\n-3 - 4 = -7\n-3 * 4 = -12",
+     "shown": false
+    },
+    {
+     "in": "-5\n-6",
+     "out": "-5 + -6 = -11\n-5 - -6 = 1\n-5 * -6 = 30",
+     "shown": false
+    },
+    {
+     "in": "123456789\n987654321",
+     "out": "123456789 + 987654321 = 1111111110\n123456789 - 987654321 = -864197532\n123456789 * 987654321 = 121932631112635269",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "a = int(input())\nb = int(input())\nprint(a, '+', b, '=', a + b)\nprint(a, '-', b, '=', a - b)\nprint(a, '*', b, '=', a * b)\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/265079/step/13",
+   "id": "t7"
+  },
+  {
+   "type": "task",
+   "title": "Арифметическая прогрессия&nbsp;📊",
+   "html": "<h3>Арифметическая прогрессия 📊</h3>\n\n<p><strong>Арифметической прогрессией</strong> называется последовательность чисел \\(a_1, \\, a_2, \\, ..., \\, a_n\\), каждое из которых, начиная с \\( a_2 \\), получается из предыдущего путем прибавления к нему одного и того же постоянного числа \\( d \\) (разность прогрессии). Если известен первый член прогрессии (a_1) и её разность (d), то \\( n \\)-ый член арифметической прогрессии находится по формуле:</p>\n\n<p>\\[a_n=a_1+d(n-1)\\]</p>\n\n<p><strong>Входные данные</strong><br>\nНа вход программе подаются три целых числа: \\( a_1 \\), \\( d \\) и \\( n \\), каждое на отдельной строке.</p>\n\n<p><strong>Выходные данные</strong><br>\nПрограмма должна вывести \\( n \\)-ый член арифметической прогрессии.</p>\n\n<p><strong>Примечание.</strong> Арифметической прогрессией является, например, следующая последовательность:</p>\n\n<p>\\[-6, \\, -3, \\, 0, \\, 3, \\, 6, \\, 9, \\, 12\\]</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre><code>1\n1\n10</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>10</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre><code>-1\n1\n2</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>0</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre><code>100\n50\n1</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>100</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre><code>100\n10\n9</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>180</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "1\n1\n10",
+     "out": "10",
+     "shown": true
+    },
+    {
+     "in": "-1\n1\n2",
+     "out": "0",
+     "shown": true
+    },
+    {
+     "in": "100\n50\n1",
+     "out": "100",
+     "shown": true
+    },
+    {
+     "in": "100\n10\n9",
+     "out": "180",
+     "shown": false
+    },
+    {
+     "in": "-6\n3\n7",
+     "out": "12",
+     "shown": false
+    },
+    {
+     "in": "5\n0\n100",
+     "out": "5",
+     "shown": false
+    },
+    {
+     "in": "10\n-3\n5",
+     "out": "-2",
+     "shown": false
+    },
+    {
+     "in": "0\n1000000\n1000000",
+     "out": "999999000000",
+     "shown": false
+    },
+    {
+     "in": "-1\n-1\n1",
+     "out": "-1",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "a1 = int(input())\nd = int(input())\nn = int(input())\nprint(a1 + d * (n - 1))\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/265079/step/14",
+   "id": "t8"
+  },
+  {
+   "type": "task",
+   "title": "Разделяй и властвуй&nbsp;👑",
+   "html": "<h3>Разделяй и властвуй 👑</h3>\n\n<p>Напишите программу, которая считывает целое положительное число x и выводит на экран последовательность чисел \\(x, \\, 2x, \\, 3x, \\, 4x\\) и \\(5x\\), разделённых тремя чёрточками <code>-</code>.</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаётся целое положительное число \\(x\\).</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести текст в соответствии с условием задачи.</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre><code>7</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>7---14---21---28---35</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre><code>1</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>1---2---3---4---5</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre><code>5</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>5---10---15---20---25</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre><code>1000</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>1000---2000---3000---4000---5000</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>5</td>\n\t\t\t<td>\n\t\t\t<pre><code>99</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>99---198---297---396---495</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "7",
+     "out": "7---14---21---28---35",
+     "shown": true
+    },
+    {
+     "in": "1",
+     "out": "1---2---3---4---5",
+     "shown": true
+    },
+    {
+     "in": "5",
+     "out": "5---10---15---20---25",
+     "shown": true
+    },
+    {
+     "in": "1000",
+     "out": "1000---2000---3000---4000---5000",
+     "shown": false
+    },
+    {
+     "in": "99",
+     "out": "99---198---297---396---495",
+     "shown": false
+    },
+    {
+     "in": "2",
+     "out": "2---4---6---8---10",
+     "shown": false
+    },
+    {
+     "in": "10",
+     "out": "10---20---30---40---50",
+     "shown": false
+    },
+    {
+     "in": "123456789",
+     "out": "123456789---246913578---370370367---493827156---617283945",
+     "shown": false
+    },
+    {
+     "in": "13",
+     "out": "13---26---39---52---65",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "x = int(input())\nprint(x, 2 * x, 3 * x, 4 * x, 5 * x, sep='---')\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/265079/step/15",
+   "id": "t9"
+  },
+  {
+   "type": "html",
+   "title": "Глоссарий",
+   "html": "<p><strong>✅ </strong>Чтобы создать переменную с <strong>целым числом, </strong>нужно указать число без кавычек при её объявлении.</p>\n\n<p><strong>✅ Числа</strong> обозначаются без кавычек, <strong>строки</strong> — с кавычками.</p>\n\n<p><strong>✅ </strong>В языке Python, как и в математике, над числами можно совершать 4 основные операции:</p>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Оператор  </th>\n\t\t\t<th>Описание</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td><code>+</code></td>\n\t\t\t<td>сложение</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td><code>-</code></td>\n\t\t\t<td>вычитание</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td><code>*</code></td>\n\t\t\t<td>умножение</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td><code>/</code></td>\n\t\t\t<td>деление</td>\n\t\t</tr>\n\t</tbody>\n</table>\n\n<p><strong>✅ Порядок выполнения операций</strong>: первым делом выполняется умножение или деление, затем сложение и вычитание. Для изменения порядка выполнения операций понадобятся скобки.</p>\n\n<p><strong>✅ </strong>Для того чтобы преобразовать <strong>строку к целому числу</strong>, мы используем <strong>команду <code>int()</code></strong>.</p>\n\n<p><strong>✅ </strong>Для того чтобы считать <strong>одно целое число</strong>, мы пишем следующий код:</p>\n\n<pre><code>num = int(input())</code></pre>\n\n<p><strong>✅ </strong>Для того чтобы преобразовать <strong>целое число в строку</strong>, мы используем <strong>команду <code>str()</code></strong>.</p>\n\n<h3>❤️ Happy Pythoning! 🐍</h3>",
+   "id": "r3"
+  }
+ ]
+}

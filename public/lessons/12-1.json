@@ -1,0 +1,283 @@
+{
+ "id": "12-1",
+ "num": "12.1",
+ "title": "Часть 1",
+ "section": "Итоговая работа на списки",
+ "goal": "Урок 12.1 курса «Поколение Python». Задачи проверяются прямо здесь: эталоны и тесты написаны для этого сайта.",
+ "source": "https://stepik.org/lesson/327220/step/1",
+ "steps": [
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>numbers = [1, 2, 3, 4, 5]\nnumbers[2] = 99\nprint(numbers)</code></pre>",
+   "link": "https://stepik.org/lesson/327220/step/1",
+   "options": [
+    "<code>[1, 2, 3, 4, 5, 99]</code>",
+    "<code>[1, 2, 99, 4, 5]</code>",
+    "<code>[1, 99, 3, 4, 5]</code>",
+    "<code>[99, 2, 3, 4, 5]</code>"
+   ],
+   "right": [
+    1
+   ],
+   "multiple": false,
+   "id": "q1"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>numbers = list(range(3))\nprint(numbers)</code></pre>",
+   "link": "https://stepik.org/lesson/327220/step/2",
+   "options": [
+    "<code>[2]</code>",
+    "<code>['r', 'a', 'n', 'g', 'e', '(', '3', ')']</code>",
+    "<code>[0, 1, 2]</code>",
+    "<code>[3]</code>",
+    "<code>[0, 1, 2, 3]</code>"
+   ],
+   "right": [
+    2
+   ],
+   "multiple": false,
+   "id": "q2"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>numbers = [10] * 5\nprint(numbers)</code></pre>",
+   "link": "https://stepik.org/lesson/327220/step/3",
+   "options": [
+    "<code>[5, 5, 5, 5, 5, 5, 5, 5, 5, 5]</code>",
+    "<code>[10, 10, 10, 10, 10]</code>",
+    "<code>[10] * 5</code>",
+    "<code>[10] [10] [10] [10] [10]</code>"
+   ],
+   "right": [
+    1
+   ],
+   "multiple": false,
+   "id": "q3"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>numbers = list(range(1, 10, 2))\nfor i in numbers:\n    print(i, end='*')</code></pre>",
+   "link": "https://stepik.org/lesson/327220/step/4",
+   "options": [
+    "<code>1*3*5*7*9*</code>",
+    "<code>2 4 6 8 10*</code>",
+    "<code>1*3*5*7*9</code>",
+    "<code>1 3 5 7 9*</code>",
+    "<code>2*4*6*8</code>"
+   ],
+   "right": [
+    0
+   ],
+   "multiple": false,
+   "id": "q4"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>numbers = [1, 2, 3, 4, 5]\nprint(numbers[-2])</code></pre>",
+   "link": "https://stepik.org/lesson/327220/step/5",
+   "options": [
+    "<code>4</code>",
+    "<code>IndexError: list index out of range</code>",
+    "<code>1</code>",
+    "<code>5</code>",
+    "<code>2</code>"
+   ],
+   "right": [
+    0
+   ],
+   "multiple": false,
+   "id": "q5"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>numbers1 = [1, 2, 3]\nnumbers2 = [10, 20, 30]\nnumbers3 = numbers1 + numbers2\nprint(numbers3)</code></pre>",
+   "link": "https://stepik.org/lesson/327220/step/6",
+   "options": [
+    "<code>[1, 2, 3] + [10, 20, 30]</code>",
+    "<code>[10, 20, 30, 1, 2, 3]</code>",
+    "<code>[1, 2, 3, 10, 20, 30]</code>",
+    "<code>[11, 22, 33]</code>"
+   ],
+   "right": [
+    2
+   ],
+   "multiple": false,
+   "id": "q6"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>numbers = [1, 2, 3, 4, 5]\nmy_list = numbers[1:3]\nprint(my_list)</code></pre>",
+   "link": "https://stepik.org/lesson/327220/step/7",
+   "options": [
+    "<code>[1, 2, 3]</code>",
+    "<code>[2, 3]</code>",
+    "<code>[2, 3, 4]</code>",
+    "<code>[1, 2]</code>"
+   ],
+   "right": [
+    1
+   ],
+   "multiple": false,
+   "id": "q7"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>numbers = [1, 2, 3, 4, 5]\nmy_list = numbers[1:]\nprint(my_list)</code></pre>",
+   "link": "https://stepik.org/lesson/327220/step/8",
+   "options": [
+    "<code>[2]</code>",
+    "<code>[2, 3, 4, 5]</code>",
+    "<code>[1, 2, 3, 4, 5]</code>",
+    "<code>[1, 2, 3, 4]</code>"
+   ],
+   "right": [
+    1
+   ],
+   "multiple": false,
+   "id": "q8"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>numbers = [1, 2, 3, 4, 5]\nmy_list = numbers[:-1]\nprint(my_list)</code></pre>",
+   "link": "https://stepik.org/lesson/327220/step/9",
+   "options": [
+    "<code>[1, 2, 3, 4, 5]</code>",
+    "<code>[1, 2, 3, 4]</code>",
+    "<code>[2, 3, 4, 5]</code>",
+    "<code>[5]</code>"
+   ],
+   "right": [
+    1
+   ],
+   "multiple": false,
+   "id": "q9"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>numbers = [1, 2, 3, 4, 5]\nmy_list = numbers[:]\nprint(my_list)</code></pre>",
+   "link": "https://stepik.org/lesson/327220/step/10",
+   "options": [
+    "<code>[1, 2, 3, 4, 5]</code>",
+    "<code>[1, 2, 3, 4]</code>",
+    "<code>[5, 4, 3, 2, 1]</code>",
+    "<code>[4, 3, 2, 1]</code>"
+   ],
+   "right": [
+    0
+   ],
+   "multiple": false,
+   "id": "q10"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>names = ['Джим', 'Джилл', 'Джон', 'Джасмин']\nif 'Джасмин' not in names:\n    print('Не могу найти Джасмин.')\nelse:\n    print('Ceмья Джасмин: ', end='')\n    print(names)</code></pre>",
+   "link": "https://stepik.org/lesson/327220/step/11",
+   "options": [
+    "<code>Ceмья Джасмин:</code>",
+    "<code>Ceмья Джасмин: ['Джим', 'Джилл', 'Джон', 'Джасмин']</code>",
+    "<code>['Джим', 'Джилл', 'Джон', 'Джасмин']</code>",
+    "<code>Не могу найти Джасмин.</code>"
+   ],
+   "right": [
+    1
+   ],
+   "multiple": false,
+   "id": "q11"
+  },
+  {
+   "type": "choice",
+   "title": "Какая из приведённых&nbsp;ниже функций&nbsp;возвращает длину списка?",
+   "html": "<p>Какая из приведённых ниже функций возвращает длину списка?</p>",
+   "link": "https://stepik.org/lesson/327220/step/12",
+   "options": [
+    "<code>size()</code>",
+    "<code>length()</code>",
+    "<code>len()</code>",
+    "<code>lengthof()</code>"
+   ],
+   "right": [
+    2
+   ],
+   "multiple": false,
+   "id": "q12"
+  },
+  {
+   "type": "choice",
+   "title": "Какая из приведённых&nbsp;ниже функций&nbsp;возвращает самое большое значение в списке?",
+   "html": "<p>Какая из приведённых ниже функций возвращает самое большое значение в списке?</p>",
+   "link": "https://stepik.org/lesson/327220/step/13",
+   "options": [
+    "<code>max()</code>",
+    "<code>highest()</code>",
+    "<code>best_of()</code>",
+    "<code>maximum()</code>",
+    "<code>greatest()</code>"
+   ],
+   "right": [
+    0
+   ],
+   "multiple": false,
+   "id": "q13"
+  },
+  {
+   "type": "choice",
+   "title": "Какой из приведённых&nbsp;ниже методов добавляет значение в конец существующего списка?",
+   "html": "<p>Какой из приведённых ниже методов добавляет значение в конец существующего списка?</p>",
+   "link": "https://stepik.org/lesson/327220/step/14",
+   "options": [
+    "<code>add_to()</code>",
+    "<code>append()</code>",
+    "<code>add()</code>",
+    "<code>increase()</code>"
+   ],
+   "right": [
+    1
+   ],
+   "multiple": false,
+   "id": "q14"
+  },
+  {
+   "type": "fill-blanks",
+   "title": "Вопрос",
+   "html": "",
+   "link": "https://stepik.org/lesson/327220/step/15",
+   "parts": [
+    {
+     "t": "text",
+     "html": "В результате применения"
+    },
+    {
+     "t": "input",
+     "options": [
+      "метода remove()",
+      "метода delete()",
+      "инструкции del",
+      "метода kill()"
+     ]
+    },
+    {
+     "t": "text",
+     "html": "значение в заданной индексной позиции удаляется из списка."
+    }
+   ],
+   "blanks": [
+    [
+     "инструкции del"
+    ]
+   ],
+   "id": "q15"
+  }
+ ]
+}

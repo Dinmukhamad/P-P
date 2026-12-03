@@ -1,0 +1,777 @@
+{
+ "id": "7-6",
+ "num": "7.6",
+ "title": "Обработка цифр числа",
+ "section": "Циклы for и while",
+ "goal": "Урок 7.6 курса «Поколение Python». Задачи проверяются прямо здесь: эталоны и тесты написаны для этого сайта.",
+ "source": "https://stepik.org/lesson/265122/step/1",
+ "steps": [
+  {
+   "type": "html",
+   "title": "Тема урока: обработка цифр числа",
+   "html": "<ol>\n\t<li>Обработка цифр числа с помощью цикла <code>while</code></li>\n\t<li>Обработка цифр числа с помощью цикла <code>for</code></li>\n</ol>\n\n<p><strong>Аннотация.</strong> Урок посвящён обработке цифр натурального числа.</p>\n\n<h3>Обработка цифр числа с помощью цикла while</h3>\n\n<p>При изучении целых чисел (тип данных <code>int</code>) мы <a href=\"https://stepik.org/lesson/284816/step/1?unit=266160\" target=\"_blank\" rel=\"noopener noreferrer\">говорили</a> про операцию целочисленного деления <code>//</code> и операцию нахождения остатка от деления одного целого числа на другое <code>%</code>. Используя цикл <code>while</code> и две данных операции, можно обработать цифры числа с произвольным количеством разрядов (цифр).</p>\n\n<p>Пусть дано натуральное число <code>num</code>. Тогда:</p>\n\n<ul>\n\t<li>результатом операции <code>num % 10</code> является последняя цифра числа</li>\n\t<li>результатом операции <code>num // 10</code> является число с удалённой последней цифрой</li>\n</ul>\n\n<p>Напишем программу, которая считывает натуральное число и обрабатывает его цифры.</p>\n\n<pre><code>num = int(input())                                # считываем число\nwhile num != 0:                                   # проверяем, что цифры числа не закончились\n    last_digit = num % 10                         # получаем последнюю цифру числа\n    ...                                           # обрабатываем последнюю цифру числа\n    num = num // 10                               # удаляем последнюю цифру из числа</code></pre>\n\n<p>Цикл <code>while</code> работает до тех пор, пока в числе есть необработанные цифры. Тело цикла содержит:</p>\n\n<ol>\n\t<li>процедуру получения последней цифры <code>last_digit = num % 10</code></li>\n\t<li>код обработки последней цифры</li>\n\t<li>процедуру удаления последней цифры из числа <code>num = num // 10</code></li>\n</ol>\n\n<p>В качестве процедуры обработки может быть всё что угодно: вывод цифр, нахождение суммы, произведения цифр, нахождение наибольшей или наименьшей цифры, подсчёт цифр, удовлетворяющих некоторому условию, и так далее.</p>\n\n<p>Напишем программу, которая определяет, есть ли в числе <code>num</code> цифра <code>7</code>.</p>\n\n<pre><code>num = 1576\nhas_seven = False                                 # сигнальная метка (флаг)\n\nwhile num != 0:\n    last_digit = num % 10\n    if last_digit == 7:\n        has_seven = True\n    num = num // 10\n\nif has_seven == True:\n    print('YES')\nelse:\n    print('NO')</code></pre>\n\n<p>Приведённый выше код выводит:</p>\n\n<pre><code>YES</code></pre>\n\n<h3>Обработка цифр числа с помощью цикла for</h3>\n\n<p>В одном из уроков мы <a href=\"https://stepik.org/lesson/284816/step/19?unit=266160\" target=\"_blank\" rel=\"noopener noreferrer\">говорили</a> про получение любой цифры числа по формуле:</p>\n\n<p> <code>(num // 10 ** (n - i)) % 10</code></p>\n\n<p>где <code>n</code> – количество разрядов числа, <code>i</code> – номер цифры числа (слева направо, начиная с <code>1</code>).</p>\n\n<p>Для того чтобы пройтись по всем цифрам числа, нам нужно лишь знать количество разрядов <code>n</code> этого числа. Мы можем найти количество разрядов <code>n</code> следующим способом:</p>\n\n<pre><code>n = len(str(num))</code></pre>\n\n<p>Другими словами, можно сказать, что тут мы находим «длину» числа.</p>\n\n<p>Если все разряды числа пронумеровать от <code>1</code> до <code>n</code> включительно, то мы можем рассмотреть все цифры числа слева направо следующим образом:</p>\n\n<pre><code>num = int(input())                                # считываем число\nn = len(str(num))                                 # количество разрядов числа\nfor i in range(1, n + 1):                         # проходим по всем разрядам числа от 1 до n\n    digit = num // 10 ** (n - i) % 10             # получаем i-ю цифру числа\n    ...                                           # обрабатываем i-ю цифру числа\n</code></pre>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>num = 8619\nn = len(str(num))\nfor i in range(1, n + 1):\n    digit = num // 10 ** (n - i) % 10\n    print(i, '-я', ' цифра равна ', digit, sep='')\n</code></pre>\n\n<p>выводит:</p>\n\n<pre><code>1-я цифра равна 8\n2-я цифра равна 6\n3-я цифра равна 1\n4-я цифра равна 9</code></pre>\n\n<h3>❤️ Happy Pythoning! 🐍</h3>",
+   "id": "r1"
+  },
+  {
+   "type": "matching",
+   "title": "Имеется следующий код",
+   "html": "<p>Имеется следующий код:</p>\n\n<pre><code>num = int(input())\nwhile num != 0:\n    last_digit = num % 10\n    ...\n    num = num // 10</code></pre>\n\n<p>Соотнесите строки данного кода с тем, что они выполняют.</p>",
+   "link": "https://stepik.org/lesson/265122/step/2",
+   "first": [
+    "<code>num = int(input())</code>",
+    "<code>while num != 0:</code>",
+    "<code>last_digit = num % 10</code>",
+    "<code>...</code>",
+    "<code>num = num // 10</code>"
+   ],
+   "second": [
+    "считываем число",
+    "удаляем последнюю цифру из числа",
+    "обрабатываем последнюю цифру числа",
+    "проверяем, что цифры числа не закончились",
+    "получаем последнюю цифру числа"
+   ],
+   "second_text": [
+    "считываем число",
+    "удаляем последнюю цифру из числа",
+    "обрабатываем последнюю цифру числа",
+    "проверяем, что цифры числа не закончились",
+    "получаем последнюю цифру числа"
+   ],
+   "match": [
+    0,
+    3,
+    4,
+    2,
+    1
+   ],
+   "id": "q1"
+  },
+  {
+   "type": "matching",
+   "title": "Имеется следующий код",
+   "html": "<p>Имеется следующий код:</p>\n\n<pre><code>num = int(input())\nn = len(str(num))\nfor i in range(1, n + 1):\n    digit = num // 10 ** (n - i) % 10\n    ...\n</code></pre>\n\n<p>Соотнесите строки данного кода с тем, что они выполняют.</p>",
+   "link": "https://stepik.org/lesson/265122/step/3",
+   "first": [
+    "<code>num = int(input())</code>",
+    "<code>n = len(str(num))</code>",
+    "<code>for i in range(1, n + 1):</code>",
+    "<code>digit = num // 10 ** (n - i) % 10 </code>",
+    "<code>... </code>"
+   ],
+   "second": [
+    "обрабатываем <code>i</code>-ю цифру числа",
+    "вычисляем <code>i</code>-ю цифру числа",
+    "считываем число",
+    "вычисляем количество разрядов числа",
+    "проходим по всем разрядам числа от <code>1</code> до <code>n</code>"
+   ],
+   "second_text": [
+    "обрабатываем i -ю цифру числа",
+    "вычисляем i -ю цифру числа",
+    "считываем число",
+    "вычисляем количество разрядов числа",
+    "проходим по всем разрядам числа от 1 до n"
+   ],
+   "match": [
+    2,
+    3,
+    4,
+    1,
+    0
+   ],
+   "id": "q2"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>num = 496\nwhile num != 0:\n    last_digit = num % 10\n    print(last_digit, end='&amp;')\n    num //= 10</code></pre>",
+   "link": "https://stepik.org/lesson/265122/step/4",
+   "options": [
+    "<code>694</code>",
+    "<code>6&amp;9&amp;4</code>",
+    "<code>6&amp;<br>9&amp;<br>4&amp;</code>",
+    "<code>496</code>",
+    "<code>4&amp;<br>9&amp;<br>6&amp;</code>",
+    "<code>4<br>9<br>6</code>",
+    "<code>6&amp;9&amp;4&amp;</code>",
+    "ничего не покажет",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    6
+   ],
+   "multiple": false,
+   "id": "q3"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>num = 813\nwhile num &gt; 0:\n    last_digit = num % 10\n    num //= 10\n    print(last_digit, sep='=', end='')</code></pre>",
+   "link": "https://stepik.org/lesson/265122/step/5",
+   "options": [
+    "<code>1=8=0=</code>",
+    "<code>8=1=3</code>",
+    "<code>3=1=8</code>",
+    "<code>3=1=8=</code>",
+    "<code>3<br>1<br>8</code>",
+    "<code>1<br>8<br>0</code>",
+    "<code>318</code>",
+    "<code>180</code>",
+    "ничего не покажет",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    6
+   ],
+   "multiple": false,
+   "id": "q4"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>num = 1265\nwhile num &gt; 0:\n    last_digit = num % 10\n    if last_digit % 2 == 0:\n        print(last_digit)\n    num //= 10</code></pre>",
+   "link": "https://stepik.org/lesson/265122/step/6",
+   "options": [
+    "<code>2</code>",
+    "<code>2<br>6</code>",
+    "<code>6<br>2</code>",
+    "<code>6</code>",
+    "ничего не покажет",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    2
+   ],
+   "multiple": false,
+   "id": "q5"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>num = 1765\nwhile num &gt; 0:\n    last_digit = num % 10\n    if 5 &lt;= last_digit &lt;= 9:\n        print('+', end='')\n    num //= 10</code></pre>",
+   "link": "https://stepik.org/lesson/265122/step/7",
+   "options": [
+    "<code>+</code>",
+    "<code>++</code>",
+    "<code>+++</code>",
+    "<code>++++</code>",
+    "<code>+++++</code>",
+    "ничего не покажет",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    2
+   ],
+   "multiple": false,
+   "id": "q6"
+  },
+  {
+   "type": "input",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>num = 12345\nproduct = 1\nwhile num != 0:\n    last_digit = num % 10\n    product = product * last_digit\n    num = num // 10\n\nprint(product)</code></pre>",
+   "answer": "120",
+   "numeric": true,
+   "id": "q7"
+  },
+  {
+   "type": "input",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>num = 123456789\ntotal = 0\nwhile num != 0:\n    last_digit = num % 10\n    if last_digit &gt; 4:\n        total += 1\n\n    num = num // 10\n\nprint(total)\n</code></pre>",
+   "answer": "5",
+   "numeric": true,
+   "id": "q8"
+  },
+  {
+   "type": "input",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>num = 725\nwhile num != 0:\n    last_digit = num % 10\n    num //= 10\n    print(last_digit, sep='', end='$')</code></pre>",
+   "answer": "5$2$7$",
+   "numeric": false,
+   "id": "q9"
+  },
+  {
+   "type": "input",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>num = 586\nwhile num &gt; 0:\n    last_digit = num % 10\n    print(last_digit, sep='*', end='#')\n    num //= 10\n    print()</code></pre>",
+   "answer": "6#\n8#\n5#",
+   "numeric": false,
+   "id": "q10"
+  },
+  {
+   "type": "task",
+   "title": "Обратный порядок 1",
+   "html": "<h3>Обратный порядок 1</h3>\n\n<p>Дано натуральное число. Напишите программу, которая выводит его цифры в столбик в обратном порядке.</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаётся натуральное число.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести цифры введённого числа в столбик в обратном порядке.</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>12345</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>5\n4\n3\n2\n1</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>55690454</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>4\n5\n4\n0\n9\n6\n5\n5</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>9673210458</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>8\n5\n4\n0\n1\n2\n3\n7\n6\n9</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>58</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>8\n5</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>5</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>163</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>3\n6\n1</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>6</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>1234567890</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>0\n9\n8\n7\n6\n5\n4\n3\n2\n1</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "12345",
+     "out": "5\n4\n3\n2\n1",
+     "shown": true
+    },
+    {
+     "in": "55690454",
+     "out": "4\n5\n4\n0\n9\n6\n5\n5",
+     "shown": true
+    },
+    {
+     "in": "9673210458",
+     "out": "8\n5\n4\n0\n1\n2\n3\n7\n6\n9",
+     "shown": true
+    },
+    {
+     "in": "58",
+     "out": "8\n5",
+     "shown": false
+    },
+    {
+     "in": "163",
+     "out": "3\n6\n1",
+     "shown": false
+    },
+    {
+     "in": "1234567890",
+     "out": "0\n9\n8\n7\n6\n5\n4\n3\n2\n1",
+     "shown": false
+    },
+    {
+     "in": "1",
+     "out": "1",
+     "shown": false
+    },
+    {
+     "in": "10",
+     "out": "0\n1",
+     "shown": false
+    },
+    {
+     "in": "100",
+     "out": "0\n0\n1",
+     "shown": false
+    },
+    {
+     "in": "7",
+     "out": "7",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "n = int(input())\nwhile n > 0:\n    print(n % 10)\n    n = n // 10\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/265122/step/12",
+   "id": "t1"
+  },
+  {
+   "type": "task",
+   "title": "Обратный порядок 2",
+   "html": "<h3>Обратный порядок 2</h3>\n\n<p>Дано натуральное число. Напишите программу, которая меняет порядок цифр числа на обратный.</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаётся натуральное число.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести число, записанное в обратном порядке.</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>5086334</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>4336805</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>450098</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>890054</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>5088531157</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>7511358805</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>352</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>253</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>5</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>87</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>78</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>6</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>44444</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>44444</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "5086334",
+     "out": "4336805",
+     "shown": true
+    },
+    {
+     "in": "450098",
+     "out": "890054",
+     "shown": true
+    },
+    {
+     "in": "5088531157",
+     "out": "7511358805",
+     "shown": true
+    },
+    {
+     "in": "352",
+     "out": "253",
+     "shown": false
+    },
+    {
+     "in": "87",
+     "out": "78",
+     "shown": false
+    },
+    {
+     "in": "44444",
+     "out": "44444",
+     "shown": false
+    },
+    {
+     "in": "1",
+     "out": "1",
+     "shown": false
+    },
+    {
+     "in": "7",
+     "out": "7",
+     "shown": false
+    },
+    {
+     "in": "12345",
+     "out": "54321",
+     "shown": false
+    },
+    {
+     "in": "123456789",
+     "out": "987654321",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "n = int(input())\nresult = 0\nwhile n > 0:\n    result = result * 10 + n % 10\n    n = n // 10\nprint(result)\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/265122/step/13",
+   "id": "t2"
+  },
+  {
+   "type": "task",
+   "title": "Задача 3",
+   "html": "<h3>max и min</h3>\n\n<p>Дано натуральное число \\(n \\, (n \\ge 10)\\). Напишите программу, которая определяет его максимальную и минимальную цифры и выводит текст в следующем формате:</p>\n\n<pre><code>Максимальная цифра равна &lt;максимальная цифра&gt;\nМинимальная цифра равна &lt;минимальная цифра&gt;</code></pre>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаётся натуральное число \\(n \\, (n \\ge 10)\\).</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести текст в соответствии с условием задачи.</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>26670</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>Максимальная цифра равна 7\nМинимальная цифра равна 0</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>8945</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>Максимальная цифра равна 9\nМинимальная цифра равна 4</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>7645897791</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>Максимальная цифра равна 9\nМинимальная цифра равна 1</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>63</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>Максимальная цифра равна 6\nМинимальная цифра равна 3</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>5</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>123</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>Максимальная цифра равна 3\nМинимальная цифра равна 1</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>6</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>3333333</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>Максимальная цифра равна 3\nМинимальная цифра равна 3</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "26670",
+     "out": "Максимальная цифра равна 7\nМинимальная цифра равна 0",
+     "shown": true
+    },
+    {
+     "in": "8945",
+     "out": "Максимальная цифра равна 9\nМинимальная цифра равна 4",
+     "shown": true
+    },
+    {
+     "in": "7645897791",
+     "out": "Максимальная цифра равна 9\nМинимальная цифра равна 1",
+     "shown": true
+    },
+    {
+     "in": "63",
+     "out": "Максимальная цифра равна 6\nМинимальная цифра равна 3",
+     "shown": false
+    },
+    {
+     "in": "123",
+     "out": "Максимальная цифра равна 3\nМинимальная цифра равна 1",
+     "shown": false
+    },
+    {
+     "in": "3333333",
+     "out": "Максимальная цифра равна 3\nМинимальная цифра равна 3",
+     "shown": false
+    },
+    {
+     "in": "10",
+     "out": "Максимальная цифра равна 1\nМинимальная цифра равна 0",
+     "shown": false
+    },
+    {
+     "in": "90",
+     "out": "Максимальная цифра равна 9\nМинимальная цифра равна 0",
+     "shown": false
+    },
+    {
+     "in": "9081726354",
+     "out": "Максимальная цифра равна 9\nМинимальная цифра равна 0",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "n = int(input())\nmax_digit = 0\nmin_digit = 9\nwhile n > 0:\n    digit = n % 10\n    if digit > max_digit:\n        max_digit = digit\n    if digit < min_digit:\n        min_digit = digit\n    n = n // 10\nprint('Максимальная цифра равна', max_digit)\nprint('Минимальная цифра равна', min_digit)\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/265122/step/14",
+   "id": "t3"
+  },
+  {
+   "type": "task",
+   "title": "Все вместе",
+   "html": "<h3>Все вместе</h3>\n\n<p>Дано натуральное число. Напишите программу, которая вычисляет:</p>\n\n<ul>\n\t<li>сумму его цифр;</li>\n\t<li>количество цифр в нем;</li>\n\t<li>произведение его цифр;</li>\n\t<li>среднее арифметическое его цифр;</li>\n\t<li>его первую цифру;</li>\n\t<li>сумму его первой и последней цифры.</li>\n</ul>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаётся натуральное число.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести значения указанных величин в указанном порядке, каждое на отдельной строке.</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>5678</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>26\n4\n1680\n6.5\n5\n13</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>132</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>6\n3\n6\n2.0\n1\n3</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>75</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>12\n2\n35\n6.0\n7\n12</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>33</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>6\n2\n9\n3.0\n3\n6</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "5678",
+     "out": "26\n4\n1680\n6.5\n5\n13",
+     "shown": true
+    },
+    {
+     "in": "132",
+     "out": "6\n3\n6\n2.0\n1\n3",
+     "shown": true
+    },
+    {
+     "in": "75",
+     "out": "12\n2\n35\n6.0\n7\n12",
+     "shown": true
+    },
+    {
+     "in": "33",
+     "out": "6\n2\n9\n3.0\n3\n6",
+     "shown": false
+    },
+    {
+     "in": "1",
+     "out": "1\n1\n1\n1.0\n1\n2",
+     "shown": false
+    },
+    {
+     "in": "10",
+     "out": "1\n2\n0\n0.5\n1\n1",
+     "shown": false
+    },
+    {
+     "in": "999",
+     "out": "27\n3\n729\n9.0\n9\n18",
+     "shown": false
+    },
+    {
+     "in": "123456789",
+     "out": "45\n9\n362880\n5.0\n1\n10",
+     "shown": false
+    },
+    {
+     "in": "100",
+     "out": "1\n3\n0\n0.3333333333333333\n1\n1",
+     "shown": false
+    }
+   ],
+   "num": true,
+   "starter": "",
+   "solution": "n = int(input())\nlast = n % 10\ntotal = 0\ncount = 0\nproduct = 1\nwhile n > 0:\n    digit = n % 10\n    total += digit\n    count += 1\n    product *= digit\n    first = digit\n    n = n // 10\nprint(total)\nprint(count)\nprint(product)\nprint(total / count)\nprint(first)\nprint(first + last)\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/265122/step/15",
+   "id": "t4"
+  },
+  {
+   "type": "task",
+   "title": "Вторая цифра",
+   "html": "<h3>Вторая цифра</h3>\n\n<p>Дано натуральное число \\(n \\, (n &gt; 9)\\). Напишите программу, которая определяет его вторую (с начала) цифру.</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаётся натуральное число, состоящее как минимум из двух цифр.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести его вторую (с начала) цифру.</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>455672</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>5</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>59</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>9</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>123</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>2</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>7840</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>8</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>5</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>204070</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>0</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>6</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>45444444</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>5</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>7</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>10</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>0</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>8</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>11</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>1</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>9</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>55555555</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>5</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "455672",
+     "out": "5",
+     "shown": true
+    },
+    {
+     "in": "59",
+     "out": "9",
+     "shown": true
+    },
+    {
+     "in": "123",
+     "out": "2",
+     "shown": true
+    },
+    {
+     "in": "7840",
+     "out": "8",
+     "shown": false
+    },
+    {
+     "in": "204070",
+     "out": "0",
+     "shown": false
+    },
+    {
+     "in": "45444444",
+     "out": "5",
+     "shown": false
+    },
+    {
+     "in": "10",
+     "out": "0",
+     "shown": false
+    },
+    {
+     "in": "11",
+     "out": "1",
+     "shown": false
+    },
+    {
+     "in": "55555555",
+     "out": "5",
+     "shown": false
+    },
+    {
+     "in": "1000000000000",
+     "out": "0",
+     "shown": false
+    },
+    {
+     "in": "98",
+     "out": "8",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "n = int(input())\nwhile n >= 100:\n    n = n // 10\nprint(n % 10)\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/265122/step/16",
+   "id": "t5"
+  },
+  {
+   "type": "task",
+   "title": "Одинаковые цифры",
+   "html": "<h3>Одинаковые цифры</h3>\n\n<p>Дано натуральное число. Напишите программу, которая определяет, состоит ли указанное число из одинаковых цифр.</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаётся натуральное число.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести «YES» (без кавычек), если число состоит из одинаковых цифр, или «NO» (без кавычек) в противном случае.</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>11111</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>YES</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>11112111</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>NO</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>1</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>YES</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>77</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>YES</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>5</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>56</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>NO</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>6</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>999</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>YES</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>7</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>899</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>NO</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>8</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>989</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>NO</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>9</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>998</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>NO</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>10</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>666666666666666</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>YES</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>11</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>6666667666666</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>NO</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>12</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>177777777777777</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>NO</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>13</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>77777777777777771</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>NO</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>14</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>9999999999999999999999999999</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>YES</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>15</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>1211111</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>NO</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>16</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>1237564</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>NO</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>17</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>231</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>NO</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>18</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>132</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>NO</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>19</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>1000000</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>NO</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>20</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>44534</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>NO</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "11111",
+     "out": "YES",
+     "shown": true
+    },
+    {
+     "in": "11112111",
+     "out": "NO",
+     "shown": true
+    },
+    {
+     "in": "1",
+     "out": "YES",
+     "shown": false
+    },
+    {
+     "in": "77",
+     "out": "YES",
+     "shown": false
+    },
+    {
+     "in": "56",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "999",
+     "out": "YES",
+     "shown": false
+    },
+    {
+     "in": "899",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "989",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "998",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "666666666666666",
+     "out": "YES",
+     "shown": false
+    },
+    {
+     "in": "6666667666666",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "177777777777777",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "77777777777777771",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "9999999999999999999999999999",
+     "out": "YES",
+     "shown": false
+    },
+    {
+     "in": "1211111",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "1237564",
+     "out": "NO",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "n = int(input())\nlast = n % 10\nflag = True\nwhile n > 0:\n    if n % 10 != last:\n        flag = False\n    n = n // 10\nif flag:\n    print('YES')\nelse:\n    print('NO')\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/265122/step/17",
+   "id": "t6"
+  },
+  {
+   "type": "task",
+   "title": "Упорядоченные цифры 🌶️",
+   "html": "<h3><strong>Упорядоченные цифры </strong>🌶️</h3>\n\n<p>Дано натуральное число. Напишите программу, которая определяет, является ли последовательность его цифр при просмотре справа налево упорядоченной по неубыванию.</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаётся натуральное число.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести «YES» (без кавычек), если последовательность его цифр при просмотре справа налево является упорядоченной по неубыванию, или «NO» (без кавычек) в противном случае.</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>5321</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>YES</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>7820</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>NO</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>9663</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>YES</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>9876543210</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>YES</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>5</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>987654329</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>NO</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>6</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>12345</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>NO</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>7</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>54332222221111</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>YES</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>8</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>987654341</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>NO</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>9</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>98768974321</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>NO</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>10</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>987654328</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>NO</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>11</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>111111111</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>YES</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>12</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>6543211</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>YES</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>13</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>6593211</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>NO</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>14</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>12</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>NO</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>15</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>55</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>YES</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>16</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>87</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>YES</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>17</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>101</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>NO</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "5321",
+     "out": "YES",
+     "shown": true
+    },
+    {
+     "in": "7820",
+     "out": "NO",
+     "shown": true
+    },
+    {
+     "in": "9663",
+     "out": "YES",
+     "shown": false
+    },
+    {
+     "in": "9876543210",
+     "out": "YES",
+     "shown": false
+    },
+    {
+     "in": "987654329",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "12345",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "54332222221111",
+     "out": "YES",
+     "shown": false
+    },
+    {
+     "in": "987654341",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "98768974321",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "987654328",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "111111111",
+     "out": "YES",
+     "shown": false
+    },
+    {
+     "in": "6543211",
+     "out": "YES",
+     "shown": false
+    },
+    {
+     "in": "6593211",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "12",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "55",
+     "out": "YES",
+     "shown": false
+    },
+    {
+     "in": "87",
+     "out": "YES",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "n = int(input())\nflag = True\nprev = n % 10\nn = n // 10\nwhile n > 0:\n    digit = n % 10\n    if digit < prev:\n        flag = False\n    prev = digit\n    n = n // 10\nif flag:\n    print('YES')\nelse:\n    print('NO')\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/265122/step/18",
+   "id": "t7"
+  },
+  {
+   "type": "task",
+   "title": "Четные цифры 2️⃣🌶️",
+   "html": "<h3>Четные цифры 2️⃣🌶️</h3>\n\n<p>На вход программе подаётся натуральное число \\(n\\). Напишите программу, которая выводит для каждой четной цифры данного числа текст в следующем формате:</p>\n\n<pre><code>&lt;i&gt;-я четная цифра равна &lt;digit&gt;</code></pre>\n\n<p>где <code>&lt;i&gt;</code> – номер четной цифры (начиная с <code>1</code>), <code>&lt;digit&gt;</code> – значение четной цифры.</p>\n\n<p>При этом если в числе нет четных цифр, необходимо вывести следующий текст:</p>\n\n<pre><code>Четных цифр в числе нет</code></pre>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаётся натуральное число \\(n\\).</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести текст в соответствии с условием задачи.</p>\n\n<p><strong>Примечание.</strong> Обратите внимание на то, что цифры в числе нужно рассматривать слева направо.</p>\n<details><summary>Тестовые данные 🟢</summary>\n    <table>\n        <thead>\n            <tr>\n                <th>Номер теста</th>\n                <th>Входные данные</th>\n                <th>Выходные данные</th>\n            </tr>\n        </thead>\n        <tbody>\t\t<tr>\n            <td>1</td>\n            <td><pre><code>256</code></pre></td>\n            <td><pre><code>1-я четная цифра равна 2\n2-я четная цифра равна 6</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>2</td>\n            <td><pre><code>13</code></pre></td>\n            <td><pre><code>Четных цифр в числе нет</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>3</td>\n            <td><pre><code>4683</code></pre></td>\n            <td><pre><code>1-я четная цифра равна 4\n2-я четная цифра равна 6\n3-я четная цифра равна 8</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>4</td>\n            <td><pre><code>47264</code></pre></td>\n            <td><pre><code>1-я четная цифра равна 4\n2-я четная цифра равна 2\n3-я четная цифра равна 6\n4-я четная цифра равна 4</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>5</td>\n            <td><pre><code>1876438942</code></pre></td>\n            <td><pre><code>1-я четная цифра равна 8\n2-я четная цифра равна 6\n3-я четная цифра равна 4\n4-я четная цифра равна 8\n5-я четная цифра равна 4\n6-я четная цифра равна 2</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>6</td>\n            <td><pre><code>1357913579</code></pre></td>\n            <td><pre><code>Четных цифр в числе нет</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>7</td>\n            <td><pre><code>18652430</code></pre></td>\n            <td><pre><code>1-я четная цифра равна 8\n2-я четная цифра равна 6\n3-я четная цифра равна 2\n4-я четная цифра равна 4\n5-я четная цифра равна 0</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>8</td>\n            <td><pre><code>8500</code></pre></td>\n            <td><pre><code>1-я четная цифра равна 8\n2-я четная цифра равна 0\n3-я четная цифра равна 0</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>9</td>\n            <td><pre><code>120000</code></pre></td>\n            <td><pre><code>1-я четная цифра равна 2\n2-я четная цифра равна 0\n3-я четная цифра равна 0\n4-я четная цифра равна 0\n5-я четная цифра равна 0</code></pre></td>\n        </tr>\n\t</tbody>\n    </table>\n    </details>",
+   "tests": [
+    {
+     "in": "256",
+     "out": "1-я четная цифра равна 2\n2-я четная цифра равна 6",
+     "shown": true
+    },
+    {
+     "in": "13",
+     "out": "Четных цифр в числе нет",
+     "shown": true
+    },
+    {
+     "in": "4683",
+     "out": "1-я четная цифра равна 4\n2-я четная цифра равна 6\n3-я четная цифра равна 8",
+     "shown": false
+    },
+    {
+     "in": "47264",
+     "out": "1-я четная цифра равна 4\n2-я четная цифра равна 2\n3-я четная цифра равна 6\n4-я четная цифра равна 4",
+     "shown": false
+    },
+    {
+     "in": "1876438942",
+     "out": "1-я четная цифра равна 8\n2-я четная цифра равна 6\n3-я четная цифра равна 4\n4-я четная цифра равна 8\n5-я четная цифра равна 4\n6-я четная цифра равна 2",
+     "shown": false
+    },
+    {
+     "in": "1357913579",
+     "out": "Четных цифр в числе нет",
+     "shown": false
+    },
+    {
+     "in": "18652430",
+     "out": "1-я четная цифра равна 8\n2-я четная цифра равна 6\n3-я четная цифра равна 2\n4-я четная цифра равна 4\n5-я четная цифра равна 0",
+     "shown": false
+    },
+    {
+     "in": "8500",
+     "out": "1-я четная цифра равна 8\n2-я четная цифра равна 0\n3-я четная цифра равна 0",
+     "shown": false
+    },
+    {
+     "in": "120000",
+     "out": "1-я четная цифра равна 2\n2-я четная цифра равна 0\n3-я четная цифра равна 0\n4-я четная цифра равна 0\n5-я четная цифра равна 0",
+     "shown": false
+    },
+    {
+     "in": "1",
+     "out": "Четных цифр в числе нет",
+     "shown": false
+    },
+    {
+     "in": "2",
+     "out": "1-я четная цифра равна 2",
+     "shown": false
+    },
+    {
+     "in": "1000",
+     "out": "1-я четная цифра равна 0\n2-я четная цифра равна 0\n3-я четная цифра равна 0",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "n = input()\ncount = 0\nfor c in n:\n    if int(c) % 2 == 0:\n        count += 1\n        print(str(count) + '-я четная цифра равна', c)\nif count == 0:\n    print('Четных цифр в числе нет')\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/265122/step/19",
+   "id": "t8"
+  },
+  {
+   "type": "html",
+   "title": "Глоссарий",
+   "html": "<p><strong>✅ </strong>Для<strong> обработки цифр натурального числа</strong> используются операции <code>//</code> и <code>%</code>:</p>\n\n<ul>\n\t<li>операция <code>% 10</code> позволяет получить последнюю цифру числа</li>\n\t<li>операция <code>// 10</code> удаляет последнюю цифру из числа</li>\n</ul>\n\n<p><strong>✅ </strong>Обработка цифр числа с помощью цикла <strong><code>while</code></strong>:</p>\n\n<pre><code>num = int(input())                                # считываем число\nwhile num != 0:                                   # проверяем, что цифры числа не закончились\n    last_digit = num % 10                         # получаем последнюю цифру числа\n    ...                                           # обрабатываем последнюю цифру числа\n    num = num // 10                               # удаляем последнюю цифру из числа</code></pre>\n\n<p><strong>✅ </strong>Обработка цифр числа с помощью цикла <strong><code>for</code></strong>:</p>\n\n<pre><code>num = int(input())                                # считываем число\nn = len(str(num))                                 # количество разрядов числа\nfor i in range(1, n + 1):                         # проходим по всем разрядам числа от 1 до n\n    digit = num // 10 ** (n - i) % 10             # получаем i-ю цифру числа\n    ...                                           # обрабатываем i-ю цифру числа\n</code></pre>\n\n<h3>❤️ Happy Pythoning! 🐍</h3>",
+   "id": "r2"
+  }
+ ]
+}

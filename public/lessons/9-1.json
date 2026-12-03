@@ -1,0 +1,672 @@
+{
+ "id": "9-1",
+ "num": "9.1",
+ "title": "Индексация",
+ "section": "Строковый тип данных",
+ "goal": "Урок 9.1 курса «Поколение Python». Задачи проверяются прямо здесь: эталоны и тесты написаны для этого сайта.",
+ "source": "https://stepik.org/lesson/284101/step/1",
+ "steps": [
+  {
+   "type": "html",
+   "title": "Тема урока: строки",
+   "html": "<ol>\n\t<li>Индексация строк</li>\n\t<li>Итерирование строк</li>\n\t<li>Решение задач</li>\n</ol>\n\n<p><strong>Аннотация.</strong> Строковый тип данных. Вспомним основные операции над строками, научимся работать с отдельными символами, а также перебирать (итерировать) символы строк.</p>\n\n<h3>Повторение материала</h3>\n\n<p>Строки в Python используются, когда надо работать с текстовыми данными.</p>\n\n<p><strong>Создание строки.</strong> Для создания строк мы используем парные кавычки <code>''</code> или <code>\"\"</code>:</p>\n\n<pre><code>s1 = 'Python'\ns2 = \"Pascal\"</code></pre>\n\n<p><strong>Считывание строки.</strong> Для считывания текстовых данных в строковую переменную мы используем функцию <code>input()</code>:</p>\n\n<pre><code>s = input()  # считали текст\nnum = int(input())  # считали текст и преобразовали его в целое число</code></pre>\n\n<p><strong>Пустая строка.</strong> Для создания пустой строки мы пишем <code>s = ''</code> или <code>s = \"\"</code>. Пустая строка – это аналог числа <code>0</code>.</p>\n\n<p><strong>Длина строки.</strong> Для определения длины строки (количества символов) мы используем встроенную функцию <code>len()</code>:</p>\n\n<pre><code>s = 'Hello'\nn = len(s)  # значение переменной равно 5\nprint(n)</code></pre>\n\n<p><strong>Конкатенация и умножение на число.</strong> Операторы <code>+</code> и <code>*</code> можно использовать для строк. Оператор <code>+</code> сцепляет две и более строк. Это называется конкатенацией строк. Оператор <code>*</code> повторяет строку указанное количество раз.</p>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Выражение</th>\n\t\t\t<th>Результат</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td><code>'AB' + 'cd'</code></td>\n\t\t\t<td><code>'ABcd'</code></td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td><code>'A' + '7' + 'B'</code></td>\n\t\t\t<td><code>'A7B'</code></td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td><code>'Hi'* 4</code></td>\n\t\t\t<td><code>'HiHiHiHi'</code></td>\n\t\t</tr>\n\t</tbody>\n</table>\n\n<p><strong>Оператор принадлежности </strong><code>in</code><strong>.</strong> С помощью оператора <code>in</code> мы можем проверять, находится ли одна строка в составе другой. То есть, является ли одна строка подстрокой другой:</p>\n\n<pre><code>s = 'All you need is love'\nif 'love' in s:\n    print('❤️')\nelse:\n    print('💔')\n    </code></pre>\n\n<p>Так как строка <code>s</code> содержит подстроку <code>'love'</code>, то будет выведен смайлик ❤️.</p>\n\n<p><img src=\"https://ucarecdn.stepik.net/9efde934-7d44-417e-a5e1-59d6a61474ec/\" alt=\"\" loading=\"lazy\">   В Python можно использовать смайлики <a href=\"https://pypi.org/project/emoji/\" target=\"_blank\" rel=\"noopener noreferrer\">emoji</a>👍</p>\n\n<h3>Индексация строк</h3>\n\n<p>Очень часто бывает необходимо обратиться к конкретному символу в строке. Для этого в Python используются квадратные скобки <code>[]</code>, в которых указывается индекс (номер) нужного символа в строке.</p>\n\n<p>Пусть <code>s = 'Python'</code>. Таблица ниже показывает, как работает индексация:</p>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Выражение</th>\n\t\t\t<th>Результат</th>\n\t\t\t<th>Пояснение</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td><code>s[0]</code></td>\n\t\t\t<td>P</td>\n\t\t\t<td>первый символ строки</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td><code>s[1]</code></td>\n\t\t\t<td>y</td>\n\t\t\t<td>второй символ строки</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td><code>s[2]</code></td>\n\t\t\t<td>t</td>\n\t\t\t<td>третий символ строки</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td><code>s[3]</code></td>\n\t\t\t<td>h</td>\n\t\t\t<td>четвертый символ строки</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td><code>s[4]</code></td>\n\t\t\t<td>o</td>\n\t\t\t<td>пятый символ строки</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td><code>s[5]</code></td>\n\t\t\t<td>n</td>\n\t\t\t<td>шестой символ строки</td>\n\t\t</tr>\n\t</tbody>\n</table>\n\n<p><img src=\"https://ucarecdn.stepik.net/9efde934-7d44-417e-a5e1-59d6a61474ec/\" alt=\"\" loading=\"lazy\">Обратите внимание, первый символ строки равен <code>s[0]</code>, а не <code>s[1]</code>. В Python индексация начинается с <code>0</code>, по аналогии с функцией <code>range(n)</code>, которая генерировала последовательность натуральных чисел от <code>0</code> до <code>n - 1</code>.</p>\n\n<p>В отличие от многих языков программирования, в Python есть возможность работы с отрицательными индексами. Если первый символ строки имеет индекс <code>0</code>, то последнему элементу присваивается индекс <code>-1</code>.</p>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Выражение</th>\n\t\t\t<th>Результат</th>\n\t\t\t<th>Пояснение</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td><code>s[-6]</code></td>\n\t\t\t<td>P</td>\n\t\t\t<td>первый символ строки</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td><code>s[-5]</code></td>\n\t\t\t<td>y</td>\n\t\t\t<td>второй символ строки</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td><code>s[-4]</code></td>\n\t\t\t<td>t</td>\n\t\t\t<td>третий символ строки</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td><code>s[-3]</code></td>\n\t\t\t<td>h</td>\n\t\t\t<td>четвертый символ строки</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td><code>s[-2]</code></td>\n\t\t\t<td>o</td>\n\t\t\t<td>пятый символ строки</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td><code>s[-1]</code></td>\n\t\t\t<td>n</td>\n\t\t\t<td>шестой символ строки</td>\n\t\t</tr>\n\t</tbody>\n</table>\n\n<p>Таким образом, получаем</p>\n\n<table>\n\t<tbody>\n\t\t<tr>\n\t\t\t<th>Положительные индексы</th>\n\t\t\t<td>0</td>\n\t\t\t<td>1</td>\n\t\t\t<td>2</td>\n\t\t\t<td>3</td>\n\t\t\t<td>4</td>\n\t\t\t<td>5</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<th>Строка</th>\n\t\t\t<td>P</td>\n\t\t\t<td>y</td>\n\t\t\t<td>t</td>\n\t\t\t<td>h</td>\n\t\t\t<td>o</td>\n\t\t\t<td>n</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<th>Отрицательные индексы</th>\n\t\t\t<td>-6</td>\n\t\t\t<td>-5</td>\n\t\t\t<td>-4</td>\n\t\t\t<td>-3</td>\n\t\t\t<td>-2</td>\n\t\t\t<td>-1</td>\n\t\t</tr>\n\t</tbody>\n</table>\n\n<p><img src=\"https://ucarecdn.stepik.net/5c246d29-0ccb-4045-94dd-775f4483edd3/\" alt=\"\" loading=\"lazy\"></p>\n\n<p>Частая ошибка у начинающих программистов — обращение по несуществующему индексу в строке.</p>\n\n<p>Например, если <code>s = 'Python'</code>, и мы попытаемся обратиться к <code>s[17]</code>, то мы получим ошибку:</p>\n\n<pre><code>IndexError: string index out of range</code></pre>\n\n<p>Ошибка возникает, поскольку строка содержит всего 6 символов.</p>\n\n<p><img src=\"https://ucarecdn.stepik.net/1c839c33-e3cb-44c5-974b-47d853da9c40/\" alt=\"\" loading=\"lazy\">Обратите внимание: если длина строки <code>s</code> равна <code>len(s)</code>, то при положительной нумерации слева направо, последний элемент имеет индекс равный <code>len(s) - 1</code>, а при отрицательной индексации справа налево, первый элемент имеет индекс равный <code>-len(s)</code>.</p>\n\n<h3>Итерирование строк</h3>\n\n<p>Очень часто нужно просканировать всю строку целиком, обрабатывая каждый ее символ. Для этого удобно использовать цикл <code>for</code>. Напишем программу, которая выводит каждый символ строки на отдельной строке:</p>\n\n<pre><code>s = 'abcdef'\nfor i in range(len(s)):\n    print(s[i])</code></pre>\n\n<p>Результатом выполнения такой программы будут строки:</p>\n\n<pre><code>a\nb\nc\nd\ne\nf</code></pre>\n\n<p>Мы передаем в функцию <code>range()</code> длину строки <code>len(s)</code>. В нашем случае длина строки <code>s</code>, равна 6. Таким образом, вызов функции <code>range(len(s))</code> имеет вид <code>range(6)</code> и переменная цикла <code>i</code> последовательно перебирает все значения от 0 до 5. Это означает, что выражение <code>s[i]</code> последовательно вернет все символы строки <code>s</code>. Такой способ итерации строки удобен, когда нам нужен не только сам элемент <code>s[i]</code>, но и его индекс <code>i</code>.</p>\n\n<p>Если нам не нужен индекс самого символа, то мы можем использовать более короткий способ итерации:</p>\n\n<pre><code>s = 'abcdef'\nfor c in s:\n    print(c)</code></pre>\n\n<p>Этот цикл пройдет по строке <code>s</code>, придавая переменной цикла <code>c</code> значение каждого символа (!) в отличие от предыдущего цикла, в котором переменная цикла «бегала» по индексам строки.</p>\n\n<p><img src=\"https://ucarecdn.stepik.net/5c3745a6-f0a6-4e1b-8967-e8c463fc9139/\" alt=\"\" loading=\"lazy\">Обратите внимание на обозначение переменных цикла. В первом цикле мы используем имя <code>i</code>, что соответствует стандартной идеологии наименования переменных цикла. Во втором цикле, мы назвали переменную буквой <code>c</code> – первая буква слова char (символ).</p>\n\n<h3>❤️ Happy Pythoning! 🐍</h3>",
+   "id": "r1"
+  },
+  {
+   "type": "input",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>s = 'abcdefg'\nprint(s[0] + s[2] + s[4] + s[6])</code></pre>",
+   "answer": "aceg",
+   "numeric": false,
+   "id": "q1"
+  },
+  {
+   "type": "input",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>s = 'abcdefg'\nprint(s[0]*3 + s[-1]*3 + s[3]*2 + s[3]*2)</code></pre>",
+   "answer": "aaagggdddd",
+   "numeric": false,
+   "id": "q2"
+  },
+  {
+   "type": "input",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>s = '01234567891011121314151617'\nfor i in range(0, len(s), 5):\n    print(s[i], end='')\n</code></pre>",
+   "answer": "051217",
+   "numeric": false,
+   "id": "q3"
+  },
+  {
+   "type": "task",
+   "title": "Задача 1",
+   "html": "<p>Используя индексатор, дополните приведённый ниже код так, чтобы он вывел символ запятой.</p>",
+   "tests": [
+    {
+     "in": "",
+     "out": ",",
+     "shown": true
+    }
+   ],
+   "num": false,
+   "starter": "s = \"In 2010, someone paid 10k Bitcoin for two pizzas.\"\n\nprint(s[])",
+   "solution": "s = \"In 2010, someone paid 10k Bitcoin for two pizzas.\"\n\nprint(s[7])\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/284101/step/5",
+   "id": "t1"
+  },
+  {
+   "type": "task",
+   "title": "Задача 2",
+   "html": "<p>Используя индексатор, дополните приведённый ниже код так, чтобы он вывел символ <code>w</code>.</p>",
+   "tests": [
+    {
+     "in": "",
+     "out": "w",
+     "shown": true
+    }
+   ],
+   "num": false,
+   "starter": "s = \"In 2010, someone paid 10k Bitcoin for two pizzas.\"\n\nprint(s[])",
+   "solution": "s = \"In 2010, someone paid 10k Bitcoin for two pizzas.\"\n\nprint(s[-10])\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/284101/step/6",
+   "id": "t2"
+  },
+  {
+   "type": "task",
+   "title": "В столбик 1",
+   "html": "<h3>В столбик 1</h3>\n\n<p>На вход программе подаётся одна строка. Напишите программу, которая выводит элементы строки с чётными индексами <code>(0, 2, 4, ...)</code>.</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаётся одна строка.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести элементы строки с чётными индексами, каждое на отдельной строке.</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre><code>abcdefghijklmnop</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>a\nc\ne\ng\ni\nk\nm\no</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre><code>1234567</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>1\n3\n5\n7</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre><code>abcd1234abcd1234</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>a\nc\n1\n3\na\nc\n1\n3</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "abcdefghijklmnop",
+     "out": "a\nc\ne\ng\ni\nk\nm\no",
+     "shown": true
+    },
+    {
+     "in": "1234567",
+     "out": "1\n3\n5\n7",
+     "shown": false
+    },
+    {
+     "in": "abcd1234abcd1234",
+     "out": "a\nc\n1\n3\na\nc\n1\n3",
+     "shown": false
+    },
+    {
+     "in": "a",
+     "out": "a",
+     "shown": false
+    },
+    {
+     "in": "ab",
+     "out": "a",
+     "shown": false
+    },
+    {
+     "in": "xyz",
+     "out": "x\nz",
+     "shown": false
+    },
+    {
+     "in": "Hello, world!",
+     "out": "H\nl\no\n\no\nl\n!",
+     "shown": false
+    },
+    {
+     "in": "01234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789",
+     "out": "0\n2\n4\n6\n8\n0\n2\n4\n6\n8\n0\n2\n4\n6\n8\n0\n2\n4\n6\n8\n0\n2\n4\n6\n8\n0\n2\n4\n6\n8\n0\n2\n4\n6\n8\n0\n2\n4\n6\n8\n0\n2\n4\n6\n8\n0\n2\n4\n6\n8\n0\n2\n4\n6\n8\n0\n2\n4\n6\n8\n0\n2\n4\n6\n8\n0\n2\n4\n6\n8\n0\n2\n4\n6\n8\n0\n2\n4\n6\n8\n0\n2\n4\n6\n8\n0\n2\n4\n6\n8\n0\n2\n4\n6\n8\n0\n2\n4\n6\n8\n0\n2\n4\n6\n8\n0\n2\n4\n6\n8\n0\n2\n4\n6\n8\n0\n2\n4\n6\n8\n0\n2\n4\n6\n8\n0\n2\n4\n6\n8\n0\n2\n4\n6\n8\n0\n2\n4\n6\n8\n0\n2\n4\n6\n8\n0\n2\n4\n6\n8\n0\n2\n4\n6\n8\n0\n2\n4\n6\n8\n0\n2\n4\n6\n8\n0\n2\n4\n6\n8\n0\n2\n4\n6\n8\n0\n2\n4\n6\n8\n0\n2\n4\n6\n8\n0\n2\n4\n6\n8\n0\n2\n4\n6\n8\n0\n2\n4\n6\n8\n0\n2\n4\n6\n8\n0\n2\n4\n6\n8\n0\n2\n4\n6\n8\n0\n2\n4\n6\n8\n0\n2\n4\n6\n8\n0\n2\n4\n6\n8\n0\n2\n4\n6\n8\n0\n2\n4\n6\n8\n0\n2\n4\n6\n8\n0\n2\n4\n6\n8",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "s = input()\nfor i in range(0, len(s), 2):\n    print(s[i])\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/284101/step/7",
+   "id": "t3"
+  },
+  {
+   "type": "task",
+   "title": "В столбик 2",
+   "html": "<h3>В столбик 2</h3>\n\n<p>На вход программе подаётся одна строка. Напишите программу, которая выводит в столбик элементы строки в обратном порядке.</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаётся одна строка.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести в столбик элементы строки в обратном порядке. </p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre><code>abc</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>c\nb\na</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre><code>abcd1234abcd1234</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>4\n3\n2\n1\nd\nc\nb\na\n4\n3\n2\n1\nd\nc\nb\na</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre><code>0123456789</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>9\n8\n7\n6\n5\n4\n3\n2\n1\n0</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "abc",
+     "out": "c\nb\na",
+     "shown": true
+    },
+    {
+     "in": "abcd1234abcd1234",
+     "out": "4\n3\n2\n1\nd\nc\nb\na\n4\n3\n2\n1\nd\nc\nb\na",
+     "shown": false
+    },
+    {
+     "in": "0123456789",
+     "out": "9\n8\n7\n6\n5\n4\n3\n2\n1\n0",
+     "shown": false
+    },
+    {
+     "in": "a",
+     "out": "a",
+     "shown": false
+    },
+    {
+     "in": "ab",
+     "out": "b\na",
+     "shown": false
+    },
+    {
+     "in": "Hello world",
+     "out": "d\nl\nr\no\nw\n\no\nl\nl\ne\nH",
+     "shown": false
+    },
+    {
+     "in": "привет",
+     "out": "т\nе\nв\nи\nр\nп",
+     "shown": false
+    },
+    {
+     "in": "abcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghij",
+     "out": "j\ni\nh\ng\nf\ne\nd\nc\nb\na\nj\ni\nh\ng\nf\ne\nd\nc\nb\na\nj\ni\nh\ng\nf\ne\nd\nc\nb\na\nj\ni\nh\ng\nf\ne\nd\nc\nb\na\nj\ni\nh\ng\nf\ne\nd\nc\nb\na\nj\ni\nh\ng\nf\ne\nd\nc\nb\na\nj\ni\nh\ng\nf\ne\nd\nc\nb\na\nj\ni\nh\ng\nf\ne\nd\nc\nb\na\nj\ni\nh\ng\nf\ne\nd\nc\nb\na\nj\ni\nh\ng\nf\ne\nd\nc\nb\na\nj\ni\nh\ng\nf\ne\nd\nc\nb\na\nj\ni\nh\ng\nf\ne\nd\nc\nb\na\nj\ni\nh\ng\nf\ne\nd\nc\nb\na\nj\ni\nh\ng\nf\ne\nd\nc\nb\na\nj\ni\nh\ng\nf\ne\nd\nc\nb\na\nj\ni\nh\ng\nf\ne\nd\nc\nb\na\nj\ni\nh\ng\nf\ne\nd\nc\nb\na\nj\ni\nh\ng\nf\ne\nd\nc\nb\na\nj\ni\nh\ng\nf\ne\nd\nc\nb\na\nj\ni\nh\ng\nf\ne\nd\nc\nb\na\nj\ni\nh\ng\nf\ne\nd\nc\nb\na\nj\ni\nh\ng\nf\ne\nd\nc\nb\na\nj\ni\nh\ng\nf\ne\nd\nc\nb\na\nj\ni\nh\ng\nf\ne\nd\nc\nb\na\nj\ni\nh\ng\nf\ne\nd\nc\nb\na\nj\ni\nh\ng\nf\ne\nd\nc\nb\na\nj\ni\nh\ng\nf\ne\nd\nc\nb\na\nj\ni\nh\ng\nf\ne\nd\nc\nb\na\nj\ni\nh\ng\nf\ne\nd\nc\nb\na\nj\ni\nh\ng\nf\ne\nd\nc\nb\na\nj\ni\nh\ng\nf\ne\nd\nc\nb\na\nj\ni\nh\ng\nf\ne\nd\nc\nb\na\nj\ni\nh\ng\nf\ne\nd\nc\nb\na\nj\ni\nh\ng\nf\ne\nd\nc\nb\na\nj\ni\nh\ng\nf\ne\nd\nc\nb\na\nj\ni\nh\ng\nf\ne\nd\nc\nb\na\nj\ni\nh\ng\nf\ne\nd\nc\nb\na\nj\ni\nh\ng\nf\ne\nd\nc\nb\na\nj\ni\nh\ng\nf\ne\nd\nc\nb\na\nj\ni\nh\ng\nf\ne\nd\nc\nb\na",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "s = input()\nfor i in range(len(s) - 1, -1, -1):\n    print(s[i])\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/284101/step/8",
+   "id": "t4"
+  },
+  {
+   "type": "task",
+   "title": "ФИО",
+   "html": "<h3>ФИО</h3>\n\n<p>На вход программе подаются три строки: имя, фамилия и отчество (именно в таком порядке). Напишите программу, которая выводит инициалы человека.</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаются три строки, каждая на отдельной строке.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести ФИО человека.</p>\n\n<p><strong>Примечание.</strong> Гарантируется, что имя, фамилия и отчество начинаются с заглавной буквы.</p>\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\t\t<tr>\n\t\t<td>1</td>\n\t\t<td><pre><code>Тимур\nГуев\nАхсарбекович</code></pre></td>\n\t\t<td><pre><code>ГТА</code></pre></td>\n\t</tr>\n\t\t<tr>\n\t\t<td>2</td>\n\t\t<td><pre><code>Светлана\nГергиева\nГеоргиевна</code></pre></td>\n\t\t<td><pre><code>ГСГ</code></pre></td>\n\t</tr>\n\t\t<tr>\n\t\t<td>3</td>\n\t\t<td><pre><code>Лариса\nГуева\nАхсарбековна</code></pre></td>\n\t\t<td><pre><code>ГЛА</code></pre></td>\n\t</tr>\n\t\t<tr>\n\t\t<td>4</td>\n\t\t<td><pre><code>Dfjdgdk\nRdsfjsdjkf\nOdsjkfhsdk</code></pre></td>\n\t\t<td><pre><code>RDO</code></pre></td>\n\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "Тимур\nГуев\nАхсарбекович",
+     "out": "ГТА",
+     "shown": true
+    },
+    {
+     "in": "Светлана\nГергиева\nГеоргиевна",
+     "out": "ГСГ",
+     "shown": true
+    },
+    {
+     "in": "Лариса\nГуева\nАхсарбековна",
+     "out": "ГЛА",
+     "shown": false
+    },
+    {
+     "in": "Dfjdgdk\nRdsfjsdjkf\nOdsjkfhsdk",
+     "out": "RDO",
+     "shown": false
+    },
+    {
+     "in": "Иван\nПетров\nСергеевич",
+     "out": "ПИС",
+     "shown": false
+    },
+    {
+     "in": "A\nB\nC",
+     "out": "BAC",
+     "shown": false
+    },
+    {
+     "in": "Anna\nSmith\nJohnovna",
+     "out": "SAJ",
+     "shown": false
+    },
+    {
+     "in": "Ян\nЮ\nЯковлевич",
+     "out": "ЮЯЯ",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "name = input()\nsurname = input()\npatronymic = input()\nprint(surname[0] + name[0] + patronymic[0])\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/284101/step/9",
+   "id": "t5"
+  },
+  {
+   "type": "task",
+   "title": "По одному ☝️",
+   "html": "<h3>По одному ☝️</h3>\n\n<p>Персонажи мультфильма «Мадагаскар» планируют побег из Африки. Они выстроились в очередь на построенный шимпанзе самолёт.</p>\n\n<p>На вход программе подаётся строка из эмодзи-символов – очередь животных на борт самолёта. Для <strong>каждого</strong> животного из очереди вам необходимо вывести его эмодзи и номер в очереди (начиная с \\(1\\)) в следующем формате:</p>\n\n<pre><code>&lt;номер животного в очереди&gt;) &lt;эмодзи животного&gt;</code></pre>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаётся строка.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести текст в соответствии с условием задачи.</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>🦁🦓🐧🦒</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>1) 🦁\n2) 🦓\n3) 🐧\n4) 🦒</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>🐧🐒🐒🐧🐧🐯🦛</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>1) 🐧\n2) 🐒\n3) 🐒\n4) 🐧\n5) 🐧\n6) 🐯\n7) 🦛</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>🦓🦌🦓🦈🦦🐧</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>1) 🦓\n2) 🦌\n3) 🦓\n4) 🦈\n5) 🦦\n6) 🐧</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>🦏</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>1) 🦏</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "🦁🦓🐧🦒",
+     "out": "1) 🦁\n2) 🦓\n3) 🐧\n4) 🦒",
+     "shown": true
+    },
+    {
+     "in": "🐧🐒🐒🐧🐧🐯🦛",
+     "out": "1) 🐧\n2) 🐒\n3) 🐒\n4) 🐧\n5) 🐧\n6) 🐯\n7) 🦛",
+     "shown": true
+    },
+    {
+     "in": "🦓🦌🦓🦈🦦🐧",
+     "out": "1) 🦓\n2) 🦌\n3) 🦓\n4) 🦈\n5) 🦦\n6) 🐧",
+     "shown": false
+    },
+    {
+     "in": "🦏",
+     "out": "1) 🦏",
+     "shown": false
+    },
+    {
+     "in": "🐒",
+     "out": "1) 🐒",
+     "shown": false
+    },
+    {
+     "in": "abc",
+     "out": "1) a\n2) b\n3) c",
+     "shown": false
+    },
+    {
+     "in": "🦁🦁🦁🦁🦁🦁🦁🦁🦁🦁🦁🦁",
+     "out": "1) 🦁\n2) 🦁\n3) 🦁\n4) 🦁\n5) 🦁\n6) 🦁\n7) 🦁\n8) 🦁\n9) 🦁\n10) 🦁\n11) 🦁\n12) 🦁",
+     "shown": false
+    },
+    {
+     "in": "🐧🦓",
+     "out": "1) 🐧\n2) 🦓",
+     "shown": false
+    },
+    {
+     "in": "🦁🦓🐧🦒🐒🐯🦛🦏🦌🦈🦦🦁🦓🐧🦒🐒🐯🦛🦏🦌🦈🦦🦁🦓🐧🦒🐒🐯🦛🦏🦌🦈🦦🦁🦓🐧🦒🐒🐯🦛🦏🦌🦈🦦🦁🦓🐧🦒🐒🐯🦛🦏🦌🦈🦦🦁🦓🐧🦒🐒🐯🦛🦏🦌🦈🦦🦁🦓🐧🦒🐒🐯🦛🦏🦌🦈🦦🦁🦓🐧🦒🐒🐯🦛🦏🦌🦈🦦🦁🦓🐧🦒🐒🐯🦛🦏🦌🦈🦦🦁🦓🐧🦒🐒🐯🦛🦏🦌🦈🦦",
+     "out": "1) 🦁\n2) 🦓\n3) 🐧\n4) 🦒\n5) 🐒\n6) 🐯\n7) 🦛\n8) 🦏\n9) 🦌\n10) 🦈\n11) 🦦\n12) 🦁\n13) 🦓\n14) 🐧\n15) 🦒\n16) 🐒\n17) 🐯\n18) 🦛\n19) 🦏\n20) 🦌\n21) 🦈\n22) 🦦\n23) 🦁\n24) 🦓\n25) 🐧\n26) 🦒\n27) 🐒\n28) 🐯\n29) 🦛\n30) 🦏\n31) 🦌\n32) 🦈\n33) 🦦\n34) 🦁\n35) 🦓\n36) 🐧\n37) 🦒\n38) 🐒\n39) 🐯\n40) 🦛\n41) 🦏\n42) 🦌\n43) 🦈\n44) 🦦\n45) 🦁\n46) 🦓\n47) 🐧\n48) 🦒\n49) 🐒\n50) 🐯\n51) 🦛\n52) 🦏\n53) 🦌\n54) 🦈\n55) 🦦\n56) 🦁\n57) 🦓\n58) 🐧\n59) 🦒\n60) 🐒\n61) 🐯\n62) 🦛\n63) 🦏\n64) 🦌\n65) 🦈\n66) 🦦\n67) 🦁\n68) 🦓\n69) 🐧\n70) 🦒\n71) 🐒\n72) 🐯\n73) 🦛\n74) 🦏\n75) 🦌\n76) 🦈\n77) 🦦\n78) 🦁\n79) 🦓\n80) 🐧\n81) 🦒\n82) 🐒\n83) 🐯\n84) 🦛\n85) 🦏\n86) 🦌\n87) 🦈\n88) 🦦\n89) 🦁\n90) 🦓\n91) 🐧\n92) 🦒\n93) 🐒\n94) 🐯\n95) 🦛\n96) 🦏\n97) 🦌\n98) 🦈\n99) 🦦\n100) 🦁\n101) 🦓\n102) 🐧\n103) 🦒\n104) 🐒\n105) 🐯\n106) 🦛\n107) 🦏\n108) 🦌\n109) 🦈\n110) 🦦",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "s = input()\nfor i in range(len(s)):\n    print(str(i + 1) + ') ' + s[i])\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/284101/step/10",
+   "id": "t6"
+  },
+  {
+   "type": "task",
+   "title": "Цифра 1",
+   "html": "<h3>Цифра 1</h3>\n\n<p>На вход программе подаётся одна строка состоящая из цифр. Напишите программу, которая считает сумму цифр данной строки.</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаётся одна строка, состоящая из цифр.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести сумму цифр данной строки.</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre><code>2514</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>12</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre><code>12</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>3</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre><code>12345</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>15</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre><code>7777777777</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>70</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "2514",
+     "out": "12",
+     "shown": true
+    },
+    {
+     "in": "12",
+     "out": "3",
+     "shown": true
+    },
+    {
+     "in": "12345",
+     "out": "15",
+     "shown": false
+    },
+    {
+     "in": "7777777777",
+     "out": "70",
+     "shown": false
+    },
+    {
+     "in": "0",
+     "out": "0",
+     "shown": false
+    },
+    {
+     "in": "9",
+     "out": "9",
+     "shown": false
+    },
+    {
+     "in": "1000000",
+     "out": "1",
+     "shown": false
+    },
+    {
+     "in": "9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999",
+     "out": "9000",
+     "shown": false
+    },
+    {
+     "in": "1234567890",
+     "out": "45",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "s = input()\ntotal = 0\nfor c in s:\n    total += int(c)\nprint(total)\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/284101/step/11",
+   "id": "t7"
+  },
+  {
+   "type": "task",
+   "title": "Цифра 2",
+   "html": "<h3>Цифра 2</h3>\n\n<p>На вход программе подаётся одна строка. Напишите программу, которая выводит сообщение «Цифра» (без кавычек), если строка содержит цифру. В противном случае вывести сообщение «Цифр нет» (без кавычек).</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаётся одна строка.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести текст в соответствии с условием задачи.</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre><code>Hi Python</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>Цифр нет</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre><code>Hi 17 Python</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>Цифра</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre><code>hjhkj9</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>Цифра</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre><code>5jlkjhkj</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>Цифра</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>5</td>\n\t\t\t<td>\n\t\t\t<pre><code>hdhkjshjs7jksdfhljksd</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>Цифра</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "Hi Python",
+     "out": "Цифр нет",
+     "shown": true
+    },
+    {
+     "in": "Hi 17 Python",
+     "out": "Цифра",
+     "shown": true
+    },
+    {
+     "in": "hjhkj9",
+     "out": "Цифра",
+     "shown": false
+    },
+    {
+     "in": "5jlkjhkj",
+     "out": "Цифра",
+     "shown": false
+    },
+    {
+     "in": "hdhkjshjs7jksdfhljksd",
+     "out": "Цифра",
+     "shown": false
+    },
+    {
+     "in": "\n",
+     "out": "Цифр нет",
+     "shown": false
+    },
+    {
+     "in": "0",
+     "out": "Цифра",
+     "shown": false
+    },
+    {
+     "in": "a",
+     "out": "Цифр нет",
+     "shown": false
+    },
+    {
+     "in": "abc def",
+     "out": "Цифр нет",
+     "shown": false
+    },
+    {
+     "in": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx1",
+     "out": "Цифра",
+     "shown": false
+    },
+    {
+     "in": "Привет, мир!",
+     "out": "Цифр нет",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "s = input()\nfound = False\nfor c in s:\n    if c in '0123456789':\n        found = True\nif found:\n    print('Цифра')\nelse:\n    print('Цифр нет')\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/284101/step/12",
+   "id": "t8"
+  },
+  {
+   "type": "task",
+   "title": "Сколько раз?",
+   "html": "<h3>Сколько раз?</h3>\n\n<p>На вход программе подаётся одна строка. Напишите программу, которая определяет, сколько раз в строке встречаются символы <code>+</code> и <code>*</code>, и выводит текст в следующем формате:</p>\n\n<pre><code>Символ + встречается &lt;n&gt; раз\nСимвол * встречается &lt;m&gt; раз</code></pre>\n\n<p>где <code>&lt;n&gt;</code>, <code>&lt;m&gt;</code> – количество вхождений символов <code>+</code> и <code>*</code> в строку соответственно.</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаётся одна строка.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести текст в соответствии с условием задачи.</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre><code>bcd+a++++**31415</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>Символ + встречается 5 раз\nСимвол * встречается 2 раз</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre><code>kjfhk****jrd348j++fvdf++vdfv******</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>Символ + встречается 4 раз\nСимвол * встречается 10 раз</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre><code>+*hello_world*+</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>Символ + встречается 2 раз\nСимвол * встречается 2 раз</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "bcd+a++++**31415",
+     "out": "Символ + встречается 5 раз\nСимвол * встречается 2 раз",
+     "shown": true
+    },
+    {
+     "in": "kjfhk****jrd348j++fvdf++vdfv******",
+     "out": "Символ + встречается 4 раз\nСимвол * встречается 10 раз",
+     "shown": true
+    },
+    {
+     "in": "+*hello_world*+",
+     "out": "Символ + встречается 2 раз\nСимвол * встречается 2 раз",
+     "shown": false
+    },
+    {
+     "in": "\n",
+     "out": "Символ + встречается 0 раз\nСимвол * встречается 0 раз",
+     "shown": false
+    },
+    {
+     "in": "abc",
+     "out": "Символ + встречается 0 раз\nСимвол * встречается 0 раз",
+     "shown": false
+    },
+    {
+     "in": "+",
+     "out": "Символ + встречается 1 раз\nСимвол * встречается 0 раз",
+     "shown": false
+    },
+    {
+     "in": "*",
+     "out": "Символ + встречается 0 раз\nСимвол * встречается 1 раз",
+     "shown": false
+    },
+    {
+     "in": "+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*",
+     "out": "Символ + встречается 500 раз\nСимвол * встречается 500 раз",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "s = input()\nprint('Символ + встречается', s.count('+'), 'раз')\nprint('Символ * встречается', s.count('*'), 'раз')\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/284101/step/13",
+   "id": "t9"
+  },
+  {
+   "type": "task",
+   "title": "Одинаковые соседи",
+   "html": "<h3>Одинаковые соседи</h3>\n\n<p>На вход программе подаётся одна строка. Напишите программу, которая определяет, сколько в ней <strong>пар</strong> одинаковых соседних символов.</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаётся одна строка.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести единственное число в соответствии с условием задачи.</p>\n\n<p><strong>Примечание.</strong> Рассмотрим \\(4\\)-й тест. На вход поступает следующая строка:</p>\n\n<pre><code>aaaabbccd</code></pre>\n\n<p>В этой строке <code>5</code> пар одинаковых соседних символов:</p>\n\n<p><img src=\"https://ucarecdn.stepik.net/ae3ab9ff-8937-4238-b1b1-922b6d138fc5/\" alt=\"\" loading=\"lazy\"></p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>abcd</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>0</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>aabbcc</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>3</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>aaa</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>2</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>aaaabbccd</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>5</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>5</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>aaabbaaa</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>5</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "abcd",
+     "out": "0",
+     "shown": true
+    },
+    {
+     "in": "aabbcc",
+     "out": "3",
+     "shown": true
+    },
+    {
+     "in": "aaa",
+     "out": "2",
+     "shown": true
+    },
+    {
+     "in": "aaaabbccd",
+     "out": "5",
+     "shown": false
+    },
+    {
+     "in": "aaabbaaa",
+     "out": "5",
+     "shown": false
+    },
+    {
+     "in": "\n",
+     "out": "0",
+     "shown": false
+    },
+    {
+     "in": "a",
+     "out": "0",
+     "shown": false
+    },
+    {
+     "in": "aa",
+     "out": "1",
+     "shown": false
+    },
+    {
+     "in": "ab",
+     "out": "0",
+     "shown": false
+    },
+    {
+     "in": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "out": "999",
+     "shown": false
+    },
+    {
+     "in": "ababab",
+     "out": "0",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "s = input()\ncount = 0\nfor i in range(len(s) - 1):\n    if s[i] == s[i + 1]:\n        count += 1\nprint(count)\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/284101/step/14",
+   "id": "t10"
+  },
+  {
+   "type": "task",
+   "title": "Гласные и согласные 🔠",
+   "html": "<h3>Гласные и согласные 🔠</h3>\n\n<p>На вход программе подаётся одна строка с буквами русского языка. Напишите программу, которая определяет количество гласных и согласных букв и выводит текст в следующем формате:</p>\n\n<pre><code>Количество гласных букв равно &lt;кол-во гласных букв&gt;\nКоличество согласных букв равно &lt;кол-во согласных букв&gt;</code></pre>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаётся одна строка.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести текст в соответствии с условием задачи.</p>\n\n<p><strong>Примечание 1.</strong> В русском языке 9 гласных букв (<code>ауоыиэяюе</code>) и 21 согласная буква (<code>бвгджзйклмнпрстфхцчшщ</code>).</p>\n\n<p><strong>Примечание 2</strong>. Ваша программа должна игнорировать все небуквенные символы, а также букву <code>ё</code>.</p>\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\t\t<tr>\n\t\t<td>1</td>\n\t\t<td><pre><code>Вдохновение – это умение приводить себя в рабочее состояние!</code></pre></td>\n\t\t<td><pre><code>Количество гласных букв равно 25\nКоличество согласных букв равно 24</code></pre></td>\n\t</tr>\n\t\t<tr>\n\t\t<td>2</td>\n\t\t<td><pre><code>Глупая критика не так заметна, как глупая похвала.</code></pre></td>\n\t\t<td><pre><code>Количество гласных букв равно 18\nКоличество согласных букв равно 23</code></pre></td>\n\t</tr>\n\t\t<tr>\n\t\t<td>3</td>\n\t\t<td><pre><code>повтореННое остроЕ слово Становится ГлупостьЮ.</code></pre></td>\n\t\t<td><pre><code>Количество гласных букв равно 17\nКоличество согласных букв равно 23</code></pre></td>\n\t</tr>\n\t\t<tr>\n\t\t<td>4</td>\n\t\t<td><pre><code>Болтовня ничего не стоит. Покажите мне код.</code></pre></td>\n\t\t<td><pre><code>Количество гласных букв равно 15\nКоличество согласных букв равно 20</code></pre></td>\n\t</tr>\n\t\t<tr>\n\t\t<td>5</td>\n\t\t<td><pre><code>Математику уже затем учить надо, что она ум в порядок приводит</code></pre></td>\n\t\t<td><pre><code>Количество гласных букв равно 23\nКоличество согласных букв равно 27</code></pre></td>\n\t</tr>\n\t\t<tr>\n\t\t<td>6</td>\n\t\t<td><pre><code>Земля – колыбель человечества, но нельзя вечно жить в колыбели...</code></pre></td>\n\t\t<td><pre><code>Количество гласных букв равно 20\nКоличество согласных букв равно 28</code></pre></td>\n\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "Вдохновение – это умение приводить себя в рабочее состояние!",
+     "out": "Количество гласных букв равно 25\nКоличество согласных букв равно 24",
+     "shown": true
+    },
+    {
+     "in": "Глупая критика не так заметна, как глупая похвала.",
+     "out": "Количество гласных букв равно 18\nКоличество согласных букв равно 23",
+     "shown": true
+    },
+    {
+     "in": "повтореННое остроЕ слово Становится ГлупостьЮ.",
+     "out": "Количество гласных букв равно 17\nКоличество согласных букв равно 23",
+     "shown": false
+    },
+    {
+     "in": "Болтовня ничего не стоит. Покажите мне код.",
+     "out": "Количество гласных букв равно 15\nКоличество согласных букв равно 20",
+     "shown": false
+    },
+    {
+     "in": "Математику уже затем учить надо, что она ум в порядок приводит",
+     "out": "Количество гласных букв равно 23\nКоличество согласных букв равно 27",
+     "shown": false
+    },
+    {
+     "in": "Земля – колыбель человечества, но нельзя вечно жить в колыбели...",
+     "out": "Количество гласных букв равно 20\nКоличество согласных букв равно 28",
+     "shown": false
+    },
+    {
+     "in": "\n",
+     "out": "Количество гласных букв равно 0\nКоличество согласных букв равно 0",
+     "shown": false
+    },
+    {
+     "in": "ёжик",
+     "out": "Количество гласных букв равно 1\nКоличество согласных букв равно 2",
+     "shown": false
+    },
+    {
+     "in": "АУОЫИЭЯЮЕ",
+     "out": "Количество гласных букв равно 9\nКоличество согласных букв равно 0",
+     "shown": false
+    },
+    {
+     "in": "Hello, world!",
+     "out": "Количество гласных букв равно 0\nКоличество согласных букв равно 0",
+     "shown": false
+    },
+    {
+     "in": "мама мыла рамумама мыла рамумама мыла рамумама мыла рамумама мыла рамумама мыла рамумама мыла рамумама мыла рамумама мыла рамумама мыла рамумама мыла рамумама мыла рамумама мыла рамумама мыла рамумама мыла рамумама мыла рамумама мыла рамумама мыла рамумама мыла рамумама мыла рамумама мыла рамумама мыла рамумама мыла рамумама мыла рамумама мыла рамумама мыла рамумама мыла рамумама мыла рамумама мыла рамумама мыла рамумама мыла рамумама мыла рамумама мыла рамумама мыла рамумама мыла рамумама мыла рамумама мыла рамумама мыла рамумама мыла рамумама мыла рамумама мыла рамумама мыла рамумама мыла рамумама мыла рамумама мыла рамумама мыла рамумама мыла рамумама мыла рамумама мыла рамумама мыла рамумама мыла рамумама мыла рамумама мыла рамумама мыла рамумама мыла рамумама мыла рамумама мыла рамумама мыла рамумама мыла рамумама мыла рамумама мыла рамумама мыла рамумама мыла рамумама мыла рамумама мыла рамумама мыла рамумама мыла рамумама мыла рамумама мыла рамумама мыла рамумама мыла рамумама мыла рамумама мыла рамумама мыла рамумама мыла рамумама мыла рамумама мыла рамумама мыла рамумама мыла рамумама мыла рамумама мыла рамумама мыла рамумама мыла рамумама мыла рамумама мыла рамумама мыла рамумама мыла рамумама мыла рамумама мыла рамумама мыла рамумама мыла рамумама мыла рамумама мыла рамумама мыла рамумама мыла рамумама мыла рамумама мыла рамумама мыла рамумама мыла рамумама мыла раму",
+     "out": "Количество гласных букв равно 600\nКоличество согласных букв равно 600",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "s = input().lower()\nvowels = 'ауоыиэяюе'\nconsonants = 'бвгджзйклмнпрстфхцчшщ'\nv = 0\nc = 0\nfor ch in s:\n    if ch in vowels:\n        v += 1\n    elif ch in consonants:\n        c += 1\nprint('Количество гласных букв равно', v)\nprint('Количество согласных букв равно', c)\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/284101/step/15",
+   "id": "t11"
+  },
+  {
+   "type": "task",
+   "title": "Decimal to Binary 🔟🌶️",
+   "html": "<h3>Decimal to Binary 🔟🌶️</h3>\n\n<p>На вход программе подаётся натуральное число, записанное в десятичной системе счисления. Напишите программу, которая переводит данное число в <a href=\"https://ru.wikipedia.org/wiki/%D0%94%D0%B2%D0%BE%D0%B8%D1%87%D0%BD%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0_%D1%81%D1%87%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F\" target=\"_blank\" rel=\"noopener noreferrer\">двоичную систему счисления</a>.</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаётся одно натуральное число.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести число, записанное в двоичной системе счисления.</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>5</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>101</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>128</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>10000000</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>573647</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>10001100000011001111</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>1025</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>10000000001</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "5",
+     "out": "101",
+     "shown": true
+    },
+    {
+     "in": "128",
+     "out": "10000000",
+     "shown": true
+    },
+    {
+     "in": "573647",
+     "out": "10001100000011001111",
+     "shown": false
+    },
+    {
+     "in": "1025",
+     "out": "10000000001",
+     "shown": false
+    },
+    {
+     "in": "1",
+     "out": "1",
+     "shown": false
+    },
+    {
+     "in": "2",
+     "out": "10",
+     "shown": false
+    },
+    {
+     "in": "3",
+     "out": "11",
+     "shown": false
+    },
+    {
+     "in": "255",
+     "out": "11111111",
+     "shown": false
+    },
+    {
+     "in": "1000000000000",
+     "out": "1110100011010100101001010001000000000000",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "n = int(input())\nresult = ''\nwhile n > 0:\n    result = str(n % 2) + result\n    n //= 2\nprint(result)\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/284101/step/16",
+   "id": "t12"
+  },
+  {
+   "type": "html",
+   "title": "Глоссарий",
+   "html": "<p><strong>✅ Для создания строк</strong> используются парные кавычки <code>''</code> или <code>\"\"</code>.</p>\n\n<p><strong>✅ Для считывания</strong> текстовых данных в строковую переменную используется функция <code>input()</code>.</p>\n\n<p><strong>✅ Для определения длины строки</strong> (количества символов) используется встроенная функция <code>len()</code>.</p>\n\n<p><strong>✅Операторы <code>+</code></strong> и <strong><code>*</code></strong> можно использовать для строк. Оператор <code>+</code> сцепляет две и более строк. Это называется конкатенацией строк. Оператор <code>*</code> повторяет строку указанное количество раз.</p>\n\n<p><strong>✅ Оператор принадлежности </strong><code>in</code><strong>.</strong> С помощью оператора <code>in</code> можно проверять, находится ли одна строка в составе другой.</p>\n\n<p><strong>✅ Индексация строк </strong>– обращение к конкретному символу в строке по его индексу с помощью квадратных скобок. Индексация начинается с <code>0</code>. Есть возможность работы с отрицательными индексами.</p>\n\n<p><img src=\"https://ucarecdn.stepik.net/5c246d29-0ccb-4045-94dd-775f4483edd3/\" alt=\"\" loading=\"lazy\"></p>\n\n<p><strong>✅ </strong>Обращение по несуществующему индексу <strong>приводит к ошибке</strong>.</p>\n\n<p><strong>✅ Для обхода строки </strong>удобно использовать цикл <code>for</code>:</p>\n\n<pre><code>s = 'abcdef'\nfor i in range(len(s)):   # перебор символов по индексам\n    print(s[i])</code></pre>\n\n<pre><code>s = 'abcdef'\nfor c in s:               # перебор символов напрямую\n    print(c)</code></pre>\n\n<h3>❤️ Happy Pythoning! 🐍</h3>",
+   "id": "r2"
+  }
+ ]
+}

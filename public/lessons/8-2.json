@@ -1,0 +1,470 @@
+{
+ "id": "8-2",
+ "num": "8.2",
+ "title": "Часть 2",
+ "section": "Итоговая работа на циклы",
+ "goal": "Урок 8.2 курса «Поколение Python». Задачи проверяются прямо здесь: эталоны и тесты написаны для этого сайта.",
+ "source": "https://stepik.org/lesson/294080/step/1",
+ "steps": [
+  {
+   "type": "task",
+   "title": "Ревью кода-7&nbsp;🌶️",
+   "html": "<h3>Ревью кода-7 🌶️</h3>\n\n<p>На обработку поступает натуральное число. Нужно написать программу, которая выводит на экран сумму чётных цифр этого числа или 0, если чётных цифр в записи нет. Программист торопился и написал программу неправильно.</p>\n\n<p>Найдите все ошибки в этой программе (их может быть одна или несколько). Известно, что каждая ошибка затрагивает только одну строку и может быть исправлена без изменения других строк.</p>\n\n<p><strong>Примечание.</strong> Обратите внимание, что требуется найти ошибки в имеющейся программе, а не написать свою, возможно, использующую другой алгоритм решения.</p>\n<details><summary>Тестовые данные 🟢</summary>\n\n    <table>\n        <thead>\n            <tr>\n                <th>Номер теста</th>\n                <th>Входные данные</th>\n                <th>Выходные данные</th>\n            </tr>\n        </thead>\n        <tbody>\t\t<tr>\n            <td>1</td>\n            <td><pre><code>23</code></pre></td>\n            <td><pre><code>2</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>2</td>\n            <td><pre><code>435645</code></pre></td>\n            <td><pre><code>14</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>3</td>\n            <td><pre><code>339115</code></pre></td>\n            <td><pre><code>0</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>4</td>\n            <td><pre><code>1101</code></pre></td>\n            <td><pre><code>0</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>5</td>\n            <td><pre><code>6679756</code></pre></td>\n            <td><pre><code>18</code></pre></td>\n        </tr>\n\t</tbody>\n    </table>\n    </details>",
+   "tests": [
+    {
+     "in": "23",
+     "out": "2",
+     "shown": true
+    },
+    {
+     "in": "435645",
+     "out": "14",
+     "shown": false
+    },
+    {
+     "in": "339115",
+     "out": "0",
+     "shown": false
+    },
+    {
+     "in": "1101",
+     "out": "0",
+     "shown": false
+    },
+    {
+     "in": "6679756",
+     "out": "18",
+     "shown": false
+    },
+    {
+     "in": "1",
+     "out": "0",
+     "shown": false
+    },
+    {
+     "in": "2",
+     "out": "2",
+     "shown": false
+    },
+    {
+     "in": "8",
+     "out": "8",
+     "shown": false
+    },
+    {
+     "in": "10",
+     "out": "0",
+     "shown": false
+    },
+    {
+     "in": "2468024680",
+     "out": "40",
+     "shown": false
+    },
+    {
+     "in": "13579",
+     "out": "0",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "n = input()\ns = 0\nwhile n > 10:\n    if n % 2 == 1:\n        s = n % 10\n    n //= 10\nprint(s)",
+   "solution": "n = int(input())\ns = 0\nwhile n > 0:\n    if n % 2 == 0:\n        s += n % 10\n    n //= 10\nprint(s)\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/294080/step/1",
+   "id": "t1"
+  },
+  {
+   "type": "task",
+   "title": "Ревью кода-8&nbsp; 🌶️",
+   "html": "<h3><strong>Ревью кода-8 </strong>🌶️</h3>\n\n<p>На обработку поступает последовательность из 8 целых чисел. Известно, что вводимые числа по абсолютной величине не превышают 10^{12}. Нужно написать программу, которая выводит на экран количество делящихся нацело на 4 чисел в исходной последовательности и максимальное делящееся нацело на 4 число. Если делящихся нацело на 4 чисел нет, на экран требуется вывести «NO» (без кавычек). Программист торопился и написал программу неправильно.</p>\n\n<p>Найдите все ошибки в этой программе (их может быть одна или несколько). Известно, что каждая ошибка затрагивает только одну строку и может быть исправлена без изменения других строк.</p>\n\n<p><strong>Примечание.</strong> Обратите внимание, что требуется найти ошибки в имеющейся программе, а не написать свою, возможно, использующую другой алгоритм решения.</p>\n<details><summary>Тестовые данные 🟢</summary>\n\n    <table>\n        <thead>\n            <tr>\n                <th>Номер теста</th>\n                <th>Входные данные</th>\n                <th>Выходные данные</th>\n            </tr>\n        </thead>\n        <tbody>\t\t<tr>\n            <td>1</td>\n            <td><pre><code>16\n12\n24\n32\n4\n-4\n0\n200</code></pre></td>\n            <td><pre><code>8\n200</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>2</td>\n            <td><pre><code>17\n465861\n1\n3\n33\n3455\n7\n900777</code></pre></td>\n            <td><pre><code>NO</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>3</td>\n            <td><pre><code>128\n36\n392\n2048\n355416\n399941644\n1\n323444556101</code></pre></td>\n            <td><pre><code>6\n399941644</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>4</td>\n            <td><pre><code>-17\n465861\n1\n-3\n33\n3455\n7\n-900777</code></pre></td>\n            <td><pre><code>NO</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>5</td>\n            <td><pre><code>-1\n-2\n-3\n-8\n-12\n3\n5\n10</code></pre></td>\n            <td><pre><code>2\n-8</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>6</td>\n            <td><pre><code>1\n1\n1\n1\n-100\n-80\n-60\n-40</code></pre></td>\n            <td><pre><code>4\n-40</code></pre></td>\n        </tr>\n\t</tbody>\n    </table>\n    </details>",
+   "tests": [
+    {
+     "in": "16\n12\n24\n32\n4\n-4\n0\n200",
+     "out": "8\n200",
+     "shown": true
+    },
+    {
+     "in": "17\n465861\n1\n3\n33\n3455\n7\n900777",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "128\n36\n392\n2048\n355416\n399941644\n1\n323444556101",
+     "out": "6\n399941644",
+     "shown": false
+    },
+    {
+     "in": "-17\n465861\n1\n-3\n33\n3455\n7\n-900777",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "-1\n-2\n-3\n-8\n-12\n3\n5\n10",
+     "out": "2\n-8",
+     "shown": false
+    },
+    {
+     "in": "1\n1\n1\n1\n-100\n-80\n-60\n-40",
+     "out": "4\n-40",
+     "shown": false
+    },
+    {
+     "in": "0\n0\n0\n0\n0\n0\n0\n0",
+     "out": "8\n0",
+     "shown": false
+    },
+    {
+     "in": "-1000000000000\n1\n1\n1\n1\n1\n1\n1",
+     "out": "1\n-1000000000000",
+     "shown": false
+    },
+    {
+     "in": "1000000000000\n-1000000000000\n4\n8\n3\n5\n7\n9",
+     "out": "4\n1000000000000",
+     "shown": false
+    },
+    {
+     "in": "1\n2\n3\n5\n6\n7\n9\n-4",
+     "out": "1\n-4",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "n = 7\ncount = 0\nmaximum = 1000\nfor i in range(1, n + 1):\n    x = int(input())\n    if x // 4 == 0:\n        count += 1\n        if x < maximum:\n            maximum = x\nif count > 0:\n    print(count)\n    print(maximum)\nelse:\n    print('NO')",
+   "solution": "n = 8\ncount = 0\nmaximum = -10 ** 13\nfor i in range(1, n + 1):\n    x = int(input())\n    if x % 4 == 0:\n        count += 1\n        if x > maximum:\n            maximum = x\nif count > 0:\n    print(count)\n    print(maximum)\nelse:\n    print('NO')\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/294080/step/2",
+   "id": "t2"
+  },
+  {
+   "type": "task",
+   "title": "Ревью кода-9",
+   "html": "<h3><strong>Ревью кода-9</strong></h3>\n\n<p>На обработку поступает последовательность из 4 целых чисел. Известно, что вводимые числа по абсолютной величине не превышают 10^8. Нужно написать программу, которая выводит на экран количество нечётных чисел в исходной последовательности и максимальное нечётное число. Если нечётных чисел нет, требуется на экран вывести «NO» (без кавычек). Программист торопился и написал программу неправильно.</p>\n\n<p>Найдите все ошибки в этой программе (их может быть одна или несколько). Известно, что каждая ошибка затрагивает только одну строку и может быть исправлена без изменения других строк.</p>\n\n<p><strong>Примечание.</strong> Обратите внимание, что требуется найти ошибки в имеющейся программе, а не написать свою, возможно, использующую другой алгоритм решения.</p>\n<details><summary>Тестовые данные 🟢</summary>\n\n    <table>\n        <thead>\n            <tr>\n                <th>Номер теста</th>\n                <th>Входные данные</th>\n                <th>Выходные данные</th>\n            </tr>\n        </thead>\n        <tbody>\t\t<tr>\n            <td>1</td>\n            <td><pre><code>53342243\n567\n77651\n9</code></pre></td>\n            <td><pre><code>4\n53342243</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>2</td>\n            <td><pre><code>237\n2\n8\n439</code></pre></td>\n            <td><pre><code>2\n439</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>3</td>\n            <td><pre><code>645469\n5343\n111\n139</code></pre></td>\n            <td><pre><code>4\n645469</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>4</td>\n            <td><pre><code>2\n980\n228\n4</code></pre></td>\n            <td><pre><code>NO</code></pre></td>\n        </tr>\n\t</tbody>\n    </table>\n    </details>",
+   "tests": [
+    {
+     "in": "53342243\n567\n77651\n9",
+     "out": "4\n53342243",
+     "shown": true
+    },
+    {
+     "in": "237\n2\n8\n439",
+     "out": "2\n439",
+     "shown": false
+    },
+    {
+     "in": "645469\n5343\n111\n139",
+     "out": "4\n645469",
+     "shown": false
+    },
+    {
+     "in": "2\n980\n228\n4",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "-1\n-3\n-5\n-7",
+     "out": "4\n-1",
+     "shown": false
+    },
+    {
+     "in": "0\n0\n0\n0",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "-100000000\n100000000\n-99999999\n2",
+     "out": "1\n-99999999",
+     "shown": false
+    },
+    {
+     "in": "99999999\n1\n2\n3",
+     "out": "3\n99999999",
+     "shown": false
+    },
+    {
+     "in": "-7\n4\n-3\n8",
+     "out": "2\n-3",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "n = 4\ncount = 0\nmaximum = 999\nfor i in range(1, n + 1):\n    x = int(input())\n    if x % 2 != 0:\n        count += 1\n        if x > maximum:\n            maximum = i\n            break\nif count > 0:\n    print(count)\n    print(maximum)\nelse:\n    print('NO')",
+   "solution": "n = 4\ncount = 0\nmaximum = -10 ** 9\nfor i in range(1, n + 1):\n    x = int(input())\n    if x % 2 != 0:\n        count += 1\n        if x > maximum:\n            maximum = x\nif count > 0:\n    print(count)\n    print(maximum)\nelse:\n    print('NO')\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/294080/step/3",
+   "id": "t3"
+  },
+  {
+   "type": "task",
+   "title": "Звёздная рамка&nbsp;🌟",
+   "html": "<h3>Звёздная рамка 🌟</h3>\n\n<p>На вход программе подаётся натуральное число \\(n \\, (3 \\le n \\le 19)\\). Напишите программу, которая печатает звёздную рамку размерами \\(n \\times 19\\).</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаётся натуральное число \\(n \\, (3 \\le n \\le 19)\\) – высота звёздной рамки.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести звёздную рамку размерами \\(n \\times 19\\).</p>\n\n<p><strong>Подсказка.</strong> Для печати звёздной линии используйте умножение строки на число.</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre><code>3</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>*******************\n*                 *\n*******************</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre><code>4</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>*******************\n*                 *\n*                 *\n*******************</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre><code>5</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>*******************\n*                 *\n*                 *\n*                 *\n*******************</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre><code>6</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>*******************\n*                 *\n*                 *\n*                 *\n*                 *\n*******************</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "3",
+     "out": "*******************\n*                 *\n*******************",
+     "shown": true
+    },
+    {
+     "in": "4",
+     "out": "*******************\n*                 *\n*                 *\n*******************",
+     "shown": true
+    },
+    {
+     "in": "5",
+     "out": "*******************\n*                 *\n*                 *\n*                 *\n*******************",
+     "shown": true
+    },
+    {
+     "in": "6",
+     "out": "*******************\n*                 *\n*                 *\n*                 *\n*                 *\n*******************",
+     "shown": false
+    },
+    {
+     "in": "7",
+     "out": "*******************\n*                 *\n*                 *\n*                 *\n*                 *\n*                 *\n*******************",
+     "shown": false
+    },
+    {
+     "in": "10",
+     "out": "*******************\n*                 *\n*                 *\n*                 *\n*                 *\n*                 *\n*                 *\n*                 *\n*                 *\n*******************",
+     "shown": false
+    },
+    {
+     "in": "18",
+     "out": "*******************\n*                 *\n*                 *\n*                 *\n*                 *\n*                 *\n*                 *\n*                 *\n*                 *\n*                 *\n*                 *\n*                 *\n*                 *\n*                 *\n*                 *\n*                 *\n*                 *\n*******************",
+     "shown": false
+    },
+    {
+     "in": "19",
+     "out": "*******************\n*                 *\n*                 *\n*                 *\n*                 *\n*                 *\n*                 *\n*                 *\n*                 *\n*                 *\n*                 *\n*                 *\n*                 *\n*                 *\n*                 *\n*                 *\n*                 *\n*                 *\n*******************",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "n = int(input())\nprint('*' * 19)\nfor i in range(n - 2):\n    print('*' + ' ' * 17 + '*')\nprint('*' * 19)\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/294080/step/4",
+   "id": "t4"
+  },
+  {
+   "type": "task",
+   "title": "Третья цифра&nbsp;3️⃣",
+   "html": "<h3>Третья цифра 3️⃣</h3>\n\n<p>Дано натуральное число \\(n \\, (n &gt; 99)\\). Напишите программу, которая определяет его третью (с начала) цифру.</p>\n\n<p><strong>Формат входных данных </strong><br>\nНа вход программе подаётся одно натуральное число, состоящее как минимум из трёх цифр.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести его третью (с начала) цифру.</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre><code>100000000</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>0</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre><code>3459087654</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>5</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre><code>134</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>4</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre><code>6765409</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>6</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>5</td>\n\t\t\t<td>\n\t\t\t<pre><code>289</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>9</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>6</td>\n\t\t\t<td>\n\t\t\t<pre><code>1234</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>3</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>7</td>\n\t\t\t<td>\n\t\t\t<pre><code>87654</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>6</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "100000000",
+     "out": "0",
+     "shown": true
+    },
+    {
+     "in": "3459087654",
+     "out": "5",
+     "shown": true
+    },
+    {
+     "in": "134",
+     "out": "4",
+     "shown": true
+    },
+    {
+     "in": "6765409",
+     "out": "6",
+     "shown": false
+    },
+    {
+     "in": "289",
+     "out": "9",
+     "shown": false
+    },
+    {
+     "in": "1234",
+     "out": "3",
+     "shown": false
+    },
+    {
+     "in": "87654",
+     "out": "6",
+     "shown": false
+    },
+    {
+     "in": "100",
+     "out": "0",
+     "shown": false
+    },
+    {
+     "in": "999",
+     "out": "9",
+     "shown": false
+    },
+    {
+     "in": "1000",
+     "out": "0",
+     "shown": false
+    },
+    {
+     "in": "12345678901234567890",
+     "out": "3",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "n = int(input())\nwhile n > 999:\n    n //= 10\nprint(n % 10)\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/294080/step/5",
+   "id": "t5"
+  },
+  {
+   "type": "task",
+   "title": "Все вместе 2",
+   "html": "<h3>Все вместе 2</h3>\n\n<p>Дано натуральное число. Напишите программу, которая вычисляет:</p>\n\n<ul>\n\t<li>количество цифр 3 в нём;</li>\n\t<li>сколько раз в нём встречается последняя цифра;</li>\n\t<li>количество чётных цифр;</li>\n\t<li>сумму его цифр, больших пяти;</li>\n\t<li>произведение цифр, больших семи (если цифр больших семи нет, то вывести 1, если такая цифра одна, то вывести её);</li>\n\t<li>сколько раз в нём встречаются цифры 0 и 5 (всего суммарно).</li>\n</ul>\n\n<p><strong>Формат входных данных </strong><br>\nНа вход программе подаётся одно натуральное число.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести значения указанных величин в указанном порядке, каждую на отдельной строке.</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre><code>56639</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>1\n1\n2\n21\n9\n1</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre><code>56689932106</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>1\n3\n6\n44\n648\n2</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre><code>255</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>0\n2\n1\n0\n1\n2</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre><code>79</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>0\n1\n0\n16\n9\n0</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>5</td>\n\t\t\t<td>\n\t\t\t<pre><code>7345673577347653745971746593724657983426578934697853</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>8\n8\n18\n189\n30233088\n8</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>6</td>\n\t\t\t<td>\n\t\t\t<pre><code>4375693476597384657923</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>4\n4\n8\n81\n5832\n3</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "56639",
+     "out": "1\n1\n2\n21\n9\n1",
+     "shown": true
+    },
+    {
+     "in": "56689932106",
+     "out": "1\n3\n6\n44\n648\n2",
+     "shown": true
+    },
+    {
+     "in": "255",
+     "out": "0\n2\n1\n0\n1\n2",
+     "shown": true
+    },
+    {
+     "in": "79",
+     "out": "0\n1\n0\n16\n9\n0",
+     "shown": false
+    },
+    {
+     "in": "7345673577347653745971746593724657983426578934697853",
+     "out": "8\n8\n18\n189\n30233088\n8",
+     "shown": false
+    },
+    {
+     "in": "4375693476597384657923",
+     "out": "4\n4\n8\n81\n5832\n3",
+     "shown": false
+    },
+    {
+     "in": "1",
+     "out": "0\n1\n0\n0\n1\n0",
+     "shown": false
+    },
+    {
+     "in": "10",
+     "out": "0\n1\n1\n0\n1\n1",
+     "shown": false
+    },
+    {
+     "in": "3333",
+     "out": "4\n4\n0\n0\n1\n0",
+     "shown": false
+    },
+    {
+     "in": "88889999",
+     "out": "0\n4\n4\n68\n26873856\n0",
+     "shown": false
+    },
+    {
+     "in": "1000000",
+     "out": "0\n6\n6\n0\n1\n6",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "n = int(input())\nlast = n % 10\ncount3 = 0\ncount_last = 0\ncount_even = 0\nsum_big5 = 0\nprod_big7 = 1\ncount05 = 0\nwhile n > 0:\n    d = n % 10\n    if d == 3:\n        count3 += 1\n    if d == last:\n        count_last += 1\n    if d % 2 == 0:\n        count_even += 1\n    if d > 5:\n        sum_big5 += d\n    if d > 7:\n        prod_big7 *= d\n    if d == 0 or d == 5:\n        count05 += 1\n    n //= 10\nprint(count3)\nprint(count_last)\nprint(count_even)\nprint(sum_big5)\nprint(prod_big7)\nprint(count05)\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/294080/step/6",
+   "id": "t6"
+  },
+  {
+   "type": "fill-blanks",
+   "title": "Числа Рамануджана&nbsp;🌶️",
+   "html": "<h3>Числа Рамануджана 🌶️</h3>\n\n<p>Сриниваса Рамануджан – индийский математик, славившийся своей интуицией в области чисел. Когда английский математик Годфри Харди навестил его однажды в больнице, он обмолвился, что номером такси, на котором он приехал, было 1729, такое скучное и заурядное число. На что Рамануджан ответил: \"Нет, нет! Это очень интересное число. Это наименьшее число, выражаемое как сумма двух кубов двумя разными способами\". Другими словами, \\(1729 =1^3 + 12^3 = 9^3 + 10^3\\).</p>\n\n<p>Напишите программу, которая находит аналогичные интересные числа. В ответе запишите первые 5 чисел в порядке возрастания, включая число 1729.</p>\n\n<p><strong>Примечание.</strong> Используйте вложенный цикл.</p>",
+   "link": "https://stepik.org/lesson/294080/step/7",
+   "parts": [
+    {
+     "t": "text",
+     "html": "1 число ="
+    },
+    {
+     "t": "input",
+     "options": []
+    },
+    {
+     "t": "text",
+     "html": "<br>"
+    },
+    {
+     "t": "text",
+     "html": "2 число ="
+    },
+    {
+     "t": "input",
+     "options": []
+    },
+    {
+     "t": "text",
+     "html": "<br>"
+    },
+    {
+     "t": "text",
+     "html": "3 число ="
+    },
+    {
+     "t": "input",
+     "options": []
+    },
+    {
+     "t": "text",
+     "html": "<br>"
+    },
+    {
+     "t": "text",
+     "html": "4 число ="
+    },
+    {
+     "t": "input",
+     "options": []
+    },
+    {
+     "t": "text",
+     "html": "<br>"
+    },
+    {
+     "t": "text",
+     "html": "5 число ="
+    },
+    {
+     "t": "input",
+     "options": []
+    }
+   ],
+   "blanks": [
+    [
+     "1729"
+    ],
+    [
+     "4104"
+    ],
+    [
+     "13832"
+    ],
+    [
+     "20683"
+    ],
+    [
+     "32832"
+    ]
+   ],
+   "id": "q1"
+  }
+ ]
+}

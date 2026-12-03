@@ -1,0 +1,842 @@
+{
+ "id": "4-1",
+ "num": "4.1",
+ "title": "Выбор из двух",
+ "section": "Условный оператор",
+ "goal": "Урок 4.1 курса «Поколение Python». Задачи проверяются прямо здесь: эталоны и тесты написаны для этого сайта.",
+ "source": "https://stepik.org/lesson/265081/step/1",
+ "steps": [
+  {
+   "type": "html",
+   "title": "Тема урока: условный оператор",
+   "html": "<ol>\n\t<li>Условный оператор</li>\n\t<li>Отступы</li>\n\t<li>Операторы сравнения</li>\n\t<li>Цепочки сравнений</li>\n\t<li>Решение задач</li>\n\t<li>Частые ошибки</li>\n</ol>\n\n<p><strong>Аннотация.</strong> Урок посвящен условному оператору <code>if-else</code>.</p>\n\n<h3>Условный оператор if-else</h3>\n\n<p>Мы познакомились с базовыми строительными блоками программ, научились писать программы, обеспечивающие ввод, обработку и вывод данных. Более того, мы умеем работать со строками и числами, как мы делаем это в математике. Теперь научимся управлять ходом выполнения программы.</p>\n\n<p>Программы должны уметь выполнять разные действия в зависимости от введенных данных. Для принятия решения программа проверяет, истинно или ложно определенное условие.</p>\n\n<p>В Python существует несколько способов проверки, и в каждом случае возможны два исхода: истина (<code>True</code>) или ложь (<code>False</code>).</p>\n\n<p><img src=\"https://ucarecdn.stepik.net/918e8e45-5839-4fad-9954-e65a516633fa/\" alt=\"\" loading=\"lazy\">Проверка условий и принятие решений по результатам этой проверки называется <strong>ветвлением </strong>(branching). Программа таким способом выбирает, по какой из возможных ветвей ей двигаться дальше.</p>\n\n<p>В Python проверка условия осуществляется при помощи ключевого слова <code>if</code>.</p>\n\n<p>Рассмотрим следующую программу:</p>\n\n<pre><code>answer = input('Какой язык программирования мы изучаем?')\nif answer == 'Python':\n    print('Верно! Мы ботаем Python =)')\n    print('Python - отличный язык!')</code></pre>\n\n<p>Программа просит пользователя ввести текст и проверяет результат ввода. Если введенный текст равен строке «Python», то выводит пользователю текст:</p>\n\n<pre><code>Верно! Мы ботаем Python =)\nPython - отличный язык!</code></pre>\n\n<p>Двоеточие (<code>:</code>) в конце строки с инструкцией <code>if</code> сообщает интерпретатору Python, что дальше находится <strong>блок команд</strong>. В блок команд входят все строки с отступом под строкой с инструкцией <code>if</code>, вплоть до следующей строки без отступа.</p>\n\n<p>Если условие истинно, выполняется весь расположенный ниже блок. В предыдущем примере блок инструкций составляет третья и четвертая строки программы.</p>\n\n<p><img src=\"https://ucarecdn.stepik.net/825ea1e3-dfa6-4bbd-9ffd-6d23c7194e9a/\" alt=\"\" loading=\"lazy\"><strong>Блоком кода</strong> называют объединенные друг с другом строки. Они всегда связаны с определенной частью программы (например, с инструкцией <code>if</code>). В Python блоки кода формируются при помощи <strong>отступов</strong>.</p>\n\n<p><img src=\"https://ucarecdn.stepik.net/b91f42f4-ecbd-406e-a0e4-a1a8eecf98e4/\" alt=\"\" loading=\"lazy\"></p>\n\n<p>Предыдущая программа выводит текст в случае, если условие истинно. Но если условие ложно, то программа ничего не выводит. Для того чтобы обеспечить возможность выполнять что-либо в случае, если условие оказалось ложным, мы используем ключевое слово <code>else</code>.</p>\n\n<pre><code>answer = input('Какой язык программирования мы изучаем?')\n\nif answer == 'Python':\n    print('Верно! Мы ботаем Python =)')\n    print('Python - отличный язык!')\nelse:\n    print('Не совсем так!')\n</code></pre>\n\n<p>В новой программе мы обрабатываем сразу два случая: если условие истинно (пользователь ввел «Python»), и если условие ложно (пользователь ввел что угодно, кроме «Python»).</p>\n\n<p><img src=\"https://ucarecdn.stepik.net/07f8211e-1cf9-4507-8efb-e1ab6c625382/\" alt=\"\" loading=\"lazy\"></p>\n\n<h3>Отступы</h3>\n\n<p>В некоторых языках программирования отступы — дело личного вкуса, и можно вообще обходиться без них. Однако в Python они – неотъемлемая часть кода. Именно отступ сообщает интерпретатору Python, где начинается и где заканчивается блок кода.</p>\n\n<p><img src=\"https://ucarecdn.stepik.net/40616782-03f9-4a0b-99fd-bc800d565fc6/\" alt=\"\" loading=\"lazy\"><strong>Отступ </strong>— небольшое смещение строки кода вправо. В начале такой строки находятся пробелы, и поэтому она на несколько символов отстоит от левого края.</p>\n\n<p>Некоторым инструкциям в Python (например, инструкции <code>if</code>) именно блок кода сообщает, какие действия следует предпринять. После <code>if</code> блок кода информирует интерпретатор Python, как действовать, если условие истинно, и как — если оно ложно.</p>\n\n<p><img src=\"https://ucarecdn.stepik.net/e83ca89f-b3f7-403a-82aa-6f048f9cde15/\" alt=\"\" loading=\"lazy\">По соглашению PEP 8, для отступа блоков кода используются <strong>4 пробела</strong>. Если в среде VS Code или Wing IDE нажать на клавишу Enter после <code>if</code>, она автоматически выставит <strong>4 пробела</strong>.</p>\n\n<h3>Операторы сравнения</h3>\n\n<p>Можно заметить, что в проверке условия мы использовали двойное равенство (<code>==</code>), вместо ожидаемого одиночного (<code>=</code>). Не стоит путать <strong>оператор присваивания</strong> (<code>=</code>) с <strong>условным оператором</strong> (<code>==</code>).</p>\n\n<p>Оператор присваивания (<code>=</code>) присваивает переменным значения:</p>\n\n<pre><code>num = 1992\ns = 'I love Python'</code></pre>\n\n<p>Для проверки двух элементов на равенство Python использует удвоенный знак равно (<code>==</code>). Вот так:</p>\n\n<pre><code>if answer == 'Python':\n    ...\n\nif name == 'Gvido':\n    ...\n\nif temperature == 40:\n    ...</code></pre>\n\n<p><img src=\"https://ucarecdn.stepik.net/0f8dd60d-860c-4a46-8d7d-27cb14c5e2bd/\" alt=\"\" loading=\"lazy\">Путаница с операторами <code>==</code> и <code>=</code> является одной из самых распространенных ошибок в программировании. Эти символы используются не только в Python, и каждый день множество программистов используют их неправильно.</p>\n\n<p>В Python существует 6 основных операторов сравнения.</p>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>  Выражение</th>\n\t\t\t<th>                       Описание</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td><code>if x &gt; 7</code></td>\n\t\t\t<td>если x больше 7</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td><code>if x &lt; 7</code></td>\n\t\t\t<td>если x меньше 7</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td><code>if x &gt;= 7</code></td>\n\t\t\t<td>если x больше либо равен  7</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td><code>if x &lt;= 7</code></td>\n\t\t\t<td>если x меньше либо равен  7</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td><code>if x == 7</code></td>\n\t\t\t<td>если x равен  7</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td><code>if x != 7</code></td>\n\t\t\t<td>если x не равен  7</td>\n\t\t</tr>\n\t</tbody>\n</table>\n\n<p>Рассмотрим пример:</p>\n\n<pre><code>num1 = int(input())\nnum2 = int(input())\n\nif num1 &lt; num2:\n    print(num1, 'меньше чем', num2)\nif num1 &gt; num2:\n    print(num1, 'больше чем', num2)\n\nif num1 == num2:  # используем двойное равенство\n    print(num1, 'равно', num2)\nif num1 != num2:\n    print(num1, 'не равно', num2)</code></pre>\n\n<h3>Цепочки сравнений</h3>\n\n<p>Операторы сравнения в Python можно объединять в цепочки (в отличие от большинства других языков программирования, где для этого нужно использовать логические связки), например, <code>a == b == c</code> или <code>1 &lt;= x &lt;= 10</code>. Следующий код проверяет, находится ли значение переменной <code>age</code> в диапазоне от 3 до 6:</p>\n\n<pre><code>age = int(input())\nif 3 &lt;= age &lt;= 6:\n    print('Вы ребёнок')</code></pre>\n\n<p>Код, проверяющий равенство трех переменных, может выглядеть так:</p>\n\n<pre><code>if a == b == c:\n    print('числа равны')\nelse:\n    print('числа не равны')</code></pre>\n\n<h3>Транзитивность</h3>\n\n<p>Операция равенства является <a href=\"https://ru.wikipedia.org/wiki/%D0%A2%D1%80%D0%B0%D0%BD%D0%B7%D0%B8%D1%82%D0%B8%D0%B2%D0%BD%D0%BE%D1%81%D1%82%D1%8C\" target=\"_blank\" rel=\"noopener noreferrer\">транзитивной</a>. Это означает, что если <code>a == b</code> и <code>b == c</code>, то из этого следует, что <code>a == c</code>. Именно поэтому предыдущий код, проверяющий равенство трех переменных, работает, как полагается. </p>\n\n<p>Из курса математики вам могут быть знакомы другие примеры транзитивных операций:</p>\n\n<ul>\n\t<li><strong>Отношение порядка:</strong> если a &gt; b и b &gt; c, то a &gt; c;</li>\n\t<li><strong>Параллельность прямых:</strong> если a \\parallel b и b \\parallel c, то a \\parallel c;</li>\n\t<li><strong>Делимость:</strong> если a делится на b и b делится на c, то a делится на c.</li>\n</ul>\n\n<p>Наглядно транзитивность отношения порядка можно понять на таком примере: если сосед слева старше вас (a &gt; b), а вы старше соседа справа (b &gt; c), то сосед слева точно старше соседа справа (a &gt; c).</p>\n\n<p>Операция неравенства (<code>!=</code>), в отличие от операции равенства (<code>==</code>), является <a href=\"https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D1%82%D1%80%D0%B0%D0%BD%D0%B7%D0%B8%D1%82%D0%B8%D0%B2%D0%BD%D0%BE%D1%81%D1%82%D1%8C\" target=\"_blank\" rel=\"noopener noreferrer\">нетранзитивной</a>. То есть из того, что <code>a != b</code> и <code>b != c</code> вовсе не следует, что <code>a != c</code>. Действительно, если вас зовут не так, как соседа слева и не так, как соседа справа, то нет гарантии, что у обоих соседей не окажутся одинаковые имена.</p>\n\n<p>Таким образом, следующий код вовсе <strong>не проверяет</strong> тот факт, что все три переменные различны:</p>\n\n<pre><code>if a != b != c:\n    print('числа не равны')\nelse:\n    print('числа равны')</code></pre>\n\n<p>Код, проверяющий, что значения трех переменных различны, мы научимся писать немного позже.</p>\n\n<h3>❤️ Happy Pythoning! 🐍</h3>",
+   "id": "r1"
+  },
+  {
+   "type": "html",
+   "title": "Решение задач",
+   "html": "<p><strong>Задача 1.</strong> Напишите программу, которая считывает одну строку. Если это строка «Python», программа выводит «ДА», в противном случае программа выводит «НЕТ».</p>\n\n<p><strong>Решение.</strong> Программа, решающая поставленную задачу, может иметь вид:</p>\n\n<pre><code>word = input()\n\nif word == 'Python':\n    print('ДА')\nelse:\n    print('НЕТ')</code></pre>\n\n<p><strong>Задача 2.</strong> Напишите программу, которая определяет, состоит ли двузначное число, введенное с клавиатуры, из одинаковых цифр. Если состоит, то программа выводит «ДА», в противном случае программа выводит «НЕТ».</p>\n\n<p><strong>Решение.</strong> Программа, решающая поставленную задачу, может иметь вид:</p>\n\n<pre><code>num = int(input())\n\nlast_digit = num % 10    # последняя цифра числа\nfirst_digit = num // 10  # первая цифра числа\n\nif last_digit == first_digit:\n    print('ДА')\nelse:\n    print('НЕТ')</code></pre>\n\n<p><strong>Задача 3.</strong> Напишите программу, которая считывает три числа и подсчитывает количество чётных чисел.</p>\n\n<p><strong>Решение.</strong> Программа, решающая поставленную задачу, может иметь вид:</p>\n\n<pre><code>num1, num2, num3 = int(input()), int(input()), int(input())\n\ncounter = 0  # переменная счётчик\nif num1 % 2 == 0:\n    counter = counter + 1  # увеличиваем счётчик на 1\nif num2 % 2 == 0:\n    counter = counter + 1  # увеличиваем счётчик на 1\nif num3 % 2 == 0:\n    counter = counter + 1  # увеличиваем счётчик на 1\n\nprint(counter)</code></pre>\n\n<h3>❤️ Happy Pythoning! 🐍</h3>",
+   "id": "r2"
+  },
+  {
+   "type": "html",
+   "title": "&nbsp;Частые ошибки",
+   "html": "<h3> Частые ошибки</h3>\n\n<p>В этом степе мы обсуждаем ошибки, которые учащиеся нашего курса чаще всего совершают при освоении данной темы.</p>\n\n<p><img src=\"https://ucarecdn.stepik.net/01b620cb-3caa-47ea-aa37-c6b98ee512f5/\" alt=\"\" loading=\"lazy\"></p>\n\n<p>1. Отсутствие двоеточия <code>:</code> в блоке <code>if</code> после условия.</p>\n\n<p>❌ <strong>Неправильно:</strong></p>\n\n<pre><code>if num % 10 == 0\n    print('Число num кратно 10')</code></pre>\n\n<p>✅ <strong>Правильно:</strong></p>\n\n<pre><code>if num % 10 == 0:\n    print('Число num кратно 10')</code></pre>\n\n<p>2. Использование оператора присваивания <code>=</code> вместо оператора сравнения <code>==</code>.</p>\n\n<p>❌ <strong>Неправильно:</strong></p>\n\n<pre><code>if num = 10:\n    print('Число num равно 10')</code></pre>\n\n<p>✅ <strong>Правильно:</strong></p>\n\n<pre><code>if num == 10:\n    print('Число num равно 10')</code></pre>\n\n<p>3. Отсутствие отступов в блоке <code>if</code>.</p>\n\n<p>❌ <strong>Неправильно:</strong></p>\n\n<pre><code>if color == 'red':\nprint('В переменной color содержится красный')</code></pre>\n\n<p>✅ <strong>Правильно:</strong></p>\n\n<pre><code>if color == 'red':\n    print('В переменной color содержится красный')</code></pre>\n\n<p>4. <code>if</code> и <code>else</code> не на одном уровне:</p>\n\n<p>❌ <strong>Неправильно:</strong></p>\n\n<pre><code>if num == 777:\n    print('Число num равно 777')\n    else:\n        print('Число num НЕ равно 777')</code></pre>\n\n<p>✅ <strong>Правильно:</strong></p>\n\n<pre><code>if num == 777:\n    print('Число num равно 777')\nelse:\n    print('Число num НЕ равно 777')</code></pre>\n\n<p>5. Неправильное написание операторов сравнения:</p>\n\n<p>❌ <strong>Неправильно:</strong></p>\n\n<pre><code>if x =&gt; 10:\n    print('x больше либо равен 10')\n\nif y =&lt; 20:\n    print('y меньше либо равен 20')\n\nif z =! 777:\n    print('z не равен 777')</code></pre>\n\n<p>✅ <strong>Правильно:</strong></p>\n\n<pre><code>if x &gt;= 10:\n    print('x больше либо равен 10')\n\nif y &lt;= 20:\n    print('y меньше либо равен 20')\n\nif z != 777:\n    print('z не равен 777')</code></pre>\n\n<p>Запомните, что операторов <code>=&gt;</code>, <code>=&lt;</code>, <code>=!</code> в Python не существует! Существуют только <code>&gt;=</code>, <code>&lt;=</code>, <code>!=</code>.</p>\n\n<h3>❤️ Happy Pythoning! 🐍</h3>",
+   "id": "r3"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>language = 'English'\n\nif language == 'Русский':\n    print('Привет!')\n\nif language == 'English':\n    print('Hello!')</code></pre>\n\n<pre> </pre>",
+   "link": "https://stepik.org/lesson/265081/step/4",
+   "options": [
+    "<code>Привет!</code>",
+    "<code>Hello!</code>",
+    "<code>Hello!<br>Привет!</code>",
+    "<code>Привет!<br>Hello!</code>",
+    "ничего не покажет",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    1
+   ],
+   "multiple": false,
+   "id": "q1"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>language = 'English'\n\nif language == 'English':\n    print('Hello!')\n\nprint('Язык по умолчанию:', language)</code></pre>",
+   "link": "https://stepik.org/lesson/265081/step/5",
+   "options": [
+    "<code>Hello!</code>",
+    "<code>Язык по умолчанию: English</code>",
+    "<code>Hello!<br>Язык по умолчанию: English</code>",
+    "<code>Язык по умолчанию: English<br>Hello!</code>",
+    "ничего не покажет",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    2
+   ],
+   "multiple": false,
+   "id": "q2"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>language = 'English'\n\nif language == 'English':\n    language = 'Русский'\n\nprint('Язык по умолчанию:', language)</code></pre>",
+   "link": "https://stepik.org/lesson/265081/step/6",
+   "options": [
+    "<code>Язык по умолчанию: Русский</code>",
+    "<code>Язык по умолчанию: English</code>",
+    "ничего не покажет",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    0
+   ],
+   "multiple": false,
+   "id": "q3"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>language = 'Русский'\n\nif language == 'Русский':\n    print('Привет!')\nelse:\n    print('Hello!')</code></pre>",
+   "link": "https://stepik.org/lesson/265081/step/7",
+   "options": [
+    "<code>Привет!</code>",
+    "<code>Hello!</code>",
+    "<code>Привет!<br>Hello!</code>",
+    "<code>Hello!<br>Привет!</code>",
+    "ничего не покажет",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    0
+   ],
+   "multiple": false,
+   "id": "q4"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>language = 'Español'\n\nif language == 'Русский':\n    print('Привет!')\n\nif language == 'English':\n    print('Hello!')</code></pre>",
+   "link": "https://stepik.org/lesson/265081/step/8",
+   "options": [
+    "<code>Привет!<br>Hello!</code>",
+    "<code>Hello!</code>",
+    "<code>Hello!<br>Привет!</code>",
+    "<code>Привет!</code>",
+    "ничего не покажет",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    4
+   ],
+   "multiple": false,
+   "id": "q5"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>language = 'Español'\n\nif language != 'Русский':\n    print('Ошибка')\n\nif language != 'English':\n    print('Error')</code></pre>",
+   "link": "https://stepik.org/lesson/265081/step/9",
+   "options": [
+    "<code>Ошибка</code>",
+    "<code>Error<br>Ошибка</code>",
+    "<code>Error</code>",
+    "<code>Ошибка<br>Error</code>",
+    "ничего не покажет",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    3
+   ],
+   "multiple": false,
+   "id": "q6"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>language = 'Русский'\n\nif language != 'English' != 'Español':\n    print('Язык по умолчанию не является ни английским, ни испанским')\n\nif language != 'English' != 'Русский':\n    print('Язык по умолчанию не является ни английским, ни русским')</code></pre>",
+   "link": "https://stepik.org/lesson/265081/step/10",
+   "options": [
+    "<code>Язык по умолчанию не является ни английским, ни русским<br>Язык по умолчанию не является ни английским, ни испанским</code>",
+    "<code>Язык по умолчанию не является ни английским, ни испанским</code>",
+    "<code>Язык по умолчанию не является ни английским, ни испанским<br>Язык по умолчанию не является ни английским, ни русским</code>",
+    "<code>Язык по умолчанию не является ни английским, ни русским</code>",
+    "ничего не покажет",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    2
+   ],
+   "multiple": false,
+   "id": "q7"
+  },
+  {
+   "type": "choice",
+   "title": "Работа каких фрагментов кода правильно определяет, чётное…",
+   "html": "<p>Работа каких фрагментов кода правильно определяет, чётное или нет число содержится в переменной <code>i</code>?</p>\n\n<ol>\n\t<li>\n\t<pre><code>if i / 2:\n    print(i, 'чётное')\nelse:\n    print(i, 'нечётное')</code></pre>\n\t</li>\n\t<li>\n\t<pre><code>if i // 2:\n    print(i, 'чётное')\nelse:\n    print(i, 'нечётное')</code></pre>\n\t</li>\n\t<li>\n\t<pre><code>if i % 2 == 0:\n    print(i, 'чётное')\nelse:\n    print(i, 'нечётное')</code></pre>\n\t</li>\n\t<li>\n\t<pre><code>if i // 2 == 0:\n    print(i, 'чётное')\nelse:\n    print(i, 'нечётное')</code></pre>\n\t</li>\n\t<li>\n\t<pre><code>if i % 2 != 0:\n    print(i, 'нечётное')\nelse:\n    print(i, 'чётное')</code></pre>\n\t</li>\n\t<li>\n\t<pre><code>if i // 2 != 0:\n    print(i, 'нечётное')\nelse:\n    print(i, 'чётное')</code></pre>\n\t</li>\n</ol>\n\n<p><strong>Примечание.</strong> Вариантов ответа может быть несколько. </p>",
+   "link": "https://stepik.org/lesson/265081/step/11",
+   "options": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "right": [
+    2,
+    4
+   ],
+   "multiple": true,
+   "id": "q8"
+  },
+  {
+   "type": "task",
+   "title": "Пароль 🔒",
+   "html": "<h3>Пароль 🔒</h3>\n\n<p>При регистрации на сайтах требуется вводить пароль дважды. Это сделано для безопасности, поскольку такой подход уменьшает возможность неверного ввода пароля.</p>\n\n<p>Напишите программу, которая сравнивает пароль и его подтверждение. Если они совпадают, то программа выводит текст «Пароль принят» (без кавычек), иначе – «Пароль не принят» (без кавычек).</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаются две строки.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести одну строку в соответствии с условием задачи.</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre><code>qwerty\nqwerty</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>Пароль принят</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre><code>qwerty\nQwerty</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>Пароль не принят</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre><code>PythonROCKS\nPythonROCKS</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>Пароль принят</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre><code>123456789\n12345678</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>Пароль не принят</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>5</td>\n\t\t\t<td>\n\t\t\t<pre><code>Python2\nPython3</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>Пароль не принят</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>6</td>\n\t\t\t<td>\n\t\t\t<pre><code>qwerty\nqwerty </code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>Пароль не принят</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "qwerty\nqwerty",
+     "out": "Пароль принят",
+     "shown": true
+    },
+    {
+     "in": "qwerty\nQwerty",
+     "out": "Пароль не принят",
+     "shown": true
+    },
+    {
+     "in": "PythonROCKS\nPythonROCKS",
+     "out": "Пароль принят",
+     "shown": true
+    },
+    {
+     "in": "123456789\n12345678",
+     "out": "Пароль не принят",
+     "shown": false
+    },
+    {
+     "in": "Python2\nPython3",
+     "out": "Пароль не принят",
+     "shown": false
+    },
+    {
+     "in": "qwerty\nqwerty ",
+     "out": "Пароль не принят",
+     "shown": false
+    },
+    {
+     "in": "a\na",
+     "out": "Пароль принят",
+     "shown": false
+    },
+    {
+     "in": "пароль\nПароль",
+     "out": "Пароль не принят",
+     "shown": false
+    },
+    {
+     "in": "1\n11",
+     "out": "Пароль не принят",
+     "shown": false
+    },
+    {
+     "in": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "out": "Пароль принят",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "p1 = input()\np2 = input()\nif p1 == p2:\n    print('Пароль принят')\nelse:\n    print('Пароль не принят')\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/265081/step/12",
+   "id": "t1"
+  },
+  {
+   "type": "task",
+   "title": "Четное или нечетное?",
+   "html": "<h3><strong>Четное или нечетное?</strong></h3>\n\n<p>Напишите программу, которая определяет, является число четным или нечетным.</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаётся одно целое число.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести «Четное» (без кавычек), если число четное, или «Нечетное» (без кавычек) в противном случае.</p>\n<details><summary>Тестовые данные 🟢</summary>\n\n    <table>\n        <thead>\n            <tr>\n                <th>Номер теста</th>\n                <th>Входные данные</th>\n                <th>Выходные данные</th>\n            </tr>\n        </thead>\n        <tbody>\t\t<tr>\n            <td>1</td>\n            <td><pre><code>10</code></pre></td>\n            <td><pre><code>Четное</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>2</td>\n            <td><pre><code>17</code></pre></td>\n            <td><pre><code>Нечетное</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>3</td>\n            <td><pre><code>0</code></pre></td>\n            <td><pre><code>Четное</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>4</td>\n            <td><pre><code>-19</code></pre></td>\n            <td><pre><code>Нечетное</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>5</td>\n            <td><pre><code>1</code></pre></td>\n            <td><pre><code>Нечетное</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>6</td>\n            <td><pre><code>2</code></pre></td>\n            <td><pre><code>Четное</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>7</td>\n            <td><pre><code>8</code></pre></td>\n            <td><pre><code>Четное</code></pre></td>\n        </tr>\n\t</tbody>\n    </table>\n    </details>",
+   "tests": [
+    {
+     "in": "10",
+     "out": "Четное",
+     "shown": true
+    },
+    {
+     "in": "17",
+     "out": "Нечетное",
+     "shown": true
+    },
+    {
+     "in": "0",
+     "out": "Четное",
+     "shown": true
+    },
+    {
+     "in": "-19",
+     "out": "Нечетное",
+     "shown": false
+    },
+    {
+     "in": "1",
+     "out": "Нечетное",
+     "shown": false
+    },
+    {
+     "in": "2",
+     "out": "Четное",
+     "shown": false
+    },
+    {
+     "in": "8",
+     "out": "Четное",
+     "shown": false
+    },
+    {
+     "in": "-2",
+     "out": "Четное",
+     "shown": false
+    },
+    {
+     "in": "-1",
+     "out": "Нечетное",
+     "shown": false
+    },
+    {
+     "in": "1000000000001",
+     "out": "Нечетное",
+     "shown": false
+    },
+    {
+     "in": "1000000000000",
+     "out": "Четное",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "n = int(input())\nif n % 2 == 0:\n    print('Четное')\nelse:\n    print('Нечетное')\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/265081/step/13",
+   "id": "t2"
+  },
+  {
+   "type": "task",
+   "title": "Роскомнадзор 🔞",
+   "html": "<h3>Роскомнадзор 🔞</h3>\n\n<p>Напишите программу, которая определяет, разрешён ли пользователю доступ к интернет-ресурсу или нет.</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаётся целое число – возраст пользователя.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести текст «Доступ разрешен» (без кавычек), если возраст пользователя не менее 18 лет, или «Доступ запрещен» (без кавычек) в противном случае.</p>\n<details><summary>Тестовые данные 🟢</summary>\n\n    <table>\n        <thead>\n            <tr>\n                <th>Номер теста</th>\n                <th>Входные данные</th>\n                <th>Выходные данные</th>\n            </tr>\n        </thead>\n        <tbody>\t\t<tr>\n            <td>1</td>\n            <td><pre><code>16</code></pre></td>\n            <td><pre><code>Доступ запрещен</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>2</td>\n            <td><pre><code>18</code></pre></td>\n            <td><pre><code>Доступ разрешен</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>3</td>\n            <td><pre><code>19</code></pre></td>\n            <td><pre><code>Доступ разрешен</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>4</td>\n            <td><pre><code>35</code></pre></td>\n            <td><pre><code>Доступ разрешен</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>5</td>\n            <td><pre><code>7</code></pre></td>\n            <td><pre><code>Доступ запрещен</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>6</td>\n            <td><pre><code>17</code></pre></td>\n            <td><pre><code>Доступ запрещен</code></pre></td>\n        </tr>\n\t</tbody>\n    </table>\n    </details>",
+   "tests": [
+    {
+     "in": "16",
+     "out": "Доступ запрещен",
+     "shown": true
+    },
+    {
+     "in": "18",
+     "out": "Доступ разрешен",
+     "shown": true
+    },
+    {
+     "in": "19",
+     "out": "Доступ разрешен",
+     "shown": true
+    },
+    {
+     "in": "35",
+     "out": "Доступ разрешен",
+     "shown": false
+    },
+    {
+     "in": "7",
+     "out": "Доступ запрещен",
+     "shown": false
+    },
+    {
+     "in": "17",
+     "out": "Доступ запрещен",
+     "shown": false
+    },
+    {
+     "in": "0",
+     "out": "Доступ запрещен",
+     "shown": false
+    },
+    {
+     "in": "1",
+     "out": "Доступ запрещен",
+     "shown": false
+    },
+    {
+     "in": "100",
+     "out": "Доступ разрешен",
+     "shown": false
+    },
+    {
+     "in": "-5",
+     "out": "Доступ запрещен",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "age = int(input())\nif age >= 18:\n    print('Доступ разрешен')\nelse:\n    print('Доступ запрещен')\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/265081/step/14",
+   "id": "t3"
+  },
+  {
+   "type": "task",
+   "title": "Наименьшее из двух чисел",
+   "html": "<h3><strong>Наименьшее из двух чисел</strong></h3>\n\n<p>Напишите программу, которая определяет наименьшее из двух чисел.</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаются два различных целых числа.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести наименьшее из двух чисел.</p>\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n        <tr>\n        <td>1</td>\n        <td><pre><code>8\n11</code></pre></td>\n        <td><pre><code>8</code></pre></td>\n    </tr>\n        <tr>\n        <td>2</td>\n        <td><pre><code>20\n5</code></pre></td>\n        <td><pre><code>5</code></pre></td>\n    </tr>\n        <tr>\n        <td>3</td>\n        <td><pre><code>-12\n-21</code></pre></td>\n        <td><pre><code>-21</code></pre></td>\n    </tr>\n        <tr>\n        <td>4</td>\n        <td><pre><code>-100\n2</code></pre></td>\n        <td><pre><code>-100</code></pre></td>\n    </tr>\n        <tr>\n        <td>5</td>\n        <td><pre><code>0\n100</code></pre></td>\n        <td><pre><code>0</code></pre></td>\n    </tr>\n        <tr>\n        <td>6</td>\n        <td><pre><code>1000\n0</code></pre></td>\n        <td><pre><code>0</code></pre></td>\n    </tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "8\n11",
+     "out": "8",
+     "shown": true
+    },
+    {
+     "in": "20\n5",
+     "out": "5",
+     "shown": true
+    },
+    {
+     "in": "-12\n-21",
+     "out": "-21",
+     "shown": false
+    },
+    {
+     "in": "-100\n2",
+     "out": "-100",
+     "shown": false
+    },
+    {
+     "in": "0\n100",
+     "out": "0",
+     "shown": false
+    },
+    {
+     "in": "1000\n0",
+     "out": "0",
+     "shown": false
+    },
+    {
+     "in": "1\n-1",
+     "out": "-1",
+     "shown": false
+    },
+    {
+     "in": "-1\n1",
+     "out": "-1",
+     "shown": false
+    },
+    {
+     "in": "999999999999\n1000000000000",
+     "out": "999999999999",
+     "shown": false
+    },
+    {
+     "in": "0\n-1",
+     "out": "-1",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "a = int(input())\nb = int(input())\nif a < b:\n    print(a)\nelse:\n    print(b)\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/265081/step/15",
+   "id": "t4"
+  },
+  {
+   "type": "task",
+   "title": "Арифметическая прогрессия",
+   "html": "<h3>Арифметическая прогрессия</h3>\n\n<p>Напишите программу, которая определяет, являются ли три заданных числа (в указанном порядке) последовательными членами <a href=\"https://ru.wikipedia.org/wiki/%D0%90%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B5%D1%81%D1%81%D0%B8%D1%8F\" target=\"_blank\" rel=\"noopener noreferrer\">арифметической прогрессии</a>.</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаются три целых числа, каждое на отдельной строке.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести «YES» (без кавычек) или «NO» (без кавычек) в соответствии с условием задачи. </p>\n<details><summary>Тестовые данные 🟢</summary>\n\n    <table>\n        <thead>\n            <tr>\n                <th>Номер теста</th>\n                <th>Входные данные</th>\n                <th>Выходные данные</th>\n            </tr>\n        </thead>\n        <tbody>\t\t<tr>\n            <td>1</td>\n            <td><pre><code>1\n2\n3</code></pre></td>\n            <td><pre><code>YES</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>2</td>\n            <td><pre><code>1\n2\n4</code></pre></td>\n            <td><pre><code>NO</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>3</td>\n            <td><pre><code>2\n4\n8</code></pre></td>\n            <td><pre><code>NO</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>4</td>\n            <td><pre><code>10\n5\n0</code></pre></td>\n            <td><pre><code>YES</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>5</td>\n            <td><pre><code>1000\n2000\n3000</code></pre></td>\n            <td><pre><code>YES</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>6</td>\n            <td><pre><code>25\n125\n224</code></pre></td>\n            <td><pre><code>NO</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>7</td>\n            <td><pre><code>30\n40\n50</code></pre></td>\n            <td><pre><code>YES</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>8</td>\n            <td><pre><code>10\n8\n6</code></pre></td>\n            <td><pre><code>YES</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>9</td>\n            <td><pre><code>-5\n0\n5</code></pre></td>\n            <td><pre><code>YES</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>10</td>\n            <td><pre><code>-5\n-4\n-3</code></pre></td>\n            <td><pre><code>YES</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>11</td>\n            <td><pre><code>-5\n0\n-5</code></pre></td>\n            <td><pre><code>NO</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>12</td>\n            <td><pre><code>0\n-5\n-5</code></pre></td>\n            <td><pre><code>NO</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>13</td>\n            <td><pre><code>-7\n-3\n1</code></pre></td>\n            <td><pre><code>YES</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>14</td>\n            <td><pre><code>-3\n3\n90</code></pre></td>\n            <td><pre><code>NO</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>15</td>\n            <td><pre><code>5\n10\n30</code></pre></td>\n            <td><pre><code>NO</code></pre></td>\n        </tr>\n\t</tbody>\n    </table>\n    </details>",
+   "tests": [
+    {
+     "in": "1\n2\n3",
+     "out": "YES",
+     "shown": true
+    },
+    {
+     "in": "1\n2\n4",
+     "out": "NO",
+     "shown": true
+    },
+    {
+     "in": "2\n4\n8",
+     "out": "NO",
+     "shown": true
+    },
+    {
+     "in": "10\n5\n0",
+     "out": "YES",
+     "shown": false
+    },
+    {
+     "in": "1000\n2000\n3000",
+     "out": "YES",
+     "shown": false
+    },
+    {
+     "in": "25\n125\n224",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "30\n40\n50",
+     "out": "YES",
+     "shown": false
+    },
+    {
+     "in": "10\n8\n6",
+     "out": "YES",
+     "shown": false
+    },
+    {
+     "in": "-5\n0\n5",
+     "out": "YES",
+     "shown": false
+    },
+    {
+     "in": "-5\n-4\n-3",
+     "out": "YES",
+     "shown": false
+    },
+    {
+     "in": "-5\n0\n-5",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "0\n-5\n-5",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "-7\n-3\n1",
+     "out": "YES",
+     "shown": false
+    },
+    {
+     "in": "-3\n3\n90",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "5\n10\n30",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "0\n0\n0",
+     "out": "YES",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "a = int(input())\nb = int(input())\nc = int(input())\nif b - a == c - b:\n    print('YES')\nelse:\n    print('NO')\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/265081/step/16",
+   "id": "t5"
+  },
+  {
+   "type": "task",
+   "title": "Соотношение",
+   "html": "<h3><strong>Соотношение </strong></h3>\n\n<p>Напишите программу, которая проверяет, что для заданного четырехзначного числа выполняется следующее соотношение: сумма первой и последней цифр равна разности второй и третьей цифр.</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаётся одно целое положительное четырёхзначное число.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести «ДА» (без кавычек), если соотношение выполняется, или «НЕТ» (без кавычек) в противном случае.</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre><code>1614</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>ДА</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre><code>1234</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>НЕТ</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre><code>7911</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>ДА</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre><code>9248</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>НЕТ</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>5</td>\n\t\t\t<td>\n\t\t\t<pre><code>4840</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>ДА</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "1614",
+     "out": "ДА",
+     "shown": true
+    },
+    {
+     "in": "1234",
+     "out": "НЕТ",
+     "shown": true
+    },
+    {
+     "in": "7911",
+     "out": "ДА",
+     "shown": true
+    },
+    {
+     "in": "9248",
+     "out": "НЕТ",
+     "shown": false
+    },
+    {
+     "in": "4840",
+     "out": "ДА",
+     "shown": false
+    },
+    {
+     "in": "1000",
+     "out": "НЕТ",
+     "shown": false
+    },
+    {
+     "in": "9999",
+     "out": "НЕТ",
+     "shown": false
+    },
+    {
+     "in": "1900",
+     "out": "НЕТ",
+     "shown": false
+    },
+    {
+     "in": "2910",
+     "out": "НЕТ",
+     "shown": false
+    },
+    {
+     "in": "1111",
+     "out": "НЕТ",
+     "shown": false
+    },
+    {
+     "in": "3800",
+     "out": "НЕТ",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "n = int(input())\na = n // 1000\nb = n // 100 % 10\nc = n // 10 % 10\nd = n % 10\nif a + d == b - c:\n    print('ДА')\nelse:\n    print('НЕТ')\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/265081/step/17",
+   "id": "t6"
+  },
+  {
+   "type": "task",
+   "title": "Только +",
+   "html": "<h3><strong>Только +</strong></h3>\n\n<p>Напишите программу, которая считывает три числа и подсчитывает сумму только положительных чисел.</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаются три целых числа, каждое на отдельной строке.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести одно число – сумму положительных чисел.</p>\n\n<p><strong>Примечание.</strong> Если положительных чисел нет, то следует вывести 0.</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre><code>4\n-22\n1</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>5</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre><code>33\n55\n63</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>151</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre><code>-1\n37\n62</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>99</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre><code>76\n94432\n-133</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>94508</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>5</td>\n\t\t\t<td>\n\t\t\t<pre><code>-31\n-11\n5</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>5</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>6</td>\n\t\t\t<td>\n\t\t\t<pre><code>-46\n899\n-40</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>899</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>7</td>\n\t\t\t<td>\n\t\t\t<pre><code>566\n-7\n4</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>570</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>8</td>\n\t\t\t<td>\n\t\t\t<pre><code>-4\n-7\n-18</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>0</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "4\n-22\n1",
+     "out": "5",
+     "shown": true
+    },
+    {
+     "in": "33\n55\n63",
+     "out": "151",
+     "shown": true
+    },
+    {
+     "in": "-1\n37\n62",
+     "out": "99",
+     "shown": true
+    },
+    {
+     "in": "76\n94432\n-133",
+     "out": "94508",
+     "shown": false
+    },
+    {
+     "in": "-31\n-11\n5",
+     "out": "5",
+     "shown": false
+    },
+    {
+     "in": "-46\n899\n-40",
+     "out": "899",
+     "shown": false
+    },
+    {
+     "in": "566\n-7\n4",
+     "out": "570",
+     "shown": false
+    },
+    {
+     "in": "-4\n-7\n-18",
+     "out": "0",
+     "shown": false
+    },
+    {
+     "in": "0\n0\n0",
+     "out": "0",
+     "shown": false
+    },
+    {
+     "in": "1\n0\n-1",
+     "out": "1",
+     "shown": false
+    },
+    {
+     "in": "1000000000\n1000000000\n1000000000",
+     "out": "3000000000",
+     "shown": false
+    },
+    {
+     "in": "-1\n-1\n2",
+     "out": "2",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "a = int(input())\nb = int(input())\nc = int(input())\ntotal = 0\nif a > 0:\n    total = total + a\nif b > 0:\n    total = total + b\nif c > 0:\n    total = total + c\nprint(total)\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/265081/step/18",
+   "id": "t7"
+  },
+  {
+   "type": "task",
+   "title": "Возрастная группа 👧",
+   "html": "<h3><strong>Возрастная группа </strong>👧</h3>\n\n<p>Напишите программу, которая по введённому возрасту пользователя сообщает, к какой возрастной группе он относится:</p>\n\n<ul>\n\t<li>до 13 (включительно) – детство;</li>\n\t<li>от 14 до 24 (включительно) – молодость;</li>\n\t<li>от 25 до 59 (включительно) – зрелость;</li>\n\t<li>от 60 (включительно) – старость.</li>\n</ul>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаётся одно целое число – возраст пользователя.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести название возрастной группы.</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>4</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>детство</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>91</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>старость</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>40</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>зрелость</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>19</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>молодость</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>5</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>13</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>детство</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>6</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>25</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>зрелость</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>7</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>60</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>старость</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>8</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>14</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>молодость</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>9</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>24</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>молодость</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "4",
+     "out": "детство",
+     "shown": true
+    },
+    {
+     "in": "91",
+     "out": "старость",
+     "shown": true
+    },
+    {
+     "in": "40",
+     "out": "зрелость",
+     "shown": true
+    },
+    {
+     "in": "19",
+     "out": "молодость",
+     "shown": false
+    },
+    {
+     "in": "13",
+     "out": "детство",
+     "shown": false
+    },
+    {
+     "in": "25",
+     "out": "зрелость",
+     "shown": false
+    },
+    {
+     "in": "60",
+     "out": "старость",
+     "shown": false
+    },
+    {
+     "in": "14",
+     "out": "молодость",
+     "shown": false
+    },
+    {
+     "in": "24",
+     "out": "молодость",
+     "shown": false
+    },
+    {
+     "in": "0",
+     "out": "детство",
+     "shown": false
+    },
+    {
+     "in": "59",
+     "out": "зрелость",
+     "shown": false
+    },
+    {
+     "in": "150",
+     "out": "старость",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "age = int(input())\nif age <= 13:\n    print('детство')\nelif age <= 24:\n    print('молодость')\nelif age <= 59:\n    print('зрелость')\nelse:\n    print('старость')\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/265081/step/19",
+   "id": "t8"
+  },
+  {
+   "type": "task",
+   "title": "Наименьшее из четырёх чисел 🌶️",
+   "html": "<h3><strong>Наименьшее из четырёх чисел </strong>🌶️</h3>\n\n<p>Напишите программу, которая определяет наименьшее из четырёх чисел.</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаются четыре целых числа.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести наименьшее из четырёх чисел.</p>\n\n<p><strong>Примечание.</strong> Учитывайте, что минимальные числа могут повторяться (смотрите тест №5). В таком случае необходимо вывести только одно из них.</p>\n<details><summary>Тестовые данные 🟢</summary>\n    <table>\n        <thead>\n            <tr>\n                <th>Номер теста</th>\n                <th>Входные данные</th>\n                <th>Выходные данные</th>\n            </tr>\n        </thead>\n        <tbody>\t\t<tr>\n            <td>1</td>\n            <td><pre><code>1\n2\n3\n4</code></pre></td>\n            <td><pre><code>1</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>2</td>\n            <td><pre><code>10\n9\n11\n12</code></pre></td>\n            <td><pre><code>9</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>3</td>\n            <td><pre><code>100\n200\n5\n300</code></pre></td>\n            <td><pre><code>5</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>4</td>\n            <td><pre><code>1000\n50000\n20000\n54</code></pre></td>\n            <td><pre><code>54</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>5</td>\n            <td><pre><code>2\n2\n3\n4</code></pre></td>\n            <td><pre><code>2</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>6</td>\n            <td><pre><code>67\n8\n8\n89</code></pre></td>\n            <td><pre><code>8</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>7</td>\n            <td><pre><code>90\n21\n3\n3</code></pre></td>\n            <td><pre><code>3</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>8</td>\n            <td><pre><code>4\n3\n5\n1</code></pre></td>\n            <td><pre><code>1</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>9</td>\n            <td><pre><code>150\n110\n200\n70</code></pre></td>\n            <td><pre><code>70</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>10</td>\n            <td><pre><code>10\n-20\n-30\n40</code></pre></td>\n            <td><pre><code>-30</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>11</td>\n            <td><pre><code>-10\n20\n30\n-40</code></pre></td>\n            <td><pre><code>-40</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>12</td>\n            <td><pre><code>-10\n-20\n30\n-40</code></pre></td>\n            <td><pre><code>-40</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>13</td>\n            <td><pre><code>1\n10\n3\n4</code></pre></td>\n            <td><pre><code>1</code></pre></td>\n        </tr>\n\t</tbody>\n    </table>\n    </details>",
+   "tests": [
+    {
+     "in": "1\n2\n3\n4",
+     "out": "1",
+     "shown": true
+    },
+    {
+     "in": "10\n9\n11\n12",
+     "out": "9",
+     "shown": true
+    },
+    {
+     "in": "100\n200\n5\n300",
+     "out": "5",
+     "shown": true
+    },
+    {
+     "in": "1000\n50000\n20000\n54",
+     "out": "54",
+     "shown": false
+    },
+    {
+     "in": "2\n2\n3\n4",
+     "out": "2",
+     "shown": false
+    },
+    {
+     "in": "67\n8\n8\n89",
+     "out": "8",
+     "shown": false
+    },
+    {
+     "in": "90\n21\n3\n3",
+     "out": "3",
+     "shown": false
+    },
+    {
+     "in": "4\n3\n5\n1",
+     "out": "1",
+     "shown": false
+    },
+    {
+     "in": "150\n110\n200\n70",
+     "out": "70",
+     "shown": false
+    },
+    {
+     "in": "10\n-20\n-30\n40",
+     "out": "-30",
+     "shown": false
+    },
+    {
+     "in": "-10\n20\n30\n-40",
+     "out": "-40",
+     "shown": false
+    },
+    {
+     "in": "-10\n-20\n30\n-40",
+     "out": "-40",
+     "shown": false
+    },
+    {
+     "in": "1\n10\n3\n4",
+     "out": "1",
+     "shown": false
+    },
+    {
+     "in": "5\n5\n5\n5",
+     "out": "5",
+     "shown": false
+    },
+    {
+     "in": "0\n0\n0\n-1",
+     "out": "-1",
+     "shown": false
+    },
+    {
+     "in": "-1000000000\n0\n1\n2",
+     "out": "-1000000000",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "a = int(input())\nb = int(input())\nc = int(input())\nd = int(input())\nm = a\nif b < m:\n    m = b\nif c < m:\n    m = c\nif d < m:\n    m = d\nprint(m)\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/265081/step/20",
+   "id": "t9"
+  },
+  {
+   "type": "html",
+   "title": "Глоссарий",
+   "html": "<p><strong>✅ Ветвление </strong>(branching)<strong> </strong>— проверка условий и принятие решений по результатам этой проверки. Программа таким способом выбирает, по какой из возможных ветвей ей двигаться дальше.</p>\n\n<p><strong>✅ Блок кода</strong> — объединенные друг с другом строки. Они всегда связаны с определенной частью программы. В Python блоки кода формируются при помощи <strong>отступов</strong>.</p>\n\n<p><strong>✅ Отступ </strong>— небольшое смещение строки кода вправо. В начале такой строки находятся пробелы, и поэтому она на несколько символов отстоит от левого края. По соглашению PEP 8, для отступа блоков кода используются <strong>4 пробела</strong>.</p>\n\n<p><strong>✅ </strong>В Python проверка условия выполняется с помощью оператора <code>if</code>:</p>\n\n<ul>\n\t<li>\n\t<p>если условие <strong>истинно</strong> (<strong><code>True</code></strong>), выполняется <strong>блок кода после <code>if</code></strong></p>\n\t</li>\n\t<li>\n\t<p>если условие <strong>ложно</strong> (<strong><code>False</code></strong>), выполняется <strong>блок кода после <code>else</code> </strong>(при наличии)</p>\n\t</li>\n</ul>\n\n<pre><code>if условие:\n    блок кода\nelse:\n    блок кода</code></pre>\n\n<p><strong>✅ </strong>Основные операторы сравнения:</p>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>  Выражение</th>\n\t\t\t<th>                       Описание</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td><code>if x &gt; 7</code></td>\n\t\t\t<td>если x больше 7</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td><code>if x &lt; 7</code></td>\n\t\t\t<td>если x меньше 7</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td><code>if x &gt;= 7</code></td>\n\t\t\t<td>если x больше либо равен  7</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td><code>if x &lt;= 7</code></td>\n\t\t\t<td>если x меньше либо равен  7</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td><code>if x == 7</code></td>\n\t\t\t<td>если x равен  7</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td><code>if x != 7</code></td>\n\t\t\t<td>если x не равен  7</td>\n\t\t</tr>\n\t</tbody>\n</table>\n\n<p><strong>✅ </strong>Операция равенства является <a href=\"https://ru.wikipedia.org/wiki/%D0%A2%D1%80%D0%B0%D0%BD%D0%B7%D0%B8%D1%82%D0%B8%D0%B2%D0%BD%D0%BE%D1%81%D1%82%D1%8C\" target=\"_blank\" rel=\"noopener noreferrer\">транзитивной</a>. Это означает, что если <code>a == b</code> и <code>b == c</code>, то из этого следует, что <code>a == c</code>.</p>\n\n<p><strong>✅ </strong>Операция неравенства (<code>!=</code>) является <a href=\"https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D1%82%D1%80%D0%B0%D0%BD%D0%B7%D0%B8%D1%82%D0%B8%D0%B2%D0%BD%D0%BE%D1%81%D1%82%D1%8C\" target=\"_blank\" rel=\"noopener noreferrer\">нетранзитивной</a>. То есть из того, что <code>a != b</code> и <code>b != c</code> вовсе не следует, что <code>a != c</code>.</p>\n\n<h3>❤️ Happy Pythoning! 🐍</h3>",
+   "id": "r4"
+  }
+ ]
+}

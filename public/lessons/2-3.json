@@ -1,0 +1,375 @@
+{
+ "id": "2-3",
+ "num": "2.3",
+ "title": "Параметры sep и end, PEP 8",
+ "section": "Ввод-вывод данных",
+ "goal": "Урок 2.3 курса «Поколение Python». Задачи проверяются прямо здесь: эталоны и тесты написаны для этого сайта.",
+ "source": "https://stepik.org/lesson/275252/step/1",
+ "steps": [
+  {
+   "type": "html",
+   "title": "Тема урока: sep, end, PEP 8",
+   "html": "<ol>\n\t<li>Необязательные параметры команды <code>print()</code>: <code>sep</code>, <code>end</code></li>\n\t<li>Множественное присваивание</li>\n\t<li>Стандарт PEP 8</li>\n\t<li>Комментарии</li>\n</ol>\n\n<p><strong>Аннотация.</strong> Урок посвящен изучению необязательных параметров команды <code>print()</code> и дополнительным возможностям переменных. Также мы поговорим о комментариях и стандарте PEP 8, которого придерживаются Python-программисты.</p>\n\n<h3>Необязательные параметры команды print</h3>\n\n<p>По умолчанию команда <code>print()</code> принимает несколько аргументов, выводит их через <strong>один</strong> <strong>пробел</strong>, после чего <strong>ставит перевод строки</strong>. Это поведение можно изменить, используя необязательные именованные параметры <code>sep</code> и <code>end</code>.</p>\n\n<h4>Параметр sep</h4>\n\n<p>Давайте рассмотрим следующий код:</p>\n\n<pre><code>print('aa', 'bb', 'cc')\n</code></pre>\n\n<p>Результатом выполнения такого кода будет:</p>\n\n<pre><code>aa bb cc</code></pre>\n\n<p>Как вы можете заметить, все строки выводятся с пробелом между друг другом – это неслучайное поведение. У команды <code>print()</code> есть параметр, который отвечает за разделение аргументов при выводе. Этот параметр называется <code>sep</code> (separator – разделитель). По умолчанию этот параметр равен символу пробела <code> </code>. Следующие строки кода являются эквивалентными:</p>\n\n<pre><code>print('aa', 'bb', 'cc')\n</code></pre>\n\n<pre><code>print('aa', 'bb', 'cc', sep=' ')\n</code></pre>\n\n<p>Мы можем изменить параметр <code>sep</code> на любую другую строку, например, на символ звёздочки <code>*</code>.</p>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>print('aa', 'bb', 'cc', sep='*')</code></pre>\n\n<p>выводит:</p>\n\n<pre><code>aa*bb*cc</code></pre>\n\n<p>Сейчас у нас аргументы разделены символом звёздочки <code>*</code>. Также в качестве параметра <code>sep</code> мы можем указать и переменную.</p>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>minus = '-'\nprint('aa', 'bb', 'cc', sep=minus)</code></pre>\n\n<p>выводит:</p>\n\n<pre><code>aa-bb-cc</code></pre>\n\n<p><img src=\"https://ucarecdn.stepik.net/3c474bd0-886e-46ca-990e-0379ca60a1a8/\" alt=\"\" loading=\"lazy\">Таким образом, необязательный параметр <code>sep</code> команды <code>print()</code> позволяет установить строку, с помощью которой будут разделены аргументы (если их несколько) при печати.</p>\n\n<h4>Параметр end</h4>\n\n<p>Теперь давайте рассмотрим ситуацию, когда у нас не один <code>print()</code>, а несколько.</p>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>print(\"A great man doesn't seek to lead.\")\nprint(\"He's called to it. And he answers.\")</code></pre>\n\n<p>выводит:</p>\n\n<pre><code>A great man doesn't seek to lead.\nHe's called to it. And he answers.</code></pre>\n\n<p>Как вы можете заметить, после каждого <code>print()</code> курсор переходит на новую строку. И это поведение тоже не является случайным, потому что у команды <code>print()</code> есть параметр <code>end</code>, определяющий, что нужно добавить в конец вывода. По умолчанию параметр <code>end</code> равен символу перевода строки (<code>\\n</code>).</p>\n\n<p> Следующие строки кода являются эквивалентными:</p>\n\n<pre><code>print(\"A great man doesn't seek to lead.\")\nprint(\"He's called to it. And he answers.\")</code></pre>\n\n<pre><code>print(\"A great man doesn't seek to lead.\", end='\\n')\nprint(\"He's called to it. And he answers.\", end='\\n')</code></pre>\n\n<p>Если перевод строки делать не нужно или требуется указать специальное окончание для вывода, то следует явно указать значение для параметра <code>end</code> (можем указать через переменную, как и с параметром <code>sep</code>).</p>\n\n<p>Приведенный ниже код:</p>\n\n<pre><code>minus = '-'\nprint('a', 'b', 'c', end=minus)\nprint('second line')\n</code></pre>\n\n<p>выводит:</p>\n\n<pre><code>a b c-second line</code></pre>\n\n<p>По завершении печати первой команды <code>print()</code> вставлен символ <code>-</code> вместо символа перевода строки <code>\\n</code>.</p>\n\n<p><img src=\"https://ucarecdn.stepik.net/3c474bd0-886e-46ca-990e-0379ca60a1a8/\" alt=\"\" loading=\"lazy\">Таким образом, параметр <code>end</code> определяет строку, которая будет добавлена после вывода всех аргументов команды <code>print()</code>.</p>\n\n<h3>Примечания</h3>\n\n<p><strong>Примечание 1.</strong> Вызов команды <code>print()</code> с пустыми скобками делает перевод строки.</p>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>print('Python')\nprint()\nprint('C#')\nprint('Java')\nprint()\nprint('JavaScript')</code></pre>\n\n<p>выводит:</p>\n\n<pre><code>Python\n\nC#\nJava\n\nJavaScript</code></pre>\n\n<p><strong>Примечание 2.</strong> Последовательность символов <code>\\n</code> называется <strong>управляющей последовательностью</strong> и задаёт перевод строки.</p>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>print('a', '\\n', 'b', '\\n', 'c', sep='*', end='#')</code></pre>\n\n<p>выводит:</p>\n\n<pre><code>a*\n*b*\n*c#</code></pre>\n\n<p><strong>Примечание 3</strong>. Параметры <code>sep</code> и <code>end</code> можно устанавливать одновременно.</p>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>print('a', 'b', 'c', sep='*', end='finish')\n</code></pre>\n\n<p>выводит:</p>\n\n<pre><code>a*b*cfinish</code></pre>\n\n<p><strong>Примечание 4.</strong> Для разных команд <code>print()</code> можно задавать разные параметры <code>sep</code> и <code>end</code>.</p>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>arg1 = 'Hello'\nsep1 = '_-_'\nend2 = '+++'\n\nprint(arg1, 'everyone', sep=sep1, end='! ')\nprint('How', 'are', 'you', 'in', '2024?', sep=' ', end=end2)\n</code></pre>\n\n<p>выводит:</p>\n\n<pre><code>Hello_-_everyone! How are you in 2024?+++</code></pre>\n\n<p><strong>Примечание 5.</strong> Чтобы убрать все дополнительные выводимые символы, можно установить параметры <code>sep</code> и <code>end</code> команды <code>print()</code> как пустые строки (<code>''</code>).</p>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>print('a', 'b', 'c', sep='', end='')\nprint('d', 'e', 'f', sep='', end='')\n</code></pre>\n\n<ol>\n</ol>\n\n<p>выводит:</p>\n\n<pre><code>abcdef</code></pre>\n\n<p><strong>Примечание 6.</strong> Если после вывода данных нужно более одного перевода строки, то можно использовать следующий код:</p>\n\n<pre><code>print('Python', end='\\n\\n\\n')</code></pre>\n\n<p><strong>Примечание 7.</strong> Мы не можем указывать параметры <code>sep</code> и <code>end</code> перед аргументами, так как именованные параметры всегда должны следовать после позиционных аргументов. Подробнее эту тему мы разбираем в курсе для продвинутых, сейчас же рекомендуем вам просто запомнить.</p>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>print('5', '+', sep='_', '5', end='!!!', '=', '10')</code></pre>\n\n<p>приводит к возникновению ошибки:</p>\n\n<pre><code>SyntaxError: positional argument follows keyword argument</code></pre>\n\n<p><strong>Примечание 8</strong>. Параметр <code>sep</code> является разделителем для нескольких аргументов в команде <code>print()</code>.</p>\n\n<p>Если аргумент в команде <code>print()</code> только один, то параметру <code>sep</code> нечего разделять. В таком случае параметр <code>sep</code> никак не будет влиять на выводимый текст.</p>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>print('Python', sep='777')\n</code></pre>\n\n<p>выводит:</p>\n\n<pre><code>Python</code></pre>\n\n<h3>❤️ Happy Pythoning! 🐍</h3>",
+   "id": "r1"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>print('31', sep='+')</code></pre>",
+   "link": "https://stepik.org/lesson/275252/step/2",
+   "options": [
+    "<code>+3+1+</code>",
+    "<code>+31+</code>",
+    "<code>3+1</code>",
+    "<code>+31</code>",
+    "<code>3+1+</code>",
+    "<code>+3+1</code>",
+    "<code>31+</code>",
+    "<code>31</code>",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    7
+   ],
+   "multiple": false,
+   "id": "q1"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>print('31', end='-')</code></pre>",
+   "link": "https://stepik.org/lesson/275252/step/3",
+   "options": [
+    "<code>-3-1-</code>",
+    "<code>-31-</code>",
+    "<code>-31</code>",
+    "<code>3-1</code>",
+    "<code>3-1-</code>",
+    "<code>-3-1</code>",
+    "<code>31-</code>",
+    "<code>31</code>",
+    "произойдет ошибка"
+   ],
+   "right": [
+    6
+   ],
+   "multiple": false,
+   "id": "q2"
+  },
+  {
+   "type": "input",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>print('31', '12', '2019', sep='/')\n</code></pre>",
+   "answer": "31/12/2019",
+   "numeric": false,
+   "id": "q3"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>delimiter = '+'\nprint('a', 'b', sep=delimiter)</code></pre>",
+   "link": "https://stepik.org/lesson/275252/step/5",
+   "options": [
+    "<code>a + b</code>",
+    "<code>+a+b+</code>",
+    "<code>a+b+</code>",
+    "<code>a b+</code>",
+    "<code>a+b</code>",
+    "<code>+ab+</code>",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    4
+   ],
+   "multiple": false,
+   "id": "q4"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>print('YES', sep='!', end='#')\nprint('NO', sep='#', end='!')</code></pre>",
+   "link": "https://stepik.org/lesson/275252/step/6",
+   "options": [
+    "<code>YES NO</code>",
+    "<code>YES<br>NO</code>",
+    "<code>YES!#NO#!</code>",
+    "<code>YES!#NO#!_</code>",
+    "<code>YES#NO!</code>",
+    "<code>YES#<br>NO!</code>",
+    "<code>YES!#<br>NO#!</code>",
+    "<code>YES NO_</code>",
+    "<code>YES_NO_</code>",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    4
+   ],
+   "multiple": false,
+   "id": "q5"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>delimiter = '/'\nprint('a', 'b', sep=delimiter, end='+')\nprint('c', 'd', sep='*', end=delimiter)</code></pre>",
+   "link": "https://stepik.org/lesson/275252/step/7",
+   "options": [
+    "<code>a/b+<br>c*d/</code>",
+    "<code>a/b+c*d/</code>",
+    "<code>a / b + c * d /</code>",
+    "<code>a / b +<br>c * d /</code>",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    1
+   ],
+   "multiple": false,
+   "id": "q6"
+  },
+  {
+   "type": "input",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>sep1 = '#'\nend2 = '?'\nprint('YES', 'NO', sep=sep1, end='+')\nprint('MAYBE', 'NEVER', sep='*', end=end2)</code></pre>",
+   "answer": "YES#NO+MAYBE*NEVER?",
+   "numeric": false,
+   "id": "q7"
+  },
+  {
+   "type": "input",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>print('Mercury', 'Venus', sep='*', end='!')\nprint('Mars', 'Jupiter', sep='**', end='?')\n</code></pre>",
+   "answer": "Mercury*Venus!Mars**Jupiter?",
+   "numeric": false,
+   "id": "q8"
+  },
+  {
+   "type": "input",
+   "title": "Сколько строк будет распечатано в результате выполнения следующего кода?",
+   "html": "<p>Сколько строк будет распечатано в результате выполнения следующего кода?</p>\n\n<pre><code>print('a', 'b', 'c', sep='*')\nprint('d', 'e', 'f', sep='**', end='')\nprint('g', 'h', 'i', sep='+', end='%')\nprint('j', 'k', 'l', sep='-', end='\\n')\nprint('m', 'n', 'o', sep='/', end='!')\nprint('p', 'q', 'r', sep='1', end='%')\nprint('s', 't', 'u', sep='&amp;', end='\\n')\nprint('v', 'w', 'x', sep='%')\nprint('y', 'z', sep='/', end='!')\n</code></pre>\n\n<p><strong>Примечание.</strong> Последовательность символов <code>\\n</code> задаёт перевод строки.</p>",
+   "answer": "5",
+   "numeric": true,
+   "id": "q9"
+  },
+  {
+   "type": "choice",
+   "title": "Бесконечность – не предел! 🚀 🌶️",
+   "html": "<h3>Бесконечность – не предел! 🚀🌶️</h3>\n\n<p>Какой код выводит приведённый ниже текст?</p>\n\n<pre><code>БЕСКОНЕЧНОСТЬ_НЕ_ПРЕДЕЛ!</code></pre>\n\n<p><strong>Примечание.</strong> Вариантов ответа может быть несколько.</p>",
+   "link": "https://stepik.org/lesson/275252/step/11",
+   "options": [
+    "<code>print('БЕСКОНЕЧНОСТЬ', 'НЕ',  'ПРЕДЕЛ', '!', sep='_')</code>",
+    "<code>print('БЕСКОНЕЧНОСТЬ_НЕ_ПРЕДЕЛ!')</code>",
+    "<code>print('БЕСКОНЕЧНОСТЬ', 'НЕ', 'ПРЕДЕЛ!', sep='_', end='!')</code>",
+    "<code>print('БЕСКОНЕЧНОСТЬ', 'НЕ', 'ПРЕДЕЛ', sep='_', end='')<br>print('!')</code>",
+    "<code>print('БЕСКОНЕЧНОСТЬ_НЕ_ПРЕДЕЛ', end='')<br>print('!')</code>",
+    "<code>print('БЕСКОНЕЧНОСТЬ_', 'НЕ_', 'ПРЕДЕЛ!', sep='', end='')</code>"
+   ],
+   "right": [
+    1,
+    3,
+    4,
+    5
+   ],
+   "multiple": true,
+   "id": "q10"
+  },
+  {
+   "type": "task",
+   "title": "I like Python 🐍",
+   "html": "<h3>I like Python 🐍</h3>\n\n<p>Напишите программу, которая выводит на экран следующий текст:</p>\n\n<pre><code>I***like***Python</code></pre>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе ничего не подаётся.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести текст в соответствии с условием задачи.</p>\n\n<p><strong>Примечание.</strong> Используйте необязательный параметр <code>sep</code>.</p>",
+   "tests": [
+    {
+     "in": "",
+     "out": "I***like***Python",
+     "shown": true
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "print('I', 'like', 'Python', sep='***')\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/275252/step/12",
+   "id": "t1"
+  },
+  {
+   "type": "task",
+   "title": "Поприветствуй ✋",
+   "html": "<h3>Поприветствуй ✋</h3>\n\n<p>Напишите программу, которая приветствует пользователя в следующем формате:</p>\n\n<pre><code>Привет, &lt;имя пользователя&gt;!</code></pre>\n\n<p>где &lt;имя пользователя&gt; – строка, которую ваша программа принимает на вход через стандартный поток ввода (команда <code>input()</code>).</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаётся одна строка — имя пользователя.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести текст в соответствии с условием задачи.</p>\n\n<p><strong>Примечание.</strong> Используйте необязательный параметр <code>end</code> команды <code>print()</code>.</p>\n\n<details><summary>Подсказка</summary>\n\n<p>Вам нужно принять имя пользователя на вход через команду <code>input()</code> и присвоить это переменной:</p>\n\n<pre><code>name = input()</code></pre>\n\n<p>Далее вы переменную <code>name</code> используете в команде <code>print()</code> с соответствующим текстом.</p>\n</details>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre><code>Тирион</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>Привет, Тирион!</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre><code>Джон</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>Привет, Джон!</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre><code>Дейенерис</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>Привет, Дейенерис!</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre><code>Серсея</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>Привет, Серсея!</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>5</td>\n\t\t\t<td>\n\t\t\t<pre><code>Санса</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>Привет, Санса!</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "Тирион",
+     "out": "Привет, Тирион!",
+     "shown": true
+    },
+    {
+     "in": "Джон",
+     "out": "Привет, Джон!",
+     "shown": true
+    },
+    {
+     "in": "Дейенерис",
+     "out": "Привет, Дейенерис!",
+     "shown": false
+    },
+    {
+     "in": "Серсея",
+     "out": "Привет, Серсея!",
+     "shown": false
+    },
+    {
+     "in": "Санса",
+     "out": "Привет, Санса!",
+     "shown": false
+    },
+    {
+     "in": "Арья",
+     "out": "Привет, Арья!",
+     "shown": false
+    },
+    {
+     "in": "Я",
+     "out": "Привет, Я!",
+     "shown": false
+    },
+    {
+     "in": "Тимур Гуев",
+     "out": "Привет, Тимур Гуев!",
+     "shown": false
+    },
+    {
+     "in": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz",
+     "out": "Привет, zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz!",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "name = input()\nprint('Привет, ', end='')\nprint(name, end='!\\n')\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/275252/step/13",
+   "id": "t2"
+  },
+  {
+   "type": "task",
+   "title": "Кастомный разделитель&nbsp;🚧",
+   "html": "<h3>Кастомный разделитель 🚧</h3>\n\n<p>Напишите программу, которая считывает строку-разделитель и три строки, а затем выводит указанные строки через разделитель в следующем формате:</p>\n\n<pre><code>&lt;вторая строка&gt;&lt;строка-разделитель&gt;&lt;третья строка&gt;&lt;строка-разделитель&gt;&lt;четвёртая строка&gt;</code></pre>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаются четыре строки (каждая на отдельной строке): строка-разделитель и три строки.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести текст в соответствии с условием задачи.</p>\n\n<p><strong>Примечание.</strong> Используйте необязательный параметр <code>sep</code> команды <code>print()</code>.</p>\n\n<details><summary>Подсказка</summary>\n\n<p>Вам надо принять четыре строки на вход через команду <code>input()</code> и каждую присвоить отдельной переменной. Далее вы выводите значения этих переменных с помощью команды <code>print()</code> и указываете первую принятую строку в качестве параметра <code>sep</code> в команде <code>print()</code>.</p>\n</details>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre><code>*\nРаз\nДва\nТри</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>Раз*Два*Три</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre><code>##\nMoney often\ncosts\ntoo much</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>Money often##costs##too much</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre><code>python\n1\n2\n3</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>1python2python3</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre><code>_\none\ntwo\nthree</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>one_two_three</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>5</td>\n\t\t\t<td>\n\t\t\t<pre><code>11\n22\n33\n44</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>2211331144</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "*\nРаз\nДва\nТри",
+     "out": "Раз*Два*Три",
+     "shown": true
+    },
+    {
+     "in": "##\nMoney often\ncosts\ntoo much",
+     "out": "Money often##costs##too much",
+     "shown": true
+    },
+    {
+     "in": "python\n1\n2\n3",
+     "out": "1python2python3",
+     "shown": false
+    },
+    {
+     "in": "_\none\ntwo\nthree",
+     "out": "one_two_three",
+     "shown": false
+    },
+    {
+     "in": "11\n22\n33\n44",
+     "out": "2211331144",
+     "shown": false
+    },
+    {
+     "in": ", \nx\ny\nz",
+     "out": "x, y, z",
+     "shown": false
+    },
+    {
+     "in": "-\nа\nб\nв",
+     "out": "а-б-в",
+     "shown": false
+    },
+    {
+     "in": "...\nодин\nдва\nтри",
+     "out": "один...два...три",
+     "shown": false
+    },
+    {
+     "in": "|\naaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\nb\nc",
+     "out": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa|b|c",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "sep = input()\na = input()\nb = input()\nc = input()\nprint(a, b, c, sep=sep)\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/275252/step/14",
+   "id": "t3"
+  },
+  {
+   "type": "html",
+   "title": "Множественное присваивание",
+   "html": "<p>В языке Python за одну инструкцию присваивания можно задавать значения сразу нескольким переменным. Делается это так:</p>\n\n<pre><code>name, surname = 'Timur', 'Guev'\nprint('Имя:', name, 'Фамилия:', surname)</code></pre>\n\n<p>Этот код можно записать и так:</p>\n\n<pre><code>name = 'Timur'\nsurname = 'Guev'\nprint('Имя:', name, 'Фамилия:', surname)</code></pre>\n\n<p>Отличие двух способов состоит в том, что множественное присваивание в первом способе присваивает значения двум переменным одновременно.</p>\n\n<p>Если требуется считать текст с клавиатуры и присвоить его в качестве значения переменным, то можно написать так: </p>\n\n<pre><code>name, surname = input(), input()\nprint('Имя:', name, 'Фамилия:', surname)</code></pre>\n\n<p>Если слева от знака <code>=</code> во множественном присваивании должны стоять через запятую имена переменных, то справа могут стоять произвольные выражения, разделенные запятыми. Главное, чтобы слева и справа от знака присваивания было одинаковое число элементов.</p>\n\n<p>Множественное присваивание удобно использовать, когда нужно обменять значения двух переменных. В Python это делается так:</p>\n\n<pre><code>name1 = 'Timur'\nname2 = 'Gvido'\n\nname1, name2 = name2, name1</code></pre>\n\n<p>Обратите внимание, что для обмена значений переменных следующий вариант не сработает:</p>\n\n<pre><code>name1 = 'Timur'\nname2 = 'Gvido'\n\nname1 = name2\nname2 = name1</code></pre>\n\n<p>Дело в том, что инструкция <code>name1 = name2</code> полностью стирает старое значение переменной <code>name1</code>. Когда мы в инструкции <code>name2 = name1</code> присваиваем для переменной <code>name2</code> значение переменной <code>name1</code>, этим значением уже не является строка <code>'Timur'</code>, этим значением уже является строка <code>'Gvido'</code>.</p>\n\n<h3>Примечания</h3>\n\n<p><strong>Примечание 1.</strong> Названия переменных ничего не говорят интерпретатору о значениях в этих переменных, и даже в очень хорошо названной переменной не появится нужное значение, если мы сами его туда не запишем.</p>\n\n<p><strong>Примечание 2.</strong> Новое значение переменной вытесняет старое. Важно представлять, чему равно значение переменной в каждый момент времени.</p>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>name = 'Timur'\nname = 'Arthur'\nprint(name)\nname = 'Anton'\nprint(name)</code></pre>\n\n<p>выводит:</p>\n\n<pre><code>Arthur\nAnton</code></pre>\n\n<p><strong>Примечание 3.</strong> В качестве названия переменных запрещено использовать ключевые (зарезервированные) слова. К ключевым словам в языке Python относятся:</p>\n\n<ol>\n\t<li>False;</li>\n\t<li>True;</li>\n\t<li>None;</li>\n\t<li>and;</li>\n\t<li>with;</li>\n\t<li>as;</li>\n\t<li>assert;</li>\n\t<li>break;</li>\n\t<li>class;</li>\n\t<li>continue;</li>\n\t<li>def;</li>\n\t<li>del;</li>\n\t<li>elif;</li>\n\t<li>else;</li>\n\t<li>except;</li>\n\t<li>finally;</li>\n\t<li>try;</li>\n\t<li>for;</li>\n\t<li>from;</li>\n\t<li>global;</li>\n\t<li>if;</li>\n\t<li>import;</li>\n\t<li>in;</li>\n\t<li>is;</li>\n\t<li>lambda;</li>\n\t<li>nonlocal;</li>\n\t<li>not;</li>\n\t<li>or;</li>\n\t<li>pass;</li>\n\t<li>raise;</li>\n\t<li>return;</li>\n\t<li>while;</li>\n\t<li>yield.</li>\n</ol>\n\n<h3>❤️ Happy Pythoning! 🐍</h3>",
+   "id": "r2"
+  },
+  {
+   "type": "input",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>language = 'Python'\nlanguage = 'Pascal'\nprint(language)</code></pre>",
+   "answer": "Pascal",
+   "numeric": false,
+   "id": "q11"
+  },
+  {
+   "type": "input",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>s1 = 'C++'\ns2 = 'Python'\ns3 = 'Java'\ns3 = s2\ns1 = s3\n\nprint(s1)</code></pre>",
+   "answer": "Python",
+   "numeric": false,
+   "id": "q12"
+  },
+  {
+   "type": "html",
+   "title": "PEP 8",
+   "html": "<p>При оформлении программ мы будем пользоваться <strong>PEP 8 — Python Enhancement Proposal</strong>. Этот документ предлагает единый и общепринятый стиль написания программ на языке Python. Документ создан по рекомендациям Гвидо Ван Россума, автора Python. Прочесть его на русском языке можно по <a href=\"https://pyplanet.ru/article/pep-0008.html\" target=\"_blank\" rel=\"noopener noreferrer\">ссылке</a>.</p>\n\n<h3>Некоторые рекомендации PEP 8</h3>\n\n<p><strong>Рекомендация 1.</strong> Не используйте пробел перед открывающей скобкой с аргументами команды <code>print()</code>.</p>\n\n<p><strong>Правильно:</strong></p>\n\n<pre><code>print('Follow PEP8!')</code></pre>\n\n<p><strong>Неправильно:</strong></p>\n\n<pre><code>print ('Follow PEP8!')</code></pre>\n\n<p><strong>Рекомендация 2.</strong> Используйте пробел после запятой <code>,</code> при перечислении аргументов в команде <code>print()</code>.</p>\n\n<p><strong>Правильно:</strong></p>\n\n<pre><code>print('PEP8', 'Rocks!')\n</code></pre>\n\n<p><strong>Неправильно:</strong></p>\n\n<pre><code>print('PEP8','Rocks!')</code></pre>\n\n<p><strong>Рекомендация 3.</strong> Не отделяйте пробелами оператор присваивания <code>=</code> при определении параметра по умолчанию.</p>\n\n<p><strong>Правильно:</strong></p>\n\n<pre><code>print('My name', 'is', 'Python', sep='**', end='+')</code></pre>\n\n<p><strong>Неправильно:</strong></p>\n\n<pre><code>print('My name', 'is', 'Python', sep = '**', end = '+')</code></pre>\n\n<p><strong>Рекомендация 4.</strong> Отделяйте пробелами оператор присваивания <code>=</code> при определении переменных.</p>\n\n<p><strong>Правильно:</strong></p>\n\n<pre><code>a = 10\nb = 20</code></pre>\n\n<p><strong>Неправильно:</strong></p>\n\n<pre><code>a=10\nb=20</code></pre>\n\n<h3>PEP 8 в Wing IDE</h3>\n\n<p>Среда Wing IDE имеет встроенную поддержку форматирования кода по стандарту PEP 8. Для включения такой возможности в Wing IDE зайдите в меню <strong>Edit → Preferences</strong>. Перейдите к категории <strong>Editor → PEP 8</strong>.</p>\n\n<p><img src=\"https://ucarecdn.stepik.net/c97e9d85-bfcf-42b3-96c2-90428fd30394/\" alt=\"\" loading=\"lazy\"></p>\n\n<p>После включения форматирования под стандарт PEP 8, среда Wing IDE автоматически будет исправлять код, дополняя его пробелами и т.д.</p>\n\n<h3>Комментарии</h3>\n\n<p>До этого момента всё, что мы набирали в тексте наших программ, представляло собой команды для компьютера. Но в программу имеет смысл включать также примечания, описывающие, что она делает и как работает. Это может помочь вам или кому-то другому понять принцип работы программы спустя некоторое время.</p>\n\n<p>Такие примечания называются <strong>комментариями</strong>.</p>\n\n<h4>Однострочные комментарии</h4>\n\n<p>Любую строку можно превратить в комментарий, поместив перед ней символ #.</p>\n\n<p>Рассмотрим следующий код:</p>\n\n<pre><code># Это комментарий в программе на языке Python.\nprint('Python rocks!')</code></pre>\n\n<p>Если запустить эту программу, то получится:</p>\n\n<pre><code>Python rocks!</code></pre>\n\n<p>Первая строка при запуске игнорируется. Комментарий, начинающийся с символа #, предназначен только для автора программы и для тех, кто будет читать этот код.</p>\n\n<h4>Комментарий в конце строки</h4>\n\n<p>Комментарий можно поместить после строки кода.</p>\n\n<pre><code>print('Python rocks!')  # Это комментарий в программе на языке Python.</code></pre>\n\n<p>Комментарий начинается после символа #. Все, что находится до этого символа, представляет собой обычный код. Если запустить эту программу, получится:</p>\n\n<pre><code>Python rocks!</code></pre>\n\n<h3>Примечания</h3>\n\n<p><strong>Примечание 1.</strong> Согласно стандарту PEP 8, комментарии должны отделяться хотя бы двумя пробелами от кода. Они должны начинаться с символа # и одного пробела.</p>\n\n<p><strong>Правильно:</strong></p>\n\n<pre><code># Далее будет напечатан текст\nprint('Comments in Python')  # Печать текста с помощью команды print.</code></pre>\n\n<p><strong>Неправильно:</strong></p>\n\n<pre><code>#Далее будет напечатан текст\nprint('Comments in Python')#Печать текста с помощью команды print.</code></pre>\n\n<p><strong>Примечание 2.</strong> При вводе комментариев в среде Wing IDE вы обнаружите, что они выделяются цветом. Это сделано, чтобы облегчить чтение кода.</p>\n\n<ol>\n</ol>\n\n<h3>❤️ Happy Pythoning! 🐍</h3>",
+   "id": "r3"
+  },
+  {
+   "type": "choice",
+   "title": "Выберите строки кода, соответствующие стандарту PEP 8",
+   "html": "<p>Выберите строки кода, соответствующие стандарту PEP 8.</p>\n\n<p><strong>Примечание 1.</strong> Правильных ответов может быть несколько.</p>\n\n<p><strong>Примечание 2</strong>. Будьте внимательны с пробелами!</p>",
+   "link": "https://stepik.org/lesson/275252/step/19",
+   "options": [
+    "<code>print('Follow PEP8!')</code>",
+    "<code>print ('Follow PEP8!')</code>",
+    "<code>print('Follow', 'PEP8!')</code>",
+    "<code>print('Follow','PEP8!')</code>",
+    "<code>print('Follow','PEP8', sep = '**')</code>",
+    "<code>print('Follow', 'PEP8', sep='**')</code>",
+    "<code>name = input()</code>",
+    "<code>name=input()</code>"
+   ],
+   "right": [
+    0,
+    2,
+    5,
+    6
+   ],
+   "multiple": true,
+   "id": "q13"
+  },
+  {
+   "type": "input",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code># print('Java')\n# print('Ruby')\n# print('Scala')\nprint('Python', end='+')  # print('C++')\n# print('GO')\nprint('C#', end='=')  # print('C')\nprint('awesome')\n# finish</code></pre>",
+   "answer": "Python+C#=awesome",
+   "numeric": false,
+   "id": "q14"
+  },
+  {
+   "type": "html",
+   "title": "Глоссарий",
+   "html": "<p><strong>✅ Необязательные параметры команды <code>print()</code>:</strong></p>\n\n<ul>\n\t<li><code>sep</code> (separator – разделитель) позволяет установить строку, с помощью которой будут разделены аргументы (если их несколько) при печати</li>\n\t<li><code>end</code> определяет строку, которая будет добавлена после вывода всех аргументов</li>\n</ul>\n\n<p><strong>✅ </strong>Параметры <code>sep</code> и <code>end</code> можно устанавливать <strong>одновременно</strong>.</p>\n\n<p><strong>✅ </strong>Последовательность символов <code>\\n</code> называется <strong>управляющей последовательностью</strong> и задаёт перевод строки.</p>\n\n<p><strong>✅ Множественное присваивание</strong> — одновременное присваивание значений нескольким переменным. Слева от знака <code>=</code> указываются имена переменных через запятую, а справа — значения, тоже через запятую. Главное, чтобы слева и справа от знака присваивания было одинаковое число элементов.</p>\n\n<p><strong>✅ </strong>В качестве названия переменных <strong>запрещено</strong> использовать ключевые (зарезервированные) слова.</p>\n\n<details><summary><strong>Ключевые слова в языке Python</strong></summary>\n\n<ol>\n\t<li>False;</li>\n\t<li>True;</li>\n\t<li>None;</li>\n\t<li>and;</li>\n\t<li>with;</li>\n\t<li>as;</li>\n\t<li>assert;</li>\n\t<li>break;</li>\n\t<li>class;</li>\n\t<li>continue;</li>\n\t<li>def;</li>\n\t<li>del;</li>\n\t<li>elif;</li>\n\t<li>else;</li>\n\t<li>except;</li>\n\t<li>finally;</li>\n\t<li>try;</li>\n\t<li>for;</li>\n\t<li>from;</li>\n\t<li>global;</li>\n\t<li>if;</li>\n\t<li>import;</li>\n\t<li>in;</li>\n\t<li>is;</li>\n\t<li>lambda;</li>\n\t<li>nonlocal;</li>\n\t<li>not;</li>\n\t<li>or;</li>\n\t<li>pass;</li>\n\t<li>raise;</li>\n\t<li>return;</li>\n\t<li>while;</li>\n\t<li>yield.</li>\n</ol>\n</details>\n\n<p><strong>✅ PEP 8 </strong>— документ с рекомендациями по оформлению кода на языке Python. Он задаёт единый и общепринятый стиль написания программ.</p>\n\n<p><strong>✅ Комментарии</strong> — примечания в программе, описывающие что она делает и как работает. Комментарий начинается с символа #:</p>\n\n<pre><code># Далее будет напечатан текст\nprint('Comments in Python')  # Печать текста с помощью команды print.</code></pre>\n\n<h3>❤️ Happy Pythoning! 🐍</h3>",
+   "id": "r4"
+  }
+ ]
+}

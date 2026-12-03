@@ -1,0 +1,330 @@
+{
+ "id": "9-6",
+ "num": "9.6",
+ "title": "Форматирование строк",
+ "section": "Строковый тип данных",
+ "goal": "Урок 9.6 курса «Поколение Python». Задачи проверяются прямо здесь: эталоны и тесты написаны для этого сайта.",
+ "source": "https://stepik.org/lesson/1209103/step/1",
+ "steps": [
+  {
+   "type": "html",
+   "title": "Тема урока: форматирование строк",
+   "html": "<ol>\n\t<li>Строковый метод <code>format()</code></li>\n\t<li>f-строки</li>\n</ol>\n\n<p><strong>Аннотация.</strong> Строковый тип данных, основные методы форматирования строк.</p>\n\n<h3>Метод format()</h3>\n\n<p>Хранить строки в переменных удобно, но часто бывает необходимо собирать строки из других объектов (строк, чисел и т.д.) и выполнять с ними нужные манипуляции. Для этой цели можно воспользоваться механизмом <strong>форматирования строк</strong>.</p>\n\n<p>Рассмотрим следующий код:</p>\n\n<pre><code>birth_year = 1992\ntext = 'My name is Timur, I was born in ' + birth_year\n\nprint(text)</code></pre>\n\n<p>Такой код приводит к ошибке во время выполнения программы, поскольку мы пытаемся сложить число и строку:</p>\n\n<pre><code>TypeError: can only concatenate str (not \"int\") to str</code></pre>\n\n<p>Для решения такой проблемы мы можем использовать функцию <code>str()</code>, которая преобразует числовое значение в строку.</p>\n\n<p>Приведенный ниже код:</p>\n\n<pre><code>birth_year = 1992\ntext = 'My name is Timur, I was born in ' + str(birth_year)\n\nprint(text)\n</code></pre>\n\n<p>выводит:</p>\n\n<pre><code>My name is Timur, I was born in 1992</code></pre>\n\n<p>Такой код работает, но каждый раз преобразовывать число в строку не очень удобно. Для более наглядного форматирования мы можем использовать строковый метод <code>format()</code>.</p>\n\n<p>Предыдущий код можно переписать в виде:</p>\n\n<pre><code>birth_year = 1992\ntext = 'My name is Timur, I was born in {}'.format(birth_year)\n\nprint(text)\n</code></pre>\n\n<p>Мы передаем необходимые параметры методу <code>format()</code>, а Python ставит их вместо фигурных скобок <code>{}</code> – <strong>заполнителей</strong>. Мы можем создавать сколько угодно заполнителей.</p>\n\n<p>Приведенный ниже код:</p>\n\n<pre><code>birth_year = 1992\nname = 'Timur'\nprofession = 'math teacher'\ntext = 'My name is {}, I was born in {}, I work as a {}.'.format(name, birth_year, profession)\n\nprint(text)\n</code></pre>\n\n<p>выводит:</p>\n\n<pre><code>My name is Timur, I was born in 1992, I work as a math teacher.</code></pre>\n\n<p>Для наглядности и гибкости форматирования мы можем использовать порядковый номер в заполнителе: <code>{0}</code>, <code>{1}</code>, <code>{2}</code> и т.д. Такой номер определяет позицию параметра, переданного методу <code>format()</code> (нумерация начинается с нуля):</p>\n\n<pre><code>birth_year = 1992\nname = 'Timur'\nprofession = 'math teacher'\ntext = 'My name is {0}, I was born in {1}, I work as a {2}.'.format(name, birth_year, profession)\n\nprint(text)\n</code></pre>\n\n<p>Параметр <code>name</code> встает в заполнителе <code>{0}</code>, параметр <code>birth_year</code> – в заполнителе <code>{1}</code> и т.д. Мы можем использовать одно и то же число в нескольких заполнителях или не использовать совсем, а также мы можем использовать числа в разном порядке.</p>\n\n<p>Приведенный ниже код:</p>\n\n<pre><code>name = 'Timur'\ncity = 'Moscow'\ntext1 = 'My name is {0}-{0}-{0}!'.format(name, city)\ntext2 = '{1} is my city and {0} is my name!'.format(name, city)\n\nprint(text1)\nprint(text2)\n</code></pre>\n\n<p>выводит:</p>\n\n<pre><code>My name is Timur-Timur-Timur!\nMoscow is my city and Timur is my name!</code></pre>\n\n<h3>f-строки</h3>\n\n<p>Метод <code>format()</code> хорошо справляется с задачей форматирования строк, однако если параметров много, то код может показаться немного избыточным.</p>\n\n<p>Приведенный ниже код:</p>\n\n<pre><code>first_name = 'Taylor'\nsecond_name = 'Swift'\ncountry = 'USA'\nbirth_date = '1989/12/13'\nbirth_place = 'West Reading, Pennsylvania'\ntext = '{0} {1} is a very famous singer from the {2}. She was born on {3} in {4}.'.format(first_name, second_name, country, birth_date, birth_place)\n\nprint(text)\n</code></pre>\n\n<p>выводит:</p>\n\n<pre><code>Taylor Swift is a very famous singer from the USA. She was born on 1989/12/13 in West Reading, Pennsylvania.</code></pre>\n\n<p>В Python 3.6 появилась новая разновидность строк — f-строки. Если поставить перед строкой префикс <code>f</code>, в заполнители можно будет включить код, например, имя переменной или любые другие выражения. f-строки обеспечивают чистый и интуитивно понятный способ форматирования строк.</p>\n\n<p>Предыдущий код можно записать в виде:</p>\n\n<pre><code>first_name = 'Taylor'\nlast_name = 'Swift'\ncountry = 'USA'\nbirth_date = '1989/12/13'\nbirth_place = 'West Reading, Pennsylvania'\ntext = f'{first_name} {last_name} is a very famous singer from the {country}. She was born on {birth_date} in {birth_place}.'\n\nprint(text)\n</code></pre>\n\n<p>На место заполнителя <code>{first_name}</code> встает значение переменной <code>first_name</code>, на место заполнителя <code>{last_name}</code> встает значение переменной <code>last_name</code> и т.д.</p>\n\n<p>Как уже говорилось, помимо переменных в заполнителях f-строк мы можем использовать выражения.</p>\n\n<p>Приведенный ниже код:</p>\n\n<pre><code>print(f'5 + 2 = {5 + 2}')\nprint(f'5 - 2 = {5 - 2}')\nprint(f'5 * 2 = {5 * 2}')\nprint(f'5 / 2 = {5 / 2}')</code></pre>\n\n<p>выводит:</p>\n\n<pre><code>5 + 2 = 7\n5 - 2 = 3\n5 * 2 = 10\n5 / 2 = 2.5</code></pre>\n\n<h3>Примечания</h3>\n\n<p><strong>Примечание 1.</strong> Почитать подробнее про форматирование строк можно в официальной документации по <a href=\"https://docs.python.org/3/library/string.html#formatstrings\" target=\"_blank\" rel=\"noopener noreferrer\">ссылке</a>. Отдельно можно почитать на английском языке про метод <code>format()</code> и f-строки по <a href=\"https://docs.python.org/3/library/stdtypes.html#str.format\" target=\"_blank\" rel=\"noopener noreferrer\">ссылке</a> и по <a href=\"https://docs.python.org/3/reference/lexical_analysis.html#f-strings\" target=\"_blank\" rel=\"noopener noreferrer\">ссылке</a>.</p>\n\n<p><strong>Примечание 2.</strong> На русском языке можно почитать про форматирование строк по <a href=\"https://docs-python.ru/tutorial/operatsii-tekstovymi-strokami-str-python/metod-str-format/\" target=\"_blank\" rel=\"noopener noreferrer\">ссылке</a> и по <a href=\"https://docs-python.ru/tutorial/operatsii-tekstovymi-strokami-str-python/stroki-formatirovannye-stroki/\" target=\"_blank\" rel=\"noopener noreferrer\">ссылке</a>.</p>\n\n<p><strong>Примечание 3.</strong> Про эволюцию форматирования в Python вы можете почитать в нашем официальном блоге на Хабре по <a href=\"https://habr.com/ru/articles/828396/\" target=\"_blank\" rel=\"noopener noreferrer\">ссылке</a>.</p>\n\n<p><strong>Примечание 4. </strong>До версии Python 3.12 повторное использование тех же кавычек, что и окружающие f-строку, вызывает ошибку синтаксиса.</p>\n\n<p>Приведенный ниже код:</p>\n\n<pre><code>text = f'{'London'} is the capital of {'England'} and the {'United Kingdom'}'</code></pre>\n\n<p>приводит к возникновению ошибки:</p>\n\n<pre><code>SyntaxError: f-string: expecting '}'</code></pre>\n\n<p>В версии Python 3.12 это ограничение сняли.</p>\n\n<h3>❤️ Happy Pythoning! 🐍</h3>",
+   "id": "r1"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>planet = 'Arrakis'\nbad_guys = 'Harkonnens'\ntext = 'The desert planet {}, rich in valuable spice, is exploited by cruel {}.'.format(planet, bad_guys)\n\nprint(text)\n</code></pre>",
+   "link": "https://stepik.org/lesson/1209103/step/2",
+   "options": [
+    "<code>The desert planet {}, rich in valuable spice, is exploited by cruel {}.</code>",
+    "<code>The desert planet Harkonnens, rich in valuable spice, is exploited by cruel Arrakis.</code>",
+    "<code>The desert planet Arrakis, rich in valuable spice, is exploited by cruel Harkonnens.</code>",
+    "<code>The desert planet , rich in valuable spice, is exploited by cruel .</code>",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    2
+   ],
+   "multiple": false,
+   "id": "q1"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>name = 'Leto Atreides'\nplanet = 'Caladan'\ntext = 'Duke {1} is the ruler of the planet {0}.'.format(planet, name)\n\nprint(text)\n</code></pre>",
+   "link": "https://stepik.org/lesson/1209103/step/3",
+   "options": [
+    "<code>Duke {1} is the ruler of the planet {0}.</code>",
+    "<code>Duke 1 is the ruler of the planet 0.</code>",
+    "<code>Duke Leto Atreides is the ruler of the planet Caladan.</code>",
+    "<code>Duke Caladan is the ruler of the planet Leto Atreides.</code>",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    2
+   ],
+   "multiple": false,
+   "id": "q2"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>name = 'Dune'\ntext = f'The novel \"{name}\" was published in 1965 by Frank Herbert.'\n\nprint(text)\n</code></pre>",
+   "link": "https://stepik.org/lesson/1209103/step/4",
+   "options": [
+    "<code>The novel Dune was published in 1965 by Frank Herbert.</code>",
+    "<code>The novel \"{name}\" was published in 1965 by Frank Herbert.</code>",
+    "<code>The novel \"Dune\" was published in 1965 by Frank Herbert.</code>",
+    "<code>The novel name was published in 1965 by Frank Herbert.</code>",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    2
+   ],
+   "multiple": false,
+   "id": "q3"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>name = 'Imperium'\ntext = 'For the {name} spice is used by the navigators to find safe paths between the stars.'\n\nprint(text)</code></pre>",
+   "link": "https://stepik.org/lesson/1209103/step/5",
+   "options": [
+    "<code>For the {name} spice is used by the navigators to find safe paths between the stars.</code>",
+    "<code>For the Imperium spice is used by the navigators to find safe paths between the stars.</code>",
+    "<code>For the name spice is used by the navigators to find safe paths between the stars.</code>",
+    "<code>For the 'Imperium' spice is used by the navigators to find safe paths between the stars.</code>",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    0
+   ],
+   "multiple": false,
+   "id": "q4"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код (в версиях Python до 3.12)?",
+   "html": "<p>Что покажет приведённый ниже код (в версиях Python <strong>до</strong> 3.12)?</p>\n\n<pre><code>text = f'By Imperial decree, Leto Atreides is now the fief of the planet {'Arrakis'}.'\nprint(text)\n</code></pre>",
+   "link": "https://stepik.org/lesson/1209103/step/6",
+   "options": [
+    "<code>By Imperial decree, Leto Atreides is now the fief of the planet Arrakis.</code>",
+    "<code>By Imperial decree, Leto Atreides is now the fief of the planet {'Arrakis'}.</code>",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    2
+   ],
+   "multiple": false,
+   "id": "q5"
+  },
+  {
+   "type": "task",
+   "title": "Задача 1",
+   "html": "<p>Используя метод <code>format()</code>, дополните приведённый ниже код так, чтобы он вывел текст:</p>\n\n<pre><code>In 2010, someone paid 10k Bitcoin for two pizzas.</code></pre>",
+   "tests": [
+    {
+     "in": "",
+     "out": "In 2010, someone paid 10k Bitcoin for two pizzas.",
+     "shown": true
+    }
+   ],
+   "num": false,
+   "starter": "s = 'In {0}, someone paid {1} {2} for two pizzas.'\n\nprint()",
+   "solution": "s = 'In {0}, someone paid {1} {2} for two pizzas.'\n\nprint(s.format(2010, '10k', 'Bitcoin'))\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/1209103/step/7",
+   "id": "t1"
+  },
+  {
+   "type": "task",
+   "title": "Задача 2",
+   "html": "<p>Используя f-строку, дополните приведённый ниже код так, чтобы он вывел текст:</p>\n\n<pre><code>In 2010, someone paid 10K Bitcoin for two pizzas.</code></pre>",
+   "tests": [
+    {
+     "in": "",
+     "out": "In 2010, someone paid 10K Bitcoin for two pizzas.",
+     "shown": true
+    }
+   ],
+   "num": false,
+   "starter": "s = 'In {}, someone paid {} {} for two pizzas.'\n\nprint()",
+   "solution": "s = 'In {}, someone paid {} {} for two pizzas.'\n\nyear = 2010\namount = '10K'\ncoin = 'Bitcoin'\nprint(f'In {year}, someone paid {amount} {coin} for two pizzas.')\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/1209103/step/8",
+   "id": "t2"
+  },
+  {
+   "type": "task",
+   "title": "Курсы валют 💹",
+   "html": "<h3>Курсы валют 💹</h3>\n\n<p>Вследствие кибератаки на банк «Разбогатеем вместе» сломался алгоритм, выводящий курсы валют для определённой даты в мобильном приложении. Технический отдел банка просит вас исправить ситуацию и наладить вывод. На вход программе подаются следующие значения:</p>\n\n<ul>\n\t<li>дата (в формате ДД-ММ-ГГГГ)</li>\n\t<li>курс евро (сколько российских рублей стоит 1 евро)</li>\n\t<li>курс юаня (сколько российских рублей стоит 1 юань)</li>\n</ul>\n\n<p>Напишите программу, которая выводит строку, показывающую, сколько российских рублей стоит 1 евро и 1 юань на указанную дату в формате:</p>\n\n<pre><code>На &lt;дата&gt;: 1€ = &lt;курс евро&gt;₽, 1¥ = &lt;курс юаня&gt;₽</code></pre>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаются три строки (каждая на отдельной строке): дата, курс евро и курс юаня.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести текст в соответствии с условием задачи.</p>\n<details><summary>Тестовые данные 🟢</summary>\n\n    <table>\n        <thead>\n            <tr>\n                <th>Номер теста</th>\n                <th>Входные данные</th>\n                <th>Выходные данные</th>\n            </tr>\n        </thead>\n        <tbody>\t\t<tr>\n            <td>1</td>\n            <td><pre><code>16-03-2024\n99.9718\n12.7328</code></pre></td>\n            <td><pre><code>На 16-03-2024: 1€ = 99.9718₽, 1¥ = 12.7328₽</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>2</td>\n            <td><pre><code>12-05-2016\n75.4505\n10.1721</code></pre></td>\n            <td><pre><code>На 12-05-2016: 1€ = 75.4505₽, 1¥ = 10.1721₽</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>3</td>\n            <td><pre><code>24-12-2013\n45.0863\n5.4268</code></pre></td>\n            <td><pre><code>На 24-12-2013: 1€ = 45.0863₽, 1¥ = 5.4268₽</code></pre></td>\n        </tr>\n\t</tbody>\n    </table>\n    </details>",
+   "tests": [
+    {
+     "in": "16-03-2024\n99.9718\n12.7328",
+     "out": "На 16-03-2024: 1€ = 99.9718₽, 1¥ = 12.7328₽",
+     "shown": true
+    },
+    {
+     "in": "12-05-2016\n75.4505\n10.1721",
+     "out": "На 12-05-2016: 1€ = 75.4505₽, 1¥ = 10.1721₽",
+     "shown": true
+    },
+    {
+     "in": "24-12-2013\n45.0863\n5.4268",
+     "out": "На 24-12-2013: 1€ = 45.0863₽, 1¥ = 5.4268₽",
+     "shown": false
+    },
+    {
+     "in": "01-01-2000\n1\n2",
+     "out": "На 01-01-2000: 1€ = 1₽, 1¥ = 2₽",
+     "shown": false
+    },
+    {
+     "in": "31-12-2025\n100.5\n13.75",
+     "out": "На 31-12-2025: 1€ = 100.5₽, 1¥ = 13.75₽",
+     "shown": false
+    },
+    {
+     "in": "05-06-2007\n35.0001\n4.2",
+     "out": "На 05-06-2007: 1€ = 35.0001₽, 1¥ = 4.2₽",
+     "shown": false
+    },
+    {
+     "in": "29-02-2024\n98.1234\n12.5",
+     "out": "На 29-02-2024: 1€ = 98.1234₽, 1¥ = 12.5₽",
+     "shown": false
+    },
+    {
+     "in": "10-10-2010\n40.0\n4.5678",
+     "out": "На 10-10-2010: 1€ = 40.0₽, 1¥ = 4.5678₽",
+     "shown": false
+    }
+   ],
+   "num": true,
+   "starter": "",
+   "solution": "date = input()\neuro = input()\nyuan = input()\nprint(f'На {date}: 1€ = {euro}₽, 1¥ = {yuan}₽')\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/1209103/step/9",
+   "id": "t3"
+  },
+  {
+   "type": "task",
+   "title": "Сумма кубов 🆚 Куб суммы",
+   "html": "<h3>Сумма кубов 🆚 Куб суммы</h3>\n\n<p>Очень часто студенты \"Поколения Python\" путают понятия «сумма кубов» и «куб суммы». Для того чтобы внести ясность в этот извечный математический вопрос, предлагаем вам решить следующую задачу.</p>\n\n<p>На вход программе подаются два целых числа a и b. Ваша программа должна посчитать для этих чисел сумму их кубов и куб их суммы и вывести результат вычислений в следующем формате:</p>\n\n<pre><code>Для чисел &lt;число a&gt; и &lt;число b&gt;:\n  Сумма кубов: &lt;число a&gt;**3 + &lt;число b&gt;**3 = &lt;сумма кубов a и b&gt;\n  Куб суммы: (&lt;число a&gt; + &lt;число b&gt;)**3 = &lt;куб суммы a и b&gt;</code></pre>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаются два целых числа a и b, каждое на отдельной строке.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести текст в соответствии с условием задачи.</p>\n\n<p><strong>Примечание.</strong> Не перепутайте сумму кубов и куб суммы. 😉</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre><code>1\n2</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>Для чисел 1 и 2:\n  Сумма кубов: 1**3 + 2**3 = 9\n  Куб суммы: (1 + 2)**3 = 27</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre><code>-2\n0</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>Для чисел -2 и 0:\n  Сумма кубов: -2**3 + 0**3 = -8\n  Куб суммы: (-2 + 0)**3 = -8</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre><code>5\n-4</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>Для чисел 5 и -4:\n  Сумма кубов: 5**3 + -4**3 = 61\n  Куб суммы: (5 + -4)**3 = 1</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre><code>5\n8</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>Для чисел 5 и 8:\n  Сумма кубов: 5**3 + 8**3 = 637\n  Куб суммы: (5 + 8)**3 = 2197</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>5</td>\n\t\t\t<td>\n\t\t\t<pre><code>-36\n-44</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>Для чисел -36 и -44:\n  Сумма кубов: -36**3 + -44**3 = -131840\n  Куб суммы: (-36 + -44)**3 = -512000</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>6</td>\n\t\t\t<td>\n\t\t\t<pre><code>46\n76</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>Для чисел 46 и 76:\n  Сумма кубов: 46**3 + 76**3 = 536312\n  Куб суммы: (46 + 76)**3 = 1815848</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "1\n2",
+     "out": "Для чисел 1 и 2:\n  Сумма кубов: 1**3 + 2**3 = 9\n  Куб суммы: (1 + 2)**3 = 27",
+     "shown": true
+    },
+    {
+     "in": "-2\n0",
+     "out": "Для чисел -2 и 0:\n  Сумма кубов: -2**3 + 0**3 = -8\n  Куб суммы: (-2 + 0)**3 = -8",
+     "shown": true
+    },
+    {
+     "in": "5\n-4",
+     "out": "Для чисел 5 и -4:\n  Сумма кубов: 5**3 + -4**3 = 61\n  Куб суммы: (5 + -4)**3 = 1",
+     "shown": false
+    },
+    {
+     "in": "5\n8",
+     "out": "Для чисел 5 и 8:\n  Сумма кубов: 5**3 + 8**3 = 637\n  Куб суммы: (5 + 8)**3 = 2197",
+     "shown": false
+    },
+    {
+     "in": "-36\n-44",
+     "out": "Для чисел -36 и -44:\n  Сумма кубов: -36**3 + -44**3 = -131840\n  Куб суммы: (-36 + -44)**3 = -512000",
+     "shown": false
+    },
+    {
+     "in": "46\n76",
+     "out": "Для чисел 46 и 76:\n  Сумма кубов: 46**3 + 76**3 = 536312\n  Куб суммы: (46 + 76)**3 = 1815848",
+     "shown": false
+    },
+    {
+     "in": "0\n0",
+     "out": "Для чисел 0 и 0:\n  Сумма кубов: 0**3 + 0**3 = 0\n  Куб суммы: (0 + 0)**3 = 0",
+     "shown": false
+    },
+    {
+     "in": "-1\n1",
+     "out": "Для чисел -1 и 1:\n  Сумма кубов: -1**3 + 1**3 = 0\n  Куб суммы: (-1 + 1)**3 = 0",
+     "shown": false
+    },
+    {
+     "in": "1000\n-999",
+     "out": "Для чисел 1000 и -999:\n  Сумма кубов: 1000**3 + -999**3 = 2997001\n  Куб суммы: (1000 + -999)**3 = 1",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "a = int(input())\nb = int(input())\nprint(f'Для чисел {a} и {b}:')\nprint(f'  Сумма кубов: {a}**3 + {b}**3 = {a ** 3 + b ** 3}')\nprint(f'  Куб суммы: ({a} + {b})**3 = {(a + b) ** 3}')\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/1209103/step/10",
+   "id": "t4"
+  },
+  {
+   "type": "task",
+   "title": "(Не) Активное похудение 🏃",
+   "html": "<h3>(Не) Активное похудение 🏃</h3>\n\n<p>Гвидо, засевший за компьютером и не ведущий активный образ жизни, «немного» поднабрал в весе. Осталось всего 60 дней до лета, а хочется быть в форме. Вот Гвидо и решился на похудение. Все дни до лета он пронумеровал от 1 до 60 (включительно). Перед началом похудения у Гвидо был вес 100 кг, а своей целью он поставил достичь веса 88 кг (или меньше). Он решил худеть на одну и ту же массу ежедневно.</p>\n\n<p>Напишите программу, которая принимает на вход текущий день и текущий вес Гвидо. Программа должна вывести фразу:</p>\n\n<ul>\n\t<li>«Все идет по плану» (без кавычек), если Гвидо удаётся держать планку в похудении и его вес ниже либо равен тому, который он запланировал на текущий день</li>\n\t<li>«Что-то пошло не так» (без кавычек), если Гвидо не очень старается и его вес выше того, который он запланировал на текущий день</li>\n</ul>\n\n<p>Также программа должна вывести информацию о номере дня похудения, текущем весе Гвидо и цели по весу на текущий день в формате:</p>\n\n<pre><code>#&lt;номер дня&gt; ДЕНЬ: ТЕКУЩИЙ ВЕС = &lt;текущий вес Гвидо&gt; кг, ЦЕЛЬ по ВЕСУ = &lt;цель по весу на текущий день&gt; кг</code></pre>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаются два числа (каждое на отдельной строке): номер дня похудения (целое число) и текущий вес Гвидо (действительное число).</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести текст в соответствии с условием задачи.</p>\n\n<p><strong>Примечание.</strong> В 1-й день похудения Гвидо уже должен похудеть (см. 1 тест).</p>\n\n<details><summary>Подсказка</summary>\n\n<p>Для равномерного похудения Гвидо каждый день должен терять один и тот же вес. Несложно догадаться, что этот вес похудения для каждого дня можно найти, поделив весь вес для похудения (\\(100 - 88 = 12\\)) на все дни для похудения (60): \\(\\dfrac {12}{60} = 0.2\\) (кг). То есть каждый день Гвидо должен худеть на 0.2 кг, чтобы выполнить свой план по похудению.</p>\n</details>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>1\n99.9</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>Что-то пошло не так\n#1 ДЕНЬ: ТЕКУЩИЙ ВЕС = 99.9 кг, ЦЕЛЬ по ВЕСУ = 99.8 кг</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>1\n99.16</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>Все идет по плану\n#1 ДЕНЬ: ТЕКУЩИЙ ВЕС = 99.16 кг, ЦЕЛЬ по ВЕСУ = 99.8 кг</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>34\n93.1</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>Все идет по плану\n#34 ДЕНЬ: ТЕКУЩИЙ ВЕС = 93.1 кг, ЦЕЛЬ по ВЕСУ = 93.2 кг</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>35\n93.1</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>Что-то пошло не так\n#35 ДЕНЬ: ТЕКУЩИЙ ВЕС = 93.1 кг, ЦЕЛЬ по ВЕСУ = 93.0 кг</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>5</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>60\n87</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>Все идет по плану\n#60 ДЕНЬ: ТЕКУЩИЙ ВЕС = 87.0 кг, ЦЕЛЬ по ВЕСУ = 88.0 кг</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>6</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>53\n89</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>Все идет по плану\n#53 ДЕНЬ: ТЕКУЩИЙ ВЕС = 89.0 кг, ЦЕЛЬ по ВЕСУ = 89.4 кг</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>7</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>10\n99.15</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>Что-то пошло не так\n#10 ДЕНЬ: ТЕКУЩИЙ ВЕС = 99.15 кг, ЦЕЛЬ по ВЕСУ = 98.0 кг</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>8</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>16\n96.779</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>Все идет по плану\n#16 ДЕНЬ: ТЕКУЩИЙ ВЕС = 96.779 кг, ЦЕЛЬ по ВЕСУ = 96.8 кг</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>9</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>16\n96.8000</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>Все идет по плану\n#16 ДЕНЬ: ТЕКУЩИЙ ВЕС = 96.8 кг, ЦЕЛЬ по ВЕСУ = 96.8 кг</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "1\n99.9",
+     "out": "Что-то пошло не так\n#1 ДЕНЬ: ТЕКУЩИЙ ВЕС = 99.9 кг, ЦЕЛЬ по ВЕСУ = 99.8 кг",
+     "shown": true
+    },
+    {
+     "in": "1\n99.16",
+     "out": "Все идет по плану\n#1 ДЕНЬ: ТЕКУЩИЙ ВЕС = 99.16 кг, ЦЕЛЬ по ВЕСУ = 99.8 кг",
+     "shown": true
+    },
+    {
+     "in": "34\n93.1",
+     "out": "Все идет по плану\n#34 ДЕНЬ: ТЕКУЩИЙ ВЕС = 93.1 кг, ЦЕЛЬ по ВЕСУ = 93.2 кг",
+     "shown": false
+    },
+    {
+     "in": "35\n93.1",
+     "out": "Что-то пошло не так\n#35 ДЕНЬ: ТЕКУЩИЙ ВЕС = 93.1 кг, ЦЕЛЬ по ВЕСУ = 93.0 кг",
+     "shown": false
+    },
+    {
+     "in": "60\n87",
+     "out": "Все идет по плану\n#60 ДЕНЬ: ТЕКУЩИЙ ВЕС = 87.0 кг, ЦЕЛЬ по ВЕСУ = 88.0 кг",
+     "shown": false
+    },
+    {
+     "in": "53\n89",
+     "out": "Все идет по плану\n#53 ДЕНЬ: ТЕКУЩИЙ ВЕС = 89.0 кг, ЦЕЛЬ по ВЕСУ = 89.4 кг",
+     "shown": false
+    },
+    {
+     "in": "10\n99.15",
+     "out": "Что-то пошло не так\n#10 ДЕНЬ: ТЕКУЩИЙ ВЕС = 99.15 кг, ЦЕЛЬ по ВЕСУ = 98.0 кг",
+     "shown": false
+    },
+    {
+     "in": "16\n96.779",
+     "out": "Все идет по плану\n#16 ДЕНЬ: ТЕКУЩИЙ ВЕС = 96.779 кг, ЦЕЛЬ по ВЕСУ = 96.8 кг",
+     "shown": false
+    },
+    {
+     "in": "16\n96.8000",
+     "out": "Все идет по плану\n#16 ДЕНЬ: ТЕКУЩИЙ ВЕС = 96.8 кг, ЦЕЛЬ по ВЕСУ = 96.8 кг",
+     "shown": false
+    },
+    {
+     "in": "30\n94",
+     "out": "Все идет по плану\n#30 ДЕНЬ: ТЕКУЩИЙ ВЕС = 94.0 кг, ЦЕЛЬ по ВЕСУ = 94.0 кг",
+     "shown": false
+    },
+    {
+     "in": "30\n94.01",
+     "out": "Что-то пошло не так\n#30 ДЕНЬ: ТЕКУЩИЙ ВЕС = 94.01 кг, ЦЕЛЬ по ВЕСУ = 94.0 кг",
+     "shown": false
+    },
+    {
+     "in": "60\n88",
+     "out": "Все идет по плану\n#60 ДЕНЬ: ТЕКУЩИЙ ВЕС = 88.0 кг, ЦЕЛЬ по ВЕСУ = 88.0 кг",
+     "shown": false
+    }
+   ],
+   "num": true,
+   "starter": "",
+   "solution": "day = int(input())\nweight = float(input())\ngoal = round(100 - day * 0.2, 1)\nif weight <= goal:\n    print('Все идет по плану')\nelse:\n    print('Что-то пошло не так')\nprint(f'#{day} ДЕНЬ: ТЕКУЩИЙ ВЕС = {weight} кг, ЦЕЛЬ по ВЕСУ = {goal} кг')\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/1209103/step/11",
+   "id": "t5"
+  },
+  {
+   "type": "html",
+   "title": "Глоссарий",
+   "html": "<p><strong>✅ Метод <code>format()</code></strong> позволяет вставлять переданные значения на место фигурных скобок <code>{}</code> — <strong>заполнителей</strong>. Можно использовать порядковый номер в заполнителе: <code>{0}</code>, <code>{1}</code>, <code>{2}</code> и т.д. Такой номер определяет позицию параметра, переданного методу <code>format()</code> (нумерация начинается с нуля).</p>\n\n<p><strong>✅ f-строки </strong>— разновидность строк с префиксом <code>f</code>, в которых в заполнители можно включить код, например, имя переменной или любые другие выражения.</p>\n\n<p><strong>✅ До версии Python 3.12</strong> повторное использование тех же кавычек, что и окружающие f-строку, вызывает ошибку синтаксиса.</p>\n\n<h3>❤️ Happy Pythoning! 🐍</h3>",
+   "id": "r2"
+  }
+ ]
+}

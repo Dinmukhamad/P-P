@@ -1,0 +1,619 @@
+{
+ "id": "9-4",
+ "num": "9.4",
+ "title": "Методы строк. Часть 2",
+ "section": "Строковый тип данных",
+ "goal": "Урок 9.4 курса «Поколение Python». Задачи проверяются прямо здесь: эталоны и тесты написаны для этого сайта.",
+ "source": "https://stepik.org/lesson/303083/step/1",
+ "steps": [
+  {
+   "type": "html",
+   "title": "Тема урока: строки",
+   "html": "<ol>\n\t<li>Методы <code>count()</code></li>\n\t<li>Метод <code>startswith()</code></li>\n\t<li>Метод <code>endswith()</code></li>\n\t<li>Метод <code>find()</code></li>\n\t<li>Метод <code>rfind()</code></li>\n\t<li>Метод <code>index()</code></li>\n\t<li>Метод <code>rindex()</code></li>\n\t<li>Метод <code>strip()</code></li>\n\t<li>Метод <code>lstrip()</code></li>\n\t<li>Метод <code>rstrip()</code></li>\n\t<li>Метод <code>replace()</code></li>\n</ol>\n\n<p><strong>Аннотация.</strong> Строковый тип данных, основные методы поиска и замены.</p>\n\n<h3>Поиск и замена</h3>\n\n<p>Методы поиска и замены строк внутри других строк.</p>\n\n<p>Многие методы в этой группе поддерживают необязательные аргументы <code>&lt;start&gt;</code> и <code>&lt;end&gt;</code>. Как и в строковых срезах, действие таких методов ограничено частью исходной строки, начинающейся с позиции символа <code>&lt;start&gt;</code> и продолжающейся вплоть до позиции символа <code>&lt;end&gt;</code>, но не включающей её. Если параметр <code>&lt;start&gt;</code> указан, а параметр <code>&lt;end&gt;</code> нет, то метод применяется к части исходной строки от <code>&lt;start&gt;</code> до конца строки. Если параметры не заданы, то подразумевается, что <code>&lt;start&gt; = 0</code>, <code>&lt;end&gt; = len(s)</code>.</p>\n\n<h4>Метод count()</h4>\n\n<p>Метод <code>count(&lt;sub&gt;, &lt;start&gt;, &lt;end&gt;)</code> считает количество <strong>непересекающихся</strong> вхождений подстроки <code>&lt;sub&gt;</code> в исходную строку <code>s</code>.</p>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>s = 'foo goo moo'\nprint(s.count('oo'))\nprint(s.count('oo', 0, 8))  # подсчет с 0 по 7 символ</code></pre>\n\n<p>выводит:</p>\n\n<pre><code>3\n2</code></pre>\n\n<h4>Метод startswith()</h4>\n\n<p>Метод <code>startswith(&lt;prefix&gt;, &lt;start&gt;, &lt;end&gt;)</code> определяет, <strong>начинается </strong>ли исходная строка <code>s</code> подстрокой <code>&lt;prefix&gt;</code>. Метод возвращает значение <code>True</code>, если исходная строка начинается с подстроки <code>&lt;prefix&gt;</code>, или <code>False</code> в противном случае.</p>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>s = 'foobar'\nprint(s.startswith('foo'))\nprint(s.startswith('baz'))</code></pre>\n\n<p>выводит:</p>\n\n<pre><code>True\nFalse</code></pre>\n\n<h4>Метод endswith()</h4>\n\n<p>Метод <code>endswith(&lt;suffix&gt;, &lt;start&gt;, &lt;end&gt;)</code> определяет, <strong>оканчивается </strong>ли исходная строка <code>s</code> подстрокой <code>&lt;suffix&gt;</code>. Метод возвращает значение <code>True</code>, если исходная строка оканчивается на подстроку <code>&lt;suffix&gt;</code>, или <code>False</code> в противном случае.</p>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>s = 'foobar'\nprint(s.endswith('bar'))\nprint(s.endswith('baz'))</code></pre>\n\n<p>выводит:</p>\n\n<pre><code>True\nFalse</code></pre>\n\n<h4>Методы find(), rfind()</h4>\n\n<p>Метод <code>find(&lt;sub&gt;, &lt;start&gt;, &lt;end&gt;)</code> находит <strong>индекс первого вхождения</strong> подстроки <code>&lt;sub&gt;</code> в исходной строке <code>s</code>. Если строка <code>s</code> не содержит подстроки <code>&lt;sub&gt;</code>, то метод возвращает значение <code>-1</code>. Мы можем использовать данный метод наравне с оператором <code>in</code> для проверки: содержит ли заданная строка некоторую подстроку или нет.</p>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>s = 'foo bar foo baz foo qux'\nprint(s.find('foo'))\nprint(s.find('bar'))\nprint(s.find('qu'))\nprint(s.find('python'))</code></pre>\n\n<p>выводит:</p>\n\n<pre><code>0\n4\n20\n-1</code></pre>\n\n<p>Метод <code>rfind(&lt;sub&gt;, &lt;start&gt;, &lt;end&gt;)</code> идентичен методу <code>find(&lt;sub&gt;, &lt;start&gt;, &lt;end&gt;)</code>, за тем исключением, что он ищет первое вхождение подстроки <code>&lt;sub&gt;</code>, начиная с конца строки <code>s</code>.</p>\n\n<h4>Методы index(), rindex()</h4>\n\n<p>Метод <code>index(&lt;sub&gt;, &lt;start&gt;, &lt;end&gt;)</code> идентичен методу <code>find(&lt;sub&gt;, &lt;start&gt;, &lt;end&gt;)</code>, за тем исключением, что он <strong>вызывает ошибку</strong> <code>ValueError: substring not found</code> во время выполнения программы, если подстрока <code>&lt;sub&gt;</code> не найдена.</p>\n\n<p>Метод <code>rindex(&lt;sub&gt;, &lt;start&gt;, &lt;end&gt;)</code> идентичен методу <code>index(&lt;sub&gt;, &lt;start&gt;, &lt;end&gt;)</code>, за тем исключением, что он ищет первое вхождение подстроки <code>&lt;sub&gt;</code>, начиная с конца строки <code>s</code>.</p>\n\n<p><img src=\"https://ucarecdn.stepik.net/1bbb4056-a365-4ffa-aa21-124c14fe3b5e/\" alt=\"\" loading=\"lazy\">Методы <code>find()</code> и <code>rfind()</code> являются более безопасными, чем <code>index()</code> и <code>rindex()</code>, так как не приводят к возникновению ошибки во время выполнения программы.</p>\n\n<h4>Метод strip()</h4>\n\n<p>Метод <code>strip()</code> возвращает копию строки <code>s</code>, у которой удалены все пробелы, стоящие <strong>в начале и конце</strong> строки.</p>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>s = '     foo bar foo baz foo qux      '\nprint(s.strip())</code></pre>\n\n<p>выводит:</p>\n\n<pre><code>foo bar foo baz foo qux</code></pre>\n\n<h4>Метод lstrip()</h4>\n\n<p>Метод <code>lstrip()</code> возвращает копию строки <code>s</code>, у которой удалены все пробелы, стоящие <strong>в начале</strong> строки.</p>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>s = '     foo bar foo baz foo qux      '\nprint(s.lstrip())</code></pre>\n\n<p>выводит (символом <code>⎵</code> обозначены пробелы):</p>\n\n<pre><code>foo bar foo baz foo qux⎵⎵⎵⎵⎵⎵</code></pre>\n\n<h4>Метод rstrip()</h4>\n\n<p>Метод <code>rstrip()</code> возвращает копию строки <code>s</code>, у которой удалены все пробелы, стоящие <strong>в конце</strong> строки.</p>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>s = '      foo bar foo baz foo qux      '\nprint(s.rstrip())</code></pre>\n\n<p>выводит (символом <code>⎵</code> обозначены пробелы):</p>\n\n<pre><code>⎵⎵⎵⎵⎵⎵foo bar foo baz foo qux</code></pre>\n\n<h4>Метод replace()</h4>\n\n<p>Метод <code>replace(&lt;old&gt;, &lt;new&gt;)</code> возвращает копию <code>s</code> <strong>со всеми</strong> вхождениями подстроки <code>&lt;old&gt;</code>, заменёнными на <code>&lt;new&gt;</code>.</p>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>s = 'foo bar foo baz foo qux'\nprint(s.replace('foo', 'grault'))</code></pre>\n\n<p>выводит:</p>\n\n<pre><code>grault bar grault baz grault qux</code></pre>\n\n<p>Метод <code>replace()</code> может принимать необязательный третий аргумент <code>&lt;count&gt;</code>, который определяет количество замен.</p>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>s = 'foo bar foo baz foo qux'\nprint(s.replace('foo', 'grault', 2))</code></pre>\n\n<p>выводит:</p>\n\n<pre><code>grault bar grault baz foo qux</code></pre>\n\n<h3>Примечания</h3>\n\n<p><strong>Примечание 1.</strong> Методы <code>strip()</code>, <code>lstrip()</code>, <code>rstrip()</code> могут принимать на вход необязательный аргумент <code>&lt;chars&gt;</code>. Необязательный аргумент <code>&lt;chars&gt;</code> – это строка, которая определяет набор символов для удаления.</p>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>s = '-+-+abc+-+-'\n\nprint(s.strip('+-'))\nprint(s.rstrip('+-'))\nprint(s.lstrip('+-'))\n</code></pre>\n\n<p>выводит:</p>\n\n<pre><code>abc    \n-+-+abc\nabc+-+-</code></pre>\n\n<p><strong>Примечание 2.</strong> Обратите внимание: в Python не принято писать <code>== True</code> при сравнении с выражениями, возвращающими булево значение (<code>True</code> или <code>False</code>). Следующие строки кода являются эквивалентными:</p>\n\n<pre><code>s = 'https://pygen.ru'\nprint(s.endswith('.ru') == True)</code></pre>\n\n<pre><code>s = 'https://pygen.ru'\nprint(s.endswith('.ru'))</code></pre>\n\n<p>В первом случае <code>s.endswith('.ru')</code> уже возвращает булево значение (<code>True</code> или <code>False</code>), и мы просто лишний раз сравниваем <code>True</code> или <code>False</code> с <code>True</code>. Во втором случае код короче и читается проще.</p>\n\n<h3>❤️ Happy Pythoning! 🐍</h3>",
+   "id": "r1"
+  },
+  {
+   "type": "input",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>s = 'aabbAAccDDaa'\ns = s.lower()\nprint(s.count('a'))</code></pre>",
+   "answer": "6",
+   "numeric": false,
+   "id": "q1"
+  },
+  {
+   "type": "input",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>s = 'www.stepik.org'\nprint(s.startswith('www'))</code></pre>",
+   "answer": "True",
+   "numeric": false,
+   "id": "q2"
+  },
+  {
+   "type": "input",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>s = 'www.stepik.org'\nprint(s.endswith('.ru'))</code></pre>",
+   "answer": "False",
+   "numeric": false,
+   "id": "q3"
+  },
+  {
+   "type": "input",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>s = 'I learn Python language. Python - awesome!'\nprint(s.find('Python'))</code></pre>",
+   "answer": "8",
+   "numeric": false,
+   "id": "q4"
+  },
+  {
+   "type": "input",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>s = '     I learn Python language               '\nprint(s.strip())</code></pre>",
+   "answer": "I learn Python language",
+   "numeric": false,
+   "id": "q5"
+  },
+  {
+   "type": "input",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>s = 'abcdababa'\nprint(s.replace('ab', '123'))</code></pre>",
+   "answer": "123cd123123a",
+   "numeric": false,
+   "id": "q6"
+  },
+  {
+   "type": "task",
+   "title": "Количество слов",
+   "html": "<h3>Количество слов</h3>\n\n<p>На вход программе подаётся строка текста, состоящая из слов, разделённых ровно одним пробелом. Напишите программу, которая подсчитывает количество слов в ней.</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаётся строка текста.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести количество слов.</p>\n\n<p><strong>Примечание.</strong> Строка текста не содержит пробелов в начале и конце.</p>\n<details><summary>Тестовые данные 🟢</summary>\n\n        <table>\n            <thead>\n                <tr>\n                    <th>Номер теста</th>\n                    <th>Входные данные</th>\n                    <th>Выходные данные</th>\n                </tr>\n            </thead>\n            <tbody>\t\t<tr>\n                <td>1</td>\n                <td><pre><code>Hello world</code></pre></td>\n                <td><pre><code>2</code></pre></td>\n            </tr>\n\t\t<tr>\n                <td>2</td>\n                <td><pre><code>Python</code></pre></td>\n                <td><pre><code>1</code></pre></td>\n            </tr>\n\t\t<tr>\n                <td>3</td>\n                <td><pre><code>In 2010, someone paid 10k Bitcoin for two pizzas.</code></pre></td>\n                <td><pre><code>9</code></pre></td>\n            </tr>\n\t\t<tr>\n                <td>4</td>\n                <td><pre><code>nbsjb ofqsjnfspwb</code></pre></td>\n                <td><pre><code>2</code></pre></td>\n            </tr>\n\t\t<tr>\n                <td>5</td>\n                <td><pre><code>In the hole in the ground there lived a hobbit</code></pre></td>\n                <td><pre><code>10</code></pre></td>\n            </tr>\n\t\t<tr>\n                <td>6</td>\n                <td><pre><code>One two three four five</code></pre></td>\n                <td><pre><code>5</code></pre></td>\n            </tr>\n\t</tbody>\n        </table>\n        </details>",
+   "tests": [
+    {
+     "in": "Hello world",
+     "out": "2",
+     "shown": true
+    },
+    {
+     "in": "Python",
+     "out": "1",
+     "shown": true
+    },
+    {
+     "in": "In 2010, someone paid 10k Bitcoin for two pizzas.",
+     "out": "9",
+     "shown": true
+    },
+    {
+     "in": "nbsjb ofqsjnfspwb",
+     "out": "2",
+     "shown": false
+    },
+    {
+     "in": "In the hole in the ground there lived a hobbit",
+     "out": "10",
+     "shown": false
+    },
+    {
+     "in": "One two three four five",
+     "out": "5",
+     "shown": false
+    },
+    {
+     "in": "word",
+     "out": "1",
+     "shown": false
+    },
+    {
+     "in": "a b",
+     "out": "2",
+     "shown": false
+    },
+    {
+     "in": "Привет мир как дела",
+     "out": "4",
+     "shown": false
+    },
+    {
+     "in": "w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w",
+     "out": "1000",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "s = input()\nprint(s.count(' ') + 1)\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/303083/step/8",
+   "id": "t1"
+  },
+  {
+   "type": "task",
+   "title": "Минутка генетики 🧬",
+   "html": "<h3>Минутка генетики 🧬</h3>\n\n<p>На вход программе подаётся строка генетического кода, состоящая из букв <code>А</code> (аденин), <code>Г</code> (гуанин), <code>Ц</code> (цитозин) и <code>Т</code> (тимин). Напишите программу, которая подсчитывает сколько аденина, гуанина, цитозина и тимина входит в данную строку генетического кода.</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаётся строка генетического кода, состоящая из символов <code>А</code>, <code>Г</code>, <code>Ц</code>, <code>Т</code>, <code>а</code>, <code>г</code>, <code>ц</code>, <code>т</code>.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести, сколько аденина, гуанина, цитозина и тимина входит в данную строку генетического кода.</p>\n\n<p><strong>Примечание.</strong> Строка не содержит других символов, кроме <code>А</code>, <code>Г</code>, <code>Ц</code>, <code>Т</code>, <code>а</code>, <code>г</code>, <code>ц</code>, <code>т</code>.</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>АааГГЦЦцТТттт</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>Аденин: 3\nГуанин: 2\nЦитозин: 3\nТимин: 5</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>ааггццттААГГЦЦТТ</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>Аденин: 4\nГуанин: 4\nЦитозин: 4\nТимин: 4</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>АгцтААгтттЦц</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>Аденин: 3\nГуанин: 2\nЦитозин: 3\nТимин: 4</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>цц</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>Аденин: 0\nГуанин: 0\nЦитозин: 2\nТимин: 0</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>5</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>агтц</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>Аденин: 1\nГуанин: 1\nЦитозин: 1\nТимин: 1</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>6</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>ТТГЦ</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>Аденин: 0\nГуанин: 1\nЦитозин: 1\nТимин: 2</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "АааГГЦЦцТТттт",
+     "out": "Аденин: 3\nГуанин: 2\nЦитозин: 3\nТимин: 5",
+     "shown": true
+    },
+    {
+     "in": "ааггццттААГГЦЦТТ",
+     "out": "Аденин: 4\nГуанин: 4\nЦитозин: 4\nТимин: 4",
+     "shown": true
+    },
+    {
+     "in": "АгцтААгтттЦц",
+     "out": "Аденин: 3\nГуанин: 2\nЦитозин: 3\nТимин: 4",
+     "shown": false
+    },
+    {
+     "in": "цц",
+     "out": "Аденин: 0\nГуанин: 0\nЦитозин: 2\nТимин: 0",
+     "shown": false
+    },
+    {
+     "in": "агтц",
+     "out": "Аденин: 1\nГуанин: 1\nЦитозин: 1\nТимин: 1",
+     "shown": false
+    },
+    {
+     "in": "ТТГЦ",
+     "out": "Аденин: 0\nГуанин: 1\nЦитозин: 1\nТимин: 2",
+     "shown": false
+    },
+    {
+     "in": "а",
+     "out": "Аденин: 1\nГуанин: 0\nЦитозин: 0\nТимин: 0",
+     "shown": false
+    },
+    {
+     "in": "Т",
+     "out": "Аденин: 0\nГуанин: 0\nЦитозин: 0\nТимин: 1",
+     "shown": false
+    },
+    {
+     "in": "гггг",
+     "out": "Аденин: 0\nГуанин: 4\nЦитозин: 0\nТимин: 0",
+     "shown": false
+    },
+    {
+     "in": "АГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТАГЦТ",
+     "out": "Аденин: 500\nГуанин: 500\nЦитозин: 500\nТимин: 500",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "s = input().upper()\nprint('Аденин:', s.count('А'))\nprint('Гуанин:', s.count('Г'))\nprint('Цитозин:', s.count('Ц'))\nprint('Тимин:', s.count('Т'))\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/303083/step/9",
+   "id": "t2"
+  },
+  {
+   "type": "task",
+   "title": "Очень странные дела 📻",
+   "html": "<h3>Очень странные дела 📻</h3>\n\n<p>Джим Хоппер с помощью радиоприёмника пытается получить сообщение Оди. На приёмник ему поступает n различных последовательностей кода Морзе. Декодировав их, он получает последовательности из цифр и букв строчного латинского алфавита. При этом <strong>только в сообщениях Оди</strong> содержится число 11, причём минимум 3 раза. Помогите определить Джиму количество сообщений от Оди.</p>\n\n<p><strong>Формат входных данных</strong><br>\nВ первой строке подаётся число n – количество сообщений, в последующих n строках вводятся сами сообщения.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести количество сообщений от Оди.</p>\n\n<p><strong>Примечание.</strong> Обратите внимание, что в сообщениях Оди вхождения числа 11 должны быть <strong>непересекающимися</strong>. Другими словами, если мы нашли вхождение числа 11, то следующее вхождение должно начинаться строго после окончания предыдущего. Например, в строке <code>'111'</code> содержится одна такая последовательность, в то время как в <code>'1111'</code> их уже две.</p>\n<details><summary>Тестовые данные 🟢</summary>\n\n    <table>\n        <thead>\n            <tr>\n                <th>Номер теста</th>\n                <th>Входные данные</th>\n                <th>Выходные данные</th>\n            </tr>\n        </thead>\n        <tbody>\t\t<tr>\n            <td>1</td>\n            <td><pre><code>3\n11helpme11jim11\navengers141414atta11ck\nk1lg0re11111l</code></pre></td>\n            <td><pre><code>1</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>2</td>\n            <td><pre><code>5\neowi11fjoigei23do11i23gf2983fj19f1120f92f23\ni2oj2fjoerfjpwfmkewfewkekef\nwewewewewew111wweewewweewe11w\n111111\nkrewjrgeoergjogergiurg</code></pre></td>\n            <td><pre><code>2</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>3</td>\n            <td><pre><code>1\n11</code></pre></td>\n            <td><pre><code>0</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>4</td>\n            <td><pre><code>1\nw1ej1o1if4joifoe21000f1joef1</code></pre></td>\n            <td><pre><code>0</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>5</td>\n            <td><pre><code>3\nerforfjerjogrierg\n111111111111111111111111111111111111111111111111111111111111111111\nvk</code></pre></td>\n            <td><pre><code>1</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>6</td>\n            <td><pre><code>9\nhelpmejimhelpmejimhelpmejimhelpmejimhelpmejim\nhelpmejimhelpmejimhelpmejimhelpmejimhelpmejim\nhelpmejimhelpmejimhelpmejimhelpmejimhelpmejim\n111111helpmejimhelpmejimhelpmejimhelpmejimhelpmejim\nhelpmejimhelpmejimhelpmejimhelpmejimhelpmejim\nhelpmejimhelpmejimhelpmejimhelpmejimhelpmejim\nhel11pmejimhelpmejimhelpmejimh11elpmejimhelpmejim11\nhelpmejimhelpmejimhelpmejimhelpmejimhelpmejim\nhelpmejimhelpmejimhelpmejimhelpmejimhelpmejim</code></pre></td>\n            <td><pre><code>2</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>7</td>\n            <td><pre><code>5\n2043198105813098451075310571307951031710925\n910897013849372057101759107573198735\n2935835298108358901359801359805809315\n2309983580158913058319057139057139057\n4342323974298732498734023471420747423911</code></pre></td>\n            <td><pre><code>0</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>8</td>\n            <td><pre><code>2\nalf11dslfgkaksfl11dsflfs\n8dsf6apz'c11cxznmqqwd911vscvsmdfsv11cdasd89</code></pre></td>\n            <td><pre><code>1</code></pre></td>\n        </tr>\n\t</tbody>\n    </table>\n    </details>",
+   "tests": [
+    {
+     "in": "3\n11helpme11jim11\navengers141414atta11ck\nk1lg0re11111l",
+     "out": "1",
+     "shown": true
+    },
+    {
+     "in": "5\neowi11fjoigei23do11i23gf2983fj19f1120f92f23\ni2oj2fjoerfjpwfmkewfewkekef\nwewewewewew111wweewewweewe11w\n111111\nkrewjrgeoergjogergiurg",
+     "out": "2",
+     "shown": true
+    },
+    {
+     "in": "1\n11",
+     "out": "0",
+     "shown": false
+    },
+    {
+     "in": "1\nw1ej1o1if4joifoe21000f1joef1",
+     "out": "0",
+     "shown": false
+    },
+    {
+     "in": "3\nerforfjerjogrierg\n111111111111111111111111111111111111111111111111111111111111111111\nvk",
+     "out": "1",
+     "shown": false
+    },
+    {
+     "in": "9\nhelpmejimhelpmejimhelpmejimhelpmejimhelpmejim\nhelpmejimhelpmejimhelpmejimhelpmejimhelpmejim\nhelpmejimhelpmejimhelpmejimhelpmejimhelpmejim\n111111helpmejimhelpmejimhelpmejimhelpmejimhelpmejim\nhelpmejimhelpmejimhelpmejimhelpmejimhelpmejim\nhelpmejimhelpmejimhelpmejimhelpmejimhelpmejim\nhel11pmejimhelpmejimhelpmejimh11elpmejimhelpmejim11\nhelpmejimhelpmejimhelpmejimhelpmejimhelpmejim\nhelpmejimhelpmejimhelpmejimhelpmejimhelpmejim",
+     "out": "2",
+     "shown": false
+    },
+    {
+     "in": "5\n2043198105813098451075310571307951031710925\n910897013849372057101759107573198735\n2935835298108358901359801359805809315\n2309983580158913058319057139057139057\n4342323974298732498734023471420747423911",
+     "out": "0",
+     "shown": false
+    },
+    {
+     "in": "2\nalf11dslfgkaksfl11dsflfs\n8dsf6apz'c11cxznmqqwd911vscvsmdfsv11cdasd89",
+     "out": "1",
+     "shown": false
+    },
+    {
+     "in": "1\n111111",
+     "out": "1",
+     "shown": false
+    },
+    {
+     "in": "1\n11111",
+     "out": "0",
+     "shown": false
+    },
+    {
+     "in": "3\n11a11b11\n11\n111111111",
+     "out": "2",
+     "shown": false
+    },
+    {
+     "in": "1\n1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+     "out": "1",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "n = int(input())\ncount = 0\nfor i in range(n):\n    s = input()\n    if s.count('11') >= 3:\n        count += 1\nprint(count)\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/303083/step/10",
+   "id": "t3"
+  },
+  {
+   "type": "task",
+   "title": "Количество цифр",
+   "html": "<h3>Количество цифр</h3>\n\n<p>На вход программе подаётся строка текста. Напишите программу, которая подсчитывает количество цифр в данной строке.</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаётся строка текста.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести количество цифр в данной строке.</p>\n<details><summary>Тестовые данные 🟢</summary>\n\n        <table>\n            <thead>\n                <tr>\n                    <th>Номер теста</th>\n                    <th>Входные данные</th>\n                    <th>Выходные данные</th>\n                </tr>\n            </thead>\n            <tbody>\t\t<tr>\n                <td>1</td>\n                <td><pre><code>nezabud dl-6</code></pre></td>\n                <td><pre><code>1</code></pre></td>\n            </tr>\n\t\t<tr>\n                <td>2</td>\n                <td><pre><code>l33t 3301</code></pre></td>\n                <td><pre><code>6</code></pre></td>\n            </tr>\n\t\t<tr>\n                <td>3</td>\n                <td><pre><code>1029384756aaa1234567890</code></pre></td>\n                <td><pre><code>20</code></pre></td>\n            </tr>\n\t\t<tr>\n                <td>4</td>\n                <td><pre><code>jehfkjshfkjsdk90909090</code></pre></td>\n                <td><pre><code>8</code></pre></td>\n            </tr>\n\t</tbody>\n        </table>\n        </details>",
+   "tests": [
+    {
+     "in": "nezabud dl-6",
+     "out": "1",
+     "shown": true
+    },
+    {
+     "in": "l33t 3301",
+     "out": "6",
+     "shown": true
+    },
+    {
+     "in": "1029384756aaa1234567890",
+     "out": "20",
+     "shown": false
+    },
+    {
+     "in": "jehfkjshfkjsdk90909090",
+     "out": "8",
+     "shown": false
+    },
+    {
+     "in": "\n",
+     "out": "0",
+     "shown": false
+    },
+    {
+     "in": "abc",
+     "out": "0",
+     "shown": false
+    },
+    {
+     "in": "0",
+     "out": "1",
+     "shown": false
+    },
+    {
+     "in": "1234567890",
+     "out": "10",
+     "shown": false
+    },
+    {
+     "in": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+     "out": "500",
+     "shown": false
+    },
+    {
+     "in": "Привет 2024 год",
+     "out": "4",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "s = input()\ncount = 0\nfor c in s:\n    if c.isdigit():\n        count += 1\nprint(count)\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/303083/step/11",
+   "id": "t4"
+  },
+  {
+   "type": "task",
+   "title": ".com or .ru&nbsp;🌐",
+   "html": "<h3>.com or .ru 🌐</h3>\n\n<p>На вход программе подаётся строка текста. Напишите программу, которая проверяет, что строка заканчивается подстрокой <code>.com</code> или <code>.ru</code>.</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаётся строка текста.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести «YES» (без кавычек), если введённая строка заканчивается подстрокой <code>.com</code> или <code>.ru</code>, или «NO» (без кавычек) в противном случае.</p>\n<details><summary>Тестовые данные 🟢</summary>\n\n        <table>\n            <thead>\n                <tr>\n                    <th>Номер теста</th>\n                    <th>Входные данные</th>\n                    <th>Выходные данные</th>\n                </tr>\n            </thead>\n            <tbody>\t\t<tr>\n                <td>1</td>\n                <td><pre><code>www.stepik.org</code></pre></td>\n                <td><pre><code>NO</code></pre></td>\n            </tr>\n\t\t<tr>\n                <td>2</td>\n                <td><pre><code>www.google.com</code></pre></td>\n                <td><pre><code>YES</code></pre></td>\n            </tr>\n\t\t<tr>\n                <td>3</td>\n                <td><pre><code>www.yandex.ru</code></pre></td>\n                <td><pre><code>YES</code></pre></td>\n            </tr>\n\t\t<tr>\n                <td>4</td>\n                <td><pre><code>sjkfhsdfhks.comkjdhkks</code></pre></td>\n                <td><pre><code>NO</code></pre></td>\n            </tr>\n\t\t<tr>\n                <td>5</td>\n                <td><pre><code>ajkhdsjfks.ru.rujsdnskj</code></pre></td>\n                <td><pre><code>NO</code></pre></td>\n            </tr>\n\t\t<tr>\n                <td>6</td>\n                <td><pre><code>dsdas.com.ru</code></pre></td>\n                <td><pre><code>YES</code></pre></td>\n            </tr>\n\t\t<tr>\n                <td>7</td>\n                <td><pre><code>wronglinkcom</code></pre></td>\n                <td><pre><code>NO</code></pre></td>\n            </tr>\n\t</tbody>\n        </table>\n        </details>",
+   "tests": [
+    {
+     "in": "www.stepik.org",
+     "out": "NO",
+     "shown": true
+    },
+    {
+     "in": "www.google.com",
+     "out": "YES",
+     "shown": true
+    },
+    {
+     "in": "www.yandex.ru",
+     "out": "YES",
+     "shown": true
+    },
+    {
+     "in": "sjkfhsdfhks.comkjdhkks",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "ajkhdsjfks.ru.rujsdnskj",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "dsdas.com.ru",
+     "out": "YES",
+     "shown": false
+    },
+    {
+     "in": "wronglinkcom",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "\n",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": ".ru",
+     "out": "YES",
+     "shown": false
+    },
+    {
+     "in": "site.COM",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "rucom",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "example.com.ua",
+     "out": "NO",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "s = input()\nif s.endswith('.com') or s.endswith('.ru'):\n    print('YES')\nelse:\n    print('NO')\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/303083/step/12",
+   "id": "t5"
+  },
+  {
+   "type": "task",
+   "title": "Самый частотный символ",
+   "html": "<h3>Самый частотный символ</h3>\n\n<p>На вход программе подаётся строка текста. Напишите программу, которая выводит на экран символ, который появляется наиболее часто.</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаётся строка текста. Текст может содержать строчные и заглавные буквы английского и русского алфавита, а также цифры.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести символ, который появляется наиболее часто.</p>\n\n<p><strong>Примечание 1.</strong> Если таких символов несколько, следует вывести последний по порядку символ.</p>\n\n<p><strong>Примечание 2.</strong> Следует различать заглавные и строчные буквы, а также буквы русского и английского алфавита.</p>\n<details><summary>Тестовые данные 🟢</summary>\n\n        <table>\n            <thead>\n                <tr>\n                    <th>Номер теста</th>\n                    <th>Входные данные</th>\n                    <th>Выходные данные</th>\n                </tr>\n            </thead>\n            <tbody>\t\t<tr>\n                <td>1</td>\n                <td><pre><code>aaaabbc</code></pre></td>\n                <td><pre><code>a</code></pre></td>\n            </tr>\n\t\t<tr>\n                <td>2</td>\n                <td><pre><code>abaabbcccc</code></pre></td>\n                <td><pre><code>c</code></pre></td>\n            </tr>\n\t\t<tr>\n                <td>3</td>\n                <td><pre><code>pppppppppppppppppppppuuuuuuuuuuuuuuuuuuuuuuqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq</code></pre></td>\n                <td><pre><code>q</code></pre></td>\n            </tr>\n\t\t<tr>\n                <td>4</td>\n                <td><pre><code>asasasasasppppppppppppppppppppppppppqw</code></pre></td>\n                <td><pre><code>p</code></pre></td>\n            </tr>\n\t\t<tr>\n                <td>5</td>\n                <td><pre><code>aaaAAAA</code></pre></td>\n                <td><pre><code>A</code></pre></td>\n            </tr>\n\t\t<tr>\n                <td>6</td>\n                <td><pre><code>привет питонннннннннннннннНННН</code></pre></td>\n                <td><pre><code>н</code></pre></td>\n            </tr>\n\t\t<tr>\n                <td>7</td>\n                <td><pre><code>11111111111111111111111111111111111111</code></pre></td>\n                <td><pre><code>1</code></pre></td>\n            </tr>\n\t\t<tr>\n                <td>8</td>\n                <td><pre><code>jfnmdbsdfnsjfqenfdssjdfhsdjlkppppppppppppppppppgggggxxzzzssswwwwwwwwwwwwwwwwwwfgdfxdfg</code></pre></td>\n                <td><pre><code>w</code></pre></td>\n            </tr>\n\t</tbody>\n        </table>\n        </details>",
+   "tests": [
+    {
+     "in": "aaaabbc",
+     "out": "a",
+     "shown": true
+    },
+    {
+     "in": "abaabbcccc",
+     "out": "c",
+     "shown": true
+    },
+    {
+     "in": "pppppppppppppppppppppuuuuuuuuuuuuuuuuuuuuuuqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq",
+     "out": "q",
+     "shown": false
+    },
+    {
+     "in": "asasasasasppppppppppppppppppppppppppqw",
+     "out": "p",
+     "shown": false
+    },
+    {
+     "in": "aaaAAAA",
+     "out": "A",
+     "shown": false
+    },
+    {
+     "in": "привет питонннннннннннннннНННН",
+     "out": "н",
+     "shown": false
+    },
+    {
+     "in": "11111111111111111111111111111111111111",
+     "out": "1",
+     "shown": false
+    },
+    {
+     "in": "jfnmdbsdfnsjfqenfdssjdfhsdjlkppppppppppppppppppgggggxxzzzssswwwwwwwwwwwwwwwwwwfgdfxdfg",
+     "out": "w",
+     "shown": false
+    },
+    {
+     "in": "a",
+     "out": "a",
+     "shown": false
+    },
+    {
+     "in": "ab",
+     "out": "b",
+     "shown": false
+    },
+    {
+     "in": "aabbccbbaa",
+     "out": "a",
+     "shown": false
+    },
+    {
+     "in": "Яя1",
+     "out": "1",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "s = input()\nbest = ''\nbest_count = 0\nfor c in s:\n    if s.count(c) >= best_count:\n        best_count = s.count(c)\n        best = c\nprint(best)\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/303083/step/13",
+   "id": "t6"
+  },
+  {
+   "type": "task",
+   "title": "Первое и последнее вхождение",
+   "html": "<h3>Первое и последнее вхождение</h3>\n\n<p>На вход программе подаётся строка текста. Если в этой строке буква «f» встречается только один раз, выведите её индекс. Если она встречается два и более раза, выведите индексы её первого и последнего вхождения на одной строке, разделённые символом пробела. Если буква «f» в данной строке не встречается, следует вывести «NO» (без кавычек).</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаётся строка текста.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести текст в соответствии с условием задачи.</p>\n<details><summary>Тестовые данные 🟢</summary>\n\n        <table>\n            <thead>\n                <tr>\n                    <th>Номер теста</th>\n                    <th>Входные данные</th>\n                    <th>Выходные данные</th>\n                </tr>\n            </thead>\n            <tbody>\t\t<tr>\n                <td>1</td>\n                <td><pre><code>abcdefg</code></pre></td>\n                <td><pre><code>5</code></pre></td>\n            </tr>\n\t\t<tr>\n                <td>2</td>\n                <td><pre><code>abcdefgfhfabc</code></pre></td>\n                <td><pre><code>5 9</code></pre></td>\n            </tr>\n\t\t<tr>\n                <td>3</td>\n                <td><pre><code>abcd</code></pre></td>\n                <td><pre><code>NO</code></pre></td>\n            </tr>\n\t\t<tr>\n                <td>4</td>\n                <td><pre><code>comfort</code></pre></td>\n                <td><pre><code>3</code></pre></td>\n            </tr>\n\t\t<tr>\n                <td>5</td>\n                <td><pre><code>office</code></pre></td>\n                <td><pre><code>1 2</code></pre></td>\n            </tr>\n\t\t<tr>\n                <td>6</td>\n                <td><pre><code>hello</code></pre></td>\n                <td><pre><code>NO</code></pre></td>\n            </tr>\n\t\t<tr>\n                <td>7</td>\n                <td><pre><code>fffffffffffffff</code></pre></td>\n                <td><pre><code>0 14</code></pre></td>\n            </tr>\n\t\t<tr>\n                <td>8</td>\n                <td><pre><code>aaaaaaaaaaaaaaaaaaaaafaaaaaaaaaaaaaaaaaaaaaaaa</code></pre></td>\n                <td><pre><code>21</code></pre></td>\n            </tr>\n\t\t<tr>\n                <td>9</td>\n                <td><pre><code>aaaaaaaaaaaaaaaaaaaaaaaaffaaaaaaaaaaaaaaaaaaaa</code></pre></td>\n                <td><pre><code>24 25</code></pre></td>\n            </tr>\n\t\t<tr>\n                <td>10</td>\n                <td><pre><code>afafafafafafafa</code></pre></td>\n                <td><pre><code>1 13</code></pre></td>\n            </tr>\n\t</tbody>\n        </table>\n        </details>",
+   "tests": [
+    {
+     "in": "abcdefg",
+     "out": "5",
+     "shown": true
+    },
+    {
+     "in": "abcdefgfhfabc",
+     "out": "5 9",
+     "shown": true
+    },
+    {
+     "in": "abcd",
+     "out": "NO",
+     "shown": true
+    },
+    {
+     "in": "comfort",
+     "out": "3",
+     "shown": false
+    },
+    {
+     "in": "office",
+     "out": "1 2",
+     "shown": false
+    },
+    {
+     "in": "hello",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "fffffffffffffff",
+     "out": "0 14",
+     "shown": false
+    },
+    {
+     "in": "aaaaaaaaaaaaaaaaaaaaafaaaaaaaaaaaaaaaaaaaaaaaa",
+     "out": "21",
+     "shown": false
+    },
+    {
+     "in": "aaaaaaaaaaaaaaaaaaaaaaaaffaaaaaaaaaaaaaaaaaaaa",
+     "out": "24 25",
+     "shown": false
+    },
+    {
+     "in": "afafafafafafafa",
+     "out": "1 13",
+     "shown": false
+    },
+    {
+     "in": "\n",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaf",
+     "out": "1000",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "s = input()\nif s.count('f') == 0:\n    print('NO')\nelif s.count('f') == 1:\n    print(s.find('f'))\nelse:\n    print(s.find('f'), s.rfind('f'))\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/303083/step/14",
+   "id": "t7"
+  },
+  {
+   "type": "task",
+   "title": "Удаление фрагмента",
+   "html": "<h3>Удаление фрагмента</h3>\n\n<p>На вход программе подаётся строка текста, в которой буква «h» встречается минимум два раза. Напишите программу, которая удаляет из этой строки первое и последнее вхождение буквы «h», а также все символы, находящиеся между ними.</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаётся строка текста.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести текст в соответствии с условием задачи.</p>\n<details><summary>Тестовые данные 🟢</summary>\n\n        <table>\n            <thead>\n                <tr>\n                    <th>Номер теста</th>\n                    <th>Входные данные</th>\n                    <th>Выходные данные</th>\n                </tr>\n            </thead>\n            <tbody>\t\t<tr>\n                <td>1</td>\n                <td><pre><code>ahahahahaha</code></pre></td>\n                <td><pre><code>aa</code></pre></td>\n            </tr>\n\t\t<tr>\n                <td>2</td>\n                <td><pre><code>hh</code></pre></td>\n                <td><pre><code></code></pre></td>\n            </tr>\n\t\t<tr>\n                <td>3</td>\n                <td><pre><code>In the hole in the ground there lived a hobbit</code></pre></td>\n                <td><pre><code>In tobbit</code></pre></td>\n            </tr>\n\t\t<tr>\n                <td>4</td>\n                <td><pre><code>qwertyhasdfghzxcvb</code></pre></td>\n                <td><pre><code>qwertyzxcvb</code></pre></td>\n            </tr>\n\t\t<tr>\n                <td>5</td>\n                <td><pre><code>asdfghhzxcvb</code></pre></td>\n                <td><pre><code>asdfgzxcvb</code></pre></td>\n            </tr>\n\t\t<tr>\n                <td>6</td>\n                <td><pre><code>haaaaaaaaaaaaaaaaaah</code></pre></td>\n                <td><pre><code></code></pre></td>\n            </tr>\n\t\t<tr>\n                <td>7</td>\n                <td><pre><code>ahaha</code></pre></td>\n                <td><pre><code>aa</code></pre></td>\n            </tr>\n\t</tbody>\n        </table>\n        </details>",
+   "tests": [
+    {
+     "in": "ahahahahaha",
+     "out": "aa",
+     "shown": true
+    },
+    {
+     "in": "hh",
+     "out": "",
+     "shown": true
+    },
+    {
+     "in": "In the hole in the ground there lived a hobbit",
+     "out": "In tobbit",
+     "shown": false
+    },
+    {
+     "in": "qwertyhasdfghzxcvb",
+     "out": "qwertyzxcvb",
+     "shown": false
+    },
+    {
+     "in": "asdfghhzxcvb",
+     "out": "asdfgzxcvb",
+     "shown": false
+    },
+    {
+     "in": "haaaaaaaaaaaaaaaaaah",
+     "out": "",
+     "shown": false
+    },
+    {
+     "in": "ahaha",
+     "out": "aa",
+     "shown": false
+    },
+    {
+     "in": "hah",
+     "out": "",
+     "shown": false
+    },
+    {
+     "in": "ahbhc",
+     "out": "ac",
+     "shown": false
+    },
+    {
+     "in": "hello hello",
+     "out": "ello",
+     "shown": false
+    },
+    {
+     "in": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxhyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyhzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz",
+     "out": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "s = input()\nfirst = s.find('h')\nlast = s.rfind('h')\nprint(s[:first] + s[last + 1:])\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/303083/step/15",
+   "id": "t8"
+  },
+  {
+   "type": "html",
+   "title": "Глоссарий",
+   "html": "<p><strong>✅ </strong><strong>Методы поиска и замены строк</strong> внутри других строк поддерживают необязательные аргументы <code>&lt;start&gt;</code> и <code>&lt;end&gt;</code>. Действие методов ограничено частью исходной строки, начинающейся с позиции символа <code>&lt;start&gt;</code> и продолжающейся вплоть до позиции символа <code>&lt;end&gt;</code>, но не включающей её. Если параметр <code>&lt;start&gt;</code> указан, а параметр <code>&lt;end&gt;</code> нет, то метод применяется к части исходной строки от <code>&lt;start&gt;</code> до конца строки. Если параметры не заданы, то подразумевается, что <code>&lt;start&gt; = 0</code>, <code>&lt;end&gt; = len(s)</code>.</p>\n\n<p><strong>✅ Метод <code>count(&lt;sub&gt;, &lt;start&gt;, &lt;end&gt;)</code></strong> считает количество <strong>непересекающихся</strong> вхождений подстроки <code>&lt;sub&gt;</code> в исходную строку <code>s</code>.</p>\n\n<p><strong>✅ Метод <code>startswith(&lt;prefix&gt;, &lt;start&gt;, &lt;end&gt;)</code></strong> определяет, <strong>начинается </strong>ли исходная строка <code>s</code> подстрокой <code>&lt;prefix&gt;</code>. Метод возвращает значение <code>True</code>, если исходная строка начинается с подстроки <code>&lt;prefix&gt;</code>, или <code>False</code> в противном случае.</p>\n\n<p><strong>✅ Метод <code>endswith(&lt;suffix&gt;, &lt;start&gt;, &lt;end&gt;)</code></strong> определяет, <strong>оканчивается </strong>ли исходная строка <code>s</code> подстрокой <code>&lt;suffix&gt;</code>. Метод возвращает значение <code>True</code>, если исходная строка оканчивается на подстроку <code>&lt;suffix&gt;</code>, или <code>False</code> в противном случае.</p>\n\n<p><strong>✅ Метод <code>find(&lt;sub&gt;, &lt;start&gt;, &lt;end&gt;)</code></strong> находит <strong>индекс первого вхождения</strong> подстроки <code>&lt;sub&gt;</code> в исходной строке <code>s</code>. Если строка <code>s</code> не содержит подстроки <code>&lt;sub&gt;</code>, то метод возвращает значение <code>-1</code>.</p>\n\n<p><strong>✅ Метод <code>rfind(&lt;sub&gt;, &lt;start&gt;, &lt;end&gt;)</code></strong> идентичен методу <code>find(&lt;sub&gt;, &lt;start&gt;, &lt;end&gt;)</code>, за тем исключением, что он ищет первое вхождение подстроки <code>&lt;sub&gt;</code>, начиная с конца строки <code>s</code>.</p>\n\n<p><strong>✅ Метод <code>index(&lt;sub&gt;, &lt;start&gt;, &lt;end&gt;)</code></strong> идентичен методу <code>find(&lt;sub&gt;, &lt;start&gt;, &lt;end&gt;)</code>, за тем исключением, что он <strong>вызывает ошибку</strong> <code>ValueError: substring not found</code> во время выполнения программы, если подстрока <code>&lt;sub&gt;</code> не найдена.</p>\n\n<p><strong>✅ Метод <code>rindex(&lt;sub&gt;, &lt;start&gt;, &lt;end&gt;)</code></strong> идентичен методу <code>index(&lt;sub&gt;, &lt;start&gt;, &lt;end&gt;)</code>, за тем исключением, что он ищет первое вхождение подстроки <code>&lt;sub&gt;</code>, начиная с конца строки <code>s</code>.</p>\n\n<p><strong>✅ Метод <code>strip()</code></strong> возвращает копию строки <code>s</code>, у которой удалены все пробелы, стоящие <strong>в начале и конце</strong> строки.</p>\n\n<p><strong>✅ Метод <code>lstrip()</code></strong> возвращает копию строки <code>s</code>, у которой удалены все пробелы, стоящие <strong>в начале</strong> строки.</p>\n\n<p><strong>✅ Метод <code>rstrip()</code></strong> возвращает копию строки <code>s</code>, у которой удалены все пробелы, стоящие <strong>в конце</strong> строки.</p>\n\n<p><strong>✅ Метод <code>replace(&lt;old&gt;, &lt;new&gt;)</code></strong> возвращает копию <code>s</code> <strong>со всеми</strong> вхождениями подстроки <code>&lt;old&gt;</code>, заменёнными на <code>&lt;new&gt;</code>.</p>\n\n<p><strong>✅ Методы <code>strip()</code>, <code>lstrip()</code>, <code>rstrip()</code></strong> могут принимать на вход необязательный аргумент <code>&lt;chars&gt;</code>. Необязательный аргумент <code>&lt;chars&gt;</code> – это строка, которая определяет набор символов для удаления.</p>\n\n<h3>❤️ Happy Pythoning! 🐍</h3>",
+   "id": "r2"
+  }
+ ]
+}

@@ -1,0 +1,739 @@
+{
+ "id": "11-6",
+ "num": "11.6",
+ "title": "Методы списков. Часть 2",
+ "section": "Списки",
+ "goal": "Урок 11.6 курса «Поколение Python». Задачи проверяются прямо здесь: эталоны и тесты написаны для этого сайта.",
+ "source": "https://stepik.org/lesson/324754/step/1",
+ "steps": [
+  {
+   "type": "html",
+   "title": "Тема урока: методы списков",
+   "html": "<ol>\n\t<li>Метод <code>insert()</code></li>\n\t<li>Метод <code>index()</code></li>\n\t<li>Метод <code>remove()</code></li>\n\t<li>Метод <code>pop()</code></li>\n\t<li>Метод <code>reverse()</code></li>\n\t<li>Метод <code>count()</code></li>\n\t<li>Метод <code>clear()</code></li>\n\t<li>Метод <code>copy()</code></li>\n\t<li>Метод <code>sort()</code></li>\n</ol>\n\n<p><strong>Аннотация.</strong> Другие методы списков.</p>\n\n<p>Мы уже познакомились с двумя списочными методами <code>append()</code> и <code>extend()</code>. Первый добавляет в конец списка один новый элемент, а второй расширяет список другим списком. К спискам в Python применимы и другие удобные методы, с которыми мы познакомимся в этом уроке.</p>\n\n<h3>Метод insert()</h3>\n\n<p>Метод <code>insert()</code> позволяет вставлять значение в список в заданной позиции. В него передается два аргумента:</p>\n\n<ol>\n\t<li><code>index</code>: индекс, задающий место вставки значения;</li>\n\t<li><code>value</code>: значение, которое требуется вставить.</li>\n</ol>\n\n<p>Когда значение вставляется в список, список расширяется в размере, чтобы разместить новое значение. Значение, которое ранее находилось в заданной индексной позиции, и все элементы после него сдвигаются на одну позицию к концу списка.</p>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>names = ['Gvido', 'Roman', 'Timur']\nprint(names)\nnames.insert(0, 'Anders')\nprint(names)\nnames.insert(3, 'Josef')\nprint(names)\n</code></pre>\n\n<p>выводит:</p>\n\n<pre><code>['Gvido', 'Roman', 'Timur']\n['Anders', 'Gvido', 'Roman', 'Timur']\n['Anders', 'Gvido', 'Roman', 'Josef', 'Timur']</code></pre>\n\n<p>Если указан недопустимый индекс, то во время выполнения программы не происходит ошибки. Если задан индекс за пределами конца списка, то значение будет добавлено в конец списка. Если применен отрицательный индекс, который указывает на недопустимую позицию, то значение будет вставлено в начало списка.</p>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>names = ['Gvido', 'Roman', 'Timur']\nnames.insert(4, 'Anton')\nprint(names)</code></pre>\n\n<p>выводит:</p>\n\n<pre><code>['Gvido', 'Roman', 'Timur', 'Anton']</code></pre>\n\n<h3>Метод index()</h3>\n\n<p>Метод <code>index()</code> возвращает индекс первого элемента, значение которого равняется переданному в метод значению. Таким образом, в метод передается один параметр:</p>\n\n<ol>\n\t<li><code>value</code>: значение, индекс которого требуется найти.</li>\n</ol>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>names = ['Gvido', 'Roman', 'Timur']\nposition = names.index('Timur')\nprint(position)</code></pre>\n\n<p>выводит:</p>\n\n<pre><code>2</code></pre>\n\n<p>Если элемент в списке не найден, то во время выполнения происходит ошибка.</p>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>names = ['Gvido', 'Roman', 'Timur']\nposition = names.index('Anders')\nprint(position)</code></pre>\n\n<p>приводит к возникновению ошибки:</p>\n\n<pre><code>ValueError: 'Anders' is not in list</code></pre>\n\n<p>Чтобы избежать таких ошибок, можно использовать метод <code>index()</code> вместе с оператором принадлежности <code>in</code>:</p>\n\n<pre><code>names = ['Gvido', 'Roman', 'Timur']\nif 'Anders' in names:\n    position = names.index('Anders')\n    print(position)\nelse:\n    print('Такого значения нет в списке')</code></pre>\n\n<h3>Метод remove()</h3>\n\n<p>Метод <code>remove()</code> удаляет первый элемент, значение которого равняется переданному в метод значению. В метод передается один параметр:</p>\n\n<ol>\n\t<li><code>value</code>: значение, которое требуется удалить.</li>\n</ol>\n\n<p>Метод уменьшает размер списка на один элемент. Все элементы после удаленного элемента смещаются на одну позицию к началу списка.</p>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>food = ['Рис', 'Курица', 'Рыба', 'Брокколи', 'Рис']\nprint(food)\nfood.remove('Рис')\nprint(food)</code></pre>\n\n<p>выводит:</p>\n\n<pre><code>['Рис', 'Курица', 'Рыба', 'Брокколи', 'Рис']\n['Курица', 'Рыба', 'Брокколи', 'Рис']</code></pre>\n\n<p>Если элемент в списке не найден, то во время выполнения происходит ошибка.</p>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>food = ['Рис', 'Курица', 'Рыба', 'Брокколи', 'Рис']\nfood.remove('Гречка')\nprint(food)</code></pre>\n\n<p>приводит к возникновению ошибки: </p>\n\n<pre><code>ValueError: list.remove(x): x not in list</code></pre>\n\n<p><img src=\"https://ucarecdn.stepik.net/9efde934-7d44-417e-a5e1-59d6a61474ec/\" alt=\"\" loading=\"lazy\"><strong>Важно:</strong> метод <code>remove()</code> удаляет только первый элемент с указанным значением. Все последующие его вхождения остаются в списке. Чтобы удалить все вхождения, нужно использовать цикл <code>while</code> в связке с оператором принадлежности <code>in</code> и методом <code>remove</code>.</p>\n\n<h3>Метод pop()</h3>\n\n<p>Метод <code>pop()</code> удаляет элемент по указанному индексу и возвращает его. В метод <code>pop()</code> передается один <strong>необязательный</strong> аргумент:</p>\n\n<ol>\n\t<li><code>index</code>: индекс элемента, который требуется удалить.</li>\n</ol>\n\n<p>Если индекс не указан, то метод удаляет и возвращает последний элемент списка. Если список пуст или указан индекс за пределами диапазона, то во время выполнения происходит ошибка.</p>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>names = ['Gvido', 'Roman', 'Timur']\nitem = names.pop(1)\nprint(item)\nprint(names)</code></pre>\n\n<p>выводит:</p>\n\n<pre><code>Roman\n['Gvido', 'Timur']</code></pre>\n\n<h3>Метод count()</h3>\n\n<p>Метод <code>count()</code> возвращает количество элементов в списке, значения которых равны переданному в метод значению. </p>\n\n<p>Таким образом, в метод передается один параметр:</p>\n\n<ol>\n\t<li><code>value</code>: значение, количество элементов, равных которому, нужно посчитать.</li>\n</ol>\n\n<p>Если значение в списке не найдено, то метод возвращает 0.</p>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>names = ['Timur', 'Gvido', 'Roman', 'Timur', 'Anders', 'Timur']\ncnt1 = names.count('Timur')\ncnt2 = names.count('Gvido')\ncnt3 = names.count('Josef')\n\nprint(cnt1)\nprint(cnt2)\nprint(cnt3)</code></pre>\n\n<p>выводит:</p>\n\n<pre><code>3\n1\n0</code></pre>\n\n<h3>Метод reverse()</h3>\n\n<p>Метод <code>reverse()</code><strong> </strong>инвертирует порядок следования значений в списке, то есть меняет его на противоположный.</p>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>names = ['Gvido', 'Roman', 'Timur']\nnames.reverse()\nprint(names)</code></pre>\n\n<p>выводит:</p>\n\n<pre><code>['Timur', 'Roman', 'Gvido']</code></pre>\n\n<p><img src=\"https://ucarecdn.stepik.net/9efde934-7d44-417e-a5e1-59d6a61474ec/\" alt=\"\" loading=\"lazy\">Существует большая разница между вызовом метода <code>names.reverse()</code> и использованием среза <code>names[::-1]</code>. Метод <code>reverse()</code> меняет порядок элементов на обратный <strong>в текущем списке</strong>, а срез создаёт копию списка, в котором элементы следуют в обратном порядке.</p>\n\n<h3>Метод clear()</h3>\n\n<p>Метод <code>clear()</code> удаляет все элементы из списка.</p>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>names = ['Gvido', 'Roman', 'Timur']\nnames.clear()\nprint(names)</code></pre>\n\n<p>выводит:</p>\n\n<pre><code>[]</code></pre>\n\n<h3>Метод copy()</h3>\n\n<p>Метод <code>copy()</code> создаёт поверхностную копию списка.</p>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>names = ['Gvido', 'Roman', 'Timur']\nnames_copy = names.copy()              # создаем поверхностную копию списка names\n\nprint(names)\nprint(names_copy)</code></pre>\n\n<p>выводит:</p>\n\n<pre><code>['Gvido', 'Roman', 'Timur']\n['Gvido', 'Roman', 'Timur']</code></pre>\n\n<p>Аналогичного результата можно достичь с помощью срезов или функции <code>list()</code>:</p>\n\n<pre><code>names = ['Gvido', 'Roman', 'Timur']\nnames_copy1 = list(names)             # создаем поверхностную копию с помощью функции list()\nnames_copy2 = names[:]                # создаем поверхностную копию с помощью среза от начала до конца</code></pre>\n\n<h3>Примечания</h3>\n\n<p><strong>Примечание 1.</strong> Существует большая разница в работе строковых и списочных методов. Строковые методы не изменяют содержимого объекта, к которому они применяются, а возвращают новое значение. Списочные методы, напротив, меняют содержимое объекта, к которому применяются.</p>\n\n<h3>❤️ Happy Pythoning! 🐍</h3>",
+   "id": "r1"
+  },
+  {
+   "type": "matching",
+   "title": "Установите соответствие между списочным методом и тем, что он выполняет",
+   "html": "<p>Установите соответствие между списочным методом и тем, что он выполняет.</p>",
+   "link": "https://stepik.org/lesson/324754/step/2",
+   "first": [
+    "<code>insert()</code>",
+    "<code>index()</code>",
+    "<code>reverse()</code>",
+    "<code>count()</code>",
+    "<code>clear()</code>",
+    "<code>find()</code>",
+    "<code>remove()</code>"
+   ],
+   "second": [
+    "у списков такой метод отсутствует 😂",
+    "меняет порядок следования элементов на противоположный",
+    "возвращает индекс первого вхождения заданного значения",
+    "удаляет первое вхождение заданного значения",
+    "возвращает количество равных заданному значению элементов",
+    "вставляет заданное значение в список",
+    "удаляет все элементы из списка"
+   ],
+   "second_text": [
+    "у списков такой метод отсутствует 😂",
+    "меняет порядок следования элементов на противоположный",
+    "возвращает индекс первого вхождения заданного значения",
+    "удаляет первое вхождение заданного значения",
+    "возвращает количество равных заданному значению элементов",
+    "вставляет заданное значение в список",
+    "удаляет все элементы из списка"
+   ],
+   "match": [
+    5,
+    2,
+    1,
+    4,
+    6,
+    0,
+    3
+   ],
+   "id": "q1"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>colors = ['Orange']\ncolors.append('Red')\ncolors.append('Blue')\ncolors.append('Green')\ncolors.insert(0, 'Violet')\ncolors.insert(2, 'Purple')\n\nprint(colors)</code></pre>",
+   "link": "https://stepik.org/lesson/324754/step/3",
+   "options": [
+    "<code>['Violet', 'Red', 'Purple', 'Blue', 'Green']</code>",
+    "<code>['Orange', 'Violet', 'Purple', 'Red', 'Blue', 'Green']</code>",
+    "<code>['Violet', 'Orange', 'Purple', 'Red', 'Blue', 'Green']</code>",
+    "<code>['Violet', 'Purple', 'Orange', 'Red', 'Blue', 'Green']</code>",
+    "<code>['Violet', 'Orange', 'Red', 'Purple', 'Blue', 'Green']</code>",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    2
+   ],
+   "multiple": false,
+   "id": "q2"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>colors = ['Red', 'Blue', 'Green', 'Black', 'White']\ndel colors[-1]\ncolors.remove('Green')\n\nprint(colors)</code></pre>",
+   "link": "https://stepik.org/lesson/324754/step/4",
+   "options": [
+    "<code>['Red', 'Black', 'White']</code>",
+    "<code>['Red', 'Blue', 'Black']</code>",
+    "<code>['Blue', 'Black', 'White']</code>",
+    "<code>['Red', 'Blue', 'Black', 'White']</code>"
+   ],
+   "right": [
+    1
+   ],
+   "multiple": false,
+   "id": "q3"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>colors = ['Grey', 'Red', 'Green']\ncolors.insert(0, 'Black')\ncolors.insert(2, 'Blue')\n\nprint(colors)</code></pre>",
+   "link": "https://stepik.org/lesson/324754/step/5",
+   "options": [
+    "<code>['Black', 'Grey', 'Red', 'Blue', 'Green']</code>",
+    "<code>['Grey', 'Black', 'Red', 'Blue', 'Green']</code>",
+    "<code>['Grey', 'Black', 'Blue', 'Red', 'Green']</code>",
+    "<code>['Black', 'Grey', 'Blue', 'Red', 'Green']</code>",
+    "<code>['Grey', 'Red', 'Green']</code>",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    3
+   ],
+   "multiple": false,
+   "id": "q4"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>colors = ['Grey', 'Red', 'Green']\ncolors.insert(4, 'Yellow')\n\nprint(colors)</code></pre>",
+   "link": "https://stepik.org/lesson/324754/step/6",
+   "options": [
+    "<code>['Grey', 'Red', 'Green', 'Yellow']</code>",
+    "<code>['Grey', 'Red', 'Yellow', 'Green']</code>",
+    "<code>['Yellow', 'Grey', 'Red', 'Green']</code>",
+    "<code>['Grey', 'Red', 'Green']</code>",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    0
+   ],
+   "multiple": false,
+   "id": "q5"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>colors = ['Black', 'Yellow', 'Green', 'Yellow']\nprint(colors.index('Yellow'))</code></pre>",
+   "link": "https://stepik.org/lesson/324754/step/7",
+   "options": [
+    "<code>-2</code>",
+    "<code>1</code>",
+    "<code>2</code>",
+    "<code>-1</code>",
+    "<code>None</code>",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    1
+   ],
+   "multiple": false,
+   "id": "q6"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>colors = ['Brown', 'Red', 'Orange']\nprint(colors.index('Purple'))</code></pre>",
+   "link": "https://stepik.org/lesson/324754/step/8",
+   "options": [
+    "<code>0</code>",
+    "<code>-1</code>",
+    "<code>None</code>",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    3
+   ],
+   "multiple": false,
+   "id": "q7"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>colors = ['Black', 'Red', 'Orange', 'Black']\ncolors.remove('Black')\n\nprint(colors)</code></pre>",
+   "link": "https://stepik.org/lesson/324754/step/9",
+   "options": [
+    "<code>['Black', 'Red', 'Orange', 'Black']</code>",
+    "<code>['Black', 'Red', 'Orange']</code>",
+    "<code>['Red', 'Orange', 'Black']</code>",
+    "<code>['Red', 'Orange']</code>",
+    "<code>None</code>",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    2
+   ],
+   "multiple": false,
+   "id": "q8"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>colors = ['Purple', 'Green', 'Grey', 'White']\ncolors.remove('Red')\n\nprint(colors)\n</code></pre>",
+   "link": "https://stepik.org/lesson/324754/step/10",
+   "options": [
+    "<code>['Purple', 'Green', 'Grey', 'White']</code>",
+    "<code>['Purple', 'Green', 'Grey', 'White', 'Red']</code>",
+    "<code>['Red', 'Purple', 'Green', 'Grey', 'White']</code>",
+    "<code>None</code>",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    4
+   ],
+   "multiple": false,
+   "id": "q9"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>colors = ['Pink', 'Green', 'Brown']\n\nprint(colors.pop(0))\nprint(colors)\n</code></pre>",
+   "link": "https://stepik.org/lesson/324754/step/11",
+   "options": [
+    "<code>None<br>['Pink', 'Green', 'Brown']</code>",
+    "<code>None<br>['Green', 'Brown']</code>",
+    "<code>Pink<br>['Green', 'Brown']</code>",
+    "<code>0<br>['Green', 'Brown']</code>",
+    "<code>Pink<br>['Pink', 'Green', 'Brown']</code>",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    2
+   ],
+   "multiple": false,
+   "id": "q10"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>colors = ['White', 'Pink', 'Blue']\n\nprint(colors.pop())\nprint(colors)\n</code></pre>",
+   "link": "https://stepik.org/lesson/324754/step/12",
+   "options": [
+    "<code>Blue<br>['White', 'Pink']</code>",
+    "<code>White<br>['Pink', 'Blue']</code>",
+    "<code>None<br>['White', 'Pink', 'Blue']</code>",
+    "<code>White<br>['White', 'Pink', 'Blue']</code>",
+    "<code>Blue<br>['White', 'Pink', 'Blue']</code>",
+    "<code>None<br>['Pink', 'Blue']</code>",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    0
+   ],
+   "multiple": false,
+   "id": "q11"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>colors = ['Pink', 'Red', 'Orange', 'Green', 'Pink']\nprint(colors.count('Pink'))\n</code></pre>",
+   "link": "https://stepik.org/lesson/324754/step/13",
+   "options": [
+    "<code>0</code>",
+    "<code>1</code>",
+    "<code>2</code>",
+    "<code>3</code>",
+    "<code>None</code>",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    2
+   ],
+   "multiple": false,
+   "id": "q12"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>colors = list('Red Orange red Purple Red Red')\nprint(colors.count('Red'))\n</code></pre>",
+   "link": "https://stepik.org/lesson/324754/step/14",
+   "options": [
+    "<code>3</code>",
+    "<code>4</code>",
+    "<code>1</code>",
+    "<code>0</code>",
+    "<code>None</code>",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    3
+   ],
+   "multiple": false,
+   "id": "q13"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>colors = ['Grey', 'White', 'Black', 'Red']\n\nprint(colors.reverse())\nprint(colors)\n</code></pre>",
+   "link": "https://stepik.org/lesson/324754/step/15",
+   "options": [
+    "<code>['Grey', 'White', 'Black', 'Red']<br>['Grey', 'White', 'Black', 'Red']</code>",
+    "<code>['Red', 'Black', 'White', 'Grey']<br>['Grey', 'White', 'Black', 'Red']</code>",
+    "<code>None<br>['Grey', 'White', 'Black', 'Red']</code>",
+    "<code>None<br>['Red', 'Black', 'White', 'Grey']</code>",
+    "<code>['Red', 'Black', 'White', 'Grey']<br>['Red', 'Black', 'White', 'Grey']</code>",
+    "<code>None<br>None</code>",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    3
+   ],
+   "multiple": false,
+   "id": "q14"
+  },
+  {
+   "type": "task",
+   "title": "Количество артиклей",
+   "html": "<h3>Количество артиклей</h3>\n\n<p>На вход программе подаётся строка, содержащая английский текст. Напишите программу, которая подсчитывает общее количество артиклей <code>a</code>, <code>an</code>, <code>the</code> и выводит текст в следующем формате:</p>\n\n<pre><code>Общее количество артиклей: &lt;total&gt;</code></pre>\n\n<p>где <code>&lt;total&gt;</code> – общее количество артиклей: <code>a</code>, <code>an</code>, <code>the</code>.</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаётся строка, содержащая английский текст. Слова текста разделены символом пробела.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести общее количество артиклей <code>a</code>, <code>an</code>, <code>the</code> вместе с поясняющим текстом.</p>\n\n<p><strong>Примечание.</strong> Артикли могут начинаться с заглавной буквы <code>A</code>, <code>An</code>, <code>The</code>.</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>William Shakespeare was born in the town of Stratford, England, in the year 1564. When he was a young man, Shakespeare moved to the city of London, where he began writing plays. His plays were soon very successful, and were enjoyed both by the common people of London and also by the rich and famous. In addition to his plays, Shakespeare wrote many short poems and a few longer poems. Like his plays, these poems are still famous today.</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>Общее количество артиклей: 7</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>There have been many great writers in the history of English literature, but there is no doubt about which writer was the greatest. Many people consider William Shakespeare to have been the best writer who ever lived.</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>Общее количество артиклей: 3</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>Shakespeare’s most famous plays include Romeo and Juliet, Macbeth, Hamlet, King Lear, Othello, and Julius Caesar. Usually, Shakespeare did not invent the stories that he told in his plays. Instead, he wrote his plays using stories that already existed. However, Shakespeare’s plays told these stories in a more interesting way than ever before. Some of the stories were tragedies, some were comedies, and some described historical events.</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>Общее количество артиклей: 3</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>a a a a a A and An an ana ana aba ab ab The the a a theh the opathe</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>Общее количество артиклей: 13</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>5</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>A An The</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>Общее количество артиклей: 3</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "William Shakespeare was born in the town of Stratford, England, in the year 1564. When he was a young man, Shakespeare moved to the city of London, where he began writing plays. His plays were soon very successful, and were enjoyed both by the common people of London and also by the rich and famous. In addition to his plays, Shakespeare wrote many short poems and a few longer poems. Like his plays, these poems are still famous today.",
+     "out": "Общее количество артиклей: 7",
+     "shown": true
+    },
+    {
+     "in": "There have been many great writers in the history of English literature, but there is no doubt about which writer was the greatest. Many people consider William Shakespeare to have been the best writer who ever lived.",
+     "out": "Общее количество артиклей: 3",
+     "shown": false
+    },
+    {
+     "in": "Shakespeare’s most famous plays include Romeo and Juliet, Macbeth, Hamlet, King Lear, Othello, and Julius Caesar. Usually, Shakespeare did not invent the stories that he told in his plays. Instead, he wrote his plays using stories that already existed. However, Shakespeare’s plays told these stories in a more interesting way than ever before. Some of the stories were tragedies, some were comedies, and some described historical events.",
+     "out": "Общее количество артиклей: 3",
+     "shown": false
+    },
+    {
+     "in": "a a a a a A and An an ana ana aba ab ab The the a a theh the opathe",
+     "out": "Общее количество артиклей: 13",
+     "shown": false
+    },
+    {
+     "in": "A An The",
+     "out": "Общее количество артиклей: 3",
+     "shown": false
+    },
+    {
+     "in": "Hello",
+     "out": "Общее количество артиклей: 0",
+     "shown": false
+    },
+    {
+     "in": "the",
+     "out": "Общее количество артиклей: 1",
+     "shown": false
+    },
+    {
+     "in": "THE An a",
+     "out": "Общее количество артиклей: 3",
+     "shown": false
+    },
+    {
+     "in": "An apple a day keeps the doctor away",
+     "out": "Общее количество артиклей: 3",
+     "shown": false
+    },
+    {
+     "in": "the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat the cat",
+     "out": "Общее количество артиклей: 500",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "s = input()\nwords = s.split()\ntotal = 0\nfor word in words:\n    if word.lower() in ['a', 'an', 'the']:\n        total += 1\nprint('Общее количество артиклей:', total)\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/324754/step/16",
+   "id": "t1"
+  },
+  {
+   "type": "task",
+   "title": "Всё сразу 2",
+   "html": "<h3>Всё сразу 2</h3>\n\n<p>Дополните приведённый ниже код, чтобы он:</p>\n\n<ol>\n\t<li>Заменил второй (по порядку) элемент списка на <code>17</code>;</li>\n\t<li>Добавил числа <code>4</code>, <code>5</code> и <code>6</code> в конец списка;</li>\n\t<li>Удалил первый (по порядку) элемент списка;</li>\n\t<li>Удвоил список;</li>\n\t<li>Вставил число <code>25</code> по индексу <code>3</code>;</li>\n\t<li>Вывел список с помощью функции <code>print()</code></li>\n</ol>\n\n<p><strong>Примечание.</strong> Под удвоением списка мы понимаем добавление к исходному списку всех его элементов, сохраняя порядок. Например, при удвоении списка <code>['py', 'gen']</code> мы получаем список <code>['py', 'gen', 'py', 'gen']</code>.</p>",
+   "tests": [
+    {
+     "in": "",
+     "out": "[17, 10, 11, 25, 4, 5, 6, 17, 10, 11, 4, 5, 6]",
+     "shown": true
+    }
+   ],
+   "num": false,
+   "starter": "numbers = [8, 9, 10, 11]",
+   "solution": "numbers = [8, 9, 10, 11]\nnumbers[1] = 17\nnumbers.extend([4, 5, 6])\ndel numbers[0]\nnumbers *= 2\nnumbers.insert(3, 25)\nprint(numbers)\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/324754/step/17",
+   "id": "t2"
+  },
+  {
+   "type": "task",
+   "title": "Взлом Братства Стали",
+   "html": "<h3>Взлом Братства Стали</h3>\n\n<p>Немалоизвестный в пустошах Мохаве Курьер забрел в Хидден-Вэли – секретный бункер Братства Стали и любезно соглашается помочь им в решении их проблем. Одной из такой проблем являлся странный компьютерный вирус, который проявлялся в виде появления комментариев к программам на терминалах Братства Стали. Известно, что программисты Братства никогда не оставляют комментарии к коду и пишут программы на Python, поэтому удаление всех этих комментариев никак не навредит им. Помогите писцу Ибсену удалить все комментарии из программы.</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа первой строке подаётся символ решётки и сразу же натуральное число n – количество строк в программе, не считая первой. Далее следуют n строк кода.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nНужно вывести те же строки, но удалить комментарии и символы пустого пространства в конце строк. Пустую строку вместо первой строки ввода выводить не надо.</p>\n\n<p><strong>Примечание 1.</strong> Обращайте внимание на лишние пробелы в конце строк. Проверяющая система не пропустит ваше решение с ними.</p>\n\n<p><strong>Примечание 2.</strong> Гарантируется, что в самом коде программы отсутствуют символы <code>#</code>.</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>#12\nprint(\"Введите своё имя\")\nname = input()\nprint(\"Введите пароль, если имеется\")    # ахахахах вам не поймать меня\npassword = input()\nif password == \"hoover\":\n    print(\"Здравствуйте, рыцарь\", name)         #долой Макнамару\nelif password == \"noncr\":\n    print(\"Здравствуйте, паладин\", name)\nelif password == \"gelios\":\n    print(\"Здравствуйте, старейшина\", name)          #Элайджа вперёд\nelse:\n    print(\"Здравствуйте, послушник\", name)</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>print(\"Введите своё имя\")\nname = input()\nprint(\"Введите пароль, если имеется\")\npassword = input()\nif password == \"hoover\":\n    print(\"Здравствуйте, рыцарь\", name)\nelif password == \"noncr\":\n    print(\"Здравствуйте, паладин\", name)\nelif password == \"gelios\":\n    print(\"Здравствуйте, старейшина\", name)\nelse:\n    print(\"Здравствуйте, послушник\", name)</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>#6\nkdeaefk                           #tndjwd\nawk()()!!!                    #ttttt\nfowk\nttttttttt\npewrjwermwk #jelwee\nkekekekekekekekekekeke</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>kdeaefk\nawk()()!!!\nfowk\nttttttttt\npewrjwermwk\nkekekekekekekekekekeke</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>#1\nprivet(@*)(!$&amp;(%(@)%                           #  wewjf wfmweo qikfwif</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>privet(@*)(!$&amp;(%(@)%</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>#5\nsampleefnwofewjiefw\nwjiefweofiwefinofewnniofweniobiewfibuewf\nwiognweifninoewf wefionw oifn oewniffeoiwn wniewfonifewnio\nfewkfnweo oiwefnwfiwni oinwefinniwfineiwno\nkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>sampleefnwofewjiefw\nwjiefweofiwefinofewnniofweniobiewfibuewf\nwiognweifninoewf wefionw oifn oewniffeoiwn wniewfonifewnio\nfewkfnweo oiwefnwfiwni oinwefinniwfineiwno\nkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>5</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>#2\nprint('Hello, world!')\nprint('How  are  you  in  2025?')  # question</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>print('Hello, world!')\nprint('How  are  you  in  2025?')</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>6</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>#3\nprint('тут будут пробелы после строк кода')        \na = input()       \nb = input()      </code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>print('тут будут пробелы после строк кода')\na = input()\nb = input()</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "#12\nprint(\"Введите своё имя\")\nname = input()\nprint(\"Введите пароль, если имеется\")    # ахахахах вам не поймать меня\npassword = input()\nif password == \"hoover\":\n    print(\"Здравствуйте, рыцарь\", name)         #долой Макнамару\nelif password == \"noncr\":\n    print(\"Здравствуйте, паладин\", name)\nelif password == \"gelios\":\n    print(\"Здравствуйте, старейшина\", name)          #Элайджа вперёд\nelse:\n    print(\"Здравствуйте, послушник\", name)",
+     "out": "print(\"Введите своё имя\")\nname = input()\nprint(\"Введите пароль, если имеется\")\npassword = input()\nif password == \"hoover\":\n    print(\"Здравствуйте, рыцарь\", name)\nelif password == \"noncr\":\n    print(\"Здравствуйте, паладин\", name)\nelif password == \"gelios\":\n    print(\"Здравствуйте, старейшина\", name)\nelse:\n    print(\"Здравствуйте, послушник\", name)",
+     "shown": true
+    },
+    {
+     "in": "#6\nkdeaefk                           #tndjwd\nawk()()!!!                    #ttttt\nfowk\nttttttttt\npewrjwermwk #jelwee\nkekekekekekekekekekeke",
+     "out": "kdeaefk\nawk()()!!!\nfowk\nttttttttt\npewrjwermwk\nkekekekekekekekekekeke",
+     "shown": false
+    },
+    {
+     "in": "#1\nprivet(@*)(!$&(%(@)%                           #  wewjf wfmweo qikfwif",
+     "out": "privet(@*)(!$&(%(@)%",
+     "shown": false
+    },
+    {
+     "in": "#5\nsampleefnwofewjiefw\nwjiefweofiwefinofewnniofweniobiewfibuewf\nwiognweifninoewf wefionw oifn oewniffeoiwn wniewfonifewnio\nfewkfnweo oiwefnwfiwni oinwefinniwfineiwno\nkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk",
+     "out": "sampleefnwofewjiefw\nwjiefweofiwefinofewnniofweniobiewfibuewf\nwiognweifninoewf wefionw oifn oewniffeoiwn wniewfonifewnio\nfewkfnweo oiwefnwfiwni oinwefinniwfineiwno\nkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk",
+     "shown": false
+    },
+    {
+     "in": "#2\nprint('Hello, world!')\nprint('How  are  you  in  2025?')  # question",
+     "out": "print('Hello, world!')\nprint('How  are  you  in  2025?')",
+     "shown": false
+    },
+    {
+     "in": "#3\nprint('тут будут пробелы после строк кода')        \na = input()       \nb = input()      ",
+     "out": "print('тут будут пробелы после строк кода')\na = input()\nb = input()",
+     "shown": false
+    },
+    {
+     "in": "#1\n# only comment",
+     "out": "",
+     "shown": false
+    },
+    {
+     "in": "#1\nx = 1",
+     "out": "x = 1",
+     "shown": false
+    },
+    {
+     "in": "#3\na = 1   \n    # indented comment\nb = 2  # two",
+     "out": "a = 1\n\nb = 2",
+     "shown": false
+    },
+    {
+     "in": "#2\n\nprint(1)#c",
+     "out": "print(1)",
+     "shown": false
+    },
+    {
+     "in": "#100\nx = 0   # c0\nx = 1   # c1\nx = 2   # c2\nx = 3   # c3\nx = 4   # c4\nx = 5   # c5\nx = 6   # c6\nx = 7   # c7\nx = 8   # c8\nx = 9   # c9\nx = 10   # c10\nx = 11   # c11\nx = 12   # c12\nx = 13   # c13\nx = 14   # c14\nx = 15   # c15\nx = 16   # c16\nx = 17   # c17\nx = 18   # c18\nx = 19   # c19\nx = 20   # c20\nx = 21   # c21\nx = 22   # c22\nx = 23   # c23\nx = 24   # c24\nx = 25   # c25\nx = 26   # c26\nx = 27   # c27\nx = 28   # c28\nx = 29   # c29\nx = 30   # c30\nx = 31   # c31\nx = 32   # c32\nx = 33   # c33\nx = 34   # c34\nx = 35   # c35\nx = 36   # c36\nx = 37   # c37\nx = 38   # c38\nx = 39   # c39\nx = 40   # c40\nx = 41   # c41\nx = 42   # c42\nx = 43   # c43\nx = 44   # c44\nx = 45   # c45\nx = 46   # c46\nx = 47   # c47\nx = 48   # c48\nx = 49   # c49\nx = 50   # c50\nx = 51   # c51\nx = 52   # c52\nx = 53   # c53\nx = 54   # c54\nx = 55   # c55\nx = 56   # c56\nx = 57   # c57\nx = 58   # c58\nx = 59   # c59\nx = 60   # c60\nx = 61   # c61\nx = 62   # c62\nx = 63   # c63\nx = 64   # c64\nx = 65   # c65\nx = 66   # c66\nx = 67   # c67\nx = 68   # c68\nx = 69   # c69\nx = 70   # c70\nx = 71   # c71\nx = 72   # c72\nx = 73   # c73\nx = 74   # c74\nx = 75   # c75\nx = 76   # c76\nx = 77   # c77\nx = 78   # c78\nx = 79   # c79\nx = 80   # c80\nx = 81   # c81\nx = 82   # c82\nx = 83   # c83\nx = 84   # c84\nx = 85   # c85\nx = 86   # c86\nx = 87   # c87\nx = 88   # c88\nx = 89   # c89\nx = 90   # c90\nx = 91   # c91\nx = 92   # c92\nx = 93   # c93\nx = 94   # c94\nx = 95   # c95\nx = 96   # c96\nx = 97   # c97\nx = 98   # c98\nx = 99   # c99",
+     "out": "x = 0\nx = 1\nx = 2\nx = 3\nx = 4\nx = 5\nx = 6\nx = 7\nx = 8\nx = 9\nx = 10\nx = 11\nx = 12\nx = 13\nx = 14\nx = 15\nx = 16\nx = 17\nx = 18\nx = 19\nx = 20\nx = 21\nx = 22\nx = 23\nx = 24\nx = 25\nx = 26\nx = 27\nx = 28\nx = 29\nx = 30\nx = 31\nx = 32\nx = 33\nx = 34\nx = 35\nx = 36\nx = 37\nx = 38\nx = 39\nx = 40\nx = 41\nx = 42\nx = 43\nx = 44\nx = 45\nx = 46\nx = 47\nx = 48\nx = 49\nx = 50\nx = 51\nx = 52\nx = 53\nx = 54\nx = 55\nx = 56\nx = 57\nx = 58\nx = 59\nx = 60\nx = 61\nx = 62\nx = 63\nx = 64\nx = 65\nx = 66\nx = 67\nx = 68\nx = 69\nx = 70\nx = 71\nx = 72\nx = 73\nx = 74\nx = 75\nx = 76\nx = 77\nx = 78\nx = 79\nx = 80\nx = 81\nx = 82\nx = 83\nx = 84\nx = 85\nx = 86\nx = 87\nx = 88\nx = 89\nx = 90\nx = 91\nx = 92\nx = 93\nx = 94\nx = 95\nx = 96\nx = 97\nx = 98\nx = 99",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "first = input()\nn = int(first[1:])\nfor i in range(n):\n    line = input()\n    if '#' in line:\n        line = line[:line.find('#')]\n    print(line.rstrip())\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/324754/step/18",
+   "id": "t3"
+  },
+  {
+   "type": "task",
+   "title": "Переставить min и max 🌶️",
+   "html": "<h3>Переставить min и max 🌶️</h3>\n\n<p>На вход программе подаётся строка текста, содержащая <strong>различные</strong> натуральные числа. Вам необходимо переставить максимальный и минимальный элементы местами и вывести изменённую строку.</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаётся строка текста, содержащая различные натуральные числа, разделённые символом пробела.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести текст в соответствии с условием задачи.</p>\n\n<p><strong>Примечание.</strong> Используйте подходящие встроенные функции и списочные методы.</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>3 4 5 2 1</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>3 4 1 2 5</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>10 9 8 7 6 5 4 3 2 1</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>1 9 8 7 6 5 4 3 2 10</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>1 2</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>2 1</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>1</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>1</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>5</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>2 1</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>1 2</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>6</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 180 19 20 21 22</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>180 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 1 19 20 21 22</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>7</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>1 2 3 4 5 6 7 8 9 10</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>10 2 3 4 5 6 7 8 9 1</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>8</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>1 5 4 3 2</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>5 1 4 3 2</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "3 4 5 2 1",
+     "out": "3 4 1 2 5",
+     "shown": true
+    },
+    {
+     "in": "10 9 8 7 6 5 4 3 2 1",
+     "out": "1 9 8 7 6 5 4 3 2 10",
+     "shown": true
+    },
+    {
+     "in": "1 2",
+     "out": "2 1",
+     "shown": true
+    },
+    {
+     "in": "1",
+     "out": "1",
+     "shown": true
+    },
+    {
+     "in": "2 1",
+     "out": "1 2",
+     "shown": false
+    },
+    {
+     "in": "1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 180 19 20 21 22",
+     "out": "180 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 1 19 20 21 22",
+     "shown": false
+    },
+    {
+     "in": "1 2 3 4 5 6 7 8 9 10",
+     "out": "10 2 3 4 5 6 7 8 9 1",
+     "shown": false
+    },
+    {
+     "in": "1 5 4 3 2",
+     "out": "5 1 4 3 2",
+     "shown": false
+    },
+    {
+     "in": "5 3",
+     "out": "3 5",
+     "shown": false
+    },
+    {
+     "in": "7 1 100 50",
+     "out": "7 100 1 50",
+     "shown": false
+    },
+    {
+     "in": "1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 81 82 83 84 85 86 87 88 89 90 91 92 93 94 95 96 97 98 99 100 101 102 103 104 105 106 107 108 109 110 111 112 113 114 115 116 117 118 119 120 121 122 123 124 125 126 127 128 129 130 131 132 133 134 135 136 137 138 139 140 141 142 143 144 145 146 147 148 149 150 151 152 153 154 155 156 157 158 159 160 161 162 163 164 165 166 167 168 169 170 171 172 173 174 175 176 177 178 179 180 181 182 183 184 185 186 187 188 189 190 191 192 193 194 195 196 197 198 199 200 201 202 203 204 205 206 207 208 209 210 211 212 213 214 215 216 217 218 219 220 221 222 223 224 225 226 227 228 229 230 231 232 233 234 235 236 237 238 239 240 241 242 243 244 245 246 247 248 249 250 251 252 253 254 255 256 257 258 259 260 261 262 263 264 265 266 267 268 269 270 271 272 273 274 275 276 277 278 279 280 281 282 283 284 285 286 287 288 289 290 291 292 293 294 295 296 297 298 299 300 301 302 303 304 305 306 307 308 309 310 311 312 313 314 315 316 317 318 319 320 321 322 323 324 325 326 327 328 329 330 331 332 333 334 335 336 337 338 339 340 341 342 343 344 345 346 347 348 349 350 351 352 353 354 355 356 357 358 359 360 361 362 363 364 365 366 367 368 369 370 371 372 373 374 375 376 377 378 379 380 381 382 383 384 385 386 387 388 389 390 391 392 393 394 395 396 397 398 399 400 401 402 403 404 405 406 407 408 409 410 411 412 413 414 415 416 417 418 419 420 421 422 423 424 425 426 427 428 429 430 431 432 433 434 435 436 437 438 439 440 441 442 443 444 445 446 447 448 449 450 451 452 453 454 455 456 457 458 459 460 461 462 463 464 465 466 467 468 469 470 471 472 473 474 475 476 477 478 479 480 481 482 483 484 485 486 487 488 489 490 491 492 493 494 495 496 497 498 499 500 501 502 503 504 505 506 507 508 509 510 511 512 513 514 515 516 517 518 519 520 521 522 523 524 525 526 527 528 529 530 531 532 533 534 535 536 537 538 539 540 541 542 543 544 545 546 547 548 549 550 551 552 553 554 555 556 557 558 559 560 561 562 563 564 565 566 567 568 569 570 571 572 573 574 575 576 577 578 579 580 581 582 583 584 585 586 587 588 589 590 591 592 593 594 595 596 597 598 599 600 601 602 603 604 605 606 607 608 609 610 611 612 613 614 615 616 617 618 619 620 621 622 623 624 625 626 627 628 629 630 631 632 633 634 635 636 637 638 639 640 641 642 643 644 645 646 647 648 649 650 651 652 653 654 655 656 657 658 659 660 661 662 663 664 665 666 667 668 669 670 671 672 673 674 675 676 677 678 679 680 681 682 683 684 685 686 687 688 689 690 691 692 693 694 695 696 697 698 699 700 701 702 703 704 705 706 707 708 709 710 711 712 713 714 715 716 717 718 719 720 721 722 723 724 725 726 727 728 729 730 731 732 733 734 735 736 737 738 739 740 741 742 743 744 745 746 747 748 749 750 751 752 753 754 755 756 757 758 759 760 761 762 763 764 765 766 767 768 769 770 771 772 773 774 775 776 777 778 779 780 781 782 783 784 785 786 787 788 789 790 791 792 793 794 795 796 797 798 799 800 801 802 803 804 805 806 807 808 809 810 811 812 813 814 815 816 817 818 819 820 821 822 823 824 825 826 827 828 829 830 831 832 833 834 835 836 837 838 839 840 841 842 843 844 845 846 847 848 849 850 851 852 853 854 855 856 857 858 859 860 861 862 863 864 865 866 867 868 869 870 871 872 873 874 875 876 877 878 879 880 881 882 883 884 885 886 887 888 889 890 891 892 893 894 895 896 897 898 899 900 901 902 903 904 905 906 907 908 909 910 911 912 913 914 915 916 917 918 919 920 921 922 923 924 925 926 927 928 929 930 931 932 933 934 935 936 937 938 939 940 941 942 943 944 945 946 947 948 949 950 951 952 953 954 955 956 957 958 959 960 961 962 963 964 965 966 967 968 969 970 971 972 973 974 975 976 977 978 979 980 981 982 983 984 985 986 987 988 989 990 991 992 993 994 995 996 997 998 999 1000",
+     "out": "1000 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 81 82 83 84 85 86 87 88 89 90 91 92 93 94 95 96 97 98 99 100 101 102 103 104 105 106 107 108 109 110 111 112 113 114 115 116 117 118 119 120 121 122 123 124 125 126 127 128 129 130 131 132 133 134 135 136 137 138 139 140 141 142 143 144 145 146 147 148 149 150 151 152 153 154 155 156 157 158 159 160 161 162 163 164 165 166 167 168 169 170 171 172 173 174 175 176 177 178 179 180 181 182 183 184 185 186 187 188 189 190 191 192 193 194 195 196 197 198 199 200 201 202 203 204 205 206 207 208 209 210 211 212 213 214 215 216 217 218 219 220 221 222 223 224 225 226 227 228 229 230 231 232 233 234 235 236 237 238 239 240 241 242 243 244 245 246 247 248 249 250 251 252 253 254 255 256 257 258 259 260 261 262 263 264 265 266 267 268 269 270 271 272 273 274 275 276 277 278 279 280 281 282 283 284 285 286 287 288 289 290 291 292 293 294 295 296 297 298 299 300 301 302 303 304 305 306 307 308 309 310 311 312 313 314 315 316 317 318 319 320 321 322 323 324 325 326 327 328 329 330 331 332 333 334 335 336 337 338 339 340 341 342 343 344 345 346 347 348 349 350 351 352 353 354 355 356 357 358 359 360 361 362 363 364 365 366 367 368 369 370 371 372 373 374 375 376 377 378 379 380 381 382 383 384 385 386 387 388 389 390 391 392 393 394 395 396 397 398 399 400 401 402 403 404 405 406 407 408 409 410 411 412 413 414 415 416 417 418 419 420 421 422 423 424 425 426 427 428 429 430 431 432 433 434 435 436 437 438 439 440 441 442 443 444 445 446 447 448 449 450 451 452 453 454 455 456 457 458 459 460 461 462 463 464 465 466 467 468 469 470 471 472 473 474 475 476 477 478 479 480 481 482 483 484 485 486 487 488 489 490 491 492 493 494 495 496 497 498 499 500 501 502 503 504 505 506 507 508 509 510 511 512 513 514 515 516 517 518 519 520 521 522 523 524 525 526 527 528 529 530 531 532 533 534 535 536 537 538 539 540 541 542 543 544 545 546 547 548 549 550 551 552 553 554 555 556 557 558 559 560 561 562 563 564 565 566 567 568 569 570 571 572 573 574 575 576 577 578 579 580 581 582 583 584 585 586 587 588 589 590 591 592 593 594 595 596 597 598 599 600 601 602 603 604 605 606 607 608 609 610 611 612 613 614 615 616 617 618 619 620 621 622 623 624 625 626 627 628 629 630 631 632 633 634 635 636 637 638 639 640 641 642 643 644 645 646 647 648 649 650 651 652 653 654 655 656 657 658 659 660 661 662 663 664 665 666 667 668 669 670 671 672 673 674 675 676 677 678 679 680 681 682 683 684 685 686 687 688 689 690 691 692 693 694 695 696 697 698 699 700 701 702 703 704 705 706 707 708 709 710 711 712 713 714 715 716 717 718 719 720 721 722 723 724 725 726 727 728 729 730 731 732 733 734 735 736 737 738 739 740 741 742 743 744 745 746 747 748 749 750 751 752 753 754 755 756 757 758 759 760 761 762 763 764 765 766 767 768 769 770 771 772 773 774 775 776 777 778 779 780 781 782 783 784 785 786 787 788 789 790 791 792 793 794 795 796 797 798 799 800 801 802 803 804 805 806 807 808 809 810 811 812 813 814 815 816 817 818 819 820 821 822 823 824 825 826 827 828 829 830 831 832 833 834 835 836 837 838 839 840 841 842 843 844 845 846 847 848 849 850 851 852 853 854 855 856 857 858 859 860 861 862 863 864 865 866 867 868 869 870 871 872 873 874 875 876 877 878 879 880 881 882 883 884 885 886 887 888 889 890 891 892 893 894 895 896 897 898 899 900 901 902 903 904 905 906 907 908 909 910 911 912 913 914 915 916 917 918 919 920 921 922 923 924 925 926 927 928 929 930 931 932 933 934 935 936 937 938 939 940 941 942 943 944 945 946 947 948 949 950 951 952 953 954 955 956 957 958 959 960 961 962 963 964 965 966 967 968 969 970 971 972 973 974 975 976 977 978 979 980 981 982 983 984 985 986 987 988 989 990 991 992 993 994 995 996 997 998 999 1",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "s = input()\nnumbers = s.split()\nfor i in range(len(numbers)):\n    numbers[i] = int(numbers[i])\ni_min = numbers.index(min(numbers))\ni_max = numbers.index(max(numbers))\nnumbers[i_min], numbers[i_max] = numbers[i_max], numbers[i_min]\nfor num in numbers:\n    print(num, end=' ')\nprint()\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/324754/step/19",
+   "id": "t4"
+  },
+  {
+   "type": "html",
+   "title": "Метод sort()",
+   "html": "<p>В Python списки имеют встроенный метод <code>sort()</code>, который сортирует элементы списка по возрастанию или убыванию.</p>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>a = [1, 7, -3, 9, 0, -67, 34, 12, 45, 1000, 6,  8, -2, 99]\na.sort()\n\nprint('Отсортированный список:', a)</code></pre>\n\n<p>выводит:</p>\n\n<pre><code>Отсортированный список: [-67, -3, -2, 0, 1, 6, 7, 8, 9, 12, 34, 45, 99, 1000]</code></pre>\n\n<p>По умолчанию метод <code>sort()</code> сортирует список по возрастанию. Если требуется отсортировать список по убыванию, необходимо явно указать параметр <code>reverse = True</code>.</p>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>a = [1, 7, -3, 9, 0, -67, 34, 12, 45, 1000, 6,  8, -2, 99]\na.sort(reverse=True)  # сортируем по убыванию\n\nprint('Отсортированный список:', a)</code></pre>\n\n<p>выводит:</p>\n\n<pre><code>Отсортированный список: [1000, 99, 45, 34, 12, 9, 8, 7, 6, 1, 0, -2, -3, -67]</code></pre>\n\n<p><img src=\"https://ucarecdn.stepik.net/493ad240-bdc9-477b-99dd-73ec3c7e30d2/\" alt=\"\" loading=\"lazy\">    <strong>Важно: </strong>метод <code>sort()</code> изменяет содержимое исходного списка и возвращает значение <code>None</code>.</p>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>a = [1, 7, -3, 9, 0, -67, 34, 12, 45, 1000, 6,  8, -2, 99]\nprint(a.sort())</code></pre>\n\n<p>выводит:</p>\n\n<pre><code>None</code></pre>\n\n<h3>Примечания</h3>\n\n<p><strong>Примечание 1.</strong> С помощью метода <code>sort()</code> можно сортировать списки содержащие не только числа, но и строки. В таком случае элементы списка сортируются в соответствии с <a href=\"https://ru.wikipedia.org/wiki/%D0%9B%D0%B5%D0%BA%D1%81%D0%B8%D0%BA%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9_%D0%BF%D0%BE%D1%80%D1%8F%D0%B4%D0%BE%D0%BA\" target=\"_blank\" rel=\"noopener noreferrer\">лексикографическим порядком</a>.</p>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>a = ['бета', 'альфа', 'дельта', 'гамма']\na.sort()\nprint('Отсортированный список:', a)</code></pre>\n\n<p>выводит:</p>\n\n<pre><code>Отсортированный список: ['альфа', 'бета', 'гамма', 'дельта']</code></pre>\n\n<p><strong>Примечание 2.</strong> Метод <code>sort()</code> использует алгоритм <a href=\"https://ru.wikipedia.org/wiki/Timsort\" target=\"_blank\" rel=\"noopener noreferrer\">Timsort</a>.</p>\n\n<h3>❤️ Happy Pythoning! 🐍</h3>",
+   "id": "r2"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>numbers = [1, 7, 3, 2, 0]\n\nnumbers.sort()\nprint(numbers)\nnumbers.sort(reverse=True)\nprint(numbers)</code></pre>",
+   "link": "https://stepik.org/lesson/324754/step/21",
+   "options": [
+    "<code>[1, 7, 3, 2, 0]<br>[1, 7, 3, 2, 0]</code>",
+    "<code>[0, 1, 2, 3, 7]<br>[0, 1, 2, 3, 7]</code>",
+    "<code>[7, 3, 2, 1, 0]<br>[0, 1, 2, 3, 7]</code>",
+    "<code>[7, 3, 2, 1, 0]<br>[7, 3, 2, 1, 0]</code>",
+    "<code>[0, 1, 2, 3, 7]<br>[7, 3, 2, 1, 0]</code>",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    4
+   ],
+   "multiple": false,
+   "id": "q15"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>numbers = [4, 2, 8, 6, 5, 3, 10, 4, 100, 1, -7]\nnumbers.sort()\ndel numbers[0]\ndel numbers[-1]\nnumbers.sort(reverse=True)\n\nprint(numbers)</code></pre>",
+   "link": "https://stepik.org/lesson/324754/step/22",
+   "options": [
+    "<code>[10, 8, 6, 5, 4, 4, 3, 2, 1]</code>",
+    "<code>[4, 2, 8, 6, 5, 3, 10, 4, 100, 1, -7]</code>",
+    "<code>[1, 2, 3, 4, 4, 5, 6, 8, 10]</code>",
+    "<code>[100, 10, 8, 6, 5, 4, 4, 3, 2, 1]</code>"
+   ],
+   "right": [
+    0
+   ],
+   "multiple": false,
+   "id": "q16"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>numbers = [2, 2, 3, 6, 0]\n\nprint(numbers.sort())\nprint(numbers)</code></pre>",
+   "link": "https://stepik.org/lesson/324754/step/23",
+   "options": [
+    "<code>[2, 2, 3, 6, 0]<br>[2, 2, 3, 6, 0]</code>",
+    "<code>None<br>None</code>",
+    "<code>[0, 2, 2, 3, 6]<br>None</code>",
+    "<code>None<br>[0, 2, 2, 3, 6]</code>",
+    "<code>[0, 2, 2, 3, 6]<br>[2, 2, 3, 6, 0]</code>",
+    "<code>None<br>[2, 2, 3, 6, 0]</code>",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    3
+   ],
+   "multiple": false,
+   "id": "q17"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>numbers = ['10', '5', '9', '1', '11']\nnumbers.sort()\n\nprint(numbers)</code></pre>",
+   "link": "https://stepik.org/lesson/324754/step/24",
+   "options": [
+    "<code>['1', '5', '9', '10', '11']</code>",
+    "<code>['10', '5', '9', '1', '11']</code>",
+    "<code>['1', '10', '11', '5', '9']</code>",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    2
+   ],
+   "multiple": false,
+   "id": "q18"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>words = ['aunt', 'Anton', 'Anna', 'a', 'an']\nwords.sort()\n\nprint(words)</code></pre>\n\n<p><strong>Примечание 1.</strong> Вспоминаем сравнение строк. 😃</p>\n\n<p><strong>Примечание 2.</strong> Гарантируется, что все буквенные символы в данной задаче являются буквами английского алфавита.</p>",
+   "link": "https://stepik.org/lesson/324754/step/25",
+   "options": [
+    "<code>['Anna', 'Anton', 'a', 'an', 'aunt']</code>",
+    "<code>['a', 'an', 'aunt', 'Anna', 'Anton']</code>",
+    "<code>['a', 'Anna', 'Anton', 'an', 'aunt']</code>",
+    "<code>['aunt', 'Anton', 'Anna', 'a', 'an']</code>",
+    "<code>None</code>",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    0
+   ],
+   "multiple": false,
+   "id": "q19"
+  },
+  {
+   "type": "task",
+   "title": "Сортировка чисел",
+   "html": "<h3>Сортировка чисел</h3>\n\n<p>На вход программе подаётся строка текста, содержащая целые числа. Из данной строки формируется список чисел. Напишите программу, которая сортирует и выводит данный список сначала по возрастанию, а затем по убыванию.</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаётся строка текста, содержащая целые числа, разделённые символом пробела.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести две строки текста в соответствии с условием задачи.</p>\n<details><summary>Тестовые данные 🟢</summary>\n\n    <table>\n        <thead>\n            <tr>\n                <th>Номер теста</th>\n                <th>Входные данные</th>\n                <th>Выходные данные</th>\n            </tr>\n        </thead>\n        <tbody>\t\t<tr>\n            <td>1</td>\n            <td><pre><code>4 5 1 2 3 8</code></pre></td>\n            <td><pre><code>1 2 3 4 5 8\n8 5 4 3 2 1</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>2</td>\n            <td><pre><code>8 11 9 10</code></pre></td>\n            <td><pre><code>8 9 10 11\n11 10 9 8</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>3</td>\n            <td><pre><code>1 2 3 4 5</code></pre></td>\n            <td><pre><code>1 2 3 4 5\n5 4 3 2 1</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>4</td>\n            <td><pre><code>7 7 7 7 7 7</code></pre></td>\n            <td><pre><code>7 7 7 7 7 7\n7 7 7 7 7 7</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>5</td>\n            <td><pre><code>345 1 4 9849 -5 -787 -364 543 23 6 75 234 564</code></pre></td>\n            <td><pre><code>-787 -364 -5 1 4 6 23 75 234 345 543 564 9849\n9849 564 543 345 234 75 23 6 4 1 -5 -364 -787</code></pre></td>\n        </tr>\n\t</tbody>\n    </table>\n    </details>",
+   "tests": [
+    {
+     "in": "4 5 1 2 3 8",
+     "out": "1 2 3 4 5 8\n8 5 4 3 2 1",
+     "shown": true
+    },
+    {
+     "in": "8 11 9 10",
+     "out": "8 9 10 11\n11 10 9 8",
+     "shown": true
+    },
+    {
+     "in": "1 2 3 4 5",
+     "out": "1 2 3 4 5\n5 4 3 2 1",
+     "shown": false
+    },
+    {
+     "in": "7 7 7 7 7 7",
+     "out": "7 7 7 7 7 7\n7 7 7 7 7 7",
+     "shown": false
+    },
+    {
+     "in": "345 1 4 9849 -5 -787 -364 543 23 6 75 234 564",
+     "out": "-787 -364 -5 1 4 6 23 75 234 345 543 564 9849\n9849 564 543 345 234 75 23 6 4 1 -5 -364 -787",
+     "shown": false
+    },
+    {
+     "in": "5",
+     "out": "5\n5",
+     "shown": false
+    },
+    {
+     "in": "-1 -10 0 10",
+     "out": "-10 -1 0 10\n10 0 -1 -10",
+     "shown": false
+    },
+    {
+     "in": "3 3 3",
+     "out": "3 3 3\n3 3 3",
+     "shown": false
+    },
+    {
+     "in": "100 -100 50 -50 0 7 7",
+     "out": "-100 -50 0 7 7 50 100\n100 50 7 7 0 -50 -100",
+     "shown": false
+    },
+    {
+     "in": "-500 419 338 257 176 95 14 -67 -148 -229 -310 -391 -472 447 366 285 204 123 42 -39 -120 -201 -282 -363 -444 475 394 313 232 151 70 -11 -92 -173 -254 -335 -416 -497 422 341 260 179 98 17 -64 -145 -226 -307 -388 -469 450 369 288 207 126 45 -36 -117 -198 -279 -360 -441 478 397 316 235 154 73 -8 -89 -170 -251 -332 -413 -494 425 344 263 182 101 20 -61 -142 -223 -304 -385 -466 453 372 291 210 129 48 -33 -114 -195 -276 -357 -438 481 400 319 238 157 76 -5 -86 -167 -248 -329 -410 -491 428 347 266 185 104 23 -58 -139 -220 -301 -382 -463 456 375 294 213 132 51 -30 -111 -192 -273 -354 -435 484 403 322 241 160 79 -2 -83 -164 -245 -326 -407 -488 431 350 269 188 107 26 -55 -136 -217 -298 -379 -460 459 378 297 216 135 54 -27 -108 -189 -270 -351 -432 487 406 325 244 163 82 1 -80 -161 -242 -323 -404 -485 434 353 272 191 110 29 -52 -133 -214 -295 -376 -457 462 381 300 219 138 57 -24 -105 -186 -267 -348 -429 490 409 328 247 166 85 4 -77 -158 -239 -320 -401 -482 437 356 275 194 113 32 -49 -130 -211 -292 -373 -454 465 384 303 222 141 60 -21 -102 -183 -264 -345 -426 493 412 331 250 169 88 7 -74 -155 -236 -317 -398 -479 440 359 278 197 116 35 -46 -127 -208 -289 -370 -451 468 387 306 225 144 63 -18 -99 -180 -261 -342 -423 496 415 334 253 172 91 10 -71 -152 -233 -314 -395 -476 443 362 281 200 119 38 -43 -124 -205 -286 -367 -448 471 390 309 228 147 66 -15 -96 -177 -258 -339 -420 499 418 337 256 175 94 13 -68 -149 -230 -311 -392 -473 446 365 284 203 122 41 -40 -121 -202 -283 -364 -445 474 393 312 231 150 69 -12 -93 -174 -255 -336 -417 -498 421 340 259 178 97 16 -65 -146 -227 -308 -389 -470 449 368 287 206 125 44 -37 -118 -199 -280 -361 -442 477 396 315 234 153 72 -9 -90 -171 -252 -333 -414 -495 424 343 262 181 100 19 -62 -143 -224 -305 -386 -467 452 371 290 209 128 47 -34 -115 -196 -277 -358 -439 480 399 318 237 156 75 -6 -87 -168 -249 -330 -411 -492 427 346 265 184 103 22 -59 -140 -221 -302 -383 -464 455 374 293 212 131 50 -31 -112 -193 -274 -355 -436 483 402 321 240 159 78 -3 -84 -165 -246 -327 -408 -489 430 349 268 187 106 25 -56 -137 -218 -299 -380 -461 458 377 296 215 134 53 -28 -109 -190 -271 -352 -433 486 405 324 243 162 81",
+     "out": "-500 -498 -497 -495 -494 -492 -491 -489 -488 -485 -482 -479 -476 -473 -472 -470 -469 -467 -466 -464 -463 -461 -460 -457 -454 -451 -448 -445 -444 -442 -441 -439 -438 -436 -435 -433 -432 -429 -426 -423 -420 -417 -416 -414 -413 -411 -410 -408 -407 -404 -401 -398 -395 -392 -391 -389 -388 -386 -385 -383 -382 -380 -379 -376 -373 -370 -367 -364 -363 -361 -360 -358 -357 -355 -354 -352 -351 -348 -345 -342 -339 -336 -335 -333 -332 -330 -329 -327 -326 -323 -320 -317 -314 -311 -310 -308 -307 -305 -304 -302 -301 -299 -298 -295 -292 -289 -286 -283 -282 -280 -279 -277 -276 -274 -273 -271 -270 -267 -264 -261 -258 -255 -254 -252 -251 -249 -248 -246 -245 -242 -239 -236 -233 -230 -229 -227 -226 -224 -223 -221 -220 -218 -217 -214 -211 -208 -205 -202 -201 -199 -198 -196 -195 -193 -192 -190 -189 -186 -183 -180 -177 -174 -173 -171 -170 -168 -167 -165 -164 -161 -158 -155 -152 -149 -148 -146 -145 -143 -142 -140 -139 -137 -136 -133 -130 -127 -124 -121 -120 -118 -117 -115 -114 -112 -111 -109 -108 -105 -102 -99 -96 -93 -92 -90 -89 -87 -86 -84 -83 -80 -77 -74 -71 -68 -67 -65 -64 -62 -61 -59 -58 -56 -55 -52 -49 -46 -43 -40 -39 -37 -36 -34 -33 -31 -30 -28 -27 -24 -21 -18 -15 -12 -11 -9 -8 -6 -5 -3 -2 1 4 7 10 13 14 16 17 19 20 22 23 25 26 29 32 35 38 41 42 44 45 47 48 50 51 53 54 57 60 63 66 69 70 72 73 75 76 78 79 81 82 85 88 91 94 95 97 98 100 101 103 104 106 107 110 113 116 119 122 123 125 126 128 129 131 132 134 135 138 141 144 147 150 151 153 154 156 157 159 160 162 163 166 169 172 175 176 178 179 181 182 184 185 187 188 191 194 197 200 203 204 206 207 209 210 212 213 215 216 219 222 225 228 231 232 234 235 237 238 240 241 243 244 247 250 253 256 257 259 260 262 263 265 266 268 269 272 275 278 281 284 285 287 288 290 291 293 294 296 297 300 303 306 309 312 313 315 316 318 319 321 322 324 325 328 331 334 337 338 340 341 343 344 346 347 349 350 353 356 359 362 365 366 368 369 371 372 374 375 377 378 381 384 387 390 393 394 396 397 399 400 402 403 405 406 409 412 415 418 419 421 422 424 425 427 428 430 431 434 437 440 443 446 447 449 450 452 453 455 456 458 459 462 465 468 471 474 475 477 478 480 481 483 484 486 487 490 493 496 499\n499 496 493 490 487 486 484 483 481 480 478 477 475 474 471 468 465 462 459 458 456 455 453 452 450 449 447 446 443 440 437 434 431 430 428 427 425 424 422 421 419 418 415 412 409 406 405 403 402 400 399 397 396 394 393 390 387 384 381 378 377 375 374 372 371 369 368 366 365 362 359 356 353 350 349 347 346 344 343 341 340 338 337 334 331 328 325 324 322 321 319 318 316 315 313 312 309 306 303 300 297 296 294 293 291 290 288 287 285 284 281 278 275 272 269 268 266 265 263 262 260 259 257 256 253 250 247 244 243 241 240 238 237 235 234 232 231 228 225 222 219 216 215 213 212 210 209 207 206 204 203 200 197 194 191 188 187 185 184 182 181 179 178 176 175 172 169 166 163 162 160 159 157 156 154 153 151 150 147 144 141 138 135 134 132 131 129 128 126 125 123 122 119 116 113 110 107 106 104 103 101 100 98 97 95 94 91 88 85 82 81 79 78 76 75 73 72 70 69 66 63 60 57 54 53 51 50 48 47 45 44 42 41 38 35 32 29 26 25 23 22 20 19 17 16 14 13 10 7 4 1 -2 -3 -5 -6 -8 -9 -11 -12 -15 -18 -21 -24 -27 -28 -30 -31 -33 -34 -36 -37 -39 -40 -43 -46 -49 -52 -55 -56 -58 -59 -61 -62 -64 -65 -67 -68 -71 -74 -77 -80 -83 -84 -86 -87 -89 -90 -92 -93 -96 -99 -102 -105 -108 -109 -111 -112 -114 -115 -117 -118 -120 -121 -124 -127 -130 -133 -136 -137 -139 -140 -142 -143 -145 -146 -148 -149 -152 -155 -158 -161 -164 -165 -167 -168 -170 -171 -173 -174 -177 -180 -183 -186 -189 -190 -192 -193 -195 -196 -198 -199 -201 -202 -205 -208 -211 -214 -217 -218 -220 -221 -223 -224 -226 -227 -229 -230 -233 -236 -239 -242 -245 -246 -248 -249 -251 -252 -254 -255 -258 -261 -264 -267 -270 -271 -273 -274 -276 -277 -279 -280 -282 -283 -286 -289 -292 -295 -298 -299 -301 -302 -304 -305 -307 -308 -310 -311 -314 -317 -320 -323 -326 -327 -329 -330 -332 -333 -335 -336 -339 -342 -345 -348 -351 -352 -354 -355 -357 -358 -360 -361 -363 -364 -367 -370 -373 -376 -379 -380 -382 -383 -385 -386 -388 -389 -391 -392 -395 -398 -401 -404 -407 -408 -410 -411 -413 -414 -416 -417 -420 -423 -426 -429 -432 -433 -435 -436 -438 -439 -441 -442 -444 -445 -448 -451 -454 -457 -460 -461 -463 -464 -466 -467 -469 -470 -472 -473 -476 -479 -482 -485 -488 -489 -491 -492 -494 -495 -497 -498 -500",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "s = input()\nnumbers = s.split()\nfor i in range(len(numbers)):\n    numbers[i] = int(numbers[i])\nnumbers.sort()\nprint(*numbers)\nnumbers.sort(reverse=True)\nprint(*numbers)\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/324754/step/26",
+   "id": "t5"
+  },
+  {
+   "type": "task",
+   "title": "Сортируем песни 🎵",
+   "html": "<h3>Сортируем песни 🎵</h3>\n\n<p>На вход программе подаются число \\(n\\), а затем – \\(n\\) песен из плейлиста Сэма, каждая на отдельной строке. Напишите программу, которая сортирует эти песни в алфавитном порядке и выводит каждую из них на отдельной строке.</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаются натуральное число \\(n\\), а затем – \\(n\\) строк.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести \\(n\\) песен, отсортированных в алфавитном порядке, каждую на отдельной строке.</p>\n<details><summary>Тестовые данные 🟢</summary>\n\n    <table>\n        <thead>\n            <tr>\n                <th>Номер теста</th>\n                <th>Входные данные</th>\n                <th>Выходные данные</th>\n            </tr>\n        </thead>\n        <tbody>\t\t<tr>\n            <td>1</td>\n            <td><pre><code>5\nAdele – Skyfall\nIl Volo – Canzone per te\nTimothée Chalamet – Pure Imagination\nDrew Sarich – Gethsemane (I Only Want To Say)\nIl Volo – Grande Amore</code></pre></td>\n            <td><pre><code>Adele – Skyfall\nDrew Sarich – Gethsemane (I Only Want To Say)\nIl Volo – Canzone per te\nIl Volo – Grande Amore\nTimothée Chalamet – Pure Imagination</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>2</td>\n            <td><pre><code>5\nNick Cave &amp; The Bad Seeds – O Children\nSting – Englishman In New York\nJohn Lennon – Imagine\nBTS – FAKE LOVE\nFINNEAS – Medieval</code></pre></td>\n            <td><pre><code>BTS – FAKE LOVE\nFINNEAS – Medieval\nJohn Lennon – Imagine\nNick Cave &amp; The Bad Seeds – O Children\nSting – Englishman In New York</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>3</td>\n            <td><pre><code>1\nAshe – Moral of the Story</code></pre></td>\n            <td><pre><code>Ashe – Moral of the Story</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>4</td>\n            <td><pre><code>8\nRandy Newman – You've Got a Friend in Me\nRandy Newman – Same Girl\nBruno Mars – When I Was Your Man\nWhy Don't We – I Still Do\nBruno Mars – Talking to the Moon\nBruno Mars – Runaway Baby\nDua Lipa – Levitating\nLP – Lost on You</code></pre></td>\n            <td><pre><code>Bruno Mars – Runaway Baby\nBruno Mars – Talking to the Moon\nBruno Mars – When I Was Your Man\nDua Lipa – Levitating\nLP – Lost on You\nRandy Newman – Same Girl\nRandy Newman – You've Got a Friend in Me\nWhy Don't We – I Still Do</code></pre></td>\n        </tr>\n\t</tbody>\n    </table>\n    </details>",
+   "tests": [
+    {
+     "in": "5\nAdele – Skyfall\nIl Volo – Canzone per te\nTimothée Chalamet – Pure Imagination\nDrew Sarich – Gethsemane (I Only Want To Say)\nIl Volo – Grande Amore",
+     "out": "Adele – Skyfall\nDrew Sarich – Gethsemane (I Only Want To Say)\nIl Volo – Canzone per te\nIl Volo – Grande Amore\nTimothée Chalamet – Pure Imagination",
+     "shown": true
+    },
+    {
+     "in": "5\nNick Cave & The Bad Seeds – O Children\nSting – Englishman In New York\nJohn Lennon – Imagine\nBTS – FAKE LOVE\nFINNEAS – Medieval",
+     "out": "BTS – FAKE LOVE\nFINNEAS – Medieval\nJohn Lennon – Imagine\nNick Cave & The Bad Seeds – O Children\nSting – Englishman In New York",
+     "shown": false
+    },
+    {
+     "in": "1\nAshe – Moral of the Story",
+     "out": "Ashe – Moral of the Story",
+     "shown": false
+    },
+    {
+     "in": "8\nRandy Newman – You've Got a Friend in Me\nRandy Newman – Same Girl\nBruno Mars – When I Was Your Man\nWhy Don't We – I Still Do\nBruno Mars – Talking to the Moon\nBruno Mars – Runaway Baby\nDua Lipa – Levitating\nLP – Lost on You",
+     "out": "Bruno Mars – Runaway Baby\nBruno Mars – Talking to the Moon\nBruno Mars – When I Was Your Man\nDua Lipa – Levitating\nLP – Lost on You\nRandy Newman – Same Girl\nRandy Newman – You've Got a Friend in Me\nWhy Don't We – I Still Do",
+     "shown": false
+    },
+    {
+     "in": "1\nQueen – Bohemian Rhapsody",
+     "out": "Queen – Bohemian Rhapsody",
+     "shown": false
+    },
+    {
+     "in": "3\nb\na\nc",
+     "out": "a\nb\nc",
+     "shown": false
+    },
+    {
+     "in": "4\nabc\nAbc\nABC\naBc",
+     "out": "ABC\nAbc\naBc\nabc",
+     "shown": false
+    },
+    {
+     "in": "100\nSong 0\nSong 37\nSong 74\nSong 11\nSong 48\nSong 85\nSong 22\nSong 59\nSong 96\nSong 33\nSong 70\nSong 7\nSong 44\nSong 81\nSong 18\nSong 55\nSong 92\nSong 29\nSong 66\nSong 3\nSong 40\nSong 77\nSong 14\nSong 51\nSong 88\nSong 25\nSong 62\nSong 99\nSong 36\nSong 73\nSong 10\nSong 47\nSong 84\nSong 21\nSong 58\nSong 95\nSong 32\nSong 69\nSong 6\nSong 43\nSong 80\nSong 17\nSong 54\nSong 91\nSong 28\nSong 65\nSong 2\nSong 39\nSong 76\nSong 13\nSong 50\nSong 87\nSong 24\nSong 61\nSong 98\nSong 35\nSong 72\nSong 9\nSong 46\nSong 83\nSong 20\nSong 57\nSong 94\nSong 31\nSong 68\nSong 5\nSong 42\nSong 79\nSong 16\nSong 53\nSong 90\nSong 27\nSong 64\nSong 1\nSong 38\nSong 75\nSong 12\nSong 49\nSong 86\nSong 23\nSong 60\nSong 97\nSong 34\nSong 71\nSong 8\nSong 45\nSong 82\nSong 19\nSong 56\nSong 93\nSong 30\nSong 67\nSong 4\nSong 41\nSong 78\nSong 15\nSong 52\nSong 89\nSong 26\nSong 63",
+     "out": "Song 0\nSong 1\nSong 10\nSong 11\nSong 12\nSong 13\nSong 14\nSong 15\nSong 16\nSong 17\nSong 18\nSong 19\nSong 2\nSong 20\nSong 21\nSong 22\nSong 23\nSong 24\nSong 25\nSong 26\nSong 27\nSong 28\nSong 29\nSong 3\nSong 30\nSong 31\nSong 32\nSong 33\nSong 34\nSong 35\nSong 36\nSong 37\nSong 38\nSong 39\nSong 4\nSong 40\nSong 41\nSong 42\nSong 43\nSong 44\nSong 45\nSong 46\nSong 47\nSong 48\nSong 49\nSong 5\nSong 50\nSong 51\nSong 52\nSong 53\nSong 54\nSong 55\nSong 56\nSong 57\nSong 58\nSong 59\nSong 6\nSong 60\nSong 61\nSong 62\nSong 63\nSong 64\nSong 65\nSong 66\nSong 67\nSong 68\nSong 69\nSong 7\nSong 70\nSong 71\nSong 72\nSong 73\nSong 74\nSong 75\nSong 76\nSong 77\nSong 78\nSong 79\nSong 8\nSong 80\nSong 81\nSong 82\nSong 83\nSong 84\nSong 85\nSong 86\nSong 87\nSong 88\nSong 89\nSong 9\nSong 90\nSong 91\nSong 92\nSong 93\nSong 94\nSong 95\nSong 96\nSong 97\nSong 98\nSong 99",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "n = int(input())\nsongs = []\nfor i in range(n):\n    songs.append(input())\nsongs.sort()\nfor song in songs:\n    print(song)\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/324754/step/27",
+   "id": "t6"
+  },
+  {
+   "type": "html",
+   "title": "Глоссарий",
+   "html": "<p><strong>✅ </strong><strong>Метод <code>insert()</code></strong> позволяет вставлять значение в список в заданной позиции. В него передается два аргумента:</p>\n\n<ol>\n\t<li><code>index</code>: индекс, задающий место вставки значения;</li>\n\t<li><code>value</code>: значение, которое требуется вставить.</li>\n</ol>\n\n<p>Когда значение вставляется в список, список расширяется в размере, чтобы разместить новое значение. Значение, которое ранее находилось в заданной индексной позиции, и все элементы после него сдвигаются на одну позицию к концу списка.</p>\n\n<p><strong>✅</strong> <strong>Метод <code>index()</code></strong> возвращает индекс первого элемента, значение которого равняется переданному в метод значению. Таким образом, в метод передается один параметр:</p>\n\n<ol>\n\t<li><code>value</code>: значение, индекс которого требуется найти.</li>\n</ol>\n\n<p>Если элемент в списке не найден, то во время выполнения происходит ошибка.</p>\n\n<p><strong>✅ Метод <code>remove()</code></strong> удаляет первый элемент, значение которого равняется переданному в метод значению. В метод передается один параметр:</p>\n\n<ol>\n\t<li><code>value</code>: значение, которое требуется удалить.</li>\n</ol>\n\n<p>Метод уменьшает размер списка на один элемент. Все элементы после удаленного элемента смещаются на одну позицию к началу списка. Если элемент в списке не найден, то во время выполнения происходит ошибка.</p>\n\n<p><strong>✅ Метод <code>pop()</code></strong> удаляет элемент по указанному индексу и возвращает его. В метод <code>pop()</code> передается один <strong>необязательный</strong> аргумент:</p>\n\n<ol>\n\t<li><code>index</code>: индекс элемента, который требуется удалить.</li>\n</ol>\n\n<p>Если индекс не указан, то метод удаляет и возвращает последний элемент списка. Если список пуст или указан индекс за пределами диапазона, то во время выполнения происходит ошибка.</p>\n\n<p><strong>✅ Метод <code>count()</code></strong> возвращает количество элементов в списке, значения которых равны переданному в метод значению. </p>\n\n<p>Таким образом, в метод передается один параметр:</p>\n\n<ol>\n\t<li><code>value</code>: значение, количество элементов, равных которому, нужно посчитать.</li>\n</ol>\n\n<p>Если значение в списке не найдено, то метод возвращает 0.</p>\n\n<p><strong>✅ Метод <code>reverse()</code> </strong>инвертирует порядок следования значений в списке, то есть меняет его на противоположный.</p>\n\n<p><strong>✅ Метод <code>clear()</code></strong> удаляет все элементы из списка.</p>\n\n<p><strong>✅ Метод <code>copy()</code></strong> создаёт поверхностную копию списка.</p>\n\n<p><strong>✅ Метод <code>sort()</code></strong> сортирует элементы списка по возрастанию или убыванию. По умолчанию метод <code>sort()</code> сортирует список по возрастанию. Если требуется отсортировать список по убыванию, необходимо явно указать параметр <code>reverse = True</code>.</p>\n\n<h3>❤️ Happy Pythoning! 🐍</h3>",
+   "id": "r3"
+  }
+ ]
+}

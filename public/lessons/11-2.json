@@ -1,0 +1,466 @@
+{
+ "id": "11-2",
+ "num": "11.2",
+ "title": "Основы работы со списками",
+ "section": "Списки",
+ "goal": "Урок 11.2 курса «Поколение Python». Задачи проверяются прямо здесь: эталоны и тесты написаны для этого сайта.",
+ "source": "https://stepik.org/lesson/296419/step/1",
+ "steps": [
+  {
+   "type": "html",
+   "title": "Тема урока: основы работы со списками",
+   "html": "<ol>\n\t<li>Встроенные функции <code>len()</code>, <code>sum()</code>, <code>min()</code>, <code>max()</code></li>\n\t<li>Оператор принадлежности <code>in</code></li>\n\t<li>Индексация и срезы</li>\n\t<li>Конкатенация и умножение на число</li>\n\t<li>Отличие списков от строк</li>\n</ol>\n\n<p><strong>Аннотация.</strong> Начинаем работать со списками.</p>\n\n<h3>Основы работы со списками</h3>\n\n<p>Работа со списками очень сильно напоминает работу со строками, поскольку и списки, и строки содержат отдельные элементы. Однако элементы списка могут иметь произвольный тип, а элементами строк всегда являются символы. Многое из того, что мы делали со строками, доступно и при работе со списками.</p>\n\n<h4>Функция len()</h4>\n\n<p><strong>Длиной списка</strong> называется количество его элементов. Для того чтобы посчитать длину списка, мы используем встроенную функцию <code>len()</code> (от слова length – длина).</p>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>numbers = [2, 4, 6, 8, 10]\nlanguages = ['Python', 'C#', 'C++', 'Java']\n\nprint(len(numbers))      # выводим длину списка numbers\nprint(len(languages))    # выводим длину списка languages\n\nprint(len(['apple', 'banana', 'cherry']))   # выводим длину списка, состоящего из 3 элементов</code></pre>\n\n<p>выводит:</p>\n\n<pre><code>5\n4\n3</code></pre>\n\n<h4>Оператор принадлежности in</h4>\n\n<p>Оператор <code>in</code> позволяет проверить, содержит ли список некоторый элемент.</p>\n\n<p>Рассмотрим следующий код:</p>\n\n<pre><code>numbers = [2, 4, 6, 8, 10]\n\nif 2 in numbers:\n    print('Список numbers содержит число 2')\nelse:\n    print('Список numbers не содержит число 2')</code></pre>\n\n<p>Такой код проверяет, содержит ли список <code>numbers</code> число 2, и выводит соответствующий текст:</p>\n\n<pre><code>Список numbers содержит число 2</code></pre>\n\n<p>Мы можем использовать оператор <code>in</code> вместе с логическим оператором <code>not</code>. Например:</p>\n\n<pre><code>numbers = [2, 4, 6, 8, 10]\n\nif 0 not in numbers:\n    print('Список numbers не содержит нулей')</code></pre>\n\n<h4>Индексация</h4>\n\n<p>При работе со строками мы использовали <strong>индексацию</strong>, то есть обращение к конкретному символу строки по его индексу. Аналогично, можно индексировать и списки.</p>\n\n<p>Для индексации списков в Python используются квадратные скобки <code>[]</code>, в которых указывается индекс (номер) нужного элемента в списке:</p>\n\n<p>Пусть <code>numbers = [2, 4, 6, 8, 10]</code>.</p>\n\n<p>Таблица ниже показывает, как работает индексация:</p>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Выражение</th>\n\t\t\t<th>Результат</th>\n\t\t\t<th>Пояснение</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td><code>numbers[0]</code></td>\n\t\t\t<td>2</td>\n\t\t\t<td>первый элемент списка</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td><code>numbers[1]</code></td>\n\t\t\t<td>4</td>\n\t\t\t<td>второй элемент списка</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td><code>numbers[2]</code></td>\n\t\t\t<td>6</td>\n\t\t\t<td>третий элемент списка</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td><code>numbers[3]</code></td>\n\t\t\t<td>8</td>\n\t\t\t<td>четвертый элемент списка</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td><code>numbers[4]</code></td>\n\t\t\t<td>10</td>\n\t\t\t<td>пятый элемент списка</td>\n\t\t</tr>\n\t</tbody>\n</table>\n\n<p><img src=\"https://ucarecdn.stepik.net/9efde934-7d44-417e-a5e1-59d6a61474ec/\" alt=\"\" loading=\"lazy\">    Обратите внимание: первый элемент списка <code>numbers[0]</code>, а не <code>numbers[1]</code>. Программисты же всё считают с нуля.</p>\n\n<p>Так же, как и в строках, для нумерации с конца разрешены отрицательные индексы.</p>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Выражение</th>\n\t\t\t<th>Результат</th>\n\t\t\t<th>Пояснение</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td><code>numbers[-1]</code></td>\n\t\t\t<td>10</td>\n\t\t\t<td>пятый элемент списка</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td><code>numbers[-2]</code></td>\n\t\t\t<td>8</td>\n\t\t\t<td>четвертый элемент списка</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td><code>numbers[-3]</code></td>\n\t\t\t<td>6</td>\n\t\t\t<td>третий элемент списка</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td><code>numbers[-4]</code></td>\n\t\t\t<td>4</td>\n\t\t\t<td>второй элемент списка</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td><code>numbers[-5]</code></td>\n\t\t\t<td>2</td>\n\t\t\t<td>первый элемент списка</td>\n\t\t</tr>\n\t</tbody>\n</table>\n\n<p>Как и в строках, попытка обратиться к элементу списка по несуществующему индексу:</p>\n\n<pre><code>print(numbers[17])</code></pre>\n\n<p>приводит к возникновению ошибки:</p>\n\n<pre><code>IndexError: index out of range</code></pre>\n\n<h4>Изменение элементов списка</h4>\n\n<p>Мы можем изменять содержимое списка, обращаясь к нему явно по индексу.</p>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>fruits = ['apple', 'apricot', 'banana', 'cherry', 'kiwi', 'lemon', 'mango']\nfruits[2] = 'orange'\nfruits[-1] = 'peach'\n\nprint(fruits)</code></pre>\n\n<p>выводит:</p>\n\n<pre><code>['apple', 'apricot', 'orange', 'cherry', 'kiwi', 'lemon', 'peach']</code></pre>\n\n<h4>Срезы</h4>\n\n<p>Рассмотрим список <code>numbers = [2, 4, 6, 8, 10]</code>.</p>\n\n<p>С помощью среза мы можем получить несколько элементов списка, создав диапазон индексов, разделенных двоеточием <code>numbers[x:y]</code>.</p>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>print(numbers[1:3])\nprint(numbers[2:5])</code></pre>\n\n<p>выводит:</p>\n\n<pre><code>[4, 6]\n[6, 8, 10]</code></pre>\n\n<p>При построении среза <code>numbers[x:y]</code> первое число – это то место, где начинается срез (<strong>включительно</strong>), а второе – это место, где заканчивается срез (<strong>невключительно</strong>). Разрезая списки, мы создаем новые списки, по сути, подсписки исходного.</p>\n\n<p>При использовании срезов со списками мы также можем опускать второй параметр в срезе <code>numbers[x:]</code> (но поставить двоеточие), тогда срез берется до конца списка. Аналогично если опустить первый параметр <code>numbers[:y]</code>, то можно взять срез от начала списка.</p>\n\n<p> <img src=\"https://ucarecdn.stepik.net/0d4e7e9c-3583-47de-82f1-2d752a0c5f8e/\" alt=\"\" loading=\"lazy\">    Срез <code>numbers[:]</code> возвращает копию исходного списка.</p>\n\n<p>Как и в строках, мы можем использовать отрицательные индексы в срезах списков.</p>\n\n<h4>Использование срезов для изменения элементов в заданном диапазоне</h4>\n\n<p>Для изменения целого диапазона элементов списка можно использовать срезы. Например, если мы хотим перевести на русский язык названия фруктов <code>'banana', 'cherry', 'kiwi'</code>, то это можно сделать с помощью среза.</p>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>fruits = ['apple', 'apricot', 'banana', 'cherry', 'kiwi', 'lemon', 'mango']\nfruits[2:5] = ['банан', 'вишня', 'киви']\n\nprint(fruits)</code></pre>\n\n<p>выводит:</p>\n\n<pre><code>['apple', 'apricot', 'банан', 'вишня', 'киви', 'lemon', 'mango']</code></pre>\n\n<h4>Операция конкатенации + и умножения на число *</h4>\n\n<p>Мы можем применять операторы <code>+</code> и <code>*</code> для списков подобно тому, как мы это делали со строками.</p>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>print([1, 2, 3, 4] + [5, 6, 7, 8])\nprint([7, 8] * 3)\nprint([0] * 10)</code></pre>\n\n<p>выводит:</p>\n\n<pre><code>[1, 2, 3, 4, 5, 6, 7, 8]\n[7, 8, 7, 8, 7, 8]\n[0, 0, 0, 0, 0, 0, 0, 0, 0, 0]</code></pre>\n\n<p><img src=\"https://ucarecdn.stepik.net/0d4e7e9c-3583-47de-82f1-2d752a0c5f8e/\" alt=\"\" loading=\"lazy\">Для генерации списков, состоящих строго из повторяющихся элементов, умножение на число — самый короткий и правильный метод.</p>\n\n<p>Мы также можем использовать расширенные операторы <code>+=</code> и <code>*=</code> при работе со списками.</p>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>a = [1, 2, 3, 4]\nb = [7, 8]\na += b   # добавляем к списку a список b\nb *= 5   # повторяем список b 5 раз \n\nprint(a)\nprint(b)</code></pre>\n\n<p>выводит:</p>\n\n<pre><code>[1, 2, 3, 4, 7, 8]\n[7, 8, 7, 8, 7, 8, 7, 8, 7, 8]</code></pre>\n\n<h4>Встроенные функции sum(), min(), max()</h4>\n\n<p>Встроенная функция <code>sum()</code> принимает в качестве параметра список чисел и вычисляет сумму его элементов.</p>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]\nprint('Сумма всех элементов списка =', sum(numbers))</code></pre>\n\n<p>выводит:</p>\n\n<pre><code>Сумма всех элементов списка = 55</code></pre>\n\n<p>Встроенные функции <code>min()</code> и <code>max()</code> принимают в качестве параметра список и находят минимальный и максимальный элементы соответственно.</p>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>numbers = [3, 4, 10, 3333, 12, -7, -5, 4]\nprint('Минимальный элемент =', min(numbers))\nprint('Максимальный элемент =', max(numbers))</code></pre>\n\n<p>выводит:</p>\n\n<pre><code>Минимальный элемент = -7\nМаксимальный элемент = 3333</code></pre>\n\n<p>Функции <code>min()</code>, <code>max()</code> могут работать не только со списком чисел, но и со списком строк. Сравнение строк мы изучали в <a href=\"https://stepik.org/lesson/1402735/step/1?unit=1419697\" target=\"_blank\" rel=\"noopener noreferrer\">этом</a> уроке.</p>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>numbers = ['8', '9', '10', '11', '12']\nnames = ['Monica', 'Joey', 'Gunther', 'Chandler']\n\nprint('Минимальный элемент =', min(numbers))\nprint('Максимальный элемент =', max(names))</code></pre>\n\n<p>выводит:</p>\n\n<pre><code>Минимальный элемент = 10\nМаксимальный элемент = Monica</code></pre>\n\n<h3>Отличие списков от строк</h3>\n\n<p>Несмотря на всю схожесть списков и строк, есть одно очень важное отличие: строки – <strong>неизменяемые </strong>объекты, а списки – <strong>изменяемые</strong>.</p>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>s = 'abcdefg'\ns[1] = 'x'    # пытаемся изменить 2 символ (по индексу 1) строки </code></pre>\n\n<p>приводит к возникновению ошибки:</p>\n\n<pre><code>TypeError: 'str' object does not support item assignment</code></pre>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>numbers = [1, 2, 3, 4, 5, 6, 7]\nnumbers[1] = 101     # изменяем 2 элемент (по индексу 1) списка\nprint(numbers)</code></pre>\n\n<p>выводит:</p>\n\n<pre><code>[1, 101, 3, 4, 5, 6, 7]</code></pre>\n\n<p><img src=\"https://ucarecdn.stepik.net/0d4e7e9c-3583-47de-82f1-2d752a0c5f8e/\" alt=\"\" loading=\"lazy\"><strong>Запомни:</strong> изменять отдельные символы строк нельзя, однако можно изменять отдельные элементы списков. Для этого используем индексатор и оператор присваивания.</p>\n\n<h3>Примечания</h3>\n\n<p><strong>Примечание 1.</strong> Обратите внимание: если элементом списка является строка, то мы можем брать \"двойной\" индекс – от списка и сразу же от строки.</p>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>books = ['1984', 'О дивный новый мир', '451 градус по Фаренгейту']\n\nprint(books[0][1])\nprint(books[2][4:10])</code></pre>\n\n<p>выводит:</p>\n\n<pre><code>9\nградус</code></pre>\n\n<p><strong>Примечание 2.</strong> Обратите внимание на то, что обращение к списку по индексу возвращает элемент списка, а взятие среза от списка возвращает <strong>новый список</strong> (даже в том случае, если этот новый список будет единичной длины).</p>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>artists = ['Malevich', 'Vasnetsov', 'Monet']\n\nprint(artists[0])\nprint(artists[0:1])</code></pre>\n\n<p>выводит:</p>\n\n<pre><code>Malevich\n['Malevich']</code></pre>\n\n<h3>❤️ Happy Pythoning! 🐍</h3>",
+   "id": "r1"
+  },
+  {
+   "type": "input",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>numbers = [2, 0, 2, 5]\nletters = ['a', 'b']\n\nprint(len(numbers) + len(letters))</code></pre>",
+   "answer": "6",
+   "numeric": true,
+   "id": "q1"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>numbers = [2, 0, 2, 5]\n\nprint(5 in numbers)\nprint(20 not in numbers)</code></pre>",
+   "link": "https://stepik.org/lesson/296419/step/3",
+   "options": [
+    "<code>True<br>False</code>",
+    "<code>True<br>True</code>",
+    "<code>False<br>True</code>",
+    "<code>False<br>False</code>",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    1
+   ],
+   "multiple": false,
+   "id": "q2"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>numbers = [2, 0, 2, 5]\nprint('2' in numbers)</code></pre>\n\n<ul>\n</ul>",
+   "link": "https://stepik.org/lesson/296419/step/4",
+   "options": [
+    "<code>True</code>",
+    "<code>False</code>",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    1
+   ],
+   "multiple": false,
+   "id": "q3"
+  },
+  {
+   "type": "input",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>browsers = ['Firefox', 'Chrome', 'Safari', 'Yandex']\nprint(browsers[3] + ' + ' + browsers[1])\n</code></pre>",
+   "answer": "Yandex + Chrome",
+   "numeric": false,
+   "id": "q4"
+  },
+  {
+   "type": "matching",
+   "title": "В программе определён список",
+   "html": "<p>В программе определён список:</p>\n\n<pre><code>names = ['Jensen', 'Sam', 'Olivia', 'Bill', 'Mark']</code></pre>\n\n<p>Установите соответствие между обращением к списку по индексу и элементом, расположенным по этому индексу.</p>",
+   "link": "https://stepik.org/lesson/296419/step/6",
+   "first": [
+    "<code>names[4]</code>",
+    "<code>names[-3]</code>",
+    "<code>names[0]</code>",
+    "<code>names[1]</code>",
+    "<code>names[-2]</code>"
+   ],
+   "second": [
+    "<code>'Jensen'</code>",
+    "<code>'Olivia'</code>",
+    "<code>'Sam'</code>",
+    "<code>'Mark'</code>",
+    "<code>'Bill'</code>"
+   ],
+   "second_text": [
+    "'Jensen'",
+    "'Olivia'",
+    "'Sam'",
+    "'Mark'",
+    "'Bill'"
+   ],
+   "match": [
+    3,
+    1,
+    0,
+    2,
+    4
+   ],
+   "id": "q5"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код",
+   "html": "<p>Что покажет приведённый ниже код</p>\n\n<pre><code>browsers = ['Firefox', 'Chrome', 'Safari', 'Yandex']\nprint(browsers[4])</code></pre>\n\n<ul>\n</ul>",
+   "link": "https://stepik.org/lesson/296419/step/7",
+   "options": [
+    "<code>Firefox</code>",
+    "<code>Chrome</code>",
+    "<code>Safari</code>",
+    "<code>Yandex</code>",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    4
+   ],
+   "multiple": false,
+   "id": "q6"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>vegetables = ['свекла', 'лук', 'морковь', 'капуста']\nvegetables[1] = 'перец'\n\nprint(vegetables)</code></pre>",
+   "link": "https://stepik.org/lesson/296419/step/8",
+   "options": [
+    "<code>['свекла', 'перец', 'морковь', 'капуста']</code>",
+    "<code>['свекла', 'лук', 'морковь', 'капуста']</code>",
+    "<code>['перец', 'лук', 'морковь', 'капуста']</code>",
+    "<code>['свекла', 'перец', 'лук', 'морковь', 'капуста']</code>",
+    "<code>['перец', 'свекла', 'лук', 'морковь', 'капуста']</code>",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    0
+   ],
+   "multiple": false,
+   "id": "q7"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>friends = ['Chandler', 'Ross', 'Phoebe', 'Rachel']\nfriends[4] = 'Emily'\n\nprint(friends)</code></pre>",
+   "link": "https://stepik.org/lesson/296419/step/9",
+   "options": [
+    "<code>['Chandler', 'Ross', 'Phoebe', 'Rachel']</code>",
+    "<code>['Chandler', 'Ross', 'Phoebe', 'Emily']</code>",
+    "<code>['Chandler', 'Ross', 'Phoebe', 'Rachel', 'Emily']</code>",
+    "<code>['Chandler', 'Ross', 'Phoebe', 'Emily', 'Rachel']</code>",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    4
+   ],
+   "multiple": false,
+   "id": "q8"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>browsers = ['Firefox', 'Chrome', 'Safari', 'Yandex']\nprint(browsers[2:4] + browsers[3:] + browsers[:1])</code></pre>",
+   "link": "https://stepik.org/lesson/296419/step/10",
+   "options": [
+    "<code>SafariYandexYandexFirefox</code>",
+    "<code>['Safari', 'Yandex', 'Yandex']</code>",
+    "<code>['Safari', 'Yandex', 'Yandex', 'Firefox']</code>",
+    "<code>['Chrome', 'Safari', 'Safari', 'Yandex']</code>",
+    "<code>ChromeSafariSafariYandex</code>",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    2
+   ],
+   "multiple": false,
+   "id": "q9"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>subjects = ['physics', 'social science', 'physical education', 'geography']\n\nprint(subjects[1])\nprint(subjects[3:4])</code></pre>\n\n<ul>\n</ul>",
+   "link": "https://stepik.org/lesson/296419/step/11",
+   "options": [
+    "<code>physics</code><br><code>['geography']</code>",
+    "<code>physics</code><br><code>geography</code>",
+    "<code>social science</code><br><code>geography</code>",
+    "<code>physics</code><br><code>[]</code>",
+    "<code>social science</code><br><code>['geography']</code>",
+    "<code>['social science']</code><br><code>geography</code>",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    4
+   ],
+   "multiple": false,
+   "id": "q10"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>browsers = ['Firefox', 'Chrome', 'Safari', 'Yandex']\nbrowsers[1:3] = ['Opera', 'Edge']\n\nprint(browsers)</code></pre>",
+   "link": "https://stepik.org/lesson/296419/step/12",
+   "options": [
+    "<code>['Firefox', 'Chrome', 'Safari', 'Yandex']</code>",
+    "<code>['Firefox', 'Opera', 'Edge', 'Yandex']</code>",
+    "<code>['Firefox', 'Chrome', 'Opera', 'Edge']</code>",
+    "<code>['Opera', 'Edge', 'Safari', 'Yandex']</code>",
+    "<code>['Opera', 'Edge', 'Yandex']</code>",
+    "<code>['Firefox', 'Opera', 'Edge']</code>",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    1
+   ],
+   "multiple": false,
+   "id": "q11"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>browsers = ['Firefox', 'Chrome', 'Safari', 'Yandex']\nprint(browsers[1][-3] + browsers[2][2])</code></pre>",
+   "link": "https://stepik.org/lesson/296419/step/13",
+   "options": [
+    "<code>fh</code>",
+    "<code>of</code>",
+    "<code>rf</code>",
+    "<code>oh</code>",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    1
+   ],
+   "multiple": false,
+   "id": "q12"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>numbers = [1, 2]\nnew_numbers = numbers * 2 + [5, 6] + numbers\n\nprint(new_numbers)</code></pre>",
+   "link": "https://stepik.org/lesson/296419/step/14",
+   "options": [
+    "<code>[2, 4, 5, 6, 1, 2]</code>",
+    "<code>[1, 1, 2, 2, 5, 6, 1, 2]</code>",
+    "<code>[1, 2, 1, 2, 5, 6, 1, 2]</code>",
+    "<code>[1, 2, 1, 2, 5, 6, 1, 2, 1, 2]</code>",
+    "<code>[2, 4, 5, 6, 2, 4]</code>",
+    "<code>[8, 12]</code>",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    2
+   ],
+   "multiple": false,
+   "id": "q13"
+  },
+  {
+   "type": "input",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>numbers = [1, 2, -4, 7]\nprint(min(numbers) + max(numbers))</code></pre>",
+   "answer": "3",
+   "numeric": true,
+   "id": "q14"
+  },
+  {
+   "type": "choice",
+   "title": "Выберите верные утверждения",
+   "html": "<p>Выберите верные утверждения.</p>",
+   "link": "https://stepik.org/lesson/296419/step/16",
+   "options": [
+    "строки – неизменяемые объекты",
+    "строки – изменяемые объекты",
+    "списки – неизменяемые объекты",
+    "списки – изменяемые объекты"
+   ],
+   "right": [
+    0,
+    3
+   ],
+   "multiple": true,
+   "id": "q15"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>numbers = [3, 1, 4, 1, 5]\n\nnumbers[0] = 10\nnumbers[4] = 3\nnumbers[-1] = 9\n\nprint(numbers)</code></pre>",
+   "link": "https://stepik.org/lesson/296419/step/17",
+   "options": [
+    "<code>[3, 3, 4, 10, 9]</code>",
+    "<code>[10, 1, 4, 1, 9]</code>",
+    "<code>[10, 1, 3, 3, 9]</code>",
+    "<code>[3, 1, 4, 1, 5]</code>",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    1
+   ],
+   "multiple": false,
+   "id": "q16"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>s = '31415'\n\ns[0] = '10'\ns[4] = '3'\ns[-1] = '9'\n\nprint(s)</code></pre>",
+   "link": "https://stepik.org/lesson/296419/step/18",
+   "options": [
+    "<code>334109</code>",
+    "<code>101419</code>",
+    "<code>101339</code>",
+    "<code>31415</code>",
+    "<code>101439</code>",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    5
+   ],
+   "multiple": false,
+   "id": "q17"
+  },
+  {
+   "type": "task",
+   "title": "Задача 1",
+   "html": "<p>Используя индексатор, дополните приведённый ниже код так, чтобы он вывел 17-ый (по порядку) элемент списка <code>primes</code>.</p>",
+   "tests": [
+    {
+     "in": "",
+     "out": "59",
+     "shown": true
+    }
+   ],
+   "num": false,
+   "starter": "primes = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71]\n\nprint()",
+   "solution": "primes = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71]\n\nprint(primes[16])\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/296419/step/19",
+   "id": "t1"
+  },
+  {
+   "type": "task",
+   "title": "Задача 2",
+   "html": "<p>Используя индексатор, дополните приведённый ниже код так, чтобы он вывел последний элемент списка <code>primes</code>.</p>",
+   "tests": [
+    {
+     "in": "",
+     "out": "71",
+     "shown": true
+    }
+   ],
+   "num": false,
+   "starter": "primes = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71]\n\nprint()",
+   "solution": "primes = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71]\n\nprint(primes[-1])\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/296419/step/20",
+   "id": "t2"
+  },
+  {
+   "type": "task",
+   "title": "Задача 3",
+   "html": "<p>Используя срезы, дополните приведённый ниже код так, чтобы он вывел первые \\(6\\) элементов списка <code>primes</code>.</p>",
+   "tests": [
+    {
+     "in": "",
+     "out": "[2, 3, 5, 7, 11, 13]",
+     "shown": true
+    }
+   ],
+   "num": false,
+   "starter": "primes = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71]\n\nprint()",
+   "solution": "primes = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71]\n\nprint(primes[:6])\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/296419/step/21",
+   "id": "t3"
+  },
+  {
+   "type": "task",
+   "title": "Задача 4",
+   "html": "<p>Дополните приведённый ниже код так, чтобы он вывел <strong>сумму</strong> минимального и максимального элементов списка <code>numbers</code>.</p>",
+   "tests": [
+    {
+     "in": "",
+     "out": "13.6618",
+     "shown": true
+    }
+   ],
+   "num": true,
+   "starter": "numbers = [12.5, 3.1415, 2.718, 9.8, 1.414, 1.1618, 1.324]\n\nprint()",
+   "solution": "numbers = [12.5, 3.1415, 2.718, 9.8, 1.414, 1.1618, 1.324]\n\nprint(min(numbers) + max(numbers))\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/296419/step/22",
+   "id": "t4"
+  },
+  {
+   "type": "task",
+   "title": "Задача 5",
+   "html": "<p>Дополните приведённый ниже код так, чтобы он вывел среднее арифметическое элементов списка <code>evens</code>.</p>",
+   "tests": [
+    {
+     "in": "",
+     "out": "11.0",
+     "shown": true
+    }
+   ],
+   "num": true,
+   "starter": "evens = [2, 4, 6, 8, 10, 12, 14, 16, 18, 20]\naverage = \n\nprint(average)",
+   "solution": "evens = [2, 4, 6, 8, 10, 12, 14, 16, 18, 20]\naverage = sum(evens) / len(evens)\n\nprint(average)\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/296419/step/23",
+   "id": "t5"
+  },
+  {
+   "type": "task",
+   "title": "Задача 6",
+   "html": "<p>Дополните приведённый ниже код так, чтобы элемент списка имеющий значение <code>Green</code> заменился на значение <code>Зеленый</code>, а элемент <code>Violet</code> – на <code>Фиолетовый</code>. Далее необходимо вывести полученный список.</p>",
+   "tests": [
+    {
+     "in": "",
+     "out": "['Red', 'Orange', 'Yellow', 'Зеленый', 'Blue', 'Indigo', 'Фиолетовый']",
+     "shown": true
+    }
+   ],
+   "num": false,
+   "starter": "rainbow = ['Red', 'Orange', 'Yellow', 'Green', 'Blue', 'Indigo', 'Violet']\n\n\nprint()",
+   "solution": "rainbow = ['Red', 'Orange', 'Yellow', 'Green', 'Blue', 'Indigo', 'Violet']\n\nrainbow[3] = 'Зеленый'\nrainbow[-1] = 'Фиолетовый'\n\nprint(rainbow)\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/296419/step/24",
+   "id": "t6"
+  },
+  {
+   "type": "task",
+   "title": "Задача 7",
+   "html": "<p>Дополните приведённый ниже код так, чтобы он вывел \"перевёрнутый\" список <code>languages</code> (то есть элементы будут идти в обратном порядке).</p>\n\n<p><strong>Примечание.</strong> Для вывода списка воспользуйтесь функцией <code>print()</code>.</p>",
+   "tests": [
+    {
+     "in": "",
+     "out": "['Lahnda', 'Japanese', 'Russian', 'Portuguese', 'Bengali', 'Arabic', 'Hindi', 'English', 'Spanish', 'Chinese']",
+     "shown": true
+    }
+   ],
+   "num": false,
+   "starter": "languages = ['Chinese', 'Spanish', 'English', 'Hindi', 'Arabic', 'Bengali', 'Portuguese', 'Russian', 'Japanese', 'Lahnda']",
+   "solution": "languages = ['Chinese', 'Spanish', 'English', 'Hindi', 'Arabic', 'Bengali', 'Portuguese', 'Russian', 'Japanese', 'Lahnda']\n\nprint(languages[::-1])\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/296419/step/25",
+   "id": "t7"
+  },
+  {
+   "type": "task",
+   "title": "Задача 8",
+   "html": "<p>Используя операторы конкатенации (<code>+</code>) и умножения списка на число (<code>*</code>), дополните приведённый ниже код так, чтобы он вывел следующий список:</p>\n\n<pre><code>[1, 2, 3, 1, 2, 3, 6, 6, 6, 6, 6, 6, 6, 6, 6, 7, 8, 9, 10, 11, 12, 13]</code></pre>",
+   "tests": [
+    {
+     "in": "",
+     "out": "[1, 2, 3, 1, 2, 3, 6, 6, 6, 6, 6, 6, 6, 6, 6, 7, 8, 9, 10, 11, 12, 13]",
+     "shown": true
+    }
+   ],
+   "num": false,
+   "starter": "numbers1 = [1, 2, 3]\nnumbers2 = [6]\nnumbers3 = [7, 8, 9, 10, 11, 12, 13]\n\nprint()",
+   "solution": "numbers1 = [1, 2, 3]\nnumbers2 = [6]\nnumbers3 = [7, 8, 9, 10, 11, 12, 13]\n\nprint(numbers1 * 2 + numbers2 * 9 + numbers3)\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/296419/step/26",
+   "id": "t8"
+  },
+  {
+   "type": "html",
+   "title": "Глоссарий",
+   "html": "<p><strong>✅ Длиной списка</strong> называется количество его элементов. Для того чтобы посчитать длину списка, мы используем встроенную функцию <code>len()</code> (от слова length – длина).</p>\n\n<p><strong>✅ Оператор <code>in</code></strong> позволяет проверить, содержит ли список некоторый элемент.</p>\n\n<p><strong>✅ Индексация списков</strong> – обращение к конкретному элементу в списке по его индексу с помощью квадратных скобок. Индексация начинается с <code>0</code>. Так же, как и в строках, для нумерации с конца разрешены отрицательные индексы.</p>\n\n<p><strong>✅ </strong>Обращение к элементу по несуществующему индексу <strong>приводит к ошибке</strong>.</p>\n\n<p><strong>✅ С помощью среза</strong> можно получить несколько элементов списка, создав диапазон индексов, разделенных двоеточием:</p>\n\n<ul>\n\t<li>при построении среза <code>lst[x:y]</code> первое число – это то место, где начинается срез (<strong>включительно</strong>), а второе – это место, где заканчивается срез (<strong>невключительно</strong>)</li>\n\t<li>если опустить второй параметр в срезе <code>lst[x:]</code> (но поставить двоеточие), то срез берется до конца списка</li>\n\t<li>если опустить первый параметр <code>lst[:y]</code>, то можно взять срез от начала списка</li>\n\t<li>срез <code>lst[:]</code> возвращает копию исходного списка</li>\n</ul>\n\n<p><strong>✅ </strong>Для изменения целого диапазона элементов списка можно использовать срезы.</p>\n\n<p><strong>✅ </strong>Обращение к списку по индексу возвращает элемент списка, а взятие среза от списка возвращает <strong>новый список</strong> (даже в том случае, если этот новый список будет единичной длины).</p>\n\n<p><strong>✅ Конкатенация</strong> списков:</p>\n\n<pre><code>print([1, 2] + [3, 4])     # [1, 2, 3, 4]</code></pre>\n\n<p><strong>✅ Умножение списка на число:</strong></p>\n\n<pre><code>print([0] * 5)    # [0, 0, 0, 0, 0]</code></pre>\n\n<p><strong>✅ Встроенная функция <code>sum()</code></strong> принимает в качестве параметра список чисел и вычисляет сумму его элементов.</p>\n\n<p><strong>✅ Встроенные функции <code>min()</code></strong> и <strong><code>max()</code></strong> принимают в качестве параметра список и находят минимальный и максимальный элементы соответственно.</p>\n\n<p><strong>✅ </strong>Строки — <strong>неизменяемые </strong>объекты, а списки – <strong>изменяемые</strong>. Изменять отдельные символы строк нельзя, однако можно изменять отдельные элементы списков:</p>\n\n<pre><code>numbers = [1, 2, 3, 4, 5, 6, 7]\nnumbers[1] = 101     # изменяем 2 элемент (по индексу 1) списка\nprint(numbers)</code></pre>\n\n<h3>❤️ Happy Pythoning! 🐍</h3>",
+   "id": "r2"
+  }
+ ]
+}

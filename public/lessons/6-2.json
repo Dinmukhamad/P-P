@@ -1,0 +1,770 @@
+{
+ "id": "6-2",
+ "num": "6.2",
+ "title": "Строковый тип данных",
+ "section": "Типы данных",
+ "goal": "Урок 6.2 курса «Поколение Python». Задачи проверяются прямо здесь: эталоны и тесты написаны для этого сайта.",
+ "source": "https://stepik.org/lesson/265115/step/1",
+ "steps": [
+  {
+   "type": "html",
+   "title": "Тема урока: строковый тип данных",
+   "html": "<ol>\n\t<li>Строковый тип данных <code>str</code></li>\n\t<li>Функции <code>len()</code> и <code>str()</code></li>\n\t<li>Конкатенация строк</li>\n\t<li>Умножение строки на число</li>\n\t<li>Оператор <code>in</code></li>\n</ol>\n\n<p><strong>Аннотация.</strong> Поговорим о строковом типе данных и научимся использовать встроенные функции <code>len()</code>, <code>str()</code>, а также работать с операторами <code>+</code>, <code>*</code>, <code>in</code>.</p>\n\n<h3>Строковый тип данных</h3>\n\n<p>Строковый тип данных, как и числовой, очень часто используется в программировании. В Python строковый тип данных имеет название <code>str</code> (сокращение от string – строка, струна, ряд).</p>\n\n<p>Для создания строковой переменной (литерала), мы должны заключить необходимый текст в кавычки. В Python можно использовать как одинарные кавычки, так и двойные:</p>\n\n<pre><code>s1 = 'Python rocks!'\ns2 = \"Python rocks!\"</code></pre>\n\n<p>Напомним, что по умолчанию команда <code>input()</code> считывает именно строку текста:</p>\n\n<pre><code>s = input()                       # переменная s имеет строковый тип str</code></pre>\n\n<p>Для задания пустой строки, мы используем две кавычки одинакового типа:</p>\n\n<pre><code>s1 = ''                           # пустая строка\ns2 = ' '                          # строка, состоящая из одного символа пробела</code></pre>\n\n<p>Не стоит путать пустую строку и строку состоящую из одного символа пробела. Это абсолютно разные строки.</p>\n\n<h4>Длина строки</h4>\n\n<p>Длиной строки называется количество символов, из которых она состоит. Чтобы посчитать длину строки используем встроенную функцию <code>len()</code> (от слова length – длина).</p>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>s1 = 'abcdef'\nlength1 = len(s1)                 # считаем длину строки из переменной s1\nlength2 = len('Python rocks!')    # считаем длину строкового литерала\nprint(length1)\nprint(length2)</code></pre>\n\n<p>выводит:</p>\n\n<pre><code>6\n13</code></pre>\n\n<p><img src=\"https://ucarecdn.stepik.net/b6c3cff3-47c0-4d58-b498-277be7619f75/\" alt=\"\" loading=\"lazy\">   При подсчете длины строки считаются все символы, включая пробелы.</p>\n\n<h4>Преобразование чисел в строку</h4>\n\n<p>Для преобразования строки к числу мы использовали функции <code>int()</code> и <code>float()</code>. Для обратного преобразования, то есть из числа в строку мы используем функцию <code>str()</code>.</p>\n\n<p>Рассмотрим следующий программный код:</p>\n\n<pre><code>num1 = 1777                       # целое число\nnum2 = 17.77                      # число с плавающей точкой\ns1 = str(num1)                    # преобразовали целое число в строку '1777'\ns2 = str(num2)                    # преобразовали число с плавающей точкой в строку '17.77'</code></pre>\n\n<p><img src=\"https://ucarecdn.stepik.net/b6c3cff3-47c0-4d58-b498-277be7619f75/\" alt=\"\" loading=\"lazy\">Иногда работать со строками намного проще, чем с числами. Даже если в условии задачи сказано, что дается число, нам ничто не мешает работать с ним как со строкой.</p>\n\n<h3>Конкатенация строк</h3>\n\n<p>Строки, как и числа, можно складывать. Операция сложения строк называется <strong>конкатенацией </strong>или <strong>сцеплением</strong>.</p>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>s1 = 'ab' + 'bc'\ns2 = 'bc' + 'ab'\ns3 = s1 + s2 + '!!'\nprint(s1)\nprint(s2)\nprint(s3)</code></pre>\n\n<p>выводит:</p>\n\n<pre><code>abbc\nbcab\nabbcbcab!!</code></pre>\n\n<p>Операция сложения строк в отличие от операции сложения чисел не является <a href=\"https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D0%BC%D0%BC%D1%83%D1%82%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D0%B0%D1%8F_%D0%BE%D0%BF%D0%B5%D1%80%D0%B0%D1%86%D0%B8%D1%8F\" target=\"_blank\" rel=\"noopener noreferrer\">коммутативной</a>, то есть, от перестановки мест слагаемых строк результат меняется!</p>\n\n<p>С помощью конкатенации строк можно эмулировать вывод данных, который раньше мы делали используя необязательные параметры <code>sep</code> и <code>end</code>. Следующие две строки кода делают одно и то же:</p>\n\n<pre><code>print('a', 'b', 'c', sep='*', end='!')\nprint()  # переход на новую строку\nprint('a' + '*' + 'b' + '*' + 'c' + '!')</code></pre>\n\n<p>Приведённый выше код выводит:</p>\n\n<pre><code>a*b*c!\na*b*c!</code></pre>\n\n<h3>Умножение строки на число</h3>\n\n<p>В Python также можно умножать строку на целое неотрицательное число. Такой оператор повторяет строку указанное количество раз.</p>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>s = 'Hi' * 4\nprint(s)</code></pre>\n\n<p>выводит:</p>\n\n<pre><code>HiHiHiHi</code></pre>\n\n<p>Оператор умножения строки на число (repetition) очень удобен на практике. Например, мы хотим распечатать строку, состоящую из 75 символов <code>-</code>. Мы можем это сделать с помощью кода:</p>\n\n<pre><code>print('-' * 75)</code></pre>\n\n<p>Приведённый выше код выводит:</p>\n\n<pre><code>---------------------------------------------------------------------------</code></pre>\n\n<p><img src=\"https://ucarecdn.stepik.net/a7deea69-8a80-4a7e-a289-f4acea24d383/\" alt=\"\" loading=\"lazy\">  Строку можно умножать на число (и наоборот), но нельзя строку умножать на строку.</p>\n\n<h3><strong>Примечания</strong></h3>\n\n<p><strong>Примечание 1.</strong> Тройные кавычки в Python используются для многострочного (multiline) текста. Например,</p>\n\n<pre><code>text = '''Python is an interpreted, high-level, general-purpose programming language.\nCreated by Guido van Rossum and first released in 1991, Python design \nphilosophy emphasizes code readability with its notable use of significant whitespace.'''</code></pre>\n\n<p><strong>Примечание 2.</strong> На первый взгляд может показаться странным, что можно использовать как одинарные, так и двойные кавычки, однако такой подход позволяет очень легко добавлять в строку нужные кавычки.</p>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>s1 = 'Мы можем использовать в одиночных кавычках двойные кавычки \"Война и мир\"'\ns2 = \"Мы можем использовать в двойных кавычках одиночные кавычки 'Война и мир'\"\nprint(s1)\nprint(s2)</code></pre>\n\n<p>выводит:</p>\n\n<pre><code>Мы можем использовать в одиночных кавычках двойные кавычки \"Война и мир\"\nМы можем использовать в двойных кавычках одиночные кавычки 'Война и мир'</code></pre>\n\n<p><strong>Примечание 3.</strong> Обратите внимание: при умножении строки на \\(0\\) получается пустая строка.</p>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>print('I love C++' * 0 == '')</code></pre>\n\n<p>выводит:</p>\n\n<pre><code>True</code></pre>\n\n<h3>❤️ Happy Pythoning! 🐍</h3>",
+   "id": "r1"
+  },
+  {
+   "type": "matching",
+   "title": "Соотнесите строки с их длинами",
+   "html": "<p>Соотнесите строки с их длинами.</p>",
+   "link": "https://stepik.org/lesson/265115/step/2",
+   "first": [
+    "<code>мяу</code>",
+    "<code>му</code>",
+    "<code>кукареку</code>",
+    "<code>игого</code>",
+    "<code>куку</code>"
+   ],
+   "second": [
+    "<code>5</code>",
+    "<code>3</code>",
+    "<code>8</code>",
+    "<code>4</code>",
+    "<code>2</code>"
+   ],
+   "second_text": [
+    "5",
+    "3",
+    "8",
+    "4",
+    "2"
+   ],
+   "match": [
+    1,
+    4,
+    2,
+    0,
+    3
+   ],
+   "id": "q1"
+  },
+  {
+   "type": "matching",
+   "title": "Соотнесите строки с выражениями, которые их формируют",
+   "html": "<p>Соотнесите строки с выражениями, которые их формируют.</p>",
+   "link": "https://stepik.org/lesson/265115/step/3",
+   "first": [
+    "<code>'гав' * 0</code>",
+    "<code>'ко' * 3</code>",
+    "<code>'к' + 'ря'</code>",
+    "<code>'c' + 'c' + 'c' + 1 * 'c'</code>",
+    "<code>'б' + 'e' * 4</code>"
+   ],
+   "second": [
+    "<code>'бееее'</code>",
+    "<code>''</code>",
+    "<code>'сссс'</code>",
+    "<code>'кококо'</code>",
+    "<code>'кря'</code>"
+   ],
+   "second_text": [
+    "'бееее'",
+    "''",
+    "'сссс'",
+    "'кококо'",
+    "'кря'"
+   ],
+   "match": [
+    1,
+    3,
+    4,
+    2,
+    0
+   ],
+   "id": "q2"
+  },
+  {
+   "type": "input",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>print('ква' * 2 + 'хрю' * 2)</code></pre>",
+   "answer": "кваквахрюхрю",
+   "numeric": false,
+   "id": "q3"
+  },
+  {
+   "type": "input",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>print(('ка' + 'р' * 3) * 2)</code></pre>",
+   "answer": "каррркаррр",
+   "numeric": false,
+   "id": "q4"
+  },
+  {
+   "type": "input",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>print('123' * 3 + '456' * 2 + '789' * 1)</code></pre>",
+   "answer": "123123123456456789",
+   "numeric": false,
+   "id": "q5"
+  },
+  {
+   "type": "input",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>mystr = 'да'\nmystr = mystr + 'нет'\nmystr = mystr + 'да'\nprint(mystr)</code></pre>",
+   "answer": "данетда",
+   "numeric": false,
+   "id": "q6"
+  },
+  {
+   "type": "input",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>str1 = '1'\nstr2 = str1 + '2' + str1\nstr3 = str2 + '3' + str2\nstr4 = str3 + '4' + str3\nprint(str4)</code></pre>",
+   "answer": "121312141213121",
+   "numeric": false,
+   "id": "q7"
+  },
+  {
+   "type": "fill-blanks",
+   "title": "Для каждого выражения запишите строку, которую оно формирует (без кавычек)",
+   "html": "<p>Для каждого выражения запишите строку, которую оно формирует (без кавычек).</p>",
+   "link": "https://stepik.org/lesson/265115/step/9",
+   "parts": [
+    {
+     "t": "text",
+     "html": "<code>'мя' * 1 + 'ууу'</code> →"
+    },
+    {
+     "t": "input",
+     "options": []
+    },
+    {
+     "t": "text",
+     "html": "<br><code>'тяф' + 4 * 'тя'</code> →"
+    },
+    {
+     "t": "input",
+     "options": []
+    },
+    {
+     "t": "text",
+     "html": "<br><code>'му' + 'му' * 0</code> →"
+    },
+    {
+     "t": "input",
+     "options": []
+    },
+    {
+     "t": "text",
+     "html": "<br><code>'чик' + 0 * 'чик' + 'чи' + 'р' + 'ик'</code> →"
+    },
+    {
+     "t": "input",
+     "options": []
+    },
+    {
+     "t": "text",
+     "html": "<br><code>'ж' * 3 + 'ж' * 1</code> →"
+    },
+    {
+     "t": "input",
+     "options": []
+    }
+   ],
+   "blanks": [
+    [
+     "мяууу"
+    ],
+    [
+     "тяфтятятятя"
+    ],
+    [
+     "му"
+    ],
+    [
+     "чикчирик"
+    ],
+    [
+     "жжжж"
+    ]
+   ],
+   "id": "q8"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>num1 = 32\nnum2 = 33\nprint(str(num1) + str(num2))\nprint(str(num2) + str(num1))</code></pre>",
+   "link": "https://stepik.org/lesson/265115/step/10",
+   "options": [
+    "<code>65<br>65</code>",
+    "<code>3233<br>3332</code>",
+    "<code>3332<br>3233</code>",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    1
+   ],
+   "multiple": false,
+   "id": "q9"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>print('фыр-фыр' == \"фыр-фыр\")\nprint('фью-фью' == 'фью-фью')</code></pre>",
+   "link": "https://stepik.org/lesson/265115/step/11",
+   "options": [
+    "<code>True<br>True</code>",
+    "<code>True<br>False</code>",
+    "<code>False<br>True</code>",
+    "<code>False<br>False</code>",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    0
+   ],
+   "multiple": false,
+   "id": "q10"
+  },
+  {
+   "type": "task",
+   "title": "Напишите программу, которая выводит текст",
+   "html": "<p>Напишите программу, которая выводит текст:</p>\n\n<pre><code>\"Python is a great language!\", said Fred. \"I don't ever remember having this much fun before.\"</code></pre>\n\n<p><strong>Примечание.</strong> Используйте конкатенацию строк.</p>\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\t\t<tr>\n\t\t<td>1</td>\n\t\t<td><pre><code></code></pre></td>\n\t\t<td><pre><code>\"Python is a great language!\", said Fred. \"I don't ever remember having this much fun before.\"</code></pre></td>\n\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "",
+     "out": "\"Python is a great language!\", said Fred. \"I don't ever remember having this much fun before.\"",
+     "shown": true
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "print('\"Python is a great language!\"' + ', said Fred. ' + '\"I don' + \"'\" + 't ever remember having this much fun before.\"')\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/265115/step/12",
+   "id": "t1"
+  },
+  {
+   "type": "task",
+   "title": "What's Your Name?",
+   "html": "<h3>What's Your Name?</h3>\n\n<p>Напишите программу, которая считывает с клавиатуры две строки – имя и фамилию пользователя – и выводит фразу:</p>\n\n<pre><code>Hello &lt;введённое имя&gt; &lt;введённая фамилия&gt;! You have just delved into Python</code></pre>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаются две строки (имя и фамилия), каждая на отдельной строке.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести текст в соответствии с условием задачи.</p>\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\t\t<tr>\n\t\t<td>1</td>\n\t\t<td><pre><code>Anthony\nJoshua</code></pre></td>\n\t\t<td><pre><code>Hello Anthony Joshua! You have just delved into Python</code></pre></td>\n\t</tr>\n\t\t<tr>\n\t\t<td>2</td>\n\t\t<td><pre><code>Michael\nJordan</code></pre></td>\n\t\t<td><pre><code>Hello Michael Jordan! You have just delved into Python</code></pre></td>\n\t</tr>\n\t\t<tr>\n\t\t<td>3</td>\n\t\t<td><pre><code>Leonardo\nDiCaprio</code></pre></td>\n\t\t<td><pre><code>Hello Leonardo DiCaprio! You have just delved into Python</code></pre></td>\n\t</tr>\n\t\t<tr>\n\t\t<td>4</td>\n\t\t<td><pre><code>Elon\nMusk</code></pre></td>\n\t\t<td><pre><code>Hello Elon Musk! You have just delved into Python</code></pre></td>\n\t</tr>\n\t\t<tr>\n\t\t<td>5</td>\n\t\t<td><pre><code>Steve\nJobs</code></pre></td>\n\t\t<td><pre><code>Hello Steve Jobs! You have just delved into Python</code></pre></td>\n\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "Anthony\nJoshua",
+     "out": "Hello Anthony Joshua! You have just delved into Python",
+     "shown": true
+    },
+    {
+     "in": "Michael\nJordan",
+     "out": "Hello Michael Jordan! You have just delved into Python",
+     "shown": true
+    },
+    {
+     "in": "Leonardo\nDiCaprio",
+     "out": "Hello Leonardo DiCaprio! You have just delved into Python",
+     "shown": true
+    },
+    {
+     "in": "Elon\nMusk",
+     "out": "Hello Elon Musk! You have just delved into Python",
+     "shown": false
+    },
+    {
+     "in": "Steve\nJobs",
+     "out": "Hello Steve Jobs! You have just delved into Python",
+     "shown": false
+    },
+    {
+     "in": "A\nB",
+     "out": "Hello A B! You have just delved into Python",
+     "shown": false
+    },
+    {
+     "in": "Иван\nПетров",
+     "out": "Hello Иван Петров! You have just delved into Python",
+     "shown": false
+    },
+    {
+     "in": "Mary Ann\nSmith-Jones",
+     "out": "Hello Mary Ann Smith-Jones! You have just delved into Python",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "name = input()\nsurname = input()\nprint('Hello ' + name + ' ' + surname + '! You have just delved into Python')\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/265115/step/13",
+   "id": "t2"
+  },
+  {
+   "type": "task",
+   "title": "Футбольная команда ⚽",
+   "html": "<h3>Футбольная команда ⚽</h3>\n\n<p>Напишите программу, которая считывает с клавиатуры название футбольной команды и выводит информацию о ней в следующем формате:</p>\n\n<pre><code>Футбольная команда &lt;название футбольной команды&gt; имеет длину &lt;длина названия футбольной команды&gt; символов</code></pre>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаётся одна строка: название футбольной команды.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести текст в соответствии с условием задачи.</p>\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\t\t<tr>\n\t\t<td>1</td>\n\t\t<td><pre><code>Barcelona</code></pre></td>\n\t\t<td><pre><code>Футбольная команда Barcelona имеет длину 9 символов</code></pre></td>\n\t</tr>\n\t\t<tr>\n\t\t<td>2</td>\n\t\t<td><pre><code>Real Madrid</code></pre></td>\n\t\t<td><pre><code>Футбольная команда Real Madrid имеет длину 11 символов</code></pre></td>\n\t</tr>\n\t\t<tr>\n\t\t<td>3</td>\n\t\t<td><pre><code>Manchester United</code></pre></td>\n\t\t<td><pre><code>Футбольная команда Manchester United имеет длину 17 символов</code></pre></td>\n\t</tr>\n\t\t<tr>\n\t\t<td>4</td>\n\t\t<td><pre><code>Milan</code></pre></td>\n\t\t<td><pre><code>Футбольная команда Milan имеет длину 5 символов</code></pre></td>\n\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "Barcelona",
+     "out": "Футбольная команда Barcelona имеет длину 9 символов",
+     "shown": true
+    },
+    {
+     "in": "Real Madrid",
+     "out": "Футбольная команда Real Madrid имеет длину 11 символов",
+     "shown": true
+    },
+    {
+     "in": "Manchester United",
+     "out": "Футбольная команда Manchester United имеет длину 17 символов",
+     "shown": true
+    },
+    {
+     "in": "Milan",
+     "out": "Футбольная команда Milan имеет длину 5 символов",
+     "shown": true
+    },
+    {
+     "in": "A",
+     "out": "Футбольная команда A имеет длину 1 символов",
+     "shown": false
+    },
+    {
+     "in": "Зенит",
+     "out": "Футбольная команда Зенит имеет длину 5 символов",
+     "shown": false
+    },
+    {
+     "in": "Borussia Dortmund 09",
+     "out": "Футбольная команда Borussia Dortmund 09 имеет длину 20 символов",
+     "shown": false
+    },
+    {
+     "in": "PSG",
+     "out": "Футбольная команда PSG имеет длину 3 символов",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "team = input()\nprint('Футбольная команда ' + team + ' имеет длину ' + str(len(team)) + ' символов')\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/265115/step/14",
+   "id": "t3"
+  },
+  {
+   "type": "task",
+   "title": "Три города 🏙️",
+   "html": "<h3>Три города 🏙️</h3>\n\n<p>Даны названия трёх городов. Напишите программу, которая определяет самое короткое и самое длинное название города.</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаются названия трёх городов, каждое на отдельной строке.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести самое короткое и длинное название города, каждое на отдельной строке.</p>\n\n<p><strong>Примечание.</strong> Гарантируется, что длины названий всех трёх городов различны.</p>\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\t\t<tr>\n\t\t<td>1</td>\n\t\t<td><pre><code>Москва\nСанкт-Петербург\nЕкатеринбург</code></pre></td>\n\t\t<td><pre><code>Москва\nСанкт-Петербург</code></pre></td>\n\t</tr>\n\t\t<tr>\n\t\t<td>2</td>\n\t\t<td><pre><code>Нью-Йорк\nВашингтон\nЧикаго</code></pre></td>\n\t\t<td><pre><code>Чикаго\nВашингтон</code></pre></td>\n\t</tr>\n\t\t<tr>\n\t\t<td>3</td>\n\t\t<td><pre><code>Париж\nМарсель\nЛион</code></pre></td>\n\t\t<td><pre><code>Лион\nМарсель</code></pre></td>\n\t</tr>\n\t\t<tr>\n\t\t<td>4</td>\n\t\t<td><pre><code>Лондон\nБирмингем\nЛидс</code></pre></td>\n\t\t<td><pre><code>Лидс\nБирмингем</code></pre></td>\n\t</tr>\n\t\t<tr>\n\t\t<td>5</td>\n\t\t<td><pre><code>Москва\nЕкатеринбург\nСанкт-Петербург</code></pre></td>\n\t\t<td><pre><code>Москва\nСанкт-Петербург</code></pre></td>\n\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "Москва\nСанкт-Петербург\nЕкатеринбург",
+     "out": "Москва\nСанкт-Петербург",
+     "shown": true
+    },
+    {
+     "in": "Нью-Йорк\nВашингтон\nЧикаго",
+     "out": "Чикаго\nВашингтон",
+     "shown": true
+    },
+    {
+     "in": "Париж\nМарсель\nЛион",
+     "out": "Лион\nМарсель",
+     "shown": true
+    },
+    {
+     "in": "Лондон\nБирмингем\nЛидс",
+     "out": "Лидс\nБирмингем",
+     "shown": false
+    },
+    {
+     "in": "Москва\nЕкатеринбург\nСанкт-Петербург",
+     "out": "Москва\nСанкт-Петербург",
+     "shown": false
+    },
+    {
+     "in": "Ош\nУфа\nОмск",
+     "out": "Ош\nОмск",
+     "shown": false
+    },
+    {
+     "in": "Владивосток\nТула\nКазань",
+     "out": "Тула\nВладивосток",
+     "shown": false
+    },
+    {
+     "in": "Рим\nБерлин\nМадрид-Сити",
+     "out": "Рим\nМадрид-Сити",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "a = input()\nb = input()\nc = input()\nshortest = a\nlongest = a\nif len(b) < len(shortest):\n    shortest = b\nif len(c) < len(shortest):\n    shortest = c\nif len(b) > len(longest):\n    longest = b\nif len(c) > len(longest):\n    longest = c\nprint(shortest)\nprint(longest)\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/265115/step/15",
+   "id": "t4"
+  },
+  {
+   "type": "task",
+   "title": "Арифметические строки",
+   "html": "<h3>Арифметические строки</h3>\n\n<p>Вводятся 3 строки в случайном порядке. Напишите программу, которая выясняет, можно ли из <strong>длин</strong> этих строк построить арифметическую прогрессию.</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаются три строки, каждая на отдельной строке.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести строку «YES» (без кавычек), если из длин введённых слов можно построить арифметическую прогрессию, или «NO» (без кавычек) в противном случае.</p>\n\n<p><strong>Примечание.</strong> Почитать про арифметическую прогрессию можно по <a href=\"https://ru.wikipedia.org/wiki/%D0%90%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B5%D1%81%D1%81%D0%B8%D1%8F\" target=\"_blank\" rel=\"noopener noreferrer\">ссылке</a>.</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>abc\na\nabcde</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>YES</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>2434\n90099\n21</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>NO</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>aaaaaaaaaa10\n1111111Nm\n22222r</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>YES</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>rooooooooooooooooorr\nqqqqqqqewrtyyyy234\n1112hhhhhhhhhhhhrrr</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>YES</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>5</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>rrr\nPython3.8\nPsyq</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>NO</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>6</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>weeeeeee2\neeeegggggggggg\n3444</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>YES</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>7</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>a\n123\n1234a</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>YES</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>8</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>EDDY\nforrest\nvinny</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>NO</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>9</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>r\nbggggggggg4\nrsfffh</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>YES</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>10</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>aaaaaa\nbbbbbbbb\ncccccc</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>NO</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>11</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>а\nиии\n12345678</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>NO</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>12</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>1\n666666\n999999999</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>NO</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>13</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>11\n2024\n26</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>NO</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>14</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>@@\n##\n!!**</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>NO</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "abc\na\nabcde",
+     "out": "YES",
+     "shown": true
+    },
+    {
+     "in": "2434\n90099\n21",
+     "out": "NO",
+     "shown": true
+    },
+    {
+     "in": "aaaaaaaaaa10\n1111111Nm\n22222r",
+     "out": "YES",
+     "shown": true
+    },
+    {
+     "in": "rooooooooooooooooorr\nqqqqqqqewrtyyyy234\n1112hhhhhhhhhhhhrrr",
+     "out": "YES",
+     "shown": false
+    },
+    {
+     "in": "rrr\nPython3.8\nPsyq",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "weeeeeee2\neeeegggggggggg\n3444",
+     "out": "YES",
+     "shown": false
+    },
+    {
+     "in": "a\n123\n1234a",
+     "out": "YES",
+     "shown": false
+    },
+    {
+     "in": "EDDY\nforrest\nvinny",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "r\nbggggggggg4\nrsfffh",
+     "out": "YES",
+     "shown": false
+    },
+    {
+     "in": "aaaaaa\nbbbbbbbb\ncccccc",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "а\nиии\n12345678",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "1\n666666\n999999999",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "11\n2024\n26",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "@@\n##\n!!**",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "abc\nabc\nabc",
+     "out": "YES",
+     "shown": false
+    },
+    {
+     "in": "a\nab\nabc",
+     "out": "YES",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "a = len(input())\nb = len(input())\nc = len(input())\nbig = max(a, b, c)\nsmall = min(a, b, c)\nmiddle = a + b + c - big - small\nif middle - small == big - middle:\n    print('YES')\nelse:\n    print('NO')\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/265115/step/16",
+   "id": "t5"
+  },
+  {
+   "type": "html",
+   "title": "Оператор in",
+   "html": "<p>В Python есть специальный оператор <code>in</code>, который позволяет проверить, что одна строка находится внутри другой.</p>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>s = 'https://pygen.ru/'\nif 'a' in s:\n    print('Введенная строка содержит символ а')\nelse:\n    print('Введенная строка не содержит символ а')\n</code></pre>\n\n<p>проверяет, содержится ли в переменной <code>s</code> символ <code>'a'</code>, и выводит:</p>\n\n<pre><code>Введенная строка не содержит символ а</code></pre>\n\n<h4>Использование вместе с логическими операторами</h4>\n\n<p>Мы можем использовать оператор <code>in</code> вместе с логическим оператором <code>not</code>, например:</p>\n\n<pre><code>s = input()\nif '.' not in s:\n    print('Введенная строка не содержит символа точки')</code></pre>\n\n<p>С помощью оператора <code>in</code> мы можем упростить следующий код, проверяющий, что значение переменной <code>s</code> равно одному из пяти символов <code>'a'</code>, <code>'e'</code>, <code>'i'</code>, <code>'o'</code>, <code>'u'</code>:</p>\n\n<pre><code>if s == 'a' or s == 'e' or s == 'i' or s == 'o' or s == 'u':\n    print('YES')</code></pre>\n\n<p>до вида:</p>\n\n<pre><code>if len(s) == 1 and s in 'aeiou':\n    print('YES')</code></pre>\n\n<p>С помощью оператора <code>in</code> мы можем проверять наличие сразу нескольких символов в строке.</p>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>s = 'Sigma'\nprint('a' in s)\nprint('z' in s)</code></pre>\n\n<p>выводит:</p>\n\n<pre><code>True\nFalse</code></pre>\n\n<h4>Точное вхождение</h4>\n\n<p>Оператор <code>in</code> проверяет, содержится ли одна строка в другой строке как <strong>точная последовательность символов</strong>. В обеих строках символы должны находиться в том же порядке друг относительно друга и не должны быть разделены другими символами, чтобы выражение с оператором <code>in</code> вернуло значение <code>True</code>.</p>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>print('ab' in 'abc')\nprint('ac' in 'abc')\n</code></pre>\n\n<p>выводит:</p>\n\n<pre><code>True\nFalse</code></pre>\n\n<p>Во втором случае выводится <code>False</code>, потому что строка <code>'abc'</code> не содержит последовательности символов <code>'ac'</code> (символы <code>'a'</code> и <code>'с'</code> идут не подряд, они разделены символом <code>'b'</code>).</p>\n\n<h4>Чувствительность к регистру</h4>\n\n<p>Проверка с использованием оператора <code>in</code> чувствительна к регистру.</p>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>s = 'Alpha'\nprint('p' in s)\nprint('P' in s)\n</code></pre>\n\n<p>выводит:</p>\n\n<pre><code>True\nFalse</code></pre>\n\n<h3>Примечания</h3>\n\n<p><strong>Примечание 1.</strong> Если строка <code>s1</code> содержится в строке <code>s2</code>, то говорят, что строка <code>s1</code> является <strong>подстрокой</strong> для строки <code>s2</code>. Другими словами, оператор <code>in</code> определяет, является ли одна строка подстрокой для другой строки.</p>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>s1 = 'Зеландия'\ns2 = 'Новая Зеландия'\nif s1 in s2:\n    print('Строка', s1, 'является подстрокой для строки', s2)\nelse:\n    print('Строка', s1, 'не является подстрокой для строки', s2)</code></pre>\n\n<p>выводит:</p>\n\n<pre><code>Строка Зеландия является подстрокой для строки Новая Зеландия</code></pre>\n\n<h3>❤️ Happy Pythoning! 🐍</h3>",
+   "id": "r2"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>language1 = 'JavaScript'\nlanguage2 = 'Java'\n\nprint(language1 in language2)\nprint(language2 in language1)</code></pre>",
+   "link": "https://stepik.org/lesson/265115/step/18",
+   "options": [
+    "<code>True<br>True</code>",
+    "<code>True<br>False</code>",
+    "<code>False<br>True</code>",
+    "<code>False<br>False</code>",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    2
+   ],
+   "multiple": false,
+   "id": "q11"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>digits = '0123456789'\n\nprint('45' in digits)\nprint('09' in digits)</code></pre>",
+   "link": "https://stepik.org/lesson/265115/step/19",
+   "options": [
+    "<code>False<br>False</code>",
+    "<code>False<br>True</code>",
+    "<code>True<br>True</code>",
+    "<code>True<br>False</code>",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    3
+   ],
+   "multiple": false,
+   "id": "q12"
+  },
+  {
+   "type": "choice",
+   "title": "Какие значения может принимать строковая переменная s ,…",
+   "html": "<p>Какие значения может принимать строковая переменная <code>s</code>, чтобы в результате выполнения кода был выведен текст «YES»?</p>\n\n<pre><code>if s in 'abc123abc':\n    print('YES')\nelse:\n    print('NO')</code></pre>",
+   "link": "https://stepik.org/lesson/265115/step/20",
+   "options": [
+    "<code>s = '321'</code>",
+    "<code>s = '3ab'</code>",
+    "<code>s = '23'</code>",
+    "<code>s = 'bca'</code>",
+    "<code>s = 'abcabc'</code>",
+    "<code>s = '1'</code>",
+    "<code>s = 'a'</code>",
+    "<code>s = 'bc2'</code>",
+    "<code>s = '123abc'</code>"
+   ],
+   "right": [
+    1,
+    2,
+    5,
+    6,
+    8
+   ],
+   "multiple": true,
+   "id": "q13"
+  },
+  {
+   "type": "task",
+   "title": "Цвет настроения синий 🟦",
+   "html": "<h3>Цвет настроения синий 🟦</h3>\n\n<p>Напишите программу, которая считывает одну строку, после чего выводит «YES» (без кавычек), если во введённой строке есть подстрока «синий», или «NO» (без кавычек) в противном случае.</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаётся одна строка.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести текст в соответствии с условием задачи.</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre><code>Какой хороший день!</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>NO</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre><code>Как называется этот красивый синий камень в Вашем кольце?</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>YES</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre><code>Разглядите синий густой цвет.</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>YES</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre><code>Еще трава полна прозрачных слез, и гром вдали гремит раскатом.</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>NO</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>5</td>\n\t\t\t<td>\n\t\t\t<pre><code>Под песню синий иней, она так чувствует себя Богиней.</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>YES</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>6</td>\n\t\t\t<td>\n\t\t\t<pre><code>син син син</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>NO</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>7</td>\n\t\t\t<td>\n\t\t\t<pre><code>ddd  синий ddd</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>YES</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>8</td>\n\t\t\t<td>\n\t\t\t<pre><code>сини efefe</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>NO</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>9</td>\n\t\t\t<td>\n\t\t\t<pre><code>синяя ddddd</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>NO</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>10</td>\n\t\t\t<td>\n\t\t\t<pre><code>Синий цвет – мой любимый!</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>NO</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>11</td>\n\t\t\t<td>\n\t\t\t<pre><code>..на обороте тьмы вспыхивает СИНИЙ свет райского преддверия</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>NO</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "Какой хороший день!",
+     "out": "NO",
+     "shown": true
+    },
+    {
+     "in": "Как называется этот красивый синий камень в Вашем кольце?",
+     "out": "YES",
+     "shown": true
+    },
+    {
+     "in": "Разглядите синий густой цвет.",
+     "out": "YES",
+     "shown": true
+    },
+    {
+     "in": "Еще трава полна прозрачных слез, и гром вдали гремит раскатом.",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "Под песню синий иней, она так чувствует себя Богиней.",
+     "out": "YES",
+     "shown": false
+    },
+    {
+     "in": "син син син",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "ddd  синий ddd",
+     "out": "YES",
+     "shown": false
+    },
+    {
+     "in": "сини efefe",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "синяя ddddd",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "Синий цвет – мой любимый!",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "..на обороте тьмы вспыхивает СИНИЙ свет райского преддверия",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "синий",
+     "out": "YES",
+     "shown": false
+    },
+    {
+     "in": "темносинийцвет",
+     "out": "YES",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "s = input()\nif 'синий' in s:\n    print('YES')\nelse:\n    print('NO')\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/265115/step/21",
+   "id": "t6"
+  },
+  {
+   "type": "task",
+   "title": "Отдыхаем ли? 😎",
+   "html": "<h3>Отдыхаем ли? 😎</h3>\n\n<p>Напишите программу, которая считывает одну строку, после чего выводит «YES» (без кавычек), если во введённой строке есть подстрока «суббота» или «воскресенье», или «NO» (без кавычек) в противном случае.</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаётся одна строка.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести текст в соответствии с условием задачи.</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre><code>Какой сегодня день недели?</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>NO</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre><code>Была суббота, и ему хотелось поскорее уехать домой.</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>YES</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre><code>День в воскресенье выдался теплым и солнечным.</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>YES</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre><code>Сегодня суббота, поэтому работу заканчиваем в полдень.</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>YES</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>5</td>\n\t\t\t<td>\n\t\t\t<pre><code>Настал завершающий седьмой день недели.</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>NO</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>6</td>\n\t\t\t<td>\n\t\t\t<pre><code>Настал судный день!</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>NO</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "Какой сегодня день недели?",
+     "out": "NO",
+     "shown": true
+    },
+    {
+     "in": "Была суббота, и ему хотелось поскорее уехать домой.",
+     "out": "YES",
+     "shown": true
+    },
+    {
+     "in": "День в воскресенье выдался теплым и солнечным.",
+     "out": "YES",
+     "shown": true
+    },
+    {
+     "in": "Сегодня суббота, поэтому работу заканчиваем в полдень.",
+     "out": "YES",
+     "shown": false
+    },
+    {
+     "in": "Настал завершающий седьмой день недели.",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "Настал судный день!",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "суббота",
+     "out": "YES",
+     "shown": false
+    },
+    {
+     "in": "воскресенье",
+     "out": "YES",
+     "shown": false
+    },
+    {
+     "in": "Суббота и Воскресенье",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "a",
+     "out": "NO",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "s = input()\nif 'суббота' in s or 'воскресенье' in s:\n    print('YES')\nelse:\n    print('NO')\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/265115/step/22",
+   "id": "t7"
+  },
+  {
+   "type": "task",
+   "title": "Корректный email 📧",
+   "html": "<h3>Корректный email 📧</h3>\n\n<p>Будем считать email адрес корректным, если в нём есть символы собачки (<code>@</code>) и точки (<code>.</code>). Напишите программу, проверяющую корректность email адреса.</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаётся одна строка: email адрес.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести строку «YES» (без кавычек), если email адрес является корректным, или «NO» (без кавычек) в противном случае.</p>\n\n<p><strong>Примечание.</strong> Для настоящих email адресов недостаточно наличия символов <code>@</code> и <code>.</code>, однако их отсутствие гарантировано влечёт за собой неверный email.</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre><code>aaaa@bbb.com</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>YES</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre><code>aaaa@bbbcom</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>NO</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre><code>qwerty.com</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>NO</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre><code>qwerty</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>NO</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>5</td>\n\t\t\t<td>\n\t\t\t<pre><code>tim@tim.ru</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>YES</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "aaaa@bbb.com",
+     "out": "YES",
+     "shown": true
+    },
+    {
+     "in": "aaaa@bbbcom",
+     "out": "NO",
+     "shown": true
+    },
+    {
+     "in": "qwerty.com",
+     "out": "NO",
+     "shown": true
+    },
+    {
+     "in": "qwerty",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "tim@tim.ru",
+     "out": "YES",
+     "shown": false
+    },
+    {
+     "in": "@.",
+     "out": "YES",
+     "shown": false
+    },
+    {
+     "in": "a",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "first.last@mail.example.org",
+     "out": "YES",
+     "shown": false
+    },
+    {
+     "in": ".@",
+     "out": "YES",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "email = input()\nif '@' in email and '.' in email:\n    print('YES')\nelse:\n    print('NO')\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/265115/step/23",
+   "id": "t8"
+  },
+  {
+   "type": "html",
+   "title": "Глоссарий",
+   "html": "<p><strong>✅ Строковый тип данных</strong> в Python имеет название <strong><code>str</code></strong> (сокращение от string — строка, струна, ряд).</p>\n\n<p><strong>✅ Для создания</strong> строковой переменной (литерала) нужно заключить необходимый текст в кавычки. В Python можно использовать как одинарные кавычки, так и двойные.</p>\n\n<p><strong>✅ Длина строки</strong> — это количество символов, из которых она состоит. Чтобы посчитать длину строки используем встроенную функцию <code>len()</code> (от слова length – длина). При подсчете длины строки считаются все символы, <strong>включая пробелы</strong>.</p>\n\n<p><strong>✅ </strong>Для преобразования <strong>строки в число</strong> используются функции <code>int()</code> и <code>float()</code>.</p>\n\n<p><strong>✅ </strong>Для преобразования <strong>числа в строку</strong> используется функция <code>str()</code>.</p>\n\n<p><strong>✅ Конкатенация </strong>— операция сложения строк.</p>\n\n<p><strong>✅ </strong>В Python можно <strong>умножать строку на число.</strong> Такой оператор повторяет строку указанное количество раз.</p>\n\n<p><strong>✅ Тройные кавычки</strong> в Python используются для многострочного (multiline) текста.</p>\n\n<p><strong>✅ Оператор <code>in</code></strong> позволяет проверить, содержит ли одна строка другую. Его можно использовать вместе с логическим оператором <code>not</code>. Если строка <code>s1</code> содержится в строке <code>s2</code>, то говорят, что строка <code>s1</code> является <strong>подстрокой</strong> для строки <code>s2</code>. Другими словами, оператор <code>in</code> определяет, является ли одна строка подстрокой для другой строки.</p>\n\n<h3>❤️ Happy Pythoning! 🐍</h3>",
+   "id": "r3"
+  }
+ ]
+}

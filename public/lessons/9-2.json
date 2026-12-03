@@ -3,77 +3,390 @@
  "num": "9.2",
  "title": "Срезы",
  "section": "Строковый тип данных",
- "goal": "Брать любую часть строки одним выражением: начало, конец, середину, каждую вторую букву, строку задом наперёд.",
+ "goal": "Урок 9.2 курса «Поколение Python». Задачи проверяются прямо здесь: эталоны и тесты написаны для этого сайта.",
+ "source": "https://stepik.org/lesson/302627/step/1",
  "steps": [
   {
-   "type": "theory",
-   "title": "Зачем нужны срезы",
-   "text": "Индекс `s[i]` достаёт **один** символ. Срез достаёт **кусок строки**: первые три буквы телефона, расширение файла, всё после знака `@`.\n\nЗапись среза: `s[a:b]` — символы с индекса `a` до индекса `b`, **не включая** `b`.",
-   "code": "s = \"Python\"\nprint(s[0:2])\nprint(s[2:5])\nprint(s)",
-   "out": "Py\ntho\nPython",
+   "type": "html",
+   "title": "Тема урока: строки",
+   "html": "<ol>\n\t<li>Срезы строк</li>\n\t<li>Изменение символов строки</li>\n\t<li>Решение задач</li>\n</ol>\n\n<p><strong>Аннотация.</strong> Снова строковый тип данных. Учимся делать строковые срезы, а также изменять символы в строке.</p>\n\n<h3>Срезы строк</h3>\n\n<p>В предыдущем уроке мы научились работать с конкретными символами строки с помощью индексов <code>[]</code>. Иногда необходимо работать с целыми частями строки, в таком случае мы используем <strong>срезы (slices)</strong>. Срезы похожи на комбинацию индексации и функции <code>range()</code>.</p>\n\n<p>Рассмотрим строку <code>s = 'abcdefghij'</code>.</p>\n\n<table>\n\t<tbody>\n\t\t<tr>\n\t\t\t<th>Положительные индексы</th>\n\t\t\t<td>0</td>\n\t\t\t<td>1</td>\n\t\t\t<td>2</td>\n\t\t\t<td>3</td>\n\t\t\t<td>4</td>\n\t\t\t<td>5</td>\n\t\t\t<td>6</td>\n\t\t\t<td>7</td>\n\t\t\t<td>8</td>\n\t\t\t<td>9</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<th>Строка</th>\n\t\t\t<td>a</td>\n\t\t\t<td>b</td>\n\t\t\t<td>c</td>\n\t\t\t<td>d</td>\n\t\t\t<td>e</td>\n\t\t\t<td>f</td>\n\t\t\t<td>g</td>\n\t\t\t<td>h</td>\n\t\t\t<td>i</td>\n\t\t\t<td>j</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<th>Отрицательные индексы</th>\n\t\t\t<td>-10</td>\n\t\t\t<td>-9</td>\n\t\t\t<td>-8</td>\n\t\t\t<td>-7</td>\n\t\t\t<td>-6</td>\n\t\t\t<td>-5</td>\n\t\t\t<td>-4</td>\n\t\t\t<td>-3</td>\n\t\t\t<td>-2</td>\n\t\t\t<td>-1</td>\n\t\t</tr>\n\t</tbody>\n</table>\n\n<p><img src=\"https://ucarecdn.stepik.net/2d3260a0-7b6f-4caa-a787-a984642d958c/\" alt=\"\" loading=\"lazy\"></p>\n\n<p>С помощью среза мы можем получить несколько символов исходной строки, создав диапазон индексов разделенных двоеточием <code>s[x:y]</code>.</p>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>print(s[2:5])\nprint(s[0:6])\nprint(s[2:7])</code></pre>\n\n<p>выводит:</p>\n\n<pre><code>cde\nabcdef\ncdefg</code></pre>\n\n<p><img src=\"https://ucarecdn.stepik.net/5d8ce13d-ab84-420f-bc66-f3fea29d1cd2/\" alt=\"\" loading=\"lazy\"></p>\n\n<p><img src=\"https://ucarecdn.stepik.net/3b2d0603-efe3-4010-a4d0-de4a61e14285/\" alt=\"\" loading=\"lazy\"></p>\n\n<p><img src=\"https://ucarecdn.stepik.net/29a3d3b0-e5e5-427f-9a87-bf9e340686c3/\" alt=\"\" loading=\"lazy\"></p>\n\n<p>При построении среза <code>s[x:y]</code> первое число – это то место, где начинается срез (<strong>включительно</strong>), а второе – это место, где заканчивается срез (<strong>невключительно</strong>). Разрезая строки, мы создаем подстроку, которая по сути является строкой внутри другой строки.</p>\n\n<h4>Срез до конца, от начала</h4>\n\n<p>Если опустить второй параметр в срезе <code>s[x:]</code> (но поставить двоеточие), то срез берется до конца строки. Аналогично если опустить первый параметр <code>s[:y]</code>, то можно взять срез от начала строки. Срез <code>s[:]</code> совпадает с самой строкой <code>s</code>.</p>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>print(s[2:])\nprint(s[:7])</code></pre>\n\n<p>выводит:</p>\n\n<pre><code>cdefghij\nabcdefg</code></pre>\n\n<p><img src=\"https://ucarecdn.stepik.net/fb6155f1-af7e-4ff5-9ddd-97dac90718bb/\" alt=\"\" loading=\"lazy\"></p>\n\n<p><img src=\"https://ucarecdn.stepik.net/3ee5e92a-4215-48a9-9677-154aa7ee24e0/\" alt=\"\" loading=\"lazy\"></p>\n\n<p> <img src=\"https://ucarecdn.stepik.net/0d4e7e9c-3583-47de-82f1-2d752a0c5f8e/\" alt=\"\" loading=\"lazy\">    Срез <code>s[:]</code> возвращает исходную строку.</p>\n\n<h4>Отрицательные индексы в срезе</h4>\n\n<p>Мы также можем использовать отрицательные индексы для создания срезов. Как уже говорилось ранее, отрицательные индексы строки начинаются с <code>-1</code> и отсчитываются до достижения начала строки. При использовании отрицательных индексов <em><strong>первый параметр среза должен быть меньше второго, либо должен быть пропущен</strong></em>.</p>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>print(s[-9:-4])\nprint(s[-3:])\nprint(s[:-3])</code></pre>\n\n<p>выводит:</p>\n\n<pre><code>bcdef\nhij\nabcdefg</code></pre>\n\n<p><img src=\"https://ucarecdn.stepik.net/17a389dc-abcd-4e3b-9345-710d43926a22/\" alt=\"\" loading=\"lazy\"></p>\n\n<p><img src=\"https://ucarecdn.stepik.net/7f0a2c66-aa21-4436-8dff-abba92722139/\" alt=\"\" loading=\"lazy\"></p>\n\n<p><img src=\"https://ucarecdn.stepik.net/2cc4873d-04eb-4938-b5e5-88a15f6beb26/\" alt=\"\" loading=\"lazy\"></p>\n\n<p><img src=\"https://ucarecdn.stepik.net/0d4e7e9c-3583-47de-82f1-2d752a0c5f8e/\" alt=\"\" loading=\"lazy\">    Удалить из строки последний символ можно при помощи среза <code>s[:-1]</code>.</p>\n\n<h4>Шаг среза</h4>\n\n<p>Мы можем передать в срез третий необязательный параметр, который отвечает за шаг среза. К примеру, срез <code>s[1:7:2]</code> создаст строку <code>bdf</code> состоящую из каждого второго символа (индексы <code>1, 3, 5</code>, правая граница не включена в срез).</p>\n\n<p><img src=\"https://ucarecdn.stepik.net/cf9cb9a5-1f61-4695-baca-1a6e2c5dad6f/\" alt=\"\" loading=\"lazy\"></p>\n\n<h4>Отрицательный шаг среза</h4>\n\n<p>Если в качестве шага среза указать <strong>отрицательное число</strong>, то символы будут идти в обратном порядке.</p>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>print(s[::-1])</code></pre>\n\n<p>выводит:</p>\n\n<pre><code>jihgfedcba</code></pre>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>print(s[1:7:2])\nprint(s[3::2])\nprint(s[:7:3])\nprint(s[::2])\nprint(s[::-1])\nprint(s[::-2])</code></pre>\n\n<p>выводит:</p>\n\n<pre><code>bdf\ndfhj\nadg\nacegi\njihgfedcba\njhfdb</code></pre>\n\n<h4>Подводя итог</h4>\n\n<table>\n\t<caption><code>s = 'abcdefghij'</code></caption>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Программный код</th>\n\t\t\t<th>Результат</th>\n\t\t\t<th>Пояснение</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td><code>s[2:5]</code></td>\n\t\t\t<td><code>cde</code></td>\n\t\t\t<td>строка состоящая из символов с индексами 2, 3, 4</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td><code>s[:5]</code></td>\n\t\t\t<td><code>abcde</code></td>\n\t\t\t<td>первые пять символов строки</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td><code>s[5:]</code></td>\n\t\t\t<td><code>fghij</code></td>\n\t\t\t<td>строка состоящая из символов с индексами от 5 до конца</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td><code>s[-2:]</code></td>\n\t\t\t<td><code>ij</code></td>\n\t\t\t<td>последние два символа строки</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td><code>s[:]</code></td>\n\t\t\t<td><code>abcdefghij</code></td>\n\t\t\t<td>вся строка целиком</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td><code>s[1:7:2]</code></td>\n\t\t\t<td><code>bdf</code></td>\n\t\t\t<td>строка, состоящая из каждого второго символа с индексами от 1 до 6</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td><code>s[::-1]</code></td>\n\t\t\t<td><code>jihgfedcba</code></td>\n\t\t\t<td>строка в обратном порядке, так как шаг отрицательный</td>\n\t\t</tr>\n\t</tbody>\n</table>\n\n<h3>Изменение символа строки по индексу</h3>\n\n<p>Предположим, у нас есть строка <code>s = 'abcdefghij'</code> и мы хотим заменить символ с индексом 4 на <code>'X'</code>. Можно попытаться написать код:</p>\n\n<pre><code>s[4] = 'X'</code></pre>\n\n<p>Однако такой код не работает. В Python строки являются <strong>неизменяемыми</strong>, то есть мы не можем менять их содержимое с помощью индексатора.</p>\n\n<p>Если мы хотим поменять какой-либо символ строки <code>s</code>, мы должны создать новую строку. Следующий код использует срезы и решает поставленную задачу:</p>\n\n<pre><code>s = s[:4] + 'X' + s[5:]</code></pre>\n\n<p>Мы создаем два среза: от начала строки до 3 символа и с 5 символа по конец строки, а между ними вставляем нужный нам символ, который встанет на 4 позицию.</p>\n\n<h3>Примечания</h3>\n\n<p><strong>Примечание 1.</strong> Синтаксис срезов строк очень похож на синтаксис функции <code>range()</code>.</p>\n\n<p><strong>Примечание 2.</strong> Если первый параметр среза больше второго, то срез создает пустую строку.</p>\n\n<p><strong>Примечание 3.</strong> Обратите внимание: срез возвращает новую строку. Поэтому мы можем написать несколько срезов подряд.</p>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>s = 'abcdefghij'\n\nprint(s[2:][:-2])\nprint(s[1::2][::-1][:3])\n</code></pre>\n\n<p>выводит:</p>\n\n<pre><code>cdefgh\njhf</code></pre>\n\n<h3>❤️ Happy Pythoning! 🐍</h3>",
    "id": "r1"
   },
   {
-   "type": "theory",
-   "title": "Границы: почему конец не входит",
-   "text": "Удобно думать, что индексы стоят **между** буквами, а не на буквах:\n\n`| P | y | t | h | o | n |`\n`0   1   2   3   4   5   6`\n\n`s[1:4]` — режем по разрезам 1 и 4, получаем `yth`. Отсюда два правила:\n- длина куска равна `b - a`;\n- `s[:i] + s[i:]` всегда даёт исходную строку.",
-   "code": "s = \"Python\"\nprint(s[1:4], len(s[1:4]))\nprint(s[:3] + s[3:])",
-   "out": "yth 3\nPython",
+   "type": "input",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>s = 'abcdefg'\nprint(s[2:5])</code></pre>",
+   "answer": "cde",
+   "numeric": false,
+   "id": "q1"
+  },
+  {
+   "type": "input",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>s = 'abcdefg'\nprint(s[3:])</code></pre>",
+   "answer": "defg",
+   "numeric": false,
+   "id": "q2"
+  },
+  {
+   "type": "input",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>s = 'abcdefg'\nprint(s[:3])</code></pre>",
+   "answer": "abc",
+   "numeric": false,
+   "id": "q3"
+  },
+  {
+   "type": "input",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>s = 'abcdefg'\nprint(s[:])</code></pre>",
+   "answer": "abcdefg",
+   "numeric": false,
+   "id": "q4"
+  },
+  {
+   "type": "input",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>s = 'abcdefg'\nprint(s[::-3])</code></pre>\n\n<pre> </pre>",
+   "answer": "gda",
+   "numeric": false,
+   "id": "q5"
+  },
+  {
+   "type": "task",
+   "title": "Задача 1",
+   "html": "<p>Используя срезы, дополните приведённый ниже код так, чтобы он вывел первые 12 символов строки <code>s</code>.</p>",
+   "tests": [
+    {
+     "in": "",
+     "out": "In 2010, som",
+     "shown": true
+    }
+   ],
+   "num": false,
+   "starter": "s = \"In 2010, someone paid 10k Bitcoin for two pizzas.\"\nprint()",
+   "solution": "s = \"In 2010, someone paid 10k Bitcoin for two pizzas.\"\nprint(s[:12])\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/302627/step/7",
+   "id": "t1"
+  },
+  {
+   "type": "task",
+   "title": "Задача 2",
+   "html": "<p>Используя срезы, дополните приведённый ниже код так, чтобы он вывел последние 9 символов строки <code>s</code>.</p>",
+   "tests": [
+    {
+     "in": "",
+     "out": "o pizzas.",
+     "shown": true
+    }
+   ],
+   "num": false,
+   "starter": "s = \"In 2010, someone paid 10k Bitcoin for two pizzas.\"\nprint()",
+   "solution": "s = \"In 2010, someone paid 10k Bitcoin for two pizzas.\"\nprint(s[-9:])\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/302627/step/8",
+   "id": "t2"
+  },
+  {
+   "type": "task",
+   "title": "Задача 3",
+   "html": "<p>Используя срезы, дополните приведённый ниже код так, чтобы он вывел каждый 7 символ строки <code>s</code> (начиная с 0-го индекса).</p>",
+   "tests": [
+    {
+     "in": "",
+     "out": "I,n top",
+     "shown": true
+    }
+   ],
+   "num": false,
+   "starter": "s = \"In 2010, someone paid 10k Bitcoin for two pizzas.\"\nprint()",
+   "solution": "s = \"In 2010, someone paid 10k Bitcoin for two pizzas.\"\nprint(s[::7])\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/302627/step/9",
+   "id": "t3"
+  },
+  {
+   "type": "task",
+   "title": "Задача 4",
+   "html": "<p>Используя срезы, дополните приведённый ниже код так, чтобы он вывел строку <code>s</code> в обратном порядке.</p>",
+   "tests": [
+    {
+     "in": "",
+     "out": ".sazzip owt rof nioctiB k01 diap enoemos ,0102 nI",
+     "shown": true
+    }
+   ],
+   "num": false,
+   "starter": "s = \"In 2010, someone paid 10k Bitcoin for two pizzas.\"\nprint()",
+   "solution": "s = \"In 2010, someone paid 10k Bitcoin for two pizzas.\"\nprint(s[::-1])\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/302627/step/10",
+   "id": "t4"
+  },
+  {
+   "type": "task",
+   "title": "Палиндром",
+   "html": "<h3>Палиндром</h3>\n\n<p>На вход программе подаётся одно слово, записанное в нижнем регистре. Напишите программу, которая определяет, является ли оно палиндромом.</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаётся одно слово в нижнем регистре.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести «YES» (без кавычек), если слово является палиндромом, или «NO» (без кавычек) в противном случае.</p>\n\n<p><strong>Примечание.</strong> Палиндромом считается слово, которое читается одинаково в обоих направлениях. Например, слово «потоп» является палиндромом.</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>потоп</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>YES</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>анекдот</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>NO</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>радар</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>YES</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>tacocat</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>YES</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>5</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>арозаупаланалапуазора</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>YES</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>6</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>арозаупаланалапуазор</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>NO</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>7</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>abcdefggfedcba</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>YES</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>8</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>aaaaaaaaaa</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>YES</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>9</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>abcdba</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>NO</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "потоп",
+     "out": "YES",
+     "shown": true
+    },
+    {
+     "in": "анекдот",
+     "out": "NO",
+     "shown": true
+    },
+    {
+     "in": "радар",
+     "out": "YES",
+     "shown": false
+    },
+    {
+     "in": "tacocat",
+     "out": "YES",
+     "shown": false
+    },
+    {
+     "in": "арозаупаланалапуазора",
+     "out": "YES",
+     "shown": false
+    },
+    {
+     "in": "арозаупаланалапуазор",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "abcdefggfedcba",
+     "out": "YES",
+     "shown": false
+    },
+    {
+     "in": "aaaaaaaaaa",
+     "out": "YES",
+     "shown": false
+    },
+    {
+     "in": "abcdba",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "a",
+     "out": "YES",
+     "shown": false
+    },
+    {
+     "in": "ab",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "abcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabccbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacbacba",
+     "out": "YES",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "s = input()\nif s == s[::-1]:\n    print('YES')\nelse:\n    print('NO')\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/302627/step/11",
+   "id": "t5"
+  },
+  {
+   "type": "task",
+   "title": "Делаем срезы 1",
+   "html": "<h3>Делаем срезы 1</h3>\n\n<p>На вход программе подаётся одна строка. Напишите программу, которая выводит:</p>\n\n<ol>\n\t<li>общее количество символов в строке;</li>\n\t<li>исходную строку, повторённую 3 раза;</li>\n\t<li>первый символ строки;</li>\n\t<li>первые три символа строки;</li>\n\t<li>последние три символа строки;</li>\n\t<li>строку в обратном порядке;</li>\n\t<li>строку с удалённым первым и последним символами.</li>\n</ol>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаётся одна строка, длина которой больше 3 символов.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести данные в соответствии с условием. Каждое значение выводится на отдельной строке.</p>\n<details><summary>Тестовые данные 🟢</summary>\n\n    <table>\n        <thead>\n            <tr>\n                <th>Номер теста</th>\n                <th>Входные данные</th>\n                <th>Выходные данные</th>\n            </tr>\n        </thead>\n        <tbody>\t\t<tr>\n            <td>1</td>\n            <td><pre><code>abcdefghijklmnopqrstuvwxyz</code></pre></td>\n            <td><pre><code>26\nabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyz\na\nabc\nxyz\nzyxwvutsrqponmlkjihgfedcba\nbcdefghijklmnopqrstuvwxy</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>2</td>\n            <td><pre><code>Success is the ability to go from failure to failure without losing your enthusiasm</code></pre></td>\n            <td><pre><code>83\nSuccess is the ability to go from failure to failure without losing your enthusiasmSuccess is the ability to go from failure to failure without losing your enthusiasmSuccess is the ability to go from failure to failure without losing your enthusiasm\nS\nSuc\nasm\nmsaisuhtne ruoy gnisol tuohtiw eruliaf ot eruliaf morf og ot ytiliba eht si sseccuS\nuccess is the ability to go from failure to failure without losing your enthusias</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>3</td>\n            <td><pre><code>There is no such thing as an accident.</code></pre></td>\n            <td><pre><code>38\nThere is no such thing as an accident.There is no such thing as an accident.There is no such thing as an accident.\nT\nThe\nnt.\n.tnedicca na sa gniht hcus on si erehT\nhere is no such thing as an accident</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>4</td>\n            <td><pre><code>The weak can never forgive. Forgiveness is the attribute of the strong</code></pre></td>\n            <td><pre><code>70\nThe weak can never forgive. Forgiveness is the attribute of the strongThe weak can never forgive. Forgiveness is the attribute of the strongThe weak can never forgive. Forgiveness is the attribute of the strong\nT\nThe\nong\ngnorts eht fo etubirtta eht si ssenevigroF .evigrof reven nac kaew ehT\nhe weak can never forgive. Forgiveness is the attribute of the stron</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>5</td>\n            <td><pre><code>Mathematics should be taught for the reason that it puts the mind in order.</code></pre></td>\n            <td><pre><code>75\nMathematics should be taught for the reason that it puts the mind in order.Mathematics should be taught for the reason that it puts the mind in order.Mathematics should be taught for the reason that it puts the mind in order.\nM\nMat\ner.\n.redro ni dnim eht stup ti taht nosaer eht rof thguat eb dluohs scitamehtaM\nathematics should be taught for the reason that it puts the mind in order</code></pre></td>\n        </tr>\n\t</tbody>\n    </table>\n    </details>",
+   "tests": [
+    {
+     "in": "abcdefghijklmnopqrstuvwxyz",
+     "out": "26\nabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyz\na\nabc\nxyz\nzyxwvutsrqponmlkjihgfedcba\nbcdefghijklmnopqrstuvwxy",
+     "shown": true
+    },
+    {
+     "in": "Success is the ability to go from failure to failure without losing your enthusiasm",
+     "out": "83\nSuccess is the ability to go from failure to failure without losing your enthusiasmSuccess is the ability to go from failure to failure without losing your enthusiasmSuccess is the ability to go from failure to failure without losing your enthusiasm\nS\nSuc\nasm\nmsaisuhtne ruoy gnisol tuohtiw eruliaf ot eruliaf morf og ot ytiliba eht si sseccuS\nuccess is the ability to go from failure to failure without losing your enthusias",
+     "shown": true
+    },
+    {
+     "in": "There is no such thing as an accident.",
+     "out": "38\nThere is no such thing as an accident.There is no such thing as an accident.There is no such thing as an accident.\nT\nThe\nnt.\n.tnedicca na sa gniht hcus on si erehT\nhere is no such thing as an accident",
+     "shown": false
+    },
+    {
+     "in": "The weak can never forgive. Forgiveness is the attribute of the strong",
+     "out": "70\nThe weak can never forgive. Forgiveness is the attribute of the strongThe weak can never forgive. Forgiveness is the attribute of the strongThe weak can never forgive. Forgiveness is the attribute of the strong\nT\nThe\nong\ngnorts eht fo etubirtta eht si ssenevigroF .evigrof reven nac kaew ehT\nhe weak can never forgive. Forgiveness is the attribute of the stron",
+     "shown": false
+    },
+    {
+     "in": "Mathematics should be taught for the reason that it puts the mind in order.",
+     "out": "75\nMathematics should be taught for the reason that it puts the mind in order.Mathematics should be taught for the reason that it puts the mind in order.Mathematics should be taught for the reason that it puts the mind in order.\nM\nMat\ner.\n.redro ni dnim eht stup ti taht nosaer eht rof thguat eb dluohs scitamehtaM\nathematics should be taught for the reason that it puts the mind in order",
+     "shown": false
+    },
+    {
+     "in": "abcd",
+     "out": "4\nabcdabcdabcd\na\nabc\nbcd\ndcba\nbc",
+     "shown": false
+    },
+    {
+     "in": "Привет",
+     "out": "6\nПриветПриветПривет\nП\nПри\nвет\nтевирП\nриве",
+     "shown": false
+    },
+    {
+     "in": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "out": "1000\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nx\nxxx\nxxx\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "s = input()\nprint(len(s))\nprint(s * 3)\nprint(s[0])\nprint(s[:3])\nprint(s[-3:])\nprint(s[::-1])\nprint(s[1:-1])\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/302627/step/12",
+   "id": "t6"
+  },
+  {
+   "type": "task",
+   "title": "Делаем срезы 2",
+   "html": "<h3>Делаем срезы 2</h3>\n\n<p>На вход программе подаётся одна строка. Напишите программу, которая выводит:</p>\n\n<ol>\n\t<li>третий символ этой строки;</li>\n\t<li>предпоследний символ этой строки;</li>\n\t<li>первые пять символов этой строки;</li>\n\t<li>всю строку, кроме последних двух символов;</li>\n\t<li>все символы с чётными индексами;</li>\n\t<li>все символы с нечётными индексами;</li>\n\t<li>все символы в обратном порядке;</li>\n\t<li>все символы строки через один в обратном порядке, начиная с последнего.</li>\n</ol>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаётся одна строка, длина которой больше 5 символов.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести данные в соответствии с условием. Каждое значение выводится на отдельной строке.</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre><code>abcdefghijklmnopqrstuvwxyz</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>c\ny\nabcde\nabcdefghijklmnopqrstuvwx\nacegikmoqsuwy\nbdfhjlnprtvxz\nzyxwvutsrqponmlkjihgfedcba\nzxvtrpnljhfdb</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre><code>The weak can never forgive. Forgiveness is the attribute of the strong</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>e\nn\nThe w\nThe weak can never forgive. Forgiveness is the attribute of the stro\nTewa a ee ogv.Frieesi h trbt ftesrn\nh ekcnnvrfrie ogvns steatiueo h tog\ngnorts eht fo etubirtta eht si ssenevigroF .evigrof reven nac kaew ehT\ngot h oeuitaets snvgo eirfrvnncke h</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre><code>There is no such thing as an accident. What we call by that name is the effect of some cause which we do not see</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>e\ne\nThere\nThere is no such thing as an accident. What we call by that name is the effect of some cause which we do not s\nTeei osc hn sa ciet htw alb htnm steefc fsm as hc ed o e\nhr sn uhtiga nacdn.Wa ecl yta aei h feto oecuewihw ontse\nees ton od ew hcihw esuac emos fo tceffe eht si eman taht yb llac ew tahW .tnedicca na sa gniht hcus on si erehT\nestno whiweuceo otef h iea aty lce aW.ndcan agithu ns rh</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre><code>Success is the ability to go from failure to failure without losing your enthusiasm</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>c\ns\nSucce\nSuccess is the ability to go from failure to failure without losing your enthusia\nScesi h blt og rmfiuet alr ihu oigyu nhsam\nucs steaiiyt ofo alr ofiuewtotlsn oretuis\nmsaisuhtne ruoy gnisol tuohtiw eruliaf ot eruliaf morf og ot ytiliba eht si sseccuS\nmashn uygio uhi rla teuifmr go tlb h isecS</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "abcdefghijklmnopqrstuvwxyz",
+     "out": "c\ny\nabcde\nabcdefghijklmnopqrstuvwx\nacegikmoqsuwy\nbdfhjlnprtvxz\nzyxwvutsrqponmlkjihgfedcba\nzxvtrpnljhfdb",
+     "shown": true
+    },
+    {
+     "in": "The weak can never forgive. Forgiveness is the attribute of the strong",
+     "out": "e\nn\nThe w\nThe weak can never forgive. Forgiveness is the attribute of the stro\nTewa a ee ogv.Frieesi h trbt ftesrn\nh ekcnnvrfrie ogvns steatiueo h tog\ngnorts eht fo etubirtta eht si ssenevigroF .evigrof reven nac kaew ehT\ngot h oeuitaets snvgo eirfrvnncke h",
+     "shown": false
+    },
+    {
+     "in": "There is no such thing as an accident. What we call by that name is the effect of some cause which we do not see",
+     "out": "e\ne\nThere\nThere is no such thing as an accident. What we call by that name is the effect of some cause which we do not s\nTeei osc hn sa ciet htw alb htnm steefc fsm as hc ed o e\nhr sn uhtiga nacdn.Wa ecl yta aei h feto oecuewihw ontse\nees ton od ew hcihw esuac emos fo tceffe eht si eman taht yb llac ew tahW .tnedicca na sa gniht hcus on si erehT\nestno whiweuceo otef h iea aty lce aW.ndcan agithu ns rh",
+     "shown": false
+    },
+    {
+     "in": "Success is the ability to go from failure to failure without losing your enthusiasm",
+     "out": "c\ns\nSucce\nSuccess is the ability to go from failure to failure without losing your enthusia\nScesi h blt og rmfiuet alr ihu oigyu nhsam\nucs steaiiyt ofo alr ofiuewtotlsn oretuis\nmsaisuhtne ruoy gnisol tuohtiw eruliaf ot eruliaf morf og ot ytiliba eht si sseccuS\nmashn uygio uhi rla teuifmr go tlb h isecS",
+     "shown": false
+    },
+    {
+     "in": "abcdef",
+     "out": "c\ne\nabcde\nabcd\nace\nbdf\nfedcba\nfdb",
+     "shown": false
+    },
+    {
+     "in": "123456789",
+     "out": "3\n8\n12345\n1234567\n13579\n2468\n987654321\n97531",
+     "shown": false
+    },
+    {
+     "in": "Привет, мир!",
+     "out": "и\nр\nПриве\nПривет, ми\nПие,мр\nрвт и!\n!рим ,тевирП\n!и твр",
+     "shown": false
+    },
+    {
+     "in": "qwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwerty",
+     "out": "e\nt\nqwert\nqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwertyqwer\nqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqetqet\nwrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywrywry\nytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewqytrewq\nyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrwyrw",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "s = input()\nprint(s[2])\nprint(s[-2])\nprint(s[:5])\nprint(s[:-2])\nprint(s[::2])\nprint(s[1::2])\nprint(s[::-1])\nprint(s[::-2])\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/302627/step/13",
+   "id": "t7"
+  },
+  {
+   "type": "task",
+   "title": "Две половинки 🌶️",
+   "html": "<h3>Две половинки 🌶️</h3>\n\n<p>На вход программе подаётся строка текста. Напишите программу, которая разрежет её на две равные части, переставит их местами и выведет на экран.</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаётся строка текста.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести текст в соответствии с условием задачи.</p>\n\n<p><strong>Примечание.</strong> Если длина строки нечётная, то длина первой части должна быть на один символ больше.</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>abcdef</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>defabc</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>abcdefg</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>efgabcd</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>a</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>a</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>Hello</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>loHel</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>5</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>Qwerty</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>rtyQwe</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>6</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>Hi</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>iH</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>7</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>asdfghj</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>ghjasdf</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>8</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>asdfghjzxc</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>hjzxcasdfg</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "abcdef",
+     "out": "defabc",
+     "shown": true
+    },
+    {
+     "in": "abcdefg",
+     "out": "efgabcd",
+     "shown": true
+    },
+    {
+     "in": "a",
+     "out": "a",
+     "shown": true
+    },
+    {
+     "in": "Hello",
+     "out": "loHel",
+     "shown": false
+    },
+    {
+     "in": "Qwerty",
+     "out": "rtyQwe",
+     "shown": false
+    },
+    {
+     "in": "Hi",
+     "out": "iH",
+     "shown": false
+    },
+    {
+     "in": "asdfghj",
+     "out": "ghjasdf",
+     "shown": false
+    },
+    {
+     "in": "asdfghjzxc",
+     "out": "hjzxcasdfg",
+     "shown": false
+    },
+    {
+     "in": "ab",
+     "out": "ba",
+     "shown": false
+    },
+    {
+     "in": "abc",
+     "out": "cab",
+     "shown": false
+    },
+    {
+     "in": "Привет мир",
+     "out": "т мирПриве",
+     "shown": false
+    },
+    {
+     "in": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxy",
+     "out": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxyxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "s = input()\nhalf = (len(s) + 1) // 2\nprint(s[half:] + s[:half])\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/302627/step/14",
+   "id": "t8"
+  },
+  {
+   "type": "html",
+   "title": "Глоссарий",
+   "html": "<p>✅ <strong>Срезы (slices) </strong>используются для работы с частями строки. С помощью среза можно получить несколько символов исходной строки, создав диапазон индексов разделенных двоеточием:</p>\n\n<ul>\n\t<li>при построении среза <code>s[x:y]</code> первое число – это то место, где начинается срез (<strong>включительно</strong>), а второе – это место, где заканчивается срез (<strong>невключительно</strong>)</li>\n\t<li>если опустить второй параметр в срезе <code>s[x:]</code> (но поставить двоеточие), то срез берется до конца строки</li>\n\t<li>если опустить первый параметр <code>s[:y]</code>, то можно взять срез от начала строки</li>\n\t<li>срез <code>s[:]</code> совпадает с самой строкой <code>s</code></li>\n\t<li>можно передать в срез третий необязательный параметр, который отвечает за <strong>шаг среза</strong></li>\n</ul>\n\n<p>✅ При использовании <strong>отрицательных индексов</strong> первый параметр среза должен быть меньше второго, либо должен быть пропущен.</p>\n\n<p>✅ Если в качестве шага среза указать <strong>отрицательное число</strong>, то символы будут идти в обратном порядке.</p>\n\n<h3>❤️ Happy Pythoning! 🐍</h3>",
    "id": "r2"
   },
   {
-   "type": "theory",
-   "title": "Пропущенные границы",
-   "text": "Если границу не писать, Python берёт «до конца»:\n- `s[:3]` — первые три символа;\n- `s[3:]` — всё начиная с индекса 3;\n- `s[:]` — вся строка (копия).",
-   "code": "s = \"backend\"\nprint(s[:4])\nprint(s[4:])\nprint(s[:])",
-   "out": "back\nend\nbackend",
+   "type": "html",
+   "title": "Тренажёр и дополнительные задачи",
+   "html": "<p>Дальше — собственные шаги этого сайта: тренажёр, вопросы «что выведет» и задачи на ту же тему.</p>",
    "id": "r3"
-  },
-  {
-   "type": "theory",
-   "title": "Отрицательные индексы",
-   "text": "Отрицательный индекс считает **с конца**: `-1` — последний символ.\n- `s[-3:]` — последние три символа;\n- `s[:-3]` — всё, кроме последних трёх;\n- `s[1:-1]` — без первого и последнего.",
-   "code": "s = \"report.pdf\"\nprint(s[-3:])\nprint(s[:-4])\nprint(s[1:-1])",
-   "out": "pdf\nreport\neport.pd",
-   "id": "r4"
-  },
-  {
-   "type": "theory",
-   "title": "Срез не падает",
-   "text": "Индекс за границей даёт ошибку `IndexError`. **Срез ошибки не даёт**: он вернёт то, что есть, или пустую строку.\n\nПоэтому «первые 5 символов» безопасно брать даже у короткой строки.",
-   "code": "s = \"Ош\"\nprint(s[:5])\nprint(repr(s[5:]))\nprint(len(s[10:20]))",
-   "out": "Ош\n''\n0",
-   "id": "r5"
-  },
-  {
-   "type": "theory",
-   "title": "Шаг: третье число",
-   "text": "Полная запись среза — `s[a:b:step]`. Шаг говорит, **через сколько** брать символы:\n- `s[::2]` — каждый второй, начиная с первого;\n- `s[1::2]` — каждый второй, начиная со второго;\n- `s[2:9:3]` — с индекса 2 по 8 через три.",
-   "code": "s = \"0123456789\"\nprint(s[::2])\nprint(s[1::2])\nprint(s[2:9:3])",
-   "out": "02468\n13579\n258",
-   "id": "r6"
-  },
-  {
-   "type": "theory",
-   "title": "Отрицательный шаг: строка наоборот",
-   "text": "При шаге `-1` идём **справа налево**. Самое известное применение: `s[::-1]` — перевёрнутая строка.\n\nЕсли шаг отрицательный, начало должно быть **правее** конца, иначе получится пустая строка.",
-   "code": "s = \"Python\"\nprint(s[::-1])\nprint(s[4:1:-1])\nprint(repr(s[1:4:-1]))",
-   "out": "nohtyP\noht\n''",
-   "id": "r7"
-  },
-  {
-   "type": "theory",
-   "title": "Строку нельзя изменить",
-   "text": "Строки **неизменяемы**: `s[0] = \"p\"` вызовет `TypeError`. Новую строку собирают из срезов:\n\n`s[:i] + новый_символ + s[i+1:]` — замена символа по индексу `i`.\n\nСрез всегда создаёт **новую** строку, исходная не меняется.",
-   "code": "s = \"cat\"\nt = \"b\" + s[1:]\nprint(t, s)",
-   "out": "bat cat",
-   "id": "r8"
-  },
-  {
-   "type": "theory",
-   "title": "Частые ошибки",
-   "text": "- Ждать, что `s[a:b]` включает `b`. Не включает.\n- Путать `s[-1]` (последний символ) и `s[:-1]` (всё, кроме последнего).\n- Писать `s[::-1]`, а потом ждать, что изменилась `s`. Результат нужно сохранить: `r = s[::-1]`.\n- Забывать, что при шаге `-1` порядок границ обратный.",
-   "id": "r9"
   },
   {
    "type": "playground",
@@ -86,7 +399,7 @@
    "code": "s = \"Karaganda\"\nprint(s[:3], s[-3:])",
    "answer": "Kar nda",
    "explain": "`s[:3]` — первые три, `s[-3:]` — последние три.",
-   "id": "q1"
+   "id": "q6"
   },
   {
    "type": "predict",
@@ -94,7 +407,7 @@
    "code": "s = \"123456\"\nprint(s[2:4])",
    "answer": "34",
    "explain": "Берутся индексы 2 и 3; индекс 4 не входит.",
-   "id": "q2"
+   "id": "q7"
   },
   {
    "type": "predict",
@@ -102,7 +415,7 @@
    "code": "s = \"abcdefg\"\nprint(s[1:6:2])",
    "answer": "bdf",
    "explain": "Индексы 1, 3, 5.",
-   "id": "q3"
+   "id": "q8"
   },
   {
    "type": "predict",
@@ -110,7 +423,7 @@
    "code": "s = \"level up\"\nprint(s[::-1])",
    "answer": "pu level",
    "explain": "Шаг -1 читает строку справа налево.",
-   "id": "q4"
+   "id": "q9"
   },
   {
    "type": "predict",
@@ -118,7 +431,7 @@
    "code": "s = \"abc\"\nprint(s[2:100])",
    "answer": "c",
    "explain": "Срез не падает: берёт то, что есть.",
-   "id": "q5"
+   "id": "q10"
   },
   {
    "type": "choice",
@@ -132,7 +445,7 @@
    ],
    "right": 2,
    "explain": "`1` — пропустить первый, `-1` — остановиться перед последним.",
-   "id": "q6"
+   "id": "q11"
   },
   {
    "type": "choice",
@@ -146,7 +459,7 @@
    ],
    "right": 1,
    "explain": "Строки неизменяемы: собираем новую из `\"Z\"` и всего после первого символа.",
-   "id": "q7"
+   "id": "q12"
   },
   {
    "type": "task",
@@ -188,7 +501,7 @@
     "Срез не падает на короткой строке.",
     "Запись: s[:3]."
    ],
-   "id": "t1"
+   "id": "t9"
   },
   {
    "type": "task",
@@ -230,7 +543,7 @@
     "Последний символ имеет индекс -1.",
     "s[1:-1]."
    ],
-   "id": "t2"
+   "id": "t10"
   },
   {
    "type": "task",
@@ -267,7 +580,7 @@
     "Нужны три последних символа.",
     "s[-3:]."
    ],
-   "id": "t3"
+   "id": "t11"
   },
   {
    "type": "task",
@@ -309,7 +622,7 @@
     "Начало и конец можно не писать.",
     "s[::2]."
    ],
-   "id": "t4"
+   "id": "t12"
   },
   {
    "type": "task",
@@ -356,7 +669,7 @@
     "Переворот — шаг -1.",
     "if s == s[::-1]: ..."
    ],
-   "id": "t5"
+   "id": "t13"
   },
   {
    "type": "task",
@@ -398,7 +711,7 @@
     "Для нечётной длины разрез — (len(s) + 1) // 2.",
     "print(s[m:] + s[:m])."
    ],
-   "id": "t6"
+   "id": "t14"
   },
   {
    "type": "task",
@@ -440,11 +753,7 @@
     "Три части: до i, звёздочка, после i.",
     "s[:i] + \"*\" + s[i+1:]."
    ],
-   "id": "t7"
-  },
-  {
-   "type": "done",
-   "title": "Итог урока"
+   "id": "t15"
   }
  ]
 }

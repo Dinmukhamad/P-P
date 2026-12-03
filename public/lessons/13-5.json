@@ -1,0 +1,788 @@
+{
+ "id": "13-5",
+ "num": "13.5",
+ "title": "Функции с возвратом значения. Часть 2",
+ "section": "Функции",
+ "goal": "Урок 13.5 курса «Поколение Python». Задачи проверяются прямо здесь: эталоны и тесты написаны для этого сайта.",
+ "source": "https://stepik.org/lesson/334150/step/1",
+ "steps": [
+  {
+   "type": "html",
+   "title": "Тема урока: функции с возвратом значения",
+   "html": "<ol>\n\t<li>Функции с возвратом значения</li>\n\t<li>Решение задач</li>\n</ol>\n\n<p><strong>Аннотация.</strong> Кроме функций, возвращающих числовые значения, можно писать и возвращающие логические, строковые и другие значения. </p>\n\n<h3>Возвращение булевых значений</h3>\n\n<p>Python позволяет писать <a href=\"https://ru.wikipedia.org/wiki/%D0%91%D1%83%D0%BB%D0%B5%D0%B2%D0%B0_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F\" target=\"_blank\" rel=\"noopener noreferrer\">булевы функции</a>, возвращающие либо истину (<code>True</code>), либо ложь (<code>False</code>). Булеву функцию можно применять для проверки условия, тогда значения <code>True</code> и <code>False</code> будут сигнализировать о его выполнении.</p>\n\n<p>Булевы функции широко применяются для упрощения сложных условий, проверяемых в структурах принятия решения и структурах с повторением.</p>\n\n<p>Например, напишем программу, которая просит пользователя ввести число и определяет, чётное оно или нечётное. Это можно сделать так:</p>\n\n<pre><code>number = int(input())\nif number % 2 == 0:\n    print('Это число чётное.')\nelse:\n    print('Это число нечётное.')</code></pre>\n\n<p>Этот фрагмент кода будет легче понять, если написать булеву функцию <code>is_even()</code>, которая принимает число в качестве аргумента и возвращает <code>True</code>, если оно чётное, или <code>False</code> в противном случае.</p>\n\n<pre><code>def is_even(number):\n    if number % 2 == 0:\n        return True\n    else:\n        return False</code></pre>\n\n<p>Теперь можно переписать инструкцию <code>if-else</code> основной программы так, чтобы она для определения чётности переменной <code>number</code> вызывала функцию <code>is_even()</code>:</p>\n\n<pre><code>number = int(input())\nif is_even(number):\n    print('Это число чётное.')\nelse:\n    print('Это число нечётное.')</code></pre>\n\n<p>Так логику программы легче понять, а функцию можно вызывать в программе всякий раз, когда необходимо проверить четность числа.</p>\n\n<h3>Использование булевых функций для валидации входных данных</h3>\n\n<p>Булевы функции можно также использовать для <em><strong>упрощения сложного кода валидации входных данных</strong></em>. Например, в программе, предлагающей пользователю ввести номер модели изделия, где возможны только значения 100, 200 или 300, можем написать такой код:</p>\n\n<pre><code>model = int(input())\n\nwhile model != 100 and model != 200 and model != 300:\n    print('Допустимыми номерами моделей являются 100, 200 или 300.')\n    model = int(input())</code></pre>\n\n<p>Цикл валидации использует длинное составное булево выражение и повторяется до тех пор, пока <code>model</code> не будет равняться 100, 200 или 300.</p>\n\n<p>Вместе с тем, цикл валидации можно упростить, написав булеву функцию проверки переменной <code>model</code> и вызывая ее в цикле. Напишем функцию <code>is_invalid()</code>, которая принимает один параметр <code>model</code> и возвращает значение <code>True</code>, если модель недопустима, или <code>False</code> в противном случае. Тогда цикл валидации можно переписать следующим образом:</p>\n\n<pre><code>while is_invalid(model):\n    print('Допустимыми номерами моделей являются 100, 200 и 300.')\n    model = int(input())</code></pre>\n\n<p>После этого изменения цикл становится легче читать. Теперь вполне очевидно, что цикл повторяется до тех пор, пока номер модели недопустим. Приведённый ниже код показывает, как можно было бы написать функцию <code>is_invalid()</code>. Она принимает номер модели в качестве аргумента, и если аргумент не равен 100, 200 или 300, то эта функция возвращает <code>True</code>, говоря, что он недопустимый. В противном случае функция возвращает <code>False</code>.</p>\n\n<pre><code>def is_invalid(model):\n    if model != 100 and model != 200 and model != 300:\n        return True\n    else:\n        return False</code></pre>\n\n<p><img src=\"https://ucarecdn.stepik.net/789ff9ed-86e9-4273-9b15-ced2a2c51d55/\" alt=\"\" loading=\"lazy\">Создание функций, реализующих такую простую логику, — не всегда оптимальное решение, так как увеличивает размер кода и ведёт к затратам времени на вызов функции и возврат обратно результата, что может сказаться негативно на производительности программы.</p>\n\n<h3>❤️ Happy Pythoning! 🐍</h3>",
+   "id": "r1"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>def is_sorted(names):\n    new_names = names.copy()\n    new_names.sort()\n\n    if names == new_names:\n        return True\n    else:\n        return False\n\nprint(is_sorted(['Александра', 'Владимир', 'Борис', 'Илья', 'Мария']))</code></pre>",
+   "link": "https://stepik.org/lesson/334150/step/2",
+   "options": [
+    "<code>True</code>",
+    "<code>False</code>",
+    "<code>None</code>",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    1
+   ],
+   "multiple": false,
+   "id": "q1"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>def is_even(num):\n    return num % 2 == 0\n\nprint(is_even(5))\nprint(is_even(6))</code></pre>",
+   "link": "https://stepik.org/lesson/334150/step/3",
+   "options": [
+    "<code>True<br>False</code>",
+    "<code>False<br>False</code>",
+    "<code>True<br>True</code>",
+    "<code>False<br>True</code>",
+    "<code>None<br>None</code>",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    3
+   ],
+   "multiple": false,
+   "id": "q2"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>def is_educational_domain(url):\n    return url.endswith('.edu')\n\nurls = [\n    'https://www.coursera.org',\n    'https://mipt.ru',\n    'https://www.edu.ru',\n    'https://stepik.org',\n    'https://openedu.ru',\n    'https://www.mit.edu',\n    'https://www.ecu.edu',\n    'https://pygen.ru'\n]\ncnt = 0\nfor url in urls:\n    if is_educational_domain(url):\n        cnt += 1\n\nprint(cnt)</code></pre>",
+   "link": "https://stepik.org/lesson/334150/step/4",
+   "options": [
+    "<code>0</code>",
+    "<code>1</code>",
+    "<code>2</code>",
+    "<code>3</code>",
+    "<code>4</code>",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    2
+   ],
+   "multiple": false,
+   "id": "q3"
+  },
+  {
+   "type": "task",
+   "title": "Is the Triangle Valid?",
+   "html": "<h3>Is the Triangle Valid?</h3>\n\n<p>Напишите функцию <code>is_valid_triangle(side1, side2, side3)</code>, которая принимает в качестве аргументов три натуральных числа, и возвращает значение <code>True</code>, если существует невырожденный треугольник со сторонами <code>side1</code>, <code>side2</code>, <code>side3</code>, или <code>False</code> в противном случае.</p>\n\n<p><strong>Примечание 1.</strong> С данной <a href=\"https://stepik.org/lesson/265083/step/19?unit=246031\" target=\"_blank\" rel=\"noopener noreferrer\">задачей</a> мы уже сталкивались при изучении условного оператора.</p>\n\n<p><strong>Примечание 2.</strong> Приведённый ниже код:</p>\n\n<pre><code>print(is_valid_triangle(2, 2, 2))\nprint(is_valid_triangle(2, 3, 10))\nprint(is_valid_triangle(3, 4, 5))</code></pre>\n\n<p>должен выводить:</p>\n\n<pre><code>True\nFalse\nTrue</code></pre>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>2\n2\n2</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>True</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>2\n3\n10</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>False</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>3\n4\n5</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>True</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>10\n11\n12</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>True</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>5</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>12\n10\n2</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>False</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>6</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>100\n1\n2</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>False</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "2\n2\n2",
+     "out": "True",
+     "shown": true
+    },
+    {
+     "in": "2\n3\n10",
+     "out": "False",
+     "shown": true
+    },
+    {
+     "in": "3\n4\n5",
+     "out": "True",
+     "shown": false
+    },
+    {
+     "in": "10\n11\n12",
+     "out": "True",
+     "shown": false
+    },
+    {
+     "in": "12\n10\n2",
+     "out": "False",
+     "shown": false
+    },
+    {
+     "in": "100\n1\n2",
+     "out": "False",
+     "shown": false
+    },
+    {
+     "in": "1\n1\n1",
+     "out": "True",
+     "shown": false
+    },
+    {
+     "in": "1\n2\n3",
+     "out": "False",
+     "shown": false
+    },
+    {
+     "in": "5\n3\n4",
+     "out": "True",
+     "shown": false
+    },
+    {
+     "in": "1000000\n1000000\n1999999",
+     "out": "True",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "# объявление функции\ndef is_valid_triangle(side1, side2, side3):\n    pass\n\n# считываем данные\na, b, c = int(input()), int(input()), int(input())\n\n# вызываем функцию\nprint(is_valid_triangle(a, b, c))",
+   "solution": "# объявление функции\ndef is_valid_triangle(side1, side2, side3):\n    return side1 + side2 > side3 and side1 + side3 > side2 and side2 + side3 > side1\n\n# считываем данные\na, b, c = int(input()), int(input()), int(input())\n\n# вызываем функцию\nprint(is_valid_triangle(a, b, c))\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/334150/step/5",
+   "id": "t1"
+  },
+  {
+   "type": "task",
+   "title": "Палиндром",
+   "html": "<h3>Палиндром</h3>\n\n<p>Напишите функцию <code>is_palindrome(text)</code>, которая принимает в качестве аргумента строку <code>text</code> и возвращает значение <code>True</code>, если указанный текст является палиндромом, или <code>False</code> в противном случае.</p>\n\n<p><strong>Примечание 1.</strong> Палиндром – это строка, которая читается одинаково в обоих направлениях</p>\n\n<p><strong>Примечание 2.</strong> При проверке считайте большие и маленькие буквы одинаковыми, а также игнорируйте пробелы и символы <code>,.!?-</code>.</p>\n\n<p><strong>Примечание 3.</strong> Приведённый ниже код:</p>\n\n<pre><code>print(is_palindrome('А роза упала на лапу Азора.'))\nprint(is_palindrome('Gabler Ruby - burrel bag!'))\nprint(is_palindrome('BEEGEEK'))</code></pre>\n\n<p>должен выводить:</p>\n\n<pre><code>True\nTrue\nFalse</code></pre>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre><code>Standart - smallest, sell Amstrad nats.</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>True</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre><code>Zoo belt to be Russia, is sure bottle booz.</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>True</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre><code>Evil fit some kill like me, kill like most, if live.</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>True</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre><code>Do me?.. Kill I victim? Must summit civil like mod.</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>True</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>5</td>\n\t\t\t<td>\n\t\t\t<pre><code>Карман, жена, но Какашкин - вор! О, Ковалева... Вела во коровник. Ша! Как она нежна! рак...</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>False</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>6</td>\n\t\t\t<td>\n\t\t\t<pre><code>Зело полз Антипарх то вино пить - тип он и вот храпит - на зло полез</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>True</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>7</td>\n\t\t\t<td>\n\t\t\t<pre><code>Марс близ Овна. На базар генерал в ларе негра за банан возил б. Срам!</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>True</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>8</td>\n\t\t\t<td>\n\t\t\t<pre><code>Тер жен, а нес токмо радение о бодром мордобое, и недаром кот сена не жрет.</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>True</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>9</td>\n\t\t\t<td>\n\t\t\t<pre><code>Тер жен, а нес токмо недаром кот сена не жрет.</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>False</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>10</td>\n\t\t\t<td>\n\t\t\t<pre><code>sjdflksjflksdjflsdjk sdlfhsdjfE#R#$$#R !!!!! sdjfnsdjkfnsd kjcvadsk</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>False</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "Standart - smallest, sell Amstrad nats.",
+     "out": "True",
+     "shown": true
+    },
+    {
+     "in": "Zoo belt to be Russia, is sure bottle booz.",
+     "out": "True",
+     "shown": true
+    },
+    {
+     "in": "Evil fit some kill like me, kill like most, if live.",
+     "out": "True",
+     "shown": false
+    },
+    {
+     "in": "Do me?.. Kill I victim? Must summit civil like mod.",
+     "out": "True",
+     "shown": false
+    },
+    {
+     "in": "Карман, жена, но Какашкин - вор! О, Ковалева... Вела во коровник. Ша! Как она нежна! рак...",
+     "out": "False",
+     "shown": false
+    },
+    {
+     "in": "Зело полз Антипарх то вино пить - тип он и вот храпит - на зло полез",
+     "out": "True",
+     "shown": false
+    },
+    {
+     "in": "Марс близ Овна. На базар генерал в ларе негра за банан возил б. Срам!",
+     "out": "True",
+     "shown": false
+    },
+    {
+     "in": "Тер жен, а нес токмо радение о бодром мордобое, и недаром кот сена не жрет.",
+     "out": "True",
+     "shown": false
+    },
+    {
+     "in": "Тер жен, а нес токмо недаром кот сена не жрет.",
+     "out": "False",
+     "shown": false
+    },
+    {
+     "in": "sjdflksjflksdjflsdjk sdlfhsdjfE#R#$$#R !!!!! sdjfnsdjkfnsd kjcvadsk",
+     "out": "False",
+     "shown": false
+    },
+    {
+     "in": "А роза упала на лапу Азора.",
+     "out": "True",
+     "shown": false
+    },
+    {
+     "in": "BEEGEEK",
+     "out": "False",
+     "shown": false
+    },
+    {
+     "in": "a",
+     "out": "True",
+     "shown": false
+    },
+    {
+     "in": "ab",
+     "out": "False",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "# объявление функции\ndef is_palindrome(text):\n    pass\n\n# считываем данные\ntxt = input()\n\n# вызываем функцию\nprint(is_palindrome(txt))",
+   "solution": "# объявление функции\ndef is_palindrome(text):\n    clean = ''\n    for c in text.lower():\n        if c not in ' ,.!?-':\n            clean += c\n    return clean == clean[::-1]\n\n# считываем данные\ntxt = input()\n\n# вызываем функцию\nprint(is_palindrome(txt))\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/334150/step/6",
+   "id": "t2"
+  },
+  {
+   "type": "task",
+   "title": "Ровно в одном 1️⃣",
+   "html": "<h3>Ровно в одном 1️⃣</h3>\n\n<p>Напишите функцию <code>is_one_away(word1, word2)</code>, которая принимает в качестве аргументов два слова <code>word1</code> и <code>word2</code>. Функция должна возвращать значение <code>True</code>, если слова имеют одинаковую длину и отличаются одним символом на одной и той же позиции, или <code>False</code> в противном случае.</p>\n\n<p><strong>Примечание.</strong> Приведённый ниже код:</p>\n\n<pre><code>print(is_one_away('bike', 'hike'))\nprint(is_one_away('water', 'wafer'))\nprint(is_one_away('abcd', 'abpo'))\nprint(is_one_away('abcd', 'abcde'))</code></pre>\n\n<p>должен выводить:</p>\n\n<pre><code>True\nTrue\nFalse\nFalse</code></pre>\n<details><summary>Тестовые данные 🟢</summary>\n    <table>\n        <thead>\n            <tr>\n                <th>Номер теста</th>\n                <th>Входные данные</th>\n                <th>Выходные данные</th>\n            </tr>\n        </thead>\n        <tbody>\t\t<tr>\n            <td>1</td>\n            <td><pre><code>bike\nhike</code></pre></td>\n            <td><pre><code>True</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>2</td>\n            <td><pre><code>water\nwafer</code></pre></td>\n            <td><pre><code>True</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>3</td>\n            <td><pre><code>abcd\nabpo</code></pre></td>\n            <td><pre><code>False</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>4</td>\n            <td><pre><code>abcd\nabcde</code></pre></td>\n            <td><pre><code>False</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>5</td>\n            <td><pre><code>abcd1234567\nabcd1234568</code></pre></td>\n            <td><pre><code>True</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>6</td>\n            <td><pre><code>abcd\nabcd</code></pre></td>\n            <td><pre><code>False</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>7</td>\n            <td><pre><code>aab\naba</code></pre></td>\n            <td><pre><code>False</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>8</td>\n            <td><pre><code>abcd\ndcba</code></pre></td>\n            <td><pre><code>False</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>9</td>\n            <td><pre><code>aab\nabb</code></pre></td>\n            <td><pre><code>True</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>10</td>\n            <td><pre><code>hello\nhell</code></pre></td>\n            <td><pre><code>False</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>11</td>\n            <td><pre><code>X\nTwitter</code></pre></td>\n            <td><pre><code>False</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>12</td>\n            <td><pre><code>Twitter\nX</code></pre></td>\n            <td><pre><code>False</code></pre></td>\n        </tr>\n\t</tbody>\n    </table>\n    </details>",
+   "tests": [
+    {
+     "in": "bike\nhike",
+     "out": "True",
+     "shown": true
+    },
+    {
+     "in": "water\nwafer",
+     "out": "True",
+     "shown": true
+    },
+    {
+     "in": "abcd\nabpo",
+     "out": "False",
+     "shown": false
+    },
+    {
+     "in": "abcd\nabcde",
+     "out": "False",
+     "shown": false
+    },
+    {
+     "in": "abcd1234567\nabcd1234568",
+     "out": "True",
+     "shown": false
+    },
+    {
+     "in": "abcd\nabcd",
+     "out": "False",
+     "shown": false
+    },
+    {
+     "in": "aab\naba",
+     "out": "False",
+     "shown": false
+    },
+    {
+     "in": "abcd\ndcba",
+     "out": "False",
+     "shown": false
+    },
+    {
+     "in": "aab\nabb",
+     "out": "True",
+     "shown": false
+    },
+    {
+     "in": "hello\nhell",
+     "out": "False",
+     "shown": false
+    },
+    {
+     "in": "X\nTwitter",
+     "out": "False",
+     "shown": false
+    },
+    {
+     "in": "Twitter\nX",
+     "out": "False",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "# объявление функции\ndef is_one_away(word1, word2):\n    pass\n\n# считываем данные\ntxt1 = input()\ntxt2 = input()\n\n# вызываем функцию\nprint(is_one_away(txt1, txt2))",
+   "solution": "# объявление функции\ndef is_one_away(word1, word2):\n    if len(word1) != len(word2):\n        return False\n    diff = 0\n    for i in range(len(word1)):\n        if word1[i] != word2[i]:\n            diff += 1\n    return diff == 1\n\n# считываем данные\ntxt1 = input()\ntxt2 = input()\n\n# вызываем функцию\nprint(is_one_away(txt1, txt2))\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/334150/step/7",
+   "id": "t3"
+  },
+  {
+   "type": "task",
+   "title": "Змеиный регистр 🐍",
+   "html": "<h3>Змеиный регистр 🐍</h3>\n\n<p>Напишите функцию <code>convert_to_python_case(text)</code>, которая принимает в качестве аргумента строку в <a href=\"https://ru.wikipedia.org/wiki/CamelCase\" target=\"_blank\" rel=\"noopener noreferrer\">«верблюжьем регистре»</a> и преобразует его в <a href=\"https://ru.wikipedia.org/wiki/Snake_case\" target=\"_blank\" rel=\"noopener noreferrer\">«змеиный регистр»</a>.</p>\n\n<p><strong>Примечание 1.</strong> Почитать подробнее о стилях именования можно по <a href=\"https://ru.wikipedia.org/wiki/CamelCase\" target=\"_blank\" rel=\"noopener noreferrer\">ссылке</a>.</p>\n\n<p><strong>Примечание 2.</strong> Приведённый ниже код:</p>\n\n<pre><code>print(convert_to_python_case('ThisIsCamelCased'))\nprint(convert_to_python_case('IsPrimeNumber'))</code></pre>\n\n<p>должен выводить:</p>\n\n<pre><code>this_is_camel_cased\nis_prime_number</code></pre>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n        <tr>\n        <td>1</td>\n        <td><pre><code>ThisIsCamelCased</code></pre></td>\n        <td><pre><code>this_is_camel_cased</code></pre></td>\n    </tr>\n        <tr>\n        <td>2</td>\n        <td><pre><code>IsPrimeNumber</code></pre></td>\n        <td><pre><code>is_prime_number</code></pre></td>\n    </tr>\n        <tr>\n        <td>3</td>\n        <td><pre><code>ConvertToInt32</code></pre></td>\n        <td><pre><code>convert_to_int32</code></pre></td>\n    </tr>\n        <tr>\n        <td>4</td>\n        <td><pre><code>MyMethodThatDoSomething</code></pre></td>\n        <td><pre><code>my_method_that_do_something</code></pre></td>\n    </tr>\n        <tr>\n        <td>5</td>\n        <td><pre><code>IsHeFreeToGo</code></pre></td>\n        <td><pre><code>is_he_free_to_go</code></pre></td>\n    </tr>\n        <tr>\n        <td>6</td>\n        <td><pre><code>FBIIsWatchingYou</code></pre></td>\n        <td><pre><code>f_b_i_is_watching_you</code></pre></td>\n    </tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "ThisIsCamelCased",
+     "out": "this_is_camel_cased",
+     "shown": true
+    },
+    {
+     "in": "IsPrimeNumber",
+     "out": "is_prime_number",
+     "shown": true
+    },
+    {
+     "in": "ConvertToInt32",
+     "out": "convert_to_int32",
+     "shown": false
+    },
+    {
+     "in": "MyMethodThatDoSomething",
+     "out": "my_method_that_do_something",
+     "shown": false
+    },
+    {
+     "in": "IsHeFreeToGo",
+     "out": "is_he_free_to_go",
+     "shown": false
+    },
+    {
+     "in": "FBIIsWatchingYou",
+     "out": "f_b_i_is_watching_you",
+     "shown": false
+    },
+    {
+     "in": "A",
+     "out": "a",
+     "shown": false
+    },
+    {
+     "in": "lower",
+     "out": "lower",
+     "shown": false
+    },
+    {
+     "in": "GetHTTPResponse",
+     "out": "get_h_t_t_p_response",
+     "shown": false
+    },
+    {
+     "in": "X1Y2Z3",
+     "out": "x1_y2_z3",
+     "shown": false
+    },
+    {
+     "in": "AbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAbAb",
+     "out": "ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab_ab",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "# объявление функции\ndef convert_to_python_case(text):\n    pass\n\n# считываем данные\ntxt = input()\n\n# вызываем функцию\nprint(convert_to_python_case(txt))",
+   "solution": "# объявление функции\ndef convert_to_python_case(text):\n    result = ''\n    for i in range(len(text)):\n        c = text[i]\n        if c.isupper():\n            if i > 0:\n                result += '_'\n            result += c.lower()\n        else:\n            result += c\n    return result\n\n# считываем данные\ntxt = input()\n\n# вызываем функцию\nprint(convert_to_python_case(txt))\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/334150/step/8",
+   "id": "t4"
+  },
+  {
+   "type": "task",
+   "title": "Is the Number Prime?",
+   "html": "<h3>Is the Number Prime?</h3>\n\n<p>Напишите функцию <code>is_prime(num)</code>, которая принимает в качестве аргумента натуральное число и возвращает значение <code>True</code>, если число является простым, или <code>False</code> в противном случае.</p>\n\n<p><strong>Примечание 1.</strong> Приведённый ниже код:</p>\n\n<pre><code>print(is_prime(1))\nprint(is_prime(10))\nprint(is_prime(17))</code></pre>\n\n<p>должен выводить:</p>\n\n<pre><code>False\nFalse\nTrue</code></pre>\n\n<p><strong>Примечание 2. </strong>Простое число – это натуральное число, единственными делителями которого являются только оно само и \\(1\\).</p>\n\n<p><strong>Примечание 3.</strong> Число \\(1\\) простым не является.</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>1</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>False</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>10</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>False</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>2</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>True</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>17</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>True</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>5</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>101</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>True</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>6</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>100</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>False</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>7</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>360000</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>False</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>8</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>121</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>False</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>9</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>3</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>True</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>10</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>4</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>False</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>11</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>5</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>True</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>12</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>6</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>False</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>13</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>7</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>True</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "1",
+     "out": "False",
+     "shown": true
+    },
+    {
+     "in": "10",
+     "out": "False",
+     "shown": true
+    },
+    {
+     "in": "2",
+     "out": "True",
+     "shown": false
+    },
+    {
+     "in": "17",
+     "out": "True",
+     "shown": false
+    },
+    {
+     "in": "101",
+     "out": "True",
+     "shown": false
+    },
+    {
+     "in": "100",
+     "out": "False",
+     "shown": false
+    },
+    {
+     "in": "360000",
+     "out": "False",
+     "shown": false
+    },
+    {
+     "in": "121",
+     "out": "False",
+     "shown": false
+    },
+    {
+     "in": "3",
+     "out": "True",
+     "shown": false
+    },
+    {
+     "in": "4",
+     "out": "False",
+     "shown": false
+    },
+    {
+     "in": "5",
+     "out": "True",
+     "shown": false
+    },
+    {
+     "in": "6",
+     "out": "False",
+     "shown": false
+    },
+    {
+     "in": "7",
+     "out": "True",
+     "shown": false
+    },
+    {
+     "in": "999999937",
+     "out": "True",
+     "shown": false
+    },
+    {
+     "in": "1000000000",
+     "out": "False",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "# объявление функции\ndef is_prime(num):\n    pass\n\n# считываем данные\nn = int(input())\n\n# вызываем функцию\nprint(is_prime(n))",
+   "solution": "# объявление функции\ndef is_prime(num):\n    if num < 2:\n        return False\n    i = 2\n    while i * i <= num:\n        if num % i == 0:\n            return False\n        i += 1\n    return True\n\n# считываем данные\nn = int(input())\n\n# вызываем функцию\nprint(is_prime(n))\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/334150/step/9",
+   "id": "t5"
+  },
+  {
+   "type": "task",
+   "title": "Next Prime",
+   "html": "<h3>Next Prime</h3>\n\n<p>Напишите функцию <code>get_next_prime(num)</code>, которая принимает в качестве аргумента натуральное число <code>num</code> и возвращает первое простое число, большее числа <code>num</code>.</p>\n\n<p><strong>Примечание 1.</strong> Используйте функцию <code>is_prime()</code> из предыдущей задачи.</p>\n\n<p><strong>Примечание 2.</strong> Приведённый ниже код:</p>\n\n<pre><code>print(get_next_prime(6))\nprint(get_next_prime(7))\nprint(get_next_prime(14))</code></pre>\n\n<p>должен выводить:</p>\n\n<pre><code>7\n11\n17</code></pre>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>6</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>7</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>7</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>11</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>14</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>17</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>1</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>2</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>5</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>2</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>3</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>6</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>97</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>101</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "6",
+     "out": "7",
+     "shown": true
+    },
+    {
+     "in": "7",
+     "out": "11",
+     "shown": true
+    },
+    {
+     "in": "14",
+     "out": "17",
+     "shown": false
+    },
+    {
+     "in": "1",
+     "out": "2",
+     "shown": false
+    },
+    {
+     "in": "2",
+     "out": "3",
+     "shown": false
+    },
+    {
+     "in": "97",
+     "out": "101",
+     "shown": false
+    },
+    {
+     "in": "3",
+     "out": "5",
+     "shown": false
+    },
+    {
+     "in": "13",
+     "out": "17",
+     "shown": false
+    },
+    {
+     "in": "100",
+     "out": "101",
+     "shown": false
+    },
+    {
+     "in": "1000000",
+     "out": "1000003",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "# объявление функции\ndef get_next_prime(num):\n    pass\n\n# считываем данные\nn = int(input())\n\n# вызываем функцию\nprint(get_next_prime(n))",
+   "solution": "# объявление функции\ndef is_prime(num):\n    if num < 2:\n        return False\n    i = 2\n    while i * i <= num:\n        if num % i == 0:\n            return False\n        i += 1\n    return True\n\n\ndef get_next_prime(num):\n    num += 1\n    while not is_prime(num):\n        num += 1\n    return num\n\n# считываем данные\nn = int(input())\n\n# вызываем функцию\nprint(get_next_prime(n))\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/334150/step/10",
+   "id": "t6"
+  },
+  {
+   "type": "task",
+   "title": "Good password 🌶️",
+   "html": "<h3>Good password 🌶️</h3>\n\n<p>Напишите функцию <code>is_password_good(password)</code>, которая принимает в качестве аргумента строковое значение пароля <code>password</code> и возвращает значение <code>True</code>, если пароль является надёжным, или <code>False</code> в противном случае.</p>\n\n<p>Пароль является надёжным, если:</p>\n\n<ul>\n\t<li>его длина не менее 8 символов; </li>\n\t<li>он содержит как минимум одну заглавную букву (верхний регистр); </li>\n\t<li>он содержит как минимум одну строчную букву (нижний регистр);</li>\n\t<li>он содержит хотя бы одну цифру.</li>\n</ul>\n\n<p><strong>Примечание.</strong> Приведённый ниже код:</p>\n\n<pre><code>print(is_password_good('aabbCC11OP'))\nprint(is_password_good('abC1pu'))</code></pre>\n\n<p>должен выводить:</p>\n\n<pre><code>True\nFalse</code></pre>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre><code>aaAA12qqp</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>True</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre><code>aa13AN</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>False</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre><code>aaaaaaaaaaaaa</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>False</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre><code>AAAAAAAAAAA</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>False</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>5</td>\n\t\t\t<td>\n\t\t\t<pre><code>734638763978653</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>False</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>6</td>\n\t\t\t<td>\n\t\t\t<pre><code>AAPPqq9S</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>True</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>7</td>\n\t\t\t<td>\n\t\t\t<pre><code>AABBccssss</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>False</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>8</td>\n\t\t\t<td>\n\t\t\t<pre><code>AA23423423</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>False</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>9</td>\n\t\t\t<td>\n\t\t\t<pre><code>dsas233232232</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>False</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>10</td>\n\t\t\t<td>\n\t\t\t<pre><code>99yyPPgg</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>True</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>11</td>\n\t\t\t<td>\n\t\t\t<pre><code>99yyPPg</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>False</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>12</td>\n\t\t\t<td>\n\t\t\t<pre><code>()+_№;%:</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>False</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>13</td>\n\t\t\t<td>\n\t\t\t<pre><code>aaaaaaA@</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>False</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "aaAA12qqp",
+     "out": "True",
+     "shown": true
+    },
+    {
+     "in": "aa13AN",
+     "out": "False",
+     "shown": true
+    },
+    {
+     "in": "aaaaaaaaaaaaa",
+     "out": "False",
+     "shown": false
+    },
+    {
+     "in": "AAAAAAAAAAA",
+     "out": "False",
+     "shown": false
+    },
+    {
+     "in": "734638763978653",
+     "out": "False",
+     "shown": false
+    },
+    {
+     "in": "AAPPqq9S",
+     "out": "True",
+     "shown": false
+    },
+    {
+     "in": "AABBccssss",
+     "out": "False",
+     "shown": false
+    },
+    {
+     "in": "AA23423423",
+     "out": "False",
+     "shown": false
+    },
+    {
+     "in": "dsas233232232",
+     "out": "False",
+     "shown": false
+    },
+    {
+     "in": "99yyPPgg",
+     "out": "True",
+     "shown": false
+    },
+    {
+     "in": "99yyPPg",
+     "out": "False",
+     "shown": false
+    },
+    {
+     "in": "()+_№;%:",
+     "out": "False",
+     "shown": false
+    },
+    {
+     "in": "aaaaaaA@",
+     "out": "False",
+     "shown": false
+    },
+    {
+     "in": "aabbCC11OP",
+     "out": "True",
+     "shown": false
+    },
+    {
+     "in": "abC1pu",
+     "out": "False",
+     "shown": false
+    },
+    {
+     "in": "Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1Aa1",
+     "out": "True",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "# объявление функции\ndef is_password_good(password):\n    pass\n\n# считываем данные\ntxt = input()\n\n# вызываем функцию\nprint(is_password_good(txt))",
+   "solution": "# объявление функции\ndef is_password_good(password):\n    has_upper = False\n    has_lower = False\n    has_digit = False\n    for c in password:\n        if c.isupper():\n            has_upper = True\n        elif c.islower():\n            has_lower = True\n        elif c.isdigit():\n            has_digit = True\n    return len(password) >= 8 and has_upper and has_lower and has_digit\n\n# считываем данные\ntxt = input()\n\n# вызываем функцию\nprint(is_password_good(txt))\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/334150/step/11",
+   "id": "t7"
+  },
+  {
+   "type": "task",
+   "title": "Правильная скобочная последовательность 🌶️",
+   "html": "<h3>Правильная скобочная последовательность 🌶️</h3>\n\n<p>Напишите функцию <code>is_correct_bracket(text)</code>, которая принимает в качестве аргумента непустую строку <code>text</code>, состоящую из символов <code>(</code> и <code>)</code> и возвращает значение <code>True</code>, если поступившая на вход строка является правильной скобочной последовательностью, или <code>False</code> в противном случае.</p>\n\n<p><strong>Примечание 1.</strong> Правильной скобочной последовательностью называется строка, состоящая только из символов <code>(</code> и <code>)</code>, где каждой открывающей скобке найдётся парная закрывающая скобка (при этом каждая открывающая скобка должна быть левее соответствующей ей закрывающей скобки).</p>\n\n<p><strong>Примечание 2.</strong> Приведённый ниже код:</p>\n\n<pre><code>print(is_correct_bracket('()(()())'))\nprint(is_correct_bracket(')(())('))</code></pre>\n\n<p>должен выводить:</p>\n\n<pre><code>True\nFalse</code></pre>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre><code>((()))</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>True</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre><code>(()())</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>True</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre><code>(())()</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>True</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre><code>()(())</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>True</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>5</td>\n\t\t\t<td>\n\t\t\t<pre><code>()()()</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>True</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>6</td>\n\t\t\t<td>\n\t\t\t<pre><code>()(())()()()(())()(()())((()))</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>True</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>7</td>\n\t\t\t<td>\n\t\t\t<pre><code>()(())()(()())((()))()(())</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>True</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>8</td>\n\t\t\t<td>\n\t\t\t<pre><code>())()()()(</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>False</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>9</td>\n\t\t\t<td>\n\t\t\t<pre><code>)))(((</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>False</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>10</td>\n\t\t\t<td>\n\t\t\t<pre><code>()(())()((())((()))()(())</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>False</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>11</td>\n\t\t\t<td>\n\t\t\t<pre><code>()(())()(()())((()))()(()</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>False</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>12</td>\n\t\t\t<td>\n\t\t\t<pre><code>)(())()(()())((()))()(())</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>False</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>13</td>\n\t\t\t<td>\n\t\t\t<pre><code>())(()</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>False</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>14</td>\n\t\t\t<td>\n\t\t\t<pre><code>)))</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>False</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>15</td>\n\t\t\t<td>\n\t\t\t<pre><code>((((</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>False</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>16</td>\n\t\t\t<td>\n\t\t\t<pre><code>())((((())))</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>False</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "((()))",
+     "out": "True",
+     "shown": true
+    },
+    {
+     "in": "(()())",
+     "out": "True",
+     "shown": true
+    },
+    {
+     "in": "(())()",
+     "out": "True",
+     "shown": true
+    },
+    {
+     "in": "()(())",
+     "out": "True",
+     "shown": false
+    },
+    {
+     "in": "()()()",
+     "out": "True",
+     "shown": false
+    },
+    {
+     "in": "()(())()()()(())()(()())((()))",
+     "out": "True",
+     "shown": false
+    },
+    {
+     "in": "()(())()(()())((()))()(())",
+     "out": "True",
+     "shown": false
+    },
+    {
+     "in": "())()()()(",
+     "out": "False",
+     "shown": false
+    },
+    {
+     "in": ")))(((",
+     "out": "False",
+     "shown": false
+    },
+    {
+     "in": "()(())()((())((()))()(())",
+     "out": "False",
+     "shown": false
+    },
+    {
+     "in": "()(())()(()())((()))()(()",
+     "out": "False",
+     "shown": false
+    },
+    {
+     "in": ")(())()(()())((()))()(())",
+     "out": "False",
+     "shown": false
+    },
+    {
+     "in": "())(()",
+     "out": "False",
+     "shown": false
+    },
+    {
+     "in": ")))",
+     "out": "False",
+     "shown": false
+    },
+    {
+     "in": "((((",
+     "out": "False",
+     "shown": false
+    },
+    {
+     "in": "())((((())))",
+     "out": "False",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "# объявление функции\ndef is_correct_bracket(text):\n    pass\n\n# считываем данные\ntxt = input()\n\n# вызываем функцию\nprint(is_correct_bracket(txt))",
+   "solution": "# объявление функции\ndef is_correct_bracket(text):\n    balance = 0\n    for c in text:\n        if c == '(':\n            balance += 1\n        else:\n            balance -= 1\n        if balance < 0:\n            return False\n    return balance == 0\n\n# считываем данные\ntxt = input()\n\n# вызываем функцию\nprint(is_correct_bracket(txt))\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/334150/step/12",
+   "id": "t8"
+  },
+  {
+   "type": "task",
+   "title": "BEEGEEK 🐝🌶️",
+   "html": "<h3>BEEGEEK 🐝🌶️</h3>\n\n<p><strong>BEEGEEK</strong> наконец-то открыл свой банк, в котором используются специальные банкоматы с необычным паролем.</p>\n\n<p>Действительный пароль BEEGEEK банка имеет вид <code>a:b:c</code>, где <code>a</code>, <code>b</code> и <code>c</code> – натуральные числа. Поскольку основатель <strong>BEEGEEK</strong> фанатеет от математики, то он решил:</p>\n\n<ul>\n\t<li>число <code>a</code> – должно быть палиндромом;</li>\n\t<li>число <code>b</code> – должно быть простым;</li>\n\t<li>число <code>c</code> – должно быть чётным.</li>\n</ul>\n\n<p>Напишите функцию <code>is_valid_password(password)</code>, которая принимает в качестве аргумента строковое значение пароля <code>password</code> и возвращает значение <code>True</code>, если пароль является действительным паролем BEEGEEK банка, или <code>False</code> в противном случае.</p>\n\n<p><strong>Примечание.</strong> Приведённый ниже код:</p>\n\n<pre><code>print(is_valid_password('1221:101:22'))\nprint(is_valid_password('565:30:50'))\nprint(is_valid_password('112:7:9'))\nprint(is_valid_password('1221:101:22:22'))</code></pre>\n\n<p>должен выводить:</p>\n\n<pre><code>True\nFalse\nFalse\nFalse</code></pre>\n\n<p><img src=\"https://ucarecdn.stepik.net/156ba819-04e4-4040-a843-4e41ba4efa6f/\" alt=\"\" loading=\"lazy\"></p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre><code>15551:7:290</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>True</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre><code>155561:7:290</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>False</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre><code>15551:72:290</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>False</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre><code>15551:7:291</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>False</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>5</td>\n\t\t\t<td>\n\t\t\t<pre><code>155351:70:290</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>False</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>6</td>\n\t\t\t<td>\n\t\t\t<pre><code>1551151:700:2901</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>False</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>7</td>\n\t\t\t<td>\n\t\t\t<pre><code>11111:71:90000</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>True</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>8</td>\n\t\t\t<td>\n\t\t\t<pre><code>24422442:181:890000</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>True</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>9</td>\n\t\t\t<td>\n\t\t\t<pre><code>1221:101:22:22</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>False</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>10</td>\n\t\t\t<td>\n\t\t\t<pre><code>1221:101:22:221221:101:22:22</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>False</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>11</td>\n\t\t\t<td>\n\t\t\t<pre><code>1991:1:20</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>False</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>12</td>\n\t\t\t<td>\n\t\t\t<pre><code>121:2:2</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>True</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "15551:7:290",
+     "out": "True",
+     "shown": true
+    },
+    {
+     "in": "155561:7:290",
+     "out": "False",
+     "shown": true
+    },
+    {
+     "in": "15551:72:290",
+     "out": "False",
+     "shown": false
+    },
+    {
+     "in": "15551:7:291",
+     "out": "False",
+     "shown": false
+    },
+    {
+     "in": "155351:70:290",
+     "out": "False",
+     "shown": false
+    },
+    {
+     "in": "1551151:700:2901",
+     "out": "False",
+     "shown": false
+    },
+    {
+     "in": "11111:71:90000",
+     "out": "True",
+     "shown": false
+    },
+    {
+     "in": "24422442:181:890000",
+     "out": "True",
+     "shown": false
+    },
+    {
+     "in": "1221:101:22:22",
+     "out": "False",
+     "shown": false
+    },
+    {
+     "in": "1221:101:22:221221:101:22:22",
+     "out": "False",
+     "shown": false
+    },
+    {
+     "in": "1991:1:20",
+     "out": "False",
+     "shown": false
+    },
+    {
+     "in": "121:2:2",
+     "out": "True",
+     "shown": false
+    },
+    {
+     "in": "1221:101:22",
+     "out": "True",
+     "shown": false
+    },
+    {
+     "in": "565:30:50",
+     "out": "False",
+     "shown": false
+    },
+    {
+     "in": "112:7:9",
+     "out": "False",
+     "shown": false
+    },
+    {
+     "in": "7:3:4",
+     "out": "True",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "# объявление функции\ndef is_valid_password(password):\n    pass\n\n# считываем данные\npsw = input()\n\n# вызываем функцию\nprint(is_valid_password(psw))",
+   "solution": "# объявление функции\ndef is_prime(num):\n    if num < 2:\n        return False\n    i = 2\n    while i * i <= num:\n        if num % i == 0:\n            return False\n        i += 1\n    return True\n\n\ndef is_valid_password(password):\n    parts = password.split(':')\n    if len(parts) != 3:\n        return False\n    a, b, c = parts\n    if not (a.isdigit() and b.isdigit() and c.isdigit()):\n        return False\n    return a == a[::-1] and is_prime(int(b)) and int(c) % 2 == 0\n\n# считываем данные\npsw = input()\n\n# вызываем функцию\nprint(is_valid_password(psw))\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/334150/step/13",
+   "id": "t9"
+  }
+ ]
+}

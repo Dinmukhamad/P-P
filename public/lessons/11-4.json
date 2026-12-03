@@ -1,0 +1,592 @@
+{
+ "id": "11-4",
+ "num": "11.4",
+ "title": "Вывод элементов списка",
+ "section": "Списки",
+ "goal": "Урок 11.4 курса «Поколение Python». Задачи проверяются прямо здесь: эталоны и тесты написаны для этого сайта.",
+ "source": "https://stepik.org/lesson/328948/step/1",
+ "steps": [
+  {
+   "type": "html",
+   "title": "Тема урока: вывод элементов списка",
+   "html": "<ol>\n\t<li>Вывод списка с помощью <code>for</code></li>\n\t<li>Вывод списка с помощью распаковки</li>\n\t<li>Вывод строки с помощью распаковки</li>\n</ol>\n\n<p><strong>Аннотация.</strong> Вывод элементов списка и строки.</p>\n\n<p>При выводе содержимого списка с помощью функции <code>print()</code> вывод элементов осуществляется в квадратных скобках, причём все элементы разделены запятой. Такой вывод не всегда удобен и предпочтителен, поэтому нужно уметь выводить элементы списка нужным нам способом.</p>\n\n<h4>Вывод с помощью цикла for</h4>\n\n<p>Для вывода элементов списка <strong>каждого на отдельной строке</strong> можно использовать следующий код:</p>\n\n<p><strong>Вариант 1.</strong> Если нужны индексы элементов:</p>\n\n<pre><code>numbers = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]\n\nfor i in range(len(numbers)):\n    print(numbers[i])</code></pre>\n\n<p>Мы передаем в функцию <code>range()</code> длину списка <code>len(numbers)</code>. В нашем случае длина списка <code>numbers</code> равна <code>11</code>. Таким образом, вызов функции <code>range(len(numbers))</code> имеет вид <code>range(11)</code>, и переменная цикла <code>i</code> последовательно перебирает все значения от <code>0</code> до <code>10</code>. Это означает, что выражение <code>numbers[i]</code> последовательно вернёт все элементы списка <code>numbers</code>. Такой способ итерации списка удобен, когда нам нужен не только сам элемент <code>numbers[i]</code>, но и его индекс <code>i</code>.</p>\n\n<p><strong>Вариант 2.</strong> Если индексы не нужны:</p>\n\n<pre><code>numbers = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]\n\nfor num in numbers:\n    print(num)</code></pre>\n\n<p>Этот цикл пройдёт по списку <code>numbers</code>, придавая переменной цикла <code>num</code> значение каждого элемента списка (!) в отличие от предыдущего цикла, в котором переменная цикла «бегала» по индексам списка.</p>\n\n<p>Если требуется выводить  элементы списка на одной строке через пробел, то мы можем использовать необязательный параметр <code>end</code> команды <code>print()</code>:</p>\n\n<pre><code>numbers = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]\n\nfor num in numbers:\n    print(num, end=' ')</code></pre>\n\n<h4> Вывод с помощью распаковки списка</h4>\n\n<p>В Python есть удобный способ вывода элементов списка без использования цикла <code>for</code>.</p>\n\n<p><strong>Вариант 1.</strong> Вывод элементов списка через один символ пробела:</p>\n\n<pre><code>numbers = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]\n\nprint(*numbers)</code></pre>\n\n<p>Приведённый выше код выводит:</p>\n\n<pre><code>0 1 2 3 4 5 6 7 8 9 10</code></pre>\n\n<p><strong>Вариант 2.</strong> Вывод элементов списка, каждого на отдельной строке:</p>\n\n<pre><code>numbers = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]\n\nprint(*numbers, sep='\\n')</code></pre>\n\n<p>Приведённый выше код выводит:</p>\n\n<pre><code>0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10</code></pre>\n\n<p><img src=\"https://ucarecdn.stepik.net/e69103c3-11bc-407c-9c0b-43e2b6e07cd5/\" alt=\"\" loading=\"lazy\">Поскольку строки содержат символы, подобно тому, как списки содержат элементы, то мы можем использовать распаковку строк точно так же, как и распаковку списков.</p>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>s = 'Python'\n\nprint(*s)\nprint()\nprint(*s, sep='\\n')</code></pre>\n\n<p>выводит</p>\n\n<pre><code>P y t h o n\n\nP\ny\nt\nh\no\nn</code></pre>\n\n<h3>Примечания</h3>\n\n<p><strong>Примечание 1.</strong> Пусть у нас в программе определён список:</p>\n\n<pre><code>date = [31, 'января', 1956]</code></pre>\n\n<p>Распаковка элементов списка при выводе происходит так, словно мы вручную записали все его элементы в команду <code>print()</code> через запятую. Следующие строки кода являются эквивалентными:</p>\n\n<pre><code>print(*date)</code></pre>\n\n<pre><code>print(date[0], date[1], date[2])</code></pre>\n\n<p>и выводят:</p>\n\n<pre><code>31 января 1956</code></pre>\n\n<h3>❤️ Happy Pythoning! 🐍</h3>",
+   "id": "r1"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>numbers = [3, 1, 4, 1, 5]\n\nfor i in range(len(numbers)):\n    print(i, end=' ')</code></pre>",
+   "link": "https://stepik.org/lesson/328948/step/2",
+   "options": [
+    "<pre><code>1 2 3 4 5 </code></pre>",
+    "<pre><code>0 1 2 3 4 </code></pre>",
+    "<pre><code>3 1 4 1 5 </code></pre>",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    1
+   ],
+   "multiple": false,
+   "id": "q1"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>numbers = [3, 1, 4, 1, 5]\n\nfor i in range(len(numbers)):\n    print(numbers[i], end=' ')</code></pre>",
+   "link": "https://stepik.org/lesson/328948/step/3",
+   "options": [
+    "<pre><code>1 2 3 4 5 </code></pre>",
+    "<pre><code>0 1 2 3 4 </code></pre>",
+    "<pre><code>3 1 4 1 5 </code></pre>",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    2
+   ],
+   "multiple": false,
+   "id": "q2"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>numbers = [3, 1, 4, 1, 5]\n\nfor i in numbers:\n    print(i, end=' ')</code></pre>",
+   "link": "https://stepik.org/lesson/328948/step/4",
+   "options": [
+    "<pre><code>0 1 2 3 4 </code></pre>",
+    "<pre><code>1 2 3 4 5 </code></pre>",
+    "<pre><code>3 1 4 1 5 </code></pre>",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    2
+   ],
+   "multiple": false,
+   "id": "q3"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>numbers = [1, 3, 0, 2, 4]\n\nfor i in numbers:\n    print(numbers[i], end=' ')\n</code></pre>",
+   "link": "https://stepik.org/lesson/328948/step/5",
+   "options": [
+    "<pre><code>3 2 1 0 4 </code></pre>",
+    "<pre><code>3 0 2 1 4 </code></pre>",
+    "<pre><code>3 2 0 1 4 </code></pre>",
+    "<pre><code>1 0 4 3 2 </code></pre>",
+    "<pre><code>1 3 0 2 4 </code></pre>",
+    "<pre><code>0 1 2 3 4 </code></pre>",
+    "<pre><code>1 2 3 4 5 </code></pre>",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    0
+   ],
+   "multiple": false,
+   "id": "q4"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>numbers = [5, 3, 0, 1, 4]\n\nfor i in numbers:\n    print(numbers[i], end=' ')</code></pre>",
+   "link": "https://stepik.org/lesson/328948/step/6",
+   "options": [
+    "<pre><code>0 1 2 3 4 </code></pre>",
+    "<pre><code>1 2 3 4 5 </code></pre>",
+    "<pre><code>5 3 0 1 4 </code></pre>",
+    "<pre><code>4 0 4 5 1 </code></pre>",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    4
+   ],
+   "multiple": false,
+   "id": "q5"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>date = ['февраль', 1991]\nprint(*date)</code></pre>",
+   "link": "https://stepik.org/lesson/328948/step/7",
+   "options": [
+    "<code>01</code>",
+    "<code>февраль1991</code>",
+    "<code>['февраль', 1991]</code>",
+    "<code>0 1</code>",
+    "<code>февраль 1991</code>",
+    "<code>1 2</code>",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    4
+   ],
+   "multiple": false,
+   "id": "q6"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>name = 'pygen'\nprint(*name)</code></pre>",
+   "link": "https://stepik.org/lesson/328948/step/8",
+   "options": [
+    "<code>name</code>",
+    "<code>pygen</code>",
+    "<code>p y g e n</code>",
+    "<code>['p', 'y', 'g', 'e', 'n']</code>",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    2
+   ],
+   "multiple": false,
+   "id": "q7"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>numbers = [2, 10, 1, 3, 4]\n\ntotal = 1\nfor i in range(len(numbers)):\n    total = total * i\n\nprint(total)</code></pre>",
+   "link": "https://stepik.org/lesson/328948/step/9",
+   "options": [
+    "<code>1</code>",
+    "<code>0</code>",
+    "<code>240</code>",
+    "<code>120</code>",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    1
+   ],
+   "multiple": false,
+   "id": "q8"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>numbers = [2, 10, 1, 3, 4]\n\ntotal = 1\nfor i in numbers:\n    total = total * i\n\nprint(total)</code></pre>",
+   "link": "https://stepik.org/lesson/328948/step/10",
+   "options": [
+    "<code>1</code>",
+    "<code>0</code>",
+    "<code>240</code>",
+    "<code>120</code>",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    2
+   ],
+   "multiple": false,
+   "id": "q9"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>numbers = [2, 1, 1, 3, 4]\n\ntotal = 0\nfor num in numbers:\n    if num % 2 == 1:\n        total = total + num\n\nprint(total)</code></pre>",
+   "link": "https://stepik.org/lesson/328948/step/11",
+   "options": [
+    "<code>4</code>",
+    "<code>5</code>",
+    "<code>2</code>",
+    "<code>9</code>",
+    "<code>6</code>",
+    "<code>0</code>",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    1
+   ],
+   "multiple": false,
+   "id": "q10"
+  },
+  {
+   "type": "task",
+   "title": "Задача 1",
+   "html": "<p>Дополните приведённый ниже код так, чтобы он вывел сумму квадратов элементов списка <code>numbers</code>.</p>",
+   "tests": [
+    {
+     "in": "",
+     "out": "82649673",
+     "shown": true
+    }
+   ],
+   "num": false,
+   "starter": "numbers = [1, 78, 23, -65, 99, 9089, 34, -32, 0, -67, 1, 11, 111]",
+   "solution": "numbers = [1, 78, 23, -65, 99, 9089, 34, -32, 0, -67, 1, 11, 111]\ntotal = 0\nfor num in numbers:\n    total += num ** 2\nprint(total)\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/328948/step/12",
+   "id": "t1"
+  },
+  {
+   "type": "task",
+   "title": "Negatives, Zeros and Positives",
+   "html": "<h3>Negatives, Zeros and Positives</h3>\n\n<p>На вход программе подаются натуральное число n, а затем n целых чисел. Напишите программу, которая сначала выводит все отрицательные числа, затем нули, а затем все положительные числа. Все числа должны быть выведены в том же порядке, в котором они были введены, каждое на отдельной строке.</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаются натуральное число n, а затем n целых чисел, каждое на отдельной строке.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести текст в соответствии с условием задачи.</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>7\n3\n-4\n1\n0\n-1\n0\n-2</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>-4\n-1\n-2\n0\n0\n3\n1</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>5\n4\n3\n-2\n-10\n0</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>-2\n-10\n0\n4\n3</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>16\n10\n1\n2\n3\n4\n5\n0\n0\n0\n0\n7\n8\n9\n-8\n-9\n0</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>-8\n-9\n0\n0\n0\n0\n0\n10\n1\n2\n3\n4\n5\n7\n8\n9</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "7\n3\n-4\n1\n0\n-1\n0\n-2",
+     "out": "-4\n-1\n-2\n0\n0\n3\n1",
+     "shown": true
+    },
+    {
+     "in": "5\n4\n3\n-2\n-10\n0",
+     "out": "-2\n-10\n0\n4\n3",
+     "shown": true
+    },
+    {
+     "in": "16\n10\n1\n2\n3\n4\n5\n0\n0\n0\n0\n7\n8\n9\n-8\n-9\n0",
+     "out": "-8\n-9\n0\n0\n0\n0\n0\n10\n1\n2\n3\n4\n5\n7\n8\n9",
+     "shown": false
+    },
+    {
+     "in": "1\n0",
+     "out": "0",
+     "shown": false
+    },
+    {
+     "in": "1\n-5",
+     "out": "-5",
+     "shown": false
+    },
+    {
+     "in": "3\n1\n2\n3",
+     "out": "1\n2\n3",
+     "shown": false
+    },
+    {
+     "in": "4\n0\n0\n0\n0",
+     "out": "0\n0\n0\n0",
+     "shown": false
+    },
+    {
+     "in": "6\n5\n-5\n0\n-1\n1\n0",
+     "out": "-5\n-1\n0\n0\n5\n1",
+     "shown": false
+    },
+    {
+     "in": "200\n-3\n-2\n-1\n0\n1\n2\n3\n-3\n-2\n-1\n0\n1\n2\n3\n-3\n-2\n-1\n0\n1\n2\n3\n-3\n-2\n-1\n0\n1\n2\n3\n-3\n-2\n-1\n0\n1\n2\n3\n-3\n-2\n-1\n0\n1\n2\n3\n-3\n-2\n-1\n0\n1\n2\n3\n-3\n-2\n-1\n0\n1\n2\n3\n-3\n-2\n-1\n0\n1\n2\n3\n-3\n-2\n-1\n0\n1\n2\n3\n-3\n-2\n-1\n0\n1\n2\n3\n-3\n-2\n-1\n0\n1\n2\n3\n-3\n-2\n-1\n0\n1\n2\n3\n-3\n-2\n-1\n0\n1\n2\n3\n-3\n-2\n-1\n0\n1\n2\n3\n-3\n-2\n-1\n0\n1\n2\n3\n-3\n-2\n-1\n0\n1\n2\n3\n-3\n-2\n-1\n0\n1\n2\n3\n-3\n-2\n-1\n0\n1\n2\n3\n-3\n-2\n-1\n0\n1\n2\n3\n-3\n-2\n-1\n0\n1\n2\n3\n-3\n-2\n-1\n0\n1\n2\n3\n-3\n-2\n-1\n0\n1\n2\n3\n-3\n-2\n-1\n0\n1\n2\n3\n-3\n-2\n-1\n0\n1\n2\n3\n-3\n-2\n-1\n0\n1\n2\n3\n-3\n-2\n-1\n0\n1\n2\n3\n-3\n-2\n-1\n0\n1\n2\n3\n-3\n-2\n-1\n0",
+     "out": "-3\n-2\n-1\n-3\n-2\n-1\n-3\n-2\n-1\n-3\n-2\n-1\n-3\n-2\n-1\n-3\n-2\n-1\n-3\n-2\n-1\n-3\n-2\n-1\n-3\n-2\n-1\n-3\n-2\n-1\n-3\n-2\n-1\n-3\n-2\n-1\n-3\n-2\n-1\n-3\n-2\n-1\n-3\n-2\n-1\n-3\n-2\n-1\n-3\n-2\n-1\n-3\n-2\n-1\n-3\n-2\n-1\n-3\n-2\n-1\n-3\n-2\n-1\n-3\n-2\n-1\n-3\n-2\n-1\n-3\n-2\n-1\n-3\n-2\n-1\n-3\n-2\n-1\n-3\n-2\n-1\n-3\n-2\n-1\n-3\n-2\n-1\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n1\n2\n3\n1\n2\n3\n1\n2\n3\n1\n2\n3\n1\n2\n3\n1\n2\n3\n1\n2\n3\n1\n2\n3\n1\n2\n3\n1\n2\n3\n1\n2\n3\n1\n2\n3\n1\n2\n3\n1\n2\n3\n1\n2\n3\n1\n2\n3\n1\n2\n3\n1\n2\n3\n1\n2\n3\n1\n2\n3\n1\n2\n3\n1\n2\n3\n1\n2\n3\n1\n2\n3\n1\n2\n3\n1\n2\n3\n1\n2\n3\n1\n2\n3",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "n = int(input())\nnumbers = []\nfor i in range(n):\n    numbers.append(int(input()))\nfor num in numbers:\n    if num < 0:\n        print(num)\nfor num in numbers:\n    if num == 0:\n        print(num)\nfor num in numbers:\n    if num > 0:\n        print(num)\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/328948/step/13",
+   "id": "t2"
+  },
+  {
+   "type": "task",
+   "title": "Без дубликатов",
+   "html": "<h3>Без дубликатов</h3>\n\n<p>На вход программе подаются натуральное число n, а затем n строк. Напишите программу, которая выводит только уникальные строки, в том же порядке, в котором они были введены.</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаются натуральное число n, а затем n строк, каждая на отдельной строке.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести текст в соответствии с условием задачи.</p>\n\n<p><strong>Примечание.</strong> Считайте, что все строки состоят из строчных символов.</p>\n<details><summary>Тестовые данные 🟢</summary>\n\n        <table>\n            <thead>\n                <tr>\n                    <th>Номер теста</th>\n                    <th>Входные данные</th>\n                    <th>Выходные данные</th>\n                </tr>\n            </thead>\n            <tbody>\t\t<tr>\n                <td>1</td>\n                <td><pre><code>5\nfirst\nsecond\nfirst\nthird\nsecond</code></pre></td>\n                <td><pre><code>first\nsecond\nthird</code></pre></td>\n            </tr>\n\t\t<tr>\n                <td>2</td>\n                <td><pre><code>3\npython\npython\npython</code></pre></td>\n                <td><pre><code>python</code></pre></td>\n            </tr>\n\t\t<tr>\n                <td>3</td>\n                <td><pre><code>10\nодин\nдва\nтри\nчетыре\nпять\nшесть\nсемь\nвосемь\nдевять\nдесять</code></pre></td>\n                <td><pre><code>один\nдва\nтри\nчетыре\nпять\nшесть\nсемь\nвосемь\nдевять\nдесять</code></pre></td>\n            </tr>\n\t\t<tr>\n                <td>4</td>\n                <td><pre><code>11\nодин\nодин\nдва\nтри\nчетыре\nпять\nшесть\nсемь\nвосемь\nдевять\nдесять</code></pre></td>\n                <td><pre><code>один\nдва\nтри\nчетыре\nпять\nшесть\nсемь\nвосемь\nдевять\nдесять</code></pre></td>\n            </tr>\n\t\t<tr>\n                <td>5</td>\n                <td><pre><code>12\nодин\nдва\nтри\nчетыре\nпять\nшесть\nсемь\nвосемь\nдевять\nдесять\nдесять\nдесять</code></pre></td>\n                <td><pre><code>один\nдва\nтри\nчетыре\nпять\nшесть\nсемь\nвосемь\nдевять\nдесять</code></pre></td>\n            </tr>\n\t\t<tr>\n                <td>6</td>\n                <td><pre><code>20\nодин\nодин\nдва\nдва\nтри\nтри\nчетыре\nчетыре\nпять\nпять\nшесть\nшесть\nсемь\nсемь\nвосемь\nвосемь\nдевять\nдевять\nдесять\nдесять</code></pre></td>\n                <td><pre><code>один\nдва\nтри\nчетыре\nпять\nшесть\nсемь\nвосемь\nдевять\nдесять</code></pre></td>\n            </tr>\n\t\t<tr>\n                <td>7</td>\n                <td><pre><code>4\naaa\nbbb\naaabbb\nccc</code></pre></td>\n                <td><pre><code>aaa\nbbb\naaabbb\nccc</code></pre></td>\n            </tr>\n\t\t<tr>\n                <td>8</td>\n                <td><pre><code>8\naaa\naaa\nbbb\nbbb\naaabbb\naaabbb\nccc\nccc</code></pre></td>\n                <td><pre><code>aaa\nbbb\naaabbb\nccc</code></pre></td>\n            </tr>\n\t</tbody>\n        </table>\n        </details>",
+   "tests": [
+    {
+     "in": "5\nfirst\nsecond\nfirst\nthird\nsecond",
+     "out": "first\nsecond\nthird",
+     "shown": true
+    },
+    {
+     "in": "3\npython\npython\npython",
+     "out": "python",
+     "shown": false
+    },
+    {
+     "in": "10\nодин\nдва\nтри\nчетыре\nпять\nшесть\nсемь\nвосемь\nдевять\nдесять",
+     "out": "один\nдва\nтри\nчетыре\nпять\nшесть\nсемь\nвосемь\nдевять\nдесять",
+     "shown": false
+    },
+    {
+     "in": "11\nодин\nодин\nдва\nтри\nчетыре\nпять\nшесть\nсемь\nвосемь\nдевять\nдесять",
+     "out": "один\nдва\nтри\nчетыре\nпять\nшесть\nсемь\nвосемь\nдевять\nдесять",
+     "shown": false
+    },
+    {
+     "in": "12\nодин\nдва\nтри\nчетыре\nпять\nшесть\nсемь\nвосемь\nдевять\nдесять\nдесять\nдесять",
+     "out": "один\nдва\nтри\nчетыре\nпять\nшесть\nсемь\nвосемь\nдевять\nдесять",
+     "shown": false
+    },
+    {
+     "in": "20\nодин\nодин\nдва\nдва\nтри\nтри\nчетыре\nчетыре\nпять\nпять\nшесть\nшесть\nсемь\nсемь\nвосемь\nвосемь\nдевять\nдевять\nдесять\nдесять",
+     "out": "один\nдва\nтри\nчетыре\nпять\nшесть\nсемь\nвосемь\nдевять\nдесять",
+     "shown": false
+    },
+    {
+     "in": "4\naaa\nbbb\naaabbb\nccc",
+     "out": "aaa\nbbb\naaabbb\nccc",
+     "shown": false
+    },
+    {
+     "in": "8\naaa\naaa\nbbb\nbbb\naaabbb\naaabbb\nccc\nccc",
+     "out": "aaa\nbbb\naaabbb\nccc",
+     "shown": false
+    },
+    {
+     "in": "1\nhello",
+     "out": "hello",
+     "shown": false
+    },
+    {
+     "in": "4\na\nb\nc\nd",
+     "out": "a\nb\nc\nd",
+     "shown": false
+    },
+    {
+     "in": "4\nx\nx\ny\ny",
+     "out": "x\ny",
+     "shown": false
+    },
+    {
+     "in": "300\nw0\nw1\nw2\nw3\nw4\nw5\nw6\nw7\nw8\nw9\nw10\nw11\nw12\nw13\nw14\nw15\nw16\nw0\nw1\nw2\nw3\nw4\nw5\nw6\nw7\nw8\nw9\nw10\nw11\nw12\nw13\nw14\nw15\nw16\nw0\nw1\nw2\nw3\nw4\nw5\nw6\nw7\nw8\nw9\nw10\nw11\nw12\nw13\nw14\nw15\nw16\nw0\nw1\nw2\nw3\nw4\nw5\nw6\nw7\nw8\nw9\nw10\nw11\nw12\nw13\nw14\nw15\nw16\nw0\nw1\nw2\nw3\nw4\nw5\nw6\nw7\nw8\nw9\nw10\nw11\nw12\nw13\nw14\nw15\nw16\nw0\nw1\nw2\nw3\nw4\nw5\nw6\nw7\nw8\nw9\nw10\nw11\nw12\nw13\nw14\nw15\nw16\nw0\nw1\nw2\nw3\nw4\nw5\nw6\nw7\nw8\nw9\nw10\nw11\nw12\nw13\nw14\nw15\nw16\nw0\nw1\nw2\nw3\nw4\nw5\nw6\nw7\nw8\nw9\nw10\nw11\nw12\nw13\nw14\nw15\nw16\nw0\nw1\nw2\nw3\nw4\nw5\nw6\nw7\nw8\nw9\nw10\nw11\nw12\nw13\nw14\nw15\nw16\nw0\nw1\nw2\nw3\nw4\nw5\nw6\nw7\nw8\nw9\nw10\nw11\nw12\nw13\nw14\nw15\nw16\nw0\nw1\nw2\nw3\nw4\nw5\nw6\nw7\nw8\nw9\nw10\nw11\nw12\nw13\nw14\nw15\nw16\nw0\nw1\nw2\nw3\nw4\nw5\nw6\nw7\nw8\nw9\nw10\nw11\nw12\nw13\nw14\nw15\nw16\nw0\nw1\nw2\nw3\nw4\nw5\nw6\nw7\nw8\nw9\nw10\nw11\nw12\nw13\nw14\nw15\nw16\nw0\nw1\nw2\nw3\nw4\nw5\nw6\nw7\nw8\nw9\nw10\nw11\nw12\nw13\nw14\nw15\nw16\nw0\nw1\nw2\nw3\nw4\nw5\nw6\nw7\nw8\nw9\nw10\nw11\nw12\nw13\nw14\nw15\nw16\nw0\nw1\nw2\nw3\nw4\nw5\nw6\nw7\nw8\nw9\nw10\nw11\nw12\nw13\nw14\nw15\nw16\nw0\nw1\nw2\nw3\nw4\nw5\nw6\nw7\nw8\nw9\nw10\nw11\nw12\nw13\nw14\nw15\nw16\nw0\nw1\nw2\nw3\nw4\nw5\nw6\nw7\nw8\nw9\nw10",
+     "out": "w0\nw1\nw2\nw3\nw4\nw5\nw6\nw7\nw8\nw9\nw10\nw11\nw12\nw13\nw14\nw15\nw16",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "n = int(input())\nlines = []\nfor i in range(n):\n    s = input()\n    if s not in lines:\n        lines.append(s)\nfor s in lines:\n    print(s)\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/328948/step/14",
+   "id": "t3"
+  },
+  {
+   "type": "task",
+   "title": "Значение функции",
+   "html": "<h3>Значение функции</h3>\n\n<p>На вход программе подаются натуральное число n, а затем n целых чисел. Напишите программу, которая для каждого введённого числа x выводит значение функции f(x) = x^2 + 2x + 1, каждое на отдельной строке.</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаются натуральное число n, а затем n целых чисел, каждое на отдельной строке.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести сначала введённые числа, каждое на отдельной строке, затем пустую строку, а затем соответствующие значения функции, каждое на отдельной строке.</p>\n\n<p><strong>Примечание.</strong> Для первого теста имеем:</p>\n\n<p>\\[f(1) = 1^2 + 2\\cdot 1 + 1 = 4, \\, f(2) = 2^2 + 2\\cdot 2 + 1 = 9, \\, f(3) = 3^2 + 2 \\cdot 3 + 1 = 16, \\, \\ldots\\]</p>\n<details><summary>Тестовые данные 🟢</summary>\n\n        <table>\n            <thead>\n                <tr>\n                    <th>Номер теста</th>\n                    <th>Входные данные</th>\n                    <th>Выходные данные</th>\n                </tr>\n            </thead>\n            <tbody>\t\t<tr>\n                <td>1</td>\n                <td><pre><code>5\n1\n2\n3\n4\n5</code></pre></td>\n                <td><pre><code>1\n2\n3\n4\n5\n\n4\n9\n16\n25\n36</code></pre></td>\n            </tr>\n\t\t<tr>\n                <td>2</td>\n                <td><pre><code>3\n10\n20\n30</code></pre></td>\n                <td><pre><code>10\n20\n30\n\n121\n441\n961</code></pre></td>\n            </tr>\n\t\t<tr>\n                <td>3</td>\n                <td><pre><code>2\n-1\n0</code></pre></td>\n                <td><pre><code>-1\n0\n\n0\n1</code></pre></td>\n            </tr>\n\t\t<tr>\n                <td>4</td>\n                <td><pre><code>1\n10</code></pre></td>\n                <td><pre><code>10\n\n121</code></pre></td>\n            </tr>\n\t</tbody>\n        </table>\n        </details>",
+   "tests": [
+    {
+     "in": "5\n1\n2\n3\n4\n5",
+     "out": "1\n2\n3\n4\n5\n\n4\n9\n16\n25\n36",
+     "shown": true
+    },
+    {
+     "in": "3\n10\n20\n30",
+     "out": "10\n20\n30\n\n121\n441\n961",
+     "shown": true
+    },
+    {
+     "in": "2\n-1\n0",
+     "out": "-1\n0\n\n0\n1",
+     "shown": false
+    },
+    {
+     "in": "1\n10",
+     "out": "10\n\n121",
+     "shown": false
+    },
+    {
+     "in": "1\n0",
+     "out": "0\n\n1",
+     "shown": false
+    },
+    {
+     "in": "1\n-1",
+     "out": "-1\n\n0",
+     "shown": false
+    },
+    {
+     "in": "3\n-5\n0\n7",
+     "out": "-5\n0\n7\n\n16\n1\n64",
+     "shown": false
+    },
+    {
+     "in": "4\n1000\n-1000\n123456\n-99",
+     "out": "1000\n-1000\n123456\n-99\n\n1002001\n998001\n15241630849\n9604",
+     "shown": false
+    },
+    {
+     "in": "100\n-50\n-49\n-48\n-47\n-46\n-45\n-44\n-43\n-42\n-41\n-40\n-39\n-38\n-37\n-36\n-35\n-34\n-33\n-32\n-31\n-30\n-29\n-28\n-27\n-26\n-25\n-24\n-23\n-22\n-21\n-20\n-19\n-18\n-17\n-16\n-15\n-14\n-13\n-12\n-11\n-10\n-9\n-8\n-7\n-6\n-5\n-4\n-3\n-2\n-1\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n31\n32\n33\n34\n35\n36\n37\n38\n39\n40\n41\n42\n43\n44\n45\n46\n47\n48\n49",
+     "out": "-50\n-49\n-48\n-47\n-46\n-45\n-44\n-43\n-42\n-41\n-40\n-39\n-38\n-37\n-36\n-35\n-34\n-33\n-32\n-31\n-30\n-29\n-28\n-27\n-26\n-25\n-24\n-23\n-22\n-21\n-20\n-19\n-18\n-17\n-16\n-15\n-14\n-13\n-12\n-11\n-10\n-9\n-8\n-7\n-6\n-5\n-4\n-3\n-2\n-1\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n31\n32\n33\n34\n35\n36\n37\n38\n39\n40\n41\n42\n43\n44\n45\n46\n47\n48\n49\n\n2401\n2304\n2209\n2116\n2025\n1936\n1849\n1764\n1681\n1600\n1521\n1444\n1369\n1296\n1225\n1156\n1089\n1024\n961\n900\n841\n784\n729\n676\n625\n576\n529\n484\n441\n400\n361\n324\n289\n256\n225\n196\n169\n144\n121\n100\n81\n64\n49\n36\n25\n16\n9\n4\n1\n0\n1\n4\n9\n16\n25\n36\n49\n64\n81\n100\n121\n144\n169\n196\n225\n256\n289\n324\n361\n400\n441\n484\n529\n576\n625\n676\n729\n784\n841\n900\n961\n1024\n1089\n1156\n1225\n1296\n1369\n1444\n1521\n1600\n1681\n1764\n1849\n1936\n2025\n2116\n2209\n2304\n2401\n2500",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "n = int(input())\nnumbers = []\nfor i in range(n):\n    numbers.append(int(input()))\nfor num in numbers:\n    print(num)\nprint()\nfor num in numbers:\n    print(num ** 2 + 2 * num + 1)\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/328948/step/15",
+   "id": "t4"
+  },
+  {
+   "type": "task",
+   "title": "Remove outliers",
+   "html": "<h3>Remove outliers</h3>\n\n<p>При анализе данных, собранных в рамках научного эксперимента, бывает полезно удалить самое большое и самое маленькое значение.</p>\n\n<p>На вход программе подаются натуральное число n, а затем n <strong>различных</strong> натуральных чисел. Напишите программу, которая удаляет наименьшее и наибольшее значение из указанных чисел, а затем выводит оставшиеся числа каждое на отдельной строке, не меняя их порядок.</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаются натуральное число n, а затем n различных натуральных чисел, каждое на отдельной строке.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести текст в соответствии с условием задачи.</p>\n<details><summary>Тестовые данные 🟢</summary>\n\n    <table>\n        <thead>\n            <tr>\n                <th>Номер теста</th>\n                <th>Входные данные</th>\n                <th>Выходные данные</th>\n            </tr>\n        </thead>\n        <tbody>\t\t<tr>\n            <td>1</td>\n            <td><pre><code>10\n9\n17\n189\n3\n55\n78\n11\n7\n888\n160</code></pre></td>\n            <td><pre><code>9\n17\n189\n55\n78\n11\n7\n160</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>2</td>\n            <td><pre><code>7\n1\n2\n3\n4\n5\n6\n7</code></pre></td>\n            <td><pre><code>2\n3\n4\n5\n6</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>3</td>\n            <td><pre><code>10\n100\n90\n80\n70\n60\n50\n45\n40\n30\n23</code></pre></td>\n            <td><pre><code>90\n80\n70\n60\n50\n45\n40\n30</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>4</td>\n            <td><pre><code>5\n4\n3\n1\n5\n2</code></pre></td>\n            <td><pre><code>4\n3\n2</code></pre></td>\n        </tr>\n\t</tbody>\n    </table>\n    </details>",
+   "tests": [
+    {
+     "in": "10\n9\n17\n189\n3\n55\n78\n11\n7\n888\n160",
+     "out": "9\n17\n189\n55\n78\n11\n7\n160",
+     "shown": true
+    },
+    {
+     "in": "7\n1\n2\n3\n4\n5\n6\n7",
+     "out": "2\n3\n4\n5\n6",
+     "shown": false
+    },
+    {
+     "in": "10\n100\n90\n80\n70\n60\n50\n45\n40\n30\n23",
+     "out": "90\n80\n70\n60\n50\n45\n40\n30",
+     "shown": false
+    },
+    {
+     "in": "5\n4\n3\n1\n5\n2",
+     "out": "4\n3\n2",
+     "shown": false
+    },
+    {
+     "in": "2\n5\n3",
+     "out": "",
+     "shown": false
+    },
+    {
+     "in": "3\n10\n1\n5",
+     "out": "5",
+     "shown": false
+    },
+    {
+     "in": "5\n100\n4\n50\n2\n70",
+     "out": "4\n50\n70",
+     "shown": false
+    },
+    {
+     "in": "200\n1\n38\n75\n112\n149\n186\n223\n260\n297\n334\n371\n408\n445\n482\n519\n556\n593\n630\n667\n704\n741\n778\n815\n852\n889\n926\n963\n1000\n37\n74\n111\n148\n185\n222\n259\n296\n333\n370\n407\n444\n481\n518\n555\n592\n629\n666\n703\n740\n777\n814\n851\n888\n925\n962\n999\n36\n73\n110\n147\n184\n221\n258\n295\n332\n369\n406\n443\n480\n517\n554\n591\n628\n665\n702\n739\n776\n813\n850\n887\n924\n961\n998\n35\n72\n109\n146\n183\n220\n257\n294\n331\n368\n405\n442\n479\n516\n553\n590\n627\n664\n701\n738\n775\n812\n849\n886\n923\n960\n997\n34\n71\n108\n145\n182\n219\n256\n293\n330\n367\n404\n441\n478\n515\n552\n589\n626\n663\n700\n737\n774\n811\n848\n885\n922\n959\n996\n33\n70\n107\n144\n181\n218\n255\n292\n329\n366\n403\n440\n477\n514\n551\n588\n625\n662\n699\n736\n773\n810\n847\n884\n921\n958\n995\n32\n69\n106\n143\n180\n217\n254\n291\n328\n365\n402\n439\n476\n513\n550\n587\n624\n661\n698\n735\n772\n809\n846\n883\n920\n957\n994\n31\n68\n105\n142\n179\n216\n253\n290\n327\n364",
+     "out": "38\n75\n112\n149\n186\n223\n260\n297\n334\n371\n408\n445\n482\n519\n556\n593\n630\n667\n704\n741\n778\n815\n852\n889\n926\n963\n37\n74\n111\n148\n185\n222\n259\n296\n333\n370\n407\n444\n481\n518\n555\n592\n629\n666\n703\n740\n777\n814\n851\n888\n925\n962\n999\n36\n73\n110\n147\n184\n221\n258\n295\n332\n369\n406\n443\n480\n517\n554\n591\n628\n665\n702\n739\n776\n813\n850\n887\n924\n961\n998\n35\n72\n109\n146\n183\n220\n257\n294\n331\n368\n405\n442\n479\n516\n553\n590\n627\n664\n701\n738\n775\n812\n849\n886\n923\n960\n997\n34\n71\n108\n145\n182\n219\n256\n293\n330\n367\n404\n441\n478\n515\n552\n589\n626\n663\n700\n737\n774\n811\n848\n885\n922\n959\n996\n33\n70\n107\n144\n181\n218\n255\n292\n329\n366\n403\n440\n477\n514\n551\n588\n625\n662\n699\n736\n773\n810\n847\n884\n921\n958\n995\n32\n69\n106\n143\n180\n217\n254\n291\n328\n365\n402\n439\n476\n513\n550\n587\n624\n661\n698\n735\n772\n809\n846\n883\n920\n957\n994\n31\n68\n105\n142\n179\n216\n253\n290\n327\n364",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "n = int(input())\nnumbers = []\nfor i in range(n):\n    numbers.append(int(input()))\nnumbers.remove(min(numbers))\nnumbers.remove(max(numbers))\nfor num in numbers:\n    print(num)\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/328948/step/16",
+   "id": "t5"
+  },
+  {
+   "type": "task",
+   "title": "Google search - 1",
+   "html": "<h3>Google search - 1</h3>\n\n<p>На вход программе подаются натуральное число n, затем n строк, затем ещё одна строка – поисковый запрос. Напишите программу, которая выводит все введённые строки, в которых встречается поисковый запрос.</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаются натуральное число n – количество строк, затем сами строки в указанном количестве, затем один поисковый запрос.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести все введённые строки, в которых встречается поисковый запрос.</p>\n\n<p><strong>Примечание.</strong> Поиск не должен быть чувствителен к регистру символов.</p>\n<details><summary>Тестовые данные 🟢</summary>\n\n        <table>\n            <thead>\n                <tr>\n                    <th>Номер теста</th>\n                    <th>Входные данные</th>\n                    <th>Выходные данные</th>\n                </tr>\n            </thead>\n            <tbody>\t\t<tr>\n                <td>1</td>\n                <td><pre><code>5\nЯзык Python прекрасен\nC# - отличный язык программирования\nStepik - отличная платформа\nBEEGEEK FOREVER!\nязык Python появился 20 февраля 1991\nязык</code></pre></td>\n                <td><pre><code>Язык Python прекрасен\nC# - отличный язык программирования\nязык Python появился 20 февраля 1991</code></pre></td>\n            </tr>\n\t\t<tr>\n                <td>2</td>\n                <td><pre><code>6\nA caelo usque ad BEEGEEK centrum\nA capillo usque ad ungues\nA capite ad calcem beegeek\nAb absurdo beegeeK\nAb BEEGEEK equis ad asinos\nAb hoedis scindere oves\nBeegeek</code></pre></td>\n                <td><pre><code>A caelo usque ad BEEGEEK centrum\nA capite ad calcem beegeek\nAb absurdo beegeeK\nAb BEEGEEK equis ad asinos</code></pre></td>\n            </tr>\n\t\t<tr>\n                <td>3</td>\n                <td><pre><code>6\nA caelo usque ad centrum\nA capillo usque ad ungues\nA capite ad calcem\nAb absurdo\nAb equis ad asinos\nAb hoedis scindere oves\nBeegeek</code></pre></td>\n                <td><pre><code></code></pre></td>\n            </tr>\n\t</tbody>\n        </table>\n        </details>",
+   "tests": [
+    {
+     "in": "5\nЯзык Python прекрасен\nC# - отличный язык программирования\nStepik - отличная платформа\nBEEGEEK FOREVER!\nязык Python появился 20 февраля 1991\nязык",
+     "out": "Язык Python прекрасен\nC# - отличный язык программирования\nязык Python появился 20 февраля 1991",
+     "shown": true
+    },
+    {
+     "in": "6\nA caelo usque ad BEEGEEK centrum\nA capillo usque ad ungues\nA capite ad calcem beegeek\nAb absurdo beegeeK\nAb BEEGEEK equis ad asinos\nAb hoedis scindere oves\nBeegeek",
+     "out": "A caelo usque ad BEEGEEK centrum\nA capite ad calcem beegeek\nAb absurdo beegeeK\nAb BEEGEEK equis ad asinos",
+     "shown": false
+    },
+    {
+     "in": "6\nA caelo usque ad centrum\nA capillo usque ad ungues\nA capite ad calcem\nAb absurdo\nAb equis ad asinos\nAb hoedis scindere oves\nBeegeek",
+     "out": "",
+     "shown": false
+    },
+    {
+     "in": "1\nHello World\nworld",
+     "out": "Hello World",
+     "shown": false
+    },
+    {
+     "in": "1\nHello World\npython",
+     "out": "",
+     "shown": false
+    },
+    {
+     "in": "3\nabc\nABC\naBc\nAbC",
+     "out": "abc\nABC\naBc",
+     "shown": false
+    },
+    {
+     "in": "3\ncat dog\nCATALOG\nbird\ncat",
+     "out": "cat dog\nCATALOG",
+     "shown": false
+    },
+    {
+     "in": "4\nPython 3\npython 2\nJava\nPYTHON\nPyThOn",
+     "out": "Python 3\npython 2\nPYTHON",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "n = int(input())\nlines = []\nfor i in range(n):\n    lines.append(input())\nquery = input()\nfor line in lines:\n    if query.lower() in line.lower():\n        print(line)\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/328948/step/17",
+   "id": "t6"
+  },
+  {
+   "type": "task",
+   "title": "Google search - 2 🌶️",
+   "html": "<h3>Google search - 2 🌶️</h3>\n\n<p>На вход программе подаются натуральное число n, затем n строк, затем число k – количество поисковых запросов, затем k строк – поисковые запросы. Напишите программу, которая выводит все введённые строки, в которых встречаются одновременно <strong>все</strong> поисковые запросы.</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаются натуральное число n – количество строк, затем сами строки в указанном количестве, затем число k, затем сами поисковые запросы.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести все введённые строки, в которых встречаются <strong>все</strong> поисковые запросы.</p>\n\n<p><strong>Примечание.</strong> Поиск не должен быть чувствителен к регистру символов.</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>5\nЯзык Python прекрасен\nC# - отличный язык программирования\nStepik - отличная платформа\nBEEGEEK FOREVER!\nязык Python появился 20 февраля 1991\n2\nязык\npython</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>Язык Python прекрасен\nязык Python появился 20 февраля 1991</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>6\nA caelo usque ad BEEGEEK centrum\nA capillo usque ad ungues\nA capite ad calcem beegeek\nAb absurdo beegeeK\nAb BEEGEEK equis ad asinos\nAb hoedis scindere oves\n1\nBeegeek</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>A caelo usque ad BEEGEEK centrum\nA capite ad calcem beegeek\nAb absurdo beegeeK\nAb BEEGEEK equis ad asinos</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>5\nЯзык Python прекрасен\nC# - отличный язык программирования\nStepik - отличная платформа\nBEEGEEK FOREVER!\nязык Python появился 20 февраля 1991\n3\nязык\npython\nпрекрасен</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>Язык Python прекрасен</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>6\nЯзык Python прекрасен\nC# - отличный язык программирования\nStepik - отличная платформа\nBEEGEEK qwerty FOREVER навсегда! gaga\nязык Python появился 20 февраля 1991\nпчела beegeek лучшая как всегдаgaga qwerty\n4\nbeegeek\nВсегда\ngaga\nqwerty</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>BEEGEEK qwerty FOREVER навсегда! gaga\nпчела beegeek лучшая как всегдаgaga qwerty</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>5</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>5\nPython прекрасен\nC# - отличный язык программирования\nStepik - отличная платформа\nBEEGEEK FOREVER!\nязык Python появился 20 февраля 1991\n2\nязык\npython</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>язык Python появился 20 февраля 1991</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>6</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>8\nяблоко дыня арбуз груша\nарбуз дыня груша мандарин\nдыня груша персик ананас лимон\nслива арбуз дыня\nапельсин гранат арбуз\nдыня груша\nарбуз арбуз\nгрейпфрут лимон киви манго ананас\n3\nарбуз\nдыня\nгруша</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>яблоко дыня арбуз груша\nарбуз дыня груша мандарин</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>7</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>5\nгруша лимон персик манго персик дыня\nяблоко\nгранат лимон арбуз дыня арбуз\nгрейпфрут\nлимон лимон киви мандарин\n4\nгруша\nяблоко\nбанан\nлимон</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n </pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>8</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>4\nапельсин+   +МАнго+ киви\nГранат    лимон\nапеЛЬСИН - лимон * ВиНоГрАд = манго\nманго-манго89манго\n5\nМанго\nАПЕльсин\nлиМОн\nвиноград\nМАНГО</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>апеЛЬСИН - лимон * ВиНоГрАд = манго</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "5\nЯзык Python прекрасен\nC# - отличный язык программирования\nStepik - отличная платформа\nBEEGEEK FOREVER!\nязык Python появился 20 февраля 1991\n2\nязык\npython",
+     "out": "Язык Python прекрасен\nязык Python появился 20 февраля 1991",
+     "shown": true
+    },
+    {
+     "in": "6\nA caelo usque ad BEEGEEK centrum\nA capillo usque ad ungues\nA capite ad calcem beegeek\nAb absurdo beegeeK\nAb BEEGEEK equis ad asinos\nAb hoedis scindere oves\n1\nBeegeek",
+     "out": "A caelo usque ad BEEGEEK centrum\nA capite ad calcem beegeek\nAb absurdo beegeeK\nAb BEEGEEK equis ad asinos",
+     "shown": false
+    },
+    {
+     "in": "5\nЯзык Python прекрасен\nC# - отличный язык программирования\nStepik - отличная платформа\nBEEGEEK FOREVER!\nязык Python появился 20 февраля 1991\n3\nязык\npython\nпрекрасен",
+     "out": "Язык Python прекрасен",
+     "shown": false
+    },
+    {
+     "in": "6\nЯзык Python прекрасен\nC# - отличный язык программирования\nStepik - отличная платформа\nBEEGEEK qwerty FOREVER навсегда! gaga\nязык Python появился 20 февраля 1991\nпчела beegeek лучшая как всегдаgaga qwerty\n4\nbeegeek\nВсегда\ngaga\nqwerty",
+     "out": "BEEGEEK qwerty FOREVER навсегда! gaga\nпчела beegeek лучшая как всегдаgaga qwerty",
+     "shown": false
+    },
+    {
+     "in": "5\nPython прекрасен\nC# - отличный язык программирования\nStepik - отличная платформа\nBEEGEEK FOREVER!\nязык Python появился 20 февраля 1991\n2\nязык\npython",
+     "out": "язык Python появился 20 февраля 1991",
+     "shown": false
+    },
+    {
+     "in": "8\nяблоко дыня арбуз груша\nарбуз дыня груша мандарин\nдыня груша персик ананас лимон\nслива арбуз дыня\nапельсин гранат арбуз\nдыня груша\nарбуз арбуз\nгрейпфрут лимон киви манго ананас\n3\nарбуз\nдыня\nгруша",
+     "out": "яблоко дыня арбуз груша\nарбуз дыня груша мандарин",
+     "shown": false
+    },
+    {
+     "in": "5\nгруша лимон персик манго персик дыня\nяблоко\nгранат лимон арбуз дыня арбуз\nгрейпфрут\nлимон лимон киви мандарин\n4\nгруша\nяблоко\nбанан\nлимон",
+     "out": "",
+     "shown": false
+    },
+    {
+     "in": "4\nапельсин+   +МАнго+ киви\nГранат    лимон\nапеЛЬСИН - лимон * ВиНоГрАд = манго\nманго-манго89манго\n5\nМанго\nАПЕльсин\nлиМОн\nвиноград\nМАНГО",
+     "out": "апеЛЬСИН - лимон * ВиНоГрАд = манго",
+     "shown": false
+    },
+    {
+     "in": "1\nHello World\n1\nworld",
+     "out": "Hello World",
+     "shown": false
+    },
+    {
+     "in": "1\nHello World\n2\nhello\npython",
+     "out": "",
+     "shown": false
+    },
+    {
+     "in": "3\nRed apple\nGreen APPLE\nred car\n2\nred\napple",
+     "out": "Red apple",
+     "shown": false
+    },
+    {
+     "in": "2\nabc\nxyz\n3\na\nb\nc",
+     "out": "abc",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "n = int(input())\nlines = []\nfor i in range(n):\n    lines.append(input())\nk = int(input())\nqueries = []\nfor i in range(k):\n    queries.append(input().lower())\nfor line in lines:\n    found = True\n    for q in queries:\n        if q not in line.lower():\n            found = False\n    if found:\n        print(line)\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/328948/step/18",
+   "id": "t7"
+  },
+  {
+   "type": "html",
+   "title": "Глоссарий",
+   "html": "<p>✅ Для вывода элементов списка <strong>каждого на отдельной строке</strong> можно использовать <strong>цикл</strong> <code><strong>for</strong></code>:</p>\n\n<ul>\n\t<li>если нужны индексы элементов:\n\t<pre><code>numbers = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]\n\nfor i in range(len(numbers)):\n    print(numbers[i])</code></pre>\n\t</li>\n\t<li>если индексы не нужны:\n\t<pre><code>numbers = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]\n\nfor num in numbers:\n    print(num)</code></pre>\n\t</li>\n</ul>\n\n<p>✅ Вывод с помощью <strong>распаковки списка</strong>:</p>\n\n<ul>\n\t<li>вывод элементов списка через один символ пробела:\n\t<pre><code>numbers = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]\n\nprint(*numbers)</code></pre>\n\t</li>\n\t<li>вывод элементов списка, каждого на отдельной строке:\n\t<pre><code>numbers = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]\n\nprint(*numbers, sep='\\n')</code></pre>\n\t</li>\n</ul>\n\n<h3>❤️ Happy Pythoning! 🐍</h3>",
+   "id": "r2"
+  }
+ ]
+}

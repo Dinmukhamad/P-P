@@ -1,0 +1,83 @@
+{
+ "1311758": {
+  "solution": "n = int(input())\n\ncount = 0\ntotal = 0\nwhile total < n:\n    count += 1\n    total = 2 ** count - 1\n\nprint(count)\n",
+  "tests": [
+   "1",
+   "3",
+   "4",
+   "6",
+   "8",
+   "10",
+   "20",
+   "30",
+   "3000",
+   "30000",
+   "999999999",
+   "999999999999999",
+   "999999999999999999999999999",
+   "2",
+   "7",
+   "1023",
+   "1024"
+  ]
+ },
+ "1306985": {
+  "answer": "Лхкрпч, фьш мпъэпь, ьпщхш пцэ чк ымпьп!"
+ },
+ "1306986": {
+  "answer": "Kf sv, fi efk kf sv, kyrk zj kyv hlvjkzfe!"
+ },
+ "1306991": {
+  "answer": "Скупой теряет все, желая все достать."
+ },
+ "1306992": {
+  "answer": "The grass is always greener on the other side of the fence."
+ },
+ "1306990": {
+  "answer": "Learn to walk before you run."
+ },
+ "1339420": {
+  "solution": "text = input()\nwords = text.split(' ')\nresult = []\nfor word in words:\n    shift = 0\n    for c in word:\n        if c.isalpha():\n            shift += 1\n    new_word = ''\n    for c in word:\n        if 'a' <= c <= 'z':\n            new_word += chr((ord(c) - ord('a') + shift) % 26 + ord('a'))\n        elif 'A' <= c <= 'Z':\n            new_word += chr((ord(c) - ord('A') + shift) % 26 + ord('A'))\n        else:\n            new_word += c\n    result.append(new_word)\nprint(' '.join(result))\n",
+  "tests": [
+   "Day, mice. \"Year\" is a mistake!",
+   "my name is Python!",
+   "To be, or not to be, that is the question",
+   "Hello, my friend! How are you? =)",
+   "5 + 5 * 10 - 12 // 12 = 54",
+   "a",
+   "Z",
+   "abcdefghijklmnopqrstuvwxyz",
+   "Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World Hello World end"
+  ]
+ },
+ "1309276": {
+  "answer": "63"
+ },
+ "1309275": {
+  "answer": "6898"
+ },
+ "1309823": {
+  "answer": "9"
+ },
+ "1309656": {
+  "answer": "3E8"
+ },
+ "1309658": {
+  "answer": "1000000001"
+ },
+ "1402986": {
+  "solution": "n = int(input())\n\nprint(bin(n)[2:])\nprint(oct(n)[2:])\nprint(hex(n)[2:].upper())\n",
+  "tests": [
+   "10",
+   "128",
+   "150",
+   "18765",
+   "1",
+   "7",
+   "8",
+   "255",
+   "4096",
+   "123456789012345678901234567890"
+  ]
+ }
+}

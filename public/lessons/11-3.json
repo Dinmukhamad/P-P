@@ -1,0 +1,697 @@
+{
+ "id": "11-3",
+ "num": "11.3",
+ "title": "Методы списков. Часть 1",
+ "section": "Списки",
+ "goal": "Урок 11.3 курса «Поколение Python». Задачи проверяются прямо здесь: эталоны и тесты написаны для этого сайта.",
+ "source": "https://stepik.org/lesson/327207/step/1",
+ "steps": [
+  {
+   "type": "html",
+   "title": "Тема урока: методы добавления и удаления элементов",
+   "html": "<ol>\n\t<li>Метод добавления элемента <code>append()</code></li>\n\t<li>Метод расширения списка <code>extend()</code></li>\n\t<li>Оператор <code>del</code></li>\n</ol>\n\n<p><strong>Аннотация.</strong> Добавление элементов в список. Оператор <code>del</code>, удаляющий элементы по заданному индексу.</p>\n\n<h3>Добавление элементов</h3>\n\n<p>Мы научились создавать статические списки, то есть списки, элементы которых известны на этапе создания. Следующий шаг – научиться добавлять элементы в уже существующие списки.</p>\n\n<h4>Метод append()</h4>\n\n<p>Для добавления нового элемента <strong>в конец списка</strong> используется метод <code>append()</code>.</p>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>numbers = [1, 1, 2, 3, 5, 8, 13]  # создаем список\n\nnumbers.append(21)  # добавляем число 21 в конец списка\nnumbers.append(34)  # добавляем число 34 в конец списка\n\nprint(numbers)</code></pre>\n\n<p> выводит:</p>\n\n<pre><code>[1, 1, 2, 3, 5, 8, 13, 21, 34]</code></pre>\n\n<p>Обратите внимание, для того чтобы использовать метод <code>append()</code>, нужно, чтобы список был создан (при этом он может быть пустым).</p>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>numbers = []  # создаем пустой список\n\nnumbers.append(1)\nnumbers.append(2)\nnumbers.append(3)\n\nprint(numbers)</code></pre>\n\n<p> выводит:</p>\n\n<pre><code>[1, 2, 3]</code></pre>\n\n<p><img src=\"https://ucarecdn.stepik.net/493ad240-bdc9-477b-99dd-73ec3c7e30d2/\" alt=\"\" loading=\"lazy\">   <strong>Важно:</strong> мы не можем использовать индексы для установки значений элементов списка, если список пустой.</p>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>numbers = []  # создаем пустой список\n\nnumbers[0] = 1\nnumbers[1] = 2\nnumbers[2] = 3\n\nprint(numbers)</code></pre>\n\n<p>приводит к возникновению ошибки:</p>\n\n<pre><code>IndexError: list assignment index out of range</code></pre>\n\n<h4>Метод extend()</h4>\n\n<p>Можно также расширить список другим списком путём вызова метода <code>extend()</code>.</p>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>numbers = [0, 2, 4, 6, 8, 10]\nodds = [1, 3, 5, 7]\n\nnumbers.extend(odds)\nprint(numbers)\n</code></pre>\n\n<p> выводит:</p>\n\n<pre><code>[0, 2, 4, 6, 8, 10, 1, 3, 5, 7]</code></pre>\n\n<p>Метод <code>extend()</code> как бы расширяет один список, добавляя к нему элементы другого списка.</p>\n\n<p>Отличие между методами <code>append()</code> и <code>extend()</code> проявляется при добавлении строки к списку.</p>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>words1 = ['iq option', 'stepik', 'beegeek']\nwords2 = ['iq option', 'stepik', 'beegeek']\n\nwords1.append('python')\nwords2.extend('python')\n\nprint(words1)\nprint(words2)</code></pre>\n\n<p> выводит:</p>\n\n<pre><code>['iq option', 'stepik', 'beegeek', 'python']\n['iq option', 'stepik', 'beegeek', 'p', 'y', 't', 'h', 'o', 'n']</code></pre>\n\n<p>Метод <code>append()</code> добавляет строку <code>'python'</code> целиком к списку, а метод <code>extend()</code> разбивает строку <code>'python'</code> на символы <code>'p'</code>, <code>'y'</code>, <code>'t'</code>, <code>'h'</code>, <code>'o'</code>, <code>'n'</code> и их добавляет в качестве элементов списка.</p>\n\n<h3>Удаление элементов</h3>\n\n<p>С помощью оператора <code>del</code> можно удалять элементы списка по определенному индексу.</p>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9]\ndel numbers[5]    # удаляем элемент, имеющий индекс 5\n\nprint(numbers)</code></pre>\n\n<p> выводит:</p>\n\n<pre><code>[1, 2, 3, 4, 5, 7, 8, 9]</code></pre>\n\n<p>Элемент под указанным индексом удаляется, а список перестраивается.</p>\n\n<p><img src=\"https://ucarecdn.stepik.net/bbc3c150-193b-4d9c-91a1-0a4503b867fa/\" alt=\"\" loading=\"lazy\">Обратите внимание на синтаксис удаления, так как он отличается от обычного вызова метода. При удалении элементов не надо передавать аргумент внутри круглых скобок.</p>\n\n<p>Оператор <code>del</code> работает и со срезами: мы можем удалить целый диапазон элементов списка.</p>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9]\ndel numbers[2:7]    # удаляем элементы с 2 по 6 включительно\n\nprint(numbers)</code></pre>\n\n<p> выводит:</p>\n\n<pre><code>[1, 2, 8, 9]</code></pre>\n\n<p>Мы можем удалить все элементы на чётных позициях (<code>0</code>, <code>2</code>, <code>4</code>, <code>...</code>) исходного списка.</p>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9]\ndel numbers[::2]\n\nprint(numbers)</code></pre>\n\n<p> выводит:</p>\n\n<pre><code>[2, 4, 6, 8]</code></pre>\n\n<h3>Примечания</h3>\n\n<p><strong>Примечание 1.</strong> В отличие от строковых методов, которые не изменяют исходную строку, а возвращают новую, многие списочные методы изменяют исходный список и возвращают значение <code>None</code>.</p>\n\n<p>Приведенный ниже код:</p>\n\n<pre><code>animals = ['cat', 'dog', 'snake']\nnew_animals = animals.append('bird')\n\nprint(animals)\nprint(new_animals)</code></pre>\n\n<p>выводит:</p>\n\n<pre><code>['cat', 'dog', 'snake', 'bird']\nNone</code></pre>\n\n<p>В Python <code>None</code> – это особое значение, символизирующее \"ничего\". Подробнее о <code>None</code> мы будем говорить в <a href=\"https://stepik.org/course/68343/promo\" target=\"_blank\" rel=\"noopener noreferrer\">курсе для продвинутых</a>.</p>\n\n<p><strong>Примечание 2.</strong> Обратите внимание: для изменения элементов списка необходимо явно обращаться <strong>по индексу</strong> к этому списку.</p>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>numbers = [4, 7, -2, 1, 6]\n\nfor num in numbers:\n    num = num * 2\n\nprint(numbers)</code></pre>\n\n<p> выводит:</p>\n\n<pre><code>[4, 7, -2, 1, 6]</code></pre>\n\n<p>Заметим, что список не изменился: мы лишь создали на каждой итерации <strong>новую </strong>переменную с таким же именем <code>num</code>. Чтобы изменить значение в списке, нужно обращаться к списку явно по индексу.</p>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>numbers = [4, 7, -2, 1, 6]\n\nfor i in range(len(numbers)):\n    numbers[i] = numbers[i] * 2\n\nprint(numbers)</code></pre>\n\n<p>выводит:</p>\n\n<pre><code>[8, 14, -4, 2, 12]</code></pre>\n\n<h3>❤️ Happy Pythoning! 🐍</h3>",
+   "id": "r1"
+  },
+  {
+   "type": "choice",
+   "title": "В программе определён список",
+   "html": "<p>В программе определён список:</p>\n\n<pre><code>names = []</code></pre>\n\n<p>Какую из приведённых ниже инструкций следует применить для добавления в список по 0 индексу строкового значения <code>'Chromatica'</code>?</p>",
+   "link": "https://stepik.org/lesson/327207/step/2",
+   "options": [
+    "<code>names[0] = 'Chromatica'</code>",
+    "<code>names.add('Chromatica')</code>",
+    "<code>names.append('Chromatica')</code>",
+    "<code>names.extend('Chromatica')</code>"
+   ],
+   "right": [
+    2
+   ],
+   "multiple": false,
+   "id": "q1"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>numbers = [4, 2, 8, 6, 5]\nnumbers.append(7)\nnumbers.append(1)\n\nprint(numbers)</code></pre>",
+   "link": "https://stepik.org/lesson/327207/step/3",
+   "options": [
+    "<code>[4, 2, 8, 6, 5</code>",
+    "<code>[4, 2, 8, 6, 5, 7, 1]</code>",
+    "<code>[4, 2, 8, 6, 5, 1, 7]</code>",
+    "<code>[7, 1, 4, 2, 8, 6, 5]</code>",
+    "<code>[1, 7, 4, 2, 8, 6, 5]</code>",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    1
+   ],
+   "multiple": false,
+   "id": "q2"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>numbers = [4, 2]\nnumbers.extend([1, 2, 3])\nnumbers.extend([7, 17, 777])\n\nprint(numbers)</code></pre>",
+   "link": "https://stepik.org/lesson/327207/step/4",
+   "options": [
+    "<code>[4, 2, 1, 2, 3, 7, 17, 777]</code>",
+    "<code>[4, 2, 7, 17, 777, 1, 2, 3]</code>",
+    "<code>[7, 17, 777, 1, 2, 3, 4, 2]</code>",
+    "<code>[1, 2, 3, 7, 17, 777, 4, 2]</code>",
+    "<code>[4, 2, 1, 2, 3, 7, 1, 7, 7, 7, 7]</code>",
+    "<code>[4, 2]</code>",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    0
+   ],
+   "multiple": false,
+   "id": "q3"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>colors = ['red', 'orange', 'yellow', 'green', 'blue', 'purple', 'brown', 'magenta']\ndel colors[2]\ndel colors[6]\n\nprint(colors)</code></pre>",
+   "link": "https://stepik.org/lesson/327207/step/5",
+   "options": [
+    "<code>['red', 'orange', 'green', 'blue', 'purple', 'brown']</code>",
+    "<code>['red', 'orange', 'green', 'blue', 'purple', 'magenta']</code>",
+    "<code>['red', 'yellow', 'green', 'blue', 'brown', 'magenta']</code>",
+    "<code>['red', 'yellow', 'green', 'blue', 'purple', 'magenta']</code>",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    0
+   ],
+   "multiple": false,
+   "id": "q4"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>words = ['bee', 'geek']\nwords.append('py')\n\nprint(words)</code></pre>",
+   "link": "https://stepik.org/lesson/327207/step/6",
+   "options": [
+    "<code>['bee', 'geek']</code>",
+    "<code>['bee', 'geek', 'py']</code>",
+    "<code>['py', 'bee', 'geek']</code>",
+    "<code>None</code>",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    1
+   ],
+   "multiple": false,
+   "id": "q5"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>words = ['bee', 'geek']\nwords.extend('py')\n\nprint(words)</code></pre>\n\n<ul>\n</ul>",
+   "link": "https://stepik.org/lesson/327207/step/7",
+   "options": [
+    "<code>['bee', 'geek', 'py']</code>",
+    "<code>['bee', 'geek']</code>",
+    "<code>['py', 'bee', 'geek']</code>",
+    "<code>['p', 'y', 'bee', 'geek']</code>",
+    "<code>['bee', 'geek', 'p', 'y']</code>",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    4
+   ],
+   "multiple": false,
+   "id": "q6"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>numbers = [3, 1, 4, 1, 5, 9, 2]\ndel numbers[3:5]\n\nprint(numbers)</code></pre>",
+   "link": "https://stepik.org/lesson/327207/step/8",
+   "options": [
+    "<code>[3, 1, 4, 1, 5, 9, 2]</code>",
+    "<code>[3, 1, 9, 2]</code>",
+    "<code>[3, 1, 4, 9, 2]</code>",
+    "<code>[3, 1, 4, 2]</code>",
+    "<code>[1, 1, 9, 2]</code>",
+    "<code>[1, 4, 1, 9, 2]</code>",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    2
+   ],
+   "multiple": false,
+   "id": "q7"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>numbers = [3, 1, 4, 1, 5, 9, 2]\ndel numbers[4:]\n\nprint(numbers)</code></pre>",
+   "link": "https://stepik.org/lesson/327207/step/9",
+   "options": [
+    "<code>[9, 2]</code>",
+    "<code>[3, 1, 1, 2]</code>",
+    "<code>[3, 1, 1, 5, 9, 2]</code>",
+    "<code>[3, 1, 4, 1]</code>",
+    "<code>[3, 1, 4, 1, 5]</code>",
+    "<code>[3, 1, 4]</code>",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    3
+   ],
+   "multiple": false,
+   "id": "q8"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>letters = ['a', 'b', 'c']\nnew_letters = letters.append('d')\n\nprint(new_letters)</code></pre>\n\n<ul>\n</ul>",
+   "link": "https://stepik.org/lesson/327207/step/10",
+   "options": [
+    "<code>['a', 'b', 'c']</code>",
+    "<code>['a', 'b', 'c', 'd']</code>",
+    "<code>['d', 'a', 'b', 'c']</code>",
+    "<code>None</code>",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    3
+   ],
+   "multiple": false,
+   "id": "q9"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>letters = ['a', 'b', 'c']\nnew_letters = letters.append('d')\n\nprint(letters)</code></pre>\n\n<ul>\n</ul>",
+   "link": "https://stepik.org/lesson/327207/step/11",
+   "options": [
+    "<code>['a', 'b', 'c']</code>",
+    "<code>['a', 'b', 'c', 'd']</code>",
+    "<code>['d', 'a', 'b', 'c']</code>",
+    "<code>None</code>",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    1
+   ],
+   "multiple": false,
+   "id": "q10"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>animals = ['cat', 'bird', 'dog']\nfor i in range(len(animals)):\n    animals[i] = animals[i] + 's'\n\nprint(animals)</code></pre>",
+   "link": "https://stepik.org/lesson/327207/step/12",
+   "options": [
+    "<code>['cat', 'bird', 'dog']</code>",
+    "<code>['cats', 'birds', 'dogs']</code>",
+    "<code>[]</code>",
+    "<code>None</code>",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    1
+   ],
+   "multiple": false,
+   "id": "q11"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>numbers = ['27', '1828', '1828', '459045']\nfor num in numbers:\n    num = int(num)\n\nprint(numbers)\n</code></pre>",
+   "link": "https://stepik.org/lesson/327207/step/13",
+   "options": [
+    "<code>['27', '1828', '1828', '459045']</code>",
+    "<code>[27, 1828, 1828, 459045]</code>",
+    "<code>[]</code>",
+    "<code>None</code>",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    0
+   ],
+   "multiple": false,
+   "id": "q12"
+  },
+  {
+   "type": "task",
+   "title": "Алфавит",
+   "html": "<h3>Алфавит</h3>\n\n<p>Напишите программу, выводящую следующий список:</p>\n\n<pre><code>['a', 'bb', 'ccc', 'dddd', 'eeeee', 'ffffff', ...]</code></pre>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе ничего не подаётся.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести указанный список.</p>\n\n<p><strong>Примечание.</strong> Последний элемент списка должен состоять из 26 символов <code>z</code>.</p>",
+   "tests": [
+    {
+     "in": "",
+     "out": "['a', 'bb', 'ccc', 'dddd', 'eeeee', 'ffffff', 'ggggggg', 'hhhhhhhh', 'iiiiiiiii', 'jjjjjjjjjj', 'kkkkkkkkkkk', 'llllllllllll', 'mmmmmmmmmmmmm', 'nnnnnnnnnnnnnn', 'ooooooooooooooo', 'pppppppppppppppp', 'qqqqqqqqqqqqqqqqq', 'rrrrrrrrrrrrrrrrrr', 'sssssssssssssssssss', 'tttttttttttttttttttt', 'uuuuuuuuuuuuuuuuuuuuu', 'vvvvvvvvvvvvvvvvvvvvvv', 'wwwwwwwwwwwwwwwwwwwwwww', 'xxxxxxxxxxxxxxxxxxxxxxxx', 'yyyyyyyyyyyyyyyyyyyyyyyyy', 'zzzzzzzzzzzzzzzzzzzzzzzzzz']",
+     "shown": true
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "letters = []\nfor i in range(26):\n    letters.append(chr(ord('a') + i) * (i + 1))\nprint(letters)\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/327207/step/14",
+   "id": "t1"
+  },
+  {
+   "type": "task",
+   "title": "Список строк",
+   "html": "<h3>Список строк</h3>\n\n<p>На вход программе подаются натуральное число n, а затем n строк. Напишите программу, которая создаёт из указанных строк список, а затем выводит его.</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаются натуральное число n, а затем n строк, каждая на отдельной строке.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести список, состоящий из указанных строк.</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre><code>5\nC#\nC++\nC\nPython\nF#</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>['C#', 'C++', 'C', 'Python', 'F#']</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre><code>1\nbeegeek</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>['beegeek']</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre><code>2\nstepik\niq option</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>['stepik', 'iq option']</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "5\nC#\nC++\nC\nPython\nF#",
+     "out": "['C#', 'C++', 'C', 'Python', 'F#']",
+     "shown": true
+    },
+    {
+     "in": "1\nbeegeek",
+     "out": "['beegeek']",
+     "shown": false
+    },
+    {
+     "in": "2\nstepik\niq option",
+     "out": "['stepik', 'iq option']",
+     "shown": false
+    },
+    {
+     "in": "2\nhello world\n  spaces  ",
+     "out": "['hello world', '  spaces  ']",
+     "shown": false
+    },
+    {
+     "in": "1\nx",
+     "out": "['x']",
+     "shown": false
+    },
+    {
+     "in": "2\nСтрока\n123",
+     "out": "['Строка', '123']",
+     "shown": false
+    },
+    {
+     "in": "3\nJava\nGo\nRust",
+     "out": "['Java', 'Go', 'Rust']",
+     "shown": false
+    },
+    {
+     "in": "4\na\nb\na\nb",
+     "out": "['a', 'b', 'a', 'b']",
+     "shown": false
+    },
+    {
+     "in": "200\nline0\nline1\nline2\nline3\nline4\nline5\nline6\nline7\nline8\nline9\nline10\nline11\nline12\nline13\nline14\nline15\nline16\nline17\nline18\nline19\nline20\nline21\nline22\nline23\nline24\nline25\nline26\nline27\nline28\nline29\nline30\nline31\nline32\nline33\nline34\nline35\nline36\nline37\nline38\nline39\nline40\nline41\nline42\nline43\nline44\nline45\nline46\nline47\nline48\nline49\nline50\nline51\nline52\nline53\nline54\nline55\nline56\nline57\nline58\nline59\nline60\nline61\nline62\nline63\nline64\nline65\nline66\nline67\nline68\nline69\nline70\nline71\nline72\nline73\nline74\nline75\nline76\nline77\nline78\nline79\nline80\nline81\nline82\nline83\nline84\nline85\nline86\nline87\nline88\nline89\nline90\nline91\nline92\nline93\nline94\nline95\nline96\nline97\nline98\nline99\nline100\nline101\nline102\nline103\nline104\nline105\nline106\nline107\nline108\nline109\nline110\nline111\nline112\nline113\nline114\nline115\nline116\nline117\nline118\nline119\nline120\nline121\nline122\nline123\nline124\nline125\nline126\nline127\nline128\nline129\nline130\nline131\nline132\nline133\nline134\nline135\nline136\nline137\nline138\nline139\nline140\nline141\nline142\nline143\nline144\nline145\nline146\nline147\nline148\nline149\nline150\nline151\nline152\nline153\nline154\nline155\nline156\nline157\nline158\nline159\nline160\nline161\nline162\nline163\nline164\nline165\nline166\nline167\nline168\nline169\nline170\nline171\nline172\nline173\nline174\nline175\nline176\nline177\nline178\nline179\nline180\nline181\nline182\nline183\nline184\nline185\nline186\nline187\nline188\nline189\nline190\nline191\nline192\nline193\nline194\nline195\nline196\nline197\nline198\nline199",
+     "out": "['line0', 'line1', 'line2', 'line3', 'line4', 'line5', 'line6', 'line7', 'line8', 'line9', 'line10', 'line11', 'line12', 'line13', 'line14', 'line15', 'line16', 'line17', 'line18', 'line19', 'line20', 'line21', 'line22', 'line23', 'line24', 'line25', 'line26', 'line27', 'line28', 'line29', 'line30', 'line31', 'line32', 'line33', 'line34', 'line35', 'line36', 'line37', 'line38', 'line39', 'line40', 'line41', 'line42', 'line43', 'line44', 'line45', 'line46', 'line47', 'line48', 'line49', 'line50', 'line51', 'line52', 'line53', 'line54', 'line55', 'line56', 'line57', 'line58', 'line59', 'line60', 'line61', 'line62', 'line63', 'line64', 'line65', 'line66', 'line67', 'line68', 'line69', 'line70', 'line71', 'line72', 'line73', 'line74', 'line75', 'line76', 'line77', 'line78', 'line79', 'line80', 'line81', 'line82', 'line83', 'line84', 'line85', 'line86', 'line87', 'line88', 'line89', 'line90', 'line91', 'line92', 'line93', 'line94', 'line95', 'line96', 'line97', 'line98', 'line99', 'line100', 'line101', 'line102', 'line103', 'line104', 'line105', 'line106', 'line107', 'line108', 'line109', 'line110', 'line111', 'line112', 'line113', 'line114', 'line115', 'line116', 'line117', 'line118', 'line119', 'line120', 'line121', 'line122', 'line123', 'line124', 'line125', 'line126', 'line127', 'line128', 'line129', 'line130', 'line131', 'line132', 'line133', 'line134', 'line135', 'line136', 'line137', 'line138', 'line139', 'line140', 'line141', 'line142', 'line143', 'line144', 'line145', 'line146', 'line147', 'line148', 'line149', 'line150', 'line151', 'line152', 'line153', 'line154', 'line155', 'line156', 'line157', 'line158', 'line159', 'line160', 'line161', 'line162', 'line163', 'line164', 'line165', 'line166', 'line167', 'line168', 'line169', 'line170', 'line171', 'line172', 'line173', 'line174', 'line175', 'line176', 'line177', 'line178', 'line179', 'line180', 'line181', 'line182', 'line183', 'line184', 'line185', 'line186', 'line187', 'line188', 'line189', 'line190', 'line191', 'line192', 'line193', 'line194', 'line195', 'line196', 'line197', 'line198', 'line199']",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "n = int(input())\nlines = []\nfor i in range(n):\n    lines.append(input())\nprint(lines)\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/327207/step/15",
+   "id": "t2"
+  },
+  {
+   "type": "task",
+   "title": "Список кубов",
+   "html": "<h3>Список кубов</h3>\n\n<p>На вход программе подаются натуральное число n, а затем n целых чисел. Напишите программу, которая создаёт из указанных чисел список их кубов, а затем выводит его.</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаются натуральное число n, а затем n целых чисел, каждое на отдельной строке.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести список, состоящий из кубов указанных чисел.</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre><code>5\n1\n2\n3\n4\n5</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>[1, 8, 27, 64, 125]</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre><code>2\n-5\n-2</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>[-125, -8]</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre><code>1\n100</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>[1000000]</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre><code>3\n3\n3\n3</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>[27, 27, 27]</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "5\n1\n2\n3\n4\n5",
+     "out": "[1, 8, 27, 64, 125]",
+     "shown": true
+    },
+    {
+     "in": "2\n-5\n-2",
+     "out": "[-125, -8]",
+     "shown": true
+    },
+    {
+     "in": "1\n100",
+     "out": "[1000000]",
+     "shown": true
+    },
+    {
+     "in": "3\n3\n3\n3",
+     "out": "[27, 27, 27]",
+     "shown": false
+    },
+    {
+     "in": "1\n0",
+     "out": "[0]",
+     "shown": false
+    },
+    {
+     "in": "3\n-1\n0\n1",
+     "out": "[-1, 0, 1]",
+     "shown": false
+    },
+    {
+     "in": "4\n10\n-10\n7\n-3",
+     "out": "[1000, -1000, 343, -27]",
+     "shown": false
+    },
+    {
+     "in": "500\n-250\n-249\n-248\n-247\n-246\n-245\n-244\n-243\n-242\n-241\n-240\n-239\n-238\n-237\n-236\n-235\n-234\n-233\n-232\n-231\n-230\n-229\n-228\n-227\n-226\n-225\n-224\n-223\n-222\n-221\n-220\n-219\n-218\n-217\n-216\n-215\n-214\n-213\n-212\n-211\n-210\n-209\n-208\n-207\n-206\n-205\n-204\n-203\n-202\n-201\n-200\n-199\n-198\n-197\n-196\n-195\n-194\n-193\n-192\n-191\n-190\n-189\n-188\n-187\n-186\n-185\n-184\n-183\n-182\n-181\n-180\n-179\n-178\n-177\n-176\n-175\n-174\n-173\n-172\n-171\n-170\n-169\n-168\n-167\n-166\n-165\n-164\n-163\n-162\n-161\n-160\n-159\n-158\n-157\n-156\n-155\n-154\n-153\n-152\n-151\n-150\n-149\n-148\n-147\n-146\n-145\n-144\n-143\n-142\n-141\n-140\n-139\n-138\n-137\n-136\n-135\n-134\n-133\n-132\n-131\n-130\n-129\n-128\n-127\n-126\n-125\n-124\n-123\n-122\n-121\n-120\n-119\n-118\n-117\n-116\n-115\n-114\n-113\n-112\n-111\n-110\n-109\n-108\n-107\n-106\n-105\n-104\n-103\n-102\n-101\n-100\n-99\n-98\n-97\n-96\n-95\n-94\n-93\n-92\n-91\n-90\n-89\n-88\n-87\n-86\n-85\n-84\n-83\n-82\n-81\n-80\n-79\n-78\n-77\n-76\n-75\n-74\n-73\n-72\n-71\n-70\n-69\n-68\n-67\n-66\n-65\n-64\n-63\n-62\n-61\n-60\n-59\n-58\n-57\n-56\n-55\n-54\n-53\n-52\n-51\n-50\n-49\n-48\n-47\n-46\n-45\n-44\n-43\n-42\n-41\n-40\n-39\n-38\n-37\n-36\n-35\n-34\n-33\n-32\n-31\n-30\n-29\n-28\n-27\n-26\n-25\n-24\n-23\n-22\n-21\n-20\n-19\n-18\n-17\n-16\n-15\n-14\n-13\n-12\n-11\n-10\n-9\n-8\n-7\n-6\n-5\n-4\n-3\n-2\n-1\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n31\n32\n33\n34\n35\n36\n37\n38\n39\n40\n41\n42\n43\n44\n45\n46\n47\n48\n49\n50\n51\n52\n53\n54\n55\n56\n57\n58\n59\n60\n61\n62\n63\n64\n65\n66\n67\n68\n69\n70\n71\n72\n73\n74\n75\n76\n77\n78\n79\n80\n81\n82\n83\n84\n85\n86\n87\n88\n89\n90\n91\n92\n93\n94\n95\n96\n97\n98\n99\n100\n101\n102\n103\n104\n105\n106\n107\n108\n109\n110\n111\n112\n113\n114\n115\n116\n117\n118\n119\n120\n121\n122\n123\n124\n125\n126\n127\n128\n129\n130\n131\n132\n133\n134\n135\n136\n137\n138\n139\n140\n141\n142\n143\n144\n145\n146\n147\n148\n149\n150\n151\n152\n153\n154\n155\n156\n157\n158\n159\n160\n161\n162\n163\n164\n165\n166\n167\n168\n169\n170\n171\n172\n173\n174\n175\n176\n177\n178\n179\n180\n181\n182\n183\n184\n185\n186\n187\n188\n189\n190\n191\n192\n193\n194\n195\n196\n197\n198\n199\n200\n201\n202\n203\n204\n205\n206\n207\n208\n209\n210\n211\n212\n213\n214\n215\n216\n217\n218\n219\n220\n221\n222\n223\n224\n225\n226\n227\n228\n229\n230\n231\n232\n233\n234\n235\n236\n237\n238\n239\n240\n241\n242\n243\n244\n245\n246\n247\n248\n249",
+     "out": "[-15625000, -15438249, -15252992, -15069223, -14886936, -14706125, -14526784, -14348907, -14172488, -13997521, -13824000, -13651919, -13481272, -13312053, -13144256, -12977875, -12812904, -12649337, -12487168, -12326391, -12167000, -12008989, -11852352, -11697083, -11543176, -11390625, -11239424, -11089567, -10941048, -10793861, -10648000, -10503459, -10360232, -10218313, -10077696, -9938375, -9800344, -9663597, -9528128, -9393931, -9261000, -9129329, -8998912, -8869743, -8741816, -8615125, -8489664, -8365427, -8242408, -8120601, -8000000, -7880599, -7762392, -7645373, -7529536, -7414875, -7301384, -7189057, -7077888, -6967871, -6859000, -6751269, -6644672, -6539203, -6434856, -6331625, -6229504, -6128487, -6028568, -5929741, -5832000, -5735339, -5639752, -5545233, -5451776, -5359375, -5268024, -5177717, -5088448, -5000211, -4913000, -4826809, -4741632, -4657463, -4574296, -4492125, -4410944, -4330747, -4251528, -4173281, -4096000, -4019679, -3944312, -3869893, -3796416, -3723875, -3652264, -3581577, -3511808, -3442951, -3375000, -3307949, -3241792, -3176523, -3112136, -3048625, -2985984, -2924207, -2863288, -2803221, -2744000, -2685619, -2628072, -2571353, -2515456, -2460375, -2406104, -2352637, -2299968, -2248091, -2197000, -2146689, -2097152, -2048383, -2000376, -1953125, -1906624, -1860867, -1815848, -1771561, -1728000, -1685159, -1643032, -1601613, -1560896, -1520875, -1481544, -1442897, -1404928, -1367631, -1331000, -1295029, -1259712, -1225043, -1191016, -1157625, -1124864, -1092727, -1061208, -1030301, -1000000, -970299, -941192, -912673, -884736, -857375, -830584, -804357, -778688, -753571, -729000, -704969, -681472, -658503, -636056, -614125, -592704, -571787, -551368, -531441, -512000, -493039, -474552, -456533, -438976, -421875, -405224, -389017, -373248, -357911, -343000, -328509, -314432, -300763, -287496, -274625, -262144, -250047, -238328, -226981, -216000, -205379, -195112, -185193, -175616, -166375, -157464, -148877, -140608, -132651, -125000, -117649, -110592, -103823, -97336, -91125, -85184, -79507, -74088, -68921, -64000, -59319, -54872, -50653, -46656, -42875, -39304, -35937, -32768, -29791, -27000, -24389, -21952, -19683, -17576, -15625, -13824, -12167, -10648, -9261, -8000, -6859, -5832, -4913, -4096, -3375, -2744, -2197, -1728, -1331, -1000, -729, -512, -343, -216, -125, -64, -27, -8, -1, 0, 1, 8, 27, 64, 125, 216, 343, 512, 729, 1000, 1331, 1728, 2197, 2744, 3375, 4096, 4913, 5832, 6859, 8000, 9261, 10648, 12167, 13824, 15625, 17576, 19683, 21952, 24389, 27000, 29791, 32768, 35937, 39304, 42875, 46656, 50653, 54872, 59319, 64000, 68921, 74088, 79507, 85184, 91125, 97336, 103823, 110592, 117649, 125000, 132651, 140608, 148877, 157464, 166375, 175616, 185193, 195112, 205379, 216000, 226981, 238328, 250047, 262144, 274625, 287496, 300763, 314432, 328509, 343000, 357911, 373248, 389017, 405224, 421875, 438976, 456533, 474552, 493039, 512000, 531441, 551368, 571787, 592704, 614125, 636056, 658503, 681472, 704969, 729000, 753571, 778688, 804357, 830584, 857375, 884736, 912673, 941192, 970299, 1000000, 1030301, 1061208, 1092727, 1124864, 1157625, 1191016, 1225043, 1259712, 1295029, 1331000, 1367631, 1404928, 1442897, 1481544, 1520875, 1560896, 1601613, 1643032, 1685159, 1728000, 1771561, 1815848, 1860867, 1906624, 1953125, 2000376, 2048383, 2097152, 2146689, 2197000, 2248091, 2299968, 2352637, 2406104, 2460375, 2515456, 2571353, 2628072, 2685619, 2744000, 2803221, 2863288, 2924207, 2985984, 3048625, 3112136, 3176523, 3241792, 3307949, 3375000, 3442951, 3511808, 3581577, 3652264, 3723875, 3796416, 3869893, 3944312, 4019679, 4096000, 4173281, 4251528, 4330747, 4410944, 4492125, 4574296, 4657463, 4741632, 4826809, 4913000, 5000211, 5088448, 5177717, 5268024, 5359375, 5451776, 5545233, 5639752, 5735339, 5832000, 5929741, 6028568, 6128487, 6229504, 6331625, 6434856, 6539203, 6644672, 6751269, 6859000, 6967871, 7077888, 7189057, 7301384, 7414875, 7529536, 7645373, 7762392, 7880599, 8000000, 8120601, 8242408, 8365427, 8489664, 8615125, 8741816, 8869743, 8998912, 9129329, 9261000, 9393931, 9528128, 9663597, 9800344, 9938375, 10077696, 10218313, 10360232, 10503459, 10648000, 10793861, 10941048, 11089567, 11239424, 11390625, 11543176, 11697083, 11852352, 12008989, 12167000, 12326391, 12487168, 12649337, 12812904, 12977875, 13144256, 13312053, 13481272, 13651919, 13824000, 13997521, 14172488, 14348907, 14526784, 14706125, 14886936, 15069223, 15252992, 15438249]",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "n = int(input())\ncubes = []\nfor i in range(n):\n    x = int(input())\n    cubes.append(x ** 3)\nprint(cubes)\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/327207/step/16",
+   "id": "t3"
+  },
+  {
+   "type": "task",
+   "title": "Все сразу 1",
+   "html": "<h3>Все сразу 1</h3>\n\n<p>Дополните приведённый ниже код, чтобы он:</p>\n\n<ol>\n\t<li>Вывел длину списка;</li>\n\t<li>Вывел последний элемент списка;</li>\n\t<li>Вывел список в обратном порядке (вспоминаем срезы);</li>\n\t<li>Вывел «YES» (без кавычек), если список содержит числа 5 и 17, или «NO» (без кавычек) в противном случае;</li>\n\t<li>Вывел список с удалёнными первым и последним элементами.</li>\n</ol>\n\n<p><strong>Примечание.</strong> Каждый вывод необходимо осуществлять на новой строке.</p>",
+   "tests": [
+    {
+     "in": "",
+     "out": "50\n5\n[5, 7, 6, 16, 14, 2, 1, 15, 1, 9, 14, 10, 2, 1, 12, 6, 5, 14, 12, 2, 8, 14, 6, 0, 0, 12, 10, 10, 11, 1, 5, 8, 10, 10, 16, 8, 0, 1, 16, 4, 5, 12, 16, 11, 4, 10, 14, 3, 6, 2]\nNO\n[6, 3, 14, 10, 4, 11, 16, 12, 5, 4, 16, 1, 0, 8, 16, 10, 10, 8, 5, 1, 11, 10, 10, 12, 0, 0, 6, 14, 8, 2, 12, 14, 5, 6, 12, 1, 2, 10, 14, 9, 1, 15, 1, 2, 14, 16, 6, 7]",
+     "shown": true
+    }
+   ],
+   "num": false,
+   "starter": "numbers = [2, 6, 3, 14, 10, 4, 11, 16, 12, 5, 4, 16, 1, 0, 8, 16, 10, 10, 8, 5, 1, 11, 10, 10, 12, 0, 0, 6, 14, 8, 2, 12, 14, 5, 6, 12, 1, 2, 10, 14, 9, 1, 15, 1, 2, 14, 16, 6, 7, 5]",
+   "solution": "numbers = [2, 6, 3, 14, 10, 4, 11, 16, 12, 5, 4, 16, 1, 0, 8, 16, 10, 10, 8, 5, 1, 11, 10, 10, 12, 0, 0, 6, 14, 8, 2, 12, 14, 5, 6, 12, 1, 2, 10, 14, 9, 1, 15, 1, 2, 14, 16, 6, 7, 5]\nprint(len(numbers))\nprint(numbers[-1])\nprint(numbers[::-1])\nif 5 in numbers and 17 in numbers:\n    print('YES')\nelse:\n    print('NO')\nprint(numbers[1:-1])\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/327207/step/17",
+   "id": "t4"
+  },
+  {
+   "type": "task",
+   "title": "Список делителей",
+   "html": "<h3>Список делителей</h3>\n\n<p>На вход программе подаётся натуральное число \\(n\\). Напишите программу, которая создаёт список, состоящий из делителей введённого числа <strong>в порядке возрастания</strong>, а затем выводит этот список.</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаётся натуральное число \\(n\\).</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести список в соответствии с условием задачи.</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre><code>17</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>[1, 17]</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre><code>25</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>[1, 5, 25]</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre><code>36</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>[1, 2, 3, 4, 6, 9, 12, 18, 36]</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre><code>100</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>[1, 2, 4, 5, 10, 20, 25, 50, 100]</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>5</td>\n\t\t\t<td>\n\t\t\t<pre><code>10020</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>[1, 2, 3, 4, 5, 6, 10, 12, 15, 20, 30, 60, 167, 334, 501, 668, 835, 1002, 1670, 2004, 2505, 3340, 5010, 10020]</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "17",
+     "out": "[1, 17]",
+     "shown": true
+    },
+    {
+     "in": "25",
+     "out": "[1, 5, 25]",
+     "shown": true
+    },
+    {
+     "in": "36",
+     "out": "[1, 2, 3, 4, 6, 9, 12, 18, 36]",
+     "shown": true
+    },
+    {
+     "in": "100",
+     "out": "[1, 2, 4, 5, 10, 20, 25, 50, 100]",
+     "shown": false
+    },
+    {
+     "in": "10020",
+     "out": "[1, 2, 3, 4, 5, 6, 10, 12, 15, 20, 30, 60, 167, 334, 501, 668, 835, 1002, 1670, 2004, 2505, 3340, 5010, 10020]",
+     "shown": false
+    },
+    {
+     "in": "1",
+     "out": "[1]",
+     "shown": false
+    },
+    {
+     "in": "2",
+     "out": "[1, 2]",
+     "shown": false
+    },
+    {
+     "in": "12",
+     "out": "[1, 2, 3, 4, 6, 12]",
+     "shown": false
+    },
+    {
+     "in": "97",
+     "out": "[1, 97]",
+     "shown": false
+    },
+    {
+     "in": "100000",
+     "out": "[1, 2, 4, 5, 8, 10, 16, 20, 25, 32, 40, 50, 80, 100, 125, 160, 200, 250, 400, 500, 625, 800, 1000, 1250, 2000, 2500, 3125, 4000, 5000, 6250, 10000, 12500, 20000, 25000, 50000, 100000]",
+     "shown": false
+    },
+    {
+     "in": "720720",
+     "out": "[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 18, 20, 21, 22, 24, 26, 28, 30, 33, 35, 36, 39, 40, 42, 44, 45, 48, 52, 55, 56, 60, 63, 65, 66, 70, 72, 77, 78, 80, 84, 88, 90, 91, 99, 104, 105, 110, 112, 117, 120, 126, 130, 132, 140, 143, 144, 154, 156, 165, 168, 176, 180, 182, 195, 198, 208, 210, 220, 231, 234, 240, 252, 260, 264, 273, 280, 286, 308, 312, 315, 330, 336, 360, 364, 385, 390, 396, 420, 429, 440, 455, 462, 468, 495, 504, 520, 528, 546, 560, 572, 585, 616, 624, 630, 660, 693, 715, 720, 728, 770, 780, 792, 819, 840, 858, 880, 910, 924, 936, 990, 1001, 1008, 1040, 1092, 1144, 1155, 1170, 1232, 1260, 1287, 1320, 1365, 1386, 1430, 1456, 1540, 1560, 1584, 1638, 1680, 1716, 1820, 1848, 1872, 1980, 2002, 2145, 2184, 2288, 2310, 2340, 2520, 2574, 2640, 2730, 2772, 2860, 3003, 3080, 3120, 3276, 3432, 3465, 3640, 3696, 3960, 4004, 4095, 4290, 4368, 4620, 4680, 5005, 5040, 5148, 5460, 5544, 5720, 6006, 6160, 6435, 6552, 6864, 6930, 7280, 7920, 8008, 8190, 8580, 9009, 9240, 9360, 10010, 10296, 10920, 11088, 11440, 12012, 12870, 13104, 13860, 15015, 16016, 16380, 17160, 18018, 18480, 20020, 20592, 21840, 24024, 25740, 27720, 30030, 32760, 34320, 36036, 40040, 45045, 48048, 51480, 55440, 60060, 65520, 72072, 80080, 90090, 102960, 120120, 144144, 180180, 240240, 360360, 720720]",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "n = int(input())\ndivisors = []\nfor i in range(1, n + 1):\n    if n % i == 0:\n        divisors.append(i)\nprint(divisors)\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/327207/step/18",
+   "id": "t5"
+  },
+  {
+   "type": "task",
+   "title": "Суммы двух",
+   "html": "<h3>Суммы двух</h3>\n\n<p>На вход программе подаётся натуральное число \\(n \\, (n \\ge 2)\\). Затем поступают n целых чисел. Напишите программу, которая создаёт из указанных чисел список, состоящий из сумм соседних чисел.</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаются натуральное число \\(n \\, (n \\ge 2)\\), а затем n целых чисел, каждое на отдельной строке.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести список, состоящий из сумм соседних чисел.</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>5\n1\n2\n3\n4\n5</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>[3, 5, 7, 9]</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>2\n10\n9</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>[19]</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>3\n-1\n-2\n-3</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>[-3, -5]</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>5\n4\n3\n7\n9\n2</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>[7, 10, 16, 11]</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "5\n1\n2\n3\n4\n5",
+     "out": "[3, 5, 7, 9]",
+     "shown": true
+    },
+    {
+     "in": "2\n10\n9",
+     "out": "[19]",
+     "shown": true
+    },
+    {
+     "in": "3\n-1\n-2\n-3",
+     "out": "[-3, -5]",
+     "shown": false
+    },
+    {
+     "in": "5\n4\n3\n7\n9\n2",
+     "out": "[7, 10, 16, 11]",
+     "shown": false
+    },
+    {
+     "in": "2\n0\n0",
+     "out": "[0]",
+     "shown": false
+    },
+    {
+     "in": "3\n-5\n5\n-5",
+     "out": "[0, 0]",
+     "shown": false
+    },
+    {
+     "in": "4\n100\n-1\n7\n0",
+     "out": "[99, 6, 7]",
+     "shown": false
+    },
+    {
+     "in": "300\n-400\n-397\n-394\n-391\n-388\n-385\n-382\n-379\n-376\n-373\n-370\n-367\n-364\n-361\n-358\n-355\n-352\n-349\n-346\n-343\n-340\n-337\n-334\n-331\n-328\n-325\n-322\n-319\n-316\n-313\n-310\n-307\n-304\n-301\n-298\n-295\n-292\n-289\n-286\n-283\n-280\n-277\n-274\n-271\n-268\n-265\n-262\n-259\n-256\n-253\n-250\n-247\n-244\n-241\n-238\n-235\n-232\n-229\n-226\n-223\n-220\n-217\n-214\n-211\n-208\n-205\n-202\n-199\n-196\n-193\n-190\n-187\n-184\n-181\n-178\n-175\n-172\n-169\n-166\n-163\n-160\n-157\n-154\n-151\n-148\n-145\n-142\n-139\n-136\n-133\n-130\n-127\n-124\n-121\n-118\n-115\n-112\n-109\n-106\n-103\n-100\n-97\n-94\n-91\n-88\n-85\n-82\n-79\n-76\n-73\n-70\n-67\n-64\n-61\n-58\n-55\n-52\n-49\n-46\n-43\n-40\n-37\n-34\n-31\n-28\n-25\n-22\n-19\n-16\n-13\n-10\n-7\n-4\n-1\n2\n5\n8\n11\n14\n17\n20\n23\n26\n29\n32\n35\n38\n41\n44\n47\n50\n53\n56\n59\n62\n65\n68\n71\n74\n77\n80\n83\n86\n89\n92\n95\n98\n101\n104\n107\n110\n113\n116\n119\n122\n125\n128\n131\n134\n137\n140\n143\n146\n149\n152\n155\n158\n161\n164\n167\n170\n173\n176\n179\n182\n185\n188\n191\n194\n197\n200\n203\n206\n209\n212\n215\n218\n221\n224\n227\n230\n233\n236\n239\n242\n245\n248\n251\n254\n257\n260\n263\n266\n269\n272\n275\n278\n281\n284\n287\n290\n293\n296\n299\n302\n305\n308\n311\n314\n317\n320\n323\n326\n329\n332\n335\n338\n341\n344\n347\n350\n353\n356\n359\n362\n365\n368\n371\n374\n377\n380\n383\n386\n389\n392\n395\n398\n401\n404\n407\n410\n413\n416\n419\n422\n425\n428\n431\n434\n437\n440\n443\n446\n449\n452\n455\n458\n461\n464\n467\n470\n473\n476\n479\n482\n485\n488\n491\n494\n497",
+     "out": "[-797, -791, -785, -779, -773, -767, -761, -755, -749, -743, -737, -731, -725, -719, -713, -707, -701, -695, -689, -683, -677, -671, -665, -659, -653, -647, -641, -635, -629, -623, -617, -611, -605, -599, -593, -587, -581, -575, -569, -563, -557, -551, -545, -539, -533, -527, -521, -515, -509, -503, -497, -491, -485, -479, -473, -467, -461, -455, -449, -443, -437, -431, -425, -419, -413, -407, -401, -395, -389, -383, -377, -371, -365, -359, -353, -347, -341, -335, -329, -323, -317, -311, -305, -299, -293, -287, -281, -275, -269, -263, -257, -251, -245, -239, -233, -227, -221, -215, -209, -203, -197, -191, -185, -179, -173, -167, -161, -155, -149, -143, -137, -131, -125, -119, -113, -107, -101, -95, -89, -83, -77, -71, -65, -59, -53, -47, -41, -35, -29, -23, -17, -11, -5, 1, 7, 13, 19, 25, 31, 37, 43, 49, 55, 61, 67, 73, 79, 85, 91, 97, 103, 109, 115, 121, 127, 133, 139, 145, 151, 157, 163, 169, 175, 181, 187, 193, 199, 205, 211, 217, 223, 229, 235, 241, 247, 253, 259, 265, 271, 277, 283, 289, 295, 301, 307, 313, 319, 325, 331, 337, 343, 349, 355, 361, 367, 373, 379, 385, 391, 397, 403, 409, 415, 421, 427, 433, 439, 445, 451, 457, 463, 469, 475, 481, 487, 493, 499, 505, 511, 517, 523, 529, 535, 541, 547, 553, 559, 565, 571, 577, 583, 589, 595, 601, 607, 613, 619, 625, 631, 637, 643, 649, 655, 661, 667, 673, 679, 685, 691, 697, 703, 709, 715, 721, 727, 733, 739, 745, 751, 757, 763, 769, 775, 781, 787, 793, 799, 805, 811, 817, 823, 829, 835, 841, 847, 853, 859, 865, 871, 877, 883, 889, 895, 901, 907, 913, 919, 925, 931, 937, 943, 949, 955, 961, 967, 973, 979, 985, 991]",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "n = int(input())\nnumbers = []\nfor i in range(n):\n    numbers.append(int(input()))\nsums = []\nfor i in range(n - 1):\n    sums.append(numbers[i] + numbers[i + 1])\nprint(sums)\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/327207/step/19",
+   "id": "t6"
+  },
+  {
+   "type": "task",
+   "title": "Удалите нечётные индексы",
+   "html": "<h3>Удалите нечётные индексы</h3>\n\n<p>На вход программе подаются натуральное число n, а затем n целых чисел. Напишите программу, которая создаёт из указанных чисел список, затем удаляет все элементы, стоящие по нечётным индексам, а затем выводит полученный список.</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаются натуральное число n, а затем n целых чисел, каждое на отдельной строке.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести список в соответствии с условием задачи.</p>\n\n<p><strong>Примечание.</strong> Используйте оператор <code>del</code>.</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre><code>10\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>[0, 2, 4, 6, 8]</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre><code>1\n8</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>[8]</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre><code>2\n9\n6</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>[9]</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre><code>3\n9\n8\n7</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>[9, 7]</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>5</td>\n\t\t\t<td>\n\t\t\t<pre><code>5\n10\n100\n1000\n10000\n100000</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>[10, 1000, 100000]</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "10\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9",
+     "out": "[0, 2, 4, 6, 8]",
+     "shown": true
+    },
+    {
+     "in": "1\n8",
+     "out": "[8]",
+     "shown": true
+    },
+    {
+     "in": "2\n9\n6",
+     "out": "[9]",
+     "shown": true
+    },
+    {
+     "in": "3\n9\n8\n7",
+     "out": "[9, 7]",
+     "shown": false
+    },
+    {
+     "in": "5\n10\n100\n1000\n10000\n100000",
+     "out": "[10, 1000, 100000]",
+     "shown": false
+    },
+    {
+     "in": "3\n-1\n-2\n-3",
+     "out": "[-1, -3]",
+     "shown": false
+    },
+    {
+     "in": "4\n5\n5\n5\n5",
+     "out": "[5, 5]",
+     "shown": false
+    },
+    {
+     "in": "6\n0\n10\n20\n30\n40\n50",
+     "out": "[0, 20, 40]",
+     "shown": false
+    },
+    {
+     "in": "301\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n31\n32\n33\n34\n35\n36\n37\n38\n39\n40\n41\n42\n43\n44\n45\n46\n47\n48\n49\n50\n51\n52\n53\n54\n55\n56\n57\n58\n59\n60\n61\n62\n63\n64\n65\n66\n67\n68\n69\n70\n71\n72\n73\n74\n75\n76\n77\n78\n79\n80\n81\n82\n83\n84\n85\n86\n87\n88\n89\n90\n91\n92\n93\n94\n95\n96\n97\n98\n99\n100\n101\n102\n103\n104\n105\n106\n107\n108\n109\n110\n111\n112\n113\n114\n115\n116\n117\n118\n119\n120\n121\n122\n123\n124\n125\n126\n127\n128\n129\n130\n131\n132\n133\n134\n135\n136\n137\n138\n139\n140\n141\n142\n143\n144\n145\n146\n147\n148\n149\n150\n151\n152\n153\n154\n155\n156\n157\n158\n159\n160\n161\n162\n163\n164\n165\n166\n167\n168\n169\n170\n171\n172\n173\n174\n175\n176\n177\n178\n179\n180\n181\n182\n183\n184\n185\n186\n187\n188\n189\n190\n191\n192\n193\n194\n195\n196\n197\n198\n199\n200\n201\n202\n203\n204\n205\n206\n207\n208\n209\n210\n211\n212\n213\n214\n215\n216\n217\n218\n219\n220\n221\n222\n223\n224\n225\n226\n227\n228\n229\n230\n231\n232\n233\n234\n235\n236\n237\n238\n239\n240\n241\n242\n243\n244\n245\n246\n247\n248\n249\n250\n251\n252\n253\n254\n255\n256\n257\n258\n259\n260\n261\n262\n263\n264\n265\n266\n267\n268\n269\n270\n271\n272\n273\n274\n275\n276\n277\n278\n279\n280\n281\n282\n283\n284\n285\n286\n287\n288\n289\n290\n291\n292\n293\n294\n295\n296\n297\n298\n299\n300",
+     "out": "[0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 36, 38, 40, 42, 44, 46, 48, 50, 52, 54, 56, 58, 60, 62, 64, 66, 68, 70, 72, 74, 76, 78, 80, 82, 84, 86, 88, 90, 92, 94, 96, 98, 100, 102, 104, 106, 108, 110, 112, 114, 116, 118, 120, 122, 124, 126, 128, 130, 132, 134, 136, 138, 140, 142, 144, 146, 148, 150, 152, 154, 156, 158, 160, 162, 164, 166, 168, 170, 172, 174, 176, 178, 180, 182, 184, 186, 188, 190, 192, 194, 196, 198, 200, 202, 204, 206, 208, 210, 212, 214, 216, 218, 220, 222, 224, 226, 228, 230, 232, 234, 236, 238, 240, 242, 244, 246, 248, 250, 252, 254, 256, 258, 260, 262, 264, 266, 268, 270, 272, 274, 276, 278, 280, 282, 284, 286, 288, 290, 292, 294, 296, 298, 300]",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "n = int(input())\nnumbers = []\nfor i in range(n):\n    numbers.append(int(input()))\ndel numbers[1::2]\nprint(numbers)\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/327207/step/20",
+   "id": "t7"
+  },
+  {
+   "type": "task",
+   "title": "Символы всех строк",
+   "html": "<h3>Символы всех строк</h3>\n\n<p>На вход программе подаются натуральное число n, а затем n строк. Напишите программу, которая создает список из символов всех строк, а затем выводит его.</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаются натуральное число n, а затем n строк, каждая на отдельной строке.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести список, состоящий из символов всех введённых строк.</p>\n\n<p><strong>Примечание.</strong> В результирующем списке могут содержаться одинаковые символы.</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre><code>3\nabc\ndef\nghi</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i']</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre><code>5\nasdfgh\nnvbfghtuge\ndjnsmdcnks\nncjsdkncsdjkcn\ndscnmscsm</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>['a', 's', 'd', 'f', 'g', 'h', 'n', 'v', 'b', 'f', 'g', 'h', 't', 'u', 'g', 'e', 'd', 'j', 'n', 's', 'm', 'd', 'c', 'n', 'k', 's', 'n', 'c', 'j', 's', 'd', 'k', 'n', 'c', 's', 'd', 'j', 'k', 'c', 'n', 'd', 's', 'c', 'n', 'm', 's', 'c', 's', 'm']</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre><code>1\npoiuytrewq</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>['p', 'o', 'i', 'u', 'y', 't', 'r', 'e', 'w', 'q']</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre><code>2\n098765\n4321</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>['0', '9', '8', '7', '6', '5', '4', '3', '2', '1']</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "3\nabc\ndef\nghi",
+     "out": "['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i']",
+     "shown": true
+    },
+    {
+     "in": "5\nasdfgh\nnvbfghtuge\ndjnsmdcnks\nncjsdkncsdjkcn\ndscnmscsm",
+     "out": "['a', 's', 'd', 'f', 'g', 'h', 'n', 'v', 'b', 'f', 'g', 'h', 't', 'u', 'g', 'e', 'd', 'j', 'n', 's', 'm', 'd', 'c', 'n', 'k', 's', 'n', 'c', 'j', 's', 'd', 'k', 'n', 'c', 's', 'd', 'j', 'k', 'c', 'n', 'd', 's', 'c', 'n', 'm', 's', 'c', 's', 'm']",
+     "shown": false
+    },
+    {
+     "in": "1\npoiuytrewq",
+     "out": "['p', 'o', 'i', 'u', 'y', 't', 'r', 'e', 'w', 'q']",
+     "shown": false
+    },
+    {
+     "in": "2\n098765\n4321",
+     "out": "['0', '9', '8', '7', '6', '5', '4', '3', '2', '1']",
+     "shown": false
+    },
+    {
+     "in": "1\na",
+     "out": "['a']",
+     "shown": false
+    },
+    {
+     "in": "2\nhi\nyo",
+     "out": "['h', 'i', 'y', 'o']",
+     "shown": false
+    },
+    {
+     "in": "3\nab c\n!\nxyz",
+     "out": "['a', 'b', ' ', 'c', '!', 'x', 'y', 'z']",
+     "shown": false
+    },
+    {
+     "in": "50\nword0\nword1\nword2\nword3\nword4\nword5\nword6\nword7\nword8\nword9\nword10\nword11\nword12\nword13\nword14\nword15\nword16\nword17\nword18\nword19\nword20\nword21\nword22\nword23\nword24\nword25\nword26\nword27\nword28\nword29\nword30\nword31\nword32\nword33\nword34\nword35\nword36\nword37\nword38\nword39\nword40\nword41\nword42\nword43\nword44\nword45\nword46\nword47\nword48\nword49",
+     "out": "['w', 'o', 'r', 'd', '0', 'w', 'o', 'r', 'd', '1', 'w', 'o', 'r', 'd', '2', 'w', 'o', 'r', 'd', '3', 'w', 'o', 'r', 'd', '4', 'w', 'o', 'r', 'd', '5', 'w', 'o', 'r', 'd', '6', 'w', 'o', 'r', 'd', '7', 'w', 'o', 'r', 'd', '8', 'w', 'o', 'r', 'd', '9', 'w', 'o', 'r', 'd', '1', '0', 'w', 'o', 'r', 'd', '1', '1', 'w', 'o', 'r', 'd', '1', '2', 'w', 'o', 'r', 'd', '1', '3', 'w', 'o', 'r', 'd', '1', '4', 'w', 'o', 'r', 'd', '1', '5', 'w', 'o', 'r', 'd', '1', '6', 'w', 'o', 'r', 'd', '1', '7', 'w', 'o', 'r', 'd', '1', '8', 'w', 'o', 'r', 'd', '1', '9', 'w', 'o', 'r', 'd', '2', '0', 'w', 'o', 'r', 'd', '2', '1', 'w', 'o', 'r', 'd', '2', '2', 'w', 'o', 'r', 'd', '2', '3', 'w', 'o', 'r', 'd', '2', '4', 'w', 'o', 'r', 'd', '2', '5', 'w', 'o', 'r', 'd', '2', '6', 'w', 'o', 'r', 'd', '2', '7', 'w', 'o', 'r', 'd', '2', '8', 'w', 'o', 'r', 'd', '2', '9', 'w', 'o', 'r', 'd', '3', '0', 'w', 'o', 'r', 'd', '3', '1', 'w', 'o', 'r', 'd', '3', '2', 'w', 'o', 'r', 'd', '3', '3', 'w', 'o', 'r', 'd', '3', '4', 'w', 'o', 'r', 'd', '3', '5', 'w', 'o', 'r', 'd', '3', '6', 'w', 'o', 'r', 'd', '3', '7', 'w', 'o', 'r', 'd', '3', '8', 'w', 'o', 'r', 'd', '3', '9', 'w', 'o', 'r', 'd', '4', '0', 'w', 'o', 'r', 'd', '4', '1', 'w', 'o', 'r', 'd', '4', '2', 'w', 'o', 'r', 'd', '4', '3', 'w', 'o', 'r', 'd', '4', '4', 'w', 'o', 'r', 'd', '4', '5', 'w', 'o', 'r', 'd', '4', '6', 'w', 'o', 'r', 'd', '4', '7', 'w', 'o', 'r', 'd', '4', '8', 'w', 'o', 'r', 'd', '4', '9']",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "n = int(input())\nchars = []\nfor i in range(n):\n    s = input()\n    chars.extend(s)\nprint(chars)\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/327207/step/21",
+   "id": "t8"
+  },
+  {
+   "type": "task",
+   "title": "$k$-ая буква слова",
+   "html": "<h3>k-ая буква слова</h3>\n\n<p>На вход программе подаются натуральное число n и n строк, а затем число k. Напишите программу, которая выводит k-ую букву из введённых строк на одной строке без пробелов.</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаются натуральное число n, далее n строк, каждая на отдельной строке. В конце вводится натуральное число k – номер буквы (нумерация начинается с единицы).</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести текст в соответствии с условием задачи.</p>\n\n<p><strong>Примечание.</strong> Если некоторые строки слишком короткие и в них нет символа с заданным номером, то такие строки при выводе нужно игнорировать.</p>\n<details><summary>Тестовые данные 🟢</summary>\n    <table>\n        <thead>\n            <tr>\n                <th>Номер теста</th>\n                <th>Входные данные</th>\n                <th>Выходные данные</th>\n            </tr>\n        </thead>\n        <tbody>\t\t<tr>\n            <td>1</td>\n            <td><pre><code>5\nabcdef\nbcdefg\ncdefgh\ndefghi\nefghij\n2</code></pre></td>\n            <td><pre><code>bcdef</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>2</td>\n            <td><pre><code>5\naaaaa\nbbbb\nccc\ndd\ne\n3</code></pre></td>\n            <td><pre><code>abc</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>3</td>\n            <td><pre><code>5\naaaaa\nbbbbb\nccccc\nddddd\neee\n5</code></pre></td>\n            <td><pre><code>abcd</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>4</td>\n            <td><pre><code>10\naaaaa\na\na\na\na\na\na\na\na\na\n3</code></pre></td>\n            <td><pre><code>a</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>5</td>\n            <td><pre><code>10\naaaaa\na\na\na\na\nbbbbb\na\na\na\na\n3</code></pre></td>\n            <td><pre><code>ab</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>6</td>\n            <td><pre><code>10\naaaaa\na\na\na\na\na\nadddd\na\na\nacccc\n5</code></pre></td>\n            <td><pre><code>adc</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>7</td>\n            <td><pre><code>5\nпопкорн\nмороженое\nяблоко\nсок\nпеченье\n7</code></pre></td>\n            <td><pre><code>нне</code></pre></td>\n        </tr>\n\t</tbody>\n    </table>\n    </details>",
+   "tests": [
+    {
+     "in": "5\nabcdef\nbcdefg\ncdefgh\ndefghi\nefghij\n2",
+     "out": "bcdef",
+     "shown": true
+    },
+    {
+     "in": "5\naaaaa\nbbbb\nccc\ndd\ne\n3",
+     "out": "abc",
+     "shown": true
+    },
+    {
+     "in": "5\naaaaa\nbbbbb\nccccc\nddddd\neee\n5",
+     "out": "abcd",
+     "shown": false
+    },
+    {
+     "in": "10\naaaaa\na\na\na\na\na\na\na\na\na\n3",
+     "out": "a",
+     "shown": false
+    },
+    {
+     "in": "10\naaaaa\na\na\na\na\nbbbbb\na\na\na\na\n3",
+     "out": "ab",
+     "shown": false
+    },
+    {
+     "in": "10\naaaaa\na\na\na\na\na\nadddd\na\na\nacccc\n5",
+     "out": "adc",
+     "shown": false
+    },
+    {
+     "in": "5\nпопкорн\nмороженое\nяблоко\nсок\nпеченье\n7",
+     "out": "нне",
+     "shown": false
+    },
+    {
+     "in": "1\nabc\n1",
+     "out": "a",
+     "shown": false
+    },
+    {
+     "in": "1\nabc\n4",
+     "out": "",
+     "shown": false
+    },
+    {
+     "in": "3\nhello\nhi\nhey\n3",
+     "out": "ly",
+     "shown": false
+    },
+    {
+     "in": "3\none\ntwo\nthree\n10",
+     "out": "",
+     "shown": false
+    },
+    {
+     "in": "100\na\nab\nabc\nabcd\nabcde\nabcdef\nabcdefg\nabcdefgh\nabcdefghi\nabcdefghij\na\nab\nabc\nabcd\nabcde\nabcdef\nabcdefg\nabcdefgh\nabcdefghi\nabcdefghij\na\nab\nabc\nabcd\nabcde\nabcdef\nabcdefg\nabcdefgh\nabcdefghi\nabcdefghij\na\nab\nabc\nabcd\nabcde\nabcdef\nabcdefg\nabcdefgh\nabcdefghi\nabcdefghij\na\nab\nabc\nabcd\nabcde\nabcdef\nabcdefg\nabcdefgh\nabcdefghi\nabcdefghij\na\nab\nabc\nabcd\nabcde\nabcdef\nabcdefg\nabcdefgh\nabcdefghi\nabcdefghij\na\nab\nabc\nabcd\nabcde\nabcdef\nabcdefg\nabcdefgh\nabcdefghi\nabcdefghij\na\nab\nabc\nabcd\nabcde\nabcdef\nabcdefg\nabcdefgh\nabcdefghi\nabcdefghij\na\nab\nabc\nabcd\nabcde\nabcdef\nabcdefg\nabcdefgh\nabcdefghi\nabcdefghij\na\nab\nabc\nabcd\nabcde\nabcdef\nabcdefg\nabcdefgh\nabcdefghi\nabcdefghij\n5",
+     "out": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "n = int(input())\nwords = []\nfor i in range(n):\n    words.append(input())\nk = int(input())\nresult = ''\nfor word in words:\n    if k <= len(word):\n        result += word[k - 1]\nprint(result)\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/327207/step/22",
+   "id": "t9"
+  },
+  {
+   "type": "html",
+   "title": "Глоссарий",
+   "html": "<p><strong>✅ Метод <code>append()</code></strong> используется для добавления нового элемента <strong>в конец списка</strong>.</p>\n\n<p><strong>✅ Метод <code>extend()</code></strong> используется для расширения списка элементами другого списка или строки.</p>\n\n<p><strong>✅ Оператор <code>del</code></strong> используется для удаления элементов списка по определенному индексу. Оператор <code>del</code> работает и со срезами: можно удалить целый диапазон элементов списка.</p>\n\n<h3>❤️ Happy Pythoning! 🐍</h3>",
+   "id": "r2"
+  }
+ ]
+}

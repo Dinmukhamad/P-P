@@ -1,0 +1,608 @@
+{
+ "id": "11-7",
+ "num": "11.7",
+ "title": "Списочные выражения",
+ "section": "Списки",
+ "goal": "Урок 11.7 курса «Поколение Python». Задачи проверяются прямо здесь: эталоны и тесты написаны для этого сайта.",
+ "source": "https://stepik.org/lesson/326725/step/1",
+ "steps": [
+  {
+   "type": "html",
+   "title": "Тема урока: списочные выражения",
+   "html": "<ol>\n\t<li>Списочные выражения</li>\n\t<li>Решение задач</li>\n</ol>\n\n<p><strong>Аннотация.</strong> Списочные выражения. Создание списков без явного использования циклов и вызова списочного метода <code>append()</code>.</p>\n\n<h3>Создание списков</h3>\n\n<p>Для того чтобы создать список, состоящий из 10 нулей, мы можем использовать приведённый ниже код:</p>\n\n<pre><code>zeros = []\nfor i in range(10):\n    zeros.append(0)</code></pre>\n\n<p>В Python, однако, есть более простой и компактный способ для создания такого списка. Мы можем использовать оператор умножения списка на число:</p>\n\n<pre><code>zeros = [0] * 10</code></pre>\n\n<p>Для создания списков, заполненных по более сложным правилам, нам приходится явно использовать цикл <code>for</code>.</p>\n\n<p>Например, для создания списка целых чисел от 0 до 9 мы вынуждены писать такой код:</p>\n\n<pre><code>numbers = []\nfor i in range(10):\n    numbers.append(i)</code></pre>\n\n<p>Приведённый выше код хоть и не является сложным, однако достаточно громоздок.</p>\n\n<h3>Списочные выражения</h3>\n\n<p>В Python есть механизм для создания списков из неповторяющихся элементов. Такой механизм называется <strong>списочное выражение</strong> (list comprehension).</p>\n\n<p>Предыдущий код можно записать следующим образом:</p>\n\n<pre><code>numbers = [i for i in range(10)]</code></pre>\n\n<p>Общий вид списочного выражения следующий:</p>\n\n<p><code>[выражение for переменная in последовательность]</code></p>\n\n<p>где <code>переменная</code> – имя некоторой переменной, <code>последовательность</code> – последовательность значений, которые она принимает (список, строка или объект, полученный при помощи функции <code>range</code>), <code>выражение</code> – некоторое выражение, как правило, зависящее от использованной в списочном выражении переменной, которым будут заполнены элементы списка.</p>\n\n<h4><strong>Примеры использования списочных выражений</strong></h4>\n\n<p><strong>1. Создать список, заполненный 10 нулями можно и при помощи списочного выражения:</strong></p>\n\n<pre><code>zeros = [0 for i in range(10)]</code></pre>\n\n<p><strong>2. Создать список, заполненный квадратами целых чисел от 0 до 9 можно так:</strong></p>\n\n<pre><code>squares = [i ** 2 for i in range(10)]</code></pre>\n\n<p><strong>3. Создать список, заполненный кубами целых чисел от 10 до 20 можно так:</strong></p>\n\n<pre><code>cubes = [i ** 3 for i in range(10, 21)]</code></pre>\n\n<p><strong>4. Создать список, заполненный символами строки:</strong></p>\n\n<pre><code>chars = [c for c in 'abcdefg']\nprint(chars)</code></pre>\n\n<h4>Считывание входных данных</h4>\n\n<p>При решении многих задач из предыдущих уроков мы считывали начальные данные (строки, числа) и заполняли ими список. С помощью списочных выражений процесс заполнения списка можно заметно сократить.</p>\n\n<p>Например, если сначала вводится число <code>n</code> – количество строк, а затем на вход поступают сами строки, то создать список можно так:</p>\n\n<pre><code>n = int(input())\nlines = [input() for _ in range(n)]</code></pre>\n\n<p>Можно опустить описание переменной <code>n</code>:</p>\n\n<pre><code>lines = [input() for _ in range(int(input()))]</code></pre>\n\n<p>Если требуется считать список чисел, то необходимо добавить преобразование типов:</p>\n\n<pre><code>numbers = [int(input()) for _ in range(int(input()))]</code></pre>\n\n<p>Обратите внимание, мы используем символ <code>_</code> в качестве имени переменной цикла, поскольку она не используется.</p>\n\n<p><img src=\"https://ucarecdn.stepik.net/855febd0-00e7-48fa-92dc-e2412a458494/\" alt=\"\" loading=\"lazy\">Списочные выражения часто используются для инициализации списков. В Python не принято создавать пустые списки, а затем заполнять их значениями, если можно этого избежать.</p>\n\n<h4>Условия в списочном выражении</h4>\n\n<p>В списочных выражениях можно использовать условный оператор. Например, если требуется создать список чётных чисел от 0 до 20, то мы можем написать такой код:</p>\n\n<pre><code>evens = [i for i in range(21) if i % 2 == 0]</code></pre>\n\n<p><img src=\"https://ucarecdn.stepik.net/855febd0-00e7-48fa-92dc-e2412a458494/\" alt=\"\" loading=\"lazy\"><strong>Важно:</strong> для того, чтобы получить список, состоящий из четных чисел, лучше использовать функцию <code>range(0, 21, 2)</code>. Предыдущий пример приведен для демонстрации возможности использования условий в списочных выражениях.</p>\n\n<h4>Вложенные циклы</h4>\n\n<p>В списочном выражении можно использовать вложенные циклы.</p>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>numbers = [i * j for i in range(1, 5) for j in range(2)]\nprint(numbers)</code></pre>\n\n<p>выводит:</p>\n\n<pre><code>[0, 1, 0, 2, 0, 3, 0, 4]</code></pre>\n\n<p>Приведённый выше код равнозначен следующему:</p>\n\n<pre><code>numbers = []\n\nfor i in range(1, 5):\n    for j in range(2):\n        numbers.append(i * j)\nprint(numbers)</code></pre>\n\n<h4>Подводя итог</h4>\n\n<p>Пусть <code>word = 'Hello', numbers = [1, 14, 5, 9, 12], words = ['one', 'two', 'three', 'four', 'five', 'six']</code>.</p>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Списочное выражение</th>\n\t\t\t<th>Результирующий список</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td><code>[0 for i in range(10)]</code></td>\n\t\t\t<td><code>[0, 0, 0, 0, 0, 0, 0, 0, 0, 0]</code></td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td><code>[i ** 2 for i in range(1, 8)]</code></td>\n\t\t\t<td><code>[1, 4, 9, 16, 25, 36, 49]</code></td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td><code>[i * 10 for i in numbers]</code></td>\n\t\t\t<td><code>[10, 140, 50, 90, 120]</code></td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td><code>[c * 2 for c in word]</code></td>\n\t\t\t<td><code>['HH', 'ee', 'll', 'll', 'oo']</code></td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td><code>[m[0] for m in words]</code></td>\n\t\t\t<td><code>['o', 't', 't', 'f', 'f', 's']</code></td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td><code>[i for i in numbers if i &lt; 10]</code></td>\n\t\t\t<td><code>[1, 5, 9]</code></td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td><code>[m[0] for m in words if len(m) == 3]</code></td>\n\t\t\t<td><code>['o', 't', 's']</code></td>\n\t\t</tr>\n\t</tbody>\n</table>\n\n<h3>❤️ Happy Pythoning! 🐍</h3>",
+   "id": "r1"
+  },
+  {
+   "type": "choice",
+   "title": "Как записывается списочное выражение?",
+   "html": "<p>Как записывается списочное выражение?</p>",
+   "link": "https://stepik.org/lesson/326725/step/2",
+   "options": [
+    "<code>[переменная for выражение in последовательность]</code>",
+    "<code>[выражение for последовательность in переменная]</code>",
+    "<code>[переменная for переменная in выражение]</code>",
+    "<code>[выражение for переменная in последовательность]</code>"
+   ],
+   "right": [
+    3
+   ],
+   "multiple": false,
+   "id": "q1"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>ones = [1] * 5\nprint(ones)</code></pre>",
+   "link": "https://stepik.org/lesson/326725/step/3",
+   "options": [
+    "<code>[5]</code>",
+    "<code>[1, 1, 1, 1, 1]</code>",
+    "<code>[5, 5, 5, 5, 5]</code>",
+    "<code>1</code>",
+    "<code>5</code>",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    1
+   ],
+   "multiple": false,
+   "id": "q2"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>twos = [2 for _ in range(5)]\nprint(twos)</code></pre>",
+   "link": "https://stepik.org/lesson/326725/step/4",
+   "options": [
+    "<code>[2, 2, 2, 2, 2]</code>",
+    "<code>[2, 2, 2, 2]</code>",
+    "<code>[5, 5]</code>",
+    "<code>[10]</code>",
+    "<code>5</code>",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    0
+   ],
+   "multiple": false,
+   "id": "q3"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>numbers = [i + 1 for i in range(5)]\nprint(numbers)</code></pre>",
+   "link": "https://stepik.org/lesson/326725/step/5",
+   "options": [
+    "<code>[0, 1, 2, 3, 4]</code>",
+    "<code>[0, 1, 2, 3, 4, 5]</code>",
+    "<code>[1, 2, 3, 4, 5]</code>",
+    "<code>[1, 2, 3, 4, 5, 6]</code>",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    2
+   ],
+   "multiple": false,
+   "id": "q4"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>animals = ['🐢', '🐈', '🦜', '🐟', '🐍']\nfavorite_animals = [animal for animal in animals[1::2]]\n\nprint(favorite_animals)</code></pre>",
+   "link": "https://stepik.org/lesson/326725/step/6",
+   "options": [
+    "<code>['🐈', '🦜']</code>",
+    "<code>['🐈', '🐟']</code>",
+    "<code>['🐈']</code>",
+    "<code>['🐢', '🐈']</code>",
+    "<code>['🐢', '🦜', '🐍']</code>",
+    "<code>['🐢']</code>",
+    "<code>[]</code>",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    1
+   ],
+   "multiple": false,
+   "id": "q5"
+  },
+  {
+   "type": "input",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>team = ['Arthur', 'Timur', 'Anton', 'Valera', 'Arthur', 'Sveta']\nlengths = [len(name) for name in team]\n\nprint(*lengths)</code></pre>",
+   "answer": "6 5 5 6 6 5",
+   "numeric": false,
+   "id": "q6"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>expression = '5 + 5 * 2 = 15'\ndigits = [int(c) for c in expression if c.isdigit()]\n\nprint(digits)</code></pre>",
+   "link": "https://stepik.org/lesson/326725/step/8",
+   "options": [
+    "<code>[5, 5, 2, 15]</code>",
+    "<code>['5', ' ', '+', ' ', '5', ' ', '*', ' ', '2', ' ', '=', ' ', '1', '5']</code>",
+    "<code>['5', '5', '2', '1', '5']</code>",
+    "<code>['5', '5', '2', '15']</code>",
+    "<code>[5, ' ', '+', ' ', 5, ' ', '*', ' ', 2, ' ', '=', ' ', 15]</code>",
+    "<code>[]</code>",
+    "<code>[5, 5, 2, 1, 5]</code>",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    6
+   ],
+   "multiple": false,
+   "id": "q7"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>binary = [str(i) + str(j) for i in range(2) for j in range(2)]\nprint(binary)\n</code></pre>",
+   "link": "https://stepik.org/lesson/326725/step/9",
+   "options": [
+    "<code>['00', '10', '01', '11']</code>",
+    "<code>[0, 1, 1, 11]</code>",
+    "<code>[0, 1, 10, 11]</code>",
+    "<code>['00', '01', '10', '11']</code>",
+    "<code>['0', '1', '1', '2']</code>",
+    "<code>[0, 1, 1, 2]</code>",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    3
+   ],
+   "multiple": false,
+   "id": "q8"
+  },
+  {
+   "type": "choice",
+   "title": "Выберите все способы создания следующего списка",
+   "html": "<p>Выберите все способы создания следующего списка:</p>\n\n<pre><code>result = [1, 3, 5, 7]</code></pre>",
+   "link": "https://stepik.org/lesson/326725/step/10",
+   "options": [
+    "<code>result = [i for i in range(1, 7, 2)]</code>",
+    "<code>result = [i for i in range(1, 8, 2)]</code>",
+    "<code>result = [i + 1 for i in range(0, 7, 2)]</code>",
+    "<code>result = [i for i in range(1, 7) if i % 2 == 1]</code>",
+    "<code>result = [int(i) for i in '1357']</code>",
+    "<code>result = [i for i in [1, 2, 3, 5, 7] if i != 2]</code>"
+   ],
+   "right": [
+    1,
+    2,
+    4,
+    5
+   ],
+   "multiple": true,
+   "id": "q9"
+  },
+  {
+   "type": "choice",
+   "title": "Выберите все способы создания следующего списка",
+   "html": "<p>Выберите все способы создания следующего списка:</p>\n\n<pre><code>result = [0, 2, 4, 6]</code></pre>",
+   "link": "https://stepik.org/lesson/326725/step/11",
+   "options": [
+    "<code>result = [i for i in '0246']</code>",
+    "<code>result = [i for i in range(8) if i % 2 == 0]</code>",
+    "<code>result = [i for i in ['0', '2', '4', '6']]</code>",
+    "<code>result = [i // 2 for i in range(0, 13, 2)]</code>",
+    "<code>result = [i // 2 for i in range(0, 13, 4)]</code>",
+    "<code>result = [int(i) + len(i) for i in '0135']</code>"
+   ],
+   "right": [
+    1,
+    4
+   ],
+   "multiple": true,
+   "id": "q10"
+  },
+  {
+   "type": "matching",
+   "title": "В программе определён список",
+   "html": "<p>В программе определён список:</p>\n\n<pre><code>food = ['pizza', 'burger', 'sushi', 'salad']</code></pre>\n\n<p>Соотнесите списочные выражения со списками, которые они создают.</p>",
+   "link": "https://stepik.org/lesson/326725/step/12",
+   "first": [
+    "<code>[dish for dish in food if dish[0] == 's']</code>",
+    "<code>[dish.count('a') for dish in food]</code>",
+    "<code>[dish.count(dish[-1]) for dish in food]</code>",
+    "<code>[dish for dish in food[::2] if len(dish) == 5]</code>",
+    "<code>[dish for dish in food[-1:-3:-1]]</code>",
+    "<code>[dish.find('s') for dish in food]</code>"
+   ],
+   "second": [
+    "<code>['salad', 'sushi']</code>",
+    "<code>['pizza', 'sushi']</code>",
+    "<code>['sushi', 'salad']</code>",
+    "<code>[-1, -1, 0, 0]</code>",
+    "<code>[1, 2, 1, 1]</code>",
+    "<code>[1, 0, 0, 2]</code>"
+   ],
+   "second_text": [
+    "['salad', 'sushi']",
+    "['pizza', 'sushi']",
+    "['sushi', 'salad']",
+    "[-1, -1, 0, 0]",
+    "[1, 2, 1, 1]",
+    "[1, 0, 0, 2]"
+   ],
+   "match": [
+    2,
+    5,
+    4,
+    1,
+    0,
+    3
+   ],
+   "id": "q11"
+  },
+  {
+   "type": "task",
+   "title": "Задача 1",
+   "html": "<p>Используя списочное выражение, дополните приведённый ниже код так, чтобы получить новый список, содержащий строки исходного списка, где у каждой строки удалён первый символ.</p>",
+   "tests": [
+    {
+     "in": "",
+     "out": "['alse', 'rue', 'one', 'nd', 'ith', 's', 'ssert', 'reak', 'lass', 'ontinue', 'ef', 'el', 'lif', 'lse', 'xcept', 'inally', 'ry', 'or', 'rom', 'lobal', 'f', 'mport', 'n', 's', 'ambda', 'onlocal', 'ot', 'r', 'ass', 'aise', 'eturn', 'hile', 'ield']",
+     "shown": true
+    }
+   ],
+   "num": false,
+   "starter": "keywords = ['False', 'True', 'None', 'and', 'with', 'as', 'assert', 'break', 'class', 'continue', 'def', 'del', 'elif', 'else', 'except', 'finally', 'try', 'for', 'from', 'global', 'if', 'import', 'in', 'is', 'lambda', 'nonlocal', 'not', 'or', 'pass', 'raise', 'return', 'while', 'yield']\n\nnew_keywords = \n\nprint(new_keywords)",
+   "solution": "keywords = ['False', 'True', 'None', 'and', 'with', 'as', 'assert', 'break', 'class', 'continue', 'def', 'del', 'elif', 'else', 'except', 'finally', 'try', 'for', 'from', 'global', 'if', 'import', 'in', 'is', 'lambda', 'nonlocal', 'not', 'or', 'pass', 'raise', 'return', 'while', 'yield']\n\nnew_keywords = [word[1:] for word in keywords]\n\nprint(new_keywords)\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/326725/step/13",
+   "id": "t1"
+  },
+  {
+   "type": "task",
+   "title": "Задача 2",
+   "html": "<p>Используя списочное выражение, дополните приведённый ниже код так, чтобы получить новый список, содержащий длины строк исходного списка.</p>",
+   "tests": [
+    {
+     "in": "",
+     "out": "[5, 4, 4, 3, 4, 2, 6, 5, 5, 8, 3, 3, 4, 4, 6, 7, 3, 3, 4, 6, 2, 6, 2, 2, 6, 8, 3, 2, 4, 5, 6, 5, 5]",
+     "shown": true
+    }
+   ],
+   "num": false,
+   "starter": "keywords = ['False', 'True', 'None', 'and', 'with', 'as', 'assert', 'break', 'class', 'continue', 'def', 'del', 'elif', 'else', 'except', 'finally', 'try', 'for', 'from', 'global', 'if', 'import', 'in', 'is', 'lambda', 'nonlocal', 'not', 'or', 'pass', 'raise', 'return', 'while', 'yield']\n\nlengths = \n\nprint(lengths)",
+   "solution": "keywords = ['False', 'True', 'None', 'and', 'with', 'as', 'assert', 'break', 'class', 'continue', 'def', 'del', 'elif', 'else', 'except', 'finally', 'try', 'for', 'from', 'global', 'if', 'import', 'in', 'is', 'lambda', 'nonlocal', 'not', 'or', 'pass', 'raise', 'return', 'while', 'yield']\n\nlengths = [len(word) for word in keywords]\n\nprint(lengths)\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/326725/step/14",
+   "id": "t2"
+  },
+  {
+   "type": "task",
+   "title": "Задача 3",
+   "html": "<p>Используя списочное выражение, дополните приведённый ниже код так, чтобы получить новый список, содержащий только слова длиной не менее пяти символов (включительно).</p>",
+   "tests": [
+    {
+     "in": "",
+     "out": "['False', 'assert', 'break', 'class', 'continue', 'except', 'finally', 'global', 'import', 'lambda', 'nonlocal', 'raise', 'return', 'while', 'yield']",
+     "shown": true
+    }
+   ],
+   "num": false,
+   "starter": "keywords = ['False', 'True', 'None', 'and', 'with', 'as', 'assert', 'break', 'class', 'continue', 'def', 'del', 'elif', 'else', 'except', 'finally', 'try', 'for', 'from', 'global', 'if', 'import', 'in', 'is', 'lambda', 'nonlocal', 'not', 'or', 'pass', 'raise', 'return', 'while', 'yield']\n\nnew_keywords = \n\nprint(new_keywords)",
+   "solution": "keywords = ['False', 'True', 'None', 'and', 'with', 'as', 'assert', 'break', 'class', 'continue', 'def', 'del', 'elif', 'else', 'except', 'finally', 'try', 'for', 'from', 'global', 'if', 'import', 'in', 'is', 'lambda', 'nonlocal', 'not', 'or', 'pass', 'raise', 'return', 'while', 'yield']\n\nnew_keywords = [word for word in keywords if len(word) >= 5]\n\nprint(new_keywords)\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/326725/step/15",
+   "id": "t3"
+  },
+  {
+   "type": "task",
+   "title": "Задача 4",
+   "html": "<p>Используя списочное выражение, дополните приведённый ниже код так, чтобы получить список всех целых чисел-палиндромов от 100 до 1000 (включительно) в порядке возрастания.</p>",
+   "tests": [
+    {
+     "in": "",
+     "out": "[101, 111, 121, 131, 141, 151, 161, 171, 181, 191, 202, 212, 222, 232, 242, 252, 262, 272, 282, 292, 303, 313, 323, 333, 343, 353, 363, 373, 383, 393, 404, 414, 424, 434, 444, 454, 464, 474, 484, 494, 505, 515, 525, 535, 545, 555, 565, 575, 585, 595, 606, 616, 626, 636, 646, 656, 666, 676, 686, 696, 707, 717, 727, 737, 747, 757, 767, 777, 787, 797, 808, 818, 828, 838, 848, 858, 868, 878, 888, 898, 909, 919, 929, 939, 949, 959, 969, 979, 989, 999]",
+     "shown": true
+    }
+   ],
+   "num": false,
+   "starter": "palindromes = \n\nprint(palindromes)",
+   "solution": "palindromes = [i for i in range(100, 1001) if str(i) == str(i)[::-1]]\n\nprint(palindromes)\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/326725/step/16",
+   "id": "t4"
+  },
+  {
+   "type": "task",
+   "title": "В одну строку 1",
+   "html": "<h3>В одну строку 1</h3>\n\n<p>На вход программе подаётся строка текста, содержащая слова. Напишите программу, которая выводит слова введённой строки в столбик.</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаётся строка текста, содержащая слова, разделённые символом пробела.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести текст в соответствии с условием задачи.</p>\n\n<p><strong>Примечание.</strong> Программу можно написать в одну строку кода.</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre><code>Умей ценить того кто без тебя не может</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>Умей\nценить\nтого\nкто\nбез\nтебя\nне\nможет</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre><code>ф и с</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>ф\nи\nс</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre><code>1</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>1</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre><code>1111 2222</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>1111\n2222</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "Умей ценить того кто без тебя не может",
+     "out": "Умей\nценить\nтого\nкто\nбез\nтебя\nне\nможет",
+     "shown": true
+    },
+    {
+     "in": "ф и с",
+     "out": "ф\nи\nс",
+     "shown": false
+    },
+    {
+     "in": "1",
+     "out": "1",
+     "shown": false
+    },
+    {
+     "in": "1111 2222",
+     "out": "1111\n2222",
+     "shown": false
+    },
+    {
+     "in": "one",
+     "out": "one",
+     "shown": false
+    },
+    {
+     "in": "a b c",
+     "out": "a\nb\nc",
+     "shown": false
+    },
+    {
+     "in": "Hello   world",
+     "out": "Hello\nworld",
+     "shown": false
+    },
+    {
+     "in": "w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w",
+     "out": "w\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw\nw",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "words = input().split()\nfor word in words:\n    print(word)\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/326725/step/17",
+   "id": "t5"
+  },
+  {
+   "type": "task",
+   "title": "Списочное выражение 1",
+   "html": "<h3>Списочное выражение 1</h3>\n\n<p>На вход программе подаётся натуральное число \\(n\\). Напишите программу, использующую <strong>списочное выражение</strong>, которая создаёт список, содержащий квадраты чисел от \\(1\\) до \\(n\\) (включительно), а затем выводит его элементы построчно, то есть каждый на отдельной строке.</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаётся натуральное число \\(n\\).</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести текст в соответствии с условием задачи.</p>\n\n<p><strong>Примечание.</strong> Для вывода элементов списка используйте цикл <code>for</code>.</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre><code>5</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>1\n4\n9\n16\n25</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre><code>1</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>1</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre><code>2</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>1\n4</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre><code>10</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>1\n4\n9\n16\n25\n36\n49\n64\n81\n100</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "5",
+     "out": "1\n4\n9\n16\n25",
+     "shown": true
+    },
+    {
+     "in": "1",
+     "out": "1",
+     "shown": false
+    },
+    {
+     "in": "2",
+     "out": "1\n4",
+     "shown": false
+    },
+    {
+     "in": "10",
+     "out": "1\n4\n9\n16\n25\n36\n49\n64\n81\n100",
+     "shown": false
+    },
+    {
+     "in": "3",
+     "out": "1\n4\n9",
+     "shown": false
+    },
+    {
+     "in": "7",
+     "out": "1\n4\n9\n16\n25\n36\n49",
+     "shown": false
+    },
+    {
+     "in": "100",
+     "out": "1\n4\n9\n16\n25\n36\n49\n64\n81\n100\n121\n144\n169\n196\n225\n256\n289\n324\n361\n400\n441\n484\n529\n576\n625\n676\n729\n784\n841\n900\n961\n1024\n1089\n1156\n1225\n1296\n1369\n1444\n1521\n1600\n1681\n1764\n1849\n1936\n2025\n2116\n2209\n2304\n2401\n2500\n2601\n2704\n2809\n2916\n3025\n3136\n3249\n3364\n3481\n3600\n3721\n3844\n3969\n4096\n4225\n4356\n4489\n4624\n4761\n4900\n5041\n5184\n5329\n5476\n5625\n5776\n5929\n6084\n6241\n6400\n6561\n6724\n6889\n7056\n7225\n7396\n7569\n7744\n7921\n8100\n8281\n8464\n8649\n8836\n9025\n9216\n9409\n9604\n9801\n10000",
+     "shown": false
+    },
+    {
+     "in": "1000",
+     "out": "1\n4\n9\n16\n25\n36\n49\n64\n81\n100\n121\n144\n169\n196\n225\n256\n289\n324\n361\n400\n441\n484\n529\n576\n625\n676\n729\n784\n841\n900\n961\n1024\n1089\n1156\n1225\n1296\n1369\n1444\n1521\n1600\n1681\n1764\n1849\n1936\n2025\n2116\n2209\n2304\n2401\n2500\n2601\n2704\n2809\n2916\n3025\n3136\n3249\n3364\n3481\n3600\n3721\n3844\n3969\n4096\n4225\n4356\n4489\n4624\n4761\n4900\n5041\n5184\n5329\n5476\n5625\n5776\n5929\n6084\n6241\n6400\n6561\n6724\n6889\n7056\n7225\n7396\n7569\n7744\n7921\n8100\n8281\n8464\n8649\n8836\n9025\n9216\n9409\n9604\n9801\n10000\n10201\n10404\n10609\n10816\n11025\n11236\n11449\n11664\n11881\n12100\n12321\n12544\n12769\n12996\n13225\n13456\n13689\n13924\n14161\n14400\n14641\n14884\n15129\n15376\n15625\n15876\n16129\n16384\n16641\n16900\n17161\n17424\n17689\n17956\n18225\n18496\n18769\n19044\n19321\n19600\n19881\n20164\n20449\n20736\n21025\n21316\n21609\n21904\n22201\n22500\n22801\n23104\n23409\n23716\n24025\n24336\n24649\n24964\n25281\n25600\n25921\n26244\n26569\n26896\n27225\n27556\n27889\n28224\n28561\n28900\n29241\n29584\n29929\n30276\n30625\n30976\n31329\n31684\n32041\n32400\n32761\n33124\n33489\n33856\n34225\n34596\n34969\n35344\n35721\n36100\n36481\n36864\n37249\n37636\n38025\n38416\n38809\n39204\n39601\n40000\n40401\n40804\n41209\n41616\n42025\n42436\n42849\n43264\n43681\n44100\n44521\n44944\n45369\n45796\n46225\n46656\n47089\n47524\n47961\n48400\n48841\n49284\n49729\n50176\n50625\n51076\n51529\n51984\n52441\n52900\n53361\n53824\n54289\n54756\n55225\n55696\n56169\n56644\n57121\n57600\n58081\n58564\n59049\n59536\n60025\n60516\n61009\n61504\n62001\n62500\n63001\n63504\n64009\n64516\n65025\n65536\n66049\n66564\n67081\n67600\n68121\n68644\n69169\n69696\n70225\n70756\n71289\n71824\n72361\n72900\n73441\n73984\n74529\n75076\n75625\n76176\n76729\n77284\n77841\n78400\n78961\n79524\n80089\n80656\n81225\n81796\n82369\n82944\n83521\n84100\n84681\n85264\n85849\n86436\n87025\n87616\n88209\n88804\n89401\n90000\n90601\n91204\n91809\n92416\n93025\n93636\n94249\n94864\n95481\n96100\n96721\n97344\n97969\n98596\n99225\n99856\n100489\n101124\n101761\n102400\n103041\n103684\n104329\n104976\n105625\n106276\n106929\n107584\n108241\n108900\n109561\n110224\n110889\n111556\n112225\n112896\n113569\n114244\n114921\n115600\n116281\n116964\n117649\n118336\n119025\n119716\n120409\n121104\n121801\n122500\n123201\n123904\n124609\n125316\n126025\n126736\n127449\n128164\n128881\n129600\n130321\n131044\n131769\n132496\n133225\n133956\n134689\n135424\n136161\n136900\n137641\n138384\n139129\n139876\n140625\n141376\n142129\n142884\n143641\n144400\n145161\n145924\n146689\n147456\n148225\n148996\n149769\n150544\n151321\n152100\n152881\n153664\n154449\n155236\n156025\n156816\n157609\n158404\n159201\n160000\n160801\n161604\n162409\n163216\n164025\n164836\n165649\n166464\n167281\n168100\n168921\n169744\n170569\n171396\n172225\n173056\n173889\n174724\n175561\n176400\n177241\n178084\n178929\n179776\n180625\n181476\n182329\n183184\n184041\n184900\n185761\n186624\n187489\n188356\n189225\n190096\n190969\n191844\n192721\n193600\n194481\n195364\n196249\n197136\n198025\n198916\n199809\n200704\n201601\n202500\n203401\n204304\n205209\n206116\n207025\n207936\n208849\n209764\n210681\n211600\n212521\n213444\n214369\n215296\n216225\n217156\n218089\n219024\n219961\n220900\n221841\n222784\n223729\n224676\n225625\n226576\n227529\n228484\n229441\n230400\n231361\n232324\n233289\n234256\n235225\n236196\n237169\n238144\n239121\n240100\n241081\n242064\n243049\n244036\n245025\n246016\n247009\n248004\n249001\n250000\n251001\n252004\n253009\n254016\n255025\n256036\n257049\n258064\n259081\n260100\n261121\n262144\n263169\n264196\n265225\n266256\n267289\n268324\n269361\n270400\n271441\n272484\n273529\n274576\n275625\n276676\n277729\n278784\n279841\n280900\n281961\n283024\n284089\n285156\n286225\n287296\n288369\n289444\n290521\n291600\n292681\n293764\n294849\n295936\n297025\n298116\n299209\n300304\n301401\n302500\n303601\n304704\n305809\n306916\n308025\n309136\n310249\n311364\n312481\n313600\n314721\n315844\n316969\n318096\n319225\n320356\n321489\n322624\n323761\n324900\n326041\n327184\n328329\n329476\n330625\n331776\n332929\n334084\n335241\n336400\n337561\n338724\n339889\n341056\n342225\n343396\n344569\n345744\n346921\n348100\n349281\n350464\n351649\n352836\n354025\n355216\n356409\n357604\n358801\n360000\n361201\n362404\n363609\n364816\n366025\n367236\n368449\n369664\n370881\n372100\n373321\n374544\n375769\n376996\n378225\n379456\n380689\n381924\n383161\n384400\n385641\n386884\n388129\n389376\n390625\n391876\n393129\n394384\n395641\n396900\n398161\n399424\n400689\n401956\n403225\n404496\n405769\n407044\n408321\n409600\n410881\n412164\n413449\n414736\n416025\n417316\n418609\n419904\n421201\n422500\n423801\n425104\n426409\n427716\n429025\n430336\n431649\n432964\n434281\n435600\n436921\n438244\n439569\n440896\n442225\n443556\n444889\n446224\n447561\n448900\n450241\n451584\n452929\n454276\n455625\n456976\n458329\n459684\n461041\n462400\n463761\n465124\n466489\n467856\n469225\n470596\n471969\n473344\n474721\n476100\n477481\n478864\n480249\n481636\n483025\n484416\n485809\n487204\n488601\n490000\n491401\n492804\n494209\n495616\n497025\n498436\n499849\n501264\n502681\n504100\n505521\n506944\n508369\n509796\n511225\n512656\n514089\n515524\n516961\n518400\n519841\n521284\n522729\n524176\n525625\n527076\n528529\n529984\n531441\n532900\n534361\n535824\n537289\n538756\n540225\n541696\n543169\n544644\n546121\n547600\n549081\n550564\n552049\n553536\n555025\n556516\n558009\n559504\n561001\n562500\n564001\n565504\n567009\n568516\n570025\n571536\n573049\n574564\n576081\n577600\n579121\n580644\n582169\n583696\n585225\n586756\n588289\n589824\n591361\n592900\n594441\n595984\n597529\n599076\n600625\n602176\n603729\n605284\n606841\n608400\n609961\n611524\n613089\n614656\n616225\n617796\n619369\n620944\n622521\n624100\n625681\n627264\n628849\n630436\n632025\n633616\n635209\n636804\n638401\n640000\n641601\n643204\n644809\n646416\n648025\n649636\n651249\n652864\n654481\n656100\n657721\n659344\n660969\n662596\n664225\n665856\n667489\n669124\n670761\n672400\n674041\n675684\n677329\n678976\n680625\n682276\n683929\n685584\n687241\n688900\n690561\n692224\n693889\n695556\n697225\n698896\n700569\n702244\n703921\n705600\n707281\n708964\n710649\n712336\n714025\n715716\n717409\n719104\n720801\n722500\n724201\n725904\n727609\n729316\n731025\n732736\n734449\n736164\n737881\n739600\n741321\n743044\n744769\n746496\n748225\n749956\n751689\n753424\n755161\n756900\n758641\n760384\n762129\n763876\n765625\n767376\n769129\n770884\n772641\n774400\n776161\n777924\n779689\n781456\n783225\n784996\n786769\n788544\n790321\n792100\n793881\n795664\n797449\n799236\n801025\n802816\n804609\n806404\n808201\n810000\n811801\n813604\n815409\n817216\n819025\n820836\n822649\n824464\n826281\n828100\n829921\n831744\n833569\n835396\n837225\n839056\n840889\n842724\n844561\n846400\n848241\n850084\n851929\n853776\n855625\n857476\n859329\n861184\n863041\n864900\n866761\n868624\n870489\n872356\n874225\n876096\n877969\n879844\n881721\n883600\n885481\n887364\n889249\n891136\n893025\n894916\n896809\n898704\n900601\n902500\n904401\n906304\n908209\n910116\n912025\n913936\n915849\n917764\n919681\n921600\n923521\n925444\n927369\n929296\n931225\n933156\n935089\n937024\n938961\n940900\n942841\n944784\n946729\n948676\n950625\n952576\n954529\n956484\n958441\n960400\n962361\n964324\n966289\n968256\n970225\n972196\n974169\n976144\n978121\n980100\n982081\n984064\n986049\n988036\n990025\n992016\n994009\n996004\n998001\n1000000",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "n = int(input())\nsquares = [i ** 2 for i in range(1, n + 1)]\nfor sq in squares:\n    print(sq)\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/326725/step/18",
+   "id": "t6"
+  },
+  {
+   "type": "task",
+   "title": "Списочное выражение 2",
+   "html": "<h3>Списочное выражение 2</h3>\n\n<p>На вход программе подаётся строка текста, содержащая целые числа. Напишите программу, <strong>использующую списочное выражение</strong>, которая выведет кубы указанных чисел на одной строке.</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаётся строка текста, содержащая целые числа, разделённые символом пробела.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести текст в соответствии с условием задачи.</p>\n\n<p><strong>Примечание 1.</strong> Для вывода элементов списка используйте цикл <code>for</code>.</p>\n\n<p><strong>Примечание 2.</strong> Используйте метод <code>split()</code>.</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre><code>2 4 3</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>8 64 27</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre><code>-2 -5 0</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>-8 -125 0</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre><code>1 10 -4 5</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>1 1000 -64 125</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "2 4 3",
+     "out": "8 64 27",
+     "shown": true
+    },
+    {
+     "in": "-2 -5 0",
+     "out": "-8 -125 0",
+     "shown": true
+    },
+    {
+     "in": "1 10 -4 5",
+     "out": "1 1000 -64 125",
+     "shown": false
+    },
+    {
+     "in": "0",
+     "out": "0",
+     "shown": false
+    },
+    {
+     "in": "-1",
+     "out": "-1",
+     "shown": false
+    },
+    {
+     "in": "1 -1 1 -1",
+     "out": "1 -1 1 -1",
+     "shown": false
+    },
+    {
+     "in": "100 -100",
+     "out": "1000000 -1000000",
+     "shown": false
+    },
+    {
+     "in": "-200 -199 -198 -197 -196 -195 -194 -193 -192 -191 -190 -189 -188 -187 -186 -185 -184 -183 -182 -181 -180 -179 -178 -177 -176 -175 -174 -173 -172 -171 -170 -169 -168 -167 -166 -165 -164 -163 -162 -161 -160 -159 -158 -157 -156 -155 -154 -153 -152 -151 -150 -149 -148 -147 -146 -145 -144 -143 -142 -141 -140 -139 -138 -137 -136 -135 -134 -133 -132 -131 -130 -129 -128 -127 -126 -125 -124 -123 -122 -121 -120 -119 -118 -117 -116 -115 -114 -113 -112 -111 -110 -109 -108 -107 -106 -105 -104 -103 -102 -101 -100 -99 -98 -97 -96 -95 -94 -93 -92 -91 -90 -89 -88 -87 -86 -85 -84 -83 -82 -81 -80 -79 -78 -77 -76 -75 -74 -73 -72 -71 -70 -69 -68 -67 -66 -65 -64 -63 -62 -61 -60 -59 -58 -57 -56 -55 -54 -53 -52 -51 -50 -49 -48 -47 -46 -45 -44 -43 -42 -41 -40 -39 -38 -37 -36 -35 -34 -33 -32 -31 -30 -29 -28 -27 -26 -25 -24 -23 -22 -21 -20 -19 -18 -17 -16 -15 -14 -13 -12 -11 -10 -9 -8 -7 -6 -5 -4 -3 -2 -1 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 81 82 83 84 85 86 87 88 89 90 91 92 93 94 95 96 97 98 99 100 101 102 103 104 105 106 107 108 109 110 111 112 113 114 115 116 117 118 119 120 121 122 123 124 125 126 127 128 129 130 131 132 133 134 135 136 137 138 139 140 141 142 143 144 145 146 147 148 149 150 151 152 153 154 155 156 157 158 159 160 161 162 163 164 165 166 167 168 169 170 171 172 173 174 175 176 177 178 179 180 181 182 183 184 185 186 187 188 189 190 191 192 193 194 195 196 197 198 199",
+     "out": "-8000000 -7880599 -7762392 -7645373 -7529536 -7414875 -7301384 -7189057 -7077888 -6967871 -6859000 -6751269 -6644672 -6539203 -6434856 -6331625 -6229504 -6128487 -6028568 -5929741 -5832000 -5735339 -5639752 -5545233 -5451776 -5359375 -5268024 -5177717 -5088448 -5000211 -4913000 -4826809 -4741632 -4657463 -4574296 -4492125 -4410944 -4330747 -4251528 -4173281 -4096000 -4019679 -3944312 -3869893 -3796416 -3723875 -3652264 -3581577 -3511808 -3442951 -3375000 -3307949 -3241792 -3176523 -3112136 -3048625 -2985984 -2924207 -2863288 -2803221 -2744000 -2685619 -2628072 -2571353 -2515456 -2460375 -2406104 -2352637 -2299968 -2248091 -2197000 -2146689 -2097152 -2048383 -2000376 -1953125 -1906624 -1860867 -1815848 -1771561 -1728000 -1685159 -1643032 -1601613 -1560896 -1520875 -1481544 -1442897 -1404928 -1367631 -1331000 -1295029 -1259712 -1225043 -1191016 -1157625 -1124864 -1092727 -1061208 -1030301 -1000000 -970299 -941192 -912673 -884736 -857375 -830584 -804357 -778688 -753571 -729000 -704969 -681472 -658503 -636056 -614125 -592704 -571787 -551368 -531441 -512000 -493039 -474552 -456533 -438976 -421875 -405224 -389017 -373248 -357911 -343000 -328509 -314432 -300763 -287496 -274625 -262144 -250047 -238328 -226981 -216000 -205379 -195112 -185193 -175616 -166375 -157464 -148877 -140608 -132651 -125000 -117649 -110592 -103823 -97336 -91125 -85184 -79507 -74088 -68921 -64000 -59319 -54872 -50653 -46656 -42875 -39304 -35937 -32768 -29791 -27000 -24389 -21952 -19683 -17576 -15625 -13824 -12167 -10648 -9261 -8000 -6859 -5832 -4913 -4096 -3375 -2744 -2197 -1728 -1331 -1000 -729 -512 -343 -216 -125 -64 -27 -8 -1 0 1 8 27 64 125 216 343 512 729 1000 1331 1728 2197 2744 3375 4096 4913 5832 6859 8000 9261 10648 12167 13824 15625 17576 19683 21952 24389 27000 29791 32768 35937 39304 42875 46656 50653 54872 59319 64000 68921 74088 79507 85184 91125 97336 103823 110592 117649 125000 132651 140608 148877 157464 166375 175616 185193 195112 205379 216000 226981 238328 250047 262144 274625 287496 300763 314432 328509 343000 357911 373248 389017 405224 421875 438976 456533 474552 493039 512000 531441 551368 571787 592704 614125 636056 658503 681472 704969 729000 753571 778688 804357 830584 857375 884736 912673 941192 970299 1000000 1030301 1061208 1092727 1124864 1157625 1191016 1225043 1259712 1295029 1331000 1367631 1404928 1442897 1481544 1520875 1560896 1601613 1643032 1685159 1728000 1771561 1815848 1860867 1906624 1953125 2000376 2048383 2097152 2146689 2197000 2248091 2299968 2352637 2406104 2460375 2515456 2571353 2628072 2685619 2744000 2803221 2863288 2924207 2985984 3048625 3112136 3176523 3241792 3307949 3375000 3442951 3511808 3581577 3652264 3723875 3796416 3869893 3944312 4019679 4096000 4173281 4251528 4330747 4410944 4492125 4574296 4657463 4741632 4826809 4913000 5000211 5088448 5177717 5268024 5359375 5451776 5545233 5639752 5735339 5832000 5929741 6028568 6128487 6229504 6331625 6434856 6539203 6644672 6751269 6859000 6967871 7077888 7189057 7301384 7414875 7529536 7645373 7762392 7880599",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "numbers = [int(x) ** 3 for x in input().split()]\nfor num in numbers:\n    print(num, end=' ')\nprint()\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/326725/step/19",
+   "id": "t7"
+  },
+  {
+   "type": "task",
+   "title": "В одну строку 2",
+   "html": "<h3>В одну строку 2</h3>\n\n<p>На вход программе подаётся строка текста. Напишите программу, <strong>использующую списочное выражение</strong>, которая выводит все цифровые символы данной строки.</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаётся строка текста.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести текст в соответствии с условием задачи.</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>Число Pi примерно равно 3.1415</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>31415</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>123Python awesome!56</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>12356</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>123456789</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>123456789</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>Python</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n\n </pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>5</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>jsdhsjkhkjsa9999jcasjhcjksa123456780jdhfkjdsa777</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>9999123456780777</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "Число Pi примерно равно 3.1415",
+     "out": "31415",
+     "shown": true
+    },
+    {
+     "in": "123Python awesome!56",
+     "out": "12356",
+     "shown": true
+    },
+    {
+     "in": "123456789",
+     "out": "123456789",
+     "shown": false
+    },
+    {
+     "in": "Python",
+     "out": "",
+     "shown": false
+    },
+    {
+     "in": "jsdhsjkhkjsa9999jcasjhcjksa123456780jdhfkjdsa777",
+     "out": "9999123456780777",
+     "shown": false
+    },
+    {
+     "in": "abc",
+     "out": "",
+     "shown": false
+    },
+    {
+     "in": "0",
+     "out": "0",
+     "shown": false
+    },
+    {
+     "in": "a1b2c3",
+     "out": "123",
+     "shown": false
+    },
+    {
+     "in": "2025-12-03 12:00",
+     "out": "202512031200",
+     "shown": false
+    },
+    {
+     "in": "x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9x9",
+     "out": "9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "s = input()\ndigits = [c for c in s if c in '0123456789']\nfor d in digits:\n    print(d, end='')\nprint()\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/326725/step/20",
+   "id": "t8"
+  },
+  {
+   "type": "task",
+   "title": "В одну строку 3",
+   "html": "<h3>В одну строку 3</h3>\n\n<p>На вход программе подаётся строка текста, содержащая целые числа. Напишите программу, использующую списочное выражение, которая выведет квадраты чётных чисел, кроме тех квадратов, которые оканчиваются на цифру 4.</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаётся строка текста, содержащая целые числа, разделённые символом пробела.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести текст в соответствии с условием задачи.</p>\n\n<p><strong>Примечание.</strong> Программу можно написать в одну строку кода.</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre><code>1 2 3 4 5 6 7 8 9</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>16 36</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre><code>4 4 10 6 4</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>16 16 100 36 16</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre><code>4 4 4 4</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>16 16 16 16</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre><code>8 18 12 3</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre> </pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>5</td>\n\t\t\t<td>\n\t\t\t<pre><code>56</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>3136</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "1 2 3 4 5 6 7 8 9",
+     "out": "16 36",
+     "shown": true
+    },
+    {
+     "in": "4 4 10 6 4",
+     "out": "16 16 100 36 16",
+     "shown": true
+    },
+    {
+     "in": "4 4 4 4",
+     "out": "16 16 16 16",
+     "shown": false
+    },
+    {
+     "in": "8 18 12 3",
+     "out": "",
+     "shown": false
+    },
+    {
+     "in": "56",
+     "out": "3136",
+     "shown": false
+    },
+    {
+     "in": "1",
+     "out": "",
+     "shown": false
+    },
+    {
+     "in": "2",
+     "out": "",
+     "shown": false
+    },
+    {
+     "in": "0",
+     "out": "0",
+     "shown": false
+    },
+    {
+     "in": "-4 -6 -2 -8",
+     "out": "16 36",
+     "shown": false
+    },
+    {
+     "in": "10 20 12 18 14",
+     "out": "100 400 196",
+     "shown": false
+    },
+    {
+     "in": "-100 -99 -98 -97 -96 -95 -94 -93 -92 -91 -90 -89 -88 -87 -86 -85 -84 -83 -82 -81 -80 -79 -78 -77 -76 -75 -74 -73 -72 -71 -70 -69 -68 -67 -66 -65 -64 -63 -62 -61 -60 -59 -58 -57 -56 -55 -54 -53 -52 -51 -50 -49 -48 -47 -46 -45 -44 -43 -42 -41 -40 -39 -38 -37 -36 -35 -34 -33 -32 -31 -30 -29 -28 -27 -26 -25 -24 -23 -22 -21 -20 -19 -18 -17 -16 -15 -14 -13 -12 -11 -10 -9 -8 -7 -6 -5 -4 -3 -2 -1 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 81 82 83 84 85 86 87 88 89 90 91 92 93 94 95 96 97 98 99",
+     "out": "10000 9216 8836 8100 7396 7056 6400 5776 5476 4900 4356 4096 3600 3136 2916 2500 2116 1936 1600 1296 1156 900 676 576 400 256 196 100 36 16 0 16 36 100 196 256 400 576 676 900 1156 1296 1600 1936 2116 2500 2916 3136 3600 4096 4356 4900 5476 5776 6400 7056 7396 8100 8836 9216",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "numbers = [int(x) ** 2 for x in input().split() if int(x) % 2 == 0 and int(x) ** 2 % 10 != 4]\nfor num in numbers:\n    print(num, end=' ')\nprint()\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/326725/step/21",
+   "id": "t9"
+  },
+  {
+   "type": "html",
+   "title": "Глоссарий",
+   "html": "<p><strong>✅ </strong>Общий вид <strong>списочного выражения</strong> (list comprehension):</p>\n\n<pre><code>[выражение for переменная in последовательность]</code></pre>\n\n<p>где <code>переменная</code> – имя некоторой переменной, <code>последовательность</code> – последовательность значений, которые она принимает (список, строка или объект, полученный при помощи функции <code>range</code>), <code>выражение</code> – некоторое выражение, как правило, зависящее от использованной в списочном выражении переменной, которым будут заполнены элементы списка.</p>\n\n<p><strong>✅ </strong>В списочных выражениях можно использовать <strong>условный оператор</strong>:</p>\n\n<pre><code>[выражение for переменная in последовательность if условие]</code></pre>\n\n<p><strong>✅ </strong>В списочном выражении можно использовать <strong>вложенные циклы</strong>:</p>\n\n<pre><code>numbers = [i * j for i in range(1, 5) for j in range(2)]\nprint(numbers)  # [0, 1, 0, 2, 0, 3, 0, 4]</code></pre>\n\n<h3>❤️ Happy Pythoning! 🐍</h3>",
+   "id": "r2"
+  }
+ ]
+}

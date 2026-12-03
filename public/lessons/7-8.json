@@ -1,0 +1,824 @@
+{
+ "id": "7-8",
+ "num": "7.8",
+ "title": "Поиск ошибок и ревью кода",
+ "section": "Циклы for и while",
+ "goal": "Урок 7.8 курса «Поколение Python». Задачи проверяются прямо здесь: эталоны и тесты написаны для этого сайта.",
+ "source": "https://stepik.org/lesson/311433/step/1",
+ "steps": [
+  {
+   "type": "html",
+   "title": "Тема урока: ревью кода",
+   "html": "<ol>\n\t<li>Ревью кода</li>\n\t<li>Поиск ошибок</li>\n\t<li>Производительность кода</li>\n</ol>\n\n<p><strong>Аннотация.</strong> Урок посвящен проведению ревью кода, поиску ошибок и анализу производительности.</p>\n\n<h3>Ревью кода</h3>\n\n<p>Ревью кода – проверка исходного кода программы с целью обнаружения и исправления ошибок и неточностей, которые остались незамеченными при начальной разработке. </p>\n\n<p>В процессе ревью кода могут быть исправлены:</p>\n\n<ul>\n\t<li>фактические ошибки;</li>\n\t<li>производительность кода;</li>\n\t<li>читабельность кода и ошибки форматирования кода.</li>\n</ul>\n\n<p>Целью ревью кода является <strong>улучшение качества программного кода</strong> и <strong>совершенствование навыков программиста</strong>.</p>\n\n<p>Как правило, ревью кода выполняет программист с большим опытом.</p>\n\n<p><img src=\"https://habrastorage.org/webt/59/e8/37/59e8378c4c14b734316121.png\" alt=\"\" loading=\"lazy\"></p>\n\n<h3>Фактические ошибки</h3>\n\n<p>К фактическим ошибкам в коде относятся ошибки, из-за которых код может работать неверно. По сути, это ошибки, относящиеся к алгоритму, который используется в программе для решения задачи.</p>\n\n<p>Среди частых фактических ошибок встречаются:</p>\n\n<ul>\n\t<li>отсутствие начальной инициализации переменной;</li>\n\t<li>неправильная начальная инициализация переменной;</li>\n\t<li>отсутствие отступа (в Python блоки кода выделяются отступами);</li>\n\t<li>неправильные числовые граничные значения, например при использовании функции <code>range()</code>;</li>\n\t<li>неправильные граничные сравнения (путаница с <code>&gt;, &gt;=</code> или <code>&lt;, &lt;=</code>);</li>\n\t<li>путаница логических операций <code>or</code> и <code>and</code> и т.д.</li>\n</ul>\n\n<h3>Производительность кода</h3>\n\n<p>Под производительностью кода в простейшем случае можно подразумевать то, <strong>сколько времени программа тратит на решение задачи</strong>. При написании программы, программист должен думать над тем, сколько времени в <strong>худшем случае</strong> потребуется его программе для решения задачи.</p>\n\n<p>Рассмотрим задачу, которая проверяет число на простоту.</p>\n\n<p><strong>1 версия программы:</strong> Перебираем все числа от <code>2</code> до <code>num - 1</code> (включительно) и делаем проверку делимости числа <code>num</code> на <code>i</code>:</p>\n\n<pre><code>num = int(input())\nflag = True\n\nfor i in range(2, num):\n    if num % i == 0:\n        flag = False\n\nif num == 1:\n    print('Число равно 1')\nelif flag == True:\n    print('Число простое')\nelse:\n    print('Число составное')</code></pre>\n\n<p>Если программе на вход подаётся простое число <code>num = 1934234249</code>, то она будет работать примерно 270 секунд = 4.5 минуты. 🙄</p>\n\n<p><strong>2 версия программы:</strong> Несложно понять, что перебирать все числа от <code>2</code> до <code>num - 1</code> (включительно) не имеет смысла. Достаточно проверить числа от <code>2</code> до <code>num // 2</code> (включительно):</p>\n\n<pre><code>num = int(input())\nflag = True\n\nfor i in range(2, num // 2 + 1):\n    if num % i == 0:\n        flag = False\n\nif num == 1:\n    print('Число равно 1')\nelif flag == True:\n    print('Число простое')\nelse:\n    print('Число составное')</code></pre>\n\n<p>Если программе на вход подается простое число <code>num = 1934234249</code>, то она будет работать примерно 130 секунд = 2.2 минуты. <strong>По сути мы улучшили время работы программы вдвое! </strong>😊</p>\n\n<p><strong>3 версия программы:</strong> Правую границу <code>num // 2</code> проверки можно улучшить, если заметить, что у любого составного числа есть делитель (отличный от 1), не превосходящий <strong>квадратного корня из числа</strong>. Таким образом, имеет смысл перебирать делители от 2 до \\sqrt{num} (включительно).</p>\n\n<pre><code>num = int(input())\nflag = True\n\nfor i in range(2, int(num ** 0.5) + 1):\n    if num % i == 0:\n        flag = False\n\nif num == 1:\n    print('Число равно 1')\nelif flag == True:\n    print('Число простое')\nelse:\n    print('Число составное')</code></pre>\n\n<p>Если программе на вход подаётся простое число <code>num = 1934234249</code>, то она будет работать примерно 0.066 секунд. <strong>По сути мы улучшили время работы программы в 4000 раз! </strong>😎</p>\n\n<p><strong>4 версия программы:</strong> Предыдущие оптимизации касались случая, когда проверяемое число является простым. В случае если число является составным и мы нашли его первый делитель (отличный от 1), мы прерываем цикл с помощью оператора <code>break</code>:</p>\n\n<pre><code>num = int(input())\nflag = True\n\nfor i in range(2, int(num ** 0.5) + 1):\n    if num % i == 0:\n        flag = False\n        break\n\nif num == 1:\n    print('Число равно 1')\nelif flag == True:\n    print('Число простое')\nelse:\n    print('Число составное')</code></pre>\n\n<p><img src=\"https://ucarecdn.stepik.net/3c474bd0-886e-46ca-990e-0379ca60a1a8/\" alt=\"\" loading=\"lazy\">   Число \\(1\\) не является ни простым, ни составным, так как у него только <strong>один</strong> делитель – оно само.</p>\n\n<h3>Читабельность кода</h3>\n\n<p>Следует помнить, что наш код должен легко читаться другими программистами. Чтобы этого достичь, следует придерживаться стандарта PEP 8. Обращайте внимание на следующие моменты:</p>\n\n<ol>\n\t<li><strong>отступы и пробелы:</strong> используйте 4 пробела на один уровень отступа и никогда не смешивайте символы табуляции и пробелы;</li>\n\t<li><strong>названия переменных:</strong> используйте говорящие названия для переменных (<code>total, counter, product</code>) и следуйте стилю <strong><em>lower_case_with_underscores</em></strong> (слова из маленьких букв с подчеркиваниями);</li>\n\t<li><strong>пустые строки:</strong> дополнительные отступы пустыми строками могут быть изредка полезны для выделения группы логически связанных частей программы: инициализация переменных, основной алгоритм, завершающая проверка и т.д.;</li>\n\t<li><strong>комментарии:</strong> комментарии должны являться законченными предложениями. И помните, комментарии, которые противоречат коду, хуже, чем отсутствие комментариев. Всегда исправляйте комментарии, если меняете код!</li>\n</ol>\n\n<p><img src=\"https://ucarecdn.stepik.net/22f12c99-e053-4158-9ade-9b03673c3217/\" alt=\"\" loading=\"lazy\">   О стандарте PEP 8 на русском языке можно почитать <a href=\"https://pythonworld.ru/osnovy/pep-8-rukovodstvo-po-napisaniyu-koda-na-python.html\" target=\"_blank\" rel=\"noopener noreferrer\">тут</a>.</p>\n\n<h3>Примечания</h3>\n\n<p><strong>Примечание 1.</strong> Хорошие статьи о ревью кода можно почитать на хабре: <a href=\"https://habr.com/ru/post/340550/\" target=\"_blank\" rel=\"noopener noreferrer\">статья 1</a>, <a href=\"https://habr.com/ru/post/342244/\" target=\"_blank\" rel=\"noopener noreferrer\">статья 2</a>.</p>\n\n<p><strong>Примечание 2.</strong> Программные ошибки часто называют <a href=\"https://ru.wikipedia.org/wiki/%D0%9F%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%BD%D0%B0%D1%8F_%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B0\" target=\"_blank\" rel=\"noopener noreferrer\">багами</a>. 🦟</p>\n\n<p><strong>Примечание 3.</strong> Все программисты создают баги, особенно в начале своего карьерного пути. Это норма 😀</p>\n\n<p><img src=\"https://ucarecdn.stepik.net/b216012a-18d7-44a5-965c-9059c9495403/\" alt=\"\" loading=\"lazy\"></p>\n\n<h3>❤️ Happy Pythoning! 🐍</h3>",
+   "id": "r1"
+  },
+  {
+   "type": "html",
+   "title": "Примеры",
+   "html": "<p><strong>Пример 1.</strong> Требовалось написать программу, которая выводит 10 раз символ <code>А</code>. Вы ревьювите приведённый ниже код:</p>\n\n<pre><code>print('A')\nprint('A')\nprint('A')\nprint('A')\nprint('A')\nprint('A')\nprint('A')\nprint('A')\nprint('A')\nprint('A')</code></pre>\n\n<p>Что вы о нём скажете? Правильно ли он работает? Как его улучшить?</p>\n\n<p><strong>Ревью.</strong> Приведённый выше код выполняет поставленную задачу, однако его можно улучшить. Поскольку действия в строках одинаковые, то можно использовать цикл. Поскольку мы знаем количество повторений (итераций), то нам подходит цикл <code>for</code>:</p>\n\n<pre><code>for _ in range(10):\n    print('A')</code></pre>\n\n<p><strong>Пример 2.</strong> Требовалось написать программу, которая должна вывести все числа от 1 до 100, кратные 7. Вы ревьювите приведённый ниже код:</p>\n\n<pre><code>i = 1\nwhile i &lt; 101:\n    if i % 7 == 0:\n        print(i)\n        i += 1</code></pre>\n\n<p>Что вы о нём скажете? Правильно ли он работает? Как его улучшить?</p>\n\n<p><strong>Ревью.</strong> Приведённый выше код содержит достаточно распространённую ошибку: неверно поставленный отступ. Поскольку управление циклом <code>while</code> происходит при помощи переменной <code>i</code>, то её необходимо инкрементировать (увеличивать) каждую итерацию. В приведённом выше коде она инкрементируется, только если выполняется условие <code>i % 7 == 0</code>, которое ложно для начального значения <code>i = 1</code>. Таким образом, получаем бесконечный цикл. Для исправления ошибки необходимо удалить отступ у строки <code>i += 1</code>:</p>\n\n<pre><code>i = 1\nwhile i &lt; 101:\n    if i % 7 == 0:\n        print(i)\n    i += 1</code></pre>\n\n<p>В данном случае лучше использовать цикл <code>for</code> с шагом, равным 7. Это позволит сделать код более наглядным и сократит время выполнения программы, так как нет необходимости просматривать и проверять все числа на делимость на 7:</p>\n\n<pre><code>for i in range(7, 101, 7):\n    print(i)</code></pre>\n\n<p><strong>Пример 3.</strong> Требовалось написать программу, которая выводит все числа от 100 до 1 в порядке убывания. Вы ревьювите приведённый ниже код:</p>\n\n<pre><code>for i in range(1, 100):\n    print(101 - i)</code></pre>\n\n<p>Что вы о нём скажете? Правильно ли он работает? Как его улучшить?</p>\n\n<p><strong>Ревью.</strong> Приведенный код содержит достаточно распространенную ошибку: неправильная правая граница цикла <code>for</code>. Следует помнить, что правая граница в цикле <code>for</code> всегда не включительна. Таким образом, для исправления ошибки необходимо заменить число 100 на 101:</p>\n\n<pre><code>for i in range(1, 101):\n    print(101 - i)</code></pre>\n\n<p>В данном случае лучше использовать цикл <code>for</code> с шагом, равным -1:</p>\n\n<pre><code>for i in range(100, 0, -1):\n    print(i)</code></pre>\n\n<p><strong>Пример 4.</strong> Требовалось написать программу, которая находит сумму всех нечётных чисел от 1 до 1000 (включительно). Вы ревьювите приведённый ниже код:</p>\n\n<pre><code>a = 1\nfor i in range(1, 1000):\n    if i % 2 == 1:\n        a = a + 1\nprint(a)</code></pre>\n\n<p>Что вы о нем скажете? Правильно ли он работает? Как его улучшить?</p>\n\n<p><strong>Ревью.</strong> Приведенный код содержит достаточно распространенные ошибки:</p>\n\n<ol>\n\t<li>неправильная начальная инициализация переменной <code>a</code>; </li>\n\t<li>неправильная правая граница цикла <code>for</code>;</li>\n\t<li>неправильно записанная операция накапливания значения суммы.</li>\n</ol>\n\n<pre><code>a = 0\nfor i in range(1, 1001):\n    if i % 2 == 1:\n        a = a + i\nprint(a)</code></pre>\n\n<p>Для улучшения читабельности кода изменим название переменной <code>a</code> на <code>total</code> и используем расширенный оператор присваивания:</p>\n\n<pre><code>total = 0\nfor i in range(1, 1001, 2):\n    total += i\nprint(total)</code></pre>\n\n<p><strong>Пример 5.</strong> Требовалось написать программу, которая вычисляет факториал числа. Вы ревьювите следующий код:</p>\n\n<pre><code>n = input()\na = 0\nfor i in range(n):\n    a = a * i\nprint(a)</code></pre>\n\n<p>Что вы о нем скажете? Правильно ли он работает? Как его улучшить?</p>\n\n<p><strong>Ревью.</strong> Приведенный код содержит достаточно распространенные ошибки:</p>\n\n<ol>\n\t<li>отсутствие преобразования строки текста в целое число;</li>\n\t<li>неправильная начальная инициализация переменной <code>a</code>; </li>\n\t<li>неправильная работа с границами итерирования: переменная <code>i</code> принимает значения от <code>0</code> до <code>n - 1</code>.</li>\n</ol>\n\n<pre><code>n = int(input())\na = 1\nfor i in range(1, n + 1):\n    a = a * i\nprint(a)</code></pre>\n\n<p>Для улучшения читабельности кода, изменим название переменной <code>a</code> на <code>factorial</code> и используем расширенный оператор присваивания:</p>\n\n<pre><code>n = int(input())\nfactorial = 1\nfor i in range(1, n + 1):\n    factorial *= i\nprint(factorial)</code></pre>\n\n<p><img src=\"https://ucarecdn.stepik.net/31c3b060-90e6-4fc6-924f-9ca95fad78a8/\" alt=\"\" loading=\"lazy\">В модуле <code>math</code> есть функция <code>factorial()</code>, которая вычисляет факториал числа. Поэтому вместо реализации своей версии куда правильнее и удобнее воспользоваться уже готовой.</p>\n\n<h3>❤️ Happy Pythoning! 🐍</h3>",
+   "id": "r2"
+  },
+  {
+   "type": "fill-blanks",
+   "title": "На вход программе подаются натуральное число \\(n\\) , а…",
+   "html": "<p>На вход программе подаются натуральное число \\(n\\), а затем \\(n\\) чисел, каждое на отдельной строке. Требовалось написать программу, которая для каждого числа выводит, является ли оно положительным, отрицательным или равным нулю.</p>\n\n<p>Сэм написал каркас кода, но не дописал некоторые строки. Дополните приведённый ниже код так, чтобы он соответствовал условию задачи.</p>",
+   "link": "https://stepik.org/lesson/311433/step/3",
+   "parts": [
+    {
+     "t": "text",
+     "html": "<code>n = int(input</code>"
+    },
+    {
+     "t": "input",
+     "options": []
+    },
+    {
+     "t": "text",
+     "html": "<code>)<br>for _ in range(</code>"
+    },
+    {
+     "t": "input",
+     "options": []
+    },
+    {
+     "t": "text",
+     "html": "<code>):<br></code>"
+    },
+    {
+     "t": "text",
+     "html": "<code>    num = int(input())<br>    if </code>"
+    },
+    {
+     "t": "input",
+     "options": []
+    },
+    {
+     "t": "text",
+     "html": "<code>:<br></code>"
+    },
+    {
+     "t": "text",
+     "html": "<code>        print('Число', num, '– положительное')</code>"
+    },
+    {
+     "t": "text",
+     "html": "<code><br>    elif num &lt; 0:<br></code>"
+    },
+    {
+     "t": "text",
+     "html": "<code>        print('Число', num, '– </code>"
+    },
+    {
+     "t": "input",
+     "options": []
+    },
+    {
+     "t": "text",
+     "html": "<code>')<br></code>"
+    },
+    {
+     "t": "text",
+     "html": "<code>    </code>"
+    },
+    {
+     "t": "input",
+     "options": []
+    },
+    {
+     "t": "text",
+     "html": "<code><br>        print('Число равно 0')</code>"
+    }
+   ],
+   "blanks": [
+    [
+     "()"
+    ],
+    [
+     "n"
+    ],
+    [
+     "num > 0",
+     "num>0",
+     "0 < num",
+     "0<num"
+    ],
+    [
+     "отрицательное"
+    ],
+    [
+     "else:",
+     "else :"
+    ]
+   ],
+   "id": "q1"
+  },
+  {
+   "type": "fill-blanks",
+   "title": "На вход программе подаётся натуральное число \\(n\\) .…",
+   "html": "<p>На вход программе подаётся натуральное число \\(n\\). Требовалось написать программу, которая принимает на вход \\(n\\) строк и выводит сумму длин строк длиной больше \\(5\\) символов.</p>\n\n<p>Сэм написал каркас кода, но не дописал некоторые строки. Дополните приведённый ниже код так, чтобы он соответствовал условию задачи.</p>",
+   "link": "https://stepik.org/lesson/311433/step/4",
+   "parts": [
+    {
+     "t": "text",
+     "html": "<code>n = int(input())<br>total = </code>"
+    },
+    {
+     "t": "input",
+     "options": []
+    },
+    {
+     "t": "text",
+     "html": "<code><br>for _ in range(</code>"
+    },
+    {
+     "t": "input",
+     "options": []
+    },
+    {
+     "t": "text",
+     "html": "<code>:<br>    </code>"
+    },
+    {
+     "t": "input",
+     "options": []
+    },
+    {
+     "t": "text",
+     "html": "<code><br>    if len(s) &gt; </code>"
+    },
+    {
+     "t": "input",
+     "options": []
+    },
+    {
+     "t": "text",
+     "html": "<code>:<br>        </code>"
+    },
+    {
+     "t": "input",
+     "options": []
+    },
+    {
+     "t": "text",
+     "html": "<code> len(s)<br>print(total)</code>"
+    }
+   ],
+   "blanks": [
+    [
+     "0"
+    ],
+    [
+     "n)"
+    ],
+    [
+     "s = input()",
+     "s=input()"
+    ],
+    [
+     "5"
+    ],
+    [
+     "total +=",
+     "total+=",
+     "total = total +",
+     "total=total+"
+    ]
+   ],
+   "id": "q2"
+  },
+  {
+   "type": "fill-blanks",
+   "title": "На вход программе подаются ответы студента на некоторую…",
+   "html": "<p>На вход программе подаются ответы студента на некоторую задачу. Требовалось написать программу, которая принимает на вход ответы от студента до тех пор, пока он не введёт правильный. Правильным ответом на задачу является, конечно же, строка <code>Python</code>. Если студент дал правильный ответ, нужно вывести строку «Молодец! Вы получили 5 баллов за задачу!» (без кавычек), а если неправильный – «Неверно! Попробуйте еще раз.» (без кавычек).</p>\n\n<p>Сэм написал каркас кода, но не дописал некоторые строки. Дополните приведённый ниже код так, чтобы он соответствовал условию задачи.</p>",
+   "link": "https://stepik.org/lesson/311433/step/5",
+   "parts": [
+    {
+     "t": "text",
+     "html": "<code>while </code>"
+    },
+    {
+     "t": "input",
+     "options": []
+    },
+    {
+     "t": "text",
+     "html": "<code><br>    answer = input()<br>    if answer == </code>"
+    },
+    {
+     "t": "input",
+     "options": []
+    },
+    {
+     "t": "text",
+     "html": "<code>:<br>        print(</code>"
+    },
+    {
+     "t": "input",
+     "options": []
+    },
+    {
+     "t": "text",
+     "html": "<code>)<br>        bre</code>"
+    },
+    {
+     "t": "input",
+     "options": []
+    },
+    {
+     "t": "text",
+     "html": "<code><br>    else:<br>        </code>"
+    },
+    {
+     "t": "input",
+     "options": []
+    }
+   ],
+   "blanks": [
+    [
+     "True:",
+     "1:"
+    ],
+    [
+     "'Python'",
+     "\"Python\""
+    ],
+    [
+     "'Молодец! Вы получили 5 баллов за задачу!'",
+     "\"Молодец! Вы получили 5 баллов за задачу!\""
+    ],
+    [
+     "ak"
+    ],
+    [
+     "print('Неверно! Попробуйте еще раз.')",
+     "print(\"Неверно! Попробуйте еще раз.\")"
+    ]
+   ],
+   "id": "q3"
+  },
+  {
+   "type": "fill-blanks",
+   "title": "На вход программе подаётся натуральное число \\(n\\) .…",
+   "html": "<p>На вход программе подаётся натуральное число \\(n\\). Требовалось написать программу, которая выводит все чётные числа от \\(2\\) до \\(n\\) (включительно), если \\(n\\) является чётным числом, или все нечётные числа от \\(1\\) до \\(n\\) (включительно) в противном случае. Каждое число необходимо выводить на отдельной строке.</p>\n\n<p>Сэм написал каркас кода, но не дописал некоторые строки. Дополните приведённый ниже код так, чтобы он соответствовал условию задачи.</p>",
+   "link": "https://stepik.org/lesson/311433/step/6",
+   "parts": [
+    {
+     "t": "input",
+     "options": []
+    },
+    {
+     "t": "text",
+     "html": "<code> int(input())<br>if n % </code>"
+    },
+    {
+     "t": "input",
+     "options": []
+    },
+    {
+     "t": "text",
+     "html": "<code> == 0:<br>    for i in range</code>"
+    },
+    {
+     "t": "input",
+     "options": []
+    },
+    {
+     "t": "text",
+     "html": "<code>:<br>        print(i)<br>el</code>"
+    },
+    {
+     "t": "input",
+     "options": []
+    },
+    {
+     "t": "text",
+     "html": "<code><br>    </code>"
+    },
+    {
+     "t": "input",
+     "options": []
+    },
+    {
+     "t": "text",
+     "html": "<code> in range(1, n + 1, 2):<br>        print(j)</code>"
+    }
+   ],
+   "blanks": [
+    [
+     "n =",
+     "n="
+    ],
+    [
+     "2"
+    ],
+    [
+     "(2, n + 1, 2)",
+     "(2, n+1, 2)",
+     "(2,n+1,2)"
+    ],
+    [
+     "se:"
+    ],
+    [
+     "for j"
+    ]
+   ],
+   "id": "q4"
+  },
+  {
+   "type": "task",
+   "title": "Ревью кода-1",
+   "html": "<h3>Ревью кода-1</h3>\n\n<p>На обработку поступает натуральное число. Нужно написать программу, которая выводит на экран произведение цифр введённого числа. Программист торопился и написал программу неправильно.</p>\n\n<p>Найдите все ошибки в этой программе (их ровно 3). Известно, что каждая ошибка затрагивает только одну строку и может быть исправлена без изменения других строк.</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>83432</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>576</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>100323</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>0</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>99923234</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>104976</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>21</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>2</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>5</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>10</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>0</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "83432",
+     "out": "576",
+     "shown": true
+    },
+    {
+     "in": "100323",
+     "out": "0",
+     "shown": true
+    },
+    {
+     "in": "99923234",
+     "out": "104976",
+     "shown": true
+    },
+    {
+     "in": "21",
+     "out": "2",
+     "shown": false
+    },
+    {
+     "in": "10",
+     "out": "0",
+     "shown": false
+    },
+    {
+     "in": "1",
+     "out": "1",
+     "shown": false
+    },
+    {
+     "in": "7",
+     "out": "7",
+     "shown": false
+    },
+    {
+     "in": "999",
+     "out": "729",
+     "shown": false
+    },
+    {
+     "in": "5050",
+     "out": "0",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "n = input()\nproduct = n % 10\nwhile n >= 10:\n    digit = n % 10\n    product = product * digit\n    n //= 10\nprint(product)",
+   "solution": "n = int(input())\nproduct = 1\nwhile n > 0:\n    digit = n % 10\n    product = product * digit\n    n //= 10\nprint(product)\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/311433/step/7",
+   "id": "t1"
+  },
+  {
+   "type": "task",
+   "title": "Ревью кода-2",
+   "html": "<h3>Ревью кода-2</h3>\n\n<p>На обработку поступает натуральное число. Нужно написать программу, которая выводит на экран его первую (старшую) цифру. Программист торопился и написал программу неправильно.</p>\n\n<p>Найдите все ошибки в этой программе (их ровно 2). Известно, что каждая ошибка затрагивает только одну строку и может быть исправлена без изменения других строк.</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>24545</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>2</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>6570</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>6</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>90</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>9</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>1</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>1</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>5</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>5659</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>5</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>6</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>12352</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>1</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>7</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>102</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>1</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>8</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>10</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>1</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>9</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>5</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>5</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>10</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>43</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>4</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "24545",
+     "out": "2",
+     "shown": true
+    },
+    {
+     "in": "6570",
+     "out": "6",
+     "shown": true
+    },
+    {
+     "in": "90",
+     "out": "9",
+     "shown": true
+    },
+    {
+     "in": "1",
+     "out": "1",
+     "shown": false
+    },
+    {
+     "in": "5659",
+     "out": "5",
+     "shown": false
+    },
+    {
+     "in": "12352",
+     "out": "1",
+     "shown": false
+    },
+    {
+     "in": "102",
+     "out": "1",
+     "shown": false
+    },
+    {
+     "in": "10",
+     "out": "1",
+     "shown": false
+    },
+    {
+     "in": "5",
+     "out": "5",
+     "shown": false
+    },
+    {
+     "in": "43",
+     "out": "4",
+     "shown": false
+    },
+    {
+     "in": "9999999",
+     "out": "9",
+     "shown": false
+    },
+    {
+     "in": "100000",
+     "out": "1",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "n = int(input())\nwhile n > 0:\n    n %= 10\nprint(n)",
+   "solution": "n = int(input())\nwhile n > 9:\n    n //= 10\nprint(n)\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/311433/step/8",
+   "id": "t2"
+  },
+  {
+   "type": "task",
+   "title": "Ревью кода-3",
+   "html": "<h3>Ревью кода-3</h3>\n\n<p>На обработку поступает последовательность из 7 целых чисел (каждое на отдельной строке). Нужно написать программу, которая подсчитывает и выводит сумму всех чётных чисел последовательности. Если таких чисел нет, программа должна вывести \\(0\\). Программист торопился и написал программу неправильно.</p>\n\n<p>Найдите все ошибки в этой программе (их ровно 4). Известно, что каждая ошибка затрагивает только одну строку и может быть исправлена без изменения других строк.</p>\n\n<p><strong>Примечание.</strong> При необходимости вы можете добавить необходимые строки кода.</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>4352\n5\n34673\n679\n78\n654\n678600</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>683684</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>0\n0\n78\n66656\n432\n2\n4</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>67172</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>-2433\n-343\n47\n554349\n466553\n45665\n7</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>0</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>-1256\n145\n1000000\n-7\n0\n-8\n-10</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>998726</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "4352\n5\n34673\n679\n78\n654\n678600",
+     "out": "683684",
+     "shown": true
+    },
+    {
+     "in": "0\n0\n78\n66656\n432\n2\n4",
+     "out": "67172",
+     "shown": false
+    },
+    {
+     "in": "-2433\n-343\n47\n554349\n466553\n45665\n7",
+     "out": "0",
+     "shown": false
+    },
+    {
+     "in": "-1256\n145\n1000000\n-7\n0\n-8\n-10",
+     "out": "998726",
+     "shown": false
+    },
+    {
+     "in": "1\n3\n5\n7\n9\n11\n13",
+     "out": "0",
+     "shown": false
+    },
+    {
+     "in": "2\n2\n2\n2\n2\n2\n2",
+     "out": "14",
+     "shown": false
+    },
+    {
+     "in": "-2\n-4\n0\n1\n1\n1\n1",
+     "out": "-6",
+     "shown": false
+    },
+    {
+     "in": "0\n0\n0\n0\n0\n0\n0",
+     "out": "0",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "s = 1\nfor i in range(1, 7):\n    n = input()\n    if i % 2 == 0:\n        s = s + n\nprint(s)",
+   "solution": "s = 0\nfor i in range(7):\n    n = int(input())\n    if n % 2 == 0:\n        s = s + n\nprint(s)\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/311433/step/9",
+   "id": "t3"
+  },
+  {
+   "type": "task",
+   "title": "Ревью кода-4 🌶️",
+   "html": "<h3>Ревью кода-4 🌶️</h3>\n\n<p>На обработку поступает последовательность из 10 целых чисел (каждое на отдельной строке). Нужно написать программу, которая выводит на экран количество неотрицательных чисел последовательности и их произведение. Если неотрицательных чисел нет, требуется вывести на экран «NO» (без кавычек). Программист торопился и написал программу неправильно.</p>\n\n<p>Найдите все ошибки в этой программе (их ровно 4). Известно, что каждая ошибка затрагивает только одну строку и может быть исправлена без изменения других строк.</p>\n\n<p><strong>Примечание.</strong> При необходимости вы можете добавить необходимые строки кода.</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>6\n453\n455623\n25\n0\n65\n112\n44\n3\n90</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>10\n0</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>-44334\n-5\n-1\n-66\n-2\n-566\n3422\n-5\n-232343\n-3</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>1\n3422</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>55\n32434\n-76\n786\n1\n-86\n453\n-8\n-676\n-878</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>5\n635161184460</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>4\n9\n0\n65\n4\n-88\n-67534\n-8\n56\n1</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>7\n0</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>5</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>-5\n-434\n-4\n-5\n-64\n-334\n-34\n-4\n-4\n-6</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>NO</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>6</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>-1\n-2\n-3\n-4\n-5\n0\n-6\n-7\n-8\n-9</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>1\n0</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>7</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>2\n2\n2\n2\n2\n2\n2\n2\n2\n2</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>10\n1024</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "6\n453\n455623\n25\n0\n65\n112\n44\n3\n90",
+     "out": "10\n0",
+     "shown": true
+    },
+    {
+     "in": "-44334\n-5\n-1\n-66\n-2\n-566\n3422\n-5\n-232343\n-3",
+     "out": "1\n3422",
+     "shown": false
+    },
+    {
+     "in": "55\n32434\n-76\n786\n1\n-86\n453\n-8\n-676\n-878",
+     "out": "5\n635161184460",
+     "shown": false
+    },
+    {
+     "in": "4\n9\n0\n65\n4\n-88\n-67534\n-8\n56\n1",
+     "out": "7\n0",
+     "shown": false
+    },
+    {
+     "in": "-5\n-434\n-4\n-5\n-64\n-334\n-34\n-4\n-4\n-6",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "-1\n-2\n-3\n-4\n-5\n0\n-6\n-7\n-8\n-9",
+     "out": "1\n0",
+     "shown": false
+    },
+    {
+     "in": "2\n2\n2\n2\n2\n2\n2\n2\n2\n2",
+     "out": "10\n1024",
+     "shown": false
+    },
+    {
+     "in": "0\n0\n0\n0\n0\n0\n0\n0\n0\n0",
+     "out": "10\n0",
+     "shown": false
+    },
+    {
+     "in": "-1\n-1\n-1\n-1\n-1\n-1\n-1\n-1\n-1\n5",
+     "out": "1\n5",
+     "shown": false
+    },
+    {
+     "in": "1\n2\n3\n4\n5\n6\n7\n8\n9\n10",
+     "out": "10\n3628800",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "count = 0\np = 0\nfor i in range(1, 10):\n    x = int(input())\n    if x > 0:\n        p = p * x\n        count = count + 1\nif count > 0:\n    print(x)\n    print(p)\nelse:\n    print('NO')",
+   "solution": "count = 0\np = 1\nfor i in range(10):\n    x = int(input())\n    if x >= 0:\n        p = p * x\n        count = count + 1\nif count > 0:\n    print(count)\n    print(p)\nelse:\n    print('NO')\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/311433/step/10",
+   "id": "t4"
+  },
+  {
+   "type": "task",
+   "title": "Ревью кода-5 🌶️",
+   "html": "<h3>Ревью кода-5 🌶️</h3>\n\n<p>На обработку поступает натуральное число. Нужно написать программу, которая выводит на экран максимальную цифру числа, кратную 3. Если в числе нет цифр, кратных 3, требуется на экран вывести «NO» (без кавычек). Программист торопился и написал программу неправильно.</p>\n\n<p>Найдите все ошибки в этой программе (их ровно 5). Известно, что каждая ошибка затрагивает только одну строку и может быть исправлена без изменения других строк.</p>\n\n<p><strong>Примечание 1.</strong> Число 0 делится на любое натуральное число.</p>\n\n<p><strong>Примечание 2.</strong> При необходимости вы можете добавить нужные строки кода.</p>\n<details><summary>Тестовые данные 🟢</summary>\n    <table>\n        <thead>\n            <tr>\n                <th>Номер теста</th>\n                <th>Входные данные</th>\n                <th>Выходные данные</th>\n            </tr>\n        </thead>\n        <tbody>\t\t<tr>\n            <td>1</td>\n            <td><pre><code>46993845</code></pre></td>\n            <td><pre><code>9</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>2</td>\n            <td><pre><code>6654</code></pre></td>\n            <td><pre><code>6</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>3</td>\n            <td><pre><code>230000</code></pre></td>\n            <td><pre><code>3</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>4</td>\n            <td><pre><code>128875</code></pre></td>\n            <td><pre><code>NO</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>5</td>\n            <td><pre><code>108887</code></pre></td>\n            <td><pre><code>0</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>6</td>\n            <td><pre><code>1203</code></pre></td>\n            <td><pre><code>3</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>7</td>\n            <td><pre><code>3021</code></pre></td>\n            <td><pre><code>3</code></pre></td>\n        </tr>\n\t</tbody>\n    </table>\n    </details>",
+   "tests": [
+    {
+     "in": "46993845",
+     "out": "9",
+     "shown": true
+    },
+    {
+     "in": "6654",
+     "out": "6",
+     "shown": true
+    },
+    {
+     "in": "230000",
+     "out": "3",
+     "shown": true
+    },
+    {
+     "in": "128875",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "108887",
+     "out": "0",
+     "shown": false
+    },
+    {
+     "in": "1203",
+     "out": "3",
+     "shown": false
+    },
+    {
+     "in": "3021",
+     "out": "3",
+     "shown": false
+    },
+    {
+     "in": "1",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "3",
+     "out": "3",
+     "shown": false
+    },
+    {
+     "in": "9",
+     "out": "9",
+     "shown": false
+    },
+    {
+     "in": "12457",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "30",
+     "out": "3",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "n = int(input())\nmax_digit = n % 10\nwhile n > 0:\n    digit = n % 10\n    if digit % 3 == 0:\n        if digit < max_digit:\n            digit = max_digit\n    n = n % 10\nif max_digit == 0:\n    print('NO')\nelse:\n    print(max_digit)",
+   "solution": "n = int(input())\nmax_digit = -1\nwhile n > 0:\n    digit = n % 10\n    if digit % 3 == 0:\n        if digit > max_digit:\n            max_digit = digit\n    n = n // 10\nif max_digit == -1:\n    print('NO')\nelse:\n    print(max_digit)\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/311433/step/11",
+   "id": "t5"
+  },
+  {
+   "type": "task",
+   "title": "Очень странные никнеймы",
+   "html": "<h3>Очень странные никнеймы <img src=\"https://ucarecdn.stepik.net/7f8d5596-ac99-48ed-9774-8cf2abd9e36a/\" alt=\"\" loading=\"lazy\"></h3>\n\n<p>В свободное от модерации курсов время Сэм пишет спам-ботов на заказ. Для каждого бота он формирует никнейм по простому (но странному) алгоритму. Сначала Сэм вводит стартовую строку – произвольное имя. Дальше, пока длина строки меньше \\(10\\) символов, он повторяет правило:</p>\n\n<ul>\n\t<li>если текущая длина строки кратна \\(4\\), прибавляет справа символ <code>x</code></li>\n\t<li>иначе, если текущая длина строки кратна \\(5\\), прибавляет справа символ <code>y</code></li>\n\t<li>в противном случае прибавляет слева символ <code>z</code></li>\n</ul>\n\n<p>В конце Сэм добавляет слева символ <code>@</code> и завершает формирование никнейма.</p>\n\n<p>Перед вами программа, которая частично реализует алгоритм Сэма, но содержит ошибки. Найдите и исправьте все ошибки, допущенные в этой программе (их ровно \\(5\\)), так, чтобы она правильно формировала никнейм по алгоритму Сэма.</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаётся строка текста.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести готовый никнейм.</p>\n\n<p><strong>Примечание.</strong> Известно, что каждая ошибка затрагивает только одну строку и может быть исправлена без изменения других строк.</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>eleven</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>@zzzelevenx</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>demogorgon</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>@demogorgon</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>mike</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>@zzzmikexyx</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>Dr_Br</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>@zzzDr_Bryx</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>5</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>Jim</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>@zzzzJimxyx</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "eleven",
+     "out": "@zzzelevenx",
+     "shown": true
+    },
+    {
+     "in": "demogorgon",
+     "out": "@demogorgon",
+     "shown": true
+    },
+    {
+     "in": "mike",
+     "out": "@zzzmikexyx",
+     "shown": true
+    },
+    {
+     "in": "Dr_Br",
+     "out": "@zzzDr_Bryx",
+     "shown": false
+    },
+    {
+     "in": "Jim",
+     "out": "@zzzzJimxyx",
+     "shown": false
+    },
+    {
+     "in": "a",
+     "out": "@zzzzzzaxyx",
+     "shown": false
+    },
+    {
+     "in": "abcdefghij",
+     "out": "@abcdefghij",
+     "shown": false
+    },
+    {
+     "in": "abcdefghijklmn",
+     "out": "@abcdefghijklmn",
+     "shown": false
+    },
+    {
+     "in": "abcd",
+     "out": "@zzzabcdxyx",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "s = input()\n\nwhile len(s) <= 10:\n    if len(s) % 4:\n        s = s + 'x'\n    elif len(s) // 5 == 0:\n        s = s + 'y'\n    else:\n        s = s + 'z'\n\ns = '&' + s\nprint(s)",
+   "solution": "s = input()\n\nwhile len(s) < 10:\n    if len(s) % 4 == 0:\n        s = s + 'x'\n    elif len(s) % 5 == 0:\n        s = s + 'y'\n    else:\n        s = 'z' + s\n\ns = '@' + s\nprint(s)\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/311433/step/12",
+   "id": "t6"
+  },
+  {
+   "type": "task",
+   "title": "Цифровые сообщения 📻",
+   "html": "<h3>Цифровые сообщения 📻</h3>\n\n<p>Майк и Дастин обмениваются цифровыми сообщениями через приёмник. Каждое сообщение представляет собой целое число. Майк и Дастин договорились, что последнее сообщение будет оканчиваться на \\(11\\), после него переписка прекращается. Лукас перехватывает сообщения Майка и Дастина и хочет посчитать, у скольких из них длина более \\(7\\) символов. Для этого Лукас написал программу, однако допустил в ней несколько ошибок из-за того, что прогуливал уроки информатики в школе.</p>\n\n<p>Исправьте программу Лукаса так, чтобы она корректно находила количество сообщений длиной более \\(7\\) символов и выводила текст в следующем виде:</p>\n\n<pre><code>n/m</code></pre>\n\n<p>где <code>n</code> – количество сообщений длиннее \\(7\\) символов, <code>m</code> – общее количество сообщений.</p>\n\n<p><strong>Примечание 1.</strong> Лукас не знает, сколько ошибок он допустил. ☹️</p>\n\n<p><strong>Примечание 2.</strong> Последнее сообщение также нужно учитывать при подсчёте сообщений длиной более \\(7\\) символов и общего количества сообщений.</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>496\n1232\n4444111184\n86427975\n156\n211</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>2/6</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>2234634\n210\n34758954111</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>1/3</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>469732158772\n45631897541\n232\n3111954\n11</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>2/5</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>411611411220\n544242\n2411</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>1/3</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>5</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>467212\n42172615333\n42167927\n214267\n2412769\n79643110\n1461672\n134975511721\n7542311</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>4/9</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>6</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>421626\n1641762\n796431\n1245473452\n1346978721\n18791111</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>3/6</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "496\n1232\n4444111184\n86427975\n156\n211",
+     "out": "2/6",
+     "shown": true
+    },
+    {
+     "in": "2234634\n210\n34758954111",
+     "out": "1/3",
+     "shown": true
+    },
+    {
+     "in": "469732158772\n45631897541\n232\n3111954\n11",
+     "out": "2/5",
+     "shown": false
+    },
+    {
+     "in": "411611411220\n544242\n2411",
+     "out": "1/3",
+     "shown": false
+    },
+    {
+     "in": "467212\n42172615333\n42167927\n214267\n2412769\n79643110\n1461672\n134975511721\n7542311",
+     "out": "4/9",
+     "shown": false
+    },
+    {
+     "in": "421626\n1641762\n796431\n1245473452\n1346978721\n18791111",
+     "out": "3/6",
+     "shown": false
+    },
+    {
+     "in": "11",
+     "out": "0/1",
+     "shown": false
+    },
+    {
+     "in": "12345678911",
+     "out": "1/1",
+     "shown": false
+    },
+    {
+     "in": "1\n2\n3\n211",
+     "out": "0/4",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "num = int(input())\ncnt = 0\ntotal = 0\nwhile num % 100 != 11\n    if len(num) > 7:\n        cnt += 1\n\n    total =+ 1\n    num = int(input())\n\nprint(cnt, '/', total, sep='')",
+   "solution": "num = int(input())\ncnt = 0\ntotal = 0\nwhile num % 100 != 11:\n    if len(str(num)) > 7:\n        cnt += 1\n\n    total += 1\n    num = int(input())\n\nif len(str(num)) > 7:\n    cnt += 1\ntotal += 1\nprint(cnt, '/', total, sep='')\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/311433/step/13",
+   "id": "t7"
+  },
+  {
+   "type": "task",
+   "title": "Ревью кода-6 🌶️🌶️",
+   "html": "<h3>Ревью кода-6 🌶️🌶️</h3>\n\n<p>На обработку поступает последовательность из 10 целых чисел (каждое на отдельной строке). Известно, что вводимые числа по абсолютной величине не превышают 10^6. Нужно написать программу, которая выводит на экран сумму всех отрицательных чисел последовательности и максимальное отрицательное число в последовательности. Если отрицательных чисел нет, требуется вывести на экран «NO» (без кавычек). Программист торопился и написал программу неправильно.</p>\n\n<p>Найдите все ошибки в этой программе (их ровно 5). Известно, что каждая ошибка затрагивает только одну строку и может быть исправлена без изменения других строк.</p>\n\n<p><strong>Примечание.</strong> При необходимости вы можете добавить необходимые строки кода.</p>\n\n<details><summary>Подсказка</summary>\n\n<p>Максимальное отрицательное число – это число, которое является отрицательным и больше всех других отрицательных чисел, которые встречаются в данной последовательности. Например, в последовательности \\(-7, \\, 4, \\, -2, \\, 10, \\, -5\\) среди отрицательных чисел \\(-7, \\, -2, \\, -5\\) максимальным является -2 (так как на координатной оси чисел находится правее, чем -7 и -5).</p>\n</details>\n<details><summary>Тестовые данные 🟢</summary>\n\n    <table>\n        <thead>\n            <tr>\n                <th>Номер теста</th>\n                <th>Входные данные</th>\n                <th>Выходные данные</th>\n            </tr>\n        </thead>\n        <tbody>\t\t<tr>\n            <td>1</td>\n            <td><pre><code>543534\n-42\n454\n4\n2\n13\n-56\n-7\n644\n4</code></pre></td>\n            <td><pre><code>-105\n-7</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>2</td>\n            <td><pre><code>0\n7\n544\n34\n-7656\n54\n443\n-4\n-23\n-2323</code></pre></td>\n            <td><pre><code>-10006\n-4</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>3</td>\n            <td><pre><code>5\n340900\n434\n56\n78\n909787\n767344\n0\n0\n7</code></pre></td>\n            <td><pre><code>NO</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>4</td>\n            <td><pre><code>-89\n-8888\n-76\n-6\n-44565\n-35\n-343\n-534\n-42\n-3</code></pre></td>\n            <td><pre><code>-54581\n-3</code></pre></td>\n        </tr>\n\t</tbody>\n    </table>\n    </details>",
+   "tests": [
+    {
+     "in": "543534\n-42\n454\n4\n2\n13\n-56\n-7\n644\n4",
+     "out": "-105\n-7",
+     "shown": true
+    },
+    {
+     "in": "0\n7\n544\n34\n-7656\n54\n443\n-4\n-23\n-2323",
+     "out": "-10006\n-4",
+     "shown": false
+    },
+    {
+     "in": "5\n340900\n434\n56\n78\n909787\n767344\n0\n0\n7",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "-89\n-8888\n-76\n-6\n-44565\n-35\n-343\n-534\n-42\n-3",
+     "out": "-54581\n-3",
+     "shown": false
+    },
+    {
+     "in": "-1000000\n-1000000\n-1000000\n-1000000\n-1000000\n-1000000\n-1000000\n-1000000\n-1000000\n-1000000",
+     "out": "-10000000\n-1000000",
+     "shown": false
+    },
+    {
+     "in": "0\n0\n0\n0\n0\n0\n0\n0\n0\n-1",
+     "out": "-1\n-1",
+     "shown": false
+    },
+    {
+     "in": "1\n2\n3\n4\n5\n6\n7\n8\n9\n10",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "-5\n5\n-5\n5\n-5\n5\n-5\n5\n-5\n5",
+     "out": "-25\n-5",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "mx = 0\ns = 0\nfor i in range(11):\n    x = int(input())\n    if x < 0:\n        s = x\n    if x > mx:\n        mx = x\nprint(s)\nprint(mx)",
+   "solution": "mx = -10 ** 6 - 1\ns = 0\nfor i in range(10):\n    x = int(input())\n    if x < 0:\n        s = s + x\n    if x < 0 and x > mx:\n        mx = x\nif s < 0:\n    print(s)\n    print(mx)\nelse:\n    print('NO')\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/311433/step/14",
+   "id": "t8"
+  },
+  {
+   "type": "html",
+   "title": "Глоссарий",
+   "html": "<p><strong>✅ Ревью кода</strong> – проверка исходного кода программы с целью обнаружения и исправления ошибок и неточностей, которые остались незамеченными при начальной разработке.</p>\n\n<ul>\n</ul>\n\n<p><strong>✅ </strong>В процессе ревью кода могут быть исправлены:</p>\n\n<ul>\n\t<li>фактические ошибки;</li>\n\t<li>производительность кода;</li>\n\t<li>читабельность кода и ошибки форматирования кода.</li>\n</ul>\n\n<p><strong>✅ </strong>Целью ревью кода является <strong>улучшение качества программного кода</strong> и <strong>совершенствование навыков программиста</strong>.</p>\n\n<h3>❤️ Happy Pythoning! 🐍</h3>",
+   "id": "r3"
+  }
+ ]
+}

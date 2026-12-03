@@ -6,7 +6,8 @@
 решения задач прогоняются по всем тестам: если что-то не сходится, сборка падает.
 
 Оглавление повторяет структуру курса, по которой учится владелец (разделы 2–16); разделы 2–8 пройдены.
-Урок без файла показывается как «скоро» и ведёт к неделе основного курса, где тема разбирается (поле week).
+Уроки курса Stepik «Поколение Python» собираются из tools/stepik (см. stepik_lessons.py); к уроку 9.2 в конце добавляются
+собственные тренажёр, вопросы и задачи этого файла. Урок без шагов ведёт к неделе основного курса (поле week).
 """
 import contextlib
 import io
@@ -184,11 +185,34 @@ def with_ids(lesson):
 LESSONS = {"9.2": with_ids(SLICES)}
 
 
-def build():
+def merge(course, own):
+    """Уроки курса + собственные шаги: для урока из обоих источников свои шаги идут в конце, номера шагов продолжаются."""
+    out = dict(course)
+    for num, mine in own.items():
+        if num not in out:
+            out[num] = mine
+            continue
+        base = out[num]
+        counters = {}
+        for st in base["steps"]:
+            k = st["id"][0]
+            counters[k] = max(counters.get(k, 0), int(st["id"][1:]))
+        extra = [{"type": "html", "title": "Тренажёр и дополнительные задачи",
+                  "html": "<p>Дальше — собственные шаги этого сайта: тренажёр, вопросы «что выведет» и задачи на ту же тему.</p>"}]
+        extra += [dict(st) for st in mine["steps"] if st["type"] not in ("theory", "done")]
+        for st in extra:
+            k = "r" if st["type"] == "html" else st["id"][0]
+            counters[k] = counters.get(k, 0) + 1
+            st["id"] = f"{k}{counters[k]}"
+        base["steps"] = base["steps"] + extra
+    return out
+
+
+def build(all_lessons):
     sections = []
     for n, title, passed, lessons in OUTLINE:
         sections.append({"n": n, "title": title, "passed": passed, "lessons": [
-            {"num": num, "title": t, "week": week, "ready": LESSONS.get(num, {}).get("id")} for num, t, week in lessons]})
+            {"num": num, "title": t, "week": week, "ready": all_lessons.get(num, {}).get("id")} for num, t, week in lessons]})
     return {"version": 1, "sections": sections}
 
 
@@ -215,21 +239,28 @@ def write(path, data):
 
 
 def main():
+    sys.path.insert(0, str(ROOT / "tools" / "stepik"))
+    import stepik_lessons
     nums = {num for _, _, _, ls in OUTLINE for num, _, _ in ls}
     problems = [f"урока {num} нет в оглавлении" for num in LESSONS if num not in nums]
     for lesson in LESSONS.values():
         problems += check(lesson)
+    course, course_problems = stepik_lessons.build(OUTLINE)
+    problems += course_problems
     if problems:
         sys.exit("Найдены проблемы:\n  " + "\n  ".join(problems))
+    all_lessons = merge(course, LESSONS)
     OUT.mkdir(parents=True, exist_ok=True)
-    write(OUT / "index.json", build())
-    for lesson in LESSONS.values():
+    for f in OUT.glob("*-*.json"):
+        f.unlink()
+    write(OUT / "index.json", build(all_lessons))
+    for lesson in all_lessons.values():
         write(OUT / f"{lesson['id']}.json", lesson)
-    print(f"разделов: {len(OUTLINE)}, уроков в оглавлении: {len(nums)}, готовых: {len(LESSONS)}")
-    for lesson in LESSONS.values():
-        kinds = [s["type"] for s in lesson["steps"]]
-        print(f"{lesson['num']}: шагов {len(kinds)}, теории {kinds.count('theory')}, вопросов "
-              f"{kinds.count('predict') + kinds.count('choice')}, задач {kinds.count('task')}")
+    kinds = [s["type"] for l in all_lessons.values() for s in l["steps"]]
+    print(f"разделов: {len(OUTLINE)}, уроков в оглавлении: {len(nums)}, готовых: {len(all_lessons)}")
+    print(f"шагов {len(kinds)}: теории {kinds.count('html') + kinds.count('theory')}, задач {kinds.count('task')}, "
+          f"вопросов {len(kinds) - kinds.count('html') - kinds.count('theory') - kinds.count('task') - kinds.count('playground')}, "
+          f"тренажёров {kinds.count('playground')}")
 
 
 if __name__ == "__main__":

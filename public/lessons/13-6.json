@@ -1,0 +1,287 @@
+{
+ "id": "13-6",
+ "num": "13.6",
+ "title": "Функции с возвратом значения. Часть 3",
+ "section": "Функции",
+ "goal": "Урок 13.6 курса «Поколение Python». Задачи проверяются прямо здесь: эталоны и тесты написаны для этого сайта.",
+ "source": "https://stepik.org/lesson/334314/step/1",
+ "steps": [
+  {
+   "type": "html",
+   "title": "Тема урока: функции с возвратом значения",
+   "html": "<ol>\n\t<li>Функции с возвратом нескольких значений</li>\n</ol>\n\n<p><strong>Аннотация.</strong> Урок посвящен функциям с возвратом нескольких значений.</p>\n\n<h3>Функции с возвратом нескольких значений</h3>\n\n<p>В Python функции не ограничены возвратом всего одного значения. После инструкции <code>return</code> можно определить много выражений, разделенных запятыми:</p>\n\n<pre><code>return выражение 1, выражение 2, выражение 3 ...</code></pre>\n\n<p>Следующий программный код определяет функцию <code>get_powers(num)</code>, которая принимает в качестве аргумента число <code>num</code> и возвращает его квадрат, куб и четвертую степень.</p>\n\n<pre><code>def get_powers(num):\n    return num**2, num**3, num**4</code></pre>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>a, b, c = get_powers(2)\nprint(a)\nprint(b)\nprint(c)</code></pre>\n\n<p>выводит:</p>\n\n<pre><code>4\n8\n16</code></pre>\n\n<p>Количество возвращаемых функцией значений должно <strong>совпадать</strong> с количеством переменных слева, которым мы присваиваем эти значения, иначе произойдёт ошибка <code>ValueError</code>.</p>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>def foo():\n    return 10, 20, 30\n\na, b = foo()</code></pre>\n\n<p>приводит к возникновению ошибки:</p>\n\n<pre><code>ValueError: too many values to unpack (expected 2)</code></pre>\n\n<p><img src=\"https://ucarecdn.stepik.net/b04e5d6d-189c-4a86-9521-c6a7b8fa9034/\" alt=\"\" loading=\"lazy\">На самом деле, при указании нескольких выражений через запятую Python автоматически упаковывает их в особую коллекцию – <strong>кортеж</strong>, который затем можно распаковать в переменные. Кортежи изучаются в <a href=\"https://stepik.org/course/68343/promo\" target=\"_blank\" rel=\"noopener noreferrer\">курсе для продвинутых</a>.</p>\n\n<p>Рассмотрим ещё один пример. Пусть требуется написать функцию, которая находит точку пересечения двух <strong>непараллельных </strong>прямых ax+by=e и cx+dy = f. Другими словами требуется решить систему уравнений:</p>\n\n<p>\\[\\begin{cases} ax+by=e\\\\ cx+dy = f \\end{cases}\\]Несложно прийти к решению этой системы:</p>\n\n<p>\\[\\begin{cases} ax+by=e\\\\[5pt] cx+dy = f \\end{cases} \\iff \\begin{cases} x = \\dfrac{d\\cdot e-b \\cdot f}{a \\cdot d - b \\cdot c}\\\\[10pt] y = \\dfrac{a\\cdot f-c \\cdot e}{a \\cdot d - b \\cdot c} \\end{cases}\\]Программный код, решающий задачу, имеет вид:</p>\n\n<pre><code>def solve(a, b, c, d, e, f):\n    x = (d * e - b * f)/(a * d - b * c)\n    y = (a * f - c * e)/(a * d - b * c)\n    return x, y</code></pre>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>xsol, ysol = solve(2, 3, 4, 1, 2, 5)\nprint('Решением системы являются числа', 'x =', xsol, 'y =', ysol)</code></pre>\n\n<p>выводит:</p>\n\n<pre><code>Решением системы являются числа x = 1.3 y = -0.2</code></pre>\n\n<p><img src=\"https://ucarecdn.stepik.net/053e7fe8-b707-411a-bc45-080ba285db42/\" alt=\"\" loading=\"lazy\"></p>\n\n<h3>❤️ Happy Pythoning! 🐍</h3>",
+   "id": "r1"
+  },
+  {
+   "type": "choice",
+   "title": "Выберите верные утверждения",
+   "html": "<p>Выберите верные утверждения.</p>",
+   "link": "https://stepik.org/lesson/334314/step/2",
+   "options": [
+    "функции упрощают работу программистов в командах",
+    "имена функций должны быть максимально короткими",
+    "вызов функции и определение функции означают одно и то же",
+    "программный код в одной функции может обращаться к локальной переменной в другой функции",
+    "в Python нельзя писать функции, которые принимают многочисленные аргументы",
+    "сложные математические выражения иногда можно упрощать путем вычленения части выражения и ее помещения в функцию",
+    "функция в Python может возвращать несколько значений, упакованных в кортеж"
+   ],
+   "right": [
+    0,
+    5,
+    6
+   ],
+   "multiple": true,
+   "id": "q1"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>def get_min_max(numbers):\n    return min(numbers), max(numbers)\n\na, b = get_min_max([7, 8, 41, 2, -2, 3, 12])\nprint(a, b)</code></pre>",
+   "link": "https://stepik.org/lesson/334314/step/3",
+   "options": [
+    "<code>-2 41</code>",
+    "<code>41 -2</code>",
+    "<code>None</code>",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    0
+   ],
+   "multiple": false,
+   "id": "q2"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>def foo():\n    return 10, 20\n\na, b, c = foo()\nprint(a, b, c)</code></pre>",
+   "link": "https://stepik.org/lesson/334314/step/4",
+   "options": [
+    "<code>10 20 None</code>",
+    "<code>None 10 20</code>",
+    "<code>None</code>",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    3
+   ],
+   "multiple": false,
+   "id": "q3"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>def bar(num):\n    return num - 1, num, num + 1\n\na, b = bar(9)\nprint(a, b)</code></pre>",
+   "link": "https://stepik.org/lesson/334314/step/5",
+   "options": [
+    "<code>8 9</code>",
+    "<code>8 10</code>",
+    "<code>9 10</code>",
+    "<code>None</code>",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    4
+   ],
+   "multiple": false,
+   "id": "q4"
+  },
+  {
+   "type": "task",
+   "title": "Середина отрезка",
+   "html": "<h3>Середина отрезка</h3>\n\n<p>Напишите функцию <code>get_middle_point(x1, y1, x2, y2)</code>, которая принимает в качестве аргументов координаты концов отрезка (x_1; \\, y_1) и (x_2; \\, y_2) и возвращает координаты точки являющейся серединой данного отрезка.</p>\n\n<p><strong>Примечание 1.</strong> Координаты середины отрезка с концами в точках (x_1; y_1) и (x_2; y_2) вычисляются по формуле:\\[\\left(\\dfrac{x_1+x_2}{2}; \\, \\dfrac{y_1+y_2}{2}\\right)\\]</p>\n\n<p><img src=\"https://ucarecdn.stepik.net/5bd014c6-efa7-452f-989a-06fefb5cf42f/\" alt=\"\" loading=\"lazy\"></p>\n\n<p><strong>Примечание 2.</strong> Приведённый ниже код:</p>\n\n<pre><code>print(get_middle_point(0, 0, 10, 0))\nprint(get_middle_point(1, 5, 8, 3))</code></pre>\n\n<p>должен выводить:</p>\n\n<pre><code>5.0 0.0\n4.5 4.0</code></pre>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre><code>1\n1\n2\n2</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>1.5 1.5</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre><code>-10\n10\n0\n100</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>-5.0 55.0</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre><code>10\n10\n10\n20</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>10.0 15.0</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "1\n1\n2\n2",
+     "out": "1.5 1.5",
+     "shown": true
+    },
+    {
+     "in": "-10\n10\n0\n100",
+     "out": "-5.0 55.0",
+     "shown": true
+    },
+    {
+     "in": "10\n10\n10\n20",
+     "out": "10.0 15.0",
+     "shown": false
+    },
+    {
+     "in": "0\n0\n10\n0",
+     "out": "5.0 0.0",
+     "shown": false
+    },
+    {
+     "in": "1\n5\n8\n3",
+     "out": "4.5 4.0",
+     "shown": false
+    },
+    {
+     "in": "0\n0\n0\n0",
+     "out": "0.0 0.0",
+     "shown": false
+    },
+    {
+     "in": "-7\n-3\n-1\n-8",
+     "out": "-4.0 -5.5",
+     "shown": false
+    },
+    {
+     "in": "1000000\n-1000000\n3\n5",
+     "out": "500001.5 -499997.5",
+     "shown": false
+    }
+   ],
+   "num": true,
+   "starter": "# объявление функции\ndef get_middle_point(x1, y1, x2, y2):\n    pass\n\n# считываем данные\nx_1, y_1 = int(input()), int(input())\nx_2, y_2 = int(input()), int(input())\n\n# вызываем функцию\nx, y = get_middle_point(x_1, y_1, x_2, y_2)\nprint(x, y)",
+   "solution": "# объявление функции\ndef get_middle_point(x1, y1, x2, y2):\n    return (x1 + x2) / 2, (y1 + y2) / 2\n\n# считываем данные\nx_1, y_1 = int(input()), int(input())\nx_2, y_2 = int(input()), int(input())\n\n# вызываем функцию\nx, y = get_middle_point(x_1, y_1, x_2, y_2)\nprint(x, y)\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/334314/step/6",
+   "id": "t1"
+  },
+  {
+   "type": "task",
+   "title": "Площадь и длина 📏",
+   "html": "<h3>Площадь и длина 📏</h3>\n\n<p>Напишите функцию <code>get_circle(radius)</code>, которая принимает в качестве аргумента радиус окружности и возвращает два значения: длину окружности и площадь круга, ограниченного данной окружностью.</p>\n\n<p><strong>Примечание 1.</strong> Длина окружности и площадь круга радиуса r вычисляются по формулам:</p>\n\n<p>\\[C = 2 \\pi r, \\; S = \\pi r^2\\]<strong>Примечание 2.</strong> Для числа \\pi используйте глобальную константу из модуля <code>math</code>.</p>\n\n<p><strong>Примечание 3.</strong> Приведённый ниже код:</p>\n\n<pre><code>print(get_circle(1))\nprint(get_circle(1.5))</code></pre>\n\n<p>должен выводить:</p>\n\n<pre><code>6.283185307179586 3.141592653589793\n9.42477796076938 7.0685834705770345</code></pre>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>1</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>6.283185307179586 3.141592653589793</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>7.2</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>45.23893421169302 162.8601631620949</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>1.5</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>9.42477796076938 7.0685834705770345</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "1",
+     "out": "6.283185307179586 3.141592653589793",
+     "shown": true
+    },
+    {
+     "in": "7.2",
+     "out": "45.23893421169302 162.8601631620949",
+     "shown": true
+    },
+    {
+     "in": "1.5",
+     "out": "9.42477796076938 7.0685834705770345",
+     "shown": false
+    },
+    {
+     "in": "0",
+     "out": "0.0 0.0",
+     "shown": false
+    },
+    {
+     "in": "2",
+     "out": "12.566370614359172 12.566370614359172",
+     "shown": false
+    },
+    {
+     "in": "0.5",
+     "out": "3.141592653589793 0.7853981633974483",
+     "shown": false
+    },
+    {
+     "in": "10",
+     "out": "62.83185307179586 314.1592653589793",
+     "shown": false
+    },
+    {
+     "in": "1000.25",
+     "out": "6284.756103506381 3143163.646266129",
+     "shown": false
+    }
+   ],
+   "num": true,
+   "starter": "# объявление функции\ndef get_circle(radius):\n    pass\n\n# считываем данные\nr = float(input())\n\n# вызываем функцию\nlength, square = get_circle(r)\nprint(length, square)",
+   "solution": "import math\n\n\n# объявление функции\ndef get_circle(radius):\n    return 2 * math.pi * radius, math.pi * radius ** 2\n\n# считываем данные\nr = float(input())\n\n# вызываем функцию\nlength, square = get_circle(r)\nprint(length, square)\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/334314/step/7",
+   "id": "t2"
+  },
+  {
+   "type": "task",
+   "title": "Корни уравнения 🌶️",
+   "html": "<h3>Корни уравнения 🌶️</h3>\n\n<p>Напишите функцию <code>solve(a, b, c)</code>, которая принимает в качестве аргументов три целых числа <code>a</code>, <code>b</code>, <code>c</code> – коэффициенты квадратного уравнения ax^2+bx+c = 0 и возвращает его корни <strong>в порядке возрастания</strong>.</p>\n\n<p><strong>Примечание 1.</strong> С подобной <a href=\"https://stepik.org/lesson/265110/step/10?unit=246058\" target=\"_blank\" rel=\"noopener noreferrer\">задачей</a> мы уже сталкивались.</p>\n\n<p><strong>Примечание 2.</strong> Гарантируется, что квадратное уравнение имеет хотя бы один корень.</p>\n\n<p><strong>Примечание 3.</strong> Приведённый ниже код:</p>\n\n<pre><code>print(solve(1, -4, -5))\nprint(solve(-2, 7, -5))\nprint(solve(1, 2, 1))</code></pre>\n\n<p>должен выводить:</p>\n\n<pre><code>-1.0 5.0\n1.0 2.5\n-1.0 -1.0</code></pre>\n\n<p><strong>Примечание 4.</strong> Если уравнение имеет только один корень, нужно вернуть два числа, равных этому корню.</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>1\n-4\n-5</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>-1.0 5.0</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>-2\n7\n-5</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>1.0 2.5</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>1\n2\n1</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>-1.0 -1.0</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>22\n34\n-8</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>-1.7529026660385376 0.20744812058399198</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>5</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>-22\n34\n-8</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>0.28953882669387954 1.255915718760666</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>6</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>5\n20\n20</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>-2.0 -2.0</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "1\n-4\n-5",
+     "out": "-1.0 5.0",
+     "shown": true
+    },
+    {
+     "in": "-2\n7\n-5",
+     "out": "1.0 2.5",
+     "shown": true
+    },
+    {
+     "in": "1\n2\n1",
+     "out": "-1.0 -1.0",
+     "shown": false
+    },
+    {
+     "in": "22\n34\n-8",
+     "out": "-1.7529026660385376 0.20744812058399198",
+     "shown": false
+    },
+    {
+     "in": "-22\n34\n-8",
+     "out": "0.28953882669387954 1.255915718760666",
+     "shown": false
+    },
+    {
+     "in": "5\n20\n20",
+     "out": "-2.0 -2.0",
+     "shown": false
+    },
+    {
+     "in": "1\n0\n-4",
+     "out": "-2.0 2.0",
+     "shown": false
+    },
+    {
+     "in": "1\n0\n0",
+     "out": "0.0 0.0",
+     "shown": false
+    },
+    {
+     "in": "2\n-3\n1",
+     "out": "0.5 1.0",
+     "shown": false
+    },
+    {
+     "in": "-1\n0\n9",
+     "out": "-3.0 3.0",
+     "shown": false
+    }
+   ],
+   "num": true,
+   "starter": "# объявление функции\ndef solve(a, b, c):\n    pass\n\n# считываем данные\na, b, c = int(input()), int(input()), int(input())\n\n# вызываем функцию\nx1, x2 = solve(a, b, c)\nprint(x1, x2)",
+   "solution": "# объявление функции\ndef solve(a, b, c):\n    d = b ** 2 - 4 * a * c\n    x1 = (-b - d ** 0.5) / (2 * a)\n    x2 = (-b + d ** 0.5) / (2 * a)\n    return min(x1, x2), max(x1, x2)\n\n# считываем данные\na, b, c = int(input()), int(input()), int(input())\n\n# вызываем функцию\nx1, x2 = solve(a, b, c)\nprint(x1, x2)\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/334314/step/8",
+   "id": "t3"
+  },
+  {
+   "type": "html",
+   "title": "Преимущества использования функций",
+   "html": "<p>Разбивая программы на функции получаем:</p>\n\n<ul>\n\t<li><strong>Более простой код.</strong> Разбитый на функции код программы проще и легче для понимания.  Несколько небольших функций намного легче читать, чем одну длинную последовательность инструкций;</li>\n\t<li><strong>Повторное использование кода.</strong> Функции позволяют избежать многократного повторения кода в программе. Если какая-то операция в программе выполняется в нескольких местах, то можно один раз написать для нее функцию и затем исполнять ее, когда понадобится.</li>\n\t<li><strong>Более простое тестирование.</strong>  Когда каждая задача в программе содержится в собственной функции, программисты могут индивидуально протестировать каждую функцию и определить, выполняет ли она свою задачу правильно.</li>\n\t<li><strong>Более быстрая разработка.</strong> Предположим, что программист или команда программистов разрабатывает много программ. Они обнаруживают общие задачи у разных программ, например выяснение имени пользователя и пароля, вывод текущего времени. Каждый раз писать программный код для этих задач не имеет смысла. Для часто встречающихся задач пишут функции, и включают в состав любой нуждающейся в них программы.</li>\n\t<li><strong>Упрощение командной работы.</strong> Когда программа разрабатывается как набор функций, разным программистам можно поручить написание отдельных функций.</li>\n</ul>\n\n<h3>Что выделять в функции?</h3>\n\n<p>В функцию можно выделить любой законченный фрагмент программы. Можно ориентироваться на рекомендации:</p>\n\n<ul>\n\t<li>Когда несколько раз пишете в программе одну и ту же последовательность команд, необходимость введения функции приобретает характер острой внутренней потребности;</li>\n\t<li>Иногда обилие мелочей заслоняет главное и полезно убрать в функцию подробности, скрывающие смысл основной программы;</li>\n\t<li>Полезно разбить длинную программу на составные части, как книгу разбивают на главы, при этом основная программа становится похожей на оглавление;</li>\n\t<li>Сложные частные алгоритмы бывает полезно отладить отдельно в небольших тестирующих программах. Включить их в основную программу будет легко, если они оформлены в виде функций. Например, функций сортировок;</li>\n\t<li>Сделанное хорошо в одной программе, хочется перенести в новые. Для повторного использования лучше сразу выделять в программе полезные алгоритмы в отдельные функции, а функции собирать в пакеты.</li>\n</ul>\n\n<h3>❤️ Happy Pythoning! 🐍</h3>",
+   "id": "r2"
+  },
+  {
+   "type": "choice",
+   "title": "Какие важные задачи решают функции?",
+   "html": "<p>Какие важные задачи решают функции?</p>",
+   "link": "https://stepik.org/lesson/334314/step/10",
+   "options": [
+    "увеличивают скорость разработки",
+    "улучшают возможности по тестированию кода",
+    "способствуют совместной работе в команде",
+    "упрощают программный код",
+    "уменьшают дублирование кода"
+   ],
+   "right": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "multiple": true,
+   "id": "q5"
+  }
+ ]
+}

@@ -1,0 +1,1102 @@
+{
+ "id": "6-1",
+ "num": "6.1",
+ "title": "Числовые типы: int, float",
+ "section": "Типы данных",
+ "goal": "Урок 6.1 курса «Поколение Python». Задачи проверяются прямо здесь: эталоны и тесты написаны для этого сайта.",
+ "source": "https://stepik.org/lesson/265105/step/1",
+ "steps": [
+  {
+   "type": "html",
+   "title": "Тема урока: числовые типы данных",
+   "html": "<ol>\n\t<li>Целочисленный тип данных <code>int</code></li>\n\t<li>Числа с плавающей точкой <code>float</code></li>\n\t<li>Встроенные функции <code>max()</code>, <code>min()</code>, <code>abs()</code></li>\n\t<li>Решение задач</li>\n</ol>\n\n<p><strong>Аннотация.</strong> Числовые типы данных. Вспомним особенности работы с целыми числами, научимся работать с числами с плавающей точкой. Изучим три встроенные функции для работы с числами <code>max</code>, <code>min</code>, <code>abs</code>.</p>\n\n<h3>Целочисленный тип данных</h3>\n\n<p>Целые числа в Python представлены типом данных <code>int</code> (сокращение int происходит от слова integer). Для определения целого числа типа <code>int</code> используется последовательность цифр от <code>0</code> до <code>9</code>.</p>\n\n<p>Явно указанное численное значение в коде программы называется <strong>целочисленным литералом</strong>. Когда Python встречает целочисленный литерал, он создает объект типа <code>int</code>, хранящий указанное значение.</p>\n\n<pre><code>n = 17                # целочисленный литерал\nm = 7                 # целочисленный литерал</code></pre>\n\n<p>Целочисленный тип данных <code>int</code> используют не только потому, что он встречается в реальном мире, но и потому, что он естественным образом возникает при создании большинства программ.</p>\n\n<h4>Преобразование строки в целое число</h4>\n\n<p>Для преобразования строки в целое число, мы используем команду <code>int()</code>:</p>\n\n<pre><code>num = int(input())    # преобразование считанной строки в целое число</code></pre>\n\n<p>Для преобразования строки в целое число не обязательно использовать команду <code>input()</code>.</p>\n\n<p>Следующий код преобразует строку <code>'12345'</code> в целое число:</p>\n\n<pre><code>n = int('12345')      # преобразование строки в целое число</code></pre>\n\n<p>Если строка не является целым числом, то при преобразовании возникнет ошибка.</p>\n\n<p>Приведенный ниже код:</p>\n\n<pre><code>num = int('123!A')</code></pre>\n\n<pre><code>num = int('2.5')</code></pre>\n\n<p>приводит к возникновению ошибки:</p>\n\n<pre><code>ValueError: invalid literal for int() with base 10</code></pre>\n\n<h4>Целочисленные операторы</h4>\n\n<p>Язык Python предоставляет четыре основных арифметических оператора для работы с целыми числами (<code>+</code>, <code>−</code>, <code>*</code>, <code>/</code>), а также три дополнительных (<code>%</code> для остатка, <code>//</code> для целочисленного деления и <code>**</code> для возведения в степень).</p>\n\n<p>Следующая программа демонстрирует все целочисленные операторы:</p>\n\n<pre><code>a = 13\nb = 7\n\ntotal = a + b\ndiff = a - b\nprod = a * b\ndiv1 = a / b\ndiv2 = a // b\nmod = a % b\nexp = a ** b\n\nprint(a, '+', b, '=', total)\nprint(a, '-', b, '=', diff)\nprint(a, '*', b, '=', prod)\nprint(a, '/', b, '=', div1)\nprint(a, '//', b, '=', div2)\nprint(a, '%', b, '=', mod)\nprint(a, '**', b, '=', exp)</code></pre>\n\n<p>В результате работы такой программы будет выведено:</p>\n\n<pre><code>13 + 7 = 20\n13 - 7 = 6\n13 * 7 = 91\n13 / 7 = 1.8571428571428572\n13 // 7 = 1\n13 % 7 = 6\n13 ** 7 = 62748517</code></pre>\n\n<p><img src=\"https://ucarecdn.stepik.net/b24b0aed-ec30-4157-ab1a-4cf771459da6/\" alt=\"\" loading=\"lazy\">При обычном делении (<code>/</code>) получается число, не являющееся целым. Деление на ноль приводит к ошибке.</p>\n\n<h4>Длинная арифметика</h4>\n\n<p>Отличительной особенностью языка Python является неограниченность целочисленного типа данных. По факту, размер числа зависит только от наличия свободной памяти на компьютере. Это отличает Python от таких языков как C++, C, C#, Java, где переменные целого типа данных имеют ограничение. Например,  в языке C# диапазон целых чисел ограничен от \\(-2^{63}\\) до \\(2^{63} - 1\\).</p>\n\n<pre><code>atom = 10 ** 80                        # количество атомов во вселенной\nprint('Количество атомов =', atom)</code></pre>\n\n<p>Результатом выполнения программы будет число с \\(81\\) цифрой:</p>\n\n<pre><code>Количество атомов = 100000000000000000000000000000000000000000000000000000000000000000000000000000000</code></pre>\n\n<h4>Символ-разделитель</h4>\n\n<p>Для удобного чтения чисел можно использовать символ подчеркивания:</p>\n\n<pre><code>num1 = 25_000_000\nnum2 = 25000000\n\nprint(num1)\nprint(num2)</code></pre>\n\n<p>Приведённый выше код выводит:</p>\n\n<pre><code>25000000\n25000000</code></pre>\n\n<h3>Числа с плавающей точкой</h3>\n\n<p>Наравне с целыми числами в Python есть возможность работы с дробными (вещественными) числами. Так, например, числа \\(\\dfrac{2}{3}, \\, \\sqrt{2}, \\, \\pi\\) – являются вещественными и целого типа <code>int</code> недостаточно для их представления.</p>\n\n<p>Дробные (вещественные) числа в информатике называют <strong>числами с плавающей точкой</strong>.</p>\n\n<p>Для представления чисел с плавающей точкой в Python используется тип данных <code>float</code>.</p>\n\n<pre><code>e = 2.71828           # литерал с плавающей точкой\npi = 3.1415           # литерал с плавающей точкой</code></pre>\n\n<p>В Python, когда вы используете операцию деления <code>/</code>, результат всегда будет числом с плавающей точкой, даже если оба числа являются целыми.</p>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>print(4 / 2)</code></pre>\n\n<p>выводит:</p>\n\n<pre><code>2.0</code></pre>\n\n<p><img src=\"https://ucarecdn.stepik.net/6cd6389c-981d-4ca2-9798-469b1339d14c/\" alt=\"\" loading=\"lazy\">В отличие от математики, где разделителем является запятая, в информатике используется точка при записи чисел с плавающей точкой.</p>\n\n<h4>Преобразование строки к числу с плавающей точкой</h4>\n\n<p>Для преобразования строки к числу с плавающей точкой мы используем команду <code>float()</code>:</p>\n\n<pre><code>num = float(input())  # преобразование считанной строки в число с плавающей точкой</code></pre>\n\n<p>Для преобразования строки к числу с плавающей точкой необязательно использовать команду <code>input()</code>.</p>\n\n<p>Следующий код преобразует строку <code>1.2345</code> к числу с плавающей точкой:</p>\n\n<pre><code>n = float('1.2345')   # преобразование строки к числу с плавающей точкой</code></pre>\n\n<p><img src=\"https://ucarecdn.stepik.net/6e1d1b4a-d8b9-46b8-8f0b-f41146989d81/\" alt=\"\" loading=\"lazy\">Если строка не является числом, то при преобразовании возникнет ошибка.</p>\n\n<h4>Арифметические операторы</h4>\n\n<p>Язык Python предоставляет четыре основных арифметических оператора для работы с числами с плавающей точкой (<code>+</code>, <code>−</code>, <code>*</code>, <code>/</code>) и один дополнительный (<code>**</code> – для возведения в степень).</p>\n\n<p>Следующая программа демонстрирует арифметические операторы:</p>\n\n<pre><code>a = 13.5\nb = 2.0\n\ntotal = a + b\ndiff = a - b\nprod = a * b\ndiv = a / b\nexp = a ** b\n\nprint(a, '+', b, '=', total)\nprint(a, '-', b, '=', diff)\nprint(a, '*', b, '=', prod)\nprint(a, '/', b, '=', div)\nprint(a, '**', b, '=', exp)</code></pre>\n\n<p>Приведённый выше код выводит:</p>\n\n<pre><code>13.5 + 2.0 = 15.5\n13.5 - 2.0 = 11.5\n13.5 * 2.0 = 27.0\n13.5 / 2.0 = 6.75\n13.5 ** 2.0 = 182.25</code></pre>\n\n<p>Помимо операторов <code>+</code>, <code>-</code>, <code>*</code>, <code>/</code> и <code>**</code> при работе с числами с плавающей точкой также можно использовать операторы целочисленного деления <code>//</code> и взятия остатка от целочисленного деления <code>%</code>.</p>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>a = 13.5\nb = 2.0\nint_div = a // b\nmod = a % b\n\nprint(a, '//', b, '=', int_div)\nprint(a, '%', b, '=', mod)</code></pre>\n\n<p>выводит:</p>\n\n<pre><code>13.5 // 2.0 = 6.0\n13.5 % 2.0 = 1.5</code></pre>\n\n<p> <img src=\"https://ucarecdn.stepik.net/b24b0aed-ec30-4157-ab1a-4cf771459da6/\" alt=\"\" loading=\"lazy\">Деление на ноль приводит к ошибке.</p>\n\n<h3>Преобразование между int и float</h3>\n\n<p><strong>Неявное преобразование.</strong> Любое целое число (тип <code>int</code>) можно использовать там, где ожидается число с плавающей точкой (тип <code>float</code>), поскольку при необходимости Python автоматически преобразует целые числа в числа с плавающей точкой.</p>\n\n<p><strong>Явное преобразование.</strong> Число с плавающей точкой нельзя неявно преобразовать в целое число. Для такого преобразования необходимо использовать явное преобразование с помощью команды <code>int()</code>.</p>\n\n<pre><code>num1 = 17.89\nnum2 = -13.56\nnum3 = int(num1)\nnum4 = int(num2)\n\nprint(num3)\nprint(num4)</code></pre>\n\n<p>Приведённый выше код выводит:</p>\n\n<pre><code>17\n-13</code></pre>\n\n<p>Обратите внимание: преобразование чисел с плавающей точкой в целое производится с округлением в сторону нуля, то есть <code>int(1.7) = 1</code>, <code>int(-1.7) = -1</code>.</p>\n\n<p><img src=\"https://ucarecdn.stepik.net/f66676ad-1ff3-49aa-b714-ae8d72304320/\" alt=\"\" loading=\"lazy\">Не путайте операцию преобразования и округления. Для округления чисел с плавающей точкой используются дополнительные команды. О них расскажем позже.</p>\n\n<h3>Примечания</h3>\n\n<p><strong>Примечание 1.</strong> Начинающих программистов необходимость преобразования типов зачастую раздражает, но опытные знают, что внимание к типам данных — залог успеха и способ избежать ошибок. В 1996 году французская ракета взорвалась в воздухе из-за проблемы преобразования типов. Хотя ошибка в вашей программе может и не привести к взрыву, все равно имеет смысл уделить время изучению преобразования типов. Написав несколько программ, вы убедитесь, что понимание типов данных помогает не только писать компактный код, но и ясно излагать свои намерения, избегая ошибок в нюансах.</p>\n\n<figure><img src=\"https://ucarecdn.stepik.net/387a1d9a-3da3-49b0-83f3-fbe2c6d4bb07/\" alt=\"\" loading=\"lazy\">\n<figcaption>Крушение французской ракеты «Ариан-5»</figcaption>\n</figure>\n\n<p>Подробнее почитать можно по <a href=\"https://ru.wikipedia.org/wiki/%D0%90%D0%B2%D0%B0%D1%80%D0%B8%D1%8F_%D1%80%D0%B0%D0%BA%D0%B5%D1%82%D1%8B-%D0%BD%D0%BE%D1%81%D0%B8%D1%82%D0%B5%D0%BB%D1%8F_%C2%AB%D0%90%D1%80%D0%B8%D0%B0%D0%BD-5%C2%BB\" target=\"_blank\" rel=\"noopener noreferrer\">ссылке</a>.</p>\n\n<h3>❤️ Happy Pythoning! 🐍</h3>",
+   "id": "r1"
+  },
+  {
+   "type": "html",
+   "title": "Видео",
+   "html": "<p><a href=\"https://stepik.org/lesson/265105/step/2\" target=\"_blank\" rel=\"noopener noreferrer\">Смотреть видео урока на Stepik</a></p>",
+   "id": "r2"
+  },
+  {
+   "type": "choice",
+   "title": "Выберите верные утверждения",
+   "html": "<p>Выберите верные утверждения.</p>",
+   "link": "https://stepik.org/lesson/265105/step/3",
+   "options": [
+    "Размер целого числа в Python ограничен количеством свободной памяти компьютера",
+    "Для представления чисел с плавающей точкой в Python используется тип данных <code>double</code>",
+    "При записи чисел с плавающей точкой в Python используется запятая",
+    "Оператор взятия остатка от целочисленного деления <code>%</code> нельзя использовать при работе с числами с плавающей точкой",
+    "Для удобного чтения чисел в Python можно использовать символ нижнего подчеркивания <code>_</code>",
+    "Для представления целых чисел в Python используется тип данных <code>int</code>"
+   ],
+   "right": [
+    0,
+    4,
+    5
+   ],
+   "multiple": true,
+   "id": "q1"
+  },
+  {
+   "type": "matching",
+   "title": "В программе определены переменные",
+   "html": "<p>В программе определены переменные:</p>\n\n<pre><code>a = 4\nb = -5</code></pre>\n\n<p>Установите соответствие между арифметическим выражением и его результатом.</p>",
+   "link": "https://stepik.org/lesson/265105/step/4",
+   "first": [
+    "<code>2 * a + b</code>",
+    "<code>(a - b) // 4</code>",
+    "<code>3 * (a + b)</code>",
+    "<code>a % 5 + b</code>",
+    "<code>a * b + 21</code>"
+   ],
+   "second": [
+    "<code>2</code>",
+    "<code>1</code>",
+    "<code>-3</code>",
+    "<code>-1</code>",
+    "<code>3</code>"
+   ],
+   "second_text": [
+    "2",
+    "1",
+    "-3",
+    "-1",
+    "3"
+   ],
+   "match": [
+    4,
+    0,
+    2,
+    3,
+    1
+   ],
+   "id": "q2"
+  },
+  {
+   "type": "matching",
+   "title": "В программе определены переменные",
+   "html": "<p>В программе определены переменные:</p>\n\n<pre><code>a = 2.5\nb = 3</code></pre>\n\n<p>Установите соответствие между арифметическим выражением и его результатом.</p>",
+   "link": "https://stepik.org/lesson/265105/step/5",
+   "first": [
+    "<code>b / 2</code>",
+    "<code>a ** 2</code>",
+    "<code>(2 * a + b) / 2</code>",
+    "<code>a // b</code>",
+    "<code>(a + 2 * b) % 2</code>"
+   ],
+   "second": [
+    "<code>0.0</code>",
+    "<code>6.25</code>",
+    "<code>4.0</code>",
+    "<code>1.5</code>",
+    "<code>0.5</code>"
+   ],
+   "second_text": [
+    "0.0",
+    "6.25",
+    "4.0",
+    "1.5",
+    "0.5"
+   ],
+   "match": [
+    3,
+    1,
+    2,
+    0,
+    4
+   ],
+   "id": "q3"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>num1 = int('1234')\nnum2 = int('4321')\n\nprint(num1 + num2)</code></pre>",
+   "link": "https://stepik.org/lesson/265105/step/6",
+   "options": [
+    "<code>12344321</code>",
+    "<code>5555</code>",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    1
+   ],
+   "multiple": false,
+   "id": "q4"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>num1 = int('123')\nnum2 = int('2!')\n\nprint(num1 + num2)</code></pre>",
+   "link": "https://stepik.org/lesson/265105/step/7",
+   "options": [
+    "<code>1232</code>",
+    "<code>1232!</code>",
+    "<code>125</code>",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    3
+   ],
+   "multiple": false,
+   "id": "q5"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>num1 = int('3')\nnum2 = int('2')\n\nprint(num1 * num2)</code></pre>",
+   "link": "https://stepik.org/lesson/265105/step/8",
+   "options": [
+    "<code>33</code>",
+    "<code>222</code>",
+    "<code>6</code>",
+    "<code>5</code>",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    2
+   ],
+   "multiple": false,
+   "id": "q6"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код? </p>\n\n<pre><code>num1 = int('3')\nnum2 = int('2.5')\n\nprint(num1 - num2)</code></pre>",
+   "link": "https://stepik.org/lesson/265105/step/9",
+   "options": [
+    "<code>0.5</code>",
+    "<code>1</code>",
+    "<code>0</code>",
+    "<code>0.0</code>",
+    "<code>1.0</code>",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    5
+   ],
+   "multiple": false,
+   "id": "q7"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>num1 = int(1.5)\nnum2 = int(6)\n\nprint(num1 + num2)</code></pre>",
+   "link": "https://stepik.org/lesson/265105/step/10",
+   "options": [
+    "<code>7.5</code>",
+    "<code>7</code>",
+    "<code>7.0</code>",
+    "<code>8</code>",
+    "<code>8.0</code>",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    1
+   ],
+   "multiple": false,
+   "id": "q8"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>num1 = float('-0.5')\nnum2 = float('6')\n\nprint(num1 + num2)</code></pre>",
+   "link": "https://stepik.org/lesson/265105/step/11",
+   "options": [
+    "<code>5.5</code>",
+    "<code>5</code>",
+    "<code>5.0</code>",
+    "<code>6</code>",
+    "<code>6.0</code>",
+    "<code>6.5</code>",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    0
+   ],
+   "multiple": false,
+   "id": "q9"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>num1 = float('2.0')\nnum2 = float('5 + 5')\n\nprint(num2 - num1)</code></pre>",
+   "link": "https://stepik.org/lesson/265105/step/12",
+   "options": [
+    "<code>8.0</code>",
+    "<code>8</code>",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    2
+   ],
+   "multiple": false,
+   "id": "q10"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>num1 = float(3.0)\nnum2 = float(2 - 2)\n\nprint(num1 * num2)</code></pre>",
+   "link": "https://stepik.org/lesson/265105/step/13",
+   "options": [
+    "<code>0</code>",
+    "<code>0.0</code>",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    1
+   ],
+   "multiple": false,
+   "id": "q11"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>print(25_000)\nprint(25_000 == 25000)</code></pre>",
+   "link": "https://stepik.org/lesson/265105/step/14",
+   "options": [
+    "<code>25_000<br>True</code>",
+    "<code>25_000<br>False</code>",
+    "<code>25000<br>True</code>",
+    "<code>25000<br>False</code>",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    2
+   ],
+   "multiple": false,
+   "id": "q12"
+  },
+  {
+   "type": "task",
+   "title": "Площадь треугольника 📐",
+   "html": "<h3>Площадь треугольника 📐</h3>\n\n<p>Напишите программу, которая считывает длины двух катетов в прямоугольном треугольнике и выводит его площадь.</p>\n\n<p><img src=\"https://ucarecdn.stepik.net/c2fcd9b1-7105-4a8f-af91-0ede0f9f5b2e/\" alt=\"\" loading=\"lazy\"></p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаются два действительных числа (каждое на отдельной строке) – длины катетов.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести одно число – площадь треугольника.</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre><code>443\n390</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>86385.0</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre><code>32.2\n25.5</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>410.55</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre><code>5544.25\n6100.0</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>16909962.5</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre><code>89.0\n112.0</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>4984.0</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>5</td>\n\t\t\t<td>\n\t\t\t<pre><code>6.0\n16.0</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>48.0</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>6</td>\n\t\t\t<td>\n\t\t\t<pre><code>777.0\n888.0</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>344988.0</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "443\n390",
+     "out": "86385.0",
+     "shown": true
+    },
+    {
+     "in": "32.2\n25.5",
+     "out": "410.55",
+     "shown": true
+    },
+    {
+     "in": "5544.25\n6100.0",
+     "out": "16909962.5",
+     "shown": true
+    },
+    {
+     "in": "89.0\n112.0",
+     "out": "4984.0",
+     "shown": false
+    },
+    {
+     "in": "6.0\n16.0",
+     "out": "48.0",
+     "shown": false
+    },
+    {
+     "in": "777.0\n888.0",
+     "out": "344988.0",
+     "shown": false
+    },
+    {
+     "in": "1\n1",
+     "out": "0.5",
+     "shown": false
+    },
+    {
+     "in": "0.5\n0.5",
+     "out": "0.125",
+     "shown": false
+    },
+    {
+     "in": "3\n4",
+     "out": "6.0",
+     "shown": false
+    },
+    {
+     "in": "123456.789\n98765.4321",
+     "out": "6096631555.631764",
+     "shown": false
+    }
+   ],
+   "num": true,
+   "starter": "",
+   "solution": "a = float(input())\nb = float(input())\nprint(a * b / 2)\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/265105/step/15",
+   "id": "t1"
+  },
+  {
+   "type": "task",
+   "title": "Две старушки 👵",
+   "html": "<h3><strong>Две старушки </strong>👵</h3>\n\n<p>Две старушки идут навстречу друг другу с постоянными скоростями V_1 и V_2 км/ч. Определите, через какое время (в часах) старушки встретятся, если расстояние между ними равно S км.</p>\n\n<p><img src=\"https://ucarecdn.stepik.net/ac06613a-0c35-4020-9116-323b77f37494/\" alt=\"\" loading=\"lazy\"></p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаются три действительных числа \\(S, \\, V_1, \\, V_2\\), каждое на отдельной строке.</p>\n\n<p><strong>Формат выходных данных </strong><br>\nПрограмма должна вывести действительное число в соответствии с условием задачи.</p>\n\n<p><strong>Примечание 1.</strong> Если два объекта находятся на расстоянии \\(S\\) друг от друга и движутся навстречу друг другу со скоростями \\(V_1\\) и \\(V_2\\) соответственно, то время встречи вычисляется по следующей формуле:</p>\n\n<p>\\[t = \\dfrac{S}{V_1 + V_2}\\]</p>\n\n<p><strong>Примечание 2. </strong>Это очень быстрые старушки. 🚀👵</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>60.0\n15.5\n14.5</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>2.0</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>100.0\n60.75\n19.25</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>1.25</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>90.0\n32.0\n4.0</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>2.5</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>10\n20\n5</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>0.4</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>5</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>100\n120\n5</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>0.8</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "60.0\n15.5\n14.5",
+     "out": "2.0",
+     "shown": true
+    },
+    {
+     "in": "100.0\n60.75\n19.25",
+     "out": "1.25",
+     "shown": true
+    },
+    {
+     "in": "90.0\n32.0\n4.0",
+     "out": "2.5",
+     "shown": true
+    },
+    {
+     "in": "10\n20\n5",
+     "out": "0.4",
+     "shown": false
+    },
+    {
+     "in": "100\n120\n5",
+     "out": "0.8",
+     "shown": false
+    },
+    {
+     "in": "0\n10\n10",
+     "out": "0.0",
+     "shown": false
+    },
+    {
+     "in": "1\n1\n1",
+     "out": "0.5",
+     "shown": false
+    },
+    {
+     "in": "1000000\n0.5\n0.5",
+     "out": "1000000.0",
+     "shown": false
+    },
+    {
+     "in": "7.5\n2.5\n0",
+     "out": "3.0",
+     "shown": false
+    }
+   ],
+   "num": true,
+   "starter": "",
+   "solution": "s = float(input())\nv1 = float(input())\nv2 = float(input())\nprint(s / (v1 + v2))\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/265105/step/16",
+   "id": "t2"
+  },
+  {
+   "type": "task",
+   "title": "Обратное число 🙃",
+   "html": "<h3>Обратное число 🙃</h3>\n\n<p>Напишите программу, которая считывает с клавиатуры одно число и выводит <a href=\"https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D1%80%D0%B0%D1%82%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE\" target=\"_blank\" rel=\"noopener noreferrer\">обратное </a>ему. Если при этом введённое с клавиатуры число – ноль, то вывести «Обратного числа не существует» (без кавычек).</p>\n\n<p><img src=\"https://ucarecdn.stepik.net/4df00cbb-37df-4955-9f01-4da08fd44cad/\" alt=\"\" loading=\"lazy\"></p>\n\n<p><strong>Формат входных данных </strong><br>\nНа вход программе подаётся действительное число.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести действительное число, обратное данному, либо текст в соответствии с условием задачи.</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>2.5</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>0.4</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>-55.6</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>-0.017985611510791366</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>0</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>Обратного числа не существует</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>1.5</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>0.6666666666666666</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>5</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>1000000</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>0.000001</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>6</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>2</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>0.5</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "2.5",
+     "out": "0.4",
+     "shown": true
+    },
+    {
+     "in": "-55.6",
+     "out": "-0.017985611510791366",
+     "shown": true
+    },
+    {
+     "in": "0",
+     "out": "Обратного числа не существует",
+     "shown": true
+    },
+    {
+     "in": "1.5",
+     "out": "0.6666666666666666",
+     "shown": false
+    },
+    {
+     "in": "1000000",
+     "out": "1e-06",
+     "shown": false
+    },
+    {
+     "in": "2",
+     "out": "0.5",
+     "shown": false
+    },
+    {
+     "in": "-1",
+     "out": "-1.0",
+     "shown": false
+    },
+    {
+     "in": "0.0",
+     "out": "Обратного числа не существует",
+     "shown": false
+    },
+    {
+     "in": "1",
+     "out": "1.0",
+     "shown": false
+    },
+    {
+     "in": "0.125",
+     "out": "8.0",
+     "shown": false
+    },
+    {
+     "in": "-0.001",
+     "out": "-1000.0",
+     "shown": false
+    }
+   ],
+   "num": true,
+   "starter": "",
+   "solution": "x = float(input())\nif x == 0:\n    print('Обратного числа не существует')\nelse:\n    print(1 / x)\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/265105/step/17",
+   "id": "t3"
+  },
+  {
+   "type": "task",
+   "title": "451 градус по Фаренгейту 🌡️",
+   "html": "<h3><strong>451 градус по Фаренгейту </strong>🌡️</h3>\n\n<p>У известного американского писателя Рэя Бредбери есть роман «451 градус по Фаренгейту». Напишите программу, которая определяет, какой температуре по шкале Цельсия соответствует указанное значение по шкале Фаренгейта.</p>\n\n<p>Для получения градусов по Цельсию из градусов по Фаренгейту используйте следующую формулу:</p>\n\n<p>\\[t_C = \\dfrac{5}{9}\\left(t_F - 32\\right)\\]</p>\n\n<p>где \\(t_F\\) – температура в градусах по Фаренгейту.</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаётся действительное число – температура в градусах по шкале Фаренгейта.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести действительное число – температуру в градусах по шкале Цельсия.</p>\n\n<p><strong>Примечание.</strong> Результаты вашей программы могут незначительно отличаться от тестовых данных. Однако проверяющая система считает ответ правильным, если погрешность не превышает \\(10^{-8}\\).</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>450.55</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>232.5277777777778</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>113.75</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>45.41666666666667</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>275.0</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>135.0</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>0</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>-17.77777777777778</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>5</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>-450</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>-267.77777777777777</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>6</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>30</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>-1.1111111111111112</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>7</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>-5</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>-20.555555555555557</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "450.55",
+     "out": "232.5277777777778",
+     "shown": true
+    },
+    {
+     "in": "113.75",
+     "out": "45.41666666666667",
+     "shown": true
+    },
+    {
+     "in": "275.0",
+     "out": "135.0",
+     "shown": true
+    },
+    {
+     "in": "0",
+     "out": "-17.77777777777778",
+     "shown": false
+    },
+    {
+     "in": "-450",
+     "out": "-267.77777777777777",
+     "shown": false
+    },
+    {
+     "in": "30",
+     "out": "-1.1111111111111112",
+     "shown": false
+    },
+    {
+     "in": "-5",
+     "out": "-20.555555555555557",
+     "shown": false
+    },
+    {
+     "in": "32",
+     "out": "0.0",
+     "shown": false
+    },
+    {
+     "in": "212",
+     "out": "100.0",
+     "shown": false
+    },
+    {
+     "in": "451",
+     "out": "232.7777777777778",
+     "shown": false
+    },
+    {
+     "in": "-40",
+     "out": "-40.0",
+     "shown": false
+    }
+   ],
+   "num": true,
+   "starter": "",
+   "solution": "f = float(input())\nprint(5 / 9 * (f - 32))\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/265105/step/18",
+   "id": "t4"
+  },
+  {
+   "type": "task",
+   "title": "Dog age 🐶",
+   "html": "<h3>Dog age 🐶</h3>\n\n<p>На вход программе подаётся число n – количество собачьих лет. Напишите программу, которая вычисляет возраст собаки в человеческих годах по следующему алгоритму: в течение первых двух лет собачий год равен 10.5 человеческим годам, после этого каждый год собаки равен 4 человеческим годам.</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаётся натуральное число – количество собачьих лет.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести действительное число – возраст собаки в человеческих годах.</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>1</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>10.5</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>2</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>21</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>3</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>25</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>4</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>29</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>5</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>9</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>49</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>6</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>14</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>69</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>7</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>15</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>73</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>8</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>18</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>85</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>9</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>19</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>89</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "1",
+     "out": "10.5",
+     "shown": true
+    },
+    {
+     "in": "2",
+     "out": "21",
+     "shown": true
+    },
+    {
+     "in": "3",
+     "out": "25",
+     "shown": true
+    },
+    {
+     "in": "4",
+     "out": "29",
+     "shown": false
+    },
+    {
+     "in": "9",
+     "out": "49",
+     "shown": false
+    },
+    {
+     "in": "14",
+     "out": "69",
+     "shown": false
+    },
+    {
+     "in": "15",
+     "out": "73",
+     "shown": false
+    },
+    {
+     "in": "18",
+     "out": "85",
+     "shown": false
+    },
+    {
+     "in": "19",
+     "out": "89",
+     "shown": false
+    },
+    {
+     "in": "100",
+     "out": "413",
+     "shown": false
+    },
+    {
+     "in": "1000000",
+     "out": "4000013",
+     "shown": false
+    }
+   ],
+   "num": true,
+   "starter": "",
+   "solution": "n = int(input())\nif n == 1:\n    print(10.5)\nelse:\n    print(21 + (n - 2) * 4)\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/265105/step/19",
+   "id": "t5"
+  },
+  {
+   "type": "task",
+   "title": "Дробная часть",
+   "html": "<h3>Дробная часть</h3>\n\n<p>Дано положительное действительное число. Выведите его дробную часть.</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаётся положительное действительное число.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести дробную часть числа в соответствии с условием задачи.</p>\n\n<p><strong>Примечание.</strong> Числа с плавающей точкой (тип <code>float</code>) в Python хранятся в неточном виде, что связано с ограниченным количеством выделенных для них байт в памяти. Поэтому ваша программа может выдавать дробную часть от числа не в ожидаемом виде. Например, для числа <code>44.45</code> остаток может выглядеть как:</p>\n\n<pre><code>0.45000000000000284</code></pre>\n\n<p>Наша проверяющая система засчитает как <code>0.45</code>, так и <code>0.45000000000000284</code> правильными ответами.</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>44.45</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>0.45</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>39483.2</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>0.2</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>322.4958</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>0.4958</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>1.5</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>0.5</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>5</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>66.66</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>0.66</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>6</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>12.1221</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>0.1221</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "44.45",
+     "out": "0.45",
+     "shown": true
+    },
+    {
+     "in": "39483.2",
+     "out": "0.2",
+     "shown": true
+    },
+    {
+     "in": "322.4958",
+     "out": "0.4958",
+     "shown": true
+    },
+    {
+     "in": "1.5",
+     "out": "0.5",
+     "shown": false
+    },
+    {
+     "in": "66.66",
+     "out": "0.66",
+     "shown": false
+    },
+    {
+     "in": "12.1221",
+     "out": "0.1221",
+     "shown": false
+    },
+    {
+     "in": "0.75",
+     "out": "0.75",
+     "shown": false
+    },
+    {
+     "in": "5.0",
+     "out": "0.0",
+     "shown": false
+    },
+    {
+     "in": "7",
+     "out": "0.0",
+     "shown": false
+    },
+    {
+     "in": "100000.001",
+     "out": "0.001",
+     "shown": false
+    },
+    {
+     "in": "0.1",
+     "out": "0.1",
+     "shown": false
+    }
+   ],
+   "num": true,
+   "starter": "",
+   "solution": "x = float(input())\nprint(round(x - int(x), 10))\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/265105/step/20",
+   "id": "t6"
+  },
+  {
+   "type": "task",
+   "title": "Первая цифра после точки",
+   "html": "<h3>Первая цифра после точки</h3>\n\n<p>Дано положительное действительное число. Выведите его первую цифру после десятичной точки.</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаётся положительное действительное число.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести цифру в соответствии с условием задачи.</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>3384390.4339</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>4</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>1.5</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>5</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>459933200.23</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>2</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>555.50059</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>5</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>5</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>22127333.67213</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>6</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "3384390.4339",
+     "out": "4",
+     "shown": true
+    },
+    {
+     "in": "1.5",
+     "out": "5",
+     "shown": true
+    },
+    {
+     "in": "459933200.23",
+     "out": "2",
+     "shown": true
+    },
+    {
+     "in": "555.50059",
+     "out": "5",
+     "shown": false
+    },
+    {
+     "in": "22127333.67213",
+     "out": "6",
+     "shown": false
+    },
+    {
+     "in": "0.1",
+     "out": "1",
+     "shown": false
+    },
+    {
+     "in": "7.0",
+     "out": "0",
+     "shown": false
+    },
+    {
+     "in": "9.99",
+     "out": "9",
+     "shown": false
+    },
+    {
+     "in": "1.05",
+     "out": "0",
+     "shown": false
+    },
+    {
+     "in": "123.456",
+     "out": "4",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "x = float(input())\nprint(int(x * 10) % 10)\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/265105/step/21",
+   "id": "t7"
+  },
+  {
+   "type": "html",
+   "title": "Встроенные функции",
+   "html": "<p>Python включает много заранее определенных функций. Программист не видит их реализацию, она скрыта. Достаточно знать, как эти функции называются и что они делают.</p>\n\n<p>Мы уже сталкивались с встроенными функциями:</p>\n\n<ul>\n\t<li><code>print()</code> – вывести на экран;</li>\n\t<li><code>input()</code> – считать с клавиатуры;</li>\n\t<li><code>int()</code> – преобразовать к целому числу;</li>\n\t<li><code>float()</code> – преобразовать к числу с плавающей точкой.</li>\n</ul>\n\n<p>Рассмотрим три новые встроенные функции, которые используются достаточно часто при работе с числами.</p>\n\n<h4>Функции min() и max()</h4>\n\n<p>Для определения соответственно минимального или максимального значения используются функции <code>min()</code> и <code>max()</code>. Аргументов у этих функций может быть любое количество, главное, чтобы они все поддерживали между собой операцию сравнения (например, <code>float</code> и <code>int</code> поддерживают сравнение, а <code>float</code> и <code>str</code> – нет).</p>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>a = max(3, 8, -3, 12, 9)\nb = min(3, 8, -3, 12, 9)\nc = max(3.14, 2.17, 9.8)\nprint(a)\nprint(b)\nprint(c)</code></pre>\n\n<p>выводит:</p>\n\n<pre><code>12\n-3\n9.8</code></pre>\n\n<h4>Функция abs()</h4>\n\n<p>Модулем (<a href=\"https://ru.wikipedia.org/wiki/%D0%90%D0%B1%D1%81%D0%BE%D0%BB%D1%8E%D1%82%D0%BD%D0%B0%D1%8F_%D0%B2%D0%B5%D0%BB%D0%B8%D1%87%D0%B8%D0%BD%D0%B0\" target=\"_blank\" rel=\"noopener noreferrer\">абсолютной величиной</a>) положительного числа называется само число, модулем отрицательного числа называется противоположное ему число, модуль нуля – нуль. Модуль числа a обозначается |a|, для него имеет место равенство:</p>\n\n<p>$$|a| = \\begin{cases} a, &amp;\\text{если  } a &gt; 0 \\\\ 0, &amp;\\text{если  } a = 0 \\\\ -a, &amp;\\text{если  } a&lt;0 \\end{cases}$$</p>\n\n<p>Для нахождения модуля (абсолютной величины) числа в Python используется функция <code>abs()</code>.</p>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>print(abs(10))\nprint(abs(-7))\nprint(abs(0))\nprint(abs(-17.67))</code></pre>\n\n<p>выводит:</p>\n\n<pre><code>10\n7\n0\n17.67</code></pre>\n\n<p><img src=\"https://ucarecdn.stepik.net/2ecf8b5a-f50e-4f03-839a-fd82abb53a4a/\" alt=\"\" loading=\"lazy\">Обратите внимание, все три функции <code>max()</code>, <code>min()</code>, <code>abs()</code> работают как с целыми числами, так и с числами с плавающей точкой.</p>\n\n<h3>❤️ Happy Pythoning! 🐍</h3>",
+   "id": "r3"
+  },
+  {
+   "type": "input",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>print(min(4, 7, 1, 3) + min(1, 2, 0, -4))</code></pre>",
+   "answer": "-3",
+   "numeric": true,
+   "id": "q13"
+  },
+  {
+   "type": "input",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>print(max(0, 2, 6, 1) + max(-2, -4, -5, -2))</code></pre>",
+   "answer": "4",
+   "numeric": true,
+   "id": "q14"
+  },
+  {
+   "type": "input",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>print(abs(1 - 3) + abs(4 - 4))</code></pre>",
+   "answer": "2",
+   "numeric": true,
+   "id": "q15"
+  },
+  {
+   "type": "input",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>print(max(1, 3, -5, 7) + min(-3, 6, -8, -1) + abs(-17))</code></pre>",
+   "answer": "16",
+   "numeric": true,
+   "id": "q16"
+  },
+  {
+   "type": "task",
+   "title": "Наибольшее и наименьшее",
+   "html": "<h3>Наибольшее и наименьшее</h3>\n\n<p>Напишите программу, которая находит наименьшее и наибольшее из пяти чисел и выводит текст в следующем формате:</p>\n\n<pre><code>Наименьшее число = &lt;наименьшее число&gt;\nНаибольшее число = &lt;наибольшее число&gt;</code></pre>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаются 5 целых чисел, каждое на отдельной строке.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести текст в соответствии с условием задачи.</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre><code>1\n2\n3\n4\n5</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>Наименьшее число = 1\nНаибольшее число = 5</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre><code>454\n453\n32\n8\n6769</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>Наименьшее число = 8\nНаибольшее число = 6769</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre><code>-3\n-11\n-499\n-888\n0</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>Наименьшее число = -888\nНаибольшее число = 0</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre><code>-23134\n9250\n0\n-11111\n3</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>Наименьшее число = -23134\nНаибольшее число = 9250</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>5</td>\n\t\t\t<td>\n\t\t\t<pre><code>4\n2\n9\n-1\n1</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>Наименьшее число = -1\nНаибольшее число = 9</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "1\n2\n3\n4\n5",
+     "out": "Наименьшее число = 1\nНаибольшее число = 5",
+     "shown": true
+    },
+    {
+     "in": "454\n453\n32\n8\n6769",
+     "out": "Наименьшее число = 8\nНаибольшее число = 6769",
+     "shown": true
+    },
+    {
+     "in": "-3\n-11\n-499\n-888\n0",
+     "out": "Наименьшее число = -888\nНаибольшее число = 0",
+     "shown": true
+    },
+    {
+     "in": "-23134\n9250\n0\n-11111\n3",
+     "out": "Наименьшее число = -23134\nНаибольшее число = 9250",
+     "shown": false
+    },
+    {
+     "in": "4\n2\n9\n-1\n1",
+     "out": "Наименьшее число = -1\nНаибольшее число = 9",
+     "shown": false
+    },
+    {
+     "in": "0\n0\n0\n0\n0",
+     "out": "Наименьшее число = 0\nНаибольшее число = 0",
+     "shown": false
+    },
+    {
+     "in": "7\n7\n-7\n7\n7",
+     "out": "Наименьшее число = -7\nНаибольшее число = 7",
+     "shown": false
+    },
+    {
+     "in": "1000000000\n-1000000000\n5\n6\n7",
+     "out": "Наименьшее число = -1000000000\nНаибольшее число = 1000000000",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "a = int(input())\nb = int(input())\nc = int(input())\nd = int(input())\ne = int(input())\nprint('Наименьшее число =', min(a, b, c, d, e))\nprint('Наибольшее число =', max(a, b, c, d, e))\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/265105/step/27",
+   "id": "t8"
+  },
+  {
+   "type": "task",
+   "title": "Абсолютная сумма",
+   "html": "<h3><strong>Абсолютная сумма</strong></h3>\n\n<p>Даны пять чисел \\(a_1, \\, a_2, \\, a_3, \\, a_4, \\, a_5\\). Напишите программу, которая вычисляет сумму их модулей \\(|a_1| + |a_2| +|a_3| +|a_4| + |a_5|\\).</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаются пять действительных чисел \\(a_1, \\, a_2, \\, a_3, \\, a_4, \\, a_5\\), каждое на отдельной строке.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести одно число – сумму модулей введённых чисел.</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre><code>5.4\n33\n-1232\n-3.889\n6</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>1280.289</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre><code>0\n-776.4\n0\n343\n55.24</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>1174.64</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre><code>-5.4643234\n0\n223\n5\n7</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>240.4643234</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre><code>44\n343.77\n34.342\n0\n-666643.645</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>667065.757</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>5</td>\n\t\t\t<td>\n\t\t\t<pre><code>-532\n0\n3467\n0\n55353</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>59352.0</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "5.4\n33\n-1232\n-3.889\n6",
+     "out": "1280.289",
+     "shown": true
+    },
+    {
+     "in": "0\n-776.4\n0\n343\n55.24",
+     "out": "1174.64",
+     "shown": true
+    },
+    {
+     "in": "-5.4643234\n0\n223\n5\n7",
+     "out": "240.4643234",
+     "shown": true
+    },
+    {
+     "in": "44\n343.77\n34.342\n0\n-666643.645",
+     "out": "667065.757",
+     "shown": false
+    },
+    {
+     "in": "-532\n0\n3467\n0\n55353",
+     "out": "59352.0",
+     "shown": false
+    },
+    {
+     "in": "0\n0\n0\n0\n0",
+     "out": "0.0",
+     "shown": false
+    },
+    {
+     "in": "-1\n-1\n-1\n-1\n-1",
+     "out": "5.0",
+     "shown": false
+    },
+    {
+     "in": "1.5\n-2.5\n3.5\n-4.5\n5.5",
+     "out": "17.5",
+     "shown": false
+    },
+    {
+     "in": "1000000\n-1000000\n2000000\n-2000000\n3",
+     "out": "6000003.0",
+     "shown": false
+    }
+   ],
+   "num": true,
+   "starter": "",
+   "solution": "a1 = float(input())\na2 = float(input())\na3 = float(input())\na4 = float(input())\na5 = float(input())\nprint(abs(a1) + abs(a2) + abs(a3) + abs(a4) + abs(a5))\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/265105/step/28",
+   "id": "t9"
+  },
+  {
+   "type": "task",
+   "title": "Интересное число 🤔",
+   "html": "<h3>Интересное число 🤔</h3>\n\n<p>Назовём число интересным, если в нём разность максимальной и минимальной цифры равняется средней <strong>по величине</strong> цифре. Напишите программу, которая определяет, интересное число или нет. Если число интересное, следует вывести текст «Число интересное» (без кавычек), иначе – «Число неинтересное» (без кавычек).</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаётся натуральное трёхзначное число.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести текст в соответствии с условием задачи.</p>\n<details><summary>Тестовые данные 🟢</summary>\n\n    <table>\n        <thead>\n            <tr>\n                <th>Номер теста</th>\n                <th>Входные данные</th>\n                <th>Выходные данные</th>\n            </tr>\n        </thead>\n        <tbody>\t\t<tr>\n            <td>1</td>\n            <td><pre><code>945</code></pre></td>\n            <td><pre><code>Число интересное</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>2</td>\n            <td><pre><code>123</code></pre></td>\n            <td><pre><code>Число интересное</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>3</td>\n            <td><pre><code>896</code></pre></td>\n            <td><pre><code>Число неинтересное</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>4</td>\n            <td><pre><code>347</code></pre></td>\n            <td><pre><code>Число интересное</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>5</td>\n            <td><pre><code>987</code></pre></td>\n            <td><pre><code>Число неинтересное</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>6</td>\n            <td><pre><code>891</code></pre></td>\n            <td><pre><code>Число интересное</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>7</td>\n            <td><pre><code>198</code></pre></td>\n            <td><pre><code>Число интересное</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>8</td>\n            <td><pre><code>918</code></pre></td>\n            <td><pre><code>Число интересное</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>9</td>\n            <td><pre><code>197</code></pre></td>\n            <td><pre><code>Число неинтересное</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>10</td>\n            <td><pre><code>446</code></pre></td>\n            <td><pre><code>Число неинтересное</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>11</td>\n            <td><pre><code>644</code></pre></td>\n            <td><pre><code>Число неинтересное</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>12</td>\n            <td><pre><code>464</code></pre></td>\n            <td><pre><code>Число неинтересное</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>13</td>\n            <td><pre><code>666</code></pre></td>\n            <td><pre><code>Число неинтересное</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>14</td>\n            <td><pre><code>100</code></pre></td>\n            <td><pre><code>Число неинтересное</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>15</td>\n            <td><pre><code>200</code></pre></td>\n            <td><pre><code>Число неинтересное</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>16</td>\n            <td><pre><code>112</code></pre></td>\n            <td><pre><code>Число интересное</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>17</td>\n            <td><pre><code>101</code></pre></td>\n            <td><pre><code>Число интересное</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>18</td>\n            <td><pre><code>122</code></pre></td>\n            <td><pre><code>Число неинтересное</code></pre></td>\n        </tr>\n\t</tbody>\n    </table>\n    </details>",
+   "tests": [
+    {
+     "in": "945",
+     "out": "Число интересное",
+     "shown": true
+    },
+    {
+     "in": "123",
+     "out": "Число интересное",
+     "shown": true
+    },
+    {
+     "in": "896",
+     "out": "Число неинтересное",
+     "shown": true
+    },
+    {
+     "in": "347",
+     "out": "Число интересное",
+     "shown": false
+    },
+    {
+     "in": "987",
+     "out": "Число неинтересное",
+     "shown": false
+    },
+    {
+     "in": "891",
+     "out": "Число интересное",
+     "shown": false
+    },
+    {
+     "in": "198",
+     "out": "Число интересное",
+     "shown": false
+    },
+    {
+     "in": "918",
+     "out": "Число интересное",
+     "shown": false
+    },
+    {
+     "in": "197",
+     "out": "Число неинтересное",
+     "shown": false
+    },
+    {
+     "in": "446",
+     "out": "Число неинтересное",
+     "shown": false
+    },
+    {
+     "in": "644",
+     "out": "Число неинтересное",
+     "shown": false
+    },
+    {
+     "in": "464",
+     "out": "Число неинтересное",
+     "shown": false
+    },
+    {
+     "in": "666",
+     "out": "Число неинтересное",
+     "shown": false
+    },
+    {
+     "in": "100",
+     "out": "Число неинтересное",
+     "shown": false
+    },
+    {
+     "in": "200",
+     "out": "Число неинтересное",
+     "shown": false
+    },
+    {
+     "in": "112",
+     "out": "Число интересное",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "n = int(input())\na = n // 100\nb = n // 10 % 10\nc = n % 10\nbig = max(a, b, c)\nsmall = min(a, b, c)\nmiddle = a + b + c - big - small\nif big - small == middle:\n    print('Число интересное')\nelse:\n    print('Число неинтересное')\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/265105/step/29",
+   "id": "t10"
+  },
+  {
+   "type": "task",
+   "title": "Сортировка трёх 🔀",
+   "html": "<h3>Сортировка трёх 🔀</h3>\n\n<p>Напишите программу, которая упорядочивает три числа <strong>от большего к меньшему</strong>.</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаются три целых числа, каждое на отдельной строке.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести три числа, каждое на отдельной строке, упорядоченных от большего к меньшему.</p>\n\n<p><strong>Примечание.</strong> Учитывайте, что числа могут быть равны.</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>132\n129\n135</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>135\n132\n129</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>150\n160\n156</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>160\n156\n150</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>161\n139\n148</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>161\n148\n139</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>22\n22\n22</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>22\n22\n22</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>5</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>22\n2001\n2</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>2001\n22\n2</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>6</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>20\n150\n150</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>150\n150\n20</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>7</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>150\n20\n150</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>150\n150\n20</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>8</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>150\n150\n20</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>150\n150\n20</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>9</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>1\n2\n3</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>3\n2\n1</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>10</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>201\n8\n8</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>201\n8\n8</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "132\n129\n135",
+     "out": "135\n132\n129",
+     "shown": true
+    },
+    {
+     "in": "150\n160\n156",
+     "out": "160\n156\n150",
+     "shown": true
+    },
+    {
+     "in": "161\n139\n148",
+     "out": "161\n148\n139",
+     "shown": false
+    },
+    {
+     "in": "22\n22\n22",
+     "out": "22\n22\n22",
+     "shown": false
+    },
+    {
+     "in": "22\n2001\n2",
+     "out": "2001\n22\n2",
+     "shown": false
+    },
+    {
+     "in": "20\n150\n150",
+     "out": "150\n150\n20",
+     "shown": false
+    },
+    {
+     "in": "150\n20\n150",
+     "out": "150\n150\n20",
+     "shown": false
+    },
+    {
+     "in": "150\n150\n20",
+     "out": "150\n150\n20",
+     "shown": false
+    },
+    {
+     "in": "1\n2\n3",
+     "out": "3\n2\n1",
+     "shown": false
+    },
+    {
+     "in": "201\n8\n8",
+     "out": "201\n8\n8",
+     "shown": false
+    },
+    {
+     "in": "-5\n0\n5",
+     "out": "5\n0\n-5",
+     "shown": false
+    },
+    {
+     "in": "-100\n-200\n-150",
+     "out": "-100\n-150\n-200",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "a = int(input())\nb = int(input())\nc = int(input())\nbig = max(a, b, c)\nsmall = min(a, b, c)\nmiddle = a + b + c - big - small\nprint(big)\nprint(middle)\nprint(small)\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/265105/step/30",
+   "id": "t11"
+  },
+  {
+   "type": "task",
+   "title": "Манхэттенское расстояние ↔️",
+   "html": "<h3>Манхэттенское расстояние ↔️</h3>\n\n<p>Прогуливаясь по Манхэттену, вы не можете попасть из точки А в точку Б по кратчайшему пути. Если только вы не умеете проходить сквозь стены, вам обязательно придется идти вдоль его параллельно-перпендикулярных улиц.</p>\n\n<p>На плоскости <a href=\"https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%81%D1%82%D0%BE%D1%8F%D0%BD%D0%B8%D0%B5_%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D1%81%D0%BA%D0%B8%D1%85_%D0%BA%D0%B2%D0%B0%D1%80%D1%82%D0%B0%D0%BB%D0%BE%D0%B2\" target=\"_blank\" rel=\"noopener noreferrer\">манхэттенское расстояние</a> между двумя точками (p_{1}; \\, p_{2}) и (q_{1}; \\, q_{2}) определяется так: |p_{1}-q_{1}|+|p_{2}-q_{2}|.</p>\n\n<p>Напишите программу, определяющую манхэттенское расстояние между двумя точками, координаты которых заданы.</p>\n\n<p><img src=\"https://ucarecdn.stepik.net/d3720269-108b-48fb-9ca5-f24af59fb358/\" alt=\"\" loading=\"lazy\"></p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подается четыре целых числа, каждое на отдельной строке – p_{1}, \\, p_{2}, \\, q_{1}, \\, q_{2}.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести одно число – манхэттенское расстояние.</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre><code>10\n15\n21\n13</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>13</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre><code>10\n3\n10\n7</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>4</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre><code>3\n9\n27\n9</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>24</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre><code>0\n3\n7\n19</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>23</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>5</td>\n\t\t\t<td>\n\t\t\t<pre><code>100\n500\n1000\n3750</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>4150</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "10\n15\n21\n13",
+     "out": "13",
+     "shown": true
+    },
+    {
+     "in": "10\n3\n10\n7",
+     "out": "4",
+     "shown": false
+    },
+    {
+     "in": "3\n9\n27\n9",
+     "out": "24",
+     "shown": false
+    },
+    {
+     "in": "0\n3\n7\n19",
+     "out": "23",
+     "shown": false
+    },
+    {
+     "in": "100\n500\n1000\n3750",
+     "out": "4150",
+     "shown": false
+    },
+    {
+     "in": "0\n0\n0\n0",
+     "out": "0",
+     "shown": false
+    },
+    {
+     "in": "-5\n-5\n5\n5",
+     "out": "20",
+     "shown": false
+    },
+    {
+     "in": "1000000\n-1000000\n-1000000\n1000000",
+     "out": "4000000",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "p1 = int(input())\np2 = int(input())\nq1 = int(input())\nq2 = int(input())\nprint(abs(p1 - q1) + abs(p2 - q2))\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/265105/step/31",
+   "id": "t12"
+  },
+  {
+   "type": "html",
+   "title": "Глоссарий",
+   "html": "<p>✅ <strong>Тип данных <code>int</code></strong> используется для представления целых чисел (сокращение int происходит от слова integer).</p>\n\n<p>✅ <strong>Целочисленный литерал </strong>— явно указанное численное значение в коде программы.</p>\n\n<p>✅ Для преобразования<strong> строки в целое число</strong> используется команда <code>int()</code>:</p>\n\n<pre><code>num1 = int(input())  # преобразование считанной строки в целое число\nnum2 = int('12345')  # преобразование строки в целое число</code></pre>\n\n<p>Если строка не является представлением целого числа, то при преобразовании <strong>возникнет ошибка</strong>.</p>\n\n<p>✅ Язык Python предоставляет четыре основных арифметических оператора для работы <strong>с целыми числами</strong> (<code>+</code>, <code><strong>−</strong></code>, <code>*</code>, <code>/</code>), а также три дополнительных (<code>%</code> для остатка, <code>//</code> для целочисленного деления и <code>**</code> для возведения в степень).</p>\n\n<p>✅ <strong>Для удобного чтения</strong> чисел можно использовать символ подчеркивания:</p>\n\n<pre><code>num = 25_000_000  # 25000000</code></pre>\n\n<p>✅ <strong>Числа с плавающей точкой </strong>— дробные (вещественные) числа.</p>\n\n<p>✅<strong> Тип данных <code>float</code></strong> используется для представления чисел с плавающей точкой.</p>\n\n<p>Для преобразования <strong>строки к числу с плавающей точкой</strong> используется команда <code>float()</code>:</p>\n\n<pre><code>num1 = float(input())   # преобразование считанной строки в число с плавающей точкой\nnum2 = float('1.2345')  # преобразование строки к числу с плавающей точкой</code></pre>\n\n<p>Если строка не является числом, то при преобразовании <strong>возникнет ошибка</strong>.</p>\n\n<p>✅ Язык Python предоставляет четыре основных арифметических оператора для работы <strong>с числами с плавающей точкой</strong> (<code>+</code>, <code>−</code>, <code>*</code>, <code>/</code>) и один дополнительный (<code>**</code> – для возведения в степень), но также можно использовать операторы целочисленного деления <code>//</code> и взятия остатка от целочисленного деления <code>%</code>.</p>\n\n<p>✅ <strong>Любое целое число</strong> (тип <code>int</code>) можно использовать там, где ожидается число с плавающей точкой (тип <code>float</code>), поскольку при необходимости Python автоматически преобразует целые числа в числа с плавающей точкой.</p>\n\n<p>✅ <strong>Число с плавающей точкой</strong> нельзя неявно преобразовать в целое число. Для такого преобразования необходимо использовать явное преобразование с помощью команды <code>int()</code>. Преобразование чисел с плавающей точкой в целое производится с округлением в сторону нуля.</p>\n\n<p>✅ <strong>Функции <code>min()</code></strong> и <strong><code>max()</code></strong> используются для определения минимального или максимального значения соответственно.</p>\n\n<p>✅ <strong>Модулем</strong> (абсолютной величиной) положительного числа называется само число, модулем отрицательного числа называется противоположное ему число, модуль нуля – нуль.</p>\n\n<p>✅ <strong>Функция <code>abs()</code></strong> используется для определения модуля числа.</p>\n\n<h3>❤️ Happy Pythoning! 🐍</h3>",
+   "id": "r4"
+  }
+ ]
+}

@@ -1,0 +1,503 @@
+{
+ "id": "6-3",
+ "num": "6.3",
+ "title": "Модуль math",
+ "section": "Типы данных",
+ "goal": "Урок 6.3 курса «Поколение Python». Задачи проверяются прямо здесь: эталоны и тесты написаны для этого сайта.",
+ "source": "https://stepik.org/lesson/265110/step/1",
+ "steps": [
+  {
+   "type": "html",
+   "title": "Тема урока: модуль&nbsp;math",
+   "html": "<h3>Тема урока: модуль math</h3>\n\n<ol>\n\t<li>Модуль <code>math</code></li>\n\t<li>Решение задач</li>\n</ol>\n\n<p><strong>Аннотация.</strong> Урок посвящён модулю <code>math</code>, который содержит математические функции по работе с действительными числами.</p>\n\n<h3>Модули</h3>\n\n<p>Как уже говорилось, одним из преимуществ языка Python является множество разнообразных функций, которые уже реализованы и готовы к использованию. Такие функции упакованы в модули. В Python модулем называется библиотека функций, которую можно подключать к своим программам.</p>\n\n<h3>Модуль math</h3>\n\n<p>Модуль <code>math</code> – один из наиважнейших в Python. Этот модуль предоставляет обширный функционал для проведения вычислений с действительными числами.</p>\n\n<p>Для использования этих функций в начале программы необходимо подключить модуль, что делается командой <code>import</code>:</p>\n\n<pre><code>import math\n\n# программный код</code></pre>\n\n<p>После подключения модуля мы можем использовать его функции. Пусть мы хотим:</p>\n\n<ul>\n\t<li>вычислить \\sqrt2 (корень квадратный из двух);</li>\n\t<li>округлить число 3.8 до ближайшего целого числа вверх и вниз</li>\n</ul>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>import math\n\nnum1 = math.sqrt(2)     # вычисление квадратного корня из двух\nnum2 = math.ceil(3.8)   # округление числа вверх\nnum3 = math.floor(3.8)  # округление числа вниз\n\nprint(num1)\nprint(num2)\nprint(num3)</code></pre>\n\n<p>выводит:</p>\n\n<pre><code>1.4142135623730951\n4\n3</code></pre>\n\n<h3>Особенности подключения модулей</h3>\n\n<p>Как можно заметить из примера выше, для вызова функции мы вынуждены указывать название модуля и символ точки. С другой стороны, если функции используются достаточно часто, то такой вызов (постоянное указание названия модуля и символа точки) может усложнить программу и сделать её менее читабельной. Для того чтобы не указывать название модуля и символ точки при вызове функций, мы пишем следующий код:</p>\n\n<pre><code>from math import *\n\nnum1 = sqrt(2)     # вычисление корня квадратного из двух\nnum2 = ceil(3.8)   # округление числа вверх\nnum3 = floor(3.8)  # округление числа вниз\n\nprint(num1)\nprint(num2)\nprint(num3)</code></pre>\n\n<p>Таким образом, подключение модуля следующим образом:</p>\n\n<pre><code>from math import *</code></pre>\n\n<p>позволяет не писать название модуля и символ точки. При таком способе подключения, импортируются <strong>абсолютно все</strong> функции модуля <code>math</code>.</p>\n\n<p>Если нужно использовать только некоторые функции модуля, то мы можем импортировать их следующим образом:</p>\n\n<pre><code>from math import sqrt, ceil</code></pre>\n\n<p>Теперь мы можем вызывать функции <code>sqrt()</code> и <code>ceil()</code> без префикса <code>math.</code>, однако мы не можем вызвать функцию <code>floor()</code>, так как она не подключена:</p>\n\n<pre><code>from math import sqrt, ceil\n\nprint(sqrt(25))\nprint(ceil(34.7))\n\nprint(floor(12.8))  # приведет к ошибке, так как функция floor не подключена</code></pre>\n\n<h3>Список функций модуля math</h3>\n\n<p>Список наиболее часто используемых функций модуля <code>math</code>:</p>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Функция</th>\n\t\t\t<th>Описание</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td><strong>Округления</strong></td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td><code>floor(x)</code></td>\n\t\t\t<td>Округляет число <code>x</code> вниз («пол»)</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td><code>ceil(x)</code></td>\n\t\t\t<td>Округляет число <code>x</code> вверх («потолок»)</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td><strong>Корни, логарифмы, степени и факториал</strong></td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td><code>sqrt(x)</code></td>\n\t\t\t<td>Квадратный корень числа <code>x</code></td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td><code>pow(x, n)</code></td>\n\t\t\t<td>Возведение числа <code>x</code> в степень <code>n</code></td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td><code>log(x)</code></td>\n\t\t\t<td>Натуральный логарифм числа <code>x</code>. Основание натурального логарифма равно числу <code>e</code></td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td><code>log10(x)</code></td>\n\t\t\t<td>Десятичный логарифм числа <code>x</code>. Основание десятичного логарифма равно числу 10</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td><code>log(x, b)</code></td>\n\t\t\t<td>Логарифм числа <code>x</code> по основанию <code>b</code></td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td><code>factorial(n)</code></td>\n\t\t\t<td>Факториал натурального числа <code>n</code></td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td><strong>Тригонометрия</strong></td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td><code>degrees(x)</code></td>\n\t\t\t<td>Преобразует угол <code>x</code>, заданный в радианах, в градусы</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td><code>radians(x)</code></td>\n\t\t\t<td>Преобразует угол <code>x</code>, заданный в градусах, в радианы</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td><code>cos(x)</code></td>\n\t\t\t<td>Косинус угла <code>x</code>, задаваемого в радианах</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td><code>sin(x)</code></td>\n\t\t\t<td>Синус угла <code>x</code>, задаваемого в радианах</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td><code>tan(x)</code></td>\n\t\t\t<td>Тангенс угла <code>x</code>, задаваемого в радианах</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td><code>acos(x)</code></td>\n\t\t\t<td>Возвращает угол в радианах от \\(0\\) до \\(\\pi\\), <code>cos</code> которого равен <code>x</code></td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td><code>asin(x)</code></td>\n\t\t\t<td>Возвращает угол в радианах от \\(- \\frac{\\pi}{2}\\) до \\(\\frac{\\pi}{2}\\), <code>sin</code> которого равен <code>x</code></td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td><code>atan(x)</code></td>\n\t\t\t<td>Возвращает угол в радианах от \\(- \\frac{\\pi}{2}\\) до \\(\\frac{\\pi}{2}\\), <code>tan</code> которого равен <code>x</code></td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td><code>atan2(y, x)</code></td>\n\t\t\t<td>Полярный угол (в радианах) точки с координатами <code>(x, y)</code></td>\n\t\t</tr>\n\t</tbody>\n</table>\n\n<p><img src=\"https://ucarecdn.stepik.net/4d8b45df-4b01-4bc4-a5ec-06df9ff64a22/\" alt=\"\" loading=\"lazy\">    Для извлечения квадратного корня можно воспользоваться кодом <code>n ** 0.5</code>, вместо <code>math.sqrt(n)</code>.</p>\n\n<h3>Список констант модуля math</h3>\n\n<p>Модуль <code>math</code> предоставляет ряд встроенных математических констант:</p>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>     Константа   </th>\n\t\t\t<th>Описание</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td><code>pi</code></td>\n\t\t\t<td>Число \\pi = 3.141592653589793</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td><code>e</code></td>\n\t\t\t<td>\n\t\t\t<p>Число e = 2.718281828459045 (<a href=\"https://ru.wikipedia.org/wiki/E_(%D1%87%D0%B8%D1%81%D0%BB%D0%BE)\" target=\"_blank\" rel=\"noopener noreferrer\">константа Эйлера</a>)</p>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n\n<h3>Примечания</h3>\n\n<p><strong>Примечание 1.</strong> Все функции модуля <code>math</code> возвращают значение, которое можно вывести на экран, присвоить другой переменной или использовать в математическом выражении.</p>\n\n<p><strong>Примечание 2.</strong> Для округления чисел в Python, помимо функций <code>ceil()</code> и <code>floor()</code> модуля <code>math</code>, также используются встроенные функции <code>int()</code> и <code>round()</code>:</p>\n\n<table>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td><code>int()</code></td>\n\t\t\t<td>Округляет число в сторону нуля</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td><code>round(x)</code></td>\n\t\t\t<td>Округляет число <code>x</code> до ближайшего целого. Если дробная часть числа равна 0.5, то число округляется до ближайшего четного числа (банковское округление)</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td><code>round(x, n)</code></td>\n\t\t\t<td>Округляет число <code>x</code> до n знаков после точки</td>\n\t\t</tr>\n\t</tbody>\n</table>\n\n<p><strong>Примечание 3.</strong> Вызов функций <code>pow(x, n)</code> можно заменить использованием оператора возведения в степень: <code>x**n</code>.</p>\n\n<p><strong>Примечание 4.</strong> Импортировать функции (или любые другие объекты) из модуля можно несколькими способами:</p>\n\n<pre><code>from math import *\n\nnum = sqrt(10)</code></pre>\n\n<pre><code>from math import sqrt\n\nnum = sqrt(10)\n</code></pre>\n\n<pre><code>import math\n\nnum = math.sqrt(10)</code></pre>\n\n<p>Однако рекомендуется избегать импортирования через <code>from math import *</code>, так как нет ясности, какие функции были импортированы и это загрязняет пространство имён лишними, неиспользуемыми функциями. Вместо этого рекомендуется использовать <code>from math import sqrt</code> или <code>import math</code>, чтобы явно указать, что именно вы импортируете. Это делает ваш код более читаемым и управляемым.</p>\n\n<h3>❤️ Happy Pythoning! 🐍</h3>",
+   "id": "r1"
+  },
+  {
+   "type": "matching",
+   "title": "В программе выполнен импорт и определены переменные",
+   "html": "<p>В программе выполнен импорт и определены переменные:</p>\n\n<pre><code>from math import sqrt, pi, pow\n\na, b, R, D = ..., ..., ..., ...</code></pre>\n\n<p>Соотнесите математические выражения с их эквивалентами на языке Python.</p>",
+   "link": "https://stepik.org/lesson/265110/step/2",
+   "first": [
+    "(a + b)\\sqrt{R}",
+    "\\pi R^2",
+    "-\\dfrac{b}{2a}",
+    "a^2 + 2a + 1",
+    "\\dfrac{-b - \\sqrt{D}}{2a}"
+   ],
+   "second": [
+    "<code>pow(a, 2) + 2 * a + 1</code>",
+    "<code>(a + b) * sqrt(R)</code>",
+    "<code>(-b - sqrt(D)) / (2 * a)</code>",
+    "<code>pi * pow(R, 2)</code>",
+    "<code>-b / (2 * a)</code>"
+   ],
+   "second_text": [
+    "pow(a, 2) + 2 * a + 1",
+    "(a + b) * sqrt(R)",
+    "(-b - sqrt(D)) / (2 * a)",
+    "pi * pow(R, 2)",
+    "-b / (2 * a)"
+   ],
+   "match": [
+    1,
+    3,
+    4,
+    0,
+    2
+   ],
+   "id": "q1"
+  },
+  {
+   "type": "matching",
+   "title": "В программе выполнен импорт",
+   "html": "<p>В программе выполнен импорт:</p>\n\n<pre><code>from math import sqrt, floor, factorial</code></pre>\n\n<p>Соотнесите вызовы функций со значениями, которые они вернут.</p>",
+   "link": "https://stepik.org/lesson/265110/step/3",
+   "first": [
+    "<code>sqrt(16)</code>",
+    "<code>sqrt(25)</code>",
+    "<code>factorial(2)</code>",
+    "<code>floor(7 / 2)</code>",
+    "<code>floor(sqrt(40))</code>"
+   ],
+   "second": [
+    "<code>5.0</code>",
+    "<code>3</code>",
+    "<code>6</code>",
+    "<code>2</code>",
+    "<code>4.0</code>"
+   ],
+   "second_text": [
+    "5.0",
+    "3",
+    "6",
+    "2",
+    "4.0"
+   ],
+   "match": [
+    4,
+    0,
+    3,
+    1,
+    2
+   ],
+   "id": "q2"
+  },
+  {
+   "type": "task",
+   "title": "Площадь и длина",
+   "html": "<h3>Площадь и длина</h3>\n\n<p>Напишите программу, определяющую площадь круга и длину окружности по заданному радиусу R.</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаётся одно действительное число R​.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести два числа (каждое на отдельной строке) – площадь круга и длину окружности радиуса R.</p>\n\n<p><img src=\"https://ucarecdn.stepik.net/4fa6a2d0-9522-4a29-8cac-b19e873f26c3/\" alt=\"\" loading=\"lazy\"></p>\n\n<p><strong>Примечание.</strong> Используйте константу <code>pi</code> из модуля <code>math</code>. </p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>554.6</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>966294.7126386268\n3484.654571361799</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>3.14</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>30.974846927333925\n19.729201864543903</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>5.5</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>95.03317777109125\n34.55751918948772</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>57.80</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>10495.558400818923\n363.1681107549801</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "554.6",
+     "out": "966294.7126386268\n3484.654571361799",
+     "shown": true
+    },
+    {
+     "in": "3.14",
+     "out": "30.974846927333925\n19.729201864543903",
+     "shown": true
+    },
+    {
+     "in": "5.5",
+     "out": "95.03317777109125\n34.55751918948772",
+     "shown": false
+    },
+    {
+     "in": "57.80",
+     "out": "10495.558400818923\n363.1681107549801",
+     "shown": false
+    },
+    {
+     "in": "1",
+     "out": "3.141592653589793\n6.283185307179586",
+     "shown": false
+    },
+    {
+     "in": "0",
+     "out": "0.0\n0.0",
+     "shown": false
+    },
+    {
+     "in": "0.5",
+     "out": "0.7853981633974483\n3.141592653589793",
+     "shown": false
+    },
+    {
+     "in": "100000",
+     "out": "31415926535.89793\n628318.5307179586",
+     "shown": false
+    }
+   ],
+   "num": true,
+   "starter": "",
+   "solution": "from math import pi\n\nr = float(input())\nprint(pi * r ** 2)\nprint(2 * pi * r)\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/265110/step/4",
+   "id": "t1"
+  },
+  {
+   "type": "task",
+   "title": "Пол и потолок",
+   "html": "<h3>Пол и потолок</h3>\n\n<p>Напишите программу, которая принимает на вход действительное число x и вычисляет по нему значение:</p>\n\n<p>\\[\\lfloor x\\rfloor + \\lceil x\\rceil\\]</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаётся одно действительное число x.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести одно число – значение указанного выражения.</p>\n\n<p><strong>Примечание 1.</strong> \\lfloor x\\rfloor – пол числа (округление x до ближайшего целого в меньшую сторону), \\lceil x\\rceil – потолок числа (округление x до ближайшего целого в большую сторону).</p>\n\n<p><strong>Примечание 2</strong>. Разберём 1-й тест. На вход поступает число 5.5. Полом и потолком для числа 5.5 будут числа:</p>\n\n<p>\\[\\lfloor 5.5 \\rfloor = 5 \\\\[5pt] \\lceil 5.5 \\rceil = 6\\]</p>\n\n<p>Сумма 5 и 6 даёт нам 11. Это и есть ответ на задачу.</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre><code>5.5</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>11</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre><code>5.4</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>11</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre><code>-12.2</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>-25</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre><code>66.0</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>132</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>5</td>\n\t\t\t<td>\n\t\t\t<pre><code>225.505</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>451</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>6</td>\n\t\t\t<td>\n\t\t\t<pre><code>6.9</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>13</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>7</td>\n\t\t\t<td>\n\t\t\t<pre><code>6785.787</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>13571</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>8</td>\n\t\t\t<td>\n\t\t\t<pre><code>-12322.98</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>-24645</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "5.5",
+     "out": "11",
+     "shown": true
+    },
+    {
+     "in": "5.4",
+     "out": "11",
+     "shown": true
+    },
+    {
+     "in": "-12.2",
+     "out": "-25",
+     "shown": true
+    },
+    {
+     "in": "66.0",
+     "out": "132",
+     "shown": false
+    },
+    {
+     "in": "225.505",
+     "out": "451",
+     "shown": false
+    },
+    {
+     "in": "6.9",
+     "out": "13",
+     "shown": false
+    },
+    {
+     "in": "6785.787",
+     "out": "13571",
+     "shown": false
+    },
+    {
+     "in": "-12322.98",
+     "out": "-24645",
+     "shown": false
+    },
+    {
+     "in": "0",
+     "out": "0",
+     "shown": false
+    },
+    {
+     "in": "-0.5",
+     "out": "-1",
+     "shown": false
+    },
+    {
+     "in": "1",
+     "out": "2",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "import math\n\nx = float(input())\nprint(math.floor(x) + math.ceil(x))\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/265110/step/5",
+   "id": "t2"
+  },
+  {
+   "type": "task",
+   "title": "Евклидово расстояние 📏",
+   "html": "<h3>Евклидово расстояние 📏</h3>\n\n<p>На плоскости евклидово расстояние \\(\\rho\\) между двумя точками \\((x_{1}; \\, y_{1})\\) и \\((x_{2}; \\, y_{2})\\) определяется так:</p>\n\n<p>\\[\\rho = \\sqrt{(x_1-x_2)^2 + (y_1-y_2)^2}\\]</p>\n\n<p><img src=\"https://ucarecdn.stepik.net/26c7ba17-bee9-4f8f-9764-3b68b2ede790/\" alt=\"\" loading=\"lazy\"></p>\n\n<p>Напишите программу, определяющую евклидово расстояние между двумя точками, координаты которых заданы.</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаются четыре действительных числа, каждое на отдельной строке – x_{1}, \\, y_{1}, \\, x_{2}, \\, y_{2}​.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести одно число – евклидово расстояние.</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre><code>2.0\n2.5\n44.155\n100.50</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>106.68197610187018</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre><code>5.5\n2.4\n4.9\n6.3</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>3.9458839313897713</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre><code>150.0\n100.0\n50.0\n10.0</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>134.5362404707371</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre><code>75.5\n67.75\n55.5\n35.75</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>37.73592452822641</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "2.0\n2.5\n44.155\n100.50",
+     "out": "106.68197610187018",
+     "shown": true
+    },
+    {
+     "in": "5.5\n2.4\n4.9\n6.3",
+     "out": "3.9458839313897713",
+     "shown": true
+    },
+    {
+     "in": "150.0\n100.0\n50.0\n10.0",
+     "out": "134.5362404707371",
+     "shown": false
+    },
+    {
+     "in": "75.5\n67.75\n55.5\n35.75",
+     "out": "37.73592452822641",
+     "shown": false
+    },
+    {
+     "in": "0\n0\n0\n0",
+     "out": "0.0",
+     "shown": false
+    },
+    {
+     "in": "0\n0\n3\n4",
+     "out": "5.0",
+     "shown": false
+    },
+    {
+     "in": "-1\n-1\n2\n3",
+     "out": "5.0",
+     "shown": false
+    },
+    {
+     "in": "1000000\n-1000000\n-1000000\n1000000",
+     "out": "2828427.12474619",
+     "shown": false
+    }
+   ],
+   "num": true,
+   "starter": "",
+   "solution": "import math\n\nx1 = float(input())\ny1 = float(input())\nx2 = float(input())\ny2 = float(input())\nprint(math.sqrt((x1 - x2) ** 2 + (y1 - y2) ** 2))\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/265110/step/6",
+   "id": "t3"
+  },
+  {
+   "type": "task",
+   "title": "Тригонометрическое выражение",
+   "html": "<h3>Тригонометрическое выражение</h3>\n\n<p>Напишите программу, вычисляющую значение тригонометрического выражения</p>\n\n<p>\\[\\sin x + \\cos x + \\operatorname{tg}^2x\\]по заданному числу градусов x.</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаётся одно действительное число x, измеряемое в градусах​.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести одно число – значение тригонометрического выражения.</p>\n\n<p><strong>Примечание 1. </strong>Тригонометрические функции принимают аргумент в радианах. Чтобы перевести градусы в радианы, воспользуйтесь формулой:\\[r = {{x \\cdot \\pi } \\over 180}\\]</p>\n\n<p><strong>Примечание 2.</strong> Модуль <code>math</code> содержит встроенную функцию <code>radians()</code>, которая переводит угол из градусов в угол в радианах.</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>30.0</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>1.6993587371177719</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>45.0</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>2.414213562373095</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>60.0</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>4.3660254037844375</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>22.5</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>1.4781358401301865</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>5</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>-45.0</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>0.9999999999999999</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>6</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>150.0</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>-0.03269207045110545</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "30.0",
+     "out": "1.6993587371177719",
+     "shown": true
+    },
+    {
+     "in": "45.0",
+     "out": "2.414213562373095",
+     "shown": true
+    },
+    {
+     "in": "60.0",
+     "out": "4.3660254037844375",
+     "shown": true
+    },
+    {
+     "in": "22.5",
+     "out": "1.4781358401301865",
+     "shown": false
+    },
+    {
+     "in": "-45.0",
+     "out": "0.9999999999999999",
+     "shown": false
+    },
+    {
+     "in": "150.0",
+     "out": "-0.032692070451105615",
+     "shown": false
+    },
+    {
+     "in": "0",
+     "out": "1.0",
+     "shown": false
+    },
+    {
+     "in": "180",
+     "out": "-0.9999999999999999",
+     "shown": false
+    },
+    {
+     "in": "360",
+     "out": "0.9999999999999998",
+     "shown": false
+    },
+    {
+     "in": "-30.5",
+     "out": "0.7010648288507089",
+     "shown": false
+    }
+   ],
+   "num": true,
+   "starter": "",
+   "solution": "import math\n\nx = math.radians(float(input()))\nprint(math.sin(x) + math.cos(x) + math.tan(x) ** 2)\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/265110/step/7",
+   "id": "t4"
+  },
+  {
+   "type": "task",
+   "title": "Правильный многоугольник 🔶",
+   "html": "<h3>Правильный многоугольник 🔶</h3>\n\n<p>Правильный многоугольник — выпуклый многоугольник, у которого равны все стороны и все углы между смежными сторонами. Площадь правильного многоугольника с длиной стороны a и количеством сторон n вычисляется по формуле:</p>\n\n<p>\\[S = \\dfrac{n \\cdot a^2}{4\\operatorname{tg}\\left(\\dfrac{\\pi}{n}\\right)}\\]Даны два числа: натуральное число n и действительное число a. Напишите программу, которая находит площадь указанного правильного многоугольника.</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаются 2 числа (каждое на отдельной строке): натуральное число n и действительное число a.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести действительное число – площадь многоугольника.</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>3\n2.0</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>1.7320508075688779</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>4\n10.5</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>110.25</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>5\n7.78</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>104.13774429380925</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>17\n100.0</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>227354.9189841655</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>5</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>1000\n45.0</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>161143849.7364349</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "3\n2.0",
+     "out": "1.7320508075688779",
+     "shown": true
+    },
+    {
+     "in": "4\n10.5",
+     "out": "110.25000000000001",
+     "shown": true
+    },
+    {
+     "in": "5\n7.78",
+     "out": "104.13774429380925",
+     "shown": false
+    },
+    {
+     "in": "17\n100.0",
+     "out": "227354.9189841655",
+     "shown": false
+    },
+    {
+     "in": "1000\n45.0",
+     "out": "161143849.7364349",
+     "shown": false
+    },
+    {
+     "in": "6\n1",
+     "out": "2.5980762113533165",
+     "shown": false
+    },
+    {
+     "in": "3\n0.1",
+     "out": "0.004330127018922196",
+     "shown": false
+    },
+    {
+     "in": "100000\n1.5",
+     "out": "1790493109.194774",
+     "shown": false
+    }
+   ],
+   "num": true,
+   "starter": "",
+   "solution": "import math\n\nn = int(input())\na = float(input())\nprint(n * a ** 2 / (4 * math.tan(math.pi / n)))\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/265110/step/8",
+   "id": "t5"
+  },
+  {
+   "type": "task",
+   "title": "Средние значения",
+   "html": "<h3>Средние значения</h3>\n\n<p>В математике выделяют следующие средние значения:</p>\n\n<ul>\n\t<li>среднее арифметическое чисел a и b: \\dfrac{a+b}{2};<br>\n\t </li>\n\t<li>среднее геометрическое чисел a и b: \\sqrt{a\\cdot b};<br>\n\t </li>\n\t<li>среднее гармоническое чисел a и b: \\dfrac{2ab}{a+b};<br>\n\t </li>\n\t<li>среднее квадратичное чисел a и b: \\sqrt{\\dfrac{a^2+b^2}{2}}.</li>\n</ul>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаются два положительных действительных числа a и b​, каждое на отдельной строке.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести 4 числа (каждое на отдельной строке) – среднее арифметическое, геометрическое, гармоническое и квадратичное.</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre><code>1.0\n2.0</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>1.5\n1.4142135623730951\n1.3333333333333333\n1.5811388300841898</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre><code>35.1\n40.3</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>37.7\n37.61023796787252\n37.52068965517241\n37.78954881974644</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre><code>50.0\n25.5</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>37.75\n35.70714214271425\n33.77483443708609\n39.687844486693905</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre><code>225.0\n454.0</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>339.5\n319.60913628993774\n300.8836524300442\n358.28829174283663</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "1.0\n2.0",
+     "out": "1.5\n1.4142135623730951\n1.3333333333333333\n1.5811388300841898",
+     "shown": true
+    },
+    {
+     "in": "35.1\n40.3",
+     "out": "37.7\n37.61023796787252\n37.52068965517241\n37.78954881974644",
+     "shown": true
+    },
+    {
+     "in": "50.0\n25.5",
+     "out": "37.75\n35.70714214271425\n33.77483443708609\n39.687844486693905",
+     "shown": false
+    },
+    {
+     "in": "225.0\n454.0",
+     "out": "339.5\n319.60913628993774\n300.8836524300442\n358.28829174283663",
+     "shown": false
+    },
+    {
+     "in": "1\n1",
+     "out": "1.0\n1.0\n1.0\n1.0",
+     "shown": false
+    },
+    {
+     "in": "0.001\n1000",
+     "out": "500.0005\n1.0\n0.001999998000002\n707.1067811869011",
+     "shown": false
+    },
+    {
+     "in": "7.5\n7.5",
+     "out": "7.5\n7.5\n7.5\n7.5",
+     "shown": false
+    },
+    {
+     "in": "123456.789\n0.5",
+     "out": "61728.6445\n248.45199636952006\n0.9999959500163655\n87297.13268613271",
+     "shown": false
+    }
+   ],
+   "num": true,
+   "starter": "",
+   "solution": "import math\n\na = float(input())\nb = float(input())\nprint((a + b) / 2)\nprint(math.sqrt(a * b))\nprint(2 * a * b / (a + b))\nprint(math.sqrt((a ** 2 + b ** 2) / 2))\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/265110/step/9",
+   "id": "t6"
+  },
+  {
+   "type": "task",
+   "title": "Квадратное уравнение 🌶️🌶️",
+   "html": "<h3> Квадратное уравнение 🌶️🌶️</h3>\n\n<p>Даны три действительных числа <em><em><em><em>\\( a \\)</em></em></em></em>, <em><em><em><em>\\( b \\)</em></em></em></em>, <em><em><em><em>\\( c \\)</em></em></em></em>. Напишите программу, которая находит действительные корни <a href=\"https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D0%B4%D1%80%D0%B0%D1%82%D0%BD%D0%BE%D0%B5_%D1%83%D1%80%D0%B0%D0%B2%D0%BD%D0%B5%D0%BD%D0%B8%D0%B5\" target=\"_blank\" rel=\"noopener noreferrer\">квадратного уравнения</a>:\\[ax^2 + bx + c = 0\\]Если уравнение имеет один корень, то нужно вывести его, а если уравнение имеет два корня, то следует вывести их <strong>в порядке возрастания</strong>, каждый на отдельной строке. При этом если уравнение не имеет действительных корней, то программа должна вывести текст «Нет корней» (без кавычек).</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаются три действительных числа \\(a \\neq 0, \\, b, \\, c\\), каждое на отдельной строке.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести действительные числа – корни уравнения, – каждый на отдельной строке, в порядке возрастания, если они существуют, или текст «Нет корней» (без кавычек) в противном случае.</p>\n\n<p><strong>Примечание.</strong> Количество действительных корней квадратного уравнения определяется дискриминантом, который вычисляется по следующей формуле:</p>\n\n<p>\\[D = b^2-4ac\\]</p>\n\n<ul>\n\t<li>если \\(D &lt; 0\\), то уравнение не имеет действительных корней</li>\n\t<li>если \\(D = 0\\), то уравнение имеет один действительный корень, который вычисляется по следующей формуле:</li>\n</ul>\n\n<p>\\[x = -\\dfrac{b}{2a}\\]</p>\n\n<ul>\n\t<li>если \\(D &gt; 0\\), уравнение имеет два действительных корня, которые вычисляются по следующим формулам:</li>\n</ul>\n\n<p>\\[x_1 = \\dfrac{-b - \\sqrt{D}}{2a}, \\,\\,\\, x_2 = \\dfrac{-b + \\sqrt{D}}{2a}\\]</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>1\n2\n1</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>-1.0</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>1\n-7.5\n3</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>0.4239663260874824\n7.076033673912518</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>-4\n12\n-9</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>1.5</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>1\n0\n0</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>0</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>5</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>0.1\n-1.5\n10</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>Нет корней</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>6</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>0.1\n-2\n0.999</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>0.51264\n19.4874</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>7</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>-5.64671390542564\n7.90460919676605\n-2.10960556210672</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>0.358897\n1.04096</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>8</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>-7.10198466858238\n1.68832342688049\n9.61165416968306</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>-1.05054\n1.28827</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "1\n2\n1",
+     "out": "-1.0",
+     "shown": true
+    },
+    {
+     "in": "1\n-7.5\n3",
+     "out": "0.4239663260874824\n7.076033673912518",
+     "shown": true
+    },
+    {
+     "in": "-4\n12\n-9",
+     "out": "1.5",
+     "shown": false
+    },
+    {
+     "in": "1\n0\n0",
+     "out": "-0.0",
+     "shown": false
+    },
+    {
+     "in": "0.1\n-1.5\n10",
+     "out": "Нет корней",
+     "shown": false
+    },
+    {
+     "in": "0.1\n-2\n0.999",
+     "out": "0.5126399878575283\n19.48736001214247",
+     "shown": false
+    },
+    {
+     "in": "-5.64671390542564\n7.90460919676605\n-2.10960556210672",
+     "out": "0.35889742396881147\n1.0409626236902196",
+     "shown": false
+    },
+    {
+     "in": "-7.10198466858238\n1.68832342688049\n9.61165416968306",
+     "out": "-1.050540545337323\n1.2882661256739383",
+     "shown": false
+    },
+    {
+     "in": "1\n0\n-4",
+     "out": "-2.0\n2.0",
+     "shown": false
+    },
+    {
+     "in": "2\n0\n8",
+     "out": "Нет корней",
+     "shown": false
+    },
+    {
+     "in": "-1\n0\n9",
+     "out": "-3.0\n3.0",
+     "shown": false
+    }
+   ],
+   "num": true,
+   "starter": "",
+   "solution": "import math\n\na = float(input())\nb = float(input())\nc = float(input())\nd = b ** 2 - 4 * a * c\nif d < 0:\n    print('Нет корней')\nelif d == 0:\n    print(-b / (2 * a))\nelse:\n    x1 = (-b - math.sqrt(d)) / (2 * a)\n    x2 = (-b + math.sqrt(d)) / (2 * a)\n    print(min(x1, x2))\n    print(max(x1, x2))\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/265110/step/10",
+   "id": "t7"
+  },
+  {
+   "type": "html",
+   "title": "Глоссарий",
+   "html": "<p><strong>✅ Модуль <code>math</code></strong> – один из наиважнейших в Python. Этот модуль предоставляет обширный функционал для проведения вычислений с действительными числами.</p>\n\n<details><summary><strong>Наиболее часто используемые функции модуля <code>math</code></strong></summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Функция</th>\n\t\t\t<th>Описание</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td><strong>Округления</strong></td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td><code>floor(x)</code></td>\n\t\t\t<td>Округляет число <code>x</code> вниз («пол»)</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td><code>ceil(x)</code></td>\n\t\t\t<td>Округляет число <code>x</code> вверх («потолок»)</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td><strong>Корни, логарифмы, степени и факториал</strong></td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td><code>sqrt(x)</code></td>\n\t\t\t<td>Квадратный корень числа <code>x</code></td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td><code>pow(x, n)</code></td>\n\t\t\t<td>Возведение числа <code>x</code> в степень <code>n</code></td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td><code>log(x)</code></td>\n\t\t\t<td>Натуральный логарифм числа <code>x</code>. Основание натурального логарифма равно числу <code>e</code></td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td><code>log10(x)</code></td>\n\t\t\t<td>Десятичный логарифм числа <code>x</code>. Основание десятичного логарифма равно числу 10</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td><code>log(x, b)</code></td>\n\t\t\t<td>Логарифм числа <code>x</code> по основанию <code>b</code></td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td><code>factorial(n)</code></td>\n\t\t\t<td>Факториал натурального числа <code>n</code></td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td><strong>Тригонометрия</strong></td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td><code>degrees(x)</code></td>\n\t\t\t<td>Преобразует угол <code>x</code>, заданный в радианах, в градусы</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td><code>radians(x)</code></td>\n\t\t\t<td>Преобразует угол <code>x</code>, заданный в градусах, в радианы</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td><code>cos(x)</code></td>\n\t\t\t<td>Косинус угла <code>x</code>, задаваемого в радианах</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td><code>sin(x)</code></td>\n\t\t\t<td>Синус угла <code>x</code>, задаваемого в радианах</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td><code>tan(x)</code></td>\n\t\t\t<td>Тангенс угла <code>x</code>, задаваемого в радианах</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td><code>acos(x)</code></td>\n\t\t\t<td>Возвращает угол в радианах от \\(0\\) до \\(\\pi\\), <code>cos</code> которого равен <code>x</code></td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td><code>asin(x)</code></td>\n\t\t\t<td>Возвращает угол в радианах от \\(- \\frac{\\pi}{2}\\) до \\(\\frac{\\pi}{2}\\), <code>sin</code> которого равен <code>x</code></td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td><code>atan(x)</code></td>\n\t\t\t<td>Возвращает угол в радианах от \\(- \\frac{\\pi}{2}\\) до \\(\\frac{\\pi}{2}\\), <code>tan</code> которого равен <code>x</code></td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td><code>atan2(y, x)</code></td>\n\t\t\t<td>Полярный угол (в радианах) точки с координатами <code>(x, y)</code></td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>\n\n<p><strong>✅ Подключение модуля:</strong></p>\n\n<pre><code>import math                  # использовать функции нужно с указанием названия модуля с точкой\n\nfrom math import sqrt, ceil  # позволяет не писать название модуля и символ точки\n\nfrom math import *           # позволяет не писать название модуля и символ точки, \n                             # импорт всех функций (не рекомендуется)</code></pre>\n\n<p><strong>✅ Математические константы </strong>модуля<strong> </strong><code>math</code>:</p>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>     Константа   </th>\n\t\t\t<th>Описание</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td><code>pi</code></td>\n\t\t\t<td>Число \\pi = 3.141592653589793</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td><code>e</code></td>\n\t\t\t<td>Число e = 2.718281828459045 (<a href=\"https://ru.wikipedia.org/wiki/E_(%D1%87%D0%B8%D1%81%D0%BB%D0%BE)\" target=\"_blank\" rel=\"noopener noreferrer\">константа Эйлера</a>)</td>\n\t\t</tr>\n\t</tbody>\n</table>\n\n<h3>❤️ Happy Pythoning! 🐍</h3>",
+   "id": "r2"
+  }
+ ]
+}

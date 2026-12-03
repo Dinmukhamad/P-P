@@ -1,0 +1,694 @@
+{
+ "id": "13-2",
+ "num": "13.2",
+ "title": "Функции с параметрами",
+ "section": "Функции",
+ "goal": "Урок 13.2 курса «Поколение Python». Задачи проверяются прямо здесь: эталоны и тесты написаны для этого сайта.",
+ "source": "https://stepik.org/lesson/333525/step/1",
+ "steps": [
+  {
+   "type": "html",
+   "title": "Тема урока: функции с параметрами",
+   "html": "<ol>\n\t<li>Функции с параметрами</li>\n\t<li>Область видимости параметрической переменной</li>\n\t<li>Решение задач</li>\n</ol>\n\n<p><strong>Аннотация.</strong> Создание пользовательских функций с параметрами. </p>\n\n<h3>Функции с параметрами</h3>\n\n<p>В предыдущем уроке мы определили функцию <code>draw_box()</code>, которая выводит звездный прямоугольник с размерами 5 \\times 7:</p>\n\n<pre><code>def draw_box():\n    for i in range(5):\n        print('*' * 7)</code></pre>\n\n<p>Было бы намного удобнее, если бы функция <code>draw_box()</code> выводила прямоугольник с произвольными размерами. И действительно, функции могут принимать входные параметры, что делает их более гибкими.</p>\n\n<p>Функции с параметрами объявляются так же как функции без параметров, только с указанием в скобках:</p>\n\n<pre><code>def название_функции(параметры):\n    блок кода</code></pre>\n\n<p><img src=\"https://ucarecdn.stepik.net/eb433369-43e4-46c0-a77d-cc2836431885/\" alt=\"\" loading=\"lazy\"></p>\n\n<p>Давайте перепишем предыдущую версию функции <code>draw_box()</code> так, чтобы она принимала параметры, задающие высоту и ширину прямоугольника:</p>\n\n<pre><code>def draw_box(height, width):    # функция принимает два параметра\n    for i in range(height):\n        print('*' * width)</code></pre>\n\n<p>Теперь наша функция <code>draw_box()</code> принимает два целочисленных параметра <code>height</code> – высота прямоугольника и <code>width</code> – ширина прямоугольника, и для ее вызова нам нужно обязательно их указать.</p>\n\n<p>Чтобы вывести звездный прямоугольник размерами 5 на 7 мы пишем код:</p>\n\n<pre><code>draw_box(5, 7)</code></pre>\n\n<p>Результатом такого вызова функции <code>draw_box(5, 7)</code> будет:</p>\n\n<pre><code>*******\n*******\n*******\n*******\n*******</code></pre>\n\n<p>Чтобы вывести прямоугольник размерами 10 на 15, мы пишем код:</p>\n\n<pre><code>draw_box(10, 15)</code></pre>\n\n<p>Результатом такого вызова функции <code>draw_box(10, 15)</code> будет:</p>\n\n<pre><code>***************\n***************\n***************\n***************\n***************\n***************\n***************\n***************\n***************\n***************</code></pre>\n\n<p>Теперь с помощью нашей новой версии функции <code>draw_box()</code> можем в одной программе выводить прямоугольники разных размеров.</p>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>draw_box(3, 3)\nprint()\ndraw_box(5, 5)\nprint()\ndraw_box(4, 10)</code></pre>\n\n<p>выводит:</p>\n\n<pre><code>***\n***\n***\n\n*****\n*****\n*****\n*****\n*****\n\n**********\n**********\n**********\n**********</code></pre>\n\n<p>На место параметров мы можем подставлять не только целочисленные константы, но и значения переменных.</p>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>n = 3\nm = 9\ndraw_box(n, m)</code></pre>\n\n<p>выводит:</p>\n\n<pre><code>*********\n*********\n*********</code></pre>\n\n<h3>Еще примеры</h3>\n\n<p>Напишем функцию <code>print_hello(n)</code>, которая принимает одно натуральное число n и печатает слово <code>Hello</code> ровно n раз.</p>\n\n<pre><code>def print_hello(n):\n    print('Hello' * n)</code></pre>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>print_hello(3)\nprint_hello(5)\ntimes = 2\nprint_hello(times)</code></pre>\n\n<p>выводит:</p>\n\n<pre><code>HelloHelloHello\nHelloHelloHelloHelloHello\nHelloHello</code></pre>\n\n<p>Функцию <code>print_hello()</code> можно сделать более гибкой, если передавать в нее еще один параметр – текст для вывода:</p>\n\n<pre><code>def print_text(txt, n):\n    print(txt * n)</code></pre>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>print_text('Hello', 5)\nprint_text('A', 10)</code></pre>\n\n<p>выводит:</p>\n\n<pre><code>HelloHelloHelloHelloHello\nAAAAAAAAAA</code></pre>\n\n<h3>Параметры VS аргументы</h3>\n\n<p><strong>Аргумент</strong> – это любая порция данных, которая передается в функцию, когда функция вызывается. <strong>Параметр</strong> – это переменная, которая получает аргумент, переданный в функцию.</p>\n\n<p>Для функции <code>draw_box(height, width)</code>:</p>\n\n<pre><code>​def draw_box(height, width):\n    for i in range(height):\n        print('*' * width)</code></pre>\n\n<p>параметрами являются переменные <code>height</code> и <code>width</code>.</p>\n\n<p>В момент вызова функции <code>draw_box(height, width)</code>:</p>\n\n<pre><code>height = 10\ndraw_box(height, 9)</code></pre>\n\n<p>аргументами являются <code>height</code> и <code>9</code>.</p>\n\n<p><img src=\"https://ucarecdn.stepik.net/d81e5ef8-1ca6-46c0-83aa-5805225cb094/\" alt=\"\" loading=\"lazy\">    Параметры функций часто называют <strong>параметрическими переменными</strong>.</p>\n\n<h3>Внесение изменений в параметры</h3>\n\n<p>Когда аргумент передается в функцию, параметрическая переменная функции будет ссылаться на значение этого аргумента. Однако любые изменения, которые вносятся в параметрическую переменную, не будут влиять на аргумент.</p>\n\n<p>Приведённый ниже код:</p>\n\n<pre><code>def draw_box(height, width):\n    height = 2\n    width = 10\n    for i in range(height):\n        print('*' * width)\n\nn = 5\nm = 7\ndraw_box(n, m)\nprint(n, m)</code></pre>\n\n<p>выводит:</p>\n\n<pre><code>**********\n**********\n5 7</code></pre>\n\n<p>В теле функции вносятся изменения в значения параметрических переменных <code>height</code> и <code>width</code>, однако это никак не повлияло на значение переменных <code>n</code> и <code>m</code> из основной программы, которые передавались в качестве аргументов в функцию <code>draw_box()</code>.</p>\n\n<h3>Примечание</h3>\n\n<p><strong>Примечание 1.</strong> Функции в Python могут принимать сколько угодно параметров.</p>\n\n<p><strong>Примечание 2.</strong> Иногда вместо параметров и аргументов говорят о <strong>формальных параметрах</strong> и <strong>фактических параметрах</strong>. Формальные параметры – переменные, которые мы пишем при описании функции. Фактические параметры – то, что реально подставляется при вызове функции.</p>\n\n<h3>❤️ Happy Pythoning! 🐍</h3>",
+   "id": "r1"
+  },
+  {
+   "type": "choice",
+   "title": "Порция данных, которая отправляется в функцию в момент её вызова, называется",
+   "html": "<p>Порция данных, которая отправляется в функцию в момент её вызова, называется</p>",
+   "link": "https://stepik.org/lesson/333525/step/2",
+   "options": [
+    "заголовок",
+    "пакет",
+    "параметр",
+    "аргумент"
+   ],
+   "right": [
+    3
+   ],
+   "multiple": false,
+   "id": "q1"
+  },
+  {
+   "type": "choice",
+   "title": "Особая переменная, которая получает порцию данных, когда вызывается функция, называется",
+   "html": "<p>Особая переменная, которая получает порцию данных, когда вызывается функция, называется</p>",
+   "link": "https://stepik.org/lesson/333525/step/3",
+   "options": [
+    "пакет",
+    "аргумент",
+    "параметр",
+    "заголовок"
+   ],
+   "right": [
+    2
+   ],
+   "multiple": false,
+   "id": "q2"
+  },
+  {
+   "type": "choice",
+   "title": "Какое максимальное количество аргументов может принимать функция в Python?",
+   "html": "<p>Какое максимальное количество аргументов может принимать функция в Python?</p>",
+   "link": "https://stepik.org/lesson/333525/step/4",
+   "options": [
+    "0",
+    "1",
+    "2",
+    "255",
+    "256",
+    "999",
+    "1000",
+    "бесконечное количество"
+   ],
+   "right": [
+    7
+   ],
+   "multiple": false,
+   "id": "q3"
+  },
+  {
+   "type": "matching",
+   "title": "Взгляните на приведённый ниже заголовок функции",
+   "html": "<p>Взгляните на приведённый ниже заголовок функции:</p>\n\n<pre><code>def my_function(a, b, с):</code></pre>\n\n<p>Теперь взгляните на вызов этой функции:</p>\n\n<pre><code>my_function(3, 2, 1)</code></pre>\n\n<p>Какие значения будут присвоены параметрам <code>a, b, c</code>, когда вызов исполнится?</p>",
+   "link": "https://stepik.org/lesson/333525/step/5",
+   "first": [
+    "<code>a</code>",
+    "<code>b</code>",
+    "<code>c</code>"
+   ],
+   "second": [
+    "<code>1</code>",
+    "<code>2</code>",
+    "<code>3</code>"
+   ],
+   "second_text": [
+    "1",
+    "2",
+    "3"
+   ],
+   "match": [
+    2,
+    1,
+    0
+   ],
+   "id": "q4"
+  },
+  {
+   "type": "input",
+   "title": "Взгляните на приведённое ниже определение функции",
+   "html": "<p>Взгляните на приведённое ниже определение функции:</p>\n\n<pre><code>def print_number(a, b, c):\n    d = (a + c) // b\n    print(d)</code></pre>\n\n<p>Какое значение будет показано после вызова функции <code>print_number(2, 3, 11)</code>?</p>",
+   "answer": "4",
+   "numeric": false,
+   "id": "q5"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>def change_us(a, b):\n    a = 0\n    b = 0\n    print(a, b)\n\nx = 1\ny = 7\nprint(x, y)\nchange_us(x, y)\nprint(x, y)</code></pre>",
+   "link": "https://stepik.org/lesson/333525/step/7",
+   "options": [
+    "<code>1 7 <br> 1 0 <br> 1 7</code>",
+    "<code>1 7 <br> 0 0 <br> 0 0</code>",
+    "<code>1 7 <br> 1 7 <br> 1 7</code>",
+    "<code>1 7 <br> 0 0 <br> 1 7</code>",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    3
+   ],
+   "multiple": false,
+   "id": "q6"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>def print_text(text, num):\n    while num &gt; 0:\n        print(text, end='')\n        num -= 1\n\nprint_text('Python', 4)</code></pre>",
+   "link": "https://stepik.org/lesson/333525/step/8",
+   "options": [
+    "<code>PythonPythonPython</code>",
+    "<code>PythonPythonPythonPython</code>",
+    "<code>PythonPythonPythonPythonPython​​​​​​​</code>",
+    "<code>Python</code>"
+   ],
+   "right": [
+    1
+   ],
+   "multiple": false,
+   "id": "q7"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>def print_double(num):\n    num *= 2\n    print(num)\n\nnum = 10\nprint_double(num)\nprint(num)</code></pre>",
+   "link": "https://stepik.org/lesson/333525/step/9",
+   "options": [
+    "<code>10<br>20</code>",
+    "<code>20<br>10</code>",
+    "<code>100<br>10</code>",
+    "<code>20<br>20</code>",
+    "<code>None<br>20</code>",
+    "<code>None<br>10</code>",
+    "<code>100<br>100</code>",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    1
+   ],
+   "multiple": false,
+   "id": "q8"
+  },
+  {
+   "type": "choice",
+   "title": "Что покажет приведённый ниже код?",
+   "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>def triple(num):\n    num *= 3\n\nnum = 10\ntriple(num)\nprint(num)</code></pre>",
+   "link": "https://stepik.org/lesson/333525/step/10",
+   "options": [
+    "<code>10</code>",
+    "<code>30</code>",
+    "<code>1000</code>",
+    "<code>None</code>",
+    "<code>30<br>10</code>",
+    "<code>None<br>10</code>",
+    "произойдёт ошибка"
+   ],
+   "right": [
+    0
+   ],
+   "multiple": false,
+   "id": "q9"
+  },
+  {
+   "type": "choice",
+   "title": "Выберите все корректные объявления функций",
+   "html": "<p>Выберите все корректные объявления функций.</p>\n\n<ol>\n\t<li>\n\t<pre><code>def sum(a, b):\n    print(a + b)</code></pre>\n\t</li>\n\t<li>\n\t<pre><code>def div a, b:\n    pass</code></pre>\n\t</li>\n\t<li>\n\t<pre><code>def print_hello(name):\n    print(f'Hello, {name}!')</code></pre>\n\t</li>\n\t<li>\n\t<pre><code>def mult(a, b)\n    print(a * b)</code></pre>\n\t</li>\n\t<li>\n\t<pre><code>print_digits(num):\n    print(*list(str(num)))</code></pre>\n\t</li>\n\t<li>\n\t<pre><code>def print_info(name; age):\n    print(f'My name is {name} and I am {age} years old.')</code></pre>\n\n\t\n\t</li>\n</ol>",
+   "link": "https://stepik.org/lesson/333525/step/11",
+   "options": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "right": [
+    0,
+    2
+   ],
+   "multiple": true,
+   "id": "q10"
+  },
+  {
+   "type": "matching",
+   "title": "В программе объявлена функция",
+   "html": "<p>В программе объявлена функция:</p>\n\n<pre><code>def print_result(x, y):\n    print(x - 2 * y)\n</code></pre>\n\n<p>Соотнесите вызов функции с результатом её вывода.</p>",
+   "link": "https://stepik.org/lesson/333525/step/12",
+   "first": [
+    "<code>print_result(7, 4)</code>",
+    "<code>print_result(1, 2)</code>",
+    "<code>print_result(1, 0)</code>",
+    "<code>print_result(0, 0)</code>",
+    "<code>print_result(-1, -3)</code>"
+   ],
+   "second": [
+    "<code>-1</code>",
+    "<code>5</code>",
+    "<code>1</code>",
+    "<code>-3</code>",
+    "<code>0</code>"
+   ],
+   "second_text": [
+    "-1",
+    "5",
+    "1",
+    "-3",
+    "0"
+   ],
+   "match": [
+    0,
+    3,
+    2,
+    4,
+    1
+   ],
+   "id": "q11"
+  },
+  {
+   "type": "matching",
+   "title": "В программе объявлена функция",
+   "html": "<p>В программе объявлена функция:</p>\n\n<pre><code>def print_result(x, y):\n    print(2 * x + y)</code></pre>\n\n<p>Соотнесите вызов функции с результатом её вывода.</p>",
+   "link": "https://stepik.org/lesson/333525/step/13",
+   "first": [
+    "<code>print_result('1', '2')</code>",
+    "<code>print_result([1], [2])</code>",
+    "<code>print_result(1, 100)</code>",
+    "<code>print_result(['t', 'p'], [])</code>",
+    "<code>print_result(['t'], ['p', 'p'])</code>"
+   ],
+   "second": [
+    "<code>['t', 'p', 't', 'p']</code>",
+    "<code>102</code>",
+    "<code>['t', 't', 'p', 'p']</code>",
+    "<code>[1, 1, 2]</code>",
+    "<code>112</code>"
+   ],
+   "second_text": [
+    "['t', 'p', 't', 'p']",
+    "102",
+    "['t', 't', 'p', 'p']",
+    "[1, 1, 2]",
+    "112"
+   ],
+   "match": [
+    4,
+    3,
+    1,
+    0,
+    2
+   ],
+   "id": "q12"
+  },
+  {
+   "type": "task",
+   "title": "ФИО",
+   "html": "<h3>ФИО</h3>\n\n<p>Напишите функцию <code>print_fio(name, surname, patronymic)</code>, которая принимает три параметра:</p>\n\n<ul>\n\t<li><code>name</code> – имя человека;</li>\n\t<li><code>surname</code> – фамилия человека;</li>\n\t<li><code>patronymic</code> – отчество человека;</li>\n</ul>\n\n<p>а затем выводит на печать ФИО человека.</p>\n\n<p><strong>Примечание.</strong> Предусмотрите тот факт, что все три буквы в ФИО должны иметь верхний регистр.</p>\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\t\t<tr>\n\t\t<td>1</td>\n\t\t<td><pre><code>Александр\nПушкин\nСергеевич</code></pre></td>\n\t\t<td><pre><code>ПАС</code></pre></td>\n\t</tr>\n\t\t<tr>\n\t\t<td>2</td>\n\t\t<td><pre><code>тимур\nГуев\nахсарбекович</code></pre></td>\n\t\t<td><pre><code>ГТА</code></pre></td>\n\t</tr>\n\t\t<tr>\n\t\t<td>3</td>\n\t\t<td><pre><code>Николай\nгоголь\nВасильевич</code></pre></td>\n\t\t<td><pre><code>ГНВ</code></pre></td>\n\t</tr>\n\t\t<tr>\n\t\t<td>4</td>\n\t\t<td><pre><code>светлана\nгергиева\nгеоргиевна</code></pre></td>\n\t\t<td><pre><code>ГСГ</code></pre></td>\n\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "Александр\nПушкин\nСергеевич",
+     "out": "ПАС",
+     "shown": true
+    },
+    {
+     "in": "тимур\nГуев\nахсарбекович",
+     "out": "ГТА",
+     "shown": true
+    },
+    {
+     "in": "Николай\nгоголь\nВасильевич",
+     "out": "ГНВ",
+     "shown": false
+    },
+    {
+     "in": "светлана\nгергиева\nгеоргиевна",
+     "out": "ГСГ",
+     "shown": false
+    },
+    {
+     "in": "иван\nиванов\nиванович",
+     "out": "ИИИ",
+     "shown": false
+    },
+    {
+     "in": "A\nB\nC",
+     "out": "BAC",
+     "shown": false
+    },
+    {
+     "in": "Лев\nТолстой\nНиколаевич",
+     "out": "ТЛН",
+     "shown": false
+    },
+    {
+     "in": "мария\nСклодовская\nкюри",
+     "out": "СМК",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "# объявление функции\ndef print_fio(name, surname, patronymic):\n    pass\n\n# считываем данные\nname, surname, patronymic = input(), input(), input()\n\n# вызываем функцию\nprint_fio(name, surname, patronymic)",
+   "solution": "# объявление функции\ndef print_fio(name, surname, patronymic):\n    print(surname[0].upper() + name[0].upper() + patronymic[0].upper())\n\n# считываем данные\nname, surname, patronymic = input(), input(), input()\n\n# вызываем функцию\nprint_fio(name, surname, patronymic)\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/333525/step/14",
+   "id": "t1"
+  },
+  {
+   "type": "task",
+   "title": "Посчитай регистры 🔤",
+   "html": "<h3>Посчитай регистры 🔤</h3>\n\n<p>Хороший пароль должен содержать буквы как в верхнем, так и в нижнем регистре. Чтобы проверить, является ли пароль хорошим, нужно посчитать регистры. 😃</p>\n\n<p>Напишите функцию <code>print_case_counts(s)</code>, которая принимает на вход строку <code>s</code> и выводит для неё текст в следующем формате:</p>\n\n<pre><code>Букв в верхнем регистре: &lt;U&gt;\nБукв в нижнем регистре: &lt;L&gt;</code></pre>\n\n<p>где <code>&lt;U&gt;</code>, <code>&lt;L&gt;</code> – количество букв в верхнем и нижнем регистрах соответственно.</p>\n\n<p><strong>Примечание.</strong> Обратите внимание на то, что ваша функция должна <strong>игнорировать</strong> любые небуквенные символы, так как они не имеют регистра.</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>QwErTy_123</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>Букв в верхнем регистре: 3\nБукв в нижнем регистре: 3</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>9_8_7_ЙцукенГШщз!</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>Букв в верхнем регистре: 3\nБукв в нижнем регистре: 7</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>++best_eVer_pasSword_$78</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>Букв в верхнем регистре: 2\nБукв в нижнем регистре: 14</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>fd-7lg-td0_vF54Kds-fgmd+aEJ/NF#5hvq!4x</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>Букв в верхнем регистре: 6\nБукв в нижнем регистре: 18</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>5</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>Mdf@s7gfEg%W3n4Df_ds*D62kl;lf6-sdfDnkas4-SWfds5fDSA6-</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>Букв в верхнем регистре: 11\nБукв в нижнем регистре: 25</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "QwErTy_123",
+     "out": "Букв в верхнем регистре: 3\nБукв в нижнем регистре: 3",
+     "shown": true
+    },
+    {
+     "in": "9_8_7_ЙцукенГШщз!",
+     "out": "Букв в верхнем регистре: 3\nБукв в нижнем регистре: 7",
+     "shown": true
+    },
+    {
+     "in": "++best_eVer_pasSword_$78",
+     "out": "Букв в верхнем регистре: 2\nБукв в нижнем регистре: 14",
+     "shown": false
+    },
+    {
+     "in": "fd-7lg-td0_vF54Kds-fgmd+aEJ/NF#5hvq!4x",
+     "out": "Букв в верхнем регистре: 6\nБукв в нижнем регистре: 18",
+     "shown": false
+    },
+    {
+     "in": "Mdf@s7gfEg%W3n4Df_ds*D62kl;lf6-sdfDnkas4-SWfds5fDSA6-",
+     "out": "Букв в верхнем регистре: 11\nБукв в нижнем регистре: 25",
+     "shown": false
+    },
+    {
+     "in": "12345",
+     "out": "Букв в верхнем регистре: 0\nБукв в нижнем регистре: 0",
+     "shown": false
+    },
+    {
+     "in": "ABC",
+     "out": "Букв в верхнем регистре: 3\nБукв в нижнем регистре: 0",
+     "shown": false
+    },
+    {
+     "in": "abcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZabcXYZ",
+     "out": "Букв в верхнем регистре: 3000\nБукв в нижнем регистре: 3000",
+     "shown": false
+    },
+    {
+     "in": "Привет, Мир!",
+     "out": "Букв в верхнем регистре: 2\nБукв в нижнем регистре: 7",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "# объявление функции\ndef print_case_counts(s):\n    pass\n\n# считываем данные\ns = input()\n\n# вызываем функцию\nprint_case_counts(s)",
+   "solution": "# объявление функции\ndef print_case_counts(s):\n    upper = 0\n    lower = 0\n    for c in s:\n        if c.isupper():\n            upper += 1\n        elif c.islower():\n            lower += 1\n    print('Букв в верхнем регистре:', upper)\n    print('Букв в нижнем регистре:', lower)\n\n# считываем данные\ns = input()\n\n# вызываем функцию\nprint_case_counts(s)\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/333525/step/15",
+   "id": "t2"
+  },
+  {
+   "type": "task",
+   "title": "Сумма цифр",
+   "html": "<h3>Сумма цифр</h3>\n\n<p>Напишите функцию <code>print_digit_sum(num)</code>, которая принимает одно натуральное число <code>num</code> и выводит на печать сумму его цифр.</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>12345</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>15</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>12</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>3</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>7</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>7</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>911</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>11</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>5</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>111222333444555666777888999000</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>135</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "12345",
+     "out": "15",
+     "shown": true
+    },
+    {
+     "in": "12",
+     "out": "3",
+     "shown": true
+    },
+    {
+     "in": "7",
+     "out": "7",
+     "shown": true
+    },
+    {
+     "in": "911",
+     "out": "11",
+     "shown": false
+    },
+    {
+     "in": "111222333444555666777888999000",
+     "out": "135",
+     "shown": false
+    },
+    {
+     "in": "1",
+     "out": "1",
+     "shown": false
+    },
+    {
+     "in": "10",
+     "out": "1",
+     "shown": false
+    },
+    {
+     "in": "999999999",
+     "out": "81",
+     "shown": false
+    },
+    {
+     "in": "1000000000000",
+     "out": "1",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "# объявление функции\ndef print_digit_sum(num):\n    pass\n\n# считываем данные\nn = int(input())\n\n# вызываем функцию\nprint_digit_sum(n)",
+   "solution": "# объявление функции\ndef print_digit_sum(num):\n    total = 0\n    while num > 0:\n        total += num % 10\n        num //= 10\n    print(total)\n\n# считываем данные\nn = int(input())\n\n# вызываем функцию\nprint_digit_sum(n)\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/333525/step/16",
+   "id": "t3"
+  },
+  {
+   "type": "task",
+   "title": "Отсортируй и выведи 📶",
+   "html": "<h3>Отсортируй и выведи 📶</h3>\n\n<p>Напишите функцию <code>print_sorted_hyphen(s)</code>, которая принимает строку <code>s</code>, состоящую из слов, разделённых дефисами, и выводит эти слова на одной строке в лексикографическом порядке, разделённые дефисами.</p>\n\n<p><strong>Примечание.</strong> Гарантируется, что в последовательности будет более одного слова.</p>\n<details><summary>Тестовые данные 🟢</summary>\n\n    <table>\n        <thead>\n            <tr>\n                <th>Номер теста</th>\n                <th>Входные данные</th>\n                <th>Выходные данные</th>\n            </tr>\n        </thead>\n        <tbody>\t\t<tr>\n            <td>1</td>\n            <td><pre><code>orange-apple-avocado-plum-cherry</code></pre></td>\n            <td><pre><code>apple-avocado-cherry-orange-plum</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>2</td>\n            <td><pre><code>Сослан-Света-Валера-Артур-Антон</code></pre></td>\n            <td><pre><code>Антон-Артур-Валера-Света-Сослан</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>3</td>\n            <td><pre><code>Пермь-Казань-Ижевск-Оренбург</code></pre></td>\n            <td><pre><code>Ижевск-Казань-Оренбург-Пермь</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>4</td>\n            <td><pre><code>магний-кальций</code></pre></td>\n            <td><pre><code>кальций-магний</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>5</td>\n            <td><pre><code>огонь-воздух-земля-вода</code></pre></td>\n            <td><pre><code>вода-воздух-земля-огонь</code></pre></td>\n        </tr>\n\t</tbody>\n    </table>\n    </details>",
+   "tests": [
+    {
+     "in": "orange-apple-avocado-plum-cherry",
+     "out": "apple-avocado-cherry-orange-plum",
+     "shown": true
+    },
+    {
+     "in": "Сослан-Света-Валера-Артур-Антон",
+     "out": "Антон-Артур-Валера-Света-Сослан",
+     "shown": true
+    },
+    {
+     "in": "Пермь-Казань-Ижевск-Оренбург",
+     "out": "Ижевск-Казань-Оренбург-Пермь",
+     "shown": true
+    },
+    {
+     "in": "магний-кальций",
+     "out": "кальций-магний",
+     "shown": false
+    },
+    {
+     "in": "огонь-воздух-земля-вода",
+     "out": "вода-воздух-земля-огонь",
+     "shown": false
+    },
+    {
+     "in": "b-a",
+     "out": "a-b",
+     "shown": false
+    },
+    {
+     "in": "a-a-a",
+     "out": "a-a-a",
+     "shown": false
+    },
+    {
+     "in": "zebra-Apple-mango-banana",
+     "out": "Apple-banana-mango-zebra",
+     "shown": false
+    },
+    {
+     "in": "один-два-три-четыре-пять-шесть",
+     "out": "два-один-пять-три-четыре-шесть",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "# объявление функции\ndef print_sorted_hyphen(s):\n    pass\n\n# считываем данные\ns = input()\n\n# вызываем функцию\nprint_sorted_hyphen(s)",
+   "solution": "# объявление функции\ndef print_sorted_hyphen(s):\n    words = s.split('-')\n    words.sort()\n    print('-'.join(words))\n\n# считываем данные\ns = input()\n\n# вызываем функцию\nprint_sorted_hyphen(s)\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/333525/step/17",
+   "id": "t4"
+  },
+  {
+   "type": "task",
+   "title": "Звёздный треугольник ⭐",
+   "html": "<h3>Звёздный треугольник ⭐</h3>\n\n<p>Напишите функцию <code>draw_triangle(fill, base)</code>, которая принимает два параметра:</p>\n\n<ul>\n\t<li><code>fill</code> – символ заполнитель;</li>\n\t<li><code>base</code> – величина основания равнобедренного треугольника;</li>\n</ul>\n\n<p>а затем выводит его.</p>\n\n<p><strong>Примечание.</strong> Гарантируется, что основание треугольника – нечётное число.</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>*\n9</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>*\n**\n***\n****\n*****\n****\n***\n**\n*</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>+\n5</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>+\n++\n+++\n++\n+</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>?\n7</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>?\n??\n???\n????\n???\n??\n?</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>.\n11</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>.\n..\n...\n....\n.....\n......\n.....\n....\n...\n..\n.</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "*\n9",
+     "out": "*\n**\n***\n****\n*****\n****\n***\n**\n*",
+     "shown": true
+    },
+    {
+     "in": "+\n5",
+     "out": "+\n++\n+++\n++\n+",
+     "shown": true
+    },
+    {
+     "in": "?\n7",
+     "out": "?\n??\n???\n????\n???\n??\n?",
+     "shown": true
+    },
+    {
+     "in": ".\n11",
+     "out": ".\n..\n...\n....\n.....\n......\n.....\n....\n...\n..\n.",
+     "shown": false
+    },
+    {
+     "in": "#\n1",
+     "out": "#",
+     "shown": false
+    },
+    {
+     "in": "@\n3",
+     "out": "@\n@@\n@",
+     "shown": false
+    },
+    {
+     "in": "*\n21",
+     "out": "*\n**\n***\n****\n*****\n******\n*******\n********\n*********\n**********\n***********\n**********\n*********\n********\n*******\n******\n*****\n****\n***\n**\n*",
+     "shown": false
+    },
+    {
+     "in": "a\n101",
+     "out": "a\naa\naaa\naaaa\naaaaa\naaaaaa\naaaaaaa\naaaaaaaa\naaaaaaaaa\naaaaaaaaaa\naaaaaaaaaaa\naaaaaaaaaaaa\naaaaaaaaaaaaa\naaaaaaaaaaaaaa\naaaaaaaaaaaaaaa\naaaaaaaaaaaaaaaa\naaaaaaaaaaaaaaaaa\naaaaaaaaaaaaaaaaaa\naaaaaaaaaaaaaaaaaaa\naaaaaaaaaaaaaaaaaaaa\naaaaaaaaaaaaaaaaaaaaa\naaaaaaaaaaaaaaaaaaaaaa\naaaaaaaaaaaaaaaaaaaaaaa\naaaaaaaaaaaaaaaaaaaaaaaa\naaaaaaaaaaaaaaaaaaaaaaaaa\naaaaaaaaaaaaaaaaaaaaaaaaaa\naaaaaaaaaaaaaaaaaaaaaaaaaaa\naaaaaaaaaaaaaaaaaaaaaaaaaaaa\naaaaaaaaaaaaaaaaaaaaaaaaaaaaa\naaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\naaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\naaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\naaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\naaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\naaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\naaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\naaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\naaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\naaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\naaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\naaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\naaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\naaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\naaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\naaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\naaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\naaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\naaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\naaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\naaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\naaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\naaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\naaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\naaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\naaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\naaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\naaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\naaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\naaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\naaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\naaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\naaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\naaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\naaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\naaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\naaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\naaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\naaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\naaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\naaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\naaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\naaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\naaaaaaaaaaaaaaaaaaaaaaaaaaaaa\naaaaaaaaaaaaaaaaaaaaaaaaaaaa\naaaaaaaaaaaaaaaaaaaaaaaaaaa\naaaaaaaaaaaaaaaaaaaaaaaaaa\naaaaaaaaaaaaaaaaaaaaaaaaa\naaaaaaaaaaaaaaaaaaaaaaaa\naaaaaaaaaaaaaaaaaaaaaaa\naaaaaaaaaaaaaaaaaaaaaa\naaaaaaaaaaaaaaaaaaaaa\naaaaaaaaaaaaaaaaaaaa\naaaaaaaaaaaaaaaaaaa\naaaaaaaaaaaaaaaaaa\naaaaaaaaaaaaaaaaa\naaaaaaaaaaaaaaaa\naaaaaaaaaaaaaaa\naaaaaaaaaaaaaa\naaaaaaaaaaaaa\naaaaaaaaaaaa\naaaaaaaaaaa\naaaaaaaaaa\naaaaaaaaa\naaaaaaaa\naaaaaaa\naaaaaa\naaaaa\naaaa\naaa\naa\na",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "# объявление функции\ndef draw_triangle(fill, base):\n    pass\n\n# считываем данные\nfill = input()\nbase = int(input())\n\n# вызываем функцию\ndraw_triangle(fill, base)",
+   "solution": "# объявление функции\ndef draw_triangle(fill, base):\n    for i in range(1, base // 2 + 2):\n        print(fill * i)\n    for i in range(base // 2, 0, -1):\n        print(fill * i)\n\n# считываем данные\nfill = input()\nbase = int(input())\n\n# вызываем функцию\ndraw_triangle(fill, base)\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/333525/step/18",
+   "id": "t5"
+  },
+  {
+   "type": "task",
+   "title": "В какое время созвон? 🕓🌶️",
+   "html": "<h3>В какое время созвон? 🕓🌶️</h3>\n\n<p>Тимур живёт в Москве, а Антон – в Перми. Каждый раз, когда они договариваются о времени созвона, Тимур говорит московское время, а Антону в уме приходится переводить его на пермское. Но иногда Антон переводит время неправильно и опаздывает на созвон, из-за чего Тимур сильно злится. Разница по времени между Москвой и Пермью составляет 2 часа (в Перми на 2 часа больше).</p>\n\n<p>Напишите функцию <code>print_perm_time_call(msc_time)</code>, которая принимает на вход строку – время созвона по московскому времени – в формате <code>hh:mm</code> и выводит время созвона по пермскому времени в следующем формате:</p>\n\n<pre><code>Созвон будет в HH:MM.</code></pre>\n\n<p>где <code>HH:MM</code> – время созвона по пермскому времени.</p>\n\n<p><strong>Примечание.</strong> Гарантируется, что время созвона по московскому времени будет не позднее <code>21:59</code>.</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>08:30</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>Созвон будет в 10:30.</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>07:30</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>Созвон будет в 09:30.</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>11:00</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>Созвон будет в 13:00.</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>11:11</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>Созвон будет в 13:11.</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>5</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>17:00</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>Созвон будет в 19:00.</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>6</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>21:59</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>Созвон будет в 23:59.</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>7</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>10:00</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>Созвон будет в 12:00.</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>8</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>00:05</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>Созвон будет в 02:05.</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "08:30",
+     "out": "Созвон будет в 10:30.",
+     "shown": true
+    },
+    {
+     "in": "07:30",
+     "out": "Созвон будет в 09:30.",
+     "shown": true
+    },
+    {
+     "in": "11:00",
+     "out": "Созвон будет в 13:00.",
+     "shown": false
+    },
+    {
+     "in": "11:11",
+     "out": "Созвон будет в 13:11.",
+     "shown": false
+    },
+    {
+     "in": "17:00",
+     "out": "Созвон будет в 19:00.",
+     "shown": false
+    },
+    {
+     "in": "21:59",
+     "out": "Созвон будет в 23:59.",
+     "shown": false
+    },
+    {
+     "in": "10:00",
+     "out": "Созвон будет в 12:00.",
+     "shown": false
+    },
+    {
+     "in": "00:05",
+     "out": "Созвон будет в 02:05.",
+     "shown": false
+    },
+    {
+     "in": "00:00",
+     "out": "Созвон будет в 02:00.",
+     "shown": false
+    },
+    {
+     "in": "07:59",
+     "out": "Созвон будет в 09:59.",
+     "shown": false
+    },
+    {
+     "in": "08:00",
+     "out": "Созвон будет в 10:00.",
+     "shown": false
+    },
+    {
+     "in": "12:34",
+     "out": "Созвон будет в 14:34.",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "# объявление функции\ndef print_perm_time_call(msc_time):\n    pass\n\n# считываем данные\nmsc_time = input()\n\n# вызываем функцию\nprint_perm_time_call(msc_time)",
+   "solution": "# объявление функции\ndef print_perm_time_call(msc_time):\n    hh, mm = msc_time.split(':')\n    hh = int(hh) + 2\n    if hh < 10:\n        hh = '0' + str(hh)\n    print('Созвон будет в ' + str(hh) + ':' + mm + '.')\n\n# считываем данные\nmsc_time = input()\n\n# вызываем функцию\nprint_perm_time_call(msc_time)\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/333525/step/19",
+   "id": "t6"
+  },
+  {
+   "type": "task",
+   "title": "Посчитай количества 🔢🌶️",
+   "html": "<h3>Посчитай количества 🔢🌶️</h3>\n\n<p>Напишите функцию <code>print_symbol_counts(s)</code>, которая принимает на вход слово <code>s</code> и выводит для каждой буквы этого слова в лексикографическом порядке в нижнем регистре на отдельной строке количество её вхождений в это слово в следующем формате:</p>\n\n<pre><code>&lt;L&gt;: &lt;N&gt;</code></pre>\n\n<p>где <code>&lt;L&gt;</code> – некоторая буква слова <code>s</code>, <code>&lt;N&gt;</code> – количество вхождений этой буквы в слово <code>s</code>.</p>\n\n<p><strong>Примечание.</strong> Обратите внимание: если в слове встречается одна и та же буква в разных регистрах, то мы считаем это одной и той же буквой (см. тест №4).</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>pepper</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>e: 2\np: 3\nr: 1</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>поколение</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>е: 2\nи: 1\nк: 1\nл: 1\nн: 1\nо: 2\nп: 1</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>гиппопотам</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>а: 1\nг: 1\nи: 1\nм: 1\nо: 2\nп: 3\nт: 1</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>Каспийск</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>а: 1\nи: 1\nй: 1\nк: 2\nп: 1\nс: 2</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>5</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>Benjamin</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>a: 1\nb: 1\ne: 1\ni: 1\nj: 1\nm: 1\nn: 2</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>6</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>McCallister</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre>\n<code>a: 1\nc: 2\ne: 1\ni: 1\nl: 2\nm: 1\nr: 1\ns: 1\nt: 1</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "pepper",
+     "out": "e: 2\np: 3\nr: 1",
+     "shown": true
+    },
+    {
+     "in": "поколение",
+     "out": "е: 2\nи: 1\nк: 1\nл: 1\nн: 1\nо: 2\nп: 1",
+     "shown": true
+    },
+    {
+     "in": "гиппопотам",
+     "out": "а: 1\nг: 1\nи: 1\nм: 1\nо: 2\nп: 3\nт: 1",
+     "shown": false
+    },
+    {
+     "in": "Каспийск",
+     "out": "а: 1\nи: 1\nй: 1\nк: 2\nп: 1\nс: 2",
+     "shown": false
+    },
+    {
+     "in": "Benjamin",
+     "out": "a: 1\nb: 1\ne: 1\ni: 1\nj: 1\nm: 1\nn: 2",
+     "shown": false
+    },
+    {
+     "in": "McCallister",
+     "out": "a: 1\nc: 2\ne: 1\ni: 1\nl: 2\nm: 1\nr: 1\ns: 1\nt: 1",
+     "shown": false
+    },
+    {
+     "in": "a",
+     "out": "a: 1",
+     "shown": false
+    },
+    {
+     "in": "AaAa",
+     "out": "a: 4",
+     "shown": false
+    },
+    {
+     "in": "Мама",
+     "out": "а: 2\nм: 2",
+     "shown": false
+    },
+    {
+     "in": "abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyz",
+     "out": "a: 100\nb: 100\nc: 100\nd: 100\ne: 100\nf: 100\ng: 100\nh: 100\ni: 100\nj: 100\nk: 100\nl: 100\nm: 100\nn: 100\no: 100\np: 100\nq: 100\nr: 100\ns: 100\nt: 100\nu: 100\nv: 100\nw: 100\nx: 100\ny: 100\nz: 100",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "# объявление функции\ndef print_symbol_counts(s):\n    pass\n\n# считываем данные\ns = input()\n\n# вызываем функцию\nprint_symbol_counts(s)",
+   "solution": "# объявление функции\ndef print_symbol_counts(s):\n    s = s.lower()\n    letters = sorted(set(s))\n    for c in letters:\n        print(c + ':', s.count(c))\n\n# считываем данные\ns = input()\n\n# вызываем функцию\nprint_symbol_counts(s)\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/333525/step/20",
+   "id": "t7"
+  },
+  {
+   "type": "html",
+   "title": "Глоссарий",
+   "html": "<p><strong>✅ </strong><strong>Функции с параметрами</strong> объявляются так же как функции без параметров, только с указанием в скобках:</p>\n\n<pre><code>def название_функции(параметры):\n    блок кода</code></pre>\n\n<p><strong>✅ Аргумент</strong> – это любая порция данных, которая передается в функцию, когда функция вызывается.</p>\n\n<p><strong>✅ Параметр</strong> – это переменная, которая получает аргумент, переданный в функцию.</p>\n\n<h3>❤️ Happy Pythoning! 🐍</h3>",
+   "id": "r2"
+  }
+ ]
+}

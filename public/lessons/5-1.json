@@ -1,0 +1,739 @@
+{
+ "id": "5-1",
+ "num": "5.1",
+ "title": "Задачи на программирование",
+ "section": "Итоговая работа на условный оператор",
+ "goal": "Урок 5.1 курса «Поколение Python». Задачи проверяются прямо здесь: эталоны и тесты написаны для этого сайта.",
+ "source": "https://stepik.org/lesson/292172/step/1",
+ "steps": [
+  {
+   "type": "task",
+   "title": "Начало столетия",
+   "html": "<h3>Начало столетия</h3>\n\n<p>Напишите программу, которая определяет, оканчивается ли год с данным номером на два нуля. Если год оканчивается, то выведите «YES» (без кавычек), иначе выведите «NO» (без кавычек).</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаётся натуральное число.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести текст в соответствии с условием задачи.</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre><code>2000</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>YES</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre><code>1999</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>NO</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre><code>3000</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>YES</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre><code>2100</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>YES</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>5</td>\n\t\t\t<td>\n\t\t\t<pre><code>1900</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>YES</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>6</td>\n\t\t\t<td>\n\t\t\t<pre><code>900</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>YES</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>7</td>\n\t\t\t<td>\n\t\t\t<pre><code>901</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>NO</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>8</td>\n\t\t\t<td>\n\t\t\t<pre><code>1992</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>NO</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>9</td>\n\t\t\t<td>\n\t\t\t<pre><code>1961</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>NO</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>10</td>\n\t\t\t<td>\n\t\t\t<pre><code>1945</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>NO</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>11</td>\n\t\t\t<td>\n\t\t\t<pre><code>1990</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>NO</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "2000",
+     "out": "YES",
+     "shown": true
+    },
+    {
+     "in": "1999",
+     "out": "NO",
+     "shown": true
+    },
+    {
+     "in": "3000",
+     "out": "YES",
+     "shown": true
+    },
+    {
+     "in": "2100",
+     "out": "YES",
+     "shown": false
+    },
+    {
+     "in": "1900",
+     "out": "YES",
+     "shown": false
+    },
+    {
+     "in": "900",
+     "out": "YES",
+     "shown": false
+    },
+    {
+     "in": "901",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "1992",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "1961",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "1945",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "1990",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "1",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "100",
+     "out": "YES",
+     "shown": false
+    },
+    {
+     "in": "99",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "10000000",
+     "out": "YES",
+     "shown": false
+    },
+    {
+     "in": "10000001",
+     "out": "NO",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "n = int(input())\nif n % 100 == 0:\n    print('YES')\nelse:\n    print('NO')\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/292172/step/1",
+   "id": "t1"
+  },
+  {
+   "type": "task",
+   "title": "Шахматная доска",
+   "html": "<h3>Шахматная доска</h3>\n\n<p>Заданы две клетки шахматной доски. Напишите программу, которая определяет, имеют ли указанные клетки один цвет или нет. Если они покрашены в один цвет, то выведите слово «YES» (без кавычек), а если в разные цвета, то «NO» (без кавычек).</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаются четыре числа от 1 до 8 каждое, задающие номер столбца и номер строки сначала для первой клетки, потом для второй клетки.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести текст в соответствии с условием задачи.</p>\n\n<p><img src=\"https://ucarecdn.stepik.net/552441a7-7c02-47b4-9338-c9264f6c1b14/\" alt=\"\" loading=\"lazy\"></p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre><code>1\n1\n2\n6</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>YES</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre><code>2\n2\n2\n5</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>NO</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre><code>2\n2\n2\n4</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>YES</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre><code>2\n3\n3\n2</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>YES</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>5</td>\n\t\t\t<td>\n\t\t\t<pre><code>2\n3\n7\n8</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>YES</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>6</td>\n\t\t\t<td>\n\t\t\t<pre><code>2\n3\n8\n8</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>NO</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>7</td>\n\t\t\t<td>\n\t\t\t<pre><code>5\n7\n5\n7</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>YES</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>8</td>\n\t\t\t<td>\n\t\t\t<pre><code>2\n6\n3\n1</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>YES</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>9</td>\n\t\t\t<td>\n\t\t\t<pre><code>2\n3\n4\n5</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>YES</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>10</td>\n\t\t\t<td>\n\t\t\t<pre><code>7\n2\n2\n3</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>YES</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>11</td>\n\t\t\t<td>\n\t\t\t<pre><code>1\n6\n7\n2</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>YES</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "1\n1\n2\n6",
+     "out": "YES",
+     "shown": true
+    },
+    {
+     "in": "2\n2\n2\n5",
+     "out": "NO",
+     "shown": true
+    },
+    {
+     "in": "2\n2\n2\n4",
+     "out": "YES",
+     "shown": false
+    },
+    {
+     "in": "2\n3\n3\n2",
+     "out": "YES",
+     "shown": false
+    },
+    {
+     "in": "2\n3\n7\n8",
+     "out": "YES",
+     "shown": false
+    },
+    {
+     "in": "2\n3\n8\n8",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "5\n7\n5\n7",
+     "out": "YES",
+     "shown": false
+    },
+    {
+     "in": "2\n6\n3\n1",
+     "out": "YES",
+     "shown": false
+    },
+    {
+     "in": "2\n3\n4\n5",
+     "out": "YES",
+     "shown": false
+    },
+    {
+     "in": "7\n2\n2\n3",
+     "out": "YES",
+     "shown": false
+    },
+    {
+     "in": "1\n6\n7\n2",
+     "out": "YES",
+     "shown": false
+    },
+    {
+     "in": "1\n1\n8\n8",
+     "out": "YES",
+     "shown": false
+    },
+    {
+     "in": "1\n8\n8\n1",
+     "out": "YES",
+     "shown": false
+    },
+    {
+     "in": "1\n1\n1\n8",
+     "out": "NO",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "x1 = int(input())\ny1 = int(input())\nx2 = int(input())\ny2 = int(input())\nif (x1 + y1) % 2 == (x2 + y2) % 2:\n    print('YES')\nelse:\n    print('NO')\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/292172/step/2",
+   "id": "t2"
+  },
+  {
+   "type": "task",
+   "title": "Girls only&nbsp;👧",
+   "html": "<h3>Girls only 👧</h3>\n\n<p>Футбольная команда набирает девочек от 10 до 15 лет включительно. Напишите программу, которая запрашивает возраст и пол претендента, используя для обозначения пола буквы «m» (от male – мужчина) и «f» (от female – женщина), и определяет, подходит ли претендент для вступления в команду или нет. Если претендент подходит, то выведите «YES» (без кавычек), иначе выведите «NO» (без кавычек).</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаётся натуральное число – возраст претендента и буква обозначающая пол m (мужчина) или f (женщина).</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести текст в соответствии с условием задачи.</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre><code>10\nf</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>YES</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre><code>11\nm</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>NO</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre><code>11\nf</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>YES</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre><code>12\nf</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>YES</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>5</td>\n\t\t\t<td>\n\t\t\t<pre><code>13\nf</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>YES</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>6</td>\n\t\t\t<td>\n\t\t\t<pre><code>14\nf</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>YES</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>7</td>\n\t\t\t<td>\n\t\t\t<pre><code>15\nf</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>YES</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>8</td>\n\t\t\t<td>\n\t\t\t<pre><code>9\nf</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>NO</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>9</td>\n\t\t\t<td>\n\t\t\t<pre><code>16\nf</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>NO</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>10</td>\n\t\t\t<td>\n\t\t\t<pre><code>25\nf</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>NO</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>11</td>\n\t\t\t<td>\n\t\t\t<pre><code>9\nm</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>NO</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>12</td>\n\t\t\t<td>\n\t\t\t<pre><code>10\nm</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>NO</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>13</td>\n\t\t\t<td>\n\t\t\t<pre><code>11\nm</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>NO</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>14</td>\n\t\t\t<td>\n\t\t\t<pre><code>12\nm</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>NO</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>15</td>\n\t\t\t<td>\n\t\t\t<pre><code>13\nm</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>NO</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>16</td>\n\t\t\t<td>\n\t\t\t<pre><code>14\nm</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>NO</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>17</td>\n\t\t\t<td>\n\t\t\t<pre><code>15\nm</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>NO</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>18</td>\n\t\t\t<td>\n\t\t\t<pre><code>16\nm</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>NO</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>19</td>\n\t\t\t<td>\n\t\t\t<pre><code>25\nm</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>NO</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "10\nf",
+     "out": "YES",
+     "shown": true
+    },
+    {
+     "in": "11\nm",
+     "out": "NO",
+     "shown": true
+    },
+    {
+     "in": "11\nf",
+     "out": "YES",
+     "shown": false
+    },
+    {
+     "in": "12\nf",
+     "out": "YES",
+     "shown": false
+    },
+    {
+     "in": "13\nf",
+     "out": "YES",
+     "shown": false
+    },
+    {
+     "in": "14\nf",
+     "out": "YES",
+     "shown": false
+    },
+    {
+     "in": "15\nf",
+     "out": "YES",
+     "shown": false
+    },
+    {
+     "in": "9\nf",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "16\nf",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "25\nf",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "9\nm",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "10\nm",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "12\nm",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "13\nm",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "14\nm",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "15\nm",
+     "out": "NO",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "age = int(input())\ngender = input()\nif 10 <= age <= 15 and gender == 'f':\n    print('YES')\nelse:\n    print('NO')\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/292172/step/3",
+   "id": "t3"
+  },
+  {
+   "type": "task",
+   "title": "Римские цифры",
+   "html": "<h3>Римские цифры</h3>\n\n<p>Напишите программу, которая считывает целое число и выводит соответствующую ему римскую цифру. Если число находится вне диапазона \\([1; \\,10]\\), то программа должна вывести текст «ошибка» (без кавычек).</p>\n\n<p>В таблице приведены римские цифры для чисел от 1 до 10:</p>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Число</th>\n\t\t\t<th>Римская цифра</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td><code>I</code></td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td><code>II</code></td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td><code>III</code></td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td><code>IV</code></td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>5</td>\n\t\t\t<td><code>V</code></td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>6</td>\n\t\t\t<td><code>VI</code></td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>7</td>\n\t\t\t<td><code>VII</code></td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>8</td>\n\t\t\t<td><code>VIII</code></td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>9</td>\n\t\t\t<td><code>IX</code></td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>10</td>\n\t\t\t<td><code>X</code></td>\n\t\t</tr>\n\t</tbody>\n</table>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаётся целое число.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести текст в соответствии с условием задачи.</p>\n\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>1</td>\n\t\t\t<td>\n\t\t\t<pre><code>7</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>VII</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>2</td>\n\t\t\t<td>\n\t\t\t<pre><code>12</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>ошибка</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>3</td>\n\t\t\t<td>\n\t\t\t<pre><code>1</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>I</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>4</td>\n\t\t\t<td>\n\t\t\t<pre><code>2</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>II</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>5</td>\n\t\t\t<td>\n\t\t\t<pre><code>3</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>III</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>6</td>\n\t\t\t<td>\n\t\t\t<pre><code>4</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>IV</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>7</td>\n\t\t\t<td>\n\t\t\t<pre><code>5</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>V</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>8</td>\n\t\t\t<td>\n\t\t\t<pre><code>6</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>VI</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>9</td>\n\t\t\t<td>\n\t\t\t<pre><code>8</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>VIII</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>10</td>\n\t\t\t<td>\n\t\t\t<pre><code>9</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>IX</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>11</td>\n\t\t\t<td>\n\t\t\t<pre><code>10</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>X</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>12</td>\n\t\t\t<td>\n\t\t\t<pre><code>-5</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>ошибка</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>13</td>\n\t\t\t<td>\n\t\t\t<pre><code>37</code></pre>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<pre><code>ошибка</code></pre>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "7",
+     "out": "VII",
+     "shown": true
+    },
+    {
+     "in": "12",
+     "out": "ошибка",
+     "shown": true
+    },
+    {
+     "in": "1",
+     "out": "I",
+     "shown": false
+    },
+    {
+     "in": "2",
+     "out": "II",
+     "shown": false
+    },
+    {
+     "in": "3",
+     "out": "III",
+     "shown": false
+    },
+    {
+     "in": "4",
+     "out": "IV",
+     "shown": false
+    },
+    {
+     "in": "5",
+     "out": "V",
+     "shown": false
+    },
+    {
+     "in": "6",
+     "out": "VI",
+     "shown": false
+    },
+    {
+     "in": "8",
+     "out": "VIII",
+     "shown": false
+    },
+    {
+     "in": "9",
+     "out": "IX",
+     "shown": false
+    },
+    {
+     "in": "10",
+     "out": "X",
+     "shown": false
+    },
+    {
+     "in": "-5",
+     "out": "ошибка",
+     "shown": false
+    },
+    {
+     "in": "37",
+     "out": "ошибка",
+     "shown": false
+    },
+    {
+     "in": "0",
+     "out": "ошибка",
+     "shown": false
+    },
+    {
+     "in": "11",
+     "out": "ошибка",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "n = int(input())\nif n == 1:\n    print('I')\nelif n == 2:\n    print('II')\nelif n == 3:\n    print('III')\nelif n == 4:\n    print('IV')\nelif n == 5:\n    print('V')\nelif n == 6:\n    print('VI')\nelif n == 7:\n    print('VII')\nelif n == 8:\n    print('VIII')\nelif n == 9:\n    print('IX')\nelif n == 10:\n    print('X')\nelse:\n    print('ошибка')\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/292172/step/4",
+   "id": "t4"
+  },
+  {
+   "type": "task",
+   "title": "YES or NO – вот в чём вопрос&nbsp;❓",
+   "html": "<h3>YES or NO – вот в чём вопрос ❓</h3>\n\n<p>Напишите программу, которая принимает на вход число и в зависимости от условий выводит текст «YES» (без кавычек) либо «NO» (без кавычек).</p>\n\n<p>Условия:</p>\n\n<ul>\n\t<li>если число нечётное, то вывести «YES»;</li>\n\t<li>если число чётное в диапазоне от 2 до 5 (включительно), то вывести «NO»;</li>\n\t<li>если число чётное в диапазоне от 6 до 20 (включительно), то вывести «YES»;</li>\n\t<li>если число чётное и больше 20, то вывести «NO».</li>\n</ul>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаётся натуральное число.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести текст в соответствии с условием задачи.</p>\n<details><summary>Тестовые данные 🟢</summary>\n\n    <table>\n        <thead>\n            <tr>\n                <th>Номер теста</th>\n                <th>Входные данные</th>\n                <th>Выходные данные</th>\n            </tr>\n        </thead>\n        <tbody>\t\t<tr>\n            <td>1</td>\n            <td><pre><code>1</code></pre></td>\n            <td><pre><code>YES</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>2</td>\n            <td><pre><code>2</code></pre></td>\n            <td><pre><code>NO</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>3</td>\n            <td><pre><code>3</code></pre></td>\n            <td><pre><code>YES</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>4</td>\n            <td><pre><code>101</code></pre></td>\n            <td><pre><code>YES</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>5</td>\n            <td><pre><code>509</code></pre></td>\n            <td><pre><code>YES</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>6</td>\n            <td><pre><code>4</code></pre></td>\n            <td><pre><code>NO</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>7</td>\n            <td><pre><code>6</code></pre></td>\n            <td><pre><code>YES</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>8</td>\n            <td><pre><code>8</code></pre></td>\n            <td><pre><code>YES</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>9</td>\n            <td><pre><code>10</code></pre></td>\n            <td><pre><code>YES</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>10</td>\n            <td><pre><code>12</code></pre></td>\n            <td><pre><code>YES</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>11</td>\n            <td><pre><code>14</code></pre></td>\n            <td><pre><code>YES</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>12</td>\n            <td><pre><code>16</code></pre></td>\n            <td><pre><code>YES</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>13</td>\n            <td><pre><code>18</code></pre></td>\n            <td><pre><code>YES</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>14</td>\n            <td><pre><code>20</code></pre></td>\n            <td><pre><code>YES</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>15</td>\n            <td><pre><code>22</code></pre></td>\n            <td><pre><code>NO</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>16</td>\n            <td><pre><code>24</code></pre></td>\n            <td><pre><code>NO</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>17</td>\n            <td><pre><code>100</code></pre></td>\n            <td><pre><code>NO</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>18</td>\n            <td><pre><code>100500</code></pre></td>\n            <td><pre><code>NO</code></pre></td>\n        </tr>\n\t\t<tr>\n            <td>19</td>\n            <td><pre><code>15</code></pre></td>\n            <td><pre><code>YES</code></pre></td>\n        </tr>\n\t</tbody>\n    </table>\n    </details>",
+   "tests": [
+    {
+     "in": "1",
+     "out": "YES",
+     "shown": true
+    },
+    {
+     "in": "2",
+     "out": "NO",
+     "shown": true
+    },
+    {
+     "in": "3",
+     "out": "YES",
+     "shown": false
+    },
+    {
+     "in": "101",
+     "out": "YES",
+     "shown": false
+    },
+    {
+     "in": "509",
+     "out": "YES",
+     "shown": false
+    },
+    {
+     "in": "4",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "6",
+     "out": "YES",
+     "shown": false
+    },
+    {
+     "in": "8",
+     "out": "YES",
+     "shown": false
+    },
+    {
+     "in": "10",
+     "out": "YES",
+     "shown": false
+    },
+    {
+     "in": "12",
+     "out": "YES",
+     "shown": false
+    },
+    {
+     "in": "14",
+     "out": "YES",
+     "shown": false
+    },
+    {
+     "in": "16",
+     "out": "YES",
+     "shown": false
+    },
+    {
+     "in": "18",
+     "out": "YES",
+     "shown": false
+    },
+    {
+     "in": "20",
+     "out": "YES",
+     "shown": false
+    },
+    {
+     "in": "22",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "24",
+     "out": "NO",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "n = int(input())\nif n % 2 == 1:\n    print('YES')\nelif 2 <= n <= 5:\n    print('NO')\nelif 6 <= n <= 20:\n    print('YES')\nelse:\n    print('NO')\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/292172/step/5",
+   "id": "t5"
+  },
+  {
+   "type": "task",
+   "title": "Ход слона ♗🌶️",
+   "html": "<h3>Ход слона ♗🌶️</h3>\n\n<p>Даны две <strong>различные</strong> клетки шахматной доски. Напишите программу, которая определяет, может ли слон попасть с первой клетки на вторую одним ходом. Программа получает на вход четыре числа от 1 до 8 каждое, задающие номер столбца и номер строки сначала для первой клетки, потом для второй клетки. Программа должна вывести «YES», если из первой клетки ходом слона можно попасть во вторую, или «NO» в противном случае.</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаются четыре числа от 1 до 8.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести текст в соответствии с условием задачи.</p>\n\n<p><strong>Примечание</strong>. Шахматный слон ходит по диагоналям.</p>\n\n<p><img src=\"https://ucarecdn.stepik.net/eb6ad880-928b-4271-98f0-aefb193991d7/\" alt=\"\" loading=\"lazy\"></p>\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\t\t<tr>\n\t\t<td>1</td>\n\t\t<td><pre><code>4\n4\n5\n5</code></pre></td>\n\t\t<td><pre><code>YES</code></pre></td>\n\t</tr>\n\t\t<tr>\n\t\t<td>2</td>\n\t\t<td><pre><code>4\n4\n5\n4</code></pre></td>\n\t\t<td><pre><code>NO</code></pre></td>\n\t</tr>\n\t\t<tr>\n\t\t<td>3</td>\n\t\t<td><pre><code>4\n4\n5\n3</code></pre></td>\n\t\t<td><pre><code>YES</code></pre></td>\n\t</tr>\n\t\t<tr>\n\t\t<td>4</td>\n\t\t<td><pre><code>4\n4\n4\n5</code></pre></td>\n\t\t<td><pre><code>NO</code></pre></td>\n\t</tr>\n\t\t<tr>\n\t\t<td>5</td>\n\t\t<td><pre><code>4\n4\n3\n5</code></pre></td>\n\t\t<td><pre><code>YES</code></pre></td>\n\t</tr>\n\t\t<tr>\n\t\t<td>6</td>\n\t\t<td><pre><code>4\n4\n4\n3</code></pre></td>\n\t\t<td><pre><code>NO</code></pre></td>\n\t</tr>\n\t\t<tr>\n\t\t<td>7</td>\n\t\t<td><pre><code>4\n4\n3\n4</code></pre></td>\n\t\t<td><pre><code>NO</code></pre></td>\n\t</tr>\n\t\t<tr>\n\t\t<td>8</td>\n\t\t<td><pre><code>4\n4\n3\n3</code></pre></td>\n\t\t<td><pre><code>YES</code></pre></td>\n\t</tr>\n\t\t<tr>\n\t\t<td>9</td>\n\t\t<td><pre><code>1\n1\n1\n8</code></pre></td>\n\t\t<td><pre><code>NO</code></pre></td>\n\t</tr>\n\t\t<tr>\n\t\t<td>10</td>\n\t\t<td><pre><code>1\n1\n8\n8</code></pre></td>\n\t\t<td><pre><code>YES</code></pre></td>\n\t</tr>\n\t\t<tr>\n\t\t<td>11</td>\n\t\t<td><pre><code>1\n1\n8\n1</code></pre></td>\n\t\t<td><pre><code>NO</code></pre></td>\n\t</tr>\n\t\t<tr>\n\t\t<td>12</td>\n\t\t<td><pre><code>1\n8\n8\n8</code></pre></td>\n\t\t<td><pre><code>NO</code></pre></td>\n\t</tr>\n\t\t<tr>\n\t\t<td>13</td>\n\t\t<td><pre><code>1\n8\n8\n1</code></pre></td>\n\t\t<td><pre><code>YES</code></pre></td>\n\t</tr>\n\t\t<tr>\n\t\t<td>14</td>\n\t\t<td><pre><code>1\n8\n1\n1</code></pre></td>\n\t\t<td><pre><code>NO</code></pre></td>\n\t</tr>\n\t\t<tr>\n\t\t<td>15</td>\n\t\t<td><pre><code>8\n8\n8\n1</code></pre></td>\n\t\t<td><pre><code>NO</code></pre></td>\n\t</tr>\n\t\t<tr>\n\t\t<td>16</td>\n\t\t<td><pre><code>8\n8\n1\n1</code></pre></td>\n\t\t<td><pre><code>YES</code></pre></td>\n\t</tr>\n\t\t<tr>\n\t\t<td>17</td>\n\t\t<td><pre><code>8\n8\n1\n8</code></pre></td>\n\t\t<td><pre><code>NO</code></pre></td>\n\t</tr>\n\t\t<tr>\n\t\t<td>18</td>\n\t\t<td><pre><code>8\n1\n1\n1</code></pre></td>\n\t\t<td><pre><code>NO</code></pre></td>\n\t</tr>\n\t\t<tr>\n\t\t<td>19</td>\n\t\t<td><pre><code>8\n1\n1\n8</code></pre></td>\n\t\t<td><pre><code>YES</code></pre></td>\n\t</tr>\n\t\t<tr>\n\t\t<td>20</td>\n\t\t<td><pre><code>8\n1\n8\n8</code></pre></td>\n\t\t<td><pre><code>NO</code></pre></td>\n\t</tr>\n\t\t<tr>\n\t\t<td>21</td>\n\t\t<td><pre><code>1\n1\n1\n2</code></pre></td>\n\t\t<td><pre><code>NO</code></pre></td>\n\t</tr>\n\t\t<tr>\n\t\t<td>22</td>\n\t\t<td><pre><code>1\n1\n2\n2</code></pre></td>\n\t\t<td><pre><code>YES</code></pre></td>\n\t</tr>\n\t\t<tr>\n\t\t<td>23</td>\n\t\t<td><pre><code>1\n1\n2\n1</code></pre></td>\n\t\t<td><pre><code>NO</code></pre></td>\n\t</tr>\n\t\t<tr>\n\t\t<td>24</td>\n\t\t<td><pre><code>4\n4\n6\n6</code></pre></td>\n\t\t<td><pre><code>YES</code></pre></td>\n\t</tr>\n\t\t<tr>\n\t\t<td>25</td>\n\t\t<td><pre><code>4\n4\n2\n2</code></pre></td>\n\t\t<td><pre><code>YES</code></pre></td>\n\t</tr>\n\t\t<tr>\n\t\t<td>26</td>\n\t\t<td><pre><code>4\n4\n6\n2</code></pre></td>\n\t\t<td><pre><code>YES</code></pre></td>\n\t</tr>\n\t\t<tr>\n\t\t<td>27</td>\n\t\t<td><pre><code>4\n4\n2\n6</code></pre></td>\n\t\t<td><pre><code>YES</code></pre></td>\n\t</tr>\n\t\t<tr>\n\t\t<td>28</td>\n\t\t<td><pre><code>4\n4\n2\n7</code></pre></td>\n\t\t<td><pre><code>NO</code></pre></td>\n\t</tr>\n\t\t<tr>\n\t\t<td>29</td>\n\t\t<td><pre><code>4\n4\n4\n6</code></pre></td>\n\t\t<td><pre><code>NO</code></pre></td>\n\t</tr>\n\t\t<tr>\n\t\t<td>30</td>\n\t\t<td><pre><code>4\n4\n2\n4</code></pre></td>\n\t\t<td><pre><code>NO</code></pre></td>\n\t</tr>\n\t\t<tr>\n\t\t<td>31</td>\n\t\t<td><pre><code>7\n4\n2\n5</code></pre></td>\n\t\t<td><pre><code>NO</code></pre></td>\n\t</tr>\n\t\t<tr>\n\t\t<td>32</td>\n\t\t<td><pre><code>7\n5\n1\n1</code></pre></td>\n\t\t<td><pre><code>NO</code></pre></td>\n\t</tr>\n\t\t<tr>\n\t\t<td>33</td>\n\t\t<td><pre><code>8\n7\n7\n6</code></pre></td>\n\t\t<td><pre><code>YES</code></pre></td>\n\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "4\n4\n5\n5",
+     "out": "YES",
+     "shown": true
+    },
+    {
+     "in": "4\n4\n5\n4",
+     "out": "NO",
+     "shown": true
+    },
+    {
+     "in": "4\n4\n5\n3",
+     "out": "YES",
+     "shown": true
+    },
+    {
+     "in": "4\n4\n4\n5",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "4\n4\n3\n5",
+     "out": "YES",
+     "shown": false
+    },
+    {
+     "in": "4\n4\n4\n3",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "4\n4\n3\n4",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "4\n4\n3\n3",
+     "out": "YES",
+     "shown": false
+    },
+    {
+     "in": "1\n1\n1\n8",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "1\n1\n8\n8",
+     "out": "YES",
+     "shown": false
+    },
+    {
+     "in": "1\n1\n8\n1",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "1\n8\n8\n8",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "1\n8\n8\n1",
+     "out": "YES",
+     "shown": false
+    },
+    {
+     "in": "1\n8\n1\n1",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "8\n8\n8\n1",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "8\n8\n1\n1",
+     "out": "YES",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "x1 = int(input())\ny1 = int(input())\nx2 = int(input())\ny2 = int(input())\nif abs(x1 - x2) == abs(y1 - y2):\n    print('YES')\nelse:\n    print('NO')\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/292172/step/6",
+   "id": "t6"
+  },
+  {
+   "type": "task",
+   "title": "Ход коня ♘",
+   "html": "<h3>Ход коня ♘</h3>\n\n<p>Даны две <strong>различные</strong> клетки шахматной доски. Напишите программу, которая определяет, может ли конь попасть с первой клетки на вторую одним ходом. Программа получает на вход четыре числа от 1 до 8 каждое, задающие номер столбца и номер строки сначала для первой клетки, потом для второй клетки. Программа должна вывести «YES», если из первой клетки ходом коня можно попасть во вторую, или «NO» в противном случае.</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаются четыре числа от 1 до 8.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести текст в соответствии с условием задачи.</p>\n\n<p><strong>Примечание.</strong> Шахматный конь ходит буквой «Г».</p>\n\n<p><img src=\"https://ucarecdn.stepik.net/1611c614-daab-439b-8a5e-350cee84d150/\" alt=\"\" loading=\"lazy\"></p>\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\t\t<tr>\n\t\t<td>1</td>\n\t\t<td><pre><code>1\n1\n8\n8</code></pre></td>\n\t\t<td><pre><code>NO</code></pre></td>\n\t</tr>\n\t\t<tr>\n\t\t<td>2</td>\n\t\t<td><pre><code>2\n4\n3\n2</code></pre></td>\n\t\t<td><pre><code>YES</code></pre></td>\n\t</tr>\n\t\t<tr>\n\t\t<td>3</td>\n\t\t<td><pre><code>5\n2\n4\n4</code></pre></td>\n\t\t<td><pre><code>YES</code></pre></td>\n\t</tr>\n\t\t<tr>\n\t\t<td>4</td>\n\t\t<td><pre><code>5\n5\n3\n7</code></pre></td>\n\t\t<td><pre><code>NO</code></pre></td>\n\t</tr>\n\t\t<tr>\n\t\t<td>5</td>\n\t\t<td><pre><code>4\n7\n6\n6</code></pre></td>\n\t\t<td><pre><code>YES</code></pre></td>\n\t</tr>\n\t\t<tr>\n\t\t<td>6</td>\n\t\t<td><pre><code>4\n5\n2\n4</code></pre></td>\n\t\t<td><pre><code>YES</code></pre></td>\n\t</tr>\n\t\t<tr>\n\t\t<td>7</td>\n\t\t<td><pre><code>2\n3\n3\n2</code></pre></td>\n\t\t<td><pre><code>NO</code></pre></td>\n\t</tr>\n\t\t<tr>\n\t\t<td>8</td>\n\t\t<td><pre><code>5\n1\n4\n3</code></pre></td>\n\t\t<td><pre><code>YES</code></pre></td>\n\t</tr>\n\t\t<tr>\n\t\t<td>9</td>\n\t\t<td><pre><code>6\n2\n8\n3</code></pre></td>\n\t\t<td><pre><code>YES</code></pre></td>\n\t</tr>\n\t\t<tr>\n\t\t<td>10</td>\n\t\t<td><pre><code>1\n1\n1\n4</code></pre></td>\n\t\t<td><pre><code>NO</code></pre></td>\n\t</tr>\n\t\t<tr>\n\t\t<td>11</td>\n\t\t<td><pre><code>2\n8\n3\n7</code></pre></td>\n\t\t<td><pre><code>NO</code></pre></td>\n\t</tr>\n\t\t<tr>\n\t\t<td>12</td>\n\t\t<td><pre><code>2\n8\n3\n5</code></pre></td>\n\t\t<td><pre><code>NO</code></pre></td>\n\t</tr>\n\t\t<tr>\n\t\t<td>13</td>\n\t\t<td><pre><code>2\n4\n2\n5</code></pre></td>\n\t\t<td><pre><code>NO</code></pre></td>\n\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "1\n1\n8\n8",
+     "out": "NO",
+     "shown": true
+    },
+    {
+     "in": "2\n4\n3\n2",
+     "out": "YES",
+     "shown": true
+    },
+    {
+     "in": "5\n2\n4\n4",
+     "out": "YES",
+     "shown": false
+    },
+    {
+     "in": "5\n5\n3\n7",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "4\n7\n6\n6",
+     "out": "YES",
+     "shown": false
+    },
+    {
+     "in": "4\n5\n2\n4",
+     "out": "YES",
+     "shown": false
+    },
+    {
+     "in": "2\n3\n3\n2",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "5\n1\n4\n3",
+     "out": "YES",
+     "shown": false
+    },
+    {
+     "in": "6\n2\n8\n3",
+     "out": "YES",
+     "shown": false
+    },
+    {
+     "in": "1\n1\n1\n4",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "2\n8\n3\n7",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "2\n8\n3\n5",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "2\n4\n2\n5",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "8\n8\n7\n6",
+     "out": "YES",
+     "shown": false
+    },
+    {
+     "in": "1\n1\n3\n3",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "4\n4\n6\n5",
+     "out": "YES",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "x1 = int(input())\ny1 = int(input())\nx2 = int(input())\ny2 = int(input())\ndx = abs(x1 - x2)\ndy = abs(y1 - y2)\nif (dx == 1 and dy == 2) or (dx == 2 and dy == 1):\n    print('YES')\nelse:\n    print('NO')\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/292172/step/7",
+   "id": "t7"
+  },
+  {
+   "type": "task",
+   "title": "Ход ферзя ♕",
+   "html": "<h3>Ход ферзя ♕</h3>\n\n<p>Даны две <strong>различные</strong> клетки шахматной доски. Напишите программу, которая определяет, может ли ферзь попасть с первой клетки на вторую одним ходом. Программа получает на вход четыре числа от 1 до 8 каждое, задающие номер столбца и номер строки сначала для первой клетки, потом для второй клетки. Программа должна вывести «YES», если из первой клетки ходом ферзя можно попасть во вторую, или «NO» в противном случае.</p>\n\n<p><strong>Формат входных данных</strong><br>\nНа вход программе подаются четыре числа от 1 до 8.</p>\n\n<p><strong>Формат выходных данных</strong><br>\nПрограмма должна вывести текст в соответствии с условием задачи.</p>\n\n<p><strong>Примечание.</strong> Шахматный ферзь ходит по диагонали, горизонтали или вертикали.</p>\n\n<p><img src=\"https://ucarecdn.stepik.net/b34b1092-f9bd-46de-b5b2-870c761197d2/\" alt=\"\" loading=\"lazy\"></p>\n<details><summary>Тестовые данные 🟢</summary>\n\n<table>\n\t<thead>\n\t\t<tr>\n\t\t\t<th>Номер теста</th>\n\t\t\t<th>Входные данные</th>\n\t\t\t<th>Выходные данные</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\t\t<tr>\n\t\t<td>1</td>\n\t\t<td><pre><code>1\n1\n2\n2</code></pre></td>\n\t\t<td><pre><code>YES</code></pre></td>\n\t</tr>\n\t\t<tr>\n\t\t<td>2</td>\n\t\t<td><pre><code>1\n1\n2\n3</code></pre></td>\n\t\t<td><pre><code>NO</code></pre></td>\n\t</tr>\n\t\t<tr>\n\t\t<td>3</td>\n\t\t<td><pre><code>5\n6\n3\n3</code></pre></td>\n\t\t<td><pre><code>NO</code></pre></td>\n\t</tr>\n\t\t<tr>\n\t\t<td>4</td>\n\t\t<td><pre><code>3\n3\n1\n1</code></pre></td>\n\t\t<td><pre><code>YES</code></pre></td>\n\t</tr>\n\t\t<tr>\n\t\t<td>5</td>\n\t\t<td><pre><code>6\n5\n2\n5</code></pre></td>\n\t\t<td><pre><code>YES</code></pre></td>\n\t</tr>\n\t\t<tr>\n\t\t<td>6</td>\n\t\t<td><pre><code>7\n6\n5\n2</code></pre></td>\n\t\t<td><pre><code>NO</code></pre></td>\n\t</tr>\n\t\t<tr>\n\t\t<td>7</td>\n\t\t<td><pre><code>2\n7\n6\n7</code></pre></td>\n\t\t<td><pre><code>YES</code></pre></td>\n\t</tr>\n\t\t<tr>\n\t\t<td>8</td>\n\t\t<td><pre><code>2\n7\n4\n6</code></pre></td>\n\t\t<td><pre><code>NO</code></pre></td>\n\t</tr>\n\t\t<tr>\n\t\t<td>9</td>\n\t\t<td><pre><code>7\n4\n2\n5</code></pre></td>\n\t\t<td><pre><code>NO</code></pre></td>\n\t</tr>\n\t\t<tr>\n\t\t<td>10</td>\n\t\t<td><pre><code>7\n5\n1\n1</code></pre></td>\n\t\t<td><pre><code>NO</code></pre></td>\n\t</tr>\n\t\t<tr>\n\t\t<td>11</td>\n\t\t<td><pre><code>2\n4\n5\n7</code></pre></td>\n\t\t<td><pre><code>YES</code></pre></td>\n\t</tr>\n\t\t<tr>\n\t\t<td>12</td>\n\t\t<td><pre><code>3\n5\n7\n1</code></pre></td>\n\t\t<td><pre><code>YES</code></pre></td>\n\t</tr>\n\t\t<tr>\n\t\t<td>13</td>\n\t\t<td><pre><code>5\n2\n5\n8</code></pre></td>\n\t\t<td><pre><code>YES</code></pre></td>\n\t</tr>\n\t\t<tr>\n\t\t<td>14</td>\n\t\t<td><pre><code>1\n2\n3\n1</code></pre></td>\n\t\t<td><pre><code>NO</code></pre></td>\n\t</tr>\n\t\t<tr>\n\t\t<td>15</td>\n\t\t<td><pre><code>2\n1\n1\n3</code></pre></td>\n\t\t<td><pre><code>NO</code></pre></td>\n\t</tr>\n\t\t<tr>\n\t\t<td>16</td>\n\t\t<td><pre><code>4\n5\n6\n7</code></pre></td>\n\t\t<td><pre><code>YES</code></pre></td>\n\t</tr>\n\t</tbody>\n</table>\n</details>",
+   "tests": [
+    {
+     "in": "1\n1\n2\n2",
+     "out": "YES",
+     "shown": true
+    },
+    {
+     "in": "1\n1\n2\n3",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "5\n6\n3\n3",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "3\n3\n1\n1",
+     "out": "YES",
+     "shown": false
+    },
+    {
+     "in": "6\n5\n2\n5",
+     "out": "YES",
+     "shown": false
+    },
+    {
+     "in": "7\n6\n5\n2",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "2\n7\n6\n7",
+     "out": "YES",
+     "shown": false
+    },
+    {
+     "in": "2\n7\n4\n6",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "7\n4\n2\n5",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "7\n5\n1\n1",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "2\n4\n5\n7",
+     "out": "YES",
+     "shown": false
+    },
+    {
+     "in": "3\n5\n7\n1",
+     "out": "YES",
+     "shown": false
+    },
+    {
+     "in": "5\n2\n5\n8",
+     "out": "YES",
+     "shown": false
+    },
+    {
+     "in": "1\n2\n3\n1",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "2\n1\n1\n3",
+     "out": "NO",
+     "shown": false
+    },
+    {
+     "in": "4\n5\n6\n7",
+     "out": "YES",
+     "shown": false
+    }
+   ],
+   "num": false,
+   "starter": "",
+   "solution": "x1 = int(input())\ny1 = int(input())\nx2 = int(input())\ny2 = int(input())\nif x1 == x2 or y1 == y2 or abs(x1 - x2) == abs(y1 - y2):\n    print('YES')\nelse:\n    print('NO')\n",
+   "hints": [],
+   "link": "https://stepik.org/lesson/292172/step/8",
+   "id": "t8"
+  }
+ ]
+}
