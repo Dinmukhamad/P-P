@@ -1,7 +1,7 @@
 /* Python Backend Quest: offline support.
    The page is network-first (a new deploy shows up on the next open), with the cached copy as the
    offline fallback; icons and the manifest are cache-first; Google Fonts are stale-while-revalidate. */
-const VERSION = 'pbq-shell-v10-terminal-icon';
+const VERSION = 'pbq-shell-v11-lessons';
 const FONTS = 'pbq-fonts-v1';
 const PYODIDE = 'pbq-pyodide-0.26.4';
 const PYODIDE_PREFIX = 'https://cdn.jsdelivr.net/pyodide/v0.26.4/full/';
@@ -20,6 +20,7 @@ const SHELL = [
 const CONTENT = Array.from({length:44}, (_,i) => `content/w${String(i+1).padStart(2,'0')}.json`);
 // Python roadmap: topics, and the descriptions and links of roadmap.sh for the topic window.
 const ROADMAP = ['roadmap/python.json', 'roadmap/python.full.json'];
+const LESSONS = ['lessons/index.json', 'lessons/9-2.json'];
 const PAGE_TIMEOUT_MS = 4000;
 // Same stylesheet URL as the page's <link>; build.py checks that they match.
 const FONT_CSS = 'https://fonts.googleapis.com/css2?family=Golos+Text:wght@400..800&family=JetBrains+Mono:wght@500;600;700&family=Unbounded:wght@500..800&display=swap';
@@ -27,7 +28,7 @@ const FONT_SUBSETS = ['cyrillic', 'latin', 'latin-ext'];
 
 self.addEventListener('install', event => {
   event.waitUntil(Promise.all([
-    caches.open(VERSION).then(cache => cache.addAll(SHELL).then(() => cache.addAll([...CONTENT, ...ROADMAP]).catch(() => {}))),
+    caches.open(VERSION).then(cache => cache.addAll(SHELL).then(() => cache.addAll([...CONTENT, ...ROADMAP, ...LESSONS]).catch(() => {}))),
     warmFonts().catch(() => {})  // fonts are a nicety: never fail the install over them
   ]).then(() => self.skipWaiting()));
 });
@@ -47,7 +48,7 @@ self.addEventListener('fetch', event => {
   if (url.origin === self.location.origin) {
     const isPage = req.mode === 'navigate' || url.pathname.endsWith('/') || url.pathname.endsWith('/index.html');
     // study material changes with deploys: fresh from the network, cached copy when offline
-    const isContent = url.pathname.includes('/content/') || url.pathname.includes('/roadmap/');
+    const isContent = url.pathname.includes('/content/') || url.pathname.includes('/roadmap/') || url.pathname.includes('/lessons/');
     event.respondWith(isPage ? pageFirst(event) : isContent ? networkFirst(event) : cacheFirst(req));
   } else if (url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com') {
     event.respondWith(fontsSWR(event));

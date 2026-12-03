@@ -188,7 +188,8 @@ mark{background:var(--gold-soft);color:var(--ink);border-radius:4px;padding:0 2p
 /* ---------- dock (phones, tablets) ---------- */
 .dock{display:none}
 @media (max-width:1560px){.brand-text{display:none}}
-@media (max-width:1260px){.tab .i{display:none}.tab{padding:9px 8px}.lvl-info{min-width:100px}}
+@media (max-width:1380px){.tab .i{display:none}.tab{padding:9px 8px}.lvl-info{min-width:100px}}
+@media (max-width:1180px){.tab{padding:9px 6px;font-size:14px}}
 @media (max-width:1023px){
   .tab .i{display:inline}
   .tabs{display:none}
@@ -197,7 +198,7 @@ mark{background:var(--gold-soft);color:var(--ink);border-radius:4px;padding:0 2p
   .lvl-info{min-width:0;flex:1}
   .hud-stats{flex:1;justify-content:flex-end}
   .lvl{flex:1;max-width:260px}
-  .dock{display:grid;grid-template-columns:repeat(7,1fr);position:fixed;z-index:30;left:0;right:0;bottom:0;padding:6px var(--gutter-r) calc(6px + env(safe-area-inset-bottom,0px)) var(--gutter-l);background:color-mix(in srgb,var(--surface) 94%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+  .dock{display:grid;grid-template-columns:repeat(8,1fr);position:fixed;z-index:30;left:0;right:0;bottom:0;padding:6px var(--gutter-r) calc(6px + env(safe-area-inset-bottom,0px)) var(--gutter-l);background:color-mix(in srgb,var(--surface) 94%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line)}
   .dock .tab{flex-direction:column;gap:3px;padding:6px 2px;font-size:10.5px;letter-spacing:-.01em;border-radius:12px;justify-content:center}
   .dock .tab .i{width:22px;height:22px}
   body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
@@ -772,6 +773,42 @@ details.more>div{padding:0 14px 14px;display:grid;gap:12px}
 .rm-course .btn.done{border-color:var(--ok);background:var(--ok-soft)}
 .rm-check{display:inline-flex;align-items:center;gap:10px;font-weight:650;font-size:15px;cursor:pointer}
 .rm-check input{width:20px;height:20px;accent-color:var(--blue)}
+/* lessons tab: outline like a course syllabus, one step at a time, slicing playground */
+.tab .short{display:none}
+@media (max-width:480px){.dock .tab .full{display:none}.dock .tab .short{display:inline}}
+.ls-outline{display:grid;gap:12px}
+.ls-sec{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.ls-sec summary{display:flex;align-items:center;gap:14px;padding:14px 18px;cursor:pointer;font-weight:700;list-style:none}
+.ls-sec summary::-webkit-details-marker{display:none}
+.ls-sec[open]>summary{border-bottom:1px solid var(--line)}
+.ls-sec.passed summary .ls-title{color:var(--muted)}
+.ls-num{font:700 13px/1 var(--font-mono);color:var(--muted);min-width:34px}
+.ls-title{flex:1;min-width:0;text-align:left}
+.ls-list{display:grid}
+.ls-row{display:flex;align-items:center;gap:14px;padding:10px 18px 10px 32px;border:0;border-bottom:1px solid var(--line);background:none;color:inherit;font:inherit;width:100%}
+.ls-row:last-child{border-bottom:0}
+button.ls-row.ready{cursor:pointer;background:var(--blue-soft)}
+button.ls-row.ready:hover .ls-title{color:var(--blue-ink)}
+.ls-lesson{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+.ls-strip{display:flex;flex-wrap:wrap;gap:6px}
+.ls-sq{width:34px;height:34px;border-radius:8px;border:1.5px solid var(--line-2);background:var(--surface);color:var(--muted);display:grid;place-items:center;padding:0}
+.ls-sq .i{width:17px;height:17px}
+.ls-sq.done{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.ls-sq.now{border-color:var(--blue);box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 30%,transparent);color:var(--blue-ink)}
+.ls-options{display:grid;gap:8px}
+.ls-opt{display:flex;gap:10px;align-items:center;padding:10px 14px;border:1.5px solid var(--line);border-radius:12px;cursor:pointer}
+.ls-opt code{font-family:var(--font-mono)}
+.ls-ok{background:var(--ok-soft)}
+.ls-play{display:grid;grid-template-columns:2fr repeat(3,1fr);gap:10px}
+@media (max-width:640px){.ls-play{grid-template-columns:1fr 1fr 1fr}.ls-play label:first-child{grid-column:1/-1}}
+.ls-play input{width:100%;height:42px;padding:0 10px;border-radius:10px;border:1.5px solid var(--line-2);background:var(--surface);color:inherit}
+.ls-cells{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.ls-cell{display:grid;justify-items:center;gap:3px;min-width:38px;padding:5px 4px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface)}
+.ls-cell small{font:600 10.5px/1 var(--font-mono);color:var(--muted)}
+.ls-cell b{font:700 18px/1.2 var(--font-mono)}
+.ls-cell i{font:700 10px/1 var(--font-mono);font-style:normal;min-height:10px;color:var(--blue-ink)}
+.ls-cell.on{background:var(--gold-soft);border-color:var(--gold-deep)}
+.ls-res{font-size:18px}
 /* AI review under a task, the warm-up or the interview answers */
 .ai-box{display:grid;gap:10px;margin-top:14px;padding-top:14px;border-top:1px dashed var(--line-2)}
 .ai-res{display:grid;gap:8px;padding:12px 14px;border-radius:14px;background:var(--surface-2);border:1px solid var(--line)}
@@ -1202,11 +1239,11 @@ const XP={lesson:100,exam:150,ind:10,review:15,boss:200,partial:80,fail:30,world
 const TASK_XP={core:[20,15,10],extra:[10,5,5],project:[30,20,10],old:[XP.task,XP.taskHint,XP.taskH3],1:[10,8,5],2:[20,15,10],3:[40,30,20]};
 const taskKind=k=>/tp$/.test(k)?'project':/tb\d$/.test(k)?'extra':/t(0\d|1\d)$/.test(k)?'core':'old';
 const taskXp=(k,t)=>TASK_XP[t.lvl&&!/tp$/.test(k)?t.lvl:taskKind(k)][t.hint==='H0'?0:t.hint==='H3'||t.hint==='H4'?2:1];
-const VIEWS=[['today','Сегодня','tent'],['map','Карта','map'],['roadmap','Roadmap','flag'],['log','Журнал','journal'],['projects','Проекты','cube'],['rules','Правила','dice'],['library','Материалы','book']];
+const VIEWS=[['today','Сегодня','tent'],['lessons','Уроки','pen'],['map','Карта','map'],['roadmap','Roadmap','flag'],['log','Журнал','journal'],['projects','Проекты','cube'],['rules','Правила','dice'],['library','Материалы','book','Книги']];
 const LEGACY={overview:'today',plan:'map',progress:'log',method:'rules',resources:'library'};
 
 /* ---------- state: same format and rules as the original file ---------- */
-const initial=()=>({version:1,start:CURRICULUM.meta.start,activeWeek:1,theme:'light',pauses:[],days:{},reviews:{},scores:{},gates:{},passed:{},quiz:{},tasks:{},notes:{recall:{},steps:{},code:{},journal:{},seen:{},roadmap:{},ai:{},iv:{}}});
+const initial=()=>({version:1,start:CURRICULUM.meta.start,activeWeek:1,theme:'light',pauses:[],days:{},reviews:{},scores:{},gates:{},passed:{},quiz:{},tasks:{},notes:{recall:{},steps:{},code:{},journal:{},seen:{},roadmap:{},ai:{},iv:{},st:{}}});
 /* fields of an unsaved journal entry (the lesson form) */
 const JOURNAL_FIELDS=['date','minutes','independence','hint','outcome','evidence','tests','error','commit','docs','decision'];
 function validate(x){
@@ -1234,7 +1271,9 @@ function validate(x){
   /* learner notes: warm-up answers, project step ticks, code in the editors, unsaved journal entries and opened lesson steps */
   const dayKey=/^w([1-9]|[1-3][0-9]|4[0-4])d[1-5]$/,taskKey=/^w([1-9]|[1-3][0-9]|4[0-4])d[1-5]t([1-9]|0[1-9]|1[0-9]|b[1-9]|p)$/,nt=validObj(x.notes)?x.notes:{};
   /* AI review of a task (w1d2t03), the warm-up (w1d2:warm), the interview answers (w1d2:iv), the lesson journal (w1d2:log) or the week check (w3d5:week): verdict, feedback, next step, date, hash of the checked answer */
-  if(validObj(nt.ai))for(const[k,v]of Object.entries(nt.ai))if(/^w([1-9]|[1-3][0-9]|4[0-4])d[1-5](t([1-9]|0[1-9]|1[0-9]|b[1-9]|p)|:(warm|iv|log|week))$/.test(k)&&validObj(v)&&['верно','частично','неверно'].includes(v.v)&&typeof v.f==='string')d.notes.ai[k]={v:v.v,f:v.f.slice(0,3000),s:typeof v.s==='string'?v.s.slice(0,1000):'',d:dateValid(v.d)?v.d:'',a:typeof v.a==='string'?v.a.slice(0,20):''};
+  if(validObj(nt.ai))for(const[k,v]of Object.entries(nt.ai))if(/^w([1-9]|[1-3][0-9]|4[0-4])d[1-5](t([1-9]|0[1-9]|1[0-9]|b[1-9]|p)|:(warm|iv|log|week))$|^u\d{1,2}-\d{1,2}:t\d{1,2}$/.test(k)&&validObj(v)&&['верно','частично','неверно'].includes(v.v)&&typeof v.f==='string')d.notes.ai[k]={v:v.v,f:v.f.slice(0,3000),s:typeof v.s==='string'?v.s.slice(0,1000):'',d:dateValid(v.d)?v.d:'',a:typeof v.a==='string'?v.a.slice(0,20):''};
+  /* lessons tab: «9-2:t1» → opened/solved, number of tries, hint level, last answer or code */
+  if(validObj(nt.st))for(const[k,v]of Object.entries(nt.st))if(/^\d{1,2}-\d{1,2}:[rqtg]\d{1,2}$/.test(k)&&validObj(v))d.notes.st[k]={ok:v.ok===true,n:cnt(v.n),h:Number.isInteger(v.h)&&v.h>0&&v.h<=4?v.h:0,...(typeof v.code==='string'?{code:v.code.slice(0,5000)}:{})};
   /* written answers to the interview questions of a lesson */
   if(validObj(nt.iv))for(const[k,v]of Object.entries(nt.iv))if(dayKey.test(k)&&typeof v==='string'&&v)d.notes.iv[k]=v.slice(0,5000);
   if(validObj(nt.recall))for(const[k,v]of Object.entries(nt.recall))if(dayKey.test(k)&&typeof v==='string'&&v)d.notes.recall[k]=v.slice(0,5000);
@@ -1379,8 +1418,8 @@ function hud(){
     <button class="icon-btn hide-s" data-action="theme" aria-label="${isDark()?'Включить светлую тему':'Включить тёмную тему'}">${icon(isDark()?'sun':'moon')}</button>
     <button class="icon-btn" data-action="settings" aria-label="Настройки и резервная копия">${icon('sliders')}</button>`;
 }
-function nav(){const html=VIEWS.map(([id,t,ic])=>`<button class="tab" data-view="${id}" ${view===id?'aria-current="page"':''}>${icon(ic)}<span>${t}</span></button>`).join('');$('#tabs').innerHTML=html;$('#dock').innerHTML=html}
-const VIEW_FN={today:viewToday,map:viewMap,roadmap:viewRoadmap,log:viewLog,projects:viewProjects,rules:viewRules,library:viewLibrary};
+function nav(){const html=VIEWS.map(([id,t,ic,short])=>`<button class="tab" data-view="${id}" ${view===id?'aria-current="page"':''} aria-label="${t}">${icon(ic)}<span class="${short?'full':''}">${t}</span>${short?`<span class="short">${short}</span>`:''}</button>`).join('');$('#tabs').innerHTML=html;$('#dock').innerHTML=html}
+const VIEW_FN={today:viewToday,lessons:viewLessons,map:viewMap,roadmap:viewRoadmap,log:viewLog,projects:viewProjects,rules:viewRules,library:viewLibrary};
 function render(enter=false){
   nav();hud();
   if(view==='lesson'){if(lesson){if($('#lessonPage'))lessonChrome();else mountLesson();return}view='today'}
@@ -1390,6 +1429,7 @@ function render(enter=false){
   const v=$('#view');v.innerHTML=`<div class="view" style="${enter?'':'animation:none'}">${html}</div>`;
   if(view==='map')requestAnimationFrame(drawTrails);
   if(view==='roadmap')requestAnimationFrame(rmDraw);
+  if(view==='lessons')lsMarkRead();
 }
 function go(v,{anchor=null,top=true}={}){
   v=LEGACY[v]||v;if(!VIEW_FN[v])v='today';
@@ -1609,6 +1649,165 @@ function viewLibrary(){
   <div class="note">Ссылки на официальные руководства проверены 27.10.2026. Версию языка и библиотек выбирай по учебному окружению и зависимостям проекта. Страница latest может отличаться от закреплённой версии проекта.</div>
   <div class="grid-3">${RES.map(r=>{const ps=PH.filter(p=>p.resources.includes(r.id));return`<article class="res" style="--c1:var(--w${ps[0]?.id||3});--c2:var(--w${ps[ps.length-1]?.id||3})"><div class="tags">${ps.map(p=>`<span class="tag" style="${wc(p.id)}">Мир ${p.id}</span>`).join('')}</div><h3>${esc(r.name)}</h3><p>${esc(r.role)}</p><a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">Открыть материал ${icon('out')}</a></article>`}).join('')}</div>
   <section class="panel stack"><h2>Как работать с документацией</h2><ol class="steps"><li>Сформулируй конкретный вопрос и проверь версию проекта.</li><li>Найди нужный раздел; выпиши ограничение или контракт.</li><li>Воспроизведи минимальный пример в учебной среде.</li><li>Закрой пример и примени идею в своей задаче.</li><li>Запиши ссылку, собственный вывод и проверку результата.</li></ol><p class="small muted">Учебные задания и сроки — персональный план, а не требования авторов курса. Устройство существующего Pulse и корпоративного Flask подтверждается только предоставленными файлами.</p></section>`;
+}
+
+/* ---------- view: lessons (the learner's Stepik outline, own lessons written in lessons/*.json) ---------- */
+/* Separate from the 44-week plan: the plan and its records stay as they are. Marks live in notes.st: «9-2:t1» → {ok,n,h,code}. */
+const RL={index:null,lessons:{},err:'',busy:false,id:'',step:0,play:{s:'Python',a:'1',b:'4',c:''}};
+const lsParse=h=>{const m=/^u(\d{1,2}-\d{1,2})(?:\/(\d{1,2}))?$/.exec(h);return m?{id:m[1],step:m[2]?Number(m[2])-1:0}:null};
+function lsLoad(){
+  if(RL.busy||RL.err)return;
+  if(location.protocol==='file:'){RL.err='file';return}
+  const need=[];
+  if(!RL.index)need.push(fetch('lessons/index.json').then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()}).then(d=>{RL.index=d}));
+  if(RL.id&&!RL.lessons[RL.id])need.push(fetch(`lessons/${RL.id}.json`).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()}).then(d=>{RL.lessons[d.id]=d}));
+  if(!need.length)return;
+  RL.busy=true;
+  Promise.all(need).catch(e=>{RL.err=e.message||'error'}).finally(()=>{RL.busy=false;if(view==='lessons')render()});
+}
+const lsKey=(id,step)=>`${id}:${step}`;
+const lsRec=(id,step)=>state.notes.st[lsKey(id,step)]||{};
+function lsSet(id,step,patch){const k=lsKey(id,step);state.notes.st[k]={...(state.notes.st[k]||{}),...patch}}
+const lsDone=(id,s)=>!!lsRec(id,s.id).ok;
+const lsScored=L=>L.steps.filter(s=>s.type==='predict'||s.type==='choice'||s.type==='task');
+function lsPoints(L){const all=lsScored(L);return[all.filter(s=>lsDone(L.id,s)).length,all.length]}
+function lsGo(id,step){location.hash=id?`u${id}${step?'/'+(step+1):''}`:'lessons'}
+
+function viewLessons(){
+  lsLoad();
+  const head=`<header class="view-head"><span class="eyebrow">${icon('book')} Уроки по твоему курсу</span><h1>Уроки</h1><p class="lead">Структура разделов — как в курсе, по которому ты идёшь. Разделы 2–8 уже пройдены; сейчас начинаются строки. План на 44 недели не меняется.</p></header>`;
+  if(RL.err==='file')return head+'<div class="note warn">Из локального файла уроки не загружаются. Открой сайт на Render.</div>';
+  if(RL.err)return head+`<div class="note warn">Не удалось загрузить уроки (${esc(RL.err)}). <button class="btn btn-sm" data-ls-retry>Повторить</button></div>`;
+  if(RL.id){const L=RL.lessons[RL.id];return L?lsLessonHtml(L):'<div class="empty">Загружаю урок…</div>'}
+  if(!RL.index)return head+'<div class="empty">Загружаю оглавление…</div>';
+  const next=RL.index.sections.find(s=>!s.passed)?.n;
+  return head+`<div class="ls-outline">${RL.index.sections.map(sec=>`<details class="ls-sec${sec.passed?' passed':''}" ${sec.n===next?'open':''}>
+    <summary><span class="ls-num">${sec.n}</span><span class="ls-title">${esc(sec.title)}</span>${sec.passed?`<span class="badge">${icon('check')} пройдено</span>`:sec.n===next?'<span class="badge blue">сейчас</span>':''}</summary>
+    <div class="ls-list">${sec.lessons.map(l=>lsRowHtml(l,sec.passed)).join('')}</div></details>`).join('')}</div>`;
+}
+function lsRowHtml(l,passed){
+  if(l.ready){const id=l.ready,done=Object.entries(state.notes.st).filter(([k,v])=>k.startsWith(id+':')&&v.ok&&/:[qt]\d/.test(k)).length;
+    return`<button class="ls-row ready" type="button" data-ls-open="${id}"><span class="ls-num">${l.num}</span><span class="ls-title">${esc(l.title)}</span><span class="badge ${done?'':'blue'}">${icon('play')} ${done?`решено ${done}`:'урок готов'}</span></button>`}
+  return`<div class="ls-row"><span class="ls-num">${l.num}</span><span class="ls-title">${esc(l.title)}</span>${l.week?`<button class="btn btn-sm btn-ghost" type="button" data-ls-week="${l.week}">${passed?'Повторить':'Тема'} в неделе ${l.week}</button>`:'<span class="xs muted">скоро</span>'}</div>`;
+}
+function lsLessonHtml(L){
+  const step=Math.min(RL.step,L.steps.length-1),s=L.steps[step],[got,all]=lsPoints(L);
+  const strip=L.steps.map((x,k)=>{const icn=x.type==='task'?'code':x.type==='predict'||x.type==='choice'?'target':x.type==='playground'?'sliders':x.type==='done'?'flag':'book';
+    return`<button class="ls-sq${k===step?' now':''}${x.id&&lsDone(L.id,x)?' done':''}" type="button" data-ls-step="${k}" aria-label="Шаг ${k+1}: ${esc(x.title)}" title="${esc(x.title)}">${icon(icn)}</button>`}).join('');
+  return`<section class="ls-lesson"><div class="row"><button class="btn btn-sm" type="button" data-ls-back>${icon('left')} Оглавление</button><span class="spacer"></span><span class="small muted">${got} из ${all} баллов</span></div>
+    <div><span class="eyebrow">${esc(L.section)} · урок ${esc(L.num)}</span><h1>${esc(L.title)}</h1></div>
+    <nav class="ls-strip" aria-label="Шаги урока">${strip}</nav>
+    <article class="panel stack ls-step">${lsStepHtml(L,s,step)}</article>
+    <div class="row"><button class="btn" type="button" data-ls-step="${step-1}" ${step?'':'disabled'}>${icon('left')} Назад</button><span class="small muted">Шаг ${step+1} из ${L.steps.length}</span><span class="spacer"></span><button class="btn btn-primary" type="button" data-ls-step="${step+1}" ${step<L.steps.length-1?'':'disabled'}>Дальше ${icon('right')}</button></div></section>`;
+}
+function lsStepHtml(L,s,step){
+  const h=`<h2 class="st-title">${esc(s.title)}</h2>`;
+  if(s.type==='theory')return h+paras(s.text)+(s.code?codeBlock(s.code,s.out):'');
+  if(s.type==='playground')return h+lsPlayHtml(L.goal);
+  const rec=lsRec(L.id,s.id);
+  if(s.type==='predict')return h+`<p>Что выведет программа? Запиши вывод точно, как он появится.</p>${codeBlock(s.code)}
+    <textarea class="answer" id="ls-ans" rows="2" spellcheck="false" autocapitalize="off" placeholder="Вывод программы…">${esc(rec.code||'')}</textarea>
+    <div class="row"><button class="btn st-submit" type="button" data-ls-answer="${s.id}">Проверить</button></div>${lsVerdict(rec,s.explain)}`;
+  if(s.type==='choice')return h+`<p>${md(s.question)}</p><div class="ls-options" role="radiogroup">${s.options.map((o,k)=>`<label class="ls-opt"><input type="radio" name="ls-opt" value="${k}" ${rec.code===String(k)?'checked':''}><code>${esc(o)}</code></label>`).join('')}</div>
+    <div class="row"><button class="btn st-submit" type="button" data-ls-answer="${s.id}">Проверить</button></div>${lsVerdict(rec,s.explain)}`;
+  if(s.type==='task')return h+lsTaskHtml(L,s,rec);
+  const[got,all]=lsPoints(L);
+  return h+`<p>${md(L.goal)}</p><p><b>Решено ${got} из ${all}.</b> ${got===all?'Урок закрыт полностью.':'Вернись к шагам без зелёной отметки.'}</p>
+    <ul><li><code>s[a:b]</code> — от a до b, b не входит</li><li><code>s[:n]</code> — первые n, <code>s[-n:]</code> — последние n</li><li><code>s[::2]</code> — каждый второй, <code>s[::-1]</code> — наоборот</li><li>срез не падает за границей, строку изменить нельзя</li></ul>
+    <div class="row"><button class="btn" type="button" data-ls-back>${icon('left')} К оглавлению</button><button class="btn" type="button" data-ls-week="4">Больше задач на строки: неделя 4</button></div>`;
+}
+const lsVerdict=(rec,explain)=>rec.n?rec.ok?`<div class="note ls-ok">${icon('check')} <b>Верно.</b> ${md(explain)}</div>`:`<div class="note warn">${WRONG}</div>`:'';
+function lsTaskHtml(L,s,rec){
+  const id=lsKey(L.id,s.id),code=rec.code??s.starter,shown=rec.h||0,tried=rec.n>0;
+  const hints=s.hints.slice(0,Math.min(shown,3)).map((t,k)=>`<div class="note"><b>H${k+1}.</b> ${md(t)}</div>`).join('');
+  const next=shown<3?`<button class="btn btn-sm btn-ghost" type="button" data-ls-hint="${s.id}" ${tried?'':'disabled'}>Подсказка H${shown+1}</button>`:`<button class="btn btn-sm btn-ghost" type="button" data-ls-hint="${s.id}" ${shown===3?'':'disabled'}>H4 · Решение</button>`;
+  return`<div class="task-text">${paras(s.text)}</div><h4 class="st-sub">Формат входных данных</h4><p>${md(s.input)}</p><h4 class="st-sub">Формат выходных данных</h4><p>${md(s.output)}</p>
+    <div class="table-wrap"><table class="st-tests"><thead><tr><th>№</th><th>Ввод</th><th>Вывод</th></tr></thead><tbody>${s.tests.filter(t=>t.shown).map((t,k)=>`<tr><td>${k+1}</td><td><pre>${esc(showIn(t.in))}</pre></td><td><pre>${esc(t.out)}</pre></td></tr>`).join('')}</tbody></table></div>
+    <div class="code-ed"><pre class="gutter" aria-hidden="true">${lineNums(code)}</pre><textarea class="editor" id="ls-code" data-lcode="${s.id}" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" rows="${Math.min(22,Math.max(6,code.split('\n').length+1))}" aria-label="Код решения">${esc(code)}</textarea></div>
+    <div class="row"><button class="btn st-submit" type="button" data-ls-check="${s.id}">Отправить на проверку</button><button class="btn btn-sm" type="button" data-ls-run="${s.id}">${icon('play')} Запустить на примере</button><span class="spacer"></span>${shown<4?next:''}</div>
+    ${hints}${shown===4?`<details class="more solution" open><summary>H4 · Решение</summary><div>${codeBlock(s.solution)}<div class="note warn">Закрой решение и напиши заново своими словами.</div></div></details>`:''}
+    <div class="runout" id="ls-out" hidden></div>${aiBox(`u${L.id}:${s.id}`)}${PY_OK?'':'<p class="xs muted">Запуск кода работает на сайте.</p>'}`;
+}
+/* Python slicing, as CPython computes it: the playground must show exactly what Python would */
+function pySlice(len,a,b,step=1){
+  if(step===null||step===undefined)step=1;
+  if(step===0)return null;
+  const low=step>0?0:-1,high=step>0?len:len-1,fix=(v,dflt)=>v===null||v===undefined?dflt:v<0?Math.max(v+len,low):Math.min(v,high);
+  const start=fix(a,step<0?high:low),stop=fix(b,step<0?low:high),out=[];
+  for(let i=start;step>0?i<stop:i>stop;i+=step)out.push(i);
+  return out;
+}
+const lsNum=v=>{v=v.trim();return v===''?null:/^-?\d{1,3}$/.test(v)?Number(v):NaN};
+const lsExpr=p=>`s[${p.a.trim()}:${p.b.trim()}${p.c.trim()?':'+p.c.trim():''}]`;
+function lsPlayOut(){
+  const p=RL.play,chars=Array.from(p.s),a=lsNum(p.a),b=lsNum(p.b),c=lsNum(p.c);
+  const bad=[a,b,c].some(Number.isNaN)?'В границах и шаге могут быть только целые числа.':c===0?'Шаг 0 запрещён: Python вызовет ValueError.':'';
+  const idx=bad?[]:pySlice(chars.length,a,b,c??1);
+  const order=new Map(idx.map((i,k)=>[i,k+1]));
+  const cells=chars.map((ch,i)=>`<div class="ls-cell${order.has(i)?' on':''}"><small>${i}</small><b>${ch===' '?'␣':esc(ch)}</b><small>${i-chars.length}</small>${order.has(i)?`<i>${order.get(i)}</i>`:'<i></i>'}</div>`).join('');
+  const res=idx.map(i=>chars[i]).join('');
+  return`<div class="ls-cells">${cells||'<span class="muted small">Пустая строка</span>'}</div>
+    ${bad?`<div class="note warn">${esc(bad)}</div>`:`<p class="ls-res"><code>${esc(lsExpr(p))}</code> <span aria-hidden="true">→</span> <code>'${esc(res)}'</code> <span class="muted small">длина ${Array.from(res).length}</span></p>`}`;
+}
+function lsPlayHtml(){
+  const p=RL.play,field=(k,label,ph)=>`<label class="field">${label}<input class="qa-text" data-ls-play="${k}" value="${esc(p[k])}" placeholder="${ph}" autocomplete="off" spellcheck="false" autocapitalize="off" ${k==='s'?'maxlength="24"':'inputmode="numeric"'}></label>`;
+  return`<p>Меняй строку, границы и шаг: подсвечиваются буквы, которые попадут в срез. Маленькое число снизу карточки — порядок, в котором их берёт Python.</p>
+    <div class="ls-play">${field('s','Строка s','Python')}${field('a','Начало','пусто')}${field('b','Конец','пусто')}${field('c','Шаг','пусто')}</div>
+    <div class="chips">${[['','3',''],['-3','',''],['','','2'],['','','-1'],['1','-1','']].map(([a,b,c])=>`<button class="chip" type="button" data-ls-preset="${a},${b},${c}"><code>s[${a}:${b}${c?':'+c:''}]</code></button>`).join('')}</div>
+    <div id="ls-play-out">${lsPlayOut()}</div>
+    <p class="small muted">Задание: получи из строки <code>Python</code> по очереди <code>'tho'</code>, <code>'nohtyP'</code> и <code>'Pto'</code>.</p>`;
+}
+/* ----- lesson actions ----- */
+const lsStepById=(L,sid)=>L.steps.find(s=>s.id===sid);
+function lsSaveCode(){const t=$('#ls-code'),L=RL.lessons[RL.id];if(!t||!L)return;lsSet(L.id,t.dataset.lcode,{code:t.value.slice(0,5000)});persistSoon()}
+function lsInput(t){if(t.dataset.lcode){lsSaveCode();t.rows=Math.min(22,Math.max(6,t.value.split('\n').length+1));const g=t.previousElementSibling;if(g?.classList.contains('gutter'))g.textContent=lineNums(t.value)}
+  else{RL.play[t.dataset.lsPlay]=t.value;const o=$('#ls-play-out');if(o)o.innerHTML=lsPlayOut()}}
+function lsRefresh(focus){const y=window.scrollY;render();window.scrollTo({top:y,behavior:'instant'});if(focus)$(focus)?.focus()}
+function lsAnswer(sid){
+  const L=RL.lessons[RL.id],s=lsStepById(L,sid),rec=lsRec(L.id,sid);
+  let ok,given;
+  if(s.type==='choice'){const r=document.querySelector('input[name="ls-opt"]:checked');if(!r){toast('Выбери вариант.');return}given=r.value;ok=Number(r.value)===s.right}
+  else{given=$('#ls-ans').value;if(!given.trim()){toast('Сначала впиши ответ.');return}ok=normOut(given)===normOut(s.answer)}
+  lsSet(L.id,sid,{code:given.slice(0,5000),n:(rec.n||0)+1,ok:!!rec.ok||ok});persist();lsRefresh();
+}
+const lsOut=(html,cls='')=>{const o=$('#ls-out');if(!o)return;o.hidden=false;o.className='runout '+cls;o.innerHTML=html};
+async function lsRun(sid){
+  const L=RL.lessons[RL.id],s=lsStepById(L,sid);if(!PY_OK){toast('Запуск работает только на сайте.');return}
+  lsSaveCode();lsOut(`<p class="small muted">${loadingNote()}</p>`);
+  let r;try{r=await pyRun({mode:'run',code:$('#ls-code').value,stdin:s.tests[0].in},6000)}catch(e){lsOut(`<p class="error">Python не загрузился: ${esc(e.message)}</p>`);return}
+  if(r.timeout){lsOut('<p class="error">Время вышло: код работает дольше 6 секунд.</p>','bad');return}
+  if(r.fatal){lsOut(`<p class="error">${esc(r.fatal)}</p>`,'bad');return}
+  lsOut(outHtml(r.out||'(пусто)',r.err),r.err?'bad':'');
+}
+async function lsCheck(sid){
+  const L=RL.lessons[RL.id],s=lsStepById(L,sid);if(!PY_OK){toast('Проверка работает только на сайте.');return}
+  const code=$('#ls-code').value,id=L.id;
+  lsOut(`<p class="small muted">${loadingNote()}</p>`);
+  let r;try{r=await pyRun({mode:'test',kind:'io',code,tests:s.tests.map(t=>({in:t.in,out:t.out}))},8000)}catch(e){lsOut(`<p class="error">Python не загрузился: ${esc(e.message)}. Проверь интернет.</p>`);return}
+  const rec=lsRec(id,sid),n=(rec.n||0)+1;
+  if(r.timeout||r.fatal){lsSet(id,sid,{code:code.slice(0,5000),n});persist();lsRefresh();lsOut(`<p class="error">${r.timeout?'Время вышло: скорее всего, бесконечный цикл или лишний input().':esc(r.fatal)}</p>`,'bad');return}
+  const passed=r.results.filter(x=>x.ok).length,all=passed===r.results.length,bad=r.results.findIndex(x=>!x.ok);
+  lsSet(id,sid,{code:code.slice(0,5000),n,ok:!!rec.ok||all});persist();lsRefresh();
+  let detail='';
+  if(bad>=0){const t=s.tests[bad],res=r.results[bad];detail=`<div class="fail"><b>Тест ${bad+1}${t.shown?'':' (скрытый)'} не пройден.</b><div class="ex"><div><span>ввод</span><pre>${esc(showIn(t.in))}</pre></div><div><span>ожидалось</span><pre>${esc(t.out)}</pre></div><div><span>получено</span><pre>${esc(res.got)||'(пусто)'}</pre></div></div>${res.err?`<pre class="error">${esc(res.err)}</pre>`:''}</div>`}
+  lsOut(`<p class="small"><b>${passed} из ${r.results.length}</b> ${all?'— все тесты пройдены. Задача решена!':'тестов пройдено.'}</p>${detail}`,all?'ok':'bad');
+}
+function lsHint(sid){const L=RL.lessons[RL.id],rec=lsRec(L.id,sid);if(!rec.n){toast('Сначала своя попытка.');return}lsSet(L.id,sid,{h:Math.min(4,(rec.h||0)+1)});persist();lsRefresh()}
+function lsStepTo(k){const L=RL.lessons[RL.id];if(!L||k<0||k>=L.steps.length)return;lsGo(L.id,k)}
+/* theory and playground count as read when opened */
+function lsMarkRead(){const L=RL.lessons[RL.id];if(!L||view!=='lessons')return;const s=L.steps[Math.min(RL.step,L.steps.length-1)];if((s.type==='theory'||s.type==='playground')&&!lsDone(L.id,s)){lsSet(L.id,s.id,{ok:true});persistSoon()}}
+function lsClick(t){
+  const d=t.dataset;
+  if(d.lsOpen)lsGo(d.lsOpen,0);
+  else if('lsBack'in d)lsGo('');
+  else if(d.lsStep!==undefined)lsStepTo(Number(d.lsStep));
+  else if(d.lsWeek)openWeek(Number(d.lsWeek));
+  else if(d.lsAnswer)lsAnswer(d.lsAnswer);
+  else if(d.lsCheck)lsCheck(d.lsCheck);
+  else if(d.lsRun)lsRun(d.lsRun);
+  else if(d.lsHint)lsHint(d.lsHint);
+  else if(d.lsPreset!==undefined){const[a,b,c]=d.lsPreset.split(',');Object.assign(RL.play,{a,b,c});for(const el of $$('[data-ls-play]'))el.value=RL.play[el.dataset.lsPlay];const o=$('#ls-play-out');if(o)o.innerHTML=lsPlayOut()}
+  else if('lsRetry'in d){RL.err='';render()}
 }
 
 /* ---------- view: roadmap (Python topics from roadmap.sh, tied to the weeks of the course) ---------- */
@@ -1847,6 +2046,10 @@ function openDay(n,i,step=null){
 function route(){
   const h=location.hash.slice(1),m=parseLesson(h);
   if(m){showLesson(m.n,m.i,m.key);return}
+  const u=lsParse(h);
+  if(u||h==='lessons'){const entering=view!=='lessons',other=RL.id!==(u?.id||'');
+    RL.id=u?u.id:'';RL.step=u?u.step:0;RL.err='';leaveLesson();view='lessons';render(entering);
+    if(entering||other)window.scrollTo({top:0,behavior:'instant'});return}
   const v=LEGACY[h]||h;
   if(VIEW_FN[v]&&v!==view){leaveLesson();view=v;render(true);window.scrollTo({top:0,behavior:'instant'})}
 }
@@ -2093,7 +2296,7 @@ function setSync(kind,text){const el=$('#syncState');if(!el)return;el.className=
 const cj=x=>JSON.stringify(x,(k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.keys(v).sort().map(key=>[key,v[key]])):v);
 function h53(s){let a=0xdeadbeef,b=0x41c6ce57;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909);b=Math.imul(b^(b>>>16),2246822507)^Math.imul(a^(a>>>13),3266489909);return(4294967296*(2097151&b)+(a>>>0)).toString(36)}
 const sigOf=v=>v===undefined?'':h53(cj(v));
-const MERGE_ONE=['start','activeWeek','theme','pauses'],MERGE_MAPS=['days','reviews','quiz','tasks','scores','gates','passed'],WEEK_NOTES=['recall','steps','code','journal','seen','ai','iv'],MERGE_NOTES=[...WEEK_NOTES,'roadmap'];
+const MERGE_ONE=['start','activeWeek','theme','pauses'],MERGE_MAPS=['days','reviews','quiz','tasks','scores','gates','passed'],WEEK_NOTES=['recall','steps','code','journal','seen','ai','iv'],MERGE_NOTES=[...WEEK_NOTES,'roadmap','st'];
 /* a signature keeps one short hash per record: enough to tell which side changed it since the last agreed version */
 function signature(s){const o={};for(const k of MERGE_ONE)o[k]=sigOf(s[k]);for(const k of MERGE_MAPS){o[k]={};for(const[key,v]of Object.entries(s[k]||{}))o[k][key]=sigOf(v)}for(const k of MERGE_NOTES){o['n.'+k]={};for(const[key,v]of Object.entries(s.notes?.[k]||{}))o['n.'+k][key]=sigOf(v)}return o}
 /* b: hash in the last agreed version; l, r: this device and the storage. Changed on one side → that side; on both → the later save */
@@ -2125,13 +2328,15 @@ function splitDocs(s){
   for(const p of PH){docs['p'+p.id]={};docs['t'+p.id]={}}
   for(let n=1;n<=44;n++){docs['w'+n]={days:{},reviews:{},quiz:{},tasks:{}};docs['n'+n]={recall:{},steps:{},code:{},journal:{},seen:{},ai:{},iv:{}}}
   for(const k of['days','reviews','quiz','tasks'])for(const[key,v]of Object.entries(s[k]||{}))docs['w'+weekOf(key)][k][key]=v;
-  for(const k of WEEK_NOTES)for(const[key,v]of Object.entries(s.notes?.[k]||{}))docs['n'+weekOf(key)][k][key]=v;
+  for(const k of WEEK_NOTES)for(const[key,v]of Object.entries(s.notes?.[k]||{}))if(k==='ai'&&key[0]==='u')(docs.core.aiu??={})[key]=v;else docs['n'+weekOf(key)][k][key]=v;
   /* roadmap ticks are not tied to a week: they go into the core document */
   if(Object.keys(s.notes?.roadmap||{}).length)docs.core.roadmap=s.notes.roadmap;
+  if(Object.keys(s.notes?.st||{}).length)docs.core.st=s.notes.st;
   return docs}
 function joinDocs(docs){const c=docs.core;if(!c)return null;
-  const x={version:1,start:c.start,activeWeek:c.activeWeek,theme:c.theme,pauses:c.pauses||[],gates:c.gates||{},passed:c.passed||{},scores:c.scores||{},days:{},reviews:{},quiz:{},tasks:{},notes:{recall:{},steps:{},code:{},journal:{},seen:{},ai:{},iv:{},roadmap:{...(c.roadmap||{})}}};
+  const x={version:1,start:c.start,activeWeek:c.activeWeek,theme:c.theme,pauses:c.pauses||[],gates:c.gates||{},passed:c.passed||{},scores:c.scores||{},days:{},reviews:{},quiz:{},tasks:{},notes:{recall:{},steps:{},code:{},journal:{},seen:{},ai:{},iv:{},roadmap:{...(c.roadmap||{})},st:{...(c.st||{})}}};
   const put=(into,from)=>{for(const[key,v]of Object.entries(from||{}))if(v===null)delete into[key];else into[key]=v};
+  put(x.notes.ai,c.aiu);
   const add=d=>{if(d)for(const k of['days','reviews','quiz','tasks'])put(x[k],d[k])};
   for(const p of PH){add(docs['p'+p.id]);add(docs['t'+p.id])}
   for(let n=1;n<=44;n++){add(docs['w'+n]);const m=docs['n'+n];if(m)for(const k of WEEK_NOTES)put(x.notes[k],m[k])}
@@ -2307,6 +2512,17 @@ function weekFacts(n){
     ...w.days.map((_,i)=>{const q=state.quiz[dkey(n,i)];return q?`Тест дня ${i+1}: лучший ${q.best}%.`:''}).filter(Boolean)].join('\n');
 }
 function aiPayload(key){
+  const lk=key.match(/^u(\d+-\d+):(t\d+)$/);
+  if(lk){
+    const L=RL.lessons[lk[1]],s=L&&lsStepById(L,lk[2]);
+    if(!s)return{err:'Открой задачу урока.'};
+    const rec=lsRec(L.id,s.id);
+    if(!(rec.n>0))return{err:'Сначала своя попытка: нажми «Отправить на проверку», затем проси отзыв ИИ.'};
+    const answer=($('#ls-code')?.value??rec.code??'').trim();
+    if(!answer)return{err:'Сначала напиши код.'};
+    return{kind:'code',topic:`Урок ${L.num} «${L.title}»`,week:`Урок ${L.num} курса: ${L.title}. Цель: ${L.goal}`,task:[s.title,s.text,`Вход: ${s.input}`,`Выход: ${s.output}`].join('\n\n'),
+      answer,reference:s.solution,tests:rec.ok?'Автотесты пройдены.':`Автотесты не пройдены (попыток: ${rec.n}).`};
+  }
   const wk=key.match(/^w(\d+)d5:week$/);
   if(wk){
     const n=Number(wk[1]),w=W[n-1],f=$('#scoreForm');
@@ -2499,6 +2715,7 @@ function closeDlg(id){const d=$('#'+id);if(d?.open)d.close()}
 document.addEventListener('click',e=>{
   if(e.target.closest('.toc-day'))tocToggle(false);
   const rb=e.target.closest('[data-restore]');if(rb){srvRestore(Number(rb.dataset.restore));return}
+  const ls=e.target.closest('[data-ls-open],[data-ls-back],[data-ls-step],[data-ls-week],[data-ls-answer],[data-ls-check],[data-ls-run],[data-ls-hint],[data-ls-preset],[data-ls-retry]');if(ls){if(!ls.disabled)lsClick(ls);return}
   const aib=e.target.closest('[data-ai]');if(aib){if(!aib.disabled)aiCheck(aib.dataset.ai);return}
   const aid=e.target.closest('[data-ai-draft]');if(aid){if(!aid.disabled)aiDraft(aid.dataset.aiDraft);return}
   const rm=e.target.closest('[data-rm-tick],[data-rm-open],[data-rm-day],[data-rm-week],[data-rm-mode]');if(rm){if(!rm.disabled)rmClick(rm);return}
@@ -2550,6 +2767,7 @@ document.addEventListener('keydown',editorKey);
 document.addEventListener('input',e=>{
   const t=e.target;
   if(t.id==='rmSearch'){RM.q=t.value;rmRefresh();return}
+  if(t.dataset.lcode!==undefined||t.dataset.lsPlay!==undefined){lsInput(t);return}
   if(t.matches('textarea.editor,textarea.answer')){editorInput(t);return}
   if(t.dataset.recall){recallInput(t);return}
   if(t.dataset.ivans){const v=t.value.slice(0,5000);if(v)state.notes.iv[t.dataset.ivans]=v;else delete state.notes.iv[t.dataset.ivans];persistSoon();return}
@@ -3168,7 +3386,7 @@ function showHint(id,level){
 function editorKey(e){
   const ta=e.target;if(!ta.matches('textarea.editor'))return;
   const v=ta.value,s=ta.selectionStart,en=ta.selectionEnd;
-  if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();checkTask(ta.dataset.editor);return}
+  if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();ta.dataset.lcode?lsCheck(ta.dataset.lcode):checkTask(ta.dataset.editor);return}
   if(e.key==='Tab'){e.preventDefault();const ls=v.lastIndexOf('\n',s-1)+1;
     if(e.shiftKey){const lineStart=ls,cut=v.slice(lineStart,lineStart+4).match(/^ {1,4}/)?.[0].length||0;ta.setRangeText('',lineStart,lineStart+cut,'preserve');ta.selectionStart=ta.selectionEnd=Math.max(lineStart,s-cut)}
     else{ta.setRangeText('    ',s,en,'end')}
@@ -3275,8 +3493,9 @@ let booted=false;
 function boot(data){
   if(booted)return;booted=true;
   data=data&&typeof data==='object'?data:{};
-  const h=location.hash.slice(1),hv=LEGACY[h]||h,m=parseLesson(h);
-  view=VIEW_FN[hv]?hv:VIEW_FN[data.view]?data.view:'today';
+  const h=location.hash.slice(1),hv=LEGACY[h]||h,m=parseLesson(h),u=lsParse(h);
+  if(u){RL.id=u.id;RL.step=u.step}
+  view=u?'lessons':VIEW_FN[hv]?hv:VIEW_FN[data.view]?data.view:'today';
   reconcilePassed();render(true);
   if(m)showLesson(m.n,m.i,m.key);
   else if(data.lesson&&Number.isInteger(data.lesson.n)&&W[data.lesson.n-1])openDay(data.lesson.n,data.lesson.i,data.lesson.step||0);

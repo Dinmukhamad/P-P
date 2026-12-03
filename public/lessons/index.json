@@ -1,0 +1,488 @@
+{
+ "version": 1,
+ "sections": [
+  {
+   "n": 2,
+   "title": "Ввод-вывод данных",
+   "passed": true,
+   "lessons": [
+    {
+     "num": "2.1",
+     "title": "Введение. Знакомство с Python",
+     "week": 1,
+     "ready": null
+    },
+    {
+     "num": "2.2",
+     "title": "Команды print() и input(), переменные",
+     "week": 1,
+     "ready": null
+    },
+    {
+     "num": "2.3",
+     "title": "Параметры sep и end, PEP 8",
+     "week": 1,
+     "ready": null
+    },
+    {
+     "num": "2.4",
+     "title": "Целочисленная арифметика. Часть 1",
+     "week": 1,
+     "ready": null
+    },
+    {
+     "num": "2.5",
+     "title": "Целочисленная арифметика. Часть 2",
+     "week": 1,
+     "ready": null
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Итоговая работа на ввод-вывод",
+   "passed": true,
+   "lessons": [
+    {
+     "num": "3.1",
+     "title": "Часть 1",
+     "week": 1,
+     "ready": null
+    },
+    {
+     "num": "3.2",
+     "title": "Часть 2",
+     "week": 1,
+     "ready": null
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Условный оператор",
+   "passed": true,
+   "lessons": [
+    {
+     "num": "4.1",
+     "title": "Выбор из двух",
+     "week": 1,
+     "ready": null
+    },
+    {
+     "num": "4.2",
+     "title": "Логические операции",
+     "week": 1,
+     "ready": null
+    },
+    {
+     "num": "4.3",
+     "title": "Вложенные и каскадные условия",
+     "week": 1,
+     "ready": null
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "title": "Итоговая работа на условный оператор",
+   "passed": true,
+   "lessons": [
+    {
+     "num": "5.1",
+     "title": "Задачи на программирование",
+     "week": 1,
+     "ready": null
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "title": "Типы данных",
+   "passed": true,
+   "lessons": [
+    {
+     "num": "6.1",
+     "title": "Числовые типы: int, float",
+     "week": 1,
+     "ready": null
+    },
+    {
+     "num": "6.2",
+     "title": "Строковый тип данных",
+     "week": 4,
+     "ready": null
+    },
+    {
+     "num": "6.3",
+     "title": "Модуль math",
+     "week": 1,
+     "ready": null
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "title": "Циклы for и while",
+   "passed": true,
+   "lessons": [
+    {
+     "num": "7.1",
+     "title": "Цикл for",
+     "week": 2,
+     "ready": null
+    },
+    {
+     "num": "7.2",
+     "title": "Цикл for: функция range",
+     "week": 2,
+     "ready": null
+    },
+    {
+     "num": "7.3",
+     "title": "Частые сценарии. Часть 1",
+     "week": 2,
+     "ready": null
+    },
+    {
+     "num": "7.4",
+     "title": "Частые сценарии. Часть 2",
+     "week": 2,
+     "ready": null
+    },
+    {
+     "num": "7.5",
+     "title": "Цикл while",
+     "week": 3,
+     "ready": null
+    },
+    {
+     "num": "7.6",
+     "title": "Обработка цифр числа",
+     "week": 3,
+     "ready": null
+    },
+    {
+     "num": "7.7",
+     "title": "break, continue и else",
+     "week": 3,
+     "ready": null
+    },
+    {
+     "num": "7.8",
+     "title": "Поиск ошибок и ревью кода",
+     "week": 3,
+     "ready": null
+    },
+    {
+     "num": "7.9",
+     "title": "Вложенные циклы. Часть 1",
+     "week": 3,
+     "ready": null
+    },
+    {
+     "num": "7.10",
+     "title": "Вложенные циклы. Часть 2",
+     "week": 3,
+     "ready": null
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "title": "Итоговая работа на циклы",
+   "passed": true,
+   "lessons": [
+    {
+     "num": "8.1",
+     "title": "Часть 1",
+     "week": 3,
+     "ready": null
+    },
+    {
+     "num": "8.2",
+     "title": "Часть 2",
+     "week": 3,
+     "ready": null
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "title": "Строковый тип данных",
+   "passed": false,
+   "lessons": [
+    {
+     "num": "9.1",
+     "title": "Индексация",
+     "week": 4,
+     "ready": null
+    },
+    {
+     "num": "9.2",
+     "title": "Срезы",
+     "week": 4,
+     "ready": "9-2"
+    },
+    {
+     "num": "9.3",
+     "title": "Методы строк. Часть 1",
+     "week": 4,
+     "ready": null
+    },
+    {
+     "num": "9.4",
+     "title": "Методы строк. Часть 2",
+     "week": 4,
+     "ready": null
+    },
+    {
+     "num": "9.5",
+     "title": "Методы строк. Часть 3",
+     "week": 4,
+     "ready": null
+    },
+    {
+     "num": "9.6",
+     "title": "Форматирование строк",
+     "week": 4,
+     "ready": null
+    },
+    {
+     "num": "9.7",
+     "title": "Строки в памяти и таблица символов Unicode",
+     "week": 4,
+     "ready": null
+    },
+    {
+     "num": "9.8",
+     "title": "Сравнение строк",
+     "week": 4,
+     "ready": null
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "title": "Итоговая работа на строки",
+   "passed": false,
+   "lessons": [
+    {
+     "num": "10.1",
+     "title": "Часть 1",
+     "week": 4,
+     "ready": null
+    },
+    {
+     "num": "10.2",
+     "title": "Часть 2",
+     "week": 4,
+     "ready": null
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "title": "Списки",
+   "passed": false,
+   "lessons": [
+    {
+     "num": "11.1",
+     "title": "Введение в списки",
+     "week": 5,
+     "ready": null
+    },
+    {
+     "num": "11.2",
+     "title": "Основы работы со списками",
+     "week": 5,
+     "ready": null
+    },
+    {
+     "num": "11.3",
+     "title": "Методы списков. Часть 1",
+     "week": 5,
+     "ready": null
+    },
+    {
+     "num": "11.4",
+     "title": "Вывод элементов списка",
+     "week": 5,
+     "ready": null
+    },
+    {
+     "num": "11.5",
+     "title": "Методы строк: split(), join()",
+     "week": 4,
+     "ready": null
+    },
+    {
+     "num": "11.6",
+     "title": "Методы списков. Часть 2",
+     "week": 5,
+     "ready": null
+    },
+    {
+     "num": "11.7",
+     "title": "Списочные выражения",
+     "week": 8,
+     "ready": null
+    },
+    {
+     "num": "11.8",
+     "title": "Сортировка списков",
+     "week": 5,
+     "ready": null
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "title": "Итоговая работа на списки",
+   "passed": false,
+   "lessons": [
+    {
+     "num": "12.1",
+     "title": "Часть 1",
+     "week": 5,
+     "ready": null
+    },
+    {
+     "num": "12.2",
+     "title": "Часть 2",
+     "week": 5,
+     "ready": null
+    }
+   ]
+  },
+  {
+   "n": 13,
+   "title": "Функции",
+   "passed": false,
+   "lessons": [
+    {
+     "num": "13.1",
+     "title": "Функции без параметров",
+     "week": 6,
+     "ready": null
+    },
+    {
+     "num": "13.2",
+     "title": "Функции с параметрами",
+     "week": 6,
+     "ready": null
+    },
+    {
+     "num": "13.3",
+     "title": "Локальные и глобальные переменные",
+     "week": 6,
+     "ready": null
+    },
+    {
+     "num": "13.4",
+     "title": "Функции с возвратом значения. Часть 1",
+     "week": 6,
+     "ready": null
+    },
+    {
+     "num": "13.5",
+     "title": "Функции с возвратом значения. Часть 2",
+     "week": 6,
+     "ready": null
+    },
+    {
+     "num": "13.6",
+     "title": "Функции с возвратом значения. Часть 3",
+     "week": 6,
+     "ready": null
+    }
+   ]
+  },
+  {
+   "n": 14,
+   "title": "Итоговая работа на функции",
+   "passed": false,
+   "lessons": [
+    {
+     "num": "14.1",
+     "title": "Задачи на программирование",
+     "week": 6,
+     "ready": null
+    }
+   ]
+  },
+  {
+   "n": 15,
+   "title": "Работа над мини-проектом",
+   "passed": false,
+   "lessons": [
+    {
+     "num": "15.1",
+     "title": "Модуль random",
+     "week": null,
+     "ready": null
+    },
+    {
+     "num": "15.2",
+     "title": "Числовая угадайка",
+     "week": null,
+     "ready": null
+    },
+    {
+     "num": "15.3",
+     "title": "Магический шар 8",
+     "week": null,
+     "ready": null
+    },
+    {
+     "num": "15.4",
+     "title": "Генератор безопасных паролей",
+     "week": null,
+     "ready": null
+    },
+    {
+     "num": "15.5",
+     "title": "Шифр Цезаря",
+     "week": null,
+     "ready": null
+    },
+    {
+     "num": "15.6",
+     "title": "Калькулятор систем счисления",
+     "week": null,
+     "ready": null
+    },
+    {
+     "num": "15.7",
+     "title": "Угадайка слов",
+     "week": null,
+     "ready": null
+    }
+   ]
+  },
+  {
+   "n": 16,
+   "title": "Новые возможности Python",
+   "passed": false,
+   "lessons": [
+    {
+     "num": "16.1",
+     "title": "Об этом модуле",
+     "week": null,
+     "ready": null
+    },
+    {
+     "num": "16.2",
+     "title": "Python 3.14",
+     "week": null,
+     "ready": null
+    },
+    {
+     "num": "16.3",
+     "title": "Python 3.15",
+     "week": null,
+     "ready": null
+    }
+   ]
+  }
+ ]
+}
