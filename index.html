@@ -843,6 +843,7 @@ button.ls-row.ready:hover .ls-title{color:var(--blue-ink)}
 .ai-text p,.ai-text li{font-size:14.5px;line-height:1.55;margin:0}
 .ai-text{display:grid;gap:6px}
 .ai-msg:empty{display:none}
+a.dayrow{text-decoration:none;color:inherit}
 .ai-draft{display:grid;gap:8px;margin:4px 0 14px;padding:12px 14px;border-radius:14px;border:1px dashed var(--line-2)}
 .ai-msg{color:var(--ink-2)}
 /* roadmap tree: an own layout in the spirit of roadmap.sh — a spine of sections, subtopics branching left and right.
@@ -1307,7 +1308,7 @@ function validate(x){
   if(validObj(nt.recall))for(const[k,v]of Object.entries(nt.recall))if(dayKey.test(k)&&typeof v==='string'&&v)d.notes.recall[k]=v.slice(0,5000);
   if(validObj(nt.steps))for(const[k,v]of Object.entries(nt.steps))if(dayKey.test(k)&&Array.isArray(v))d.notes.steps[k]=v.slice(0,12).map(b=>b===true);
   if(validObj(nt.code))for(const[k,v]of Object.entries(nt.code))if(taskKey.test(k)&&typeof v==='string')d.notes.code[k]=v.slice(0,5000);
-  if(validObj(nt.seen))for(const[k,v]of Object.entries(nt.seen))if(/^w([1-9]|[1-3][0-9]|4[0-4])d[1-5]:(warm|theory|quiz|practice|project|boss|iv|log|q\d{1,2}|t(0[1-9]|1[0-9]|b[1-9]))$/.test(k)&&v===true)d.notes.seen[k]=true;
+  if(validObj(nt.seen))for(const[k,v]of Object.entries(nt.seen))if(/^w([1-9]|[1-3][0-9]|4[0-4])d[1-5]:(warm|theory|quiz|practice|stepik|project|boss|iv|log|q\d{1,2}|t(0[1-9]|1[0-9]|b[1-9]))$/.test(k)&&v===true)d.notes.seen[k]=true;
   /* Python roadmap topics ticked as learned: topic id from roadmap/python.json → true */
   if(validObj(nt.roadmap))for(const[k,v]of Object.entries(nt.roadmap))if(/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(k)&&k.length<=48&&v===true)d.notes.roadmap[k]=true;
   if(validObj(nt.journal))for(const[k,v]of Object.entries(nt.journal))if(dayKey.test(k)&&validObj(v)){const f={};for(const field of JOURNAL_FIELDS)f[field]=typeof v[field]==='string'?v[field].slice(0,20000):'';f.completed=v.completed===true;d.notes.journal[k]=f}
@@ -2089,6 +2090,7 @@ function STEPS(n,i){
   st.push(['theory','Конспект','text']);
   L.quiz.forEach((x,k)=>st.push(['q'+(k+1),`Вопрос ${k+1}`,'quiz',k]));
   orderedTasks(L).forEach((t,k)=>st.push(['t'+t.id,taskName(t,k),t.kind==='answer'?'quiz':'code',t]));
+  if(L.stepik?.length)st.push(['stepik','Практика курса','code']);
   if(L.project)st.push([i===4?'boss':'project',i===4?'Итоговый проект':'Проект',L.project.task?'code':'text']);
   if(L.interview?.length)st.push(['iv','Собеседование','text']);
   st.push(['log','Журнал','log']);
@@ -2102,10 +2104,28 @@ const prevLesson=(n,i)=>i>0?[n,i-1]:n>1?[n-1,4]:null;
 /* "1 из 19 шагов", "из 21 шага" */
 const ofN=(k,one,many)=>k%10===1&&k%100!==11?one:many;
 /* how far a step is: 'done' — its check passed (a step to read: opened once), 'part' — started or answered wrong, '' — not yet */
+/* weeks 1–6: practice is the Stepik course in the «Уроки» tab. Counts are known once a lesson file was opened (its size is in
+   the index); until then the step shows how many tasks and questions are solved */
+function stepikCount(nums){
+  let solved=0,total=0;
+  for(const num of nums){const id=num.replace('.','-');
+    solved+=Object.entries(state.notes.st).filter(([k,v])=>k.startsWith(id+':')&&/:[qt]\d/.test(k)&&v.ok).length;
+    const L=RL.lessons[id];if(L)total+=lsScored(L).length}
+  return{solved,total:nums.every(num=>RL.lessons[num.replace('.','-')])?total:0};
+}
+function stepikHtml(L){
+  const need=L.stepik.filter(num=>!RL.lessons[num.replace('.','-')]);
+  if(need.length&&location.protocol!=='file:')Promise.all(need.map(num=>fetch(`lessons/${num.replace('.','-')}.json`).then(r=>r.ok?r.json():null))).then(ds=>{let any=false;for(const d of ds)if(d){RL.lessons[d.id]=d;any=true}const box=$('#stepikBox');if(any&&box&&lesson){box.outerHTML=stepikHtml(lessonData(lesson.n,lesson.i));lessonChrome()}}).catch(()=>{});
+  return`<div id="stepikBox"><h2 class="st-title">Практика курса</h2><div class="note">Практика этого занятия — уроки курса «Поколение Python» во вкладке «Уроки»: теория, задачи с автопроверкой и вопросы. Свои задачи недели убраны, чтобы не решать одно и то же дважды.</div>
+    <div class="daylist">${L.stepik.map(num=>{const id=num.replace('.','-'),X=RL.lessons[id],c=stepikCount([num]),all=X?lsScored(X).length:0,done=all&&c.solved>=all;
+      return`<a class="dayrow ${done?'done':''}" href="#u${id}"><span class="dn"><span>${done?icon('check'):num}</span></span><span style="min-width:0"><b>Урок ${num}${X?` · ${esc(X.title)}`:''}</b><small>${X?`решено ${c.solved} из ${all}: задачи и вопросы`:c.solved?`решено ${c.solved}`:'открой урок'}</small></span><span class="xp">${icon('right')}</span></a>`}).join('')}</div>
+    <p class="small muted">Шаг станет зелёным, когда в этих уроках решены все задачи и вопросы.</p></div>`;
+}
 function stepState(n,i,k){
   const id=dkey(n,i),day=state.days[id],seen=!!state.notes.seen[id+':'+k];
   if(k==='warm')return seen||state.notes.recall[id]?'done':'';
   if(k==='theory'||k==='iv')return seen?'done':'';
+  if(k==='stepik'){const L=lessonData(n,i),c=stepikCount(L?.stepik||[]);return c.total&&c.solved>=c.total?'done':c.solved||seen?'part':''}
   if(k==='log')return day?.completed?'done':day||state.notes.journal[id]?'part':'';
   if(/^q\d+$/.test(k)){const s=quizMarks(n,id)[Number(k.slice(1))-1];return s===1||s===2?'done':s===3?'part':''}
   if(/^t(0[1-9]|1[0-9]|b[1-9])$/.test(k)){const t=state.tasks[id+k];return t?.passed?'done':t?'part':''}
@@ -2171,6 +2191,7 @@ function stepHtml(k,kind,x){
   if(k==='warm')return`<h2 class="st-title">Разминка</h2>${L?`${warmHtml(L)}<div class="block"><label for="warmNotes">Твои ответы или предположения</label><textarea id="warmNotes" data-recall="${id}" rows="4" placeholder="Сначала по памяти. Если ответа нет — запиши вопрос и вернись к нему после практики.">${esc(state.notes.recall[id]||'')}</textarea><p class="xs muted">Сохраняется вместе с записями — в базе и на всех устройствах.</p>${aiBox(id+':warm')}</div>`:planWarm(w)}`;
   if(k==='theory')return`<h2 class="st-title">${L?'Конспект':'Теория'}</h2>${L?`${notesHtml(L)}<details class="more"><summary>${icon('down')} Опора из плана недели</summary><div class="stack">${planTheory(w,d)}</div></details>`:planTheory(w,d)}`;
   if(/^q\d+$/.test(k))return questionHtml(id,L,x);
+  if(k==='stepik')return L?.stepik?stepikHtml(L):'';
   if(/^t/.test(k))return taskStepHtml(n,i,x);
   if(k==='iv')return interviewHtml(L?L.interview:W[n-1].interview,!L)+(L&&L.interview?.length?ivAnswerHtml(id):'');
   if(k==='practice')return`<h2 class="st-title">Практика</h2><div class="block"><h3>${icon('code')} Самостоятельная практика</h3><p class="task">${esc(d.task)}</p><ol class="steps"><li>Перескажи условие; укажи вход и выход.</li><li>Приведи минимум два обычных примера и граничные/ошибочные случаи.</li><li>Напиши алгоритм словами, затем первую попытку кода.</li><li>Проверь ожидание и факт. При ошибке сформулируй гипотезу.</li></ol></div>${checksHtml(d)}${drillHtml(w)}`;

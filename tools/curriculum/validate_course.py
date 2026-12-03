@@ -133,6 +133,8 @@ for n in range(1,45):
         assert len(day['interview'])>=3
         assert 7<=len(day['quiz'])<=8
         assert len(day['resources'])<=2
+        # weeks 1–6: practice is the Stepik course in the «Уроки» tab, the day lists those lessons instead of own tasks
+        if n<=6: assert day['tasks']==[] and day.get('stepik'), (key,'expected Stepik lessons instead of own tasks')
         for t in day['tasks']+[day['project']['task']]:
             count+=1; name=key+'t'+t['id']; assert len(t['hints'])==3
             assert t.get('solution') and t['solution'].get('steps')

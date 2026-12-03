@@ -33,10 +33,13 @@ def authored(n):
     return n<=6 or (path.exists() and json.loads(path.read_text()).get('authored') is True)
 AUTHORED=[n for n in range(1,45) if authored(n)]
 bank={}; legacy=[]
+# Weeks 1–6 repeat the Stepik course (see the «Уроки» tab): their own tasks are no longer on the site, but they stay
+# here as the bank the review tasks of weeks 7–44 are drawn from (tools/curriculum/bank_w01_w06.json).
+BANK_W01_W06=json.loads((Path(__file__).resolve().parent/'bank_w01_w06.json').read_text())
 for n in range(1,7):
     content=json.loads((ROOT/f'public/content/w{n:02}.json').read_text()); legacy.append(content)
     for d,day in enumerate(content['days'],1):
-        for t in day['tasks']+[day['project']['task']]:
+        for t in BANK_W01_W06[f'w{n}d{d}']+[day['project']['task']]:
             fn=t.get('fn')
             if fn in REVIEW and fn not in bank:
                 code=REVIEW[fn]
