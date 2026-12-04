@@ -131,10 +131,11 @@ for n in range(1,45):
         key=f'w{n}d{d}'; ids=[t['id'] for t in day['tasks']]
         assert len(ids)==len(set(ids)) and 'p' not in ids
         assert len(day['interview'])>=3
-        assert 7<=len(day['quiz'])<=8
+        # weeks 1–6 are the Stepik course: no own notes or quiz, only course lessons, project and interview
+        assert (day['quiz']==[] and day['notes']==[]) if n<=6 else 7<=len(day['quiz'])<=8, (key,'quiz')
         assert len(day['resources'])<=2
         # weeks 1–6: practice is the Stepik course in the «Уроки» tab, the day lists those lessons instead of own tasks
-        if n<=6: assert day['tasks']==[] and day.get('stepik'), (key,'expected Stepik lessons instead of own tasks')
+        if n<=6: assert day['tasks']==[] and day.get('stepik') and day['project'].get('task') and day['interview'], (key,'expected Stepik lessons, project and interview')
         for t in day['tasks']+[day['project']['task']]:
             count+=1; name=key+'t'+t['id']; assert len(t['hints'])==3
             assert t.get('solution') and t['solution'].get('steps')

@@ -12,7 +12,10 @@
      "week": 1,
      "ready": "2-1",
      "tasks": 0,
-     "questions": 4
+     "questions": 4,
+     "days": [
+      "w1d1"
+     ]
     },
     {
      "num": "2.2",
@@ -31,7 +34,10 @@
      "week": 1,
      "ready": "2-3",
      "tasks": 3,
-     "questions": 14
+     "questions": 14,
+     "days": [
+      "w1d1"
+     ]
     },
     {
      "num": "2.4",
@@ -41,7 +47,7 @@
      "tasks": 9,
      "questions": 4,
      "days": [
-      "w1d1"
+      "w1d2"
      ]
     },
     {
@@ -52,7 +58,7 @@
      "tasks": 9,
      "questions": 12,
      "days": [
-      "w1d3"
+      "w1d2"
      ]
     }
    ]
@@ -70,7 +76,7 @@
      "tasks": 0,
      "questions": 10,
      "days": [
-      "w1d5"
+      "w1d4"
      ]
     },
     {
@@ -99,7 +105,7 @@
      "tasks": 9,
      "questions": 8,
      "days": [
-      "w1d2"
+      "w1d3"
      ]
     },
     {
@@ -110,7 +116,7 @@
      "tasks": 8,
      "questions": 11,
      "days": [
-      "w1d2"
+      "w1d3"
      ]
     },
     {
@@ -121,7 +127,7 @@
      "tasks": 9,
      "questions": 11,
      "days": [
-      "w1d4"
+      "w1d3"
      ]
     }
    ]
@@ -139,7 +145,7 @@
      "tasks": 8,
      "questions": 0,
      "days": [
-      "w1d4"
+      "w1d5"
      ]
     }
    ]
@@ -157,7 +163,7 @@
      "tasks": 12,
      "questions": 16,
      "days": [
-      "w1d1"
+      "w1d2"
      ]
     },
     {
@@ -168,7 +174,7 @@
      "tasks": 8,
      "questions": 13,
      "days": [
-      "w1d3"
+      "w1d4"
      ]
     },
     {
@@ -179,7 +185,7 @@
      "tasks": 7,
      "questions": 2,
      "days": [
-      "w1d3"
+      "w1d4"
      ]
     }
    ]
@@ -208,7 +214,7 @@
      "tasks": 5,
      "questions": 12,
      "days": [
-      "w2d1"
+      "w2d2"
      ]
     },
     {
@@ -219,7 +225,7 @@
      "tasks": 0,
      "questions": 20,
      "days": [
-      "w2d2"
+      "w2d3"
      ]
     },
     {
@@ -230,7 +236,7 @@
      "tasks": 11,
      "questions": 0,
      "days": [
-      "w2d3"
+      "w2d4"
      ]
     },
     {
@@ -241,8 +247,7 @@
      "tasks": 10,
      "questions": 14,
      "days": [
-      "w3d1",
-      "w3d2"
+      "w3d1"
      ]
     },
     {
@@ -253,7 +258,7 @@
      "tasks": 8,
      "questions": 10,
      "days": [
-      "w3d3"
+      "w3d2"
      ]
     },
     {
@@ -264,7 +269,7 @@
      "tasks": 2,
      "questions": 16,
      "days": [
-      "w3d4"
+      "w3d3"
      ]
     },
     {
@@ -275,7 +280,7 @@
      "tasks": 8,
      "questions": 4,
      "days": [
-      "w3d5"
+      "w3d4"
      ]
     },
     {
@@ -297,7 +302,7 @@
      "tasks": 9,
      "questions": 0,
      "days": [
-      "w2d4"
+      "w2d5"
      ]
     }
    ]
@@ -377,7 +382,7 @@
      "tasks": 8,
      "questions": 6,
      "days": [
-      "w4d3"
+      "w4d2"
      ]
     },
     {
@@ -501,7 +506,7 @@
      "tasks": 7,
      "questions": 10,
      "days": [
-      "w5d3"
+      "w5d2"
      ]
     },
     {
@@ -523,7 +528,7 @@
      "tasks": 6,
      "questions": 19,
      "days": [
-      "w5d2"
+      "w5d3"
      ]
     },
     {
@@ -532,7 +537,10 @@
      "week": 8,
      "ready": "11-7",
      "tasks": 9,
-     "questions": 11
+     "questions": 11,
+     "days": [
+      "w5d3"
+     ]
     },
     {
      "num": "11.8",
@@ -611,7 +619,7 @@
      "tasks": 0,
      "questions": 12,
      "days": [
-      "w6d2"
+      "w6d1"
      ]
     },
     {
@@ -622,7 +630,7 @@
      "tasks": 11,
      "questions": 9,
      "days": [
-      "w6d3"
+      "w6d2"
      ]
     },
     {
@@ -633,7 +641,7 @@
      "tasks": 9,
      "questions": 3,
      "days": [
-      "w6d3"
+      "w6d2"
      ]
     },
     {
@@ -644,7 +652,7 @@
      "tasks": 3,
      "questions": 5,
      "days": [
-      "w6d4"
+      "w6d2"
      ]
     }
    ]
@@ -678,7 +686,10 @@
      "week": null,
      "ready": "15-1",
      "tasks": 0,
-     "questions": 11
+     "questions": 11,
+     "days": [
+      "w6d3"
+     ]
     },
     {
      "num": "15.2",
@@ -686,7 +697,10 @@
      "week": null,
      "ready": "15-2",
      "tasks": 1,
-     "questions": 1
+     "questions": 1,
+     "days": [
+      "w6d3"
+     ]
     },
     {
      "num": "15.3",
@@ -694,7 +708,10 @@
      "week": null,
      "ready": "15-3",
      "tasks": 0,
-     "questions": 1
+     "questions": 1,
+     "days": [
+      "w6d3"
+     ]
     },
     {
      "num": "15.4",
@@ -702,7 +719,10 @@
      "week": null,
      "ready": "15-4",
      "tasks": 0,
-     "questions": 0
+     "questions": 0,
+     "days": [
+      "w6d3"
+     ]
     },
     {
      "num": "15.5",
@@ -710,7 +730,10 @@
      "week": null,
      "ready": "15-5",
      "tasks": 1,
-     "questions": 7
+     "questions": 7,
+     "days": [
+      "w6d4"
+     ]
     },
     {
      "num": "15.6",
@@ -718,7 +741,10 @@
      "week": null,
      "ready": "15-6",
      "tasks": 1,
-     "questions": 5
+     "questions": 5,
+     "days": [
+      "w6d4"
+     ]
     },
     {
      "num": "15.7",
@@ -726,7 +752,10 @@
      "week": null,
      "ready": "15-7",
      "tasks": 0,
-     "questions": 0
+     "questions": 0,
+     "days": [
+      "w6d4"
+     ]
     }
    ]
   },
