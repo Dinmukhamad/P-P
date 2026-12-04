@@ -208,11 +208,23 @@ def merge(course, own):
     return out
 
 
+QUIZ = {"predict", "choice", "input", "matching", "sorting", "fill-blanks", "table"}
+
+
+def counts(lesson):
+    """Сколько в уроке задач и вопросов: по этим числам сайт считает прогресс, не загружая сам урок."""
+    if not lesson:
+        return {}
+    steps = lesson["steps"]
+    return {"tasks": sum(s["type"] == "task" for s in steps), "questions": sum(s["type"] in QUIZ for s in steps)}
+
+
 def build(all_lessons):
     sections = []
     for n, title, passed, lessons in OUTLINE:
         sections.append({"n": n, "title": title, "passed": passed, "lessons": [
-            {"num": num, "title": t, "week": week, "ready": all_lessons.get(num, {}).get("id")} for num, t, week in lessons]})
+            {"num": num, "title": t, "week": week, "ready": all_lessons.get(num, {}).get("id"), **counts(all_lessons.get(num))}
+            for num, t, week in lessons]})
     return {"version": 1, "sections": sections}
 
 

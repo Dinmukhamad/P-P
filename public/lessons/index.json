@@ -10,31 +10,41 @@
      "num": "2.1",
      "title": "Введение. Знакомство с Python",
      "week": 1,
-     "ready": "2-1"
+     "ready": "2-1",
+     "tasks": 0,
+     "questions": 4
     },
     {
      "num": "2.2",
      "title": "Команды print() и input(), переменные",
      "week": 1,
-     "ready": "2-2"
+     "ready": "2-2",
+     "tasks": 8,
+     "questions": 12
     },
     {
      "num": "2.3",
      "title": "Параметры sep и end, PEP 8",
      "week": 1,
-     "ready": "2-3"
+     "ready": "2-3",
+     "tasks": 3,
+     "questions": 14
     },
     {
      "num": "2.4",
      "title": "Целочисленная арифметика. Часть 1",
      "week": 1,
-     "ready": "2-4"
+     "ready": "2-4",
+     "tasks": 9,
+     "questions": 4
     },
     {
      "num": "2.5",
      "title": "Целочисленная арифметика. Часть 2",
      "week": 1,
-     "ready": "2-5"
+     "ready": "2-5",
+     "tasks": 9,
+     "questions": 12
     }
    ]
   },
@@ -47,13 +57,17 @@
      "num": "3.1",
      "title": "Часть 1",
      "week": 1,
-     "ready": "3-1"
+     "ready": "3-1",
+     "tasks": 0,
+     "questions": 10
     },
     {
      "num": "3.2",
      "title": "Часть 2",
      "week": 1,
-     "ready": "3-2"
+     "ready": "3-2",
+     "tasks": 4,
+     "questions": 0
     }
    ]
   },
@@ -66,19 +80,25 @@
      "num": "4.1",
      "title": "Выбор из двух",
      "week": 1,
-     "ready": "4-1"
+     "ready": "4-1",
+     "tasks": 9,
+     "questions": 8
     },
     {
      "num": "4.2",
      "title": "Логические операции",
      "week": 1,
-     "ready": "4-2"
+     "ready": "4-2",
+     "tasks": 8,
+     "questions": 11
     },
     {
      "num": "4.3",
      "title": "Вложенные и каскадные условия",
      "week": 1,
-     "ready": "4-3"
+     "ready": "4-3",
+     "tasks": 9,
+     "questions": 11
     }
    ]
   },
@@ -91,7 +111,9 @@
      "num": "5.1",
      "title": "Задачи на программирование",
      "week": 1,
-     "ready": "5-1"
+     "ready": "5-1",
+     "tasks": 8,
+     "questions": 0
     }
    ]
   },
@@ -104,19 +126,25 @@
      "num": "6.1",
      "title": "Числовые типы: int, float",
      "week": 1,
-     "ready": "6-1"
+     "ready": "6-1",
+     "tasks": 12,
+     "questions": 16
     },
     {
      "num": "6.2",
      "title": "Строковый тип данных",
      "week": 4,
-     "ready": "6-2"
+     "ready": "6-2",
+     "tasks": 8,
+     "questions": 13
     },
     {
      "num": "6.3",
      "title": "Модуль math",
      "week": 1,
-     "ready": "6-3"
+     "ready": "6-3",
+     "tasks": 7,
+     "questions": 2
     }
    ]
   },
@@ -129,61 +157,81 @@
      "num": "7.1",
      "title": "Цикл for",
      "week": 2,
-     "ready": "7-1"
+     "ready": "7-1",
+     "tasks": 8,
+     "questions": 11
     },
     {
      "num": "7.2",
      "title": "Цикл for: функция range",
      "week": 2,
-     "ready": "7-2"
+     "ready": "7-2",
+     "tasks": 5,
+     "questions": 12
     },
     {
      "num": "7.3",
      "title": "Частые сценарии. Часть 1",
      "week": 2,
-     "ready": "7-3"
+     "ready": "7-3",
+     "tasks": 0,
+     "questions": 20
     },
     {
      "num": "7.4",
      "title": "Частые сценарии. Часть 2",
      "week": 2,
-     "ready": "7-4"
+     "ready": "7-4",
+     "tasks": 11,
+     "questions": 0
     },
     {
      "num": "7.5",
      "title": "Цикл while",
      "week": 3,
-     "ready": "7-5"
+     "ready": "7-5",
+     "tasks": 10,
+     "questions": 14
     },
     {
      "num": "7.6",
      "title": "Обработка цифр числа",
      "week": 3,
-     "ready": "7-6"
+     "ready": "7-6",
+     "tasks": 8,
+     "questions": 10
     },
     {
      "num": "7.7",
      "title": "break, continue и else",
      "week": 3,
-     "ready": "7-7"
+     "ready": "7-7",
+     "tasks": 2,
+     "questions": 16
     },
     {
      "num": "7.8",
      "title": "Поиск ошибок и ревью кода",
      "week": 3,
-     "ready": "7-8"
+     "ready": "7-8",
+     "tasks": 8,
+     "questions": 4
     },
     {
      "num": "7.9",
      "title": "Вложенные циклы. Часть 1",
      "week": 3,
-     "ready": "7-9"
+     "ready": "7-9",
+     "tasks": 5,
+     "questions": 11
     },
     {
      "num": "7.10",
      "title": "Вложенные циклы. Часть 2",
      "week": 3,
-     "ready": "7-10"
+     "ready": "7-10",
+     "tasks": 9,
+     "questions": 0
     }
    ]
   },
@@ -196,13 +244,17 @@
      "num": "8.1",
      "title": "Часть 1",
      "week": 3,
-     "ready": "8-1"
+     "ready": "8-1",
+     "tasks": 0,
+     "questions": 12
     },
     {
      "num": "8.2",
      "title": "Часть 2",
      "week": 3,
-     "ready": "8-2"
+     "ready": "8-2",
+     "tasks": 6,
+     "questions": 1
     }
    ]
   },
@@ -215,49 +267,65 @@
      "num": "9.1",
      "title": "Индексация",
      "week": 4,
-     "ready": "9-1"
+     "ready": "9-1",
+     "tasks": 12,
+     "questions": 3
     },
     {
      "num": "9.2",
      "title": "Срезы",
      "week": 4,
-     "ready": "9-2"
+     "ready": "9-2",
+     "tasks": 15,
+     "questions": 12
     },
     {
      "num": "9.3",
      "title": "Методы строк. Часть 1",
      "week": 4,
-     "ready": "9-3"
+     "ready": "9-3",
+     "tasks": 4,
+     "questions": 8
     },
     {
      "num": "9.4",
      "title": "Методы строк. Часть 2",
      "week": 4,
-     "ready": "9-4"
+     "ready": "9-4",
+     "tasks": 8,
+     "questions": 6
     },
     {
      "num": "9.5",
      "title": "Методы строк. Часть 3",
      "week": 4,
-     "ready": "9-5"
+     "ready": "9-5",
+     "tasks": 3,
+     "questions": 7
     },
     {
      "num": "9.6",
      "title": "Форматирование строк",
      "week": 4,
-     "ready": "9-6"
+     "ready": "9-6",
+     "tasks": 5,
+     "questions": 5
     },
     {
      "num": "9.7",
      "title": "Строки в памяти и таблица символов Unicode",
      "week": 4,
-     "ready": "9-7"
+     "ready": "9-7",
+     "tasks": 8,
+     "questions": 3
     },
     {
      "num": "9.8",
      "title": "Сравнение строк",
      "week": 4,
-     "ready": "9-8"
+     "ready": "9-8",
+     "tasks": 6,
+     "questions": 9
     }
    ]
   },
@@ -270,13 +338,17 @@
      "num": "10.1",
      "title": "Часть 1",
      "week": 4,
-     "ready": "10-1"
+     "ready": "10-1",
+     "tasks": 0,
+     "questions": 10
     },
     {
      "num": "10.2",
      "title": "Часть 2",
      "week": 4,
-     "ready": "10-2"
+     "ready": "10-2",
+     "tasks": 11,
+     "questions": 0
     }
    ]
   },
@@ -289,49 +361,65 @@
      "num": "11.1",
      "title": "Введение в списки",
      "week": 5,
-     "ready": "11-1"
+     "ready": "11-1",
+     "tasks": 4,
+     "questions": 10
     },
     {
      "num": "11.2",
      "title": "Основы работы со списками",
      "week": 5,
-     "ready": "11-2"
+     "ready": "11-2",
+     "tasks": 8,
+     "questions": 17
     },
     {
      "num": "11.3",
      "title": "Методы списков. Часть 1",
      "week": 5,
-     "ready": "11-3"
+     "ready": "11-3",
+     "tasks": 9,
+     "questions": 12
     },
     {
      "num": "11.4",
      "title": "Вывод элементов списка",
      "week": 5,
-     "ready": "11-4"
+     "ready": "11-4",
+     "tasks": 7,
+     "questions": 10
     },
     {
      "num": "11.5",
      "title": "Методы строк: split(), join()",
      "week": 4,
-     "ready": "11-5"
+     "ready": "11-5",
+     "tasks": 7,
+     "questions": 9
     },
     {
      "num": "11.6",
      "title": "Методы списков. Часть 2",
      "week": 5,
-     "ready": "11-6"
+     "ready": "11-6",
+     "tasks": 6,
+     "questions": 19
     },
     {
      "num": "11.7",
      "title": "Списочные выражения",
      "week": 8,
-     "ready": "11-7"
+     "ready": "11-7",
+     "tasks": 9,
+     "questions": 11
     },
     {
      "num": "11.8",
      "title": "Сортировка списков",
      "week": 5,
-     "ready": "11-8"
+     "ready": "11-8",
+     "tasks": 2,
+     "questions": 0
     }
    ]
   },
@@ -344,13 +432,17 @@
      "num": "12.1",
      "title": "Часть 1",
      "week": 5,
-     "ready": "12-1"
+     "ready": "12-1",
+     "tasks": 0,
+     "questions": 15
     },
     {
      "num": "12.2",
      "title": "Часть 2",
      "week": 5,
-     "ready": "12-2"
+     "ready": "12-2",
+     "tasks": 6,
+     "questions": 0
     }
    ]
   },
@@ -363,37 +455,49 @@
      "num": "13.1",
      "title": "Функции без параметров",
      "week": 6,
-     "ready": "13-1"
+     "ready": "13-1",
+     "tasks": 2,
+     "questions": 11
     },
     {
      "num": "13.2",
      "title": "Функции с параметрами",
      "week": 6,
-     "ready": "13-2"
+     "ready": "13-2",
+     "tasks": 7,
+     "questions": 12
     },
     {
      "num": "13.3",
      "title": "Локальные и глобальные переменные",
      "week": 6,
-     "ready": "13-3"
+     "ready": "13-3",
+     "tasks": 0,
+     "questions": 12
     },
     {
      "num": "13.4",
      "title": "Функции с возвратом значения. Часть 1",
      "week": 6,
-     "ready": "13-4"
+     "ready": "13-4",
+     "tasks": 11,
+     "questions": 9
     },
     {
      "num": "13.5",
      "title": "Функции с возвратом значения. Часть 2",
      "week": 6,
-     "ready": "13-5"
+     "ready": "13-5",
+     "tasks": 9,
+     "questions": 3
     },
     {
      "num": "13.6",
      "title": "Функции с возвратом значения. Часть 3",
      "week": 6,
-     "ready": "13-6"
+     "ready": "13-6",
+     "tasks": 3,
+     "questions": 5
     }
    ]
   },
@@ -406,7 +510,9 @@
      "num": "14.1",
      "title": "Задачи на программирование",
      "week": 6,
-     "ready": "14-1"
+     "ready": "14-1",
+     "tasks": 7,
+     "questions": 3
     }
    ]
   },
@@ -419,43 +525,57 @@
      "num": "15.1",
      "title": "Модуль random",
      "week": null,
-     "ready": "15-1"
+     "ready": "15-1",
+     "tasks": 0,
+     "questions": 11
     },
     {
      "num": "15.2",
      "title": "Числовая угадайка",
      "week": null,
-     "ready": "15-2"
+     "ready": "15-2",
+     "tasks": 1,
+     "questions": 1
     },
     {
      "num": "15.3",
      "title": "Магический шар 8",
      "week": null,
-     "ready": "15-3"
+     "ready": "15-3",
+     "tasks": 0,
+     "questions": 1
     },
     {
      "num": "15.4",
      "title": "Генератор безопасных паролей",
      "week": null,
-     "ready": "15-4"
+     "ready": "15-4",
+     "tasks": 0,
+     "questions": 0
     },
     {
      "num": "15.5",
      "title": "Шифр Цезаря",
      "week": null,
-     "ready": "15-5"
+     "ready": "15-5",
+     "tasks": 1,
+     "questions": 7
     },
     {
      "num": "15.6",
      "title": "Калькулятор систем счисления",
      "week": null,
-     "ready": "15-6"
+     "ready": "15-6",
+     "tasks": 1,
+     "questions": 5
     },
     {
      "num": "15.7",
      "title": "Угадайка слов",
      "week": null,
-     "ready": "15-7"
+     "ready": "15-7",
+     "tasks": 0,
+     "questions": 0
     }
    ]
   },

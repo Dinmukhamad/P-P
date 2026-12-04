@@ -787,6 +787,7 @@ details.more>div{padding:0 14px 14px;display:grid;gap:12px}
 .ls-list{display:grid}
 .ls-row{display:flex;align-items:center;gap:14px;padding:10px 18px 10px 32px;border:0;border-bottom:1px solid var(--line);background:none;color:inherit;font:inherit;width:100%}
 .ls-row:last-child{border-bottom:0}
+button.ls-row.full{background:var(--ok-soft)}
 button.ls-row.ready{cursor:pointer;background:var(--blue-soft)}
 button.ls-row.ready:hover .ls-title{color:var(--blue-ink)}
 .ls-lesson{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
@@ -1383,6 +1384,8 @@ function xpParts(){
   const worlds=PH.filter(p=>state.passed[p.id]).length*XP.world;
   let practice=Object.values(state.quiz).filter(q=>q.best>=80).length*XP.quiz;
   for(const[k,t]of Object.entries(state.tasks))if(t.passed)practice+=taskXp(k,t);
+  /* course lessons: a task 15 XP without hints, 10 with H1–H3, 5 after H4; a question 3 XP */
+  for(const[k,v]of Object.entries(state.notes.st))if(v.ok){const sid=k.slice(k.indexOf(':')+1);practice+=sid[0]==='t'?[15,10,10,10,5][v.h||0]:sid[0]==='q'?3:0}
   return{lessons,ind,reviews,weeks,worlds,practice,total:lessons+ind+reviews+weeks+worlds+practice};
 }
 const levelFloor=L=>300*(L-1)+50*(L-1)*(L-2);
@@ -1398,12 +1401,14 @@ function streaks(){const act=activity(),pz=pauseDays(),ds=[...act.keys()].sort()
   let d=ds[0],run=0,best=0;
   while(d<=t){const wd=weekday(d);if(act.has(d)){run++;best=Math.max(best,run)}else if(d===t||wd===0||wd===6||pz.has(d)){}else run=0;d=add(d,1)}
   return{cur:run,best}}
+/* solved tasks of the course lessons (all, and without hints) */
+function stTasks(){let ok=0,h0=0;for(const[k,v]of Object.entries(state.notes.st))if(v.ok&&k[k.indexOf(':')+1]==='t'){ok++;if(!v.h)h0++}return{ok,h0}}
 function achievements(){
   const done=completed(),h=hours(),rv=reviewItems().filter(r=>r.passed).length,best=streaks().best;
   const scores=W.map(w=>scoreTotal(state.scores[w.n])).filter(t=>t!==null),cnt=f=>done.filter(f).length;
   const list=[
     ['first','Первый квест','Выполнить первое занятие с доказательствами','play',done.length,1],
-    ['task1','Зелёные тесты','Решить первую задачу с автопроверкой','code',Object.values(state.tasks).filter(t=>t.passed).length,1],
+    ['task1','Зелёные тесты','Решить первую задачу с автопроверкой','code',Object.values(state.tasks).filter(t=>t.passed).length+stTasks().ok,1],
     ['week','Неделя без пробелов','Закрыть все пять занятий одной недели','cal',Math.max(0,...W.map(completeCount)),5],
     ['boss','Победа над боссом','Получить 80+ на проверке недели','swords',scores.filter(t=>t>=80).length,1],
     ['flawless','Чистая победа','Получить 95+ на проверке недели','crown',scores.filter(t=>t>=95).length,1],
@@ -1421,7 +1426,7 @@ function achievements(){
     ['h100','Сто часов','100 часов фактической работы в журнале','clock',h,100],
     ['half','Экватор','110 выполненных занятий','flag',done.length,110],
     ['all','Все 220','Выполнить все 220 занятий','trophy',done.length,220],
-    ['clean10','Чистый код','Решить 10 задач с автопроверкой без подсказок','shield',Object.values(state.tasks).filter(t=>t.passed&&t.hint==='H0').length,10],
+    ['clean10','Чистый код','Решить 10 задач с автопроверкой без подсказок','shield',Object.values(state.tasks).filter(t=>t.passed&&t.hint==='H0').length+stTasks().h0,10],
     ['quiz5','Отличник','5 тестов с первой попытки на 80% и выше','target',Object.values(state.quiz).filter(q=>q.first>=80).length,5],
     ['junior','Junior Backend','Пройти испытание финального мира','w9',state.passed[9]?1:0,1]];
   return list.map(([id,name,desc,ic,v,goal])=>({id,name,desc,icon:ic,value:v,goal,got:v>=goal,pct:Math.min(1,v/goal)}));
@@ -1470,7 +1475,15 @@ function go(v,{anchor=null,top=true}={}){
 }
 
 /* ---------- view: today ---------- */
+/* today: the course lessons of the current quest (weeks 1–6) — how much is solved and where to continue */
+function courseChip(n,i){const L=lessonData(n,i);if(!L?.stepik)return'';const c=stepikCount(L.stepik);if(!c.known)lsIndexLoad();
+  return`<span>${icon('code')} курс: решено ${c.solved}${c.known?` из ${c.total}`:''}</span>`}
+function courseBtn(n,i){const L=lessonData(n,i);if(!L?.stepik)return'';const m=lsMeta();
+  const next=L.stepik.find(num=>{const id=lsId(num),c=stStats([id]),X=m?.[id];return!X||c.t+c.q<X.tasks+X.questions})||L.stepik[0];
+  return`<a class="btn" href="#u${lsId(next)}">${icon('code')} Практика курса · ${next}</a>`}
 function viewToday(){
+  /* the material of the current week (its course lessons, steps and points) — loaded when the week changes */
+  const aw=state.activeWeek;if(hasContent(aw)&&!contentData[aw]&&location.protocol!=='file:')loadContent(aw).then(()=>{if(view==='today')render()}).catch(()=>{});
   const{w,i,allDone}=nextQuest(),d=w.days[i],p=PH[w.phase-1],score=scoreTotal(state.scores[w.n]);
   const pips=w.days.map((dd,k)=>{const l=state.days[dkey(w.n,k)],done=l?.completed,now=!allDone&&k===i;return`<button class="pip ${done?'done':''} ${now?'now':''} ${k===4?'boss':''}" data-day="${w.n}:${k}" aria-label="День ${k+1}: ${esc(dd.title)}${done?', выполнено':''}"><span>${done?icon('check'):k===4?icon('swords'):k+1}</span></button>`}).join('');
   let main,cta;
@@ -1479,8 +1492,8 @@ function viewToday(){
       <h1 class="quest-title">${esc(d.title)}</h1>
       <div class="chips">${d.learn.map(x=>`<span class="chip code">${esc(x)}</span>`).join('')}</div>
       <p class="quest-task">${esc(d.task)}</p>
-      <div class="quest-meta"><span>${icon('cal')} ${fmtDay(scheduled(w.n,i))}</span><span>${icon('clock')} ${i===4?'экзамен и защита':'от 4 часов'}</span><span>${icon('star')} +${dayXp(i)} XP</span>${lessonProgress(w.n,i).done?`<span>${icon('list')} шагов пройдено: ${lessonProgress(w.n,i).done} из ${STEPS(w.n,i).length}${lessonPoints(w.n,i).max?` · баллов: ${lessonPoints(w.n,i).got} из ${lessonPoints(w.n,i).max}`:''}</span>`:''}${hasContent(w.n)?`<span>${icon('target')} конспект, тест и задачи с автопроверкой</span>`:''}</div>`;
-    cta=`<button class="btn btn-gold btn-big" data-day="${w.n}:${i}">${icon('play')} ${state.days[dkey(w.n,i)]?'Продолжить квест':'Начать квест'}</button><button class="btn" data-week="${w.n}">Вся неделя ${w.n}</button>`;
+      <div class="quest-meta"><span>${icon('cal')} ${fmtDay(scheduled(w.n,i))}</span><span>${icon('clock')} ${i===4?'экзамен и защита':'от 4 часов'}</span><span>${icon('star')} +${dayXp(i)} XP</span>${courseChip(w.n,i)}${lessonProgress(w.n,i).done?`<span>${icon('list')} шагов пройдено: ${lessonProgress(w.n,i).done} из ${STEPS(w.n,i).length}${lessonPoints(w.n,i).max?` · баллов: ${lessonPoints(w.n,i).got} из ${lessonPoints(w.n,i).max}`:''}</span>`:''}${hasContent(w.n)?`<span>${icon('target')} конспект, тест и задачи с автопроверкой</span>`:''}</div>`;
+    cta=`<button class="btn btn-gold btn-big" data-day="${w.n}:${i}">${icon('play')} ${state.days[dkey(w.n,i)]?'Продолжить квест':'Начать квест'}</button>${courseBtn(w.n,i)}<button class="btn" data-week="${w.n}">Вся неделя ${w.n}</button>`;
   }else if(score===null){
     main=`<span class="eyebrow">${icon('swords')} Босс недели</span><h1 class="quest-title">Пять занятий записаны. Пора на проверку недели</h1><p class="quest-task">${esc(w.exam)}</p><div class="quest-meta"><span>${icon('star')} до +${XP.boss} XP за 80+ баллов</span></div>`;
     cta=`<button class="btn btn-gold btn-big" data-score="${w.n}">${icon('swords')} Записать проверку недели</button><button class="btn" data-week="${w.n}">Вся неделя ${w.n}</button>`;
@@ -1688,7 +1701,7 @@ function lsLoad(){
   if(RL.busy||RL.err)return;
   if(location.protocol==='file:'){RL.err='file';return}
   const need=[];
-  if(!RL.index)need.push(fetch('lessons/index.json').then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()}).then(d=>{RL.index=d}));
+  if(!RL.index)need.push(fetch('lessons/index.json').then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()}).then(d=>{RL.index=d;RL.meta=null}));
   if(RL.id&&!RL.lessons[RL.id])need.push(fetch(`lessons/${RL.id}.json`).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()}).then(d=>{RL.lessons[d.id]=d}));
   if(!need.length)return;
   RL.busy=true;
@@ -1716,8 +1729,8 @@ function viewLessons(){
     <div class="ls-list">${sec.lessons.map(l=>lsRowHtml(l,sec.passed)).join('')}</div></details>`).join('')}</div>`;
 }
 function lsRowHtml(l,passed){
-  if(l.ready){const id=l.ready,done=Object.entries(state.notes.st).filter(([k,v])=>k.startsWith(id+':')&&v.ok&&/:[qt]\d/.test(k)).length;
-    return`<button class="ls-row ready" type="button" data-ls-open="${id}"><span class="ls-num">${l.num}</span><span class="ls-title">${esc(l.title)}</span><span class="badge ${done?'':'blue'}">${icon('play')} ${done?`решено ${done}`:'урок готов'}</span></button>`}
+  if(l.ready){const id=l.ready,c=stStats([id]),all=(l.tasks||0)+(l.questions||0),got=c.t+c.q,full=all&&got>=all;
+    return`<button class="ls-row ready${full?' full':''}" type="button" data-ls-open="${id}"><span class="ls-num">${l.num}</span><span class="ls-title">${esc(l.title)}</span><span class="badge ${full?'':got?'yellow':'blue'}">${icon(full?'check':'play')} ${full?'урок решён':got?`решено ${got} из ${all}`:'урок готов'}</span></button>`}
   return`<div class="ls-row"><span class="ls-num">${l.num}</span><span class="ls-title">${esc(l.title)}</span>${l.week?`<button class="btn btn-sm btn-ghost" type="button" data-ls-week="${l.week}">${passed?'Повторить':'Тема'} в неделе ${l.week}</button>`:'<span class="xs muted">скоро</span>'}</div>`;
 }
 function lsLessonHtml(L){
@@ -2106,20 +2119,38 @@ const ofN=(k,one,many)=>k%10===1&&k%100!==11?one:many;
 /* how far a step is: 'done' — its check passed (a step to read: opened once), 'part' — started or answered wrong, '' — not yet */
 /* weeks 1–6: practice is the Stepik course in the «Уроки» tab. Counts are known once a lesson file was opened (its size is in
    the index); until then the step shows how many tasks and questions are solved */
-function stepikCount(nums){
-  let solved=0,total=0;
-  for(const num of nums){const id=num.replace('.','-');
-    solved+=Object.entries(state.notes.st).filter(([k,v])=>k.startsWith(id+':')&&/:[qt]\d/.test(k)&&v.ok).length;
-    const L=RL.lessons[id];if(L)total+=lsScored(L).length}
-  return{solved,total:nums.every(num=>RL.lessons[num.replace('.','-')])?total:0};
+/* progress of course lessons from notes.st («9-2:t3» — a task, «9-2:q4» — a question). Totals come from lessons/index.json,
+   which the site loads once (lsIndexLoad); until then only what is solved is known */
+function lsMeta(){
+  if(RL.meta)return RL.meta;if(!RL.index)return null;
+  const m={};for(const sec of RL.index.sections)for(const l of sec.lessons)if(l.ready)m[l.ready]={num:l.num,title:l.title,tasks:l.tasks||0,questions:l.questions||0};
+  return RL.meta=m;
 }
+function lsIndexLoad(){
+  if(RL.index||RL.idxBusy||location.protocol==='file:')return;RL.idxBusy=true;
+  fetch('lessons/index.json').then(r=>r.ok?r.json():null).then(d=>{if(!d)return;RL.index=d;RL.meta=null;
+    if(view==='today'||view==='lessons')render();else if(lesson){const box=$('#stepikBox');if(box){const L=lessonData(lesson.n,lesson.i);if(L?.stepik)box.outerHTML=stepikHtml(L)}lessonChrome();refreshEvidence()}})
+    .catch(()=>{}).finally(()=>{RL.idxBusy=false});
+}
+const lsId=num=>num.replace('.','-');
+/* solved tasks (t), questions (q), totals (tt, qt), tasks without hints (h0), the highest hint used */
+function stStats(ids){
+  const set=new Set(ids),r={t:0,q:0,tt:0,qt:0,h0:0,hint:'H0'};
+  for(const[k,v]of Object.entries(state.notes.st)){const c=k.indexOf(':'),id=k.slice(0,c),sid=k.slice(c+1);
+    if(!set.has(id))continue;
+    if(sid[0]==='t'&&v.n){r.hint=maxHint(r.hint,'H'+(v.h||0));if(v.ok){r.t++;if(!v.h)r.h0++}}
+    else if(sid[0]==='q'&&v.ok)r.q++}
+  const m=lsMeta();r.known=!!m;
+  if(m)for(const id of ids){r.tt+=m[id]?.tasks||0;r.qt+=m[id]?.questions||0}
+  return r;
+}
+function stepikCount(nums){const r=stStats(nums.map(lsId));return{...r,solved:r.t+r.q,total:r.known?r.tt+r.qt:0}}
 function stepikHtml(L){
-  const need=L.stepik.filter(num=>!RL.lessons[num.replace('.','-')]);
-  if(need.length&&location.protocol!=='file:')Promise.all(need.map(num=>fetch(`lessons/${num.replace('.','-')}.json`).then(r=>r.ok?r.json():null))).then(ds=>{let any=false;for(const d of ds)if(d){RL.lessons[d.id]=d;any=true}const box=$('#stepikBox');if(any&&box&&lesson){box.outerHTML=stepikHtml(lessonData(lesson.n,lesson.i));lessonChrome()}}).catch(()=>{});
-  return`<div id="stepikBox"><h2 class="st-title">Практика курса</h2><div class="note">Практика этого занятия — уроки курса «Поколение Python» во вкладке «Уроки»: теория, задачи с автопроверкой и вопросы. Свои задачи недели убраны, чтобы не решать одно и то же дважды.</div>
-    <div class="daylist">${L.stepik.map(num=>{const id=num.replace('.','-'),X=RL.lessons[id],c=stepikCount([num]),all=X?lsScored(X).length:0,done=all&&c.solved>=all;
-      return`<a class="dayrow ${done?'done':''}" href="#u${id}"><span class="dn"><span>${done?icon('check'):num}</span></span><span style="min-width:0"><b>Урок ${num}${X?` · ${esc(X.title)}`:''}</b><small>${X?`решено ${c.solved} из ${all}: задачи и вопросы`:c.solved?`решено ${c.solved}`:'открой урок'}</small></span><span class="xp">${icon('right')}</span></a>`}).join('')}</div>
-    <p class="small muted">Шаг станет зелёным, когда в этих уроках решены все задачи и вопросы.</p></div>`;
+  const m=lsMeta();if(!m)lsIndexLoad();
+  return`<div id="stepikBox"><h2 class="st-title">Практика курса</h2><div class="note">Практика этого занятия — уроки курса «Поколение Python» во вкладке «Уроки»: теория, задачи с автопроверкой и вопросы. Всё, что решено там, засчитывается здесь: в баллах занятия, опыте и на экране «Сегодня».</div>
+    <div class="daylist">${L.stepik.map(num=>{const id=lsId(num),X=m?.[id],c=stepikCount([num]),all=X?X.tasks+X.questions:0,done=all&&c.solved>=all;
+      return`<a class="dayrow ${done?'done':''}" href="#u${id}"><span class="dn"><span>${done?icon('check'):num}</span></span><span style="min-width:0"><b>Урок ${num}${X?` · ${esc(X.title)}`:''}</b><small>${X?`задачи ${c.t} из ${X.tasks} · вопросы ${c.q} из ${X.questions}`:c.solved?`решено ${c.solved}`:'открой урок'}</small></span><span class="xp">${icon('right')}</span></a>`}).join('')}</div>
+    <p class="small muted">Шаг станет зелёным, когда в этих уроках решены все задачи и вопросы. Отметить занятие выполненным можно, когда решены все задачи этих уроков.</p></div>`;
 }
 function stepState(n,i,k){
   const id=dkey(n,i),day=state.days[id],seen=!!state.notes.seen[id+':'+k];
@@ -2139,7 +2170,10 @@ function lessonProgress(n,i){
   return{done:st.filter(x=>x==='done').length,total:st.length,state:state.days[dkey(n,i)]?.completed?'done':st.some(Boolean)?'part':''};
 }
 /* points, as on Stepik: one for each question and task solved */
-function lessonPoints(n,i){const st=STEPS(n,i).filter(s=>s[2]==='quiz'||s[2]==='code');return{got:st.filter(([k])=>stepState(n,i,k)==='done').length,max:st.length}}
+function lessonPoints(n,i){const st=STEPS(n,i).filter(s=>(s[2]==='quiz'||s[2]==='code')&&s[0]!=='stepik');let got=st.filter(([k])=>stepState(n,i,k)==='done').length,max=st.length;
+  /* weeks 1–6: every solved task and question of the course lessons is a point of this lesson */
+  const L=lessonData(n,i);if(L?.stepik){const c=stepikCount(L.stepik);got+=c.solved;max+=c.known?c.total:c.solved}
+  return{got,max}}
 /* where to continue: the first step that is not done yet */
 function resumeStep(n,i){const s=STEPS(n,i).findIndex(([k])=>stepState(n,i,k)!=='done');return s<0?0:s}
 function markSeen(n,i,k){const key=dkey(n,i)+':'+k;if(state.notes.seen[key])return;state.notes.seen[key]=true;persistSoon()}
@@ -3533,20 +3567,23 @@ function taskStepHtml(n,i,t){
 }
 /* results of the day's checks: tasks by level (earlier material: required and extra) and the project */
 function siteResults(n,i){
-  const id=dkey(n,i),L=lessonContent&&lesson&&lesson.n===n&&lesson.i===i?lessonContent:null;
+  const id=dkey(n,i),L=lessonContent&&lesson&&lesson.n===n&&lesson.i===i?lessonContent:null,nums=lessonData(n,i)?.stepik,course=nums?{nums,...stepikCount(nums)}:null;
   const list=L?lessonTasks(L).map(t=>({id:taskId(n,i,t),kind:t.id==='p'?'p':t.level?'l'+t.level:t.bonus?'b':'c'})):Object.keys(state.tasks).filter(k=>k.startsWith(id+'t')&&/t(0\d|1\d|b\d|p)$/.test(k)).map(k=>({id:k,kind:/tp$/.test(k)?'p':/tb\d$/.test(k)?'b':'c'}));
   const of=kind=>list.filter(x=>x.kind===kind),solved=xs=>xs.filter(x=>state.tasks[x.id]?.passed).length;
   const core=of('c'),extra=of('b'),proj=of('p'),lv=[1,2,3].map(k=>[solved(of('l'+k)),of('l'+k).length]);
   return{q:L?quizRec(id):state.quiz[id]||null,core:solved(core),coreTotal:L?core.length:null,extra:solved(extra),extraTotal:L?extra.length:null,lv,
-    project:proj.length?solved(proj)>0:null,hint:list.reduce((a,x)=>maxHint(a,state.tasks[x.id]?.hint||'H0'),'H0'),any:!!(L?quizRec(id):state.quiz[id])||list.some(x=>state.tasks[x.id])};
+    project:proj.length?solved(proj)>0:null,hint:maxHint(list.reduce((a,x)=>maxHint(a,state.tasks[x.id]?.hint||'H0'),'H0'),course?.hint||'H0'),course,
+    any:!!(L?quizRec(id):state.quiz[id])||list.some(x=>state.tasks[x.id])||!!course?.solved};
 }
 /* "лёгкие 5 из 5, средние 3 из 3, сложная 1 из 1" — or required and extra tasks of earlier material */
-const tasksLine=r=>r.lv.some(x=>x[1])?r.lv.map(([a,b],k)=>b?`${['лёгкие','средние',b===1?'сложная':'сложные'][k]} ${a} из ${b}`:'').filter(Boolean).join(', '):`обязательные — ${ofTotal(r.core,r.coreTotal)}`;
+const courseLine=r=>r.course?`уроки курса ${r.course.nums.join(', ')} — задачи ${r.course.known?`${r.course.t} из ${r.course.tt}`:r.course.t}, вопросы ${r.course.known?`${r.course.q} из ${r.course.qt}`:r.course.q}`:'';
+const tasksLine=r=>r.course&&!r.lv.some(x=>x[1])&&!r.core?courseLine(r):r.lv.some(x=>x[1])?r.lv.map(([a,b],k)=>b?`${['лёгкие','средние',b===1?'сложная':'сложные'][k]} ${a} из ${b}`:'').filter(Boolean).join(', '):`обязательные — ${ofTotal(r.core,r.coreTotal)}`;
 const allLv=r=>r.lv.some(x=>x[1])&&r.lv.every(([a,b])=>a===b)&&r.core===(r.coreTotal??r.core)&&r.extra===(r.extraTotal??r.extra);
 /* a lesson with material counts when all its tasks and the project pass (checked where the site runs Python) */
 function lessonGate(id){
   const m=/^w(\d+)d(\d)$/.exec(id);if(!m||!PY_OK)return'';const n=Number(m[1]),i=Number(m[2])-1,L=lessonData(n,i);if(!L)return'';
   const miss=STEPS(n,i).filter(s=>/^t(0\d|1\d|b\d)$/.test(s[0])&&!state.tasks[taskId(n,i,s[3])]?.passed).map(s=>s[1]);
+  if(L.stepik?.length){const c=stepikCount(L.stepik);if(!c.known){lsIndexLoad();miss.push(`задачи уроков курса ${L.stepik.join(', ')}`)}else if(c.t<c.tt)miss.push(`задачи уроков курса ${L.stepik.join(', ')} (решено ${c.t} из ${c.tt})`)}
   if(L.project?.task&&!state.tasks[taskId(n,i,L.project.task)]?.passed)miss.push('проект');
   if(!miss.length&&n>=7){
     const ticks=state.notes.steps[id]||[];
@@ -3569,7 +3606,7 @@ function evidenceHtml(n,i){
 function refreshEvidence(){const el=$('#siteEvidence');if(el&&lesson)el.innerHTML=evidenceHtml(lesson.n,lesson.i)}
 function fillEvidence(){
   if(!lesson)return;const r=siteResults(lesson.n,lesson.i),f=$('#dayForm');if(!f)return;
-  const line=`Автопроверка на сайте: ${r.q?`тест ${r.q.best}% (с первой попытки ${r.q.first}%)`:'тест не пройден'}; ${r.lv.some(x=>x[1])?`задачи — ${tasksLine(r)}${allLv(r)?' (все тесты пройдены)':''}`:`обязательные задачи — решено ${ofTotal(r.core,r.coreTotal)}${r.coreTotal&&r.core===r.coreTotal?' (все тесты пройдены)':''}`}${r.extraTotal||r.extra?`; дополнительные — ${ofTotal(r.extra,r.extraTotal)}`:''}${r.project!==null?`; проект Pulse Lite — ${r.project?'тесты пройдены':'не пройден'}`:''}${r.hint==='H0'?'; без подсказок':'; подсказки до '+r.hint}.`;
+  const line=`Автопроверка на сайте: ${r.q?`тест ${r.q.best}% (с первой попытки ${r.q.first}%)`:'тест не пройден'}; ${r.course?courseLine(r)+'; ':''}${r.lv.some(x=>x[1])?`задачи — ${tasksLine(r)}${allLv(r)?' (все тесты пройдены)':''}`:`обязательные задачи — решено ${ofTotal(r.core,r.coreTotal)}${r.coreTotal&&r.core===r.coreTotal?' (все тесты пройдены)':''}`}${r.extraTotal||r.extra?`; дополнительные — ${ofTotal(r.extra,r.extraTotal)}`:''}${r.project!==null?`; проект Pulse Lite — ${r.project?'тесты пройдены':'не пройден'}`:''}${r.hint==='H0'?'; без подсказок':'; подсказки до '+r.hint}.`;
   const tests=f.elements.tests;if(!tests.value.includes('Автопроверка на сайте'))tests.value=(tests.value.trim()?tests.value.trim()+'\n':'')+line;
   const ev=f.elements.evidence;if(!ev.value.trim())ev.value=`Решения задач и проекта на сайте (${dkey(lesson.n,lesson.i)})`;
   const h=f.elements.hint;if(!h.value)h.value=r.hint;
@@ -3609,7 +3646,7 @@ function boot(data){
   /* the weeks with material: their lessons know their steps and checks */
   if(location.protocol!=='file:')for(const n of new Set([state.activeWeek,m?.n].filter(n=>hasContent(n))))loadContent(n).then(()=>{if(view==='today')render();else lessonChrome()}).catch(()=>{});
   if(Number.isFinite(data.scrollY))requestAnimationFrame(()=>window.scrollTo(0,data.scrollY));
-  cloudInit();srvInit();
+  cloudInit();srvInit();lsIndexLoad();
 }
 const hot=window.claude&&window.claude.hot;
 try{hot?.snapshot?.(()=>({view,lesson:lesson?{n:lesson.n,i:lesson.i,step:lesson.step}:null,scrollY:window.scrollY}))}catch(e){}
