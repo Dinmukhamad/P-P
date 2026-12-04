@@ -1,7 +1,7 @@
 /* Python Backend Quest: offline support.
    The page is network-first (a new deploy shows up on the next open), with the cached copy as the
    offline fallback; icons and the manifest are cache-first; Google Fonts are stale-while-revalidate. */
-const VERSION = 'pbq-shell-v13-map';
+const VERSION = 'pbq-shell-v14-stepik';
 const FONTS = 'pbq-fonts-v1';
 const PYODIDE = 'pbq-pyodide-0.26.4';
 const PYODIDE_PREFIX = 'https://cdn.jsdelivr.net/pyodide/v0.26.4/full/';

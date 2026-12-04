@@ -1344,7 +1344,7 @@ function validate(x){
   /* AI review of a task (w1d2t03), the warm-up (w1d2:warm), the interview answers (w1d2:iv), the lesson journal (w1d2:log) or the week check (w3d5:week): verdict, feedback, next step, date, hash of the checked answer */
   if(validObj(nt.ai))for(const[k,v]of Object.entries(nt.ai))if(/^w([1-9]|[1-3][0-9]|4[0-4])d[1-5](t([1-9]|0[1-9]|1[0-9]|b[1-9]|p)|:(warm|iv|log|week))$|^u\d{1,2}-\d{1,2}:t\d{1,2}$/.test(k)&&validObj(v)&&['верно','частично','неверно'].includes(v.v)&&typeof v.f==='string')d.notes.ai[k]={v:v.v,f:v.f.slice(0,3000),s:typeof v.s==='string'?v.s.slice(0,1000):'',d:dateValid(v.d)?v.d:'',a:typeof v.a==='string'?v.a.slice(0,20):''};
   /* lessons tab: «9-2:t1» → opened/solved, number of tries, hint level, last answer or code */
-  if(validObj(nt.st))for(const[k,v]of Object.entries(nt.st))if(/^\d{1,2}-\d{1,2}:[rqtg]\d{1,2}$/.test(k)&&validObj(v))d.notes.st[k]={ok:v.ok===true,n:cnt(v.n),h:Number.isInteger(v.h)&&v.h>0&&v.h<=4?v.h:0,...(typeof v.code==='string'?{code:v.code.slice(0,5000)}:{}),...(v.ok===true&&dateValid(v.d)?{d:v.d}:{})};
+  if(validObj(nt.st))for(const[k,v]of Object.entries(nt.st))if(/^\d{1,2}-\d{1,2}:[rqtg]\d{1,2}$/.test(k)&&validObj(v))d.notes.st[k]={ok:v.ok===true,n:cnt(v.n),h:Number.isInteger(v.h)&&v.h>0&&v.h<=4?v.h:0,...(typeof v.code==='string'?{code:v.code.slice(0,5000)}:{}),...(v.ok===true&&dateValid(v.d)?{d:v.d}:{}),...(v.ok===true&&v.sp===true?{sp:true}:{})};
   /* written answers to the interview questions of a lesson */
   if(validObj(nt.iv))for(const[k,v]of Object.entries(nt.iv))if(dayKey.test(k)&&typeof v==='string'&&v)d.notes.iv[k]=v.slice(0,5000);
   if(validObj(nt.recall))for(const[k,v]of Object.entries(nt.recall))if(dayKey.test(k)&&typeof v==='string'&&v)d.notes.recall[k]=v.slice(0,5000);
@@ -1908,7 +1908,7 @@ function lsTaskHtml(L,s,rec){
   const next=shown<nh?`<button class="btn btn-sm btn-ghost" type="button" data-ls-hint="${s.id}" ${tried?'':'disabled'}>Подсказка H${shown+1}</button>`:`<button class="btn btn-sm btn-ghost" type="button" data-ls-hint="${s.id}" ${tried&&shown>=nh?'':'disabled'} title="${tried?'':'Откроется после своей попытки'}">H4 · Решение</button>`;
   const statement=s.html?`<div class="ls-html">${s.html}</div>`:`<div class="task-text">${paras(s.text)}</div><h4 class="st-sub">Формат входных данных</h4><p>${md(s.input)}</p><h4 class="st-sub">Формат выходных данных</h4><p>${md(s.output)}</p>`;
   const sampleTable=s.html&&/<table/i.test(s.html)?'':`<div class="table-wrap"><table class="st-tests"><thead><tr><th>№</th><th>Ввод</th><th>Вывод</th></tr></thead><tbody>${s.tests.filter(t=>t.shown).map((t,k)=>`<tr><td>${k+1}</td><td><pre>${esc(showIn(t.in))}</pre></td><td><pre>${esc(t.out)}</pre></td></tr>`).join('')}</tbody></table></div>`;
-  return`${statement}${sampleTable}
+  return`${statement}${sampleTable}${rec.sp&&!rec.code?`<div class="note">${icon('check')} Засчитано: пройдено на Stepik. Можно решить здесь ещё раз — для практики.</div>`:''}
     <p class="xs muted">${s.tests.length} ${s.tests.length===1?'тест':s.tests.length<5?'теста':'тестов'}, из них видимых: ${s.tests.filter(t=>t.shown).length}.${s.link?` <a href="${esc(s.link)}" target="_blank" rel="noopener noreferrer">Эта задача на Stepik</a>`:''}</p>
     <div class="code-ed"><pre class="gutter" aria-hidden="true">${lineNums(code)}</pre><textarea class="editor" id="ls-code" data-lcode="${s.id}" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" rows="${Math.min(22,Math.max(6,code.split('\n').length+1))}" aria-label="Код решения">${esc(code)}</textarea></div>
     ${lsOwnHtml(id,s)}
@@ -2860,7 +2860,7 @@ async function srvRestore(rev){
 /* ---------- progress from Stepik: lessons studied there before this site are recorded as done, with Stepik as the evidence ---------- */
 const lessonList=()=>W.flatMap(w=>w.days.map((d,i)=>({n:w.n,i,key:dkey(w.n,i),title:d.title})));
 function stepikBlock(){
-  return`<div class="block"><h3>${icon('flag')} Прогресс со Stepik</h3><p class="small muted">Если часть тем ты уже прошёл на Stepik, отметь их здесь: занятия до выбранной темы запишутся выполненными, в доказательствах будет указан Stepik. Задачи на сайте останутся нерешёнными — их можно решить позже.</p><div class="row"><button class="btn btn-sm" data-action="stepik">${icon('check')} Отметить пройденное на Stepik</button></div></div>`}
+  return`<div class="block"><h3>${icon('flag')} Прогресс со Stepik</h3><p class="small muted">Если часть тем ты уже прошёл на Stepik, отметь их здесь: занятия до выбранной темы запишутся выполненными, в доказательствах будет указан Stepik. Задачи на сайте останутся нерешёнными — их можно решить позже.</p><div class="row"><button class="btn btn-sm" data-action="stepikCourse">${icon('code')} Засчитать уроки курса</button><button class="btn btn-sm" data-action="stepik">${icon('check')} Отметить занятия недель</button></div><p class="xs muted">«Засчитать уроки курса» — уроки «Поколения Python» до выбранного включительно становятся решёнными (с опытом за задачи и вопросы, без огонька); занятия недель 1–6 по ним засчитываются сами.</p></div>`}
 function stepikTodo(key){const all=lessonList(),k=all.findIndex(l=>l.key===key);return{cur:all[k],todo:all.slice(0,Math.max(0,k)).filter(l=>!state.days[l.key]?.completed)}}
 function stepikSummary(key){
   const{cur,todo}=stepikTodo(key),num=l=>`${l.n}.${l.i+1}`;
@@ -2892,6 +2892,45 @@ function openStepik(){
     closeDlg('confirmDialog');closeDlg('settingsDialog');
     toast(todo.length?`Отмечено как пройденное на Stepik: ${todo.length} ${plural(todo.length,'занятие','занятия','занятий')}. Текущая неделя — ${cur.n}.`:`Текущая неделя — ${cur.n}.`,'check')});
   if(!d.open)d.showModal();f.elements.current.focus()}
+
+/* course lessons passed on Stepik: every task, question and text of the lessons up to the chosen one (inclusive) is marked solved,
+   flagged sp (from Stepik). XP counts them; the streak does not (no solve date). Records already solved on the site stay as they are. */
+const lsReadyIds=()=>RL.index?RL.index.sections.flatMap(sec=>sec.lessons.filter(l=>l.ready)):[];
+function stepikCourseSummary(upto){
+  const ls=lsReadyIds(),k=ls.findIndex(l=>l.ready===upto),part=ls.slice(0,k+1);
+  let tasks=0,qs=0;for(const l of part){const c=stStats([l.ready]);tasks+=Math.max(0,(l.tasks||0)-c.t);qs+=Math.max(0,(l.questions||0)-c.q)}
+  const next=ls[k+1];
+  return`Уроки ${part[0].num}–${part[part.length-1].num} (${part.length}): будут засчитаны <b class="num">${tasks}</b> ${plural(tasks,'задача','задачи','задач')} и <b class="num">${qs}</b> ${plural(qs,'вопрос','вопроса','вопросов')} — это +${num(tasks*15+qs*3)} XP. Уже решённое на сайте не изменится.${next?` Дальше — урок ${next.num} «${esc(/^Часть \d/.test(next.title)?'Итоговая работа. '+next.title:next.title)}».`:''}`}
+async function stepikCourseMark(upto){
+  const ls=lsReadyIds(),k=ls.findIndex(l=>l.ready===upto),ids=ls.slice(0,k+1).map(l=>l.ready);
+  await Promise.all(ids.filter(id=>!RL.lessons[id]).map(id=>fetch(`lessons/${id}.json`).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()}).then(d=>{RL.lessons[d.id]=d})));
+  let marked=0;
+  for(const id of ids)for(const st of RL.lessons[id].steps){
+    if(!st.id||!(LS_QUIZ.has(st.type)||st.type==='html'||st.type==='theory'||st.type==='playground'))continue;
+    const rec=lsRec(id,st.id);if(rec.ok)continue;
+    lsSet(id,st.id,{ok:true,n:Math.max(rec.n||0,1),sp:true});marked++}
+  const next=ls[k+1],nd=next&&lsMeta()?.[next.ready]?.days?.[0],m=nd&&/^w(\d+)d\d$/.exec(nd);
+  return{marked,week:m?Number(m[1]):null,next}}
+function openStepikCourse(){
+  const d=$('#confirmDialog');
+  if(!RL.index){lsIndexLoad();toast('Загружаю оглавление курса — нажми ещё раз через секунду.');return}
+  const ls=lsReadyIds(),full=l=>{const c=stStats([l.ready]);return c.t+c.q>=(l.tasks||0)+(l.questions||0)},first=ls.find(l=>!full(l))||ls[0];
+  d.innerHTML=`<form id="stepikCourseForm" class="mini-form" novalidate><div class="sheet-head"><div class="t"><span class="eyebrow">${icon('flag')} Stepik · «Поколение Python»</span><h2 id="confirmTitle">Засчитать уроки курса</h2></div>${closeBtn('confirmDialog')}</div>
+    <div class="sheet-body stack">
+      <label class="field">Последний пройденный на Stepik урок (включительно)<select name="upto">${RL.index.sections.filter(sec=>sec.lessons.some(l=>l.ready)).map(sec=>`<optgroup label="${sec.n}. ${esc(sec.title)}">${sec.lessons.filter(l=>l.ready).map(l=>`<option value="${l.ready}" ${l.ready===first.ready?'selected':''}>${l.num} ${esc(l.title)}</option>`).join('')}</optgroup>`).join('')}</select></label>
+      <p class="small" id="stepikCourseSummary">${stepikCourseSummary(first.ready)}</p>
+      <p class="small muted">Задачи станут решёнными без твоего кода: решение можно написать здесь заново в любой момент. Огонёк за них не растёт — он только за решённое на сайте.</p>
+      <div class="error" id="stepikCourseError" role="alert"></div></div>
+    <div class="sheet-foot"><button type="button" class="btn" data-close="confirmDialog">Отмена</button><span class="spacer"></span><button class="btn btn-primary">Засчитать</button></div></form>`;
+  const f=d.querySelector('form');
+  f.elements.upto.addEventListener('change',()=>{$('#stepikCourseSummary').innerHTML=stepikCourseSummary(f.elements.upto.value)});
+  f.addEventListener('submit',async e=>{e.preventDefault();
+    const btn=f.querySelector('.btn-primary');btn.disabled=true;btn.textContent='Засчитываю…';
+    let r;try{r=await stepikCourseMark(f.elements.upto.value)}catch(err){$('#stepikCourseError').textContent='Не удалось загрузить уроки ('+err.message+'). Проверь интернет и попробуй ещё раз.';btn.disabled=false;btn.textContent='Засчитать';return}
+    act(()=>{if(r.week)state.activeWeek=r.week;persist()});
+    closeDlg('confirmDialog');closeDlg('settingsDialog');
+    toast(`Засчитано со Stepik: ${r.marked} ${plural(r.marked,'шаг','шага','шагов')}.${r.next?` Дальше — урок ${r.next.num}${r.week?`, неделя ${r.week}`:''}.`:''}`,'check')});
+  if(!d.open)d.showModal();f.elements.upto.focus()}
 
 /* ---------- events ---------- */
 function closeDlg(id){const d=$('#'+id);if(d?.open)d.close()}
@@ -2937,6 +2976,7 @@ document.addEventListener('click',e=>{
   if(a==='rmRetry'){RM.err='';render();return}
   if(a==='aiKeyClear'){delete ui.aiKey;saveUI();openSettings();toast('Пароль ИИ-проверки удалён с устройства.');return}
   if(a==='stepik'){openStepik();return}
+  if(a==='stepikCourse'){openStepikCourse();return}
   if(a==='srvHistory'){srvHistory();return}
   if(a==='installLater'){ui.installDismissed=true;saveUI();render();return}
   if(a==='sound'){ui.sound=!ui.sound;saveUI();b.setAttribute('aria-pressed',String(ui.sound));b.innerHTML=`${icon('sound')} Звуки: ${ui.sound?'вкл':'выкл'}`;sfx('coin');return}
