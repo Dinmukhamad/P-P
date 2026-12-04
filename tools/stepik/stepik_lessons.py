@@ -15,7 +15,7 @@ import io
 import json
 import re
 import sys
-from html import escape
+from html import escape, unescape
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -23,6 +23,76 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 RAW = ROOT / "work" / "stepik" / "raw"
 SITE = "https://stepik.org"
+
+# ---- формулы: Stepik пишет их в LaTeX (\( … \), \[ … \], $ … $, $$ … $$); на сайте MathJax нет, поэтому переводим
+# в обычный текст с <sup>/<sub>: «\(1 \le n \le 26\)» → «1 ≤ n ≤ 26», «x_{1}» → x<sub>1</sub>, «\sqrt{x}» → √(x).
+MATH_SYM = {
+    "le": "≤", "leq": "≤", "leqslant": "≤", "ge": "≥", "geq": "≥", "geqslant": "≥", "ne": "≠", "neq": "≠", "lt": "<", "gt": ">",
+    "cdot": "·", "times": "×", "div": "÷", "ldots": "…", "dots": "…", "cdots": "⋯", "pm": "±", "mp": "∓", "infty": "∞",
+    "in": "∈", "notin": "∉", "to": "→", "rightarrow": "→", "Rightarrow": "⇒", "leftarrow": "←", "approx": "≈", "equiv": "≡",
+    "lfloor": "⌊", "rfloor": "⌋", "lceil": "⌈", "rceil": "⌉", "mod": " mod ", "bmod": " mod ", "pmod": " mod ",
+    "circ": "°", "degree": "°", "angle": "∠", "cup": "∪", "cap": "∩", "subset": "⊂", "land": "∧", "lor": "∨", "neg": "¬",
+    "wedge": "∧", "vee": "∨", "sum": "Σ", "prod": "Π", "forall": "∀", "exists": "∃", "emptyset": "∅", "varnothing": "∅",
+    "pi": "π", "alpha": "α", "beta": "β", "gamma": "γ", "delta": "δ", "Delta": "Δ", "epsilon": "ε", "varepsilon": "ε",
+    "theta": "θ", "lambda": "λ", "mu": "μ", "rho": "ρ", "sigma": "σ", "Sigma": "Σ", "tau": "τ", "phi": "φ", "varphi": "φ",
+    "omega": "ω", "Omega": "Ω", "quad": " ", "qquad": "  ", "left": "", "right": "", "displaystyle": "", "limits": "",
+    "big": "", "Big": "", "bigl": "", "bigr": "", "log": "log", "ln": "ln", "sin": "sin", "cos": "cos", "tg": "tg", "max": "max", "min": "min",
+}
+MATH_SET = {"N": "ℕ", "Z": "ℤ", "R": "ℝ", "Q": "ℚ"}
+INNER = r"\{((?:[^{}]|\{[^{}]*\})*)\}"   # {…} c одним уровнем вложенности
+
+
+def wrap(x):
+    """Скобки вокруг числителя или знаменателя — только если там не одно число или имя."""
+    return x if re.fullmatch(r"[\w.]+", x) else f"({x})"
+
+
+def math_html(expr, text=False):
+    """LaTeX-фрагмент → безопасный HTML (или обычный текст при text=True)."""
+    e = escape(unescape(expr), quote=False)
+    e = e.replace("\\{", "\x01").replace("\\}", "\x02")                       # литеральные фигурные скобки множества
+    for cmd in ("text", "mathrm", "textbf", "mathbf", "textit", "mathit", "operatorname", "textrm", "texttt", "boxed"):
+        e = re.sub(r"\\" + cmd + INNER, r"\1", e)
+    e = re.sub(r"\\mathbb\{(\w)\}", lambda m: MATH_SET.get(m.group(1), m.group(1)), e)
+    for _ in range(4):                                                              # вложенные дроби и корни
+        e = re.sub(r"\\[dt]?frac" + INNER + INNER, lambda m: f"{wrap(m.group(1))}/{wrap(m.group(2))}", e)
+        e = re.sub(r"\\sqrt\[([^\]]*)\]" + INNER, r"<sup>\1</sup>√(\2)", e)
+        e = re.sub(r"\\sqrt" + INNER, r"√(\1)", e)
+        e = re.sub(r"\\overset" + INNER + INNER, r"\2<sup>\1</sup>", e)
+        e = re.sub(r"\\(?:overline|bar)" + INNER, r"\1", e)
+    e = re.sub(r"\\([A-Za-z]+)", lambda m: MATH_SYM.get(m.group(1), m.group(1)), e)
+    e = re.sub(r"\\[,;:! ]", " ", e).replace("~", " ")
+    e = re.sub(r"\\([%#&_$|])", r"\1", e)
+    for _ in range(3):
+        e = re.sub(r"\^" + INNER, r"<sup>\1</sup>", e)
+        e = re.sub(r"_" + INNER, r"<sub>\1</sub>", e)
+    e = re.sub(r"\^([A-Za-z0-9\-+])", r"<sup>\1</sup>", e)
+    e = re.sub(r"_([A-Za-z0-9])", r"<sub>\1</sub>", e)
+    e = e.replace("{", "").replace("}", "").replace("\\", "")
+    e = e.replace("\x01", "{").replace("\x02", "}")
+    e = re.sub(r" {2,}", " ", e).strip()
+    if text:
+        e = unescape(re.sub(r"<sup>(.*?)</sup>", r"^\1", re.sub(r"<sub>(.*?)</sub>", r"\1", e)))
+    return e
+
+
+MATH_RE = re.compile(r"\\\((.+?)\\\)|\\\[(.+?)\\\]|\$\$(.+?)\$\$|(?<![\w$])\$(?!\s)([^$\n]{1,120}?)(?<!\s)\$(?![\w$])", re.S)
+
+
+def with_math(data, text=False):
+    """Текстовый узел: формулы → читаемый вид, остальное экранируется (или остаётся текстом при text=True)."""
+    out, last = [], 0
+    for m in MATH_RE.finditer(data):
+        chunk = data[last:m.start()]
+        out.append(chunk if text else escape(chunk, quote=False))
+        out.append(math_html(next(g for g in m.groups() if g is not None), text))
+        if not text and (m.group(2) or m.group(3)):                                 # формула отдельной строкой
+            out.append("<br>")
+        last = m.end()
+    tail = data[last:]
+    out.append(tail if text else escape(tail, quote=False))
+    return "".join(out)
+
 
 # ---- безопасный HTML: только эти теги и атрибуты; остальное снимается (содержимое остаётся) ----
 KEEP = {"p", "br", "strong", "b", "em", "i", "u", "s", "strike", "code", "pre", "ul", "ol", "li", "table", "thead", "tbody",
@@ -44,7 +114,7 @@ def safe_url(u):
 class Clean(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
-        self.out, self.stack, self.skip, self.pre = [], [], 0, 0
+        self.out, self.stack, self.skip, self.pre, self.code = [], [], 0, 0, 0
 
     def handle_starttag(self, tag, attrs):
         tag = tag.lower()
@@ -76,6 +146,8 @@ class Clean(HTMLParser):
             extra = f' colspan="{a["colspan"]}"'
         if tag == "pre":
             self.pre += 1
+        if tag == "code":
+            self.code += 1
         self.out.append(f"<{tag}{extra}>")
         if tag not in VOID:
             self.stack.append(tag)
@@ -98,6 +170,8 @@ class Clean(HTMLParser):
                     continue
                 if t == "pre":
                     self.pre -= 1
+                if t == "code":
+                    self.code -= 1
                 self.out.append(f"</{t}>")
                 if t == tag:
                     break
@@ -105,10 +179,8 @@ class Clean(HTMLParser):
     def handle_data(self, data):
         if self.skip:
             return
-        if not self.pre:
-            # формулы в $…$ показываем как обычный текст
-            data = re.sub(r"\$\$?([^$]{1,80}?)\$\$?", r"\1", data)
-        self.out.append(escape(data, quote=False))
+        # формулы — только в обычном тексте; код (pre, code) остаётся как есть
+        self.out.append(escape(data, quote=False) if self.pre or self.code else with_math(data))
 
     def html(self):
         while self.stack:
@@ -128,7 +200,9 @@ def clean(html):
 
 
 def plain(html):
-    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", html or "")).replace("\xa0", " ").strip()
+    """Текст без тегов: HTML-сущности (&nbsp;, &lt;) расшифрованы, формулы переведены в читаемый вид."""
+    t = unescape(re.sub(r"<[^>]+>", " ", html or ""))
+    return re.sub(r"\s+", " ", with_math(t, text=True)).replace("\xa0", " ").strip()
 
 
 def title_of(html, fallback):
