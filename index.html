@@ -199,7 +199,7 @@ mark{background:var(--gold-soft);color:var(--ink);border-radius:4px;padding:0 2p
   .lvl-info{min-width:0;flex:1}
   .hud-stats{flex:1;justify-content:flex-end}
   .lvl{flex:1;max-width:260px}
-  .dock{display:grid;grid-template-columns:repeat(7,1fr);position:fixed;z-index:30;left:0;right:0;bottom:0;padding:6px var(--gutter-r) calc(6px + env(safe-area-inset-bottom,0px)) var(--gutter-l);background:color-mix(in srgb,var(--surface) 94%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+  .dock{display:grid;grid-template-columns:repeat(6,1fr);position:fixed;z-index:30;left:0;right:0;bottom:0;padding:6px var(--gutter-r) calc(6px + env(safe-area-inset-bottom,0px)) var(--gutter-l);background:color-mix(in srgb,var(--surface) 94%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line)}
   .dock .tab{flex-direction:column;gap:3px;padding:6px 2px;font-size:10.5px;letter-spacing:-.01em;border-radius:12px;justify-content:center}
   .dock .tab .i{width:22px;height:22px}
   body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
@@ -895,6 +895,43 @@ a.dayrow{text-decoration:none;color:inherit}
 .rm-legend i.rt-lg.t{background:var(--rt-topic-bg);border-color:var(--rt-b)}
 .rm-legend i.rt-lg.d{background:var(--rt-done-bg);border-color:var(--rt-done-b)}
 .rm-legend i.rt-lg.a,.rm-legend i.rt-lg.o{border-style:dashed}
+/* the map: one tree — worlds and weeks on the spine, lessons left, roadmap topics right */
+.rt.mt{--rt-tw:300px;gap:20px}
+.mt-world-wrap{display:contents}
+.rt-node .nm b,.rt-node .nm small{display:block}
+.rt-node .nm small{font:600 11px/1.35 var(--font-mono);opacity:.75;margin-top:2px}
+.rt-node.mt-week,.rt-node.mt-world,.rt-node.mt-gate{justify-content:flex-start;gap:10px;text-align:left;cursor:pointer;font:inherit}
+.mt-week{--rt-fg:var(--ink);background:var(--surface);border-color:var(--wc);min-height:66px}
+.mt-week .nm b{font:700 14.5px/1.3 var(--font-body)}
+.mt-week.done{background:var(--rt-done-bg);--rt-fg:var(--rt-done-fg);border-color:var(--rt-done-b)}
+.mt-week.cur{box-shadow:0 0 0 4px color-mix(in srgb,var(--gold) 70%,transparent)}
+.mt-n{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--wc);color:#fff;font:800 13px/1 var(--font-mono)}
+.mt-n .i{width:17px;height:17px}
+.mt-week.done .mt-n{background:var(--rt-done-b)}
+.mt-here{position:absolute;top:-11px;right:10px;display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;background:var(--gold);color:#3A2A00;font:800 10.5px/1.4 var(--font-mono);text-transform:uppercase;letter-spacing:.04em}
+.mt-here .i{width:12px;height:12px}
+.mt-world{--rt-fg:#fff;background:var(--wc);border-color:color-mix(in srgb,var(--wc) 70%,#000);min-height:76px;cursor:default!important;margin-top:18px}
+.mt-world .nm b{font:800 19px/1.2 var(--font-display)}
+.mt-world .ct{opacity:.9;margin-left:auto}
+.mt-emb{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:color-mix(in srgb,#fff 22%,transparent)}
+.mt-emb .i{width:24px;height:24px}
+.mt-extra .mt-world{--wc:#6B7280}
+.rt-node.mt-xg{background:var(--surface);--rt-fg:var(--ink);border-style:dashed}
+.mt-gate{--rt-fg:var(--ink);background:var(--surface);border:2px dashed var(--wc)}
+.mt-gate .mt-n{border-radius:9px;transform:rotate(45deg)}.mt-gate .mt-n .i{transform:rotate(-45deg)}
+.mt-gate.ready{border-style:solid;box-shadow:0 0 0 4px color-mix(in srgb,var(--gold) 55%,transparent)}
+.mt-gate.done{background:var(--rt-done-bg);--rt-fg:var(--rt-done-fg);border:2px solid var(--rt-done-b)}
+.rt-node.mt-do{--rt-fg:var(--ink);background:var(--surface);border-color:var(--line-2);cursor:pointer;font:inherit;text-align:left;min-height:44px}
+.rt-node.mt-do .nm{font:550 13px/1.3 var(--font-body)}
+.rt-node.mt-do.done{background:var(--rt-done-bg);--rt-fg:var(--rt-done-fg);border-color:var(--rt-done-b)}
+.mt-k{flex:none;min-width:30px;padding:3px 5px;border-radius:6px;background:var(--bg-2);color:var(--ink-2);font:700 11px/1.2 var(--font-mono);text-align:center;display:inline-grid;place-items:center}
+.mt-k .i{width:13px;height:13px}
+.mt-do.done .mt-k{background:var(--rt-done-b);color:#fff}
+.rt-node.mt-do .nm{min-width:0;overflow-wrap:break-word}
+.rt.mt .rt-side.many{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+@media (max-width:899px){.rt.mt .rt-kids{grid-template-columns:minmax(0,1fr)}}
+.rm-legend i.rt-lg.w{background:var(--surface);border-color:var(--w1)}
+.rm-legend i.rt-lg.ls{background:var(--surface);border-color:var(--line-2)}
 @media (max-width:1099px){.rt-side.many{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:899px){
   .rt{--rt-wide:0;gap:22px}
@@ -1271,8 +1308,8 @@ const XP={lesson:100,exam:150,ind:10,review:15,boss:200,partial:80,fail:30,world
 const TASK_XP={core:[20,15,10],extra:[10,5,5],project:[30,20,10],old:[XP.task,XP.taskHint,XP.taskH3],1:[10,8,5],2:[20,15,10],3:[40,30,20]};
 const taskKind=k=>/tp$/.test(k)?'project':/tb\d$/.test(k)?'extra':/t(0\d|1\d)$/.test(k)?'core':'old';
 const taskXp=(k,t)=>TASK_XP[t.lvl&&!/tp$/.test(k)?t.lvl:taskKind(k)][t.hint==='H0'?0:t.hint==='H3'||t.hint==='H4'?2:1];
-const VIEWS=[['today','Сегодня','tent'],['map','Карта','map'],['roadmap','Roadmap','flag'],['log','Журнал','journal'],['projects','Проекты','cube'],['rules','Правила','dice'],['library','Материалы','book','Книги']];
-const LEGACY={overview:'today',plan:'map',progress:'log',method:'rules',resources:'library'};
+const VIEWS=[['today','Сегодня','tent'],['map','Карта','map'],['log','Журнал','journal'],['projects','Проекты','cube'],['rules','Правила','dice'],['library','Материалы','book','Книги']];
+const LEGACY={roadmap:'map',overview:'today',plan:'map',progress:'log',method:'rules',resources:'library'};
 
 /* ---------- state: same format and rules as the original file ---------- */
 const initial=()=>({version:1,start:CURRICULUM.meta.start,activeWeek:1,theme:'light',pauses:[],days:{},reviews:{},scores:{},gates:{},passed:{},quiz:{},tasks:{},notes:{recall:{},steps:{},code:{},journal:{},seen:{},roadmap:{},ai:{},iv:{},st:{}}});
@@ -1484,7 +1521,7 @@ function hud(){
     <button class="icon-btn" data-action="settings" aria-label="Настройки и резервная копия">${icon('sliders')}</button>`;
 }
 function nav(){const html=VIEWS.map(([id,t,ic,short])=>`<button class="tab" data-view="${id}" ${view===id||view==='lessons'&&id==='today'?'aria-current="page"':''} aria-label="${t}">${icon(ic)}<span class="${short?'full':''}">${t}</span>${short?`<span class="short">${short}</span>`:''}</button>`).join('');$('#tabs').innerHTML=html;$('#dock').innerHTML=html}
-const VIEW_FN={today:viewToday,lessons:viewLessons,map:viewMap,roadmap:viewRoadmap,log:viewLog,projects:viewProjects,rules:viewRules,library:viewLibrary};
+const VIEW_FN={today:viewToday,lessons:viewLessons,map:viewMap,log:viewLog,projects:viewProjects,rules:viewRules,library:viewLibrary};
 function render(enter=false){
   nav();hud();
   if(view==='lesson'){if(lesson){if($('#lessonPage'))lessonChrome();else mountLesson();return}view='today'}
@@ -1492,8 +1529,7 @@ function render(enter=false){
   if(!storageOk&&!cloud.on)html=`<div class="note warn">Локальное сохранение недоступно. Используй экспорт JSON для сохранения записей.</div>`+html;
   if(loadWarning)html=`<div class="note warn">${esc(loadWarning)}</div>`+html;
   const v=$('#view');v.innerHTML=`<div class="view" style="${enter?'':'animation:none'}">${html}</div>`;
-  if(view==='map')requestAnimationFrame(drawTrails);
-  if(view==='roadmap')requestAnimationFrame(rmDraw);
+  if(view==='map')requestAnimationFrame(rmDraw);
   if(view==='lessons')lsMarkRead();
 }
 function go(v,{anchor=null,top=true}={}){
@@ -1591,64 +1627,64 @@ function matches(w){const q=search.trim().toLocaleLowerCase('ru');return(phaseFi
 const listMode=()=>ui.mapMode==='list'||!!search.trim()||statusFilter!=='all';
 function viewMap(){
   const lm=listMode();
-  return`<header class="view-head"><span class="eyebrow">${icon('map')} 44 недели · 220 занятий · 9 миров</span><h1>Карта маршрута</h1>
-    <p class="lead">От основ Python до собственного backend. Сначала понимание и самостоятельные задачи, затем HTTP, SQL, FastAPI и законченный Pulse Lite.</p>
-    <div class="chips"><span class="chip">${icon('cal')} ${fmt(state.start)} — ${fmt(scheduled(44,6))}</span><span class="chip">${icon('clock')} 5 дней × от 4 часов</span><span class="chip">880 ч минимум, с перерывами</span><span class="chip">${icon('swords')} 44 босса недели и 9 испытаний</span></div></header>
+  rmLoad();
+  const rt=RM.data?[...RM.idx.values()].map(rmState):[],rtDone=rt.filter(x=>x.isDone).length;
+  return`<header class="view-head"><span class="eyebrow">${icon('map')} 44 недели · 9 миров · курс «Поколение Python» · темы roadmap.sh</span><h1>Карта маршрута</h1>
+    <p class="lead">Один путь от основ Python до своего backend. Ствол — миры и недели по порядку. Слева от недели — что делать (уроки курса или занятия), справа — темы roadmap.sh, которые в ней разбираются. Темы вне курса — в ветке «Дополнительно» в конце.</p>
+    <div class="chips">${RM.data?`<span class="chip">${icon('flag')} темы roadmap: изучено ${rtDone} из ${rt.length}</span>`:''}<span class="chip">${icon('cal')} ${fmt(state.start)} — ${fmt(scheduled(44,6))}</span><span class="chip">${icon('clock')} 5 дней × от 4 часов</span><span class="chip">880 ч минимум, с перерывами</span><span class="chip">${icon('swords')} 44 босса недели и 9 испытаний</span></div></header>
   <div class="map-tools">
-    <label class="search"><span class="sr">Поиск по темам и заданиям</span>${icon('search')}<input type="search" id="search" placeholder="Найти тему: транзакции, строки, роли…" value="${esc(search)}" autocomplete="off"></label>
+    <label class="search"><span class="sr">Поиск по темам и заданиям</span>${icon('search')}<input type="search" id="search" placeholder="Найти неделю, урок или тему: срезы, декораторы, pytest…" value="${esc(search)}" autocomplete="off"></label>
     <select class="select" id="phaseFilter" aria-label="Мир"><option value="all">Все миры</option>${PH.map(p=>`<option value="${p.id}" ${String(p.id)===phaseFilter?'selected':''}>${p.id}. ${esc(realm(p.id))} · ${esc(p.title)}</option>`).join('')}</select>
     <select class="select" id="statusFilter" aria-label="Состояние недели"><option value="all">Все недели</option><option value="started" ${statusFilter==='started'?'selected':''}>В работе</option><option value="done" ${statusFilter==='done'?'selected':''}>5 занятий выполнены</option><option value="repeat" ${statusFilter==='repeat'?'selected':''}>Нужно повторить</option></select>
     <div class="seg" role="group" aria-label="Вид карты"><button data-mode="map" aria-pressed="${!lm}">${icon('map')} Карта</button><button data-mode="list" aria-pressed="${lm}">${icon('list')} Список</button></div>
+    <a class="btn" href="${RM_SITE}" target="_blank" rel="noopener noreferrer">roadmap.sh ${icon('out')}</a>
   </div>
   <div class="world-chips">${PH.map(p=>`<button class="wchip ${state.passed[p.id]?'passed':''}" style="${wc(p.id)}" data-world="${p.id}"><span class="dot">${icon('w'+p.id)}</span>${p.id} · ${esc(realm(p.id))}</button>`).join('')}</div>
   <div id="mapBody"><div class="stack">${lm?weeksList():mapBody()}</div></div>`;
 }
 function weeksList(){
-  const list=W.filter(matches),q=search.trim();
-  return`<div class="stack"><p class="small muted">Найдено недель: ${list.length}. ${q?'Поиск охватывает темы, практику, экзамены и вопросы.':''}</p>
+  const list=W.filter(matches),q=search.trim(),ql=q.toLowerCase(),tp=ql&&RM.data?[...RM.idx.values()].filter(it=>it.hay.includes(ql)):[];
+  return`<div class="stack">${tp.length?`<section class="panel stack"><span class="eyebrow">${icon('flag')} Темы roadmap.sh: ${tp.length}</span><div class="rm-chips">${tp.map(rmChip).join('')}</div></section>`:''}<p class="small muted">Найдено недель: ${list.length}. ${q?'Поиск охватывает темы, практику, экзамены и вопросы.':''}</p>
   ${list.length?`<div class="wlist">${list.map(w=>{const c=completeCount(w);return`<button class="wrow ${c===5?'done':''}" style="${wc(w.phase)}" data-week="${w.n}"><span class="wnum">${pad2(w.n)}</span><span style="min-width:0"><b>${esc(w.title)}</b><small>${period(w)} · мир ${w.phase} · ${esc(realm(w.phase))}</small>${snippet(w,q)}</span><span class="wend row">${minipips(w)}${scoreBadge(state.scores[w.n])}</span></button>`}).join('')}</div>`:'<div class="empty">Нет недель по этим условиям. Измени поиск или фильтр.</div>'}</div>`;
 }
+/* the map is one tree: the spine is the 9 worlds and 44 weeks in order; left of a week — what to do (course lessons for
+   weeks 1–6, the five lessons of the day for later weeks), right — the roadmap.sh topics first taught that week.
+   Topics outside the course hang on the «Дополнительно» branch at the end. Lines are drawn by rmDraw. */
+function mtTopics(){const by=new Map();if(!RM.data)return by;
+  for(const it of RM.idx.values())if(it.refs.length){const w=Math.min(...it.refs.map(r=>r[0]));if(!by.has(w))by.set(w,[]);by.get(w).push(it)}
+  return by}
+function mtSide(arr,c){return arr.length?`<div class="rt-side ${c}${arr.length>5?' many':''}">${arr.join('')}</div>`:''}
+function mtLesson(num,title){const id=lsId(num),c=stStats([id]),X=lsMeta()?.[id],all=X?X.tasks+X.questions:0,got=c.t+c.q,full=all>0&&got>=all;
+  return`<button class="rt-node rt-sub mt-do${full?' done':got?' part':''}" type="button" data-go="u${id}/next" title="Открыть урок ${num} на первом нерешённом шаге"><span class="mt-k">${full?icon('check'):num}</span><span class="nm">${esc(/^Часть \d/.test(title)?'Итоговая работа. '+title:title)}${all?`<small>${full?'урок решён':`${num} · решено ${got} из ${all}`}</small>`:`<small>${num}</small>`}</span></button>`}
+function mtDay(w,i){const d=w.days[i],l=state.days[dkey(w.n,i)],done=!!l?.completed;
+  return`<button class="rt-node rt-sub mt-do${done?' done':l?' part':''}" type="button" data-day="${w.n}:${i}"><span class="mt-k">${done?icon('check'):i===4?icon('swords'):i+1}</span><span class="nm">${esc(d.title)}</span></button>`}
+function mtWeek(w,topics){
+  const cc=completeCount(w),t=scoreTotal(state.scores[w.n]),cur=w.n===state.activeWeek;
+  const left=w.n<=6?w.days.flatMap((d,i)=>d.learn.map(x=>{const m=/^(\d{1,2}\.\d{1,2})\s+(.*)$/.exec(x);return m?mtLesson(m[1],m[2]):''}).filter(Boolean)):w.days.map((_,i)=>mtDay(w,i));
+  const right=(topics.get(w.n)||[]).map(it=>rmNode(it,'rt-sub'));
+  return`<div class="rt-row" id="week-${w.n}"><button class="rt-node rt-topic mt-week${cc===5?' done':''}${cur?' cur':''}" type="button" data-week="${w.n}" aria-label="Неделя ${w.n}: ${esc(w.title)}. Выполнено ${cc} из 5.${cur?' Текущая неделя.':''}">${cur?`<span class="mt-here">${icon('pin')} Ты здесь</span>`:''}<span class="mt-n">${cc===5?icon('check'):pad2(w.n)}</span><span class="nm"><b>${esc(w.title)}</b><small>${period(w)} · ${cc}/5${t!==null?` · проверка ${t}`:''}</small></span></button><div class="rt-kids">${mtSide(left,'l')}${mtSide(right,'r')}</div></div>`}
+function mtWorld(p,topics){
+  const weeks=W.filter(w=>w.phase===p.id),tot=weeks.length*5,c=completed().filter(x=>x.w.phase===p.id).length,g=state.gates[p.id]||{},gc=p.gate.filter((_,i)=>g[i]).length,won=!!state.passed[p.id],ready=!won&&canPass(p);
+  return`<div class="mt-world-wrap" style="${wc(p.id)}"><div class="rt-row solo" id="world-${p.id}"><div class="rt-node rt-topic mt-world"><span class="mt-emb">${icon('w'+p.id)}</span><span class="nm"><small>Мир ${p.id} · недели ${p.weeks[0]}–${p.weeks[1]}</small><b>${esc(realm(p.id))}</b><small>${esc(p.title)}</small></span><span class="ct">${c}/${tot}</span></div></div>
+    ${weeks.map(w=>mtWeek(w,topics)).join('')}
+    <div class="rt-row solo"><button class="rt-node rt-topic mt-gate${won?' done':ready?' ready':''}" type="button" data-gate="${p.id}" aria-label="Испытание мира ${p.id}: ${esc(WORLDS[p.id-1].boss)}"><span class="mt-n">${icon(won?'crown':'swords')}</span><span class="nm"><b>Испытание · ${esc(WORLDS[p.id-1].boss)}</b><small>${won?'пройдено — звание «'+esc(RANKS[p.id])+'»':`чек-лист ${gc}/4${ready?' · можно фиксировать':''}`}</small></span></button></div></div>`}
+function mtExtra(){
+  if(!RM.data)return'';
+  const groups=RM.data.groups.map(g=>({g,out:g.items.filter(it=>!it.refs.length)})).filter(x=>x.out.length||!x.g.refs.length);
+  const all=groups.flatMap(x=>[...(x.g.refs.length?[]:[x.g]),...x.out]),done=all.filter(it=>rmState(it).isDone).length;
+  return`<div class="mt-world-wrap mt-extra"><div class="rt-row solo" id="world-extra"><div class="rt-node rt-topic mt-world"><span class="mt-emb">${icon('flag')}</span><span class="nm"><small>Вне курса · roadmap.sh</small><b>Дополнительно</b><small>Темы на потом и по необходимости</small></span><span class="ct">${done}/${all.length}</span></div></div>
+    ${groups.map(({g,out})=>{const nl=Math.ceil(out.length/2);const head=g.refs.length?`<div class="rt-node rt-topic mt-xg"><button class="nm" type="button" data-rm-open="${g.id}">${esc(g.title)}</button><span class="ct">из курса · ещё ${out.length}</span></div>`:rmNode(g,'rt-topic');return`<div class="rt-row${out.length?'':' solo'}">${head}${out.length?`<div class="rt-kids">${mtSide(out.slice(0,nl).map(it=>rmNode(it,'rt-sub')),'l')}${mtSide(out.slice(nl).map(it=>rmNode(it,'rt-sub')),'r')}</div>`:''}</div>`}).join('')}</div>`}
 function mapBody(){
-  return`<div class="origin">
-    <section class="panel stack"><span class="eyebrow">${icon('flag')} Точка старта · 25.10.2026</span><h2>Что уже есть</h2>
-      <div class="baseline"><div><i>✓</i><div>Блок 5 Stepik с экзаменом пройден<small>По твоему сообщению; общий процент курса не зафиксирован.</small></div></div><div><i>✓</i><div>Есть решения на условия, len, min/max и abs<small>Часть выполнена после подсказок; мастерство ещё проверяем.</small></div></div><div><i>✓</i><div>Pulse запускается локально<small>Сам запуск не подтверждает понимание всего backend.</small></div></div><div><i class="next">→</i><div>Текущая работа: строки и алгоритмы<small>Фокус — перевести условие в план, проверить границы и объяснить код.</small></div></div></div></section>
-    <section class="panel stack"><span class="eyebrow">${icon('dice')} Как читать карту</span><h2>Недели, боссы, испытания</h2>
-      <p class="small">Кружок — учебная неделя. Пять сегментов вокруг — пять занятий: золотой сегмент означает занятие с доказательствами. Ромб в конце мира — испытание этапа.</p>
-      <p class="small">Каждая пятая сессия — экзамен и защита. Проверенная тема требует самостоятельной задачи, объяснения и повторной проверки на другой дате. Поля журнала изначально пустые: оценки и часы не придуманы.</p>
-      <div><button class="btn btn-sm" data-view="rules">${icon('dice')} Правила игры</button></div></section></div>
-  ${PH.map(worldSection).join('')}`;
-}
-function worldSection(p){
-  const weeks=W.filter(w=>w.phase===p.id),tot=weeks.length*5,c=completed().filter(x=>x.w.phase===p.id).length,g=state.gates[p.id]||{},gc=p.gate.filter((_,i)=>g[i]).length;
-  let reach=-1;weeks.forEach((w,k)=>{if(completeCount(w)===5||w.n===state.activeWeek)reach=k});if(state.passed[p.id])reach=weeks.length;
-  const stops=weeks.map((w,k)=>{const sx=Math.sin((w.n-1)*.9),cc=completeCount(w),started=w.days.some((_,i)=>state.days[dkey(w.n,i)]),t=scoreTotal(state.scores[w.n]),cur=w.n===state.activeWeek;
-    return`<li class="stop ${cc===5?'s-done':started?'s-started':'s-todo'} ${sx>0.05?'l-right':'l-left'} ${cur?'is-current':''}" style="--sx:${sx.toFixed(3)}">
-      <div class="lane">${cur?`<span class="here">${icon('pin')}<span>Ты здесь</span></span>`:''}<button class="node" data-week="${w.n}" aria-label="Неделя ${w.n}: ${esc(w.title)}. Выполнено ${cc} из 5.${t!==null?' Проверка: '+t+' из 100.':''}${cur?' Текущая неделя.':''}">${ring(w)}<span>${cc===5?icon('check'):pad2(w.n)}</span>${t!==null?`<span class="crown ${t>=80?'':t>=60?'yellow':'red'}">${t}</span>`:''}</button></div>
-      <div class="label" data-week="${w.n}"><span class="eyebrow">Неделя ${pad2(w.n)} · ${period(w)}</span><b>${esc(w.title)}</b><span class="lmeta">${minipips(w)}<small>${cc}/5${t!==null?' · проверка '+t:''}</small></span></div></li>`}).join('');
-  const ready=!state.passed[p.id]&&canPass(p);
-  return`<section class="world" id="world-${p.id}" style="${wc(p.id)}" aria-labelledby="wname${p.id}">
-    <div class="world-deco" aria-hidden="true">${icon('w'+p.id)}</div>
-    <div class="world-head"><div class="world-emblem">${icon('w'+p.id)}</div>
-      <div style="min-width:0"><span class="eyebrow">Мир ${p.id} · недели ${p.weeks[0]}–${p.weeks[1]} · ${phasePeriod(p)}</span><h2 class="world-name" id="wname${p.id}">${esc(realm(p.id))}</h2><p class="world-sub">${esc(p.title)} · ${esc(p.short)}</p></div>
-      <div class="world-prog"><div class="meter"><span style="width:${(c/tot*100).toFixed(1)}%"></span></div><small>${c}/${tot} занятий · испытание ${gc}/4 ${state.passed[p.id]?'· <b style="color:var(--ok)">пройдено</b>':''}</small></div></div>
-    <div class="world-body"><p>${esc(p.goal)}</p><p class="small"><b>Результат этапа:</b> ${esc(p.artifact)}</p></div>
-    <div class="trail-wrap" data-reach="${reach}" style="position:relative"><svg class="trail-svg" aria-hidden="true"><path class="base"/><path class="prog"/></svg>
-    <ol class="trail">${stops}
-      <li class="stop boss-stop l-right" style="--sx:0"><div class="lane"><button class="gate ${state.passed[p.id]?'won':ready?'ready':''}" data-gate="${p.id}" aria-label="Испытание мира ${p.id}: ${esc(WORLDS[p.id-1].boss)}. ${state.passed[p.id]?'Пройдено.':'Чек-лист '+gc+' из 4.'}"><span class="gem"></span>${icon(state.passed[p.id]?'crown':'swords')}</button></div>
-      <div class="label" data-gate="${p.id}"><span class="eyebrow">Испытание мира · ${esc(WORLDS[p.id-1].boss)}</span><b>${state.passed[p.id]?'Пройдено — звание «'+esc(RANKS[p.id])+'»':'Проверка этапа «'+esc(p.title)+'»'}</b><span class="lmeta"><small>Чек-лист ${gc}/4 · итог недели ${p.weeks[1]}: ${scoreTotal(state.scores[p.weeks[1]])??'нет'}${ready?' · можно фиксировать':''}</small></span></div></li>
-    </ol></div></section>`;
+  rmLoad();if(!lsMeta())lsIndexLoad();
+  const topics=mtTopics();
+  return`<div class="stack rtv"><div class="rm-legend"><span><i class="rt-lg w"></i>неделя</span><span><i class="rt-lg ls"></i>урок или занятие</span><span><i class="rt-lg"></i>тема roadmap</span><span><i class="rt-lg d"></i>сделано</span><span><i class="rt-lg d a"></i>засчитано по курсу</span><span><i class="rt-lg o"></i>вне курса</span></div>
+    ${RM.err?`<div class="note warn">Темы roadmap не загрузились (${esc(RM.err)}). <button class="btn btn-sm" data-action="rmRetry">Повторить</button></div>`:''}
+    <div class="rt mt" id="rtTree" aria-label="Карта маршрута"><svg class="rt-lines" aria-hidden="true"><path class="sp"/><path class="br"/></svg><div class="rt-title"><b>Python Backend</b><small>44 недели · 9 миров${RM.data?` · ${RM.idx.size} тем roadmap.sh`:''}</small></div>
+    ${PH.map(p=>mtWorld(p,topics)).join('')}${mtExtra()}</div>
+    <div class="note">Описания и ссылки на материалы тем — с <a href="${RM_SITE}" target="_blank" rel="noopener noreferrer">roadmap.sh</a> (© Kamran Ahmed), их лицензия разрешает только личное использование: сайт личный, ссылкой на него не делись.</div></div>`;
 }
 function curve(pts){if(pts.length<2)return'';let d=`M${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;for(let k=1;k<pts.length;k++){const[x0,y0]=pts[k-1],[x1,y1]=pts[k],my=(y1-y0)/2;d+=`C${x0.toFixed(1)} ${(y0+my).toFixed(1)} ${x1.toFixed(1)} ${(y1-my).toFixed(1)} ${x1.toFixed(1)} ${y1.toFixed(1)}`}return d}
-function drawTrails(){
-  for(const wrap of $$('.trail-wrap')){
-    const svg=wrap.querySelector('svg'),box=wrap.getBoundingClientRect();if(!box.width)continue;
-    const pts=[...wrap.querySelectorAll('.node,.gate')].map(n=>{const r=n.getBoundingClientRect();return[r.left+r.width/2-box.left,r.top+r.height/2-box.top]});
-    svg.setAttribute('width',box.width);svg.setAttribute('height',box.height);svg.setAttribute('viewBox',`0 0 ${box.width.toFixed(1)} ${box.height.toFixed(1)}`);
-    svg.querySelector('.base').setAttribute('d',curve(pts));
-    const reach=Number(wrap.dataset.reach);svg.querySelector('.prog').setAttribute('d',reach>0?curve(pts.slice(0,reach+1)):'');
-  }
-}
-let trailRaf=0;const redraw=()=>{cancelAnimationFrame(trailRaf);trailRaf=requestAnimationFrame(()=>{if(view==='map')drawTrails();else if(view==='roadmap')rmDraw()})};
+let trailRaf=0;const redraw=()=>{cancelAnimationFrame(trailRaf);trailRaf=requestAnimationFrame(()=>{if(view==='map')rmDraw()})};
 window.addEventListener('resize',redraw);
 if('ResizeObserver'in window)new ResizeObserver(redraw).observe(document.querySelector('#view'));
 document.fonts?.ready?.then(redraw);
@@ -1973,7 +2009,7 @@ function lsClick(t){
 /* roadmap/python.json: titles, own short summaries and the weeks of the course. roadmap/python.full.json: the descriptions and
    links of roadmap.sh for the topic window. The licence of roadmap.sh allows personal use only: the site is personal and its
    address is not shared (see README «Roadmap Python»). */
-const RM={data:null,idx:new Map(),full:null,fullBusy:false,err:'',busy:false,q:'',flt:'all',cur:null};
+const RM={data:null,idx:new Map(),full:null,fullBusy:false,err:'',busy:false,cur:null};
 const RM_SITE='https://roadmap.sh/python';
 const RM_KIND={official:'Документация',article:'Статья',video:'Видео',opensource:'Open source',roadmap:'roadmap.sh'};
 function rmLoad(){
@@ -1984,7 +2020,7 @@ function rmLoad(){
     const idx=new Map();
     d.groups.forEach((g,k)=>{g.n=k;g.all=[g,...g.items];for(const it of g.all){it.group=g;it.hay=(it.title+' '+it.en+' '+it.id+' '+it.about).toLowerCase();idx.set(it.id,it)}});
     RM.data=d;RM.idx=idx;
-  }).catch(e=>{RM.err=e.message||'error'}).finally(()=>{RM.busy=false;if(view==='roadmap')render()});
+  }).catch(e=>{RM.err=e.message||'error'}).finally(()=>{RM.busy=false;if(view==='map')render()});
   rmLoadFull();
 }
 /* descriptions and links load separately: the tree does not wait for them, and a failed load (no network) is tried again
@@ -1994,7 +2030,7 @@ function rmLoadFull(){
   RM.fullBusy=true;
   fetch('roadmap/python.full.json').then(r=>r.ok?r.json():null).then(f=>{if(f&&f.items)RM.full=f.items}).catch(()=>{}).finally(()=>{
     RM.fullBusy=false;
-    if(RM.full&&view==='roadmap'&&RM.data)render();
+    
     /* the open topic window shows the materials, or says they did not load; it does not start another attempt itself */
     if($('#roadmapDialog').open&&RM.cur)rmOpen(RM.cur,true,false);
   });
@@ -2007,39 +2043,14 @@ function rmState(it){
   return{days,done,manual,auto,isDone:manual||auto,part:!manual&&!auto&&done>0,out:days.length===0};
 }
 function weeksText(ws){const a=[...new Set(ws)].sort((x,y)=>x-y),out=[];for(let i=0;i<a.length;){let j=i;while(a[j+1]===a[j]+1)j++;out.push(j>i+1?`${a[i]}–${a[j]}`:a.slice(i,j+1).join(', '));i=j+1}return out.join(', ')}
-function rmMatch(it){
-  const q=RM.q.trim().toLowerCase();if(q&&!it.hay.includes(q))return false;
-  if(RM.flt==='all')return true;
-  const s=rmState(it);
-  return RM.flt==='todo'?!s.isDone:RM.flt==='done'?s.isDone:RM.flt==='course'?!s.out:s.out;
-}
 const rmTick=(it,s)=>`<button class="rm-tick${s.auto?' auto':''}" type="button" data-rm-tick="${it.id}" aria-pressed="${s.isDone}" ${s.auto?'disabled':''} aria-label="${s.auto?'Засчитано по курсу':s.isDone?'Снять отметку':'Отметить изученным'}: ${esc(it.title)}" ${s.auto?'title="Все занятия курса по теме выполнены"':''}>${icon('check')}</button>`;
 const rmChip=it=>{const s=rmState(it);return`<span class="rm-chip${s.isDone?' done':s.part?' part':''}${s.out&&!s.isDone?' out':''}">${rmTick(it,s)}<button class="nm" type="button" data-rm-open="${it.id}">${esc(it.title)}</button></span>`};
-function rmCard(g){
-  const sts=g.all.map(rmState),done=sts.filter(s=>s.isDone).length,s0=sts[0],kids=g.items.filter(rmMatch),weeks=weeksText(g.refs.map(r=>r[0]));
-  return`<article class="rm-card" id="rm-${g.id}" style="--wc:var(--w${g.n%9+1})">
-    <div class="rm-head">${rmTick(g,s0)}<button class="rm-name" type="button" data-rm-open="${g.id}"><b>${esc(g.title)}</b><small>${esc(g.en)}</small></button><span class="rm-count">${done}/${g.all.length}</span></div>
-    <p>${esc(g.about)}</p>
-    <div class="meter" role="img" aria-label="Изучено ${done} из ${g.all.length}"><span style="width:${(done/g.all.length*100).toFixed(1)}%"></span></div>
-    ${kids.length?`<div class="rm-chips">${kids.map(rmChip).join('')}</div>`:''}
-    <small class="muted">${weeks?`В курсе: ${weeks.includes(',')||weeks.includes('–')?'недели':'неделя'} ${weeks} · ${s0.done}/${s0.days.length} занятий`:'Вне курса'}</small>
-  </article>`;
-}
 /* tree view: the same topics drawn as a roadmap — sections on a spine, subtopics branching to both sides.
    The layout is our own (CSS grid); only the hierarchy comes from the data, not the picture of roadmap.sh. */
-const rmFiltering=()=>!!RM.q.trim()||RM.flt!=='all';
 function rmNode(it,cls){
-  const s=rmState(it),f=rmFiltering(),topic=cls==='rt-topic';
+  const s=rmState(it),topic=cls==='rt-topic';
   let ct='';if(topic&&it.items?.length){const n=it.all.filter(x=>rmState(x).isDone).length;ct=`<span class="ct" aria-label="Изучено ${n} из ${it.all.length}">${n}/${it.all.length}</span>`}
-  return`<div class="rt-node ${cls}${s.isDone?' done':s.part?' part':''}${s.auto&&!s.manual?' auto':''}${s.out&&!s.isDone?' out':''}${f?(rmMatch(it)?' hit':' dim'):''}" id="rt-${it.id}">${rmTick(it,s)}<button class="nm" type="button" data-rm-open="${it.id}">${esc(it.title)}</button>${ct}</div>`;
-}
-function rmTree(){
-  const rows=RM.data.groups.map(g=>{
-    const kids=g.items,n=kids.length,nl=g.n%2?Math.floor(n/2):Math.ceil(n/2);
-    const side=(arr,c)=>arr.length?`<div class="rt-side ${c}${arr.length>5?' many':''}">${arr.map(k=>rmNode(k,'rt-sub')).join('')}</div>`:'';
-    return`<div class="rt-row${n?'':' solo'}">${rmNode(g,'rt-topic')}${n?`<div class="rt-kids">${side(kids.slice(0,nl),'l')}${side(kids.slice(nl),'r')}</div>`:''}</div>`;
-  }).join('');
-  return`<div class="rt" id="rtTree" aria-label="Дерево тем roadmap Python"><svg class="rt-lines" aria-hidden="true"><path class="sp"/><path class="br"/></svg><div class="rt-title"><b>Python</b><small>roadmap.sh · ${RM.idx.size} тем · ${RM.data.groups.length} разделов</small></div>${rows}</div>`;
+  return`<div class="rt-node ${cls}${s.isDone?' done':s.part?' part':''}${s.auto&&!s.manual?' auto':''}${s.out&&!s.isDone?' out':''}" id="rt-${it.id}">${rmTick(it,s)}<button class="nm" type="button" data-rm-open="${it.id}">${esc(it.title)}</button>${ct}</div>`;
 }
 /* lines are measured from the boxes after layout: the spine through the sections, dotted branches to the subtopics
    (one branch to the dashed box when a side holds many). On phones only the spine: subtopics sit in a box under their section. */
@@ -2063,36 +2074,6 @@ function rmDraw(){
   }
   svg.setAttribute('width',f(box.width));svg.setAttribute('height',f(box.height));svg.setAttribute('viewBox',`0 0 ${f(box.width)} ${f(box.height)}`);
   svg.querySelector('.sp').setAttribute('d',curve(spine));svg.querySelector('.br').setAttribute('d',br);
-}
-function rmBody(){
-  if(ui.rmMode!=='cards'){
-    const hits=rmFiltering()?[...RM.idx.values()].filter(rmMatch).length:-1;
-    return`<div class="stack rtv"><div class="rm-legend"><span><i class="rt-lg t"></i>раздел</span><span><i class="rt-lg"></i>подтема</span><span><i class="rt-lg d"></i>изучено</span><span><i class="rt-lg d a"></i>засчитано по курсу</span><span><i class="rt-lg o"></i>вне курса</span></div>
-      ${hits>=0?`<p class="small muted">${hits?`Найдено тем: ${hits} — они выделены рамкой, остальные приглушены.`:'Ничего не найдено. Измени запрос или фильтр.'}</p>`:''}${rmTree()}</div>`;
-  }
-  const cards=RM.data.groups.filter(g=>g.all.some(rmMatch));
-  return`<div class="stack"><div class="rm-legend"><span><i class="d"></i>изучено</span><span><i class="a"></i>засчитано по курсу</span><span><i class="o"></i>вне курса</span></div>
-    ${cards.length?`<div class="rm-groups">${cards.map(rmCard).join('')}</div>`:'<div class="empty">Ничего не найдено. Измени запрос или фильтр.</div>'}</div>`;
-}
-/* lines are drawn at once, not on the next frame: while typing in the search the tree never shows without them */
-function rmRefresh(){const body=$('#rmBody');if(!body)return;body.innerHTML=rmBody();rmDraw()}
-function viewRoadmap(){
-  rmLoad();
-  const head=`<header class="view-head"><span class="eyebrow">${icon('flag')} roadmap.sh · Python Developer</span><h1>Roadmap Python</h1>
-    <p class="lead">Карта тем Python с roadmap.sh. У каждой темы указано, в какие недели курса она разбирается; отметки «изучено» сохраняются вместе с остальными записями.</p></header>`;
-  if(RM.err==='file')return head+`<div class="note warn">Из локального файла браузер не загружает данные раздела. Открой сайт по ссылке на Render или запусти его локально (см. README).</div>`;
-  if(RM.err)return head+`<div class="note warn">Не удалось загрузить темы (${esc(RM.err)}). <button class="btn btn-sm" data-action="rmRetry">Повторить</button></div>`;
-  if(!RM.data)return head+`<div class="empty">Загружаю темы…</div>`;
-  const all=[...RM.idx.values()],sts=all.map(rmState),done=sts.filter(s=>s.isDone).length,inCourse=sts.filter(s=>!s.out).length;
-  return head+`<div class="stats"><div class="stat"><strong class="num">${done}<small>/${all.length}</small></strong><span>тем отмечено изученными</span></div><div class="stat"><strong class="num">${inCourse}</strong><span>тем разбираются в 44 неделях курса</span></div><div class="stat"><strong class="num">${all.length-inCourse}</strong><span>тем вне курса: на потом, по необходимости</span></div><div class="stat"><strong class="num">${RM.data.groups.length}</strong><span>разделов roadmap</span></div></div>
-  <div class="map-tools">
-    <label class="search"><span class="sr">Поиск по темам roadmap</span>${icon('search')}<input type="search" id="rmSearch" placeholder="Найти тему: декораторы, pytest, Flask…" value="${esc(RM.q)}" autocomplete="off"></label>
-    <select class="select" id="rmFilter" aria-label="Какие темы показать">${[['all','Все темы'],['todo','Ещё не изучено'],['done','Изучено'],['course','Входят в курс'],['out','Вне курса']].map(([v,t])=>`<option value="${v}" ${RM.flt===v?'selected':''}>${t}</option>`).join('')}</select>
-    <div class="seg" role="group" aria-label="Вид roadmap"><button type="button" data-rm-mode="tree" aria-pressed="${ui.rmMode!=='cards'}">${icon('map')} Дерево</button><button type="button" data-rm-mode="cards" aria-pressed="${ui.rmMode==='cards'}">${icon('list')} Карточки</button></div>
-    <a class="btn" href="${RM_SITE}" target="_blank" rel="noopener noreferrer">Открыть roadmap.sh ${icon('out')}</a>
-  </div>
-  <div id="rmBody">${rmBody()}</div>
-  <div class="note">Описания и ссылки на материалы — с <a href="${RM_SITE}" target="_blank" rel="noopener noreferrer">roadmap.sh</a> (© Kamran Ahmed), их лицензия разрешает только личное использование: сайт личный, ссылкой на него не делись. Русские пояснения и связь с курсом написаны для этого сайта.</div>`;
 }
 const rmMd=s=>md(s).replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,'<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
 const rmLink=l=>{if(!/^https?:\/\//.test(l.url))return'';let host='';try{host=new URL(l.url).hostname.replace(/^www\./,'')}catch(e){}
@@ -2130,7 +2111,6 @@ function rmClick(b){
   else if(d.rmOpen!==undefined)rmOpen(d.rmOpen);
   else if(d.rmDay!==undefined){const[n,i]=d.rmDay.split(':').map(Number);closeDlg('roadmapDialog');openDay(n,i)}
   else if(d.rmWeek!==undefined){closeDlg('roadmapDialog');openWeek(Number(d.rmWeek))}
-  else if(d.rmMode!==undefined){ui.rmMode=d.rmMode==='cards'?'cards':'tree';saveUI();$$('[data-rm-mode]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.rmMode===ui.rmMode)));rmRefresh()}
 }
 
 /* ---------- dialogs ---------- */
@@ -2190,7 +2170,7 @@ function lsMeta(){
 function lsIndexLoad(){
   if(RL.index||RL.idxBusy||location.protocol==='file:')return;RL.idxBusy=true;
   fetch('lessons/index.json').then(r=>r.ok?r.json():null).then(d=>{if(!d)return;RL.index=d;RL.meta=null;if(autoComplete().length)persist();
-    if(view==='today'||view==='lessons')render();else if(lesson){const box=$('#stepikBox');if(box){const L=lessonData(lesson.n,lesson.i);if(L?.stepik)box.outerHTML=stepikHtml(L)}lessonChrome();refreshEvidence()}})
+    if(view==='today'||view==='lessons'||view==='map')render();else if(lesson){const box=$('#stepikBox');if(box){const L=lessonData(lesson.n,lesson.i);if(L?.stepik)box.outerHTML=stepikHtml(L)}lessonChrome();refreshEvidence()}})
     .catch(()=>{}).finally(()=>{RL.idxBusy=false});
 }
 const lsId=num=>num.replace('.','-');
@@ -2922,7 +2902,7 @@ document.addEventListener('click',e=>{
   const goTo=e.target.closest('[data-go]');if(goTo){closeDlg('weekDialog');location.hash=goTo.dataset.go;return}
   const aib=e.target.closest('[data-ai]');if(aib){if(!aib.disabled)aiCheck(aib.dataset.ai);return}
   const aid=e.target.closest('[data-ai-draft]');if(aid){if(!aid.disabled)aiDraft(aid.dataset.aiDraft);return}
-  const rm=e.target.closest('[data-rm-tick],[data-rm-open],[data-rm-day],[data-rm-week],[data-rm-mode]');if(rm){if(!rm.disabled)rmClick(rm);return}
+  const rm=e.target.closest('[data-rm-tick],[data-rm-open],[data-rm-day],[data-rm-week]');if(rm){if(!rm.disabled)rmClick(rm);return}
   const lb=e.target.closest('[data-run],[data-check],[data-hint],[data-solution],[data-answer],[data-snip],[data-qcheck]');if(lb&&!lb.disabled){if(lb.dataset.qcheck!==undefined)checkQuestion(Number(lb.dataset.qcheck));else if(lb.dataset.solution)showSolution(lb.dataset.solution);else if(lb.dataset.run)runTask(lb.dataset.run);else if(lb.dataset.check)checkTask(lb.dataset.check);else if(lb.dataset.answer)checkAnswer(lb.dataset.answer);else if(lb.dataset.snip)runSnippet(lb.dataset.snip);else{const[id,lv]=lb.dataset.hint.split(':');showHint(id,Number(lv))}return}
   const b=e.target.closest('[data-close],[data-nav],[data-step],[data-session],[data-copy],[data-confirm],[data-view],[data-day],[data-week],[data-score],[data-gate],[data-current],[data-review],[data-world],[data-mode],[data-remove-pause],[data-pass],[data-theme-set],[data-action]');
   if(!b||b.disabled)return;const ds=b.dataset;
@@ -2970,13 +2950,12 @@ document.addEventListener('click',e=>{
 document.addEventListener('keydown',editorKey);
 document.addEventListener('input',e=>{
   const t=e.target;
-  if(t.id==='rmSearch'){RM.q=t.value;rmRefresh();return}
   if(t.dataset.lsOwn){const L=RL.lessons[RL.id],c=$('#ls-code');if(L&&c)lsOwn(lsKey(L.id,c.dataset.lcode),{tests:[]})[t.dataset.lsOwn]=t.value.slice(0,20000);return}
   if(t.dataset.lcode!==undefined||t.dataset.lsPlay!==undefined){lsInput(t);return}
   if(t.matches('textarea.editor,textarea.answer')){editorInput(t);return}
   if(t.dataset.recall){recallInput(t);return}
   if(t.dataset.ivans){const v=t.value.slice(0,5000);if(v)state.notes.iv[t.dataset.ivans]=v;else delete state.notes.iv[t.dataset.ivans];persistSoon();return}
-  if(t.id==='search'){search=t.value;const body=$('#mapBody');if(body){body.innerHTML=`<div class="stack">${listMode()?weeksList():mapBody()}</div>`;$$('.seg [data-mode]').forEach(x=>x.setAttribute('aria-pressed',String((x.dataset.mode==='list')===listMode())));if(!listMode())requestAnimationFrame(drawTrails)}return}
+  if(t.id==='search'){search=t.value;const body=$('#mapBody');if(body){body.innerHTML=`<div class="stack">${listMode()?weeksList():mapBody()}</div>`;$$('.seg [data-mode]').forEach(x=>x.setAttribute('aria-pressed',String((x.dataset.mode==='list')===listMode())));if(!listMode())requestAnimationFrame(rmDraw)}return}
   if(t.closest('#scoreForm')){$('#scorePreview').innerHTML=gaugeHtml(Object.fromEntries(new FormData(t.closest('form'))));return}
   const f=t.closest('#dayForm');if(f){const data=Object.fromEntries(new FormData(f));data.completed=f.elements.completed.checked;state.notes.journal[f.dataset.id]=data;persistSoon()}
 });
@@ -2984,7 +2963,6 @@ document.addEventListener('change',e=>{
   const t=e.target;
   if(t.id==='phaseFilter'){phaseFilter=t.value;if(!listMode()&&phaseFilter!=='all'){const id=phaseFilter;phaseFilter='all';document.getElementById('world-'+id)?.scrollIntoView({behavior:REDUCED.matches?'auto':'smooth',block:'start'});t.value='all'}else render();return}
   if(t.id==='statusFilter'){statusFilter=t.value;render();return}
-  if(t.id==='rmFilter'){RM.flt=t.value;rmRefresh();return}
   if(t.dataset.rmCheck){rmToggle(t.dataset.rmCheck);return}
   if(t.dataset.pstep){projectStep(t);return}
   if(t.dataset.gateCheck){const[p,i]=t.dataset.gateCheck.split(':');act(()=>{state.gates[p]??={};state.gates[p][i]=t.checked;if(!t.checked)state.passed[p]=false;persist()});const top=$('#gateDialog .sheet-body')?.scrollTop||0;openGate(Number(p));const body=$('#gateDialog .sheet-body');if(body)body.scrollTop=top;document.getElementById(`gate-${p}-${i}`)?.focus();return}
