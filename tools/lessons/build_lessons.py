@@ -219,11 +219,24 @@ def counts(lesson):
     return {"tasks": sum(s["type"] == "task" for s in steps), "questions": sum(s["type"] in QUIZ for s in steps)}
 
 
+def lesson_days():
+    """{"9.2": ["w4d1"]}: занятия недель плана, практика которых — этот урок курса (поле stepik в public/content/wNN.json)."""
+    out = {}
+    for f in sorted((ROOT / "public" / "content").glob("w*.json")):
+        w = json.loads(f.read_text(encoding="utf-8"))
+        for d, day in enumerate(w["days"], 1):
+            for num in day.get("stepik") or []:
+                out.setdefault(num, []).append(f"w{w['week']}d{d}")
+    return out
+
+
 def build(all_lessons):
+    days = lesson_days()
     sections = []
     for n, title, passed, lessons in OUTLINE:
         sections.append({"n": n, "title": title, "passed": passed, "lessons": [
-            {"num": num, "title": t, "week": week, "ready": all_lessons.get(num, {}).get("id"), **counts(all_lessons.get(num))}
+            {"num": num, "title": t, "week": week, "ready": all_lessons.get(num, {}).get("id"), **counts(all_lessons.get(num)),
+             **({"days": days[num]} if num in days and all_lessons.get(num) else {})}
             for num, t, week in lessons]})
     return {"version": 1, "sections": sections}
 
