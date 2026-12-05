@@ -1041,6 +1041,11 @@ textarea.stdin{font-family:var(--font-mono)!important;font-size:14px!important}
 .hints{display:grid;gap:8px}
 .hints:empty{display:none}
 .ls-own{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ls-own label{display:grid;gap:4px}.ls-own textarea{width:100%;resize:vertical}@media (max-width:640px){.ls-own{grid-template-columns:1fr}}
+.plan-box{display:grid;gap:8px;padding:12px 14px;border:2px solid var(--gold);border-radius:14px;background:color-mix(in srgb,var(--gold) 12%,var(--surface))}
+.plan-box b{display:flex;align-items:center;gap:6px;font-size:15px}.plan-box b .i{width:18px;height:18px}
+.plan-chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.plan-chips .btn.on{background:var(--gold);color:#3A2A00;border-color:var(--gold-deep)}
+.plan-own input{width:84px;height:34px;padding:0 8px;border:1.5px solid var(--line-2);border-radius:9px;background:var(--surface);color:var(--ink);font:600 14px var(--font-mono)}
+.plan-line{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px}.plan-line .i{width:17px;height:17px;color:var(--gold-deep)}.plan-line .btn{margin-left:auto}
 .runout{display:grid;gap:10px;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface-2)}
 .runout.ok{border-color:color-mix(in srgb,var(--ok) 50%,var(--line));background:var(--ok-soft)}
 .runout.bad{border-color:color-mix(in srgb,var(--bad) 40%,var(--line))}
@@ -1312,7 +1317,9 @@ const VIEWS=[['today','Сегодня','tent'],['map','Карта','map'],['log'
 const LEGACY={roadmap:'map',overview:'today',plan:'map',progress:'log',method:'rules',resources:'library'};
 
 /* ---------- state: same format and rules as the original file ---------- */
-const initial=()=>({version:1,start:CURRICULUM.meta.start,activeWeek:1,theme:'light',pauses:[],days:{},reviews:{},scores:{},gates:{},passed:{},quiz:{},tasks:{},notes:{recall:{},steps:{},code:{},journal:{},seen:{},roadmap:{},ai:{},iv:{},st:{}}});
+/* daily study plan in hours: at least PLAN_MIN (needed by validate, so defined before the records are loaded) */
+const PLAN_MIN=4,PLAN_MAX=16,PLAN_PICK=[4,5,6,7,8,10,12];
+const initial=()=>({version:1,start:CURRICULUM.meta.start,activeWeek:1,theme:'light',pauses:[],plan:{},days:{},reviews:{},scores:{},gates:{},passed:{},quiz:{},tasks:{},notes:{recall:{},steps:{},code:{},journal:{},seen:{},roadmap:{},ai:{},iv:{},st:{}}});
 /* fields of an unsaved journal entry (the lesson form) */
 const JOURNAL_FIELDS=['date','minutes','independence','hint','outcome','evidence','tests','error','commit','docs','decision'];
 function validate(x){
@@ -1332,6 +1339,8 @@ function validate(x){
     else if(row.completed&&(!row.date||row.date>today()||Number(row.minutes)<=0||row.independence===''||!row.hint||row.outcome.trim().length<10||row.evidence.trim().length<2||row.tests.trim().length<5))throw Error('У выполненного занятия нет обязательных доказательств.');
     d.days[k]=row;
   }
+  /* study hours planned for a day (chosen on «Сегодня» before the quest): «2026-12-05» → 4…16 */
+  if(validObj(x.plan))for(const[k,v]of Object.entries(x.plan))if(dateValid(k)&&Number.isInteger(Number(v))&&Number(v)>=PLAN_MIN&&Number(v)<=PLAN_MAX)d.plan[k]=Number(v);
   if(validObj(x.scores))for(const[k,v]of Object.entries(x.scores)){if(!/^([1-9]|[1-3][0-9]|4[0-4])$/.test(k)||!validObj(v))continue;const row={};for(const field of['date','reviewer','evidence','decision','next'])row[field]=text(v[field]);for(const[field,max]of[['theory',20],['practice',25],['independent',25],['debug',15],['explain',15]]){row[field]=v[field]===undefined?'':String(v[field]);if(row[field]!==''&&(!Number.isInteger(Number(row[field]))||Number(row[field])<0||Number(row[field])>max))throw Error('Неверная оценка недели.');}d.scores[k]=row;}
   if(validObj(x.gates))for(let p=1;p<=9;p++){d.gates[p]={};for(let i=0;i<4;i++)d.gates[p][i]=x.gates[p]?.[i]===true;}
   if(validObj(x.passed))for(let p=1;p<=9;p++)d.passed[p]=!!x.passed[p];
@@ -1430,6 +1439,18 @@ const allLogs=()=>W.flatMap(w=>w.days.map((d,i)=>({id:dkey(w.n,i),w,d,i,log:stat
 const completed=()=>allLogs().filter(x=>x.log.completed);
 const hours=()=>allLogs().reduce((a,x)=>a+(Number(x.log.minutes)||0),0)/60;
 const avgInd=p=>{const l=completed().filter(x=>x.w.phase===p.id&&x.log.independence!==''&&Number.isFinite(Number(x.log.independence)));return l.length?l.reduce((a,x)=>a+Number(x.log.independence),0)/l.length:null};
+/* the daily plan: how many hours today, chosen by the learner; at least PLAN_MIN, and the quest starts only after it */
+let planEdit=false;
+const planOf=d=>state.plan?.[d]||0;
+const factMin=d=>Object.values(state.days).filter(l=>l.date===d).reduce((a,l)=>a+(Number(l.minutes)||0),0);
+const hm=m=>m%60?`${Math.floor(m/60)} ч ${m%60} мин`:`${m/60} ч`;
+function planBox(){
+  const t=today(),h=planOf(t),f=factMin(t);
+  if(h&&!planEdit)return`<div class="plan-line">${icon('clock')}<span>План на сегодня: <b>${h} ч</b>${f?` · в журнале ${hm(f)}${f>=h*60?' ✓':''}`:''}</span><button class="btn btn-sm btn-ghost" type="button" data-plan-edit>Изменить</button></div>`;
+  return`<div class="plan-box"><b>${icon('clock')} Сколько часов учишься сегодня?</b><p class="xs muted">Обязательно до начала квеста. Не меньше ${PLAN_MIN} часов — сколько больше, решаешь сам. План сохраняется в базе; фактическое время записываешь в журнале дня.</p>
+    <div class="plan-chips">${PLAN_PICK.map(n=>`<button class="btn btn-sm${n===h?' on':''}" type="button" data-plan="${n}" aria-pressed="${n===h}">${n} ч</button>`).join('')}<label class="plan-own"><span class="sr">Своё число часов</span><input type="number" id="planOwn" min="${PLAN_MIN}" max="${PLAN_MAX}" step="1" placeholder="${PLAN_MIN}–${PLAN_MAX}" value="${h&&!PLAN_PICK.includes(h)?h:''}"></label><button class="btn btn-sm" type="button" data-plan-own>Сохранить</button></div></div>`}
+function setPlan(h){h=Number(h);if(!Number.isInteger(h)||h<PLAN_MIN||h>PLAN_MAX){toast(`Часы — целое число от ${PLAN_MIN} до ${PLAN_MAX}.`);return}
+  state.plan[today()]=h;planEdit=false;persist();render();toast(`План на сегодня: ${h} ${plural(h,'час','часа','часов')}. Квест открыт.`,'check')}
 const weights=[['theory','Понимание',20],['practice','Практика и качество кода',25],['independent','Самостоятельность',25],['debug','Отладка',15],['explain','Объяснение',15]];
 function passDates(p){return new Set(completed().filter(x=>x.w.phase===p.id).map(x=>x.log.date)).size}
 function canPass(p){const g=state.gates[p.id]||{};return p.gate.every((_,i)=>g[i])&&scoreTotal(state.scores[p.weeks[1]])!==null&&scoreTotal(state.scores[p.weeks[1]])>=80&&(avgInd(p)??-1)>=2&&passDates(p)>=2&&(p.id===1||!!state.passed[p.id-1]);}
@@ -1568,7 +1589,7 @@ function viewToday(){
       <h1 class="quest-title">${esc(d.title)}</h1>
       <div class="chips">${d.learn.map(x=>`<span class="chip code">${esc(x)}</span>`).join('')}</div>
       <p class="quest-task">${esc(d.task)}</p>
-      <div class="quest-meta"><span>${icon('cal')} ${fmtDay(scheduled(w.n,i))}</span><span>${icon('clock')} ${i===4?'экзамен и защита':'от 4 часов'}</span><span>${icon('star')} +${dayXp(i)} XP</span>${courseChip(w.n,i)}${lessonProgress(w.n,i).done?`<span>${icon('list')} шагов пройдено: ${lessonProgress(w.n,i).done} из ${STEPS(w.n,i).length}${lessonPoints(w.n,i).max?` · баллов: ${lessonPoints(w.n,i).got} из ${lessonPoints(w.n,i).max}`:''}</span>`:''}${hasContent(w.n)?`<span>${icon('target')} конспект, тест и задачи с автопроверкой</span>`:''}</div>`;
+      <div class="quest-meta"><span>${icon('cal')} ${fmtDay(scheduled(w.n,i))}</span><span>${icon('clock')} ${planOf(today())?`план ${planOf(today())} ч`:'выбери часы'}${i===4?' · экзамен и защита':''}</span><span>${icon('star')} +${dayXp(i)} XP</span>${courseChip(w.n,i)}${lessonProgress(w.n,i).done?`<span>${icon('list')} шагов пройдено: ${lessonProgress(w.n,i).done} из ${STEPS(w.n,i).length}${lessonPoints(w.n,i).max?` · баллов: ${lessonPoints(w.n,i).got} из ${lessonPoints(w.n,i).max}`:''}</span>`:''}${hasContent(w.n)&&!lessonData(w.n,i)?.stepik?`<span>${icon('target')} конспект, тест и задачи с автопроверкой</span>`:''}</div>`;
     cta=courseCta(w.n,i)||`<button class="btn btn-gold btn-big" data-day="${w.n}:${i}">${icon('play')} ${state.days[dkey(w.n,i)]?'Продолжить квест':'Начать квест'}</button><button class="btn" data-week="${w.n}">Вся неделя ${w.n}</button>`;
   }else if(score===null){
     main=`<span class="eyebrow">${icon('swords')} Босс недели</span><h1 class="quest-title">Пять занятий записаны. Пора на проверку недели</h1><p class="quest-task">${esc(w.exam)}</p><div class="quest-meta"><span>${icon('star')} до +${XP.boss} XP за 80+ баллов</span></div>`;
@@ -1590,7 +1611,7 @@ function viewToday(){
     <aside class="quest-side">
       <div class="stack"><span class="eyebrow">${icon('cal')} ${period(w)} · ${completeCount(w)}/5</span><b style="font-size:17px;line-height:1.35">${esc(w.title)}</b>
         <div><div class="pips">${pips}</div><div class="pips-label"><span>Д1</span><span>Д2</span><span>Д3</span><span>Д4</span><span>Босс</span></div></div></div>
-      <div class="quest-cta">${cta}</div>
+      ${planBox()}${planOf(today())?`<div class="quest-cta">${cta}</div>`:''}
       <p class="xs muted">Неделя выбирается вручную. Дата не переводит тебя на следующий уровень.</p>
     </aside></section>
   ${courseOutline()}
@@ -1635,13 +1656,12 @@ function viewMap(){
   const rt=RM.data?[...RM.idx.values()].map(rmState):[],rtDone=rt.filter(x=>x.isDone).length;
   return`<header class="view-head"><span class="eyebrow">${icon('map')} 44 недели · 9 миров · курс «Поколение Python» · темы roadmap.sh</span><h1>Карта маршрута</h1>
     <p class="lead">Один путь от основ Python до своего backend. Ствол — миры и недели по порядку. Слева от недели — что делать (уроки курса или занятия), справа — темы roadmap.sh, которые в ней разбираются. Темы вне курса — в ветке «Дополнительно» в конце.</p>
-    <div class="chips">${RM.data?`<span class="chip">${icon('flag')} темы roadmap: изучено ${rtDone} из ${rt.length}</span>`:''}<span class="chip">${icon('cal')} ${fmt(state.start)} — ${fmt(scheduled(44,6))}</span><span class="chip">${icon('clock')} 5 дней × от 4 часов</span><span class="chip">880 ч минимум, с перерывами</span><span class="chip">${icon('swords')} 44 босса недели и 9 испытаний</span></div></header>
+    <div class="chips">${RM.data?`<span class="chip">${icon('flag')} темы roadmap: изучено ${rtDone} из ${rt.length}</span>`:''}<span class="chip">${icon('cal')} ${fmt(state.start)} — ${fmt(scheduled(44,6))}</span><span class="chip">${icon('clock')} 5 дней в неделю · часы на день выбираешь сам, от ${PLAN_MIN}</span><span class="chip">от 880 ч за 44 недели</span><span class="chip">${icon('swords')} 44 босса недели и 9 испытаний</span></div></header>
   <div class="map-tools">
     <label class="search"><span class="sr">Поиск по темам и заданиям</span>${icon('search')}<input type="search" id="search" placeholder="Найти неделю, урок или тему: срезы, декораторы, pytest…" value="${esc(search)}" autocomplete="off"></label>
     <select class="select" id="phaseFilter" aria-label="Мир"><option value="all">Все миры</option>${PH.map(p=>`<option value="${p.id}" ${String(p.id)===phaseFilter?'selected':''}>${p.id}. ${esc(realm(p.id))} · ${esc(p.title)}</option>`).join('')}</select>
     <select class="select" id="statusFilter" aria-label="Состояние недели"><option value="all">Все недели</option><option value="started" ${statusFilter==='started'?'selected':''}>В работе</option><option value="done" ${statusFilter==='done'?'selected':''}>5 занятий выполнены</option><option value="repeat" ${statusFilter==='repeat'?'selected':''}>Нужно повторить</option></select>
     <div class="seg" role="group" aria-label="Вид карты"><button data-mode="map" aria-pressed="${!lm}">${icon('map')} Карта</button><button data-mode="list" aria-pressed="${lm}">${icon('list')} Список</button></div>
-    <a class="btn" href="${RM_SITE}" target="_blank" rel="noopener noreferrer">roadmap.sh ${icon('out')}</a>
   </div>
   <div class="world-chips">${PH.map(p=>`<button class="wchip ${state.passed[p.id]?'passed':''}" style="${wc(p.id)}" data-world="${p.id}"><span class="dot">${icon('w'+p.id)}</span>${p.id} · ${esc(realm(p.id))}</button>`).join('')}</div>
   <div id="mapBody"><div class="stack">${lm?weeksList():mapBody()}</div></div>`;
@@ -1736,15 +1756,17 @@ function scheduleHtml(mode=false,exam=false){const b=scheduleBlocks(mode,exam);r
 const HINTS=[['H0','Без помощи'],['H1','Наводящий вопрос'],['H2','Конкретная подсказка без кода'],['H3','Псевдокод или небольшой фрагмент'],['H4','Подробное объяснение решения']];
 const INDEP=[['0','Решение скопировано или не понято'],['1','С готовыми фрагментами'],['2','С несколькими подсказками'],['3','Самостоятельно'],['4','Самостоятельно, с ошибочными случаями и сравнением альтернатив']];
 const LADDER=['--ok','--w2','--w5','--w7','--bad'];
-const MORE_NOTE='<p class="small muted">После четырёх часов можно продолжать: +1 час — разбор нерешённых задач или задачи из плана недели и перерыв (5 ч), +2 часа — ещё новый вариант проекта и разбор (6 ч). Дальше — по самочувствию, с перерывом 10–15 минут каждые 45–50 минут.</p>';
+const MORE_NOTE='<p class="small muted">Если в плане на день больше 4 часов: +1 час — разбор нерешённых задач дня, +2 часа — следующий урок курса или новый вариант проекта, дальше — повторение по памяти и задачи. Перерыв 10–15 минут каждые 45–50 минут.</p>';
 const HELP_TEMPLATE='Тема / задача:\nКак я понял условие:\nВход → выход:\nМой алгоритм:\nЧто попробовал и какой код написал:\nОжидал / получил:\nМои тесты и гипотеза:\nГде застрял:\nНужна подсказка уровня H1.';
 function viewRules(){
-  return`<header class="view-head"><span class="eyebrow">${icon('dice')} Режим · помощь · оценка</span><h1>Правила игры</h1><p class="lead">Календарь задаёт ориентир. Дальше переводят самостоятельное решение, объяснение и подтверждённое повторение.</p></header>
+  return`<header class="view-head"><span class="eyebrow">${icon('dice')} Режим · помощь · оценка</span><h1>Правила игры</h1><p class="lead">Каждый день начинается с плана: сколько часов учишься сегодня (не меньше ${PLAN_MIN}). Календарь задаёт ориентир, дальше переводят самостоятельное решение, объяснение и подтверждённое повторение.</p></header>
   <div class="grid-2">
-    <section class="panel stack"><h2>Обычное занятие · минимум 4 часа</h2>${scheduleHtml()}<p class="formhint">Это минимум учебного дня, в нём 20 минут перерывов. За 44 недели это 880 часов; фактическую работу записывай без перерывов.</p></section>
-    <section class="panel stack"><h2>Продолжение · 5–6 часов и дольше</h2>${scheduleHtml('more')}<p class="small">Если есть силы, после минимума продолжай: <b>+1 час</b> — разбор нерешённых задач дня (обычно сложной) или задачи из плана недели на LeetCode и перерыв, <b>+2 часа</b> — новый вариант проекта без подсказок и разбор результата. Дальше — по самочувствию: повторение по памяти или задачи Stepik, перерыв 10–15 минут каждые 45–50 минут.</p><div class="note">Если обязательные задачи не получаются, дополнительное время уходит на их разбор. Лишние часы не отмечают будущие темы и не сокращают план автоматически: переход — по результатам проверки.</div></section>
-    <section class="panel stack"><h2>Тяжёлый день · 90 минут</h2>${scheduleHtml(true)}<div class="note">Сложную новую тему не добавляем. Если не всё выполнено, сохраняем фактический результат и продолжаем позже. Пропуск не компенсируется двойной нагрузкой.</div>
-      <h3>Пять дней недели</h3><ol class="steps"><li>Новая тема, базовые примеры и понимание.</li><li>Продолжение, средние задачи и ошибки.</li><li>Смешанная практика, повторение, проект.</li><li>Самостоятельная реализация и проверки.</li><li>Экзамен, защита, Git и план следующей недели.</li></ol></section>
+    <section class="panel stack plan-rule"><h2>${icon('clock')} План часов на день · обязательно</h2>
+      <ol class="steps"><li><span><b>Каждый учебный день сам решаешь, сколько учишься:</b> 4, 5, 6, 8, 10 часов — сколько выберешь, но <b>не меньше ${PLAN_MIN} часов</b>.</span></li><li><span><b>Записываешь план до начала:</b> на «Сегодня» выбираешь часы — пока план не выбран, кнопка квеста не появляется. План можно поменять в течение дня.</span></li><li><span><b>План хранится в базе</b> вместе с журналом и отметками, поэтому виден на любом устройстве.</span></li><li><span><b>В журнале дня — факт:</b> сколько минут реально занимался (без перерывов). «Сегодня» показывает план и сколько уже записано.</span></li><li><span><b>Не учебный день</b> (болезнь, отъезд) — это пауза в настройках, а не план меньше ${PLAN_MIN} часов. Пропуск не возмещается двойной нагрузкой.</span></li></ol>
+      <div class="note">Часы не переводят на следующую неделю и не отмечают будущие темы сами: переход — по результатам проверки недели.</div></section>
+    <section class="panel stack"><h2>Как распределить часы</h2><h3>Первые 4 часа</h3>${scheduleHtml()}<p class="formhint">В них 20 минут перерывов; в журнал записывай работу без перерывов. При плане 4 часа в день за 44 недели набирается 880 часов.</p>
+      <h3>Если в плане больше 4 часов</h3>${scheduleHtml('more')}<p class="small"><b>+1 час</b> — разбор нерешённых задач дня, <b>+2 часа</b> — следующий урок курса или новый вариант проекта без подсказок, дальше — повторение по памяти и задачи. Перерыв 10–15 минут каждые 45–50 минут.</p><div class="note">Если обязательные задачи не получаются, дополнительное время уходит на их разбор, а не на новые темы.</div></section>
+    <section class="panel stack"><h3>Пять дней недели</h3><ol class="steps"><li>Новая тема, базовые примеры и понимание.</li><li>Продолжение, средние задачи и ошибки.</li><li>Смешанная практика, повторение, проект.</li><li>Самостоятельная реализация и проверки.</li><li>Экзамен, защита, Git и план следующей недели.</li></ol></section>
     <section class="panel stack"><h2>Подсказки H0–H4</h2><div class="ladder">${HINTS.map(([a,b],k)=>`<div style="--lc:var(${LADDER[k]})"><b>${a}</b><span>${b}</span></div>`).join('')}</div><p class="small">После H3/H4: объяснить → закрыть пример → написать заново → решить похожую задачу → назвать свою ошибку. Копирование без понимания — самостоятельность 0.</p></section>
     <section class="panel stack"><h2>Самостоятельность · 0–4</h2><div class="ladder">${INDEP.map(([a,b],k)=>`<div style="--lc:var(${LADDER[4-k]})"><b>${a}</b><span>${b}</span></div>`).join('')}</div><p class="small">Для перехода средний уровень ≥2. Ключевые темы подтверждаются минимум на двух разных занятиях.</p></section>
     <section class="panel stack"><h2>Оценка по доказательствам</h2><div class="weights" role="img" aria-label="Веса критериев">${weights.map(([,t,m],k)=>`<span style="flex:${m};background:var(--w${[4,1,2,7,6][k]})" title="${t}: ${m}"></span>`).join('')}</div>
@@ -1757,7 +1779,7 @@ function viewRules(){
   <section class="panel stack"><div class="section-head"><h2>Как начисляется опыт</h2><span class="badge gold">${icon('star')} только из записей журнала</span></div>
     <div class="grid-2"><table class="xp-table"><tbody><tr><td>Занятие с доказательствами (дни 1–4)</td><td>+${XP.lesson} XP</td></tr><tr><td>Экзаменационный день (день 5)</td><td>+${XP.exam} XP</td></tr><tr><td>Бонус за самостоятельность 0–4</td><td>+${XP.ind} XP за уровень</td></tr><tr><td>Успешное повторение +1/+3/+7/+14</td><td>+${XP.review} XP</td></tr><tr><td>Тест занятия на 80%+ (лучший результат)</td><td>+${XP.quiz} XP</td></tr><tr><td>Лёгкая задача: без подсказок / H1–H2 / H3</td><td>+${TASK_XP[1].join(' / ')} XP</td></tr><tr><td>Средняя задача: без подсказок / H1–H2 / H3</td><td>+${TASK_XP[2].join(' / ')} XP</td></tr><tr><td>Сложная задача: без подсказок / H1–H2 / H3</td><td>+${TASK_XP[3].join(' / ')} XP</td></tr><tr><td>Проект дня по тестам: без подсказок / H1–H2 / H3</td><td>+${TASK_XP.project.join(' / ')} XP</td></tr></tbody></table>
     <table class="xp-table"><tbody><tr><td>Проверка недели 80–100</td><td>+${XP.boss} XP</td></tr><tr><td>Проверка недели 60–79</td><td>+${XP.partial} XP</td></tr><tr><td>Проверка недели 0–59 (честная попытка)</td><td>+${XP.fail} XP</td></tr><tr><td>Испытание мира пройдено</td><td>+${XP.world} XP и новое звание</td></tr></tbody></table></div>
-    <p class="small muted">Уровень растёт от опыта, звание — только за пройденные испытания миров. Если запись меняется или снимается отметка, опыт пересчитывается. Серия считает учебные дни подряд: выходные и паузы её не прерывают.</p></section>
+    <p class="small muted">Уровень растёт от опыта, звание — только за пройденные испытания миров. Если запись меняется или снимается отметка, опыт пересчитывается. Серия (огонёк) считает учебные дни подряд — день засчитывается за 5 решённых задач на код; выходные и паузы её не прерывают.</p></section>
   <section class="panel stack"><h2>Как просить помощь</h2><p class="small">Передай условие, своё понимание, вход, нужный результат, алгоритм, попытку кода, ошибку и точное место затруднения. Наставник сначала даёт следующий уровень подсказки, не переписывает функцию целиком.</p><div class="command" id="helpTemplate">${esc(HELP_TEMPLATE)}</div><div><button class="btn btn-sm" data-copy="helpTemplate">${icon('copy')} Скопировать шаблон</button></div></section>
   <section class="panel stack"><h2>Что пока не расширяем</h2><p class="small">Один основной курс за раз. SQL — до ORM, HTTP — до FastAPI, сложный async — после устойчивой базы. Микросервисы, переписывание всего Pulse, дополнительные языки и новые большие модули в учебный MVP не входят. Java и Django не возвращаются в расписание автоматически: для них нужна отдельная цель.</p></section>`;
 }
@@ -2126,7 +2148,7 @@ function openWeek(n){
   <div class="sheet-head"><div class="t"><span class="eyebrow">Неделя ${pad2(n)} · мир ${p} · ${esc(realm(p))}</span><h2 id="weekTitle">${esc(w.title)}</h2><div class="row small muted">${icon('cal')} ${period(w)} · ${cc}/5 занятий ${scoreBadge(state.scores[n])}</div></div>${closeBtn('weekDialog')}</div>
   <div class="sheet-body" style="${wc(p)}"><p class="lead" style="font-size:17px">${esc(w.goal)}</p>
     <div class="two"><div><b>Что показать</b>${esc(w.artifact)}</div><div><b>Практика для проекта</b>${esc(w.project)}</div></div>
-    <div class="block"><h3>${icon('list')} Квесты недели</h3><div class="daylist">${w.days.map((d,i)=>{const l=state.days[dkey(n,i)],done=l?.completed;const cn=dayCourse(n,i),cc=cn.length?stepikCount(cn):null;return`<button class="dayrow ${done?'done':''} ${i===4?'boss-day':''}" ${cn.length?`data-go="u${lsId(courseNext(cn))}/next" title="Открыть урок курса на первом нерешённом шаге"`:`data-day="${n}:${i}"`}><span class="dn"><span>${done?icon('check'):i===4?icon('swords'):i+1}</span></span><span style="min-width:0"><b>${esc(d.title)}</b><small>${fmtDay(scheduled(n,i))} · ${cn.length?`уроки курса ${cn.join(', ')} · решено ${cc.solved}${cc.total?' из '+cc.total:''}`:i===4?'экзамен и защита':'от 4 часов'}${l?.minutes?' · записано '+esc(l.minutes)+' мин':''}${l&&!done?' · в работе':''}</small></span><span class="xp">${done?'✓ ':''}+${dayXp(i)} XP</span></button>`}).join('')}</div></div>
+    <div class="block"><h3>${icon('list')} Квесты недели</h3><div class="daylist">${w.days.map((d,i)=>{const l=state.days[dkey(n,i)],done=l?.completed;const cn=dayCourse(n,i),cc=cn.length?stepikCount(cn):null;return`<button class="dayrow ${done?'done':''} ${i===4?'boss-day':''}" ${cn.length?`data-go="u${lsId(courseNext(cn))}/next" title="Открыть урок курса на первом нерешённом шаге"`:`data-day="${n}:${i}"`}><span class="dn"><span>${done?icon('check'):i===4?icon('swords'):i+1}</span></span><span style="min-width:0"><b>${esc(d.title)}</b><small>${fmtDay(scheduled(n,i))} · ${cn.length?`уроки курса ${cn.join(', ')} · решено ${cc.solved}${cc.total?' из '+cc.total:''}`:i===4?'экзамен и защита':`от ${PLAN_MIN} ч`}${l?.minutes?' · записано '+esc(l.minutes)+' мин':''}${l&&!done?' · в работе':''}</small></span><span class="xp">${done?'✓ ':''}+${dayXp(i)} XP</span></button>`}).join('')}</div></div>
     ${drillHtml(w,true)}
     <div class="boss"><h3>${icon('swords')} Босс недели · проверка</h3><span class="eyebrow">Пятый день · H0 до завершения попытки</span>
       <div><strong>Самостоятельная задача</strong><p>${esc(w.exam)}</p></div><div><strong>Поиск ошибки</strong><p>${esc(w.debug)}</p></div>
@@ -2295,7 +2317,7 @@ function logHtml(n,i){
     ${draft?'<div class="note gold" id="draftNote">Восстановлен черновик этого занятия. Он хранится вместе с записями, пока ты не сохранишь занятие.</div>':''}
     <form id="dayForm" class="st-card" data-id="${id}" autocomplete="off"><div class="formgrid">
       <label>Фактическая дата<input id="f-date" name="date" type="date" max="${today()}" value="${esc(l.date||today())}"></label>
-      <label>Фактическая работа, минут (без перерывов)<input id="f-min" name="minutes" type="number" min="0" max="1440" step="1" value="${esc(l.minutes??'')}" placeholder="Например, 220 или 90"></label>
+      <label>Фактическая работа, минут (без перерывов)${planOf(l.date||today())?` <small class="muted">· план на ${l.date&&l.date!==today()?fmtDay(l.date):'сегодня'}: ${planOf(l.date||today())} ч = ${planOf(l.date||today())*60} мин</small>`:''}<input id="f-min" name="minutes" type="number" min="0" max="1440" step="1" value="${esc(l.minutes??'')}" placeholder="Например, 240"></label>
       <label>Самостоятельность<select id="f-ind" name="independence"><option value="">Не оценена</option>${[0,1,2,3,4].map(v=>`<option value="${v}" ${String(l.independence)===String(v)?'selected':''}>${v}/4 · ${['Скопировано / не понято','Готовые фрагменты','Несколько подсказок','Самостоятельно','Самостоятельно + ошибки и альтернативы'][v]}</option>`).join('')}</select></label>
       <label>Максимальная помощь<select id="f-hint" name="hint"><option value="">Не записана</option>${HINTS.map(([v,t])=>`<option value="${v}" ${help===v?'selected':''}>${v} · ${t}</option>`).join('')}</select></label>
       <label class="full">Что сделал и какой результат получил<textarea id="f-out" name="outcome" placeholder="Конкретный результат: что работает и что пока не получилось.">${esc(l.outcome||'')}</textarea></label>
@@ -2311,7 +2333,7 @@ function logHtml(n,i){
       <div class="row"><button class="btn st-submit" type="submit" id="saveDay">${icon('check')} ${saved.completed?'Обновить запись':'Сохранить запись'}</button></div>${aiBox(id+':log')}</form>
     <p class="small muted">Повторения считаются от фактической даты завершения, а не от плановой. Напоминания находятся внутри файла; внешние уведомления не создаются. Для проверки недели используй отдельную форму оценки.</p>`;
 }
-function scheduleDetails(i){return`<details class="more"><summary>${icon('down')} Показать расписание занятия</summary><div><div class="tabs-mini"><button class="btn btn-sm" aria-pressed="true" data-session="normal">Минимум · 4 ч</button><button class="btn btn-sm" aria-pressed="false" data-session="more">Продолжение · до 6 ч</button><button class="btn btn-sm" aria-pressed="false" data-session="heavy">Тяжёлый день · 90 мин</button></div><div id="sessionSchedule">${scheduleHtml(false,i===4)}</div></div></details>`}
+function scheduleDetails(i){return`<details class="more"><summary>${icon('down')} Показать расписание занятия</summary><div><div class="tabs-mini"><button class="btn btn-sm" aria-pressed="true" data-session="normal">Первые 4 часа</button><button class="btn btn-sm" aria-pressed="false" data-session="more">Если в плане больше 4 часов</button></div><div id="sessionSchedule">${scheduleHtml(false,i===4)}</div></div></details>`}
 /* show a step from its top; the squares, header, contents and buttons follow the records */
 function applyStep(s,scroll=true){
   if(!lesson)return;const{n,i}=lesson,steps=STEPS(n,i);s=Math.max(0,Math.min(steps.length-1,s));lesson.step=s;
@@ -2475,7 +2497,7 @@ async function importData(raw){
   if(!await askConfirm({title:'Заменить записи?',text:'Импорт заменит текущие записи в этом браузере'+syncNote()+'. Продолжить?',ok:'Импортировать'}))return;
   state=imported;persist();$$('dialog[open]').forEach(d=>d.close());render();toast('Прогресс импортирован.');
 }
-function printPlan(){const el=$('#printDoc');el.innerHTML=`<h1>Python Backend · подробный roadmap</h1><p>${esc(ME)} · ${fmt(state.start)} — ${fmt(scheduled(44,6))}<br>44 учебные недели · 220 занятий · 5 × от 4 часов. Даты — ориентир, переход — по результатам проверки.</p><h2>Как заниматься</h2><p>Самостоятельность: 0 — скопировано/не понято; 1 — готовые фрагменты; 2 — несколько подсказок; 3 — самостоятельно; 4 — самостоятельно с ошибочными случаями и альтернативами. Подсказки: H0–H4. После H3/H4 объяснить, закрыть пример, написать заново, решить похожее и назвать ошибку.</p><p>Повторения: +1, +3, +7, +14 дней от фактической даты. Экзамен: 80–100 зелёный; 60–79 адресное повторение; ниже 60 повтор темы. Важные темы подтверждаются в разные дни.</p>${PH.map(p=>`<section class="print-phase"><h2>${p.id}. ${esc(p.title)}</h2><p>${phasePeriod(p)}. ${esc(p.goal)}</p><p><b>Результат:</b> ${esc(p.artifact)}</p><ul>${p.gate.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>${W.filter(w=>w.phase===p.id).map(w=>`<article class="print-week"><h3>Неделя ${w.n}. ${esc(w.title)}</h3><p>${period(w)}</p><p>${esc(w.goal)}</p><p><b>Что показать:</b> ${esc(w.artifact)}</p><p><b>Проект:</b> ${esc(w.project)}</p>${w.days.map((d,i)=>`<section class="print-day"><h4>День ${i+1}. ${esc(d.title)} · ${fmt(scheduled(w.n,i))}</h4><p><b>Темы:</b> ${esc(d.learn.join('; '))}</p><p><b>Практика:</b> ${esc(d.task)}</p><p><b>Проверить:</b> ${esc(d.checks.join('; '))}</p><p><b>Журнал:</b> дата, минуты, первая попытка, код, проверки, ошибка, помощь, самостоятельность, commit и следующий шаг.</p></section>`).join('')}<h4>Экзамен недели</h4><p>${esc(w.exam)}</p><p><b>Поиск ошибки:</b> ${esc(w.debug)}</p><ul>${w.questions.map(q=>`<li>${esc(q)}</li>`).join('')}</ul></article>`).join('')}</section>`).join('')}<section class="print-phase"><h2>Материалы</h2>${RES.map(r=>`<p><b>${esc(r.name)}</b><br>${esc(r.url)}<br>${esc(r.role)}</p>`).join('')}</section>`;window.print()}
+function printPlan(){const el=$('#printDoc');el.innerHTML=`<h1>Python Backend · подробный roadmap</h1><p>${esc(ME)} · ${fmt(state.start)} — ${fmt(scheduled(44,6))}<br>44 учебные недели · 220 занятий · 5 дней в неделю, часы на день — свой план, не меньше 4. Даты — ориентир, переход — по результатам проверки.</p><h2>Как заниматься</h2><p>Самостоятельность: 0 — скопировано/не понято; 1 — готовые фрагменты; 2 — несколько подсказок; 3 — самостоятельно; 4 — самостоятельно с ошибочными случаями и альтернативами. Подсказки: H0–H4. После H3/H4 объяснить, закрыть пример, написать заново, решить похожее и назвать ошибку.</p><p>Повторения: +1, +3, +7, +14 дней от фактической даты. Экзамен: 80–100 зелёный; 60–79 адресное повторение; ниже 60 повтор темы. Важные темы подтверждаются в разные дни.</p>${PH.map(p=>`<section class="print-phase"><h2>${p.id}. ${esc(p.title)}</h2><p>${phasePeriod(p)}. ${esc(p.goal)}</p><p><b>Результат:</b> ${esc(p.artifact)}</p><ul>${p.gate.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>${W.filter(w=>w.phase===p.id).map(w=>`<article class="print-week"><h3>Неделя ${w.n}. ${esc(w.title)}</h3><p>${period(w)}</p><p>${esc(w.goal)}</p><p><b>Что показать:</b> ${esc(w.artifact)}</p><p><b>Проект:</b> ${esc(w.project)}</p>${w.days.map((d,i)=>`<section class="print-day"><h4>День ${i+1}. ${esc(d.title)} · ${fmt(scheduled(w.n,i))}</h4><p><b>Темы:</b> ${esc(d.learn.join('; '))}</p><p><b>Практика:</b> ${esc(d.task)}</p><p><b>Проверить:</b> ${esc(d.checks.join('; '))}</p><p><b>Журнал:</b> дата, минуты, первая попытка, код, проверки, ошибка, помощь, самостоятельность, commit и следующий шаг.</p></section>`).join('')}<h4>Экзамен недели</h4><p>${esc(w.exam)}</p><p><b>Поиск ошибки:</b> ${esc(w.debug)}</p><ul>${w.questions.map(q=>`<li>${esc(q)}</li>`).join('')}</ul></article>`).join('')}</section>`).join('')}<section class="print-phase"><h2>Материалы</h2>${RES.map(r=>`<p><b>${esc(r.name)}</b><br>${esc(r.url)}<br>${esc(r.role)}</p>`).join('')}</section>`;window.print()}
 async function copyFrom(id){const el=document.getElementById(id);if(!el)return;const text=el.value??el.textContent;try{await navigator.clipboard.writeText(text);toast('Скопировано.')}catch(e){if(el.select){el.focus();el.select()}else{const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r)}toast('Текст выделен — скопируй его вручную.')}}
 
 /* ---------- sync with the viewer's claude.ai account (only inside claude.ai) ---------- */
@@ -2485,7 +2507,7 @@ function setSync(kind,text){const el=$('#syncState');if(!el)return;el.className=
 const cj=x=>JSON.stringify(x,(k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.keys(v).sort().map(key=>[key,v[key]])):v);
 function h53(s){let a=0xdeadbeef,b=0x41c6ce57;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909);b=Math.imul(b^(b>>>16),2246822507)^Math.imul(a^(a>>>13),3266489909);return(4294967296*(2097151&b)+(a>>>0)).toString(36)}
 const sigOf=v=>v===undefined?'':h53(cj(v));
-const MERGE_ONE=['start','activeWeek','theme','pauses'],MERGE_MAPS=['days','reviews','quiz','tasks','scores','gates','passed'],WEEK_NOTES=['recall','steps','code','journal','seen','ai','iv'],MERGE_NOTES=[...WEEK_NOTES,'roadmap','st'];
+const MERGE_ONE=['start','activeWeek','theme','pauses'],MERGE_MAPS=['days','reviews','quiz','tasks','scores','gates','passed','plan'],WEEK_NOTES=['recall','steps','code','journal','seen','ai','iv'],MERGE_NOTES=[...WEEK_NOTES,'roadmap','st'];
 /* a signature keeps one short hash per record: enough to tell which side changed it since the last agreed version */
 function signature(s){const o={};for(const k of MERGE_ONE)o[k]=sigOf(s[k]);for(const k of MERGE_MAPS){o[k]={};for(const[key,v]of Object.entries(s[k]||{}))o[k][key]=sigOf(v)}for(const k of MERGE_NOTES){o['n.'+k]={};for(const[key,v]of Object.entries(s.notes?.[k]||{}))o['n.'+k][key]=sigOf(v)}return o}
 /* b: hash in the last agreed version; l, r: this device and the storage. Changed on one side → that side; on both → the later save */
@@ -2513,7 +2535,7 @@ if(olderCopy){dropBase('srv');dropBase('cloud');try{localStorage.setItem(KEY,JSO
 const weekOf=k=>Number(k.slice(1).split('d')[0]);
 const blankDoc=v=>v==null||(typeof v==='object'&&(Array.isArray(v)?!v.length:Object.values(v).every(blankDoc)));
 function splitDocs(s){
-  const docs={core:{v:2,start:s.start,activeWeek:s.activeWeek,theme:s.theme,pauses:s.pauses,gates:s.gates,passed:s.passed,scores:s.scores,savedAt:ui.savedAt||''}};
+  const docs={core:{v:2,start:s.start,activeWeek:s.activeWeek,theme:s.theme,pauses:s.pauses,gates:s.gates,passed:s.passed,scores:s.scores,plan:s.plan||{},savedAt:ui.savedAt||''}};
   for(const p of PH){docs['p'+p.id]={};docs['t'+p.id]={}}
   for(let n=1;n<=44;n++){docs['w'+n]={days:{},reviews:{},quiz:{},tasks:{}};docs['n'+n]={recall:{},steps:{},code:{},journal:{},seen:{},ai:{},iv:{}}}
   for(const k of['days','reviews','quiz','tasks'])for(const[key,v]of Object.entries(s[k]||{}))docs['w'+weekOf(key)][k][key]=v;
@@ -2523,7 +2545,7 @@ function splitDocs(s){
   if(Object.keys(s.notes?.st||{}).length)docs.core.st=s.notes.st;
   return docs}
 function joinDocs(docs){const c=docs.core;if(!c)return null;
-  const x={version:1,start:c.start,activeWeek:c.activeWeek,theme:c.theme,pauses:c.pauses||[],gates:c.gates||{},passed:c.passed||{},scores:c.scores||{},days:{},reviews:{},quiz:{},tasks:{},notes:{recall:{},steps:{},code:{},journal:{},seen:{},ai:{},iv:{},roadmap:{...(c.roadmap||{})},st:{...(c.st||{})}}};
+  const x={version:1,start:c.start,activeWeek:c.activeWeek,theme:c.theme,pauses:c.pauses||[],gates:c.gates||{},passed:c.passed||{},scores:c.scores||{},plan:c.plan||{},days:{},reviews:{},quiz:{},tasks:{},notes:{recall:{},steps:{},code:{},journal:{},seen:{},ai:{},iv:{},roadmap:{...(c.roadmap||{})},st:{...(c.st||{})}}};
   const put=(into,from)=>{for(const[key,v]of Object.entries(from||{}))if(v===null)delete into[key];else into[key]=v};
   put(x.notes.ai,c.aiu);
   const add=d=>{if(d)for(const k of['days','reviews','quiz','tasks'])put(x[k],d[k])};
@@ -2916,7 +2938,34 @@ async function stepikCourseMark(upto){
     const rec=lsRec(id,st.id);if(rec.ok)continue;
     lsSet(id,st.id,{ok:true,n:Math.max(rec.n||0,1),sp:true});marked++}
   const next=ls[k+1],nd=next&&lsMeta()?.[next.ready]?.days?.[0],m=nd&&/^w(\d+)d\d$/.exec(nd);
-  return{marked,week:m?Number(m[1]):null,next}}
+  return{marked,week:m?Number(m[1]):null,next,ids}}
+/* the journal of every day whose course lessons were all passed on Stepik, and the check of every week passed that way.
+   Fills what is empty and states the lessons; the date and minutes already written stay. */
+const STEPIK_SCORE={theory:16,practice:20,independent:20,debug:12,explain:12};  /* 80 — the pass mark, as the learner chose */
+function stepikJournals(ids,o){
+  const set=new Set(ids),meta=lsMeta(),by={};
+  for(const sec of RL.index.sections)for(const l of sec.lessons)for(const d of l.days||[])(by[d]??=[]).push(l);
+  const days=[],weeks=[];
+  for(const[day,ls]of Object.entries(by)){
+    if(!ls.every(l=>set.has(l.ready)))continue;
+    const prev=state.days[day]||{},tt=ls.reduce((a,l)=>a+(l.tasks||0),0),qt=ls.reduce((a,l)=>a+(l.questions||0),0),nums=ls.map(l=>l.num).join(', ');
+    const names=ls.map(l=>`${l.num} «${/^Часть \d/.test(l.title)?'Итоговая работа. '+l.title:l.title}»`).join(', ');
+    state.days[day]={...prev,date:dateValid(prev.date)&&prev.date<=today()?prev.date:o.date,minutes:prev.minutes&&Number(prev.minutes)>0?prev.minutes:String(o.minutes),
+      independence:o.independence,hint:prev.hint||'H0',
+      outcome:`Пройдено на Stepik: уроки курса ${names}. Теория прочитана, решены все задачи (${tt}) и вопросы (${qt}).`,
+      evidence:`Решения приняты автопроверкой Stepik: уроки ${nums}`,tests:`Stepik: задач ${tt} из ${tt}, вопросов ${qt} из ${qt}; на сайте отмечены решёнными.`,
+      error:prev.error||'',commit:prev.commit||'',docs:'Stepik',decision:'двигаться дальше',completed:true};
+    delete state.notes.journal[day];days.push(day);
+  }
+  if(o.scores)for(const w of W){
+    if(scoreTotal(state.scores[w.n])!==null)continue;
+    const keys=w.days.map((_,i)=>dkey(w.n,i));if(!keys.every(k=>days.includes(k)))continue;
+    const exam=by[keys[4]].map(l=>l.num).join(' и ');
+    state.scores[w.n]={date:state.days[keys[4]].date,reviewer:'Stepik — итоговые работы курса',...Object.fromEntries(Object.entries(STEPIK_SCORE).map(([k,v])=>[k,String(v)])),
+      evidence:`Итоговые работы курса ${exam} пройдены на Stepik, все задачи приняты автопроверкой; уроки недели пройдены полностью.`,decision:'двигаться дальше',next:'Следующая неделя по плану.'};
+    weeks.push(w.n);
+  }
+  return{days,weeks}}
 function openStepikCourse(){
   const d=$('#confirmDialog');
   if(!RL.index){lsIndexLoad();toast('Загружаю оглавление курса — нажми ещё раз через секунду.');return}
@@ -2926,16 +2975,25 @@ function openStepikCourse(){
       <label class="field">Последний пройденный на Stepik урок (включительно)<select name="upto">${RL.index.sections.filter(sec=>sec.lessons.some(l=>l.ready)).map(sec=>`<optgroup label="${sec.n}. ${esc(sec.title)}">${sec.lessons.filter(l=>l.ready).map(l=>`<option value="${l.ready}" ${l.ready===first.ready?'selected':''}>${l.num} ${esc(l.title)}</option>`).join('')}</optgroup>`).join('')}</select></label>
       <p class="small" id="stepikCourseSummary">${stepikCourseSummary(first.ready)}</p>
       <p class="small muted">Задачи станут решёнными без твоего кода: решение можно написать здесь заново в любой момент. Огонёк за них не растёт — он только за решённое на сайте.</p>
+      <h3 class="st-sub">Журналы занятий по этим урокам</h3>
+      <div class="formgrid"><label>Дата (для новых записей)<input type="date" name="date" value="${today()}" max="${today()}"></label><label>Минут на занятие (если не записано)<input type="number" name="minutes" min="1" max="1440" value="240"></label>
+        <label>Самостоятельность<select name="independence">${INDEP.slice(2).map(([k,t])=>`<option value="${k}" ${k==='4'?'selected':''}>${k} — ${esc(t)}</option>`).join('')}</select></label></div>
+      <label class="checkline"><input type="checkbox" name="scores" checked> Записать проверку недель, пройденных целиком, на ${Object.values(STEPIK_SCORE).reduce((a,b)=>a+b,0)} баллов (итоговые работы Stepik)</label>
+      <p class="xs muted">В журнал каждого занятия запишутся пройденные уроки, число задач и вопросов, доказательство «Stepik». Уже записанные дата и минуты не меняются. Всё сохраняется в базе.</p>
       <div class="error" id="stepikCourseError" role="alert"></div></div>
     <div class="sheet-foot"><button type="button" class="btn" data-close="confirmDialog">Отмена</button><span class="spacer"></span><button class="btn btn-primary">Засчитать</button></div></form>`;
   const f=d.querySelector('form');
   f.elements.upto.addEventListener('change',()=>{$('#stepikCourseSummary').innerHTML=stepikCourseSummary(f.elements.upto.value)});
   f.addEventListener('submit',async e=>{e.preventDefault();
     const btn=f.querySelector('.btn-primary');btn.disabled=true;btn.textContent='Засчитываю…';
-    let r;try{r=await stepikCourseMark(f.elements.upto.value)}catch(err){$('#stepikCourseError').textContent='Не удалось загрузить уроки ('+err.message+'). Проверь интернет и попробуй ещё раз.';btn.disabled=false;btn.textContent='Засчитать';return}
-    act(()=>{if(r.week)state.activeWeek=r.week;persist()});
+    const x=Object.fromEntries(new FormData(f)),minutes=Number(x.minutes),errBox=$('#stepikCourseError');
+    if(!dateValid(x.date)||x.date>today()){errBox.textContent='Дата — сегодня или раньше.';btn.disabled=false;btn.textContent='Засчитать';return}
+    if(!Number.isInteger(minutes)||minutes<1||minutes>1440){errBox.textContent='Минуты — целое число от 1 до 1440.';btn.disabled=false;btn.textContent='Засчитать';return}
+    let r;try{r=await stepikCourseMark(f.elements.upto.value)}catch(err){errBox.textContent='Не удалось загрузить уроки ('+err.message+'). Проверь интернет и попробуй ещё раз.';btn.disabled=false;btn.textContent='Засчитать';return}
+    let j={days:[],weeks:[]};
+    act(()=>{j=stepikJournals(r.ids,{date:x.date,minutes,independence:x.independence,scores:!!x.scores});if(r.week)state.activeWeek=r.week;persist()});
     closeDlg('confirmDialog');closeDlg('settingsDialog');
-    toast(`Засчитано со Stepik: ${r.marked} ${plural(r.marked,'шаг','шага','шагов')}.${r.next?` Дальше — урок ${r.next.num}${r.week?`, неделя ${r.week}`:''}.`:''}`,'check')});
+    toast(`Засчитано со Stepik: ${r.marked} ${plural(r.marked,'шаг','шага','шагов')}, журналов ${j.days.length}${j.weeks.length?`, проверки недель ${j.weeks.join(', ')}`:''}.${r.next?` Дальше — урок ${r.next.num}${r.week?`, неделя ${r.week}`:''}.`:''}${srvOn()?' Сохраняю в базе…':''}`,'check')});
   if(!d.open)d.showModal();f.elements.upto.focus()}
 
 /* ---------- events ---------- */
@@ -2944,6 +3002,7 @@ document.addEventListener('click',e=>{
   if(e.target.closest('.toc-day'))tocToggle(false);
   const rb=e.target.closest('[data-restore]');if(rb){srvRestore(Number(rb.dataset.restore));return}
   const ls=e.target.closest('[data-ls-open],[data-ls-back],[data-ls-step],[data-ls-week],[data-ls-answer],[data-ls-check],[data-ls-run],[data-ls-hint],[data-ls-preset],[data-ls-retry],[data-ls-move]');if(ls){if(!ls.disabled)lsClick(ls);return}
+  const pl=e.target.closest('[data-plan],[data-plan-own],[data-plan-edit]');if(pl){if(pl.dataset.plan)setPlan(pl.dataset.plan);else if('planOwn'in pl.dataset)setPlan($('#planOwn')?.value);else{planEdit=true;render()}return}
   const goTo=e.target.closest('[data-go]');if(goTo){closeDlg('weekDialog');location.hash=goTo.dataset.go;return}
   const aib=e.target.closest('[data-ai]');if(aib){if(!aib.disabled)aiCheck(aib.dataset.ai);return}
   const aid=e.target.closest('[data-ai-draft]');if(aid){if(!aid.disabled)aiDraft(aid.dataset.aiDraft);return}
