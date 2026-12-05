@@ -2,7 +2,7 @@
 """Проверка данных раздела «Roadmap»: python tools/roadmap/validate_roadmap.py
 
 Проверяет, что
-  * public/roadmap/python.json собран из python_roadmap_ru.py (после правки данных запусти build_roadmap.py);
+  * protected/roadmap/python.json собран из python_roadmap_ru.py (после правки данных запусти build_roadmap.py);
   * темы не повторяются, привязки к неделям курса существуют, у каждой темы есть русское название и пояснение;
   * файл с текстами и ссылками roadmap.sh есть, покрывает ровно те же темы, ссылки в нём только http(s),
     и он не в .gitignore — иначе на Render окно темы останется без материалов;
@@ -98,11 +98,10 @@ def main():
         if subprocess.run(["git", "check-ignore", "-q", rel], cwd=ROOT).returncode == 0:
             problems.append(f"{rel} в .gitignore: на Render он не попадёт, и окно темы останется без материалов")
 
-    # 4. офлайн: оба файла в кэше приложения
-    sw = (ROOT / "public" / "sw.js").read_text(encoding="utf-8")
+    # 4. материалы не публикуются статическим сайтом: они отдаются только через API после входа
     for name in ("roadmap/python.json", "roadmap/python.full.json"):
-        if f"'{name}'" not in sw:
-            problems.append(f"public/sw.js не кэширует {name}")
+        if (ROOT / "public" / name).exists():
+            problems.append(f"public/{name} опубликуется без входа: материалы roadmap лежат в protected/")
 
     count = sum(1 + len(kids) for _, kids in GROUPS)
     in_course = sum(1 for v in NODES.values() if v[3].strip())

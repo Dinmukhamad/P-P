@@ -125,7 +125,7 @@ def passes(t,code,test):
     return not err and equivalent(t,got,test['out']),got,err
 errors=[]; count=checks=quiz_count=0; started=time.monotonic()
 for n in range(1,45):
-    path=ROOT/f'public/content/w{n:02}.json'; w=json.loads(path.read_text())
+    path=ROOT/f'protected/content/w{n:02}.json'; w=json.loads(path.read_text())
     assert w['week']==n and len(w['days'])==5
     for d,day in enumerate(w['days'],1):
         key=f'w{n}d{d}'; ids=[t['id'] for t in day['tasks']]

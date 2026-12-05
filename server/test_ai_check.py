@@ -5,7 +5,7 @@
 from types import SimpleNamespace
 
 import pytest
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, Header, HTTPException
 from fastapi.testclient import TestClient
 
 from server import ai_check
@@ -36,7 +36,6 @@ class FakeMessages:
 
 @pytest.fixture()
 def setup(monkeypatch):
-    monkeypatch.setenv("AI_CHECK_KEY", "secret")
     monkeypatch.setenv("ANTHROPIC_API_KEY", "sk-test")
     monkeypatch.delenv("AI_DAILY_LIMIT", raising=False)
     monkeypatch.delenv("AI_MODEL", raising=False)
@@ -50,13 +49,22 @@ def setup(monkeypatch):
             raise HTTPException(429, "лимит")
         return len(used)
 
+    def require_user(authorization: str | None = Header(default=None)):
+        # вместо настоящей сессии (server/auth.py): вошёл тот, кто прислал «Bearer good»
+        if authorization != "Bearer good":
+            raise HTTPException(401, "Нужно войти.")
+        return {"id": 1, "login": "me", "token": "good"}
+
     app = FastAPI()
-    app.include_router(ai_check.make_router(reserve))
+    app.include_router(ai_check.make_router(reserve, require_user))
     return TestClient(app), fake, used
 
 
-def post(c, body=BODY, key="secret"):
-    return c.post("/api/ai/check", json=body, headers={"X-AI-Key": key} if key else {})
+AUTH = {"Authorization": "Bearer good"}
+
+
+def post(c, body=BODY, key="good"):
+    return c.post("/api/ai/check", json=body, headers={"Authorization": f"Bearer {key}"} if key else {})
 
 
 def test_returns_review_and_counts_the_check(setup):
@@ -82,18 +90,15 @@ def test_returns_review_and_counts_the_check(setup):
     assert msg.index("<answer>") > msg.index("<reference>")
 
 
-def test_requires_the_password(setup):
+def test_requires_login(setup):
     c, fake, used = setup
     assert post(c, key=None).status_code == 401
     assert post(c, key="wrong").status_code == 401
-    assert fake.calls == [] and used == []  # чужой запрос не тратит ни деньги, ни лимит
+    assert fake.calls == [] and used == []  # запрос без входа не тратит ни деньги, ни лимит
 
 
 def test_disabled_without_server_keys(setup, monkeypatch):
     c, fake, used = setup
-    monkeypatch.delenv("AI_CHECK_KEY")
-    assert post(c).status_code == 503
-    monkeypatch.setenv("AI_CHECK_KEY", "secret")
     monkeypatch.delenv("ANTHROPIC_API_KEY")
     assert post(c).status_code == 503
     assert fake.calls == []
@@ -139,7 +144,7 @@ DRAFT = {"topic": "Ввод и типы", "week": "Неделя 1: Опора. �
 
 def test_journal_draft(setup):
     c, fake, used = setup
-    r = c.post("/api/ai/draft", json=DRAFT, headers={"X-AI-Key": "secret"})
+    r = c.post("/api/ai/draft", json=DRAFT, headers=AUTH)
     assert r.status_code == 200
     data = r.json()
     assert data["outcome"] == "Решил 3 задачи из 4."
@@ -159,7 +164,7 @@ def test_draft_needs_password_and_shares_the_limit(setup, monkeypatch):
     assert c.post("/api/ai/draft", json=DRAFT).status_code == 401
     monkeypatch.setenv("AI_DAILY_LIMIT", "1")
     assert post(c).status_code == 200
-    assert c.post("/api/ai/draft", json=DRAFT, headers={"X-AI-Key": "secret"}).status_code == 429
+    assert c.post("/api/ai/draft", json=DRAFT, headers=AUTH).status_code == 429
 
 
 def test_week_context_goes_to_the_reviewer(setup):

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Сборка данных раздела «Roadmap» (Python с roadmap.sh).
 
-    python tools/roadmap/build_roadmap.py          # public/roadmap/python.json  — идёт в git и на Render
-    python tools/roadmap/build_roadmap.py --full   # + public/roadmap/python.full.json — тексты и ссылки roadmap.sh
+    python tools/roadmap/build_roadmap.py          # protected/roadmap/python.json  — идёт в git; на сайте — только через API после входа
+    python tools/roadmap/build_roadmap.py --full   # + protected/roadmap/python.full.json — тексты и ссылки roadmap.sh
 
 Что в каком файле.
   python.json       названия тем, русские пояснения, привязка к неделям курса и ссылка на roadmap.sh.
@@ -30,7 +30,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from python_roadmap_ru import GROUPS, NODES  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT_DIR = ROOT / "public" / "roadmap"
+OUT_DIR = ROOT / "protected" / "roadmap"
 CACHE = ROOT / "work" / "roadmap"
 # перевод описаний и названий ссылок на русский: {slug: {"text": [...], "links": [...]}} — правится вручную
 TRANSLATION = Path(__file__).resolve().parent / "python_full_ru.json"

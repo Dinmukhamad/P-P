@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Сборка вкладки «Уроки»: python tools/lessons/build_lessons.py
 
-Пишет public/lessons/index.json (оглавление) и public/lessons/<id>.json (уроки).
+Пишет protected/lessons/index.json (оглавление) и protected/lessons/<id>.json (уроки).
 Тексты, вопросы и задачи написаны здесь. Ответы вопросов «что выведет» получаются запуском кода, а эталонные
 решения задач прогоняются по всем тестам: если что-то не сходится, сборка падает.
 
@@ -16,7 +16,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / "public" / "lessons"
+OUT = ROOT / "protected" / "lessons"
 
 # --- оглавление: (номер раздела, название, пройден, [(номер урока, название, неделя курса или None)]) ----------
 OUTLINE = [
@@ -220,9 +220,9 @@ def counts(lesson):
 
 
 def lesson_days():
-    """{"9.2": ["w4d1"]}: занятия недель плана, практика которых — этот урок курса (поле stepik в public/content/wNN.json)."""
+    """{"9.2": ["w4d1"]}: занятия недель плана, практика которых — этот урок курса (поле stepik в protected/content/wNN.json)."""
     out = {}
-    for f in sorted((ROOT / "public" / "content").glob("w*.json")):
+    for f in sorted((ROOT / "protected" / "content").glob("w*.json")):
         w = json.loads(f.read_text(encoding="utf-8"))
         for d, day in enumerate(w["days"], 1):
             for num in day.get("stepik") or []:

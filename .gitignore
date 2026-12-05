@@ -6,3 +6,6 @@ work/
 
 # Копия index.html для локального запуска (Render делает её сам при сборке)
 public/index.html
+
+# Ссылка для локального запуска без API: сайт берёт материалы из protected/ рядом со страницей (в git и на Render не попадает)
+public/protected

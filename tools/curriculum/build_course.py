@@ -29,7 +29,7 @@ def dump(path,data):
 def authored(n):
     # Weeks written lesson by lesson (marked "authored") are kept as written; this script only attaches
     # the H4 walkthroughs from SOL. Weeks 1–6 predate the mark and are always kept.
-    path=ROOT/f'public/content/w{n:02}.json'
+    path=ROOT/f'protected/content/w{n:02}.json'
     return n<=6 or (path.exists() and json.loads(path.read_text()).get('authored') is True)
 AUTHORED=[n for n in range(1,45) if authored(n)]
 bank={}; legacy=[]
@@ -37,7 +37,7 @@ bank={}; legacy=[]
 # here as the bank the review tasks of weeks 7–44 are drawn from (tools/curriculum/bank_w01_w06.json).
 BANK_W01_W06=json.loads((Path(__file__).resolve().parent/'bank_w01_w06.json').read_text())
 for n in range(1,7):
-    content=json.loads((ROOT/f'public/content/w{n:02}.json').read_text()); legacy.append(content)
+    content=json.loads((ROOT/f'protected/content/w{n:02}.json').read_text()); legacy.append(content)
     for d,day in enumerate(content['days'],1):
         for t in BANK_W01_W06[f'w{n}d{d}']+[day['project']['task']]:
             fn=t.get('fn')
@@ -179,12 +179,12 @@ for n in range(7,45):
                        dict(q='Какую ошибку здесь легко допустить и как её проверить?',a=p['trap']+' Это проверяется контрактом: '+p['contract']),
                        dict(q='Примени правило к '+repr(sample)+'. Что вернётся и что ещё нужно проверить в проекте?',a='Модель должна вернуть '+repr(sample_value)+'. '+g['checks'][d-1]+' Проверка модели не доказывает работоспособность настоящего инструмента.')])
         days.append(day)
-    dump(ROOT/f'public/content/w{n:02}.json',dict(week=n,version=f'w{n:02}-2026-10-30-complete-v1',title=f'Неделя {n} · '+w['title'],days=days))
+    dump(ROOT/f'protected/content/w{n:02}.json',dict(week=n,version=f'w{n:02}-2026-10-30-complete-v1',title=f'Неделя {n} · '+w['title'],days=days))
 
 # Preserve every published task id and quiz version. Only attach the requested
 # post-attempt walkthrough; known executable references are verified above.
 for n in AUTHORED:
-    content=legacy[n-1] if n<=6 else json.loads((ROOT/f'public/content/w{n:02}.json').read_text())
+    content=legacy[n-1] if n<=6 else json.loads((ROOT/f'protected/content/w{n:02}.json').read_text())
     for d,day in enumerate(content['days'],1):
         day['resources']=day.get('resources',[])[:2]
         for t in day['tasks']+[day['project']['task']]:
@@ -197,6 +197,6 @@ for n in AUTHORED:
         # Existing interviews are retained; week 1 predates that feature.
         if not day.get('interview'):
             day['interview']=[dict(q=q,a='Покажи собственный пример, назови вход, выход и граничный случай. '+day['pitfalls'][k%len(day['pitfalls'])]) for k,q in enumerate(day['recall'][:3])]
-    dump(ROOT/f'public/content/w{n:02}.json',content)
+    dump(ROOT/f'protected/content/w{n:02}.json',content)
 dump(ROOT/'work/reference-solutions.json',solutions)
 print(f'Built 44 weeks / 220 lessons; {len(solutions)} executable references checked during generation.')

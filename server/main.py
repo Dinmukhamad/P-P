@@ -1,8 +1,10 @@
-"""Python Backend Quest — API синхронизации журнала.
+"""Python Backend Quest — API: вход, записи каждого аккаунта и закрытые материалы.
 
-Хранит одно состояние roadmap (тот же JSON, что сайт экспортирует в резервную копию)
-и историю последних сохранений. Ключ не нужен: сайт подключается к базе сам на любом устройстве.
-Защита от потерь — история: последние 200 версий и последняя версия каждого дня.
+У каждого аккаунта свои записи (тот же JSON, что сайт экспортирует в резервную копию) и своя история
+последних сохранений: последние 200 версий и последняя версия каждого дня. Всё, кроме входа и регистрации,
+требует сессии (Authorization: Bearer …, см. server/auth.py). Материалы курса — уроки Stepik, недели плана,
+темы roadmap.sh — лежат в папке protected/ и отдаются только вошедшему (GET /api/content/…): статический
+сайт их больше не публикует.
 
 Раздел notes (код в редакторах, ответы разминки, отметки шагов проекта, черновики занятий)
 меняется при наборе текста, поэтому сохранение, в котором изменились только notes,
@@ -11,26 +13,36 @@
 
 Переменные окружения:
     DATABASE_URL  строка подключения к PostgreSQL.
+    INVITE_CODE   код приглашения для регистрации; без него регистрация закрыта.
     ИИ-проверка заданий (POST /api/ai/check): ANTHROPIC_API_KEY, AI_CHECK_KEY, AI_DAILY_LIMIT — см. server/ai_check.py.
 """
 import os
+import re
 from contextlib import asynccontextmanager
 from datetime import datetime
+from pathlib import Path
 
-from fastapi import FastAPI, HTTPException, Request
+from fastapi import Depends, FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
+from fastapi.middleware.gzip import GZipMiddleware
+from fastapi.responses import JSONResponse, Response
 from psycopg.types.json import Jsonb
 from psycopg_pool import ConnectionPool
 from pydantic import BaseModel, Field
 
 from server.ai_check import make_router
+from server.auth import SCHEMA as AUTH_SCHEMA, make_auth
 
 MAX_BODY_BYTES = 3 * 1024 * 1024
 HISTORY_KEEP = 200  # сколько последних версий хранит история
 NOTES_KEY = "notes"
-WRITE_LOCK_ID = 4401  # pg_advisory_xact_lock: сохранения выполняются строго по одному
+WRITE_LOCK_ID = 4401  # pg_advisory_xact_lock(WRITE_LOCK_ID, user_id): сохранения аккаунта выполняются строго по одному
+PROTECTED = Path(__file__).resolve().parents[1] / "protected"
+# какие файлы отдаёт /api/content: уроки курса, недели плана, темы roadmap
+CONTENT_RE = re.compile(r"^(lessons/(index|\d{1,2}-\d{1,2})\.json|content/w\d\d\.json|roadmap/python(\.full)?\.json)$")
 
+# roadmap_state и roadmap_history — записи времён до входа: при первой регистрации они копируются
+# в user_state/user_history первого аккаунта и дальше не меняются (остаются как резервная копия)
 SCHEMA = [
     """
     create table if not exists roadmap_state (
@@ -68,7 +80,7 @@ async def lifespan(app: FastAPI):
     if url:
         pool = ConnectionPool(url, min_size=1, max_size=4, open=True)
         with db() as conn:
-            for statement in SCHEMA:
+            for statement in SCHEMA + AUTH_SCHEMA:
                 conn.execute(statement)
     else:
         print("DATABASE_URL не задан: API отвечает 503, пока базу не подключат.", flush=True)
@@ -85,8 +97,9 @@ def db():
 
 
 app = FastAPI(title="Python Backend Quest API", lifespan=lifespan)
-# Cookie не используются, поэтому любой origin безопасен: так синхронизируются и сайт на Render,
-# и локально открытый index.html. Authorization разрешён: прежние версии сайта присылают в нём ключ.
+# Cookie не используются (сессия — токен в заголовке Authorization), поэтому любой origin безопасен:
+# без токена закрытые маршруты всё равно отвечают 401.
+app.add_middleware(GZipMiddleware, minimum_size=1024)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -108,7 +121,9 @@ def reserve_ai_check(limit: int) -> int:
     return used
 
 
-app.include_router(make_router(reserve_ai_check))
+auth_router, require_user = make_auth(db)
+app.include_router(auth_router)
+app.include_router(make_router(reserve_ai_check, require_user))
 
 
 @app.middleware("http")
@@ -166,10 +181,10 @@ def health():
 
 
 @app.get("/api/state")
-def get_state():
+def get_state(user: dict = Depends(require_user)):
     with db() as conn:
         row = conn.execute(
-            "select data, revision, client_saved_at, updated_at from roadmap_state where id = 1"
+            "select data, revision, client_saved_at, updated_at from user_state where user_id = %s", (user["id"],)
         ).fetchone()
     if not row:
         return {"state": None, "revision": 0, "saved_at": None, "updated_at": None}
@@ -177,12 +192,13 @@ def get_state():
 
 
 @app.put("/api/state")
-def put_state(body: SaveRequest):
+def put_state(body: SaveRequest, user: dict = Depends(require_user)):
     check_state(body.state)
+    uid = user["id"]
     with db() as conn, conn.transaction():
-        conn.execute("select pg_advisory_xact_lock(%s)", (WRITE_LOCK_ID,))
+        conn.execute("select pg_advisory_xact_lock(%s::int, %s::int)", (WRITE_LOCK_ID, uid))
         row = conn.execute(
-            "select data, revision, client_saved_at, updated_at from roadmap_state where id = 1"
+            "select data, revision, client_saved_at, updated_at from user_state where user_id = %s", (uid,)
         ).fetchone()
         current = row[1] if row else 0
         if body.base_revision != current:
@@ -196,44 +212,45 @@ def put_state(body: SaveRequest):
             data = {**data, NOTES_KEY: row[0][NOTES_KEY]}
         saved = conn.execute(
             """
-            insert into roadmap_state (id, data, revision, client_saved_at, updated_at)
-            values (1, %s, %s, %s, now())
-            on conflict (id) do update
+            insert into user_state (user_id, data, revision, client_saved_at, updated_at)
+            values (%s, %s, %s, %s, now())
+            on conflict (user_id) do update
                 set data = excluded.data, revision = excluded.revision,
                     client_saved_at = excluded.client_saved_at, updated_at = now()
             returning updated_at
             """,
-            (Jsonb(data), revision, body.saved_at),
+            (uid, Jsonb(data), revision, body.saved_at),
         ).fetchone()
         # изменились только notes (набор текста): последняя версия истории обновляется, новая не добавляется
         last = conn.execute(
-            "select revision, (data - %s) = (%s::jsonb - %s) from roadmap_history order by revision desc limit 1",
-            (NOTES_KEY, Jsonb(data), NOTES_KEY),
+            "select revision, (data - %s) = (%s::jsonb - %s) from user_history where user_id = %s"
+            " order by revision desc limit 1",
+            (NOTES_KEY, Jsonb(data), NOTES_KEY, uid),
         ).fetchone()
         if last and last[1]:
             conn.execute(
-                "update roadmap_history set revision = %s, data = %s, client_saved_at = %s, saved_at = now()"
-                " where revision = %s",
-                (revision, Jsonb(data), body.saved_at, last[0]),
+                "update user_history set revision = %s, data = %s, client_saved_at = %s, saved_at = now()"
+                " where user_id = %s and revision = %s",
+                (revision, Jsonb(data), body.saved_at, uid, last[0]),
             )
         else:
             conn.execute(
-                "insert into roadmap_history (revision, data, client_saved_at) values (%s, %s, %s)",
-                (revision, Jsonb(data), body.saved_at),
+                "insert into user_history (user_id, revision, data, client_saved_at) values (%s, %s, %s, %s)",
+                (uid, revision, Jsonb(data), body.saved_at),
             )
             # остаются последние HISTORY_KEEP версий и последняя версия каждого дня:
             # поток сохранений не вытеснит из истории прошлые дни
             conn.execute(
-                "delete from roadmap_history where revision not in"
-                " (select revision from roadmap_history order by revision desc limit %s)"
-                " and revision not in (select max(revision) from roadmap_history group by saved_at::date)",
-                (HISTORY_KEEP,),
+                "delete from user_history where user_id = %s and revision not in"
+                " (select revision from user_history where user_id = %s order by revision desc limit %s)"
+                " and revision not in (select max(revision) from user_history where user_id = %s group by saved_at::date)",
+                (uid, uid, HISTORY_KEEP, uid),
             )
     return {"revision": revision, "updated_at": iso(saved[0])}
 
 
 @app.get("/api/history")
-def list_history(limit: int = 20, daily: int = 30):
+def list_history(limit: int = 20, daily: int = 30, user: dict = Depends(require_user)):
     """Последние версии и последняя версия каждого из прошлых дней (не больше daily дней)."""
     limit = max(1, min(limit, HISTORY_KEEP))
     daily = max(0, min(daily, 366))
@@ -242,13 +259,14 @@ def list_history(limit: int = 20, daily: int = 30):
             """
             select revision, client_saved_at, saved_at,
                    (select count(*) from jsonb_object_keys(data -> 'days')) as days
-            from roadmap_history
-            where revision in (select revision from roadmap_history order by revision desc limit %s)
-               or revision in (select max(revision) from roadmap_history group by saved_at::date
-                               order by 1 desc limit %s)
+            from user_history
+            where user_id = %s
+              and (revision in (select revision from user_history where user_id = %s order by revision desc limit %s)
+                   or revision in (select max(revision) from user_history where user_id = %s group by saved_at::date
+                                   order by 1 desc limit %s))
             order by revision desc
             """,
-            (limit, daily),
+            (user["id"], user["id"], limit, user["id"], daily),
         ).fetchall()
     return [
         {"revision": r[0], "saved_at": iso(r[1]), "stored_at": iso(r[2]), "days": r[3]}
@@ -257,12 +275,28 @@ def list_history(limit: int = 20, daily: int = 30):
 
 
 @app.get("/api/history/{revision}")
-def get_history(revision: int):
+def get_history(revision: int, user: dict = Depends(require_user)):
     with db() as conn:
         row = conn.execute(
-            "select data, revision, client_saved_at, saved_at from roadmap_history where revision = %s",
-            (revision,),
+            "select data, revision, client_saved_at, saved_at from user_history where user_id = %s and revision = %s",
+            (user["id"], revision),
         ).fetchone()
     if not row:
         raise HTTPException(404, "Такой версии нет в истории.")
     return snapshot(row)
+
+
+@app.get("/api/content/{path:path}")
+def get_content(path: str, request: Request, user: dict = Depends(require_user)):
+    """Материалы курса — только вошедшему. ETag по времени изменения и размеру: повторная загрузка — 304."""
+    if not CONTENT_RE.match(path):
+        raise HTTPException(404, "Нет такого материала.")
+    file = PROTECTED / path
+    if not file.is_file():
+        raise HTTPException(404, "Нет такого материала.")
+    st = file.stat()
+    etag = f'"{st.st_mtime_ns:x}-{st.st_size:x}"'
+    headers = {"ETag": etag, "Cache-Control": "private, no-cache"}
+    if request.headers.get("if-none-match") == etag:
+        return Response(status_code=304, headers=headers)
+    return Response(file.read_bytes(), media_type="application/json", headers=headers)

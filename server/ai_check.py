@@ -8,19 +8,17 @@ POST /api/ai/draft собирает черновик журнала заняти
 
 Переменные окружения сервиса API на Render:
     ANTHROPIC_API_KEY  ключ Anthropic (console.anthropic.com). Без него проверка отвечает 503.
-    AI_CHECK_KEY       пароль проверки: сайт присылает его в заголовке X-AI-Key. Без него проверка выключена (503).
-                       Нужен потому, что API открыт без ключа: иначе любой, кто знает адрес, тратил бы ваши деньги.
+    Проверка доступна только вошедшему (сессия, server/auth.py): отдельный пароль AI_CHECK_KEY больше не нужен.
     AI_DAILY_LIMIT     сколько проверок в сутки (UTC) разрешено, по умолчанию 150.
     AI_MODEL           модель, по умолчанию claude-haiku-5-5.
 
 Защита по деньгам двойная: лимит проверок в сутки здесь и месячный лимит трат в консоли Anthropic.
 """
-import hmac
 import os
 from typing import Callable, Literal
 
 import anthropic
-from fastapi import APIRouter, Header, HTTPException
+from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
 
 MODEL_DEFAULT = "claude-haiku-5-5"
@@ -199,12 +197,9 @@ def draft(req: DraftRequest) -> dict:
             "model": model, "usage": usage}
 
 
-def check_key(given: str | None) -> None:
-    expected = os.environ.get("AI_CHECK_KEY", "")
-    if not expected or not os.environ.get("ANTHROPIC_API_KEY"):
-        raise HTTPException(503, "ИИ-проверка не настроена: на сервере нет AI_CHECK_KEY или ANTHROPIC_API_KEY.")
-    if not given or not hmac.compare_digest(given.encode(), expected.encode()):
-        raise HTTPException(401, "Неверный пароль ИИ-проверки. Укажи его в настройках сайта.")
+def check_configured() -> None:
+    if not os.environ.get("ANTHROPIC_API_KEY"):
+        raise HTTPException(503, "ИИ-проверка не настроена: на сервере нет ANTHROPIC_API_KEY.")
 
 
 def daily_limit() -> int:
@@ -214,21 +209,22 @@ def daily_limit() -> int:
         return DAILY_LIMIT_DEFAULT
 
 
-def make_router(reserve: Callable[[int], int]) -> APIRouter:
-    """reserve(limit) засчитывает проверку за сегодня и возвращает её номер; при превышении лимита — HTTP 429."""
+def make_router(reserve: Callable[[int], int], require_user: Callable) -> APIRouter:
+    """reserve(limit) засчитывает проверку за сегодня и возвращает её номер; при превышении лимита — HTTP 429.
+    require_user — зависимость входа: без сессии проверка отвечает 401."""
     router = APIRouter()
 
     @router.post("/api/ai/check")
-    def ai_check(body: CheckRequest, x_ai_key: str | None = Header(default=None)):
-        check_key(x_ai_key)
+    def ai_check(body: CheckRequest, user: dict = Depends(require_user)):
+        check_configured()
         used = reserve(daily_limit())  # засчитывается до запроса: даже упавшая проверка не обходит лимит
         result = review(body)
         result["today"] = {"used": used, "limit": daily_limit()}
         return result
 
     @router.post("/api/ai/draft")
-    def ai_draft(body: DraftRequest, x_ai_key: str | None = Header(default=None)):
-        check_key(x_ai_key)
+    def ai_draft(body: DraftRequest, user: dict = Depends(require_user)):
+        check_configured()
         used = reserve(daily_limit())  # черновик тратит тот же дневной лимит, что и проверка
         result = draft(body)
         result["today"] = {"used": used, "limit": daily_limit()}

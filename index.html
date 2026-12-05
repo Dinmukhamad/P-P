@@ -623,11 +623,11 @@ details.iv[open]>summary{border-bottom:1px solid var(--line);background:var(--su
 .formgrid label,.field{display:grid;gap:6px;font-size:13.5px;font-weight:650;color:var(--ink-2);min-width:0}
 .formgrid .full{grid-column:1/-1}
 @media (max-width:640px){.formgrid{grid-template-columns:minmax(0,1fr)}}
-input[type=text],input[type=number],input[type=date],select,textarea{width:100%;min-width:0;border:1.5px solid var(--line-2);border-radius:12px;background:var(--surface);padding:10px 12px;font-size:15.5px;font-weight:450;color:var(--ink)}
+input[type=text],input[type=password],input[type=number],input[type=date],select,textarea{width:100%;min-width:0;border:1.5px solid var(--line-2);border-radius:12px;background:var(--surface);padding:10px 12px;font-size:15.5px;font-weight:450;color:var(--ink)}
 textarea{min-height:92px;resize:vertical;line-height:1.5}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 4px color-mix(in srgb,var(--blue) 22%,transparent)}
 /* одинаковая высота и вид у полей и списков: нативный select и date в Safari иначе выходят разной высоты */
-input[type=text],input[type=number],input[type=date],select{min-height:46px;font-family:inherit;line-height:1.3}
+input[type=text],input[type=password],input[type=number],input[type=date],select{min-height:46px;font-family:inherit;line-height:1.3}
 input[type=date]{-webkit-appearance:none;appearance:none;display:block}
 input[type=date]::-webkit-date-and-time-value{text-align:left;min-height:1.3em}
 select{-webkit-appearance:none;appearance:none;padding-right:40px;cursor:pointer;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 21px) 50%,calc(100% - 15px) 50%;background-size:6px 6px,6px 6px;background-repeat:no-repeat}
@@ -1041,6 +1041,15 @@ textarea.stdin{font-family:var(--font-mono)!important;font-size:14px!important}
 .hints{display:grid;gap:8px}
 .hints:empty{display:none}
 .ls-own{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ls-own label{display:grid;gap:4px}.ls-own textarea{width:100%;resize:vertical}@media (max-width:640px){.ls-own{grid-template-columns:1fr}}
+.auth{min-height:calc(100vh - 160px);display:grid;place-items:center;padding:24px 0}
+.auth-card{width:min(440px,100%);padding:26px 24px;border:1.5px solid var(--line);border-radius:20px;background:var(--surface);box-shadow:0 18px 50px -24px rgba(0,0,0,.35)}
+.auth-card h1{font:800 26px/1.15 var(--font-display);margin:0}
+.auth-brand{display:flex;align-items:center;gap:10px;font:800 18px/1.2 var(--font-display)}
+.auth-mark{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--ink);color:var(--gold)}.auth-mark .i{width:22px;height:22px}
+.auth-tabs{display:grid;grid-template-columns:repeat(3,1fr)}
+.auth-card .field input{width:100%}
+.auth-code{font:700 clamp(18px,5vw,24px)/1.3 var(--font-mono);letter-spacing:.06em;text-align:center;padding:14px;border:2px dashed var(--gold-deep);border-radius:14px;background:color-mix(in srgb,var(--gold) 12%,var(--surface));user-select:all}
+body.locked #tabs,body.locked #dock,body.locked #hudStats{display:none!important}
 .plan-box{display:grid;gap:8px;padding:12px 14px;border:2px solid var(--gold);border-radius:14px;background:color-mix(in srgb,var(--gold) 12%,var(--surface))}
 .plan-box b{display:flex;align-items:center;gap:6px;font-size:15px}.plan-box b .i{width:18px;height:18px}
 .plan-chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.plan-chips .btn.on{background:var(--gold);color:#3A2A00;border-color:var(--gold-deep)}
@@ -1548,6 +1557,8 @@ function hud(){
 function nav(){const html=VIEWS.map(([id,t,ic,short])=>`<button class="tab" data-view="${id}" ${view===id||view==='lessons'&&id==='today'?'aria-current="page"':''} aria-label="${t}">${icon(ic)}<span class="${short?'full':''}">${t}</span>${short?`<span class="short">${short}</span>`:''}</button>`).join('');$('#tabs').innerHTML=html;$('#dock').innerHTML=html}
 const VIEW_FN={today:viewToday,lessons:viewLessons,map:viewMap,log:viewLog,projects:viewProjects,rules:viewRules,library:viewLibrary};
 function render(enter=false){
+  if(authNeeded()&&(!auth||authView.recovery)){document.body.classList.add('locked');$('#view').innerHTML=`<div class="view">${viewAuth()}</div>`;return}
+  document.body.classList.remove('locked');
   nav();hud();
   if(view==='lesson'){if(lesson){if($('#lessonPage'))lessonChrome();else mountLesson();return}view='today'}
   let html=VIEW_FN[view]();
@@ -1800,8 +1811,8 @@ function lsLoad(){
   if(RL.busy||RL.err)return;
   if(location.protocol==='file:'){RL.err='file';return}
   const need=[];
-  if(!RL.index)need.push(fetch('lessons/index.json').then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()}).then(d=>{RL.index=d;RL.meta=null}));
-  if(RL.id&&!RL.lessons[RL.id])need.push(fetch(`lessons/${RL.id}.json`).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()}).then(d=>{RL.lessons[d.id]=d}));
+  if(!RL.index)need.push(getContent('lessons/index.json').then(d=>{RL.index=d;RL.meta=null}));
+  if(RL.id&&!RL.lessons[RL.id])need.push(getContent(`lessons/${RL.id}.json`).then(d=>{RL.lessons[d.id]=d}));
   if(!need.length)return;
   RL.busy=true;
   Promise.all(need).catch(e=>{RL.err=e.message||'error'}).finally(()=>{RL.busy=false;if(view==='lessons'||view==='today')render()});
@@ -2042,7 +2053,7 @@ function rmLoad(){
   if(RM.data||RM.busy||RM.err)return;
   if(location.protocol==='file:'){RM.err='file';return}
   RM.busy=true;
-  fetch('roadmap/python.json').then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()}).then(d=>{
+  getContent('roadmap/python.json').then(d=>{
     const idx=new Map();
     d.groups.forEach((g,k)=>{g.n=k;g.all=[g,...g.items];for(const it of g.all){it.group=g;it.hay=(it.title+' '+it.en+' '+it.id+' '+it.about).toLowerCase();idx.set(it.id,it)}});
     RM.data=d;RM.idx=idx;
@@ -2054,7 +2065,7 @@ function rmLoad(){
 function rmLoadFull(){
   if(RM.full||RM.fullBusy||location.protocol==='file:')return;
   RM.fullBusy=true;
-  fetch('roadmap/python.full.json').then(r=>r.ok?r.json():null).then(f=>{if(f&&f.items)RM.full=f.items}).catch(()=>{}).finally(()=>{
+  getContent('roadmap/python.full.json').then(f=>{if(f&&f.items)RM.full=f.items}).catch(()=>{}).finally(()=>{
     RM.fullBusy=false;
     
     /* the open topic window shows the materials, or says they did not load; it does not start another attempt itself */
@@ -2195,7 +2206,7 @@ function lsMeta(){
 }
 function lsIndexLoad(){
   if(RL.index||RL.idxBusy||location.protocol==='file:')return;RL.idxBusy=true;
-  fetch('lessons/index.json').then(r=>r.ok?r.json():null).then(d=>{if(!d)return;RL.index=d;RL.meta=null;if(autoComplete().length)persist();
+  getContent('lessons/index.json').catch(()=>null).then(d=>{if(!d)return;RL.index=d;RL.meta=null;if(autoComplete().length)persist();
     /* the week window links each day to its first unsolved course lesson: redraw it now that the lessons are known */
     const wd=$('#weekDialog');if(wd.open&&Number(wd.dataset.n)<=6)openWeek(Number(wd.dataset.n));
     if(view==='today'||view==='lessons'||view==='map')render();else if(lesson){const box=$('#stepikBox');if(box){const L=lessonData(lesson.n,lesson.i);if(L?.stepik)box.outerHTML=stepikHtml(L)}lessonChrome();refreshEvidence()}})
@@ -2424,7 +2435,7 @@ function openSettings(){
       ${state.pauses.map((p,i)=>`<div class="paused-item"><div>С недели ${p.fromWeek}: +${p.weeks} нед.<small style="display:block" class="muted">${esc(p.reason||'Причина не указана')}</small></div><span class="spacer"></span><button class="btn btn-sm" data-remove-pause="${i}">Убрать</button></div>`).join('')}</div>
     ${stepikBlock()}
     ${dbBlock()}
-    ${aiSettingsBlock()}
+    ${accountBlock()}${aiSettingsBlock()}
     ${appBlock()}
     <div class="block"><h3>${icon('sun')} Оформление</h3><div class="row"><div class="seg" role="group" aria-label="Тема">${[['system','Как в системе'],['light','Светлая'],['dark','Тёмная']].map(([k,t])=>`<button data-theme-set="${k}" aria-pressed="${ui.theme===k}">${t}</button>`).join('')}</div><button class="btn btn-sm" data-action="sound" aria-pressed="${!!ui.sound}">${icon('sound')} Звуки: ${ui.sound?'вкл':'выкл'}</button></div></div>
     <div class="block"><h3>${icon('download')} Резервная копия</h3><p class="small">${cloud.on?'Записи синхронизируются с твоим аккаунтом claude.ai: открой эту же ссылку на телефоне или компьютере — прогресс будет общим. Копия также хранится в этом браузере.':'Записи сохраняются только в этом браузере. Они не меняют исходный HTML и не синхронизируются между устройствами. Для переноса скачай JSON и импортируй его на другом устройстве.'}</p>
@@ -2614,6 +2625,18 @@ async function cloudInit(){
 const API_DEFAULT=window.PBQ_API_URL??'https://python-backend-quest-api.onrender.com';
 const SRV_AUTO=!IN_CLAUDE&&/^https?:$/.test(location.protocol)&&!!API_DEFAULT;
 const srv={busy:false,timer:0,lastPull:0,edits:0};
+/* ---------- login (server/auth.py): on the site with an API nothing opens without a session — records, AI and course materials.
+   The session token lives only on this device; the records of an account are its own. ---------- */
+const AUTH_KEY=KEY+'_auth';
+let auth=(()=>{try{const a=JSON.parse(localStorage.getItem(AUTH_KEY));return a&&typeof a.token==='string'&&typeof a.login==='string'?a:null}catch(e){return null}})();
+const authNeeded=()=>SRV_AUTO;
+const authHeaders=()=>auth?.token?{Authorization:'Bearer '+auth.token}:{};
+function saveAuth(a){auth=a;try{a?localStorage.setItem(AUTH_KEY,JSON.stringify(a)):localStorage.removeItem(AUTH_KEY)}catch(e){}}
+const CONTENT_CACHE='pbq-content-v1';  /* the service worker keeps materials for offline here (sw.js); emptied on logout */
+/* course materials: through the API for a signed-in account (the static site does not publish them);
+   without an API (local run, tests) — from protected/ next to the page */
+const contentURL=p=>SRV_AUTO?API_DEFAULT.replace(/\/+$/,'')+'/api/content/'+p:'protected/'+p;
+function getContent(p){return fetch(contentURL(p),{headers:authHeaders(),cache:'no-cache'}).then(r=>{if(r.status===401){authLost();throw Error('нужно войти')}if(!r.ok)throw Error('HTTP '+r.status);return r.json()})}
 /* the last version this device and the database agreed on (see merge3) */
 const srvBase=()=>{const b=loadBase('srv');return b&&b.rev===(ui.srv?.rev||0)?b.sig:null};
 const srvOn=()=>!IN_CLAUDE&&!!(ui.srv&&ui.srv.url);
@@ -2624,8 +2647,9 @@ const srvRevText=()=>`Версия в базе: <b class="num">${ui.srv.rev||0}<
 function srvStatus(kind,text){if(srvOn()){ui.srv.note=text;saveUI()}setSync(kind,text);const el=$('#srvNote');if(el)el.textContent=text;const rv=$('#srvRev');if(rv&&srvOn())rv.innerHTML=srvRevText()}
 async function api(path,{method='GET',body=null,timeout=75000,conn=ui.srv}={}){
   const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),timeout);
-  try{const res=await fetch(conn.url.replace(/\/+$/,'')+path,{method,cache:'no-store',signal:ctl.signal,headers:body?{'Content-Type':'application/json'}:{},body:body?JSON.stringify(body):undefined});
+  try{const res=await fetch(conn.url.replace(/\/+$/,'')+path,{method,cache:'no-store',signal:ctl.signal,headers:{...(body?{'Content-Type':'application/json'}:{}),...authHeaders()},body:body?JSON.stringify(body):undefined});
     let data=null;try{data=await res.json()}catch(e){}
+    if(res.status===401&&!path.startsWith('/api/auth/'))authLost();
     return{status:res.status,data}}
   catch(e){return{status:0,data:null}}
   finally{clearTimeout(t)}
@@ -2652,22 +2676,24 @@ function srvMerge(remote,tries=1){
 }
 function srvQueue(soft=false){if(!srvOn())return;ui.srv.dirty=true;srv.edits++;saveUI();clearTimeout(srv.timer);srv.timer=setTimeout(srvPush,soft?2500:1200)}
 async function srvPush(tries=0){
-  if(!srvOn())return;
+  if(!srvOn()||(authNeeded()&&!auth))return;
   if(srv.busy){clearTimeout(srv.timer);srv.timer=setTimeout(()=>srvPush(tries),800);return}
   /* save only on top of a version this device remembers; otherwise (changed by an older version) read the database and combine first */
   if(ui.srv.rev&&!srvBase())return srvPull();
   srv.busy=true;srvStatus('wait','Сохраняю в базу…');
   const edits=srv.edits,sent=signature(state);let r;
   try{r=await api('/api/state',{method:'PUT',body:{state,base_revision:ui.srv.rev||0,saved_at:ui.savedAt||null}})}finally{srv.busy=false}
+  if(authNeeded()&&!auth)return;
   if(r.status===200){ui.srv.rev=r.data.revision;if(srv.edits===edits)ui.srv.dirty=false;saveUI();saveBase('srv',sent,r.data.revision);srvStatus('on','Сохранено в базе · '+timeHM(Date.now()));return}
   if(r.status===409&&r.data?.detail?.state&&tries<3)return srvMerge(r.data.detail,tries+1);
   srvFail(r);
 }
 async function srvPull({initial=false}={}){
-  if(!srvOn()||srv.busy)return;
+  if(!srvOn()||srv.busy||(authNeeded()&&!auth))return;
   srv.lastPull=Date.now();srv.busy=true;
   srvStatus('wait',initial?'Подключаюсь к базе… сервер может просыпаться до минуты':'Проверяю базу…');
   let r;try{r=await api('/api/state')}finally{srv.busy=false}
+  if(authNeeded()&&!auth)return;  /* signed out while waiting: the reply belongs to the previous session */
   if(r.status!==200){srvFail(r);return}
   const remote=r.data,known=ui.srv.rev||0;
   if(!remote.revision){if(hasProgress(state)||ui.srv.dirty){ui.srv.rev=0;return srvPush()}srvStatus('on','База подключена · записей пока нет');return}
@@ -2678,12 +2704,78 @@ async function srvPull({initial=false}={}){
   if(!ui.srv.dirty){srvAdopt(remote);toast(remote.revision===known?'Записи обновлены из базы.':known?'Подтянуты изменения с другого устройства.':'Загружены записи из базы.','recall');return}
   return srvMerge(remote);
 }
-function srvInit(){if(SRV_AUTO&&!ui.srv){ui.srv={url:API_DEFAULT,rev:0,dirty:false};saveUI()}if(srvOn())srvPull({initial:true})}
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&srvOn()&&Date.now()-srv.lastPull>20000)srvPull()});
-window.addEventListener('online',()=>{if(srvOn())srvPull()});
+function srvInit(){if(SRV_AUTO&&!ui.srv){ui.srv={url:API_DEFAULT,rev:0,dirty:false};saveUI()}if(srvOn()&&(!authNeeded()||auth))srvPull({initial:true})}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&srvOn()&&auth&&Date.now()-srv.lastPull>20000)srvPull()});
+window.addEventListener('online',()=>{if(srvOn()&&auth)srvPull()});
+/* records of this device belong to the account that signed in here: another account (or a sign-out) starts from a clean copy */
+function resetLocal(){
+  state=initial();reconcilePassed();try{localStorage.removeItem(KEY)}catch(e){}
+  dropBase('srv');ui.srv={url:API_DEFAULT,rev:0,dirty:false};ui.savedAt='';saveUI();
+  for(const k of Object.keys(contentData))delete contentData[k];for(const k of Object.keys(contentCache))delete contentCache[k];
+}
+let authView={tab:'login',msg:'',recovery:null,busy:false};
+function authLost(){if(!authNeeded()||!auth)return;saveAuth(null);authView={tab:'login',msg:'Сессия закончилась — войди ещё раз.',recovery:null,busy:false};closeAllDialogs();render()}
+function closeAllDialogs(){$$('dialog[open]').forEach(d=>d.close())}
+function viewAuth(){
+  const t=authView.tab,f=(name,label,type='text',extra='')=>`<label class="field">${label}<input name="${name}" type="${type}" ${extra} required></label>`;
+  if(authView.recovery)return`<section class="auth"><div class="auth-card stack"><span class="eyebrow">${icon('check')} ${esc(authView.recovery.title)}</span><h1>Сохрани код восстановления</h1>
+    <p class="small">Писем сайт не отправляет: если забудешь пароль, войти можно только с этим кодом. Он показывается <b>один раз</b> — запиши его или сохрани в менеджере паролей.</p>
+    <div class="auth-code" id="recoveryCode">${esc(authView.recovery.code)}</div>
+    <div class="row"><button class="btn btn-sm" type="button" data-copy="recoveryCode">${icon('copy')} Скопировать</button></div>
+    <label class="checkline"><input type="checkbox" id="recoverySaved"> Я сохранил код восстановления</label>
+    <button class="btn btn-gold btn-big" type="button" data-auth-continue disabled>Продолжить</button></div></section>`;
+  const forms={
+    login:`${f('login','Логин','text','autocomplete="username" autocapitalize="off" spellcheck="false"')}${f('password','Пароль','password','autocomplete="current-password"')}<button class="btn btn-gold btn-big" ${authView.busy?'disabled':''}>Войти</button>`,
+    register:`${f('login','Логин','text','autocomplete="username" autocapitalize="off" spellcheck="false" minlength="3" maxlength="32" pattern="[A-Za-z0-9][A-Za-z0-9_.\\-]{2,31}"')}<p class="xs muted">3–32 символа: латинские буквы, цифры, точка, дефис, подчёркивание.</p>${f('password','Пароль (от 10 символов)','password','autocomplete="new-password" minlength="10"')}${f('password2','Пароль ещё раз','password','autocomplete="new-password" minlength="10"')}${f('invite','Код приглашения','text','autocomplete="off" autocapitalize="off" spellcheck="false"')}<button class="btn btn-gold btn-big" ${authView.busy?'disabled':''}>Зарегистрироваться</button>`,
+    recover:`${f('login','Логин','text','autocomplete="username" autocapitalize="off" spellcheck="false"')}${f('recovery','Код восстановления','text','autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXXX-XXXXX-XXXXX-XXXXX"')}${f('password','Новый пароль (от 10 символов)','password','autocomplete="new-password" minlength="10"')}${f('password2','Новый пароль ещё раз','password','autocomplete="new-password" minlength="10"')}<button class="btn btn-gold btn-big" ${authView.busy?'disabled':''}>Сменить пароль и войти</button>`};
+  return`<section class="auth"><div class="auth-card stack"><div class="auth-brand"><span class="auth-mark">${icon('term')}</span><b>Python Backend Quest</b></div>
+    <p class="small muted">Личный сайт: план, уроки курса и журнал открываются после входа. Записи хранятся в базе и видны на любом устройстве.</p>
+    <div class="seg auth-tabs" role="tablist">${[['login','Вход'],['register','Регистрация'],['recover','Забыл пароль']].map(([k,n])=>`<button type="button" role="tab" data-auth-tab="${k}" aria-pressed="${t===k}">${n}</button>`).join('')}</div>
+    <form id="authForm" data-kind="${t}" class="stack" novalidate>${forms[t]}</form>
+    <div class="error" id="authError" role="alert">${esc(authView.msg)}</div></div></section>`;
+}
+async function authSubmit(f){
+  const kind=f.dataset.kind,x=Object.fromEntries(new FormData(f)),err=$('#authError'),say=m=>{authView.msg=m;err.textContent=m};
+  if(!x.login?.trim()||!x.password)return say('Заполни логин и пароль.');
+  if(kind!=='login'){if(x.password.length<10)return say('Пароль — не короче 10 символов.');if(x.password!==x.password2)return say('Пароли не совпадают.')}
+  if(kind==='register'&&!x.invite?.trim())return say('Нужен код приглашения.');
+  if(kind==='recover'&&!x.recovery?.trim())return say('Введи код восстановления.');
+  const body=kind==='login'?{login:x.login,password:x.password}:kind==='register'?{login:x.login,password:x.password,invite:x.invite}:{login:x.login,recovery:x.recovery,password:x.password};
+  authView.busy=true;f.querySelector('button').disabled=true;say('Подключаюсь… бесплатный сервер может просыпаться до минуты.');
+  const r=await api('/api/auth/'+kind,{method:'POST',body,conn:{url:API_DEFAULT}});
+  authView.busy=false;
+  if(r.status!==200){f.querySelector('button').disabled=false;return say(typeof r.data?.detail==='string'?r.data.detail:r.status?`Ошибка ${r.status}.`:'Нет связи с сервером. Проверь интернет и попробуй ещё раз.')}
+  /* the records on this device stay only for the account that took over the records from before login */
+  if(!(kind==='register'&&r.data.claimed&&!ui.authLogin)&&ui.authLogin!==r.data.login)resetLocal();
+  ui.authLogin=r.data.login;saveUI();saveAuth({token:r.data.token,login:r.data.login});authView.msg='';
+  if(r.data.recovery){authView.recovery={code:r.data.recovery,title:kind==='register'?`Аккаунт ${r.data.login} создан`:'Пароль изменён'};render();return}
+  enterApp();
+}
+function enterApp(){authView={tab:'login',msg:'',recovery:null,busy:false};document.body.classList.remove('locked');render(true);window.scrollTo({top:0,behavior:'instant'});startApp()}
+async function logout(){
+  if(!await askConfirm({title:'Выйти из аккаунта?',text:'Записи останутся в базе. С этого устройства уйдут записи, сессия и сохранённые материалы; войти можно снова в любой момент.',ok:'Выйти'}))return;
+  if(srvOn()&&ui.srv.dirty)await srvPush();
+  await api('/api/auth/logout',{method:'POST'});
+  saveAuth(null);ui.authLogin=null;resetLocal();try{await caches?.delete(CONTENT_CACHE)}catch(e){}
+  closeAllDialogs();authView={tab:'login',msg:'',recovery:null,busy:false};render();toast('Ты вышел из аккаунта.');
+}
+function accountBlock(){
+  if(!authNeeded()||!auth)return'';
+  return`<div class="block"><h3>${icon('shield')} Аккаунт</h3><p class="small">Вход: <b>${esc(auth.login)}</b>. Записи, ИИ-проверка и материалы курса доступны только после входа.</p>
+    <details class="more"><summary>${icon('down')} Сменить пароль</summary><div><form id="passwordForm" class="stack" novalidate><label class="field">Текущий пароль<input name="old" type="password" autocomplete="current-password" required></label><label class="field">Новый пароль (от 10 символов)<input name="new" type="password" autocomplete="new-password" minlength="10" required></label><label class="field">Новый пароль ещё раз<input name="new2" type="password" autocomplete="new-password" minlength="10" required></label><div class="row"><button class="btn btn-sm">Сменить пароль</button></div><p class="xs muted">После смены пароля другие устройства выйдут из аккаунта.</p><div class="error" id="passwordError" role="alert"></div></form></div></details>
+    <div class="row"><button class="btn btn-sm" type="button" data-action="logout">${icon('out')} Выйти из аккаунта</button></div></div>`;
+}
+async function passwordSubmit(f){
+  const x=Object.fromEntries(new FormData(f)),err=$('#passwordError');
+  if(x.new.length<10){err.textContent='Новый пароль — не короче 10 символов.';return}
+  if(x.new!==x.new2){err.textContent='Новые пароли не совпадают.';return}
+  const r=await api('/api/auth/password',{method:'POST',body:{old:x.old,new:x.new}});
+  if(r.status!==200){err.textContent=typeof r.data?.detail==='string'?r.data.detail:'Не удалось сменить пароль.';return}
+  f.reset();err.textContent='';toast('Пароль изменён. Другие устройства вышли из аккаунта.','check');
+}
 /* ---------- AI review: Claude Haiku 5.5 through the site's API (server/ai_check.py) ---------- */
 /* The check comes after one's own attempt (and the autotests for code). The review names what is wrong and the next step;
-   it never gives the finished solution. The password lives only on this device (ui.aiKey), never in the shared records. */
+   it never gives the finished solution. It needs the account session (no separate password). */
 const aiOk=()=>!IN_CLAUDE&&/^https?:$/.test(location.protocol)&&!!API_DEFAULT;
 const AI_VERDICT={'верно':'','частично':'yellow','неверно':'red'};
 const aiDomId=key=>'ai-'+key.replace(/:/g,'-');
@@ -2784,7 +2876,6 @@ function aiPayload(key){
 async function aiCheck(key){
   const box=document.getElementById(aiDomId(key)),btn=box?.querySelector('[data-ai]'),msg=box?.querySelector('.ai-msg');
   if(!box)return;
-  if(!ui.aiKey){msg.innerHTML=`Укажи пароль ИИ-проверки в настройках. <button class="btn btn-sm" type="button" data-action="settings">Открыть настройки</button>`;return}
   const body=aiPayload(key);if(body.err){msg.textContent=body.err;return}
   if(!body.week&&lesson)body.week=weekContext(lesson.n);
   btn.disabled=true;msg.textContent='Проверяю… Первый запрос после паузы может идти до минуты: сервер просыпается.';
@@ -2802,8 +2893,9 @@ async function aiCheck(key){
 async function aiPost(path,body){
   const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),120000);
   try{
-    const r=await fetch(API_DEFAULT+path,{method:'POST',headers:{'Content-Type':'application/json','X-AI-Key':ui.aiKey},body:JSON.stringify(body),signal:ctl.signal});
+    const r=await fetch(API_DEFAULT+path,{method:'POST',headers:{'Content-Type':'application/json',...authHeaders()},body:JSON.stringify(body),signal:ctl.signal});
     const data=await r.json().catch(()=>({}));
+    if(r.status===401){authLost();throw Error('Нужно войти.')}
     if(!r.ok)throw Error(typeof data.detail==='string'?data.detail:`Ошибка ${r.status}`);
     const left=data.today?data.today.limit-data.today.used:null;
     if(left!==null&&left<=10)toast(`ИИ-запросов на сегодня осталось: ${Math.max(0,left)}.`);
@@ -2841,7 +2933,6 @@ function aiDraftHtml(id){
 async function aiDraft(id){
   const box=document.getElementById('aidraft-'+id),btn=box?.querySelector('[data-ai-draft]'),msg=box?.querySelector('.ai-msg'),f=$('#dayForm');
   if(!box||!f||!lesson)return;
-  if(!ui.aiKey){msg.innerHTML=`Укажи пароль ИИ-проверки в настройках. <button class="btn btn-sm" type="button" data-action="settings">Открыть настройки</button>`;return}
   const{n,i}=lesson,d=W[n-1].days[i];
   const notes=[['Результат','outcome'],['Доказательство','evidence'],['Проверки','tests'],['Ошибка','error'],['Commit','commit'],['Документация','docs']].map(([t,k])=>field(f,k)?`${t}: ${field(f,k)}`:'').filter(Boolean).join('\n');
   const body={topic:d.title,week:weekContext(n,true,i),lesson:[`Темы: ${d.learn.join('; ')}`,`Практика: ${d.task}`,`Что проверить: ${d.checks.join('; ')}`].join('\n'),facts:lessonFacts(n,i),notes};
@@ -2862,8 +2953,7 @@ async function aiDraft(id){
 }
 function aiSettingsBlock(){
   if(!aiOk())return'';
-  return`<div class="block"><h3>${icon('sparkle')} ИИ-проверка заданий</h3><p class="small muted">Кнопка «Проверить ИИ» в задачах, разминке и собеседовании отправляет твой ответ модели Claude Haiku 5.5 и показывает отзыв: что не так и какой следующий шаг, без готового решения. Пароль — значение <code>AI_CHECK_KEY</code> из настроек API на Render. Он хранится только на этом устройстве и в базу не попадает.</p>
-    <form id="aiKeyForm" class="row"><label class="field" style="flex:1 1 240px">Пароль ИИ-проверки<input id="set-aikey" type="password" autocomplete="off" placeholder="${ui.aiKey?'сохранён на этом устройстве':'вставь пароль'}"></label><button class="btn btn-sm" type="submit">Сохранить</button>${ui.aiKey?`<button class="btn btn-sm btn-ghost" type="button" data-action="aiKeyClear">Удалить с устройства</button>`:''}</form></div>`;
+  return`<div class="block"><h3>${icon('sparkle')} ИИ-проверка заданий</h3><p class="small muted">Кнопка «Проверить ИИ» в задачах, разминке, собеседовании и журнале отправляет твой ответ модели Claude Haiku 5.5 и показывает отзыв: что не так и какой следующий шаг, без готового решения. Работает после входа в аккаунт — отдельный пароль не нужен.</p></div>`;
 }
 function dbBlock(){
   if(IN_CLAUDE)return'';
@@ -2931,7 +3021,7 @@ function stepikCourseSummary(upto){
   return`Уроки ${part[0].num}–${part[part.length-1].num} (${part.length}): будут засчитаны <b class="num">${tasks}</b> ${plural(tasks,'задача','задачи','задач')} и <b class="num">${qs}</b> ${plural(qs,'вопрос','вопроса','вопросов')} — это +${num(tasks*15+qs*3)} XP. Уже решённое на сайте не изменится.${next?` Дальше — урок ${next.num} «${esc(/^Часть \d/.test(next.title)?'Итоговая работа. '+next.title:next.title)}».`:''}`}
 async function stepikCourseMark(upto){
   const ls=lsReadyIds(),k=ls.findIndex(l=>l.ready===upto),ids=ls.slice(0,k+1).map(l=>l.ready);
-  await Promise.all(ids.filter(id=>!RL.lessons[id]).map(id=>fetch(`lessons/${id}.json`).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()}).then(d=>{RL.lessons[d.id]=d})));
+  await Promise.all(ids.filter(id=>!RL.lessons[id]).map(id=>getContent(`lessons/${id}.json`).then(d=>{RL.lessons[d.id]=d})));
   let marked=0;
   for(const id of ids)for(const st of RL.lessons[id].steps){
     if(!st.id||!(LS_QUIZ.has(st.type)||st.type==='html'||st.type==='theory'||st.type==='playground'))continue;
@@ -2999,6 +3089,8 @@ function openStepikCourse(){
 /* ---------- events ---------- */
 function closeDlg(id){const d=$('#'+id);if(d?.open)d.close()}
 document.addEventListener('click',e=>{
+  const at=e.target.closest('[data-auth-tab]');if(at){authView.tab=at.dataset.authTab;authView.msg='';render();$('#authForm input')?.focus();return}
+  if(e.target.closest('[data-auth-continue]')){enterApp();return}
   if(e.target.closest('.toc-day'))tocToggle(false);
   const rb=e.target.closest('[data-restore]');if(rb){srvRestore(Number(rb.dataset.restore));return}
   const ls=e.target.closest('[data-ls-open],[data-ls-back],[data-ls-step],[data-ls-week],[data-ls-answer],[data-ls-check],[data-ls-run],[data-ls-hint],[data-ls-preset],[data-ls-retry],[data-ls-move]');if(ls){if(!ls.disabled)lsClick(ls);return}
@@ -3039,7 +3131,7 @@ document.addEventListener('click',e=>{
   if(a==='fillEvidence'){fillEvidence();return}
   if(a==='srvSync'){srvPull();return}
   if(a==='rmRetry'){RM.err='';render();return}
-  if(a==='aiKeyClear'){delete ui.aiKey;saveUI();openSettings();toast('Пароль ИИ-проверки удалён с устройства.');return}
+  if(a==='logout'){logout();return}
   if(a==='stepik'){openStepik();return}
   if(a==='stepikCourse'){openStepikCourse();return}
   if(a==='srvHistory'){srvHistory();return}
@@ -3064,7 +3156,13 @@ document.addEventListener('input',e=>{
   if(t.closest('#scoreForm')){$('#scorePreview').innerHTML=gaugeHtml(Object.fromEntries(new FormData(t.closest('form'))));return}
   const f=t.closest('#dayForm');if(f){const data=Object.fromEntries(new FormData(f));data.completed=f.elements.completed.checked;state.notes.journal[f.dataset.id]=data;persistSoon()}
 });
+document.addEventListener('submit',e=>{
+  const f=e.target;
+  if(f.id==='authForm'){e.preventDefault();e.stopImmediatePropagation();authSubmit(f);return}
+  if(f.id==='passwordForm'){e.preventDefault();e.stopImmediatePropagation();passwordSubmit(f)}
+},true);
 document.addEventListener('change',e=>{
+  if(e.target.id==='recoverySaved'){const b=$('[data-auth-continue]');if(b)b.disabled=!e.target.checked;return}
   const t=e.target;
   if(t.id==='phaseFilter'){phaseFilter=t.value;if(!listMode()&&phaseFilter!=='all'){const id=phaseFilter;phaseFilter='all';document.getElementById('world-'+id)?.scrollIntoView({behavior:REDUCED.matches?'auto':'smooth',block:'start'});t.value='all'}else render();return}
   if(t.id==='statusFilter'){statusFilter=t.value;render();return}
@@ -3075,7 +3173,6 @@ document.addEventListener('change',e=>{
 });
 document.addEventListener('submit',e=>{
   const f=e.target;
-  if(f.id==='aiKeyForm'){e.preventDefault();const v=$('#set-aikey').value.trim();if(!v){toast('Вставь пароль.');return}ui.aiKey=v;saveUI();openSettings();toast('Пароль ИИ-проверки сохранён на этом устройстве.');return}
   if(!['dayForm','scoreForm','settingsForm','pauseForm','reviewForm'].includes(f.id))return;e.preventDefault();
   const data=Object.fromEntries(new FormData(f));
   if(f.id==='dayForm'){
@@ -3165,7 +3262,7 @@ const SITE_URL='https://python-backend-quest-zycn.onrender.com';
 const contentCache={},contentData={};
 function loadContent(n){
   if(location.protocol==='file:')return Promise.reject(Error('file'));
-  if(!contentCache[n])contentCache[n]=fetch(`content/w${pad2(n)}.json`).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()}).then(c=>{contentData[n]=c;return c}).catch(e=>{delete contentCache[n];throw e});
+  if(!contentCache[n])contentCache[n]=getContent(`content/w${pad2(n)}.json`).then(c=>{contentData[n]=c;return c}).catch(e=>{delete contentCache[n];throw e});
   return contentCache[n];
 }
 const md=s=>esc(s).replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');
@@ -3789,11 +3886,15 @@ function boot(data){
   view=u?'lessons':hv!=='lessons'&&VIEW_FN[hv]?hv:data.view!=='lessons'&&VIEW_FN[data.view]?data.view:'today';
   if(h==='lessons'){history.replaceState(null,'','#today');requestAnimationFrame(()=>document.getElementById('course')?.scrollIntoView({block:'start'}))}
   reconcilePassed();render(true);
+  if(authNeeded()&&!auth)return;  /* the login screen; startApp runs after signing in */
   if(m)showLesson(m.n,m.i,m.key);
   else if(data.lesson&&Number.isInteger(data.lesson.n)&&W[data.lesson.n-1])openDay(data.lesson.n,data.lesson.i,data.lesson.step||0);
+  if(Number.isFinite(data.scrollY))requestAnimationFrame(()=>window.scrollTo(0,data.scrollY));
+  startApp(m);
+}
+function startApp(m=null){
   /* the weeks with material: their lessons know their steps and checks */
   if(location.protocol!=='file:')for(const n of new Set([state.activeWeek,m?.n].filter(n=>hasContent(n))))loadContent(n).then(()=>{if(view==='today')render();else lessonChrome()}).catch(()=>{});
-  if(Number.isFinite(data.scrollY))requestAnimationFrame(()=>window.scrollTo(0,data.scrollY));
   cloudInit();srvInit();lsIndexLoad();
 }
 const hot=window.claude&&window.claude.hot;

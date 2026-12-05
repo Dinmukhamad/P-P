@@ -1,6 +1,6 @@
 ---
 name: backend-quest-lessons
-description: Готовит учебный материал Python Backend Quest — сайта-карты на 44 недели в этом репозитории. Неделя — 5 занятий, в каждом конспект, тест, задачи трёх уровней (5–6 лёгких, 3–4 средних, 1 сложная; в пятый день 3/2/1), шаг проекта Pulse Lite и вопросы собеседования. Материал пишется в public/content/wNN.json, каждый ответ проверяется запуском эталонного решения, потом неделя публикуется. Используй, когда просят добавить или исправить материал недели, задачи, тест, проект или план недель без материала.
+description: Готовит учебный материал Python Backend Quest — сайта-карты на 44 недели в этом репозитории. Неделя — 5 занятий, в каждом конспект, тест, задачи трёх уровней (5–6 лёгких, 3–4 средних, 1 сложная; в пятый день 3/2/1), шаг проекта Pulse Lite и вопросы собеседования. Материал пишется в protected/content/wNN.json, каждый ответ проверяется запуском эталонного решения, потом неделя публикуется. Используй, когда просят добавить или исправить материал недели, задачи, тест, проект или план недель без материала.
 ---
 
 # Учебный материал Python Backend Quest
@@ -84,7 +84,7 @@ description: Готовит учебный материал Python Backend Quest
 
 Калибруй объём задач под эти цифры.
 
-## Формат `public/content/wNN.json`
+## Формат `protected/content/wNN.json`
 
 `NN` — номер недели с нулём: `w07.json`. В файле ровно 5 занятий; занятие `i` соответствует `CURRICULUM.weeks[N-1].days[i]`.
 
@@ -334,7 +334,7 @@ description: Готовит учебный материал Python Backend Quest
 
 ## Как работать
 
-1. Прочитай тему недели в `CURRICULUM` и материал прошлых недель: что уже пройдено и каким стилем написано (`public/content/w01.json` … `w06.json`).
+1. Прочитай тему недели в `CURRICULUM` и материал прошлых недель: что уже пройдено и каким стилем написано (`protected/content/w01.json` … `w06.json`).
 2. Составь план недели: 5 занятий, на каждое список из 9 задач (в день 5 — 6) с уровнем и источником, шаг проекта, 3 вопроса собеседования.
 3. Пиши материал и эталоны вместе. Эталоны — в отдельный файл вне репозитория: `{"w7d1t01": "код", …, "w7d1tp": "код проекта"}`.
 4. Запусти проверку (скрипт ниже) и исправь всё, что она нашла. Если ожидание не совпало с выводом эталона, ошибка обычно в ожидании, а не в эталоне.
@@ -346,7 +346,7 @@ description: Готовит учебный материал Python Backend Quest
 Сохрани скрипт во временную папку, не в репозиторий, и запусти:
 
 ```
-python3 check_week.py public/content/w07.json /путь/к/solutions/w07.json
+python3 check_week.py protected/content/w07.json /путь/к/solutions/w07.json
 ```
 
 Скрипт сравнивает ответы так же, как сайт. Он проверяет:
@@ -358,7 +358,7 @@ python3 check_week.py public/content/w07.json /путь/к/solutions/w07.json
 На неделях 1–6 он выдаёт «всё сходится».
 
 ```python
-"""Check one week of material: python3 check_week.py public/content/wNN.json solutions/wNN.json
+"""Check one week of material: python3 check_week.py protected/content/wNN.json solutions/wNN.json
 Solutions file: {"w2d1t01": "code", ..., "w2d1tp": "project code"} — never publish it."""
 import copy, io, json, signal, sys
 
@@ -538,7 +538,7 @@ if __name__ == '__main__':
 
 ## Подключение к сайту и публикация
 
-1. Положи файл в `public/content/wNN.json`.
+1. Положи файл в `protected/content/wNN.json`.
 2. В `index.html` добавь номер недели в `CONTENT_WEEKS=new Set([1,2,3,4,5,6])`. Если меняешь план, правь `const CURRICULUM` там же.
 3. В `public/sw.js`:
    - добавь `'content/wNN.json'` в список `CONTENT`;

@@ -1,7 +1,10 @@
 /* Python Backend Quest: offline support.
    The page is network-first (a new deploy shows up on the next open), with the cached copy as the
-   offline fallback; icons and the manifest are cache-first; Google Fonts are stale-while-revalidate. */
-const VERSION = 'pbq-shell-v16-plan';
+   offline fallback; icons and the manifest are cache-first; Google Fonts are stale-while-revalidate.
+   Course materials come from the API after login (/api/content/…): network-first, the last copy is kept
+   for offline in CONTENT and removed by the page on logout. */
+const VERSION = 'pbq-shell-v17-auth';
+const CONTENT = 'pbq-content-v1';
 const FONTS = 'pbq-fonts-v1';
 const PYODIDE = 'pbq-pyodide-0.26.4';
 const PYODIDE_PREFIX = 'https://cdn.jsdelivr.net/pyodide/v0.26.4/full/';
@@ -15,12 +18,6 @@ const SHELL = [
   'icons/maskable-512.png',
   'icons/apple-touch-icon.png'
 ];
-// Study material (lesson notes, quizzes, tasks): small, so it is cached up front for offline study.
-// build.py checks that this list matches the published content files.
-const CONTENT = Array.from({length:44}, (_,i) => `content/w${String(i+1).padStart(2,'0')}.json`);
-// Python roadmap: topics, and the descriptions and links of roadmap.sh for the topic window.
-const ROADMAP = ['roadmap/python.json', 'roadmap/python.full.json'];
-const LESSONS = ['lessons/index.json', 'lessons/9-2.json'];
 const PAGE_TIMEOUT_MS = 4000;
 // Same stylesheet URL as the page's <link>; build.py checks that they match.
 const FONT_CSS = 'https://fonts.googleapis.com/css2?family=Golos+Text:wght@400..800&family=JetBrains+Mono:wght@500;600;700&family=Unbounded:wght@500..800&display=swap';
@@ -28,7 +25,7 @@ const FONT_SUBSETS = ['cyrillic', 'latin', 'latin-ext'];
 
 self.addEventListener('install', event => {
   event.waitUntil(Promise.all([
-    caches.open(VERSION).then(cache => cache.addAll(SHELL).then(() => cache.addAll([...CONTENT, ...ROADMAP, ...LESSONS]).catch(() => {}))),
+    caches.open(VERSION).then(cache => cache.addAll(SHELL)),
     warmFonts().catch(() => {})  // fonts are a nicety: never fail the install over them
   ]).then(() => self.skipWaiting()));
 });
@@ -36,7 +33,7 @@ self.addEventListener('install', event => {
 self.addEventListener('activate', event => {
   event.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(keys.filter(k => k !== VERSION && k !== FONTS && k !== PYODIDE).map(k => caches.delete(k))))
+      .then(keys => Promise.all(keys.filter(k => k !== VERSION && k !== FONTS && k !== PYODIDE && k !== CONTENT).map(k => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
@@ -47,9 +44,10 @@ self.addEventListener('fetch', event => {
   const url = new URL(req.url);
   if (url.origin === self.location.origin) {
     const isPage = req.mode === 'navigate' || url.pathname.endsWith('/') || url.pathname.endsWith('/index.html');
-    // study material changes with deploys: fresh from the network, cached copy when offline
-    const isContent = url.pathname.includes('/content/') || url.pathname.includes('/roadmap/') || url.pathname.includes('/lessons/');
-    event.respondWith(isPage ? pageFirst(event) : isContent ? networkFirst(event) : cacheFirst(req));
+    event.respondWith(isPage ? pageFirst(event) : cacheFirst(req));
+  } else if (url.pathname.startsWith('/api/content/')) {
+    // course materials from the API (only for a signed-in account): fresh from the network, the last copy when offline
+    event.respondWith(networkFirst(event, CONTENT));
   } else if (url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com') {
     event.respondWith(fontsSWR(event));
   } else if (req.url.startsWith(PYODIDE_PREFIX)) {
@@ -80,11 +78,11 @@ async function pageFirst(event) {
   return cached || network;
 }
 
-async function networkFirst(event) {
-  const cache = await caches.open(VERSION);
+async function networkFirst(event, name = VERSION) {
+  const cache = await caches.open(name);
   try {
     const res = await fetch(event.request);
-    if (res.ok) cache.put(event.request, res.clone());
+    if (res.ok) cache.put(event.request.url, res.clone());
     return res;
   } catch (e) {
     const hit = await cache.match(event.request, { ignoreSearch: true });
