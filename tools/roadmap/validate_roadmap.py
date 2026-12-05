@@ -99,8 +99,11 @@ def main():
             problems.append(f"{rel} в .gitignore: на Render он не попадёт, и окно темы останется без материалов")
 
     # 4. материалы не публикуются статическим сайтом: они отдаются только через API после входа
+    # в public/ по старым адресам лежат только заглушки {"moved": true}: Render продолжает раздавать файлы прежних
+    # деплоев, поэтому старые адреса перезаписаны пустыми файлами, а не просто удалены
     for name in ("roadmap/python.json", "roadmap/python.full.json"):
-        if (ROOT / "public" / name).exists():
+        old = ROOT / "public" / name
+        if old.exists() and json.loads(old.read_text(encoding="utf-8")).get("moved") is not True:
             problems.append(f"public/{name} опубликуется без входа: материалы roadmap лежат в protected/")
 
     count = sum(1 + len(kids) for _, kids in GROUPS)
