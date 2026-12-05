@@ -910,7 +910,7 @@ a.dayrow{text-decoration:none;color:inherit}
 .mt-week.done .mt-n{background:var(--rt-done-b)}
 .mt-here{position:absolute;top:-11px;right:10px;display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;background:var(--gold);color:#3A2A00;font:800 10.5px/1.4 var(--font-mono);text-transform:uppercase;letter-spacing:.04em}
 .mt-here .i{width:12px;height:12px}
-.mt-world{--rt-fg:#fff;background:var(--wc);border-color:color-mix(in srgb,var(--wc) 70%,#000);min-height:76px;cursor:default!important;margin-top:18px}
+.mt-world{--rt-fg:#fff;background:color-mix(in srgb,var(--wc) 74%,#0B1220);border-color:color-mix(in srgb,var(--wc) 70%,#000);min-height:76px;cursor:default!important;margin-top:18px}
 .mt-world .nm b{font:800 19px/1.2 var(--font-display)}
 .mt-world .ct{opacity:.9;margin-left:auto}
 .mt-emb{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:color-mix(in srgb,#fff 22%,transparent)}
@@ -1395,10 +1395,12 @@ function autoComplete(){
     const c=stStats(ids),total=c.tt+c.qt;
     if(!total||c.t+c.q<total)continue;
     const nums=ids.map(id=>m[id].num).join(', '),prev=state.days[day]||{};
+    /* every solved step came from «Засчитать уроки курса»: the day was passed on Stepik, not today on the site */
+    const set=new Set(ids),fromStepik=Object.entries(state.notes.st).filter(([k,v])=>v.ok&&set.has(k.slice(0,k.indexOf(':')))).every(([,v])=>v.sp);
     state.days[day]={...prev,date:prev.date&&prev.date<=today()?prev.date:today(),minutes:prev.minutes??'',independence:prev.independence??'',hint:prev.hint||c.hint,
-      outcome:prev.outcome?.trim().length>=10?prev.outcome:`Решены все задачи и вопросы уроков курса ${nums}: задач ${c.tt}, вопросов ${c.qt}. Засчитано автоматически.`,
-      evidence:prev.evidence||`Решения на сайте: уроки курса ${nums}`,tests:prev.tests||`Автопроверка на сайте: задачи ${c.t} из ${c.tt}, вопросы ${c.q} из ${c.qt}; без подсказок ${c.h0}.`,
-      error:prev.error||'',commit:prev.commit||'',docs:prev.docs||'',decision:prev.decision||'двигаться дальше',completed:true,auto:true};
+      outcome:prev.outcome?.trim().length>=10?prev.outcome:fromStepik?`Уроки курса ${nums} пройдены на Stepik: задач ${c.tt}, вопросов ${c.qt}. Засчитано в настройках.`:`Решены все задачи и вопросы уроков курса ${nums}: задач ${c.tt}, вопросов ${c.qt}. Засчитано автоматически.`,
+      evidence:prev.evidence||(fromStepik?`Решения приняты на Stepik: уроки курса ${nums}`:`Решения на сайте: уроки курса ${nums}`),tests:prev.tests||`Автопроверка на сайте: задачи ${c.t} из ${c.tt}, вопросы ${c.q} из ${c.qt}; без подсказок ${c.h0}.`,
+      error:prev.error||'',commit:prev.commit||'',docs:prev.docs||(fromStepik?'Stepik':''),decision:prev.decision||'двигаться дальше',completed:true,auto:true};
     done.push(day);
   }
   return done;
@@ -1434,7 +1436,9 @@ function canPass(p){const g=state.gates[p.id]||{};return p.gate.every((_,i)=>g[i
 function reconcilePassed(){for(const p of PH)if(state.passed[p.id]&&!canPass(p))state.passed[p.id]=false;}
 function scoreTotal(s){return s&&weights.every(([k,,m])=>s[k]!==''&&s[k]!==undefined&&Number.isFinite(Number(s[k]))&&Number(s[k])>=0&&Number(s[k])<=m)&&String(s.evidence||'').trim().length>=20&&dateValid(s.date)?weights.reduce((a,[k])=>a+Number(s[k]),0):null}
 const scoreBadge=s=>{const n=scoreTotal(s);return n===null?'<span class="badge neutral">Нет проверки</span>':`<span class="badge ${n>=80?'':n>=60?'yellow':'red'}">${n}/100 · ${n>=80?'зелёный':n>=60?'жёлтый':'красный'}</span>`};
-function reviewItems(){return completed().flatMap(x=>[1,3,7,14].map(interval=>{const key=`${x.id}@${x.log.date}+${interval}`,r=state.reviews[key];return{key,x,interval,passed:r?.outcome==='passed',due:r?.outcome==='repeat'&&dateValid(r.date)?add(r.date,1):add(x.log.date,interval),record:r}})).sort((a,b)=>a.due.localeCompare(b.due))}
+/* spaced reviews of completed lessons at +1, +3, +7 and +14 days. A lesson passed on Stepik (docs «Stepik») was learned
+   before its date here, so it gets none — reviews already recorded for it are kept */
+function reviewItems(){return completed().flatMap(x=>[1,3,7,14].map(interval=>{const key=`${x.id}@${x.log.date}+${interval}`,r=state.reviews[key];return{key,x,interval,passed:r?.outcome==='passed',due:r?.outcome==='repeat'&&dateValid(r.date)?add(r.date,1):add(x.log.date,interval),record:r}}).filter(it=>it.record||x.log.docs!=='Stepik')).sort((a,b)=>a.due.localeCompare(b.due))}
 function nextQuest(){const w=W[state.activeWeek-1],i=w.days.findIndex((_,k)=>!state.days[dkey(w.n,k)]?.completed);return{w,i:i<0?4:i,allDone:i<0}}
 
 /* ---------- XP, levels, streaks, achievements: derived only from journal records ---------- */
@@ -2117,7 +2121,7 @@ function rmClick(b){
 const closeBtn=id=>`<button class="icon-btn" data-close="${id}" aria-label="Закрыть">${icon('x')}</button>`;
 function show(id){const d=$('#'+id);if(!d.open){d.showModal();d.querySelector('.sheet-body')?.scrollTo(0,0)}}
 function openWeek(n){
-  const w=W[n-1],p=w.phase,cc=completeCount(w);
+  const w=W[n-1],p=w.phase,cc=completeCount(w);$('#weekDialog').dataset.n=n;if(n<=6&&!lsMeta())lsIndexLoad();
   $('#weekDialog').innerHTML=`<div class="band" style="${wc(p)}"></div>
   <div class="sheet-head"><div class="t"><span class="eyebrow">Неделя ${pad2(n)} · мир ${p} · ${esc(realm(p))}</span><h2 id="weekTitle">${esc(w.title)}</h2><div class="row small muted">${icon('cal')} ${period(w)} · ${cc}/5 занятий ${scoreBadge(state.scores[n])}</div></div>${closeBtn('weekDialog')}</div>
   <div class="sheet-body" style="${wc(p)}"><p class="lead" style="font-size:17px">${esc(w.goal)}</p>
@@ -2170,6 +2174,8 @@ function lsMeta(){
 function lsIndexLoad(){
   if(RL.index||RL.idxBusy||location.protocol==='file:')return;RL.idxBusy=true;
   fetch('lessons/index.json').then(r=>r.ok?r.json():null).then(d=>{if(!d)return;RL.index=d;RL.meta=null;if(autoComplete().length)persist();
+    /* the week window links each day to its first unsolved course lesson: redraw it now that the lessons are known */
+    const wd=$('#weekDialog');if(wd.open&&Number(wd.dataset.n)<=6)openWeek(Number(wd.dataset.n));
     if(view==='today'||view==='lessons'||view==='map')render();else if(lesson){const box=$('#stepikBox');if(box){const L=lessonData(lesson.n,lesson.i);if(L?.stepik)box.outerHTML=stepikHtml(L)}lessonChrome();refreshEvidence()}})
     .catch(()=>{}).finally(()=>{RL.idxBusy=false});
 }

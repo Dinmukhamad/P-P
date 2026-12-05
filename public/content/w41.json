@@ -1944,7 +1944,7 @@
             },
             {
               "args": [
-                "def f(x):\n    return 10 // x\n",
+                "def f(x):\n    return 10 / x\n",
                 "f",
                 [
                   5,
@@ -1953,13 +1953,13 @@
                 ]
               ],
               "out": [
-                "вход 1: ok → 2",
-                "вход 2: ZeroDivisionError: integer division or modulo by zero",
-                "вход 3: TypeError: unsupported operand type(s) for //: 'int' and 'str'",
+                "вход 1: ok → 2.0",
+                "вход 2: ZeroDivisionError: division by zero",
+                "вход 3: TypeError: unsupported operand type(s) for /: 'int' and 'str'",
                 "падает: 2 из 3"
               ],
-              "args_repr": "'def f(x):\\n    return 10 // x\\n', 'f', [5, 0, 'a']",
-              "out_repr": "['вход 1: ok → 2', 'вход 2: ZeroDivisionError: integer division or modulo by zero', \"вход 3: TypeError: unsupported operand type(s) for //: 'int' and 'str'\", 'падает: 2 из 3']"
+              "args_repr": "'def f(x):\\n    return 10 / x\\n', 'f', [5, 0, 'a']",
+              "out_repr": "['вход 1: ok → 2.0', 'вход 2: ZeroDivisionError: division by zero', \"вход 3: TypeError: unsupported operand type(s) for /: 'int' and 'str'\", 'падает: 2 из 3']"
             }
           ],
           "hints": [
