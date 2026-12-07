@@ -1054,6 +1054,14 @@ body.locked #tabs,body.locked #dock,body.locked #hudStats{display:none!important
 .exam-ed{width:100%;font:500 14px/1.5 var(--font-mono)!important;min-height:80px;resize:vertical;font-variant-ligatures:none}
 .exam-result{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center}@media (max-width:640px){.exam-result{grid-template-columns:1fr}}
 .mentor-doc h3,.mentor-doc h4,.mentor-doc h5{margin:14px 0 6px}.mentor-doc ul,.mentor-doc ol{padding-left:22px}.mentor-doc p,.mentor-doc li{font-size:14.5px}
+.pulse .pl-next{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:12px 14px;border:2px solid var(--gold);border-radius:14px;background:color-mix(in srgb,var(--gold) 10%,var(--surface))}
+.pulse .pl-next>div{display:grid;gap:4px;min-width:0;flex:1 1 260px}.pulse .pl-next b{font-size:16px}
+.pl-chips{display:flex;flex-wrap:wrap;gap:6px}
+.pl-chip{width:34px;height:34px;border-radius:9px;border:1.5px solid var(--line-2);background:var(--surface);color:var(--ink-2);font:700 13px/1 var(--font-mono);display:grid;place-items:center;cursor:pointer}
+.pl-chip .i{width:15px;height:15px}.pl-chip.done{background:var(--ok);border-color:var(--ok);color:#fff}.pl-chip.review{border-color:var(--gold-deep);background:color-mix(in srgb,var(--gold) 25%,var(--surface))}.pl-chip.work{border-color:var(--blue)}
+.pl-list{display:grid;gap:4px;padding-left:0;list-style:none}.pl-list .btn{display:grid;justify-items:start;text-align:left;width:100%}.pl-list small{color:var(--muted);font-weight:500}
+.pl-week{display:flex;flex-wrap:wrap;gap:6px}.pl-wk.done{border-color:var(--ok)}
+.rt-node.mt-pl{border-color:var(--gold-deep);border-style:dashed}.rt-node.mt-pl.done{border-style:solid}
 .plan-box{display:grid;gap:8px;padding:12px 14px;border:2px solid var(--gold);border-radius:14px;background:color-mix(in srgb,var(--gold) 12%,var(--surface))}
 .plan-box b{display:flex;align-items:center;gap:6px;font-size:15px}.plan-box b .i{width:18px;height:18px}
 .plan-chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.plan-chips .btn.on{background:var(--gold);color:#3A2A00;border-color:var(--gold-deep)}
@@ -1688,6 +1696,7 @@ function viewToday(){
       ${planBox()}${planOf(today())?`<div class="quest-cta">${cta}</div>`:''}
       <p class="xs muted">Неделя выбирается вручную. Дата не переводит тебя на следующий уровень.</p>
     </aside></section>
+  ${pulseHtml()}
   ${courseOutline()}
   <div class="grid-2">
     <section class="panel stack">
@@ -1758,7 +1767,9 @@ function mtDay(w,i){const d=w.days[i],l=state.days[dkey(w.n,i)],done=!!l?.comple
   return`<button class="rt-node rt-sub mt-do${done?' done':l?' part':''}" type="button" data-day="${w.n}:${i}"><span class="mt-k">${done?icon('check'):i===4?icon('swords'):i+1}</span><span class="nm">${esc(d.title)}</span></button>`}
 function mtWeek(w,topics){
   const cc=completeCount(w),t=scoreTotal(state.scores[w.n]),cur=w.n===state.activeWeek;
-  const left=w.n<=6?w.days.flatMap((d,i)=>d.learn.map(x=>{const m=/^(\d{1,2}\.\d{1,2})\s+(.*)$/.exec(x);return m?mtLesson(m[1],m[2]):''}).filter(Boolean)):w.days.map((_,i)=>mtDay(w,i));
+  const pl=PULSE_WEEKS.includes(w.n)?pulseSteps().filter(x=>x.n===w.n):[];
+  const plNode=x=>`<button class="rt-node rt-sub mt-do mt-pl${x.state==='done'?' done':x.state!=='todo'?' part':''}" type="button" data-day="${x.n}:${x.i}" data-step="${pulseKey(x.i)}" title="Шаг Pulse Lite"><span class="mt-k">${x.state==='done'?icon('check'):icon('hammer')}</span><span class="nm">${esc(x.title||'Pulse Lite')}<small>Pulse Lite · шаг ${x.k} · ${PULSE_STATE[x.state][0]}</small></span></button>`;
+  const left=w.n<=6?w.days.flatMap((d,i)=>[...d.learn.map(x=>{const m=/^(\d{1,2}\.\d{1,2})\s+(.*)$/.exec(x);return m?mtLesson(m[1],m[2]):''}).filter(Boolean),...pl.filter(x=>x.i===i).map(plNode)]):w.days.map((_,i)=>mtDay(w,i));
   const right=(topics.get(w.n)||[]).map(it=>rmNode(it,'rt-sub'));
   return`<div class="rt-row" id="week-${w.n}"><button class="rt-node rt-topic mt-week${cc===5?' done':''}${cur?' cur':''}" type="button" data-week="${w.n}" aria-label="Неделя ${w.n}: ${esc(w.title)}. Выполнено ${cc} из 5.${cur?' Текущая неделя.':''}">${cur?`<span class="mt-here">${icon('pin')} Ты здесь</span>`:''}<span class="mt-n">${cc===5?icon('check'):pad2(w.n)}</span><span class="nm"><b>${esc(w.title)}</b><small>${period(w)} · ${cc}/5${t!==null?` · проверка ${t}`:''}</small></span></button><div class="rt-kids">${mtSide(left,'l')}${mtSide(right,'r')}</div></div>`}
 function mtWorld(p,topics){
@@ -1815,7 +1826,7 @@ function heatmap(){
 function viewProjects(){
   const phases=[['01','недели 1–6',1,'Консольные упражнения','Короткие задачи на показатели операторов: условия, циклы, строки, списки и функции. Работа только с вымышленными значениями. Не изменяем весь Pulse во время изучения базового синтаксиса.',['Сначала пересказать условие, вход и выход.','Привести примеры и план словами.','Написать код после собственной попытки алгоритма.','Проверить ошибки, границы и изменение правила.']],['02','недели 7–12',2,'Pulse CLI','Законченный консольный мини-проект: список операторов, начисление с причиной, журнал и сводка. JSON — учебное файловое хранение, не обещание надёжной многопользовательской БД.',['Модули: запуск, интерфейс ввода, правила, хранение.','Формат данных описан; импорт проверяет строки до сохранения.','Ошибки файла обрабатываются явно; нет молчаливой потери данных.','Тесты правил и хранения, README и осмысленная история Git.']],['03','недели 16–37',6,'Pulse Lite API','Небольшой монолит FastAPI + PostgreSQL. Учебные роли: Operator, Supervisor своей группы, Admin. Состав функций ограничен MVP; trainer/manager, магазин, город, колесо, тесты и миссии существующего Pulse в этот объём не входят.',['Пользователи и авторизация: пароль, механизм доступа, текущее состояние.','Операторы: создание, просмотр, изменение, прекращение активности без потери истории.','Коины: целое значение, причина, журнал, транзакция, стратегия повтора и корректировки.','История и рейтинг: согласованная формула, границы периода, права, фильтры и стабильная пагинация.','Тесты, миграции, OpenAPI, Docker, CI, деплой и проверенное восстановление.']],['04','недели 38–41',8,'Корпоративный Flask','Один законченный сценарий чужого проекта. Доступ к корпоративному Flask-репозиторию есть по твоему сообщению. Его локальный запуск ещё проверяем; устройство проекта подтверждаем только реальными файлами.',['Найти endpoint, входную схему/форму, бизнес-правило, БД и тесты.','Объяснить текущее и желаемое поведение.','Предложить план и риски, затем маленькая правка.','Показать тесты, diff, PR и защитить решение.']]];
   const hops=['HTTP-запрос','router','schema','dependency','service','SQLAlchemy / SQL','PostgreSQL','response'];
-  return`<header class="view-head"><span class="eyebrow">${icon('cube')} От упражнения до самостоятельной функции</span><h1>Проекты, которые подтверждают навыки</h1><p class="lead">Каждый проект возникает после нужных основ. Сначала контракт и сценарии, затем небольшая реализация, проверка и объяснение.</p></header>
+  return`${pulseHtml(true)}<header class="view-head"><span class="eyebrow">${icon('cube')} От упражнения до самостоятельной функции</span><h1>Проекты, которые подтверждают навыки</h1><p class="lead">Каждый проект возникает после нужных основ. Сначала контракт и сценарии, затем небольшая реализация, проверка и объяснение.</p></header>
   <div class="chapters">${phases.map(([n,tag,ph,title,desc,items])=>`<article class="chapter" style="${wc(ph)}"><div class="chapter-mark"><b>${n}</b></div><section class="panel stack"><span class="eyebrow">Глава ${n} · ${tag}</span><h2>${title}</h2><p class="muted">${desc}</p><ul class="dod">${items.map(t=>`<li>${icon('check')}<span>${t}</span></li>`).join('')}</ul></section></article>`).join('')}</div>
   <section class="panel stack"><span class="eyebrow">${icon('w5')} Маршрут разбора</span><h2>Один вертикальный сценарий</h2><div class="pipeline">${hops.map((t,k)=>`${k?'<span class="arrow" aria-hidden="true"></span>':''}<span class="hop" style="--k:${k}">${t}</span>`).join('')}</div><p class="small muted">Это маршрут разбора, а не утверждение о структуре существующего Pulse. Repository выделяется при полезной границе. Если часть неизвестна — укажи, какого файла или контракта не хватает.</p></section>
   <div class="grid-2"><section class="panel stack"><h2>Перед новой функцией</h2><ol class="numlist">${['Задача и ожидаемый результат.','Пользователи и роли.','Use cases.','Бизнес-правила.','Положительные сценарии.','Ошибочные сценарии.','Граничные случаи.','Модель данных.','Ограничения БД.','API-контракт.','Статус-коды и ошибки.','План реализации по маленьким шагам.','План проверок.','Definition of Done.'].map(t=>`<li>${t}</li>`).join('')}</ol></section>
@@ -1921,6 +1932,31 @@ function viewLessons(){
   if(RL.err==='file')return'<div class="note warn">Из локального файла уроки не загружаются. Открой сайт на Render.</div>';
   if(RL.err)return`<div class="note warn">Не удалось загрузить урок (${esc(RL.err)}). <button class="btn btn-sm" data-ls-retry>Повторить</button></div>`;
   const L=RL.lessons[RL.id];return L?lsLessonHtml(L):'<div class="empty">Загружаю урок…</div>';
+}
+/* ---------- Pulse Lite: the learning project, 15 steps in weeks 4–6 (from lesson 9.2), each checked by tests and the AI ---------- */
+const PULSE_WEEKS=[4,5,6];
+const pulseKey=i=>i===4?'boss':'project';
+function pulseSteps(){
+  const miss=PULSE_WEEKS.filter(n=>!contentData[n]);
+  if(miss.length&&location.protocol!=='file:')for(const n of miss)loadContent(n).then(()=>{if(['today','map','projects'].includes(view))render()}).catch(()=>{});
+  const out=[];let k=0;
+  for(const n of PULSE_WEEKS)for(let i=0;i<5;i++){k++;const p=contentData[n]?.days?.[i]?.project;
+    if(!p?.task){out.push({k,n,i,title:'',state:'todo'});continue}
+    const pid=taskId(n,i,p.task),t=state.tasks[pid],ai=state.notes.ai[pid];
+    out.push({k,n,i,title:p.title.replace(/^Pulse Lite · /,''),pid,state:t?.passed?(ai?.v==='верно'||!aiOk()?'done':'review'):t?.attempts?'work':'todo',ai:ai?.v||''})}
+  return out}
+const PULSE_STATE={done:['принят ИИ','check',''],review:['тесты пройдены — ждёт «верно» ИИ','sparkle','yellow'],work:['в работе','pen','blue'],todo:['не начат','play','']};
+function pulseHtml(full=false){
+  const st=pulseSteps(),done=st.filter(x=>x.state==='done').length,next=st.find(x=>x.state!=='done');
+  const q=nextQuest(),before=next&&(q.w.n<next.n||(q.w.n===next.n&&q.i<next.i));
+  const chip=x=>`<button class="pl-chip ${x.state}" type="button" data-day="${x.n}:${x.i}" data-step="${pulseKey(x.i)}" title="Шаг ${x.k}: ${esc(x.title||'загружаю…')} · ${PULSE_STATE[x.state][0]}" aria-label="Шаг ${x.k} Pulse Lite: ${esc(x.title)}, ${PULSE_STATE[x.state][0]}">${x.state==='done'?icon('check'):x.k}</button>`;
+  return`<section class="panel stack pulse" id="pulse"><div class="section-head"><div class="stack" style="gap:4px"><span class="eyebrow">${icon('hammer')} Учебный проект · недели 4–6</span><h2>Pulse Lite</h2></div><span class="badge">${done} из 15 шагов принято</span></div>
+    ${next?`<div class="pl-next"><div><span class="xs muted">Шаг ${next.k} · занятие ${next.n}.${next.i+1}${next.i===4?' · итоговый мини-проект недели':''}</span><b>${esc(next.title||'загружаю…')}</b><span class="small"><span class="badge ${PULSE_STATE[next.state][2]}">${icon(PULSE_STATE[next.state][1])} ${PULSE_STATE[next.state][0]}</span></span>
+      ${before?`<span class="xs muted">Шаг относится к занятию ${next.n}.${next.i+1} (уроки ${esc((W[next.n-1].days[next.i].learn||[]).map(x=>x.split(' ')[0]).join(', '))}). Открыть и сделать его можно уже сейчас — засчитается, когда будет пройдено и само занятие.</span>`:''}</div>
+      <button class="btn btn-gold" type="button" data-day="${next.n}:${next.i}" data-step="${pulseKey(next.i)}">${icon('hammer')} ${next.state==='todo'?'Открыть шаг':'Продолжить шаг'}</button></div>`:`<div class="note">${icon('trophy')} Все 15 шагов Pulse Lite приняты.</div>`}
+    <div class="pl-chips" role="list">${st.map(chip).join('')}</div>
+    ${full?`<ol class="pl-list">${st.map(x=>`<li class="${x.state}"><button class="btn btn-ghost btn-sm" type="button" data-day="${x.n}:${x.i}" data-step="${pulseKey(x.i)}"><b>${x.k}. ${esc(x.title||'…')}</b><small>занятие ${x.n}.${x.i+1} · ${PULSE_STATE[x.state][0]}</small></button></li>`).join('')}</ol>`:''}
+    <p class="xs muted">Код каждого шага пишешь на сайте: сначала автотесты, затем проверка ИИ-наставника — шаг принят с его «верно».</p></section>`;
 }
 function courseOutline(){
   if(location.protocol==='file:')return'';
@@ -2248,6 +2284,7 @@ function openWeek(n){
   <div class="sheet-body" style="${wc(p)}"><p class="lead" style="font-size:17px">${esc(w.goal)}</p>
     <div class="two"><div><b>Что показать</b>${esc(w.artifact)}</div><div><b>Практика для проекта</b>${esc(w.project)}</div></div>
     <div class="block"><h3>${icon('list')} Квесты недели</h3><div class="daylist">${w.days.map((d,i)=>{const l=state.days[dkey(n,i)],done=l?.completed;const cn=dayCourse(n,i),cc=cn.length?stepikCount(cn):null;return`<button class="dayrow ${done?'done':''} ${i===4?'boss-day':''}" ${cn.length?`data-go="u${lsId(courseNext(cn))}/next" title="Открыть урок курса на первом нерешённом шаге"`:`data-day="${n}:${i}"`}><span class="dn"><span>${done?icon('check'):i===4?icon('swords'):i+1}</span></span><span style="min-width:0"><b>${esc(d.title)}</b><small>${fmtDay(scheduled(n,i))} · ${cn.length?`уроки курса ${cn.join(', ')} · решено ${cc.solved}${cc.total?' из '+cc.total:''}`:i===4?'экзамен и защита':`от ${PLAN_MIN} ч`}${l?.minutes?' · записано '+esc(l.minutes)+' мин':''}${l&&!done?' · в работе':''}</small></span><span class="xp">${done?'✓ ':''}+${dayXp(i)} XP</span></button>`}).join('')}</div></div>
+    ${PULSE_WEEKS.includes(n)?`<div class="block"><h3>${icon('hammer')} Pulse Lite этой недели</h3><div class="pl-week">${pulseSteps().filter(x=>x.n===n).map(x=>`<button class="btn btn-sm pl-wk ${x.state}" type="button" data-day="${x.n}:${x.i}" data-step="${pulseKey(x.i)}">${icon(PULSE_STATE[x.state][1])} ${x.n}.${x.i+1} · ${esc(x.title||'…')}</button>`).join('')}</div></div>`:''}
     ${drillHtml(w,true)}
     <div class="boss"><h3>${icon('swords')} Босс недели · проверка</h3><span class="eyebrow">Пятый день · H0 до завершения попытки</span>
       <div><strong>Самостоятельная задача</strong><p>${esc(w.exam)}</p></div><div><strong>Поиск ошибки</strong><p>${esc(w.debug)}</p></div>
