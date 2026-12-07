@@ -648,6 +648,25 @@ details.iv[open]>summary{border-bottom:1px solid var(--line);background:var(--su
 /* narrow phones: the current part with its name, the others by number */
 @media (max-width:440px){.op-link:not(.cur){padding:0 3px}.op-link:not(.cur) .op-t{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
 @keyframes paneIn{from{transform:translateX(10px)}to{transform:none}}
+/* «Повторение дня» */
+.rv{display:grid;gap:20px;width:100%;max-width:920px;margin:0 auto}
+.rv-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
+.rv-progress{flex:1 1 240px;display:grid;gap:6px}
+.rv-topic{display:grid;gap:4px}
+.rv-topic h2{margin:0}
+.rv-steps{gap:6px}
+.rv-step{padding:4px 11px;border-radius:999px;border:1px solid var(--line);font-size:13px;color:var(--muted)}
+.rv-step.cur{border-color:var(--ink);color:var(--ink);font-weight:650}
+.rv-step.ok{border-color:transparent;background:var(--ok-soft);color:var(--ok)}
+.rv-step.bad{border-color:transparent;background:var(--bad-soft);color:var(--bad)}
+.rv .ls-opt.right,.rv .opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.rv-next{border-top:1px solid var(--line);padding-top:14px}
+.rv-say{width:100%;min-height:120px;font:16px/1.55 var(--font-body)}
+.rv-marks{display:inline-flex;gap:4px;flex:none}
+.rv-mark{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%}
+.rv-mark .i{width:13px;height:13px}
+.rv-mark.ok{background:var(--ok-soft);color:var(--ok)}
+.rv-mark.bad{background:var(--bad-soft);color:var(--bad)}
 
 /* forms */
 .formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
@@ -1239,7 +1258,6 @@ textarea.editor,textarea.answer,textarea.stdin{font-variant-ligatures:none!impor
 <dialog class="sheet" id="roadmapDialog" aria-labelledby="rmTitle"></dialog>
 <dialog class="sheet" id="scoreDialog" aria-labelledby="scoreTitle"></dialog>
 <dialog class="sheet" id="gateDialog" aria-labelledby="gateTitle"></dialog>
-<dialog class="sheet narrow" id="reviewDialog" aria-labelledby="reviewTitle"></dialog>
 <dialog class="sheet" id="settingsDialog" aria-labelledby="settingsTitle"></dialog>
 <dialog class="sheet narrow" id="confirmDialog" aria-labelledby="confirmTitle"></dialog>
 <dialog class="celebrate" id="celebrateDialog" aria-labelledby="celTitle"></dialog>
@@ -1413,7 +1431,7 @@ function validate(x){
   const pct=v=>Number.isFinite(Number(v))?Math.max(0,Math.min(100,Math.round(Number(v)))):0,cnt=v=>Math.max(0,Math.min(9999,parseInt(v)||0));
   if(validObj(x.quiz))for(const[k,v]of Object.entries(x.quiz)){if(!/^w([1-9]|[1-3][0-9]|4[0-4])d[1-5]$/.test(k)||!validObj(v))continue;d.quiz[k]={first:pct(v.first),best:pct(v.best),last:pct(v.last),attempts:cnt(v.attempts),date:dateValid(v.date)?v.date:'',ver:text(v.ver).slice(0,40),...(Array.isArray(v.qs)?{qs:v.qs.slice(0,40).map(s=>s===1||s===2||s===3?s:0)}:{})}}
   if(validObj(x.tasks))for(const[k,v]of Object.entries(x.tasks)){if(!/^w([1-9]|[1-3][0-9]|4[0-4])d[1-5]t([1-9]|0[1-9]|1[0-9]|b[1-9]|p)$/.test(k)||!validObj(v))continue;d.tasks[k]={passed:v.passed===true,attempts:cnt(v.attempts),hint:/^H[0-4]$/.test(v.hint)?v.hint:'H0',code:text(v.code).slice(0,5000),date:dateValid(v.date)?v.date:'',...(v.lvl===1||v.lvl===2||v.lvl===3?{lvl:v.lvl}:{}),...(v.passed===true&&dateValid(v.sd)?{sd:v.sd}:{})}}
-  if(validObj(x.reviews))for(const[k,v]of Object.entries(x.reviews)){if(!/^w([1-9]|[1-3][0-9]|4[0-4])d[1-5]@\d{4}-\d{2}-\d{2}\+(1|3|7|14)$/.test(k)||!validObj(v)||!dateValid(v.date))continue;d.reviews[k]={date:v.date,outcome:v.outcome==='passed'?'passed':'repeat',note:text(v.note),attempts:Array.isArray(v.attempts)?v.attempts.filter(a=>validObj(a)&&dateValid(a.date)).map(a=>({date:a.date,outcome:a.outcome==='passed'?'passed':'repeat',note:text(a.note)})):[]};}
+  if(validObj(x.reviews))for(const[k,v]of Object.entries(x.reviews)){if(!/^w([1-9]|[1-3][0-9]|4[0-4])d[1-5]@\d{4}-\d{2}-\d{2}\+(1|3|7|14)$/.test(k)||!validObj(v)||!dateValid(v.date))continue;d.reviews[k]={date:v.date,outcome:v.outcome==='passed'?'passed':'repeat',note:text(v.note),attempts:Array.isArray(v.attempts)?v.attempts.filter(a=>validObj(a)&&dateValid(a.date)).map(a=>({date:a.date,outcome:a.outcome==='passed'?'passed':'repeat',note:text(a.note)})):[],...(Array.isArray(v.cards)?{cards:v.cards.filter(c=>validObj(c)&&['q','t','e'].includes(c.t)).slice(0,6).map(c=>({t:c.t,ok:c.ok===true}))}:{})};}
   /* learner notes: warm-up answers, project step ticks, code in the editors, unsaved journal entries and opened lesson steps */
   const dayKey=/^w([1-9]|[1-3][0-9]|4[0-4])d[1-5]$/,taskKey=/^w([1-9]|[1-3][0-9]|4[0-4])d[1-5]t([1-9]|0[1-9]|1[0-9]|b[1-9]|p)$/,nt=validObj(x.notes)?x.notes:{};
   /* AI review of a task (w1d2t03), the warm-up (w1d2:warm), the interview answers (w1d2:iv), the lesson journal (w1d2:log) or the week check (w3d5:week): verdict, feedback, next step, date, hash of the checked answer */
@@ -1502,6 +1520,7 @@ function autoComplete(){
 const TT={last:Date.now(),acc:0};
 for(const ev of['keydown','pointerdown','scroll','input'])addEventListener(ev,()=>{TT.last=Date.now()},{passive:true,capture:true});
 function timeDay(){
+  if(view==='review')return null;
   if(view==='lesson'&&lesson)return dkey(lesson.n,lesson.i);
   if(view==='lessons'&&RL.id){const d=lsMeta()?.[RL.id]?.days;if(d?.length)return d[0]}
   const q=nextQuest();return q.allDone?null:dkey(q.w.n,q.i)}
@@ -1573,9 +1592,9 @@ function canPass(p){const g=state.gates[p.id]||{};return p.gate.every((_,i)=>g[i
 function reconcilePassed(){for(const p of PH)if(state.passed[p.id]&&!canPass(p))state.passed[p.id]=false;}
 function scoreTotal(s){return s&&weights.every(([k,,m])=>s[k]!==''&&s[k]!==undefined&&Number.isFinite(Number(s[k]))&&Number(s[k])>=0&&Number(s[k])<=m)&&String(s.evidence||'').trim().length>=20&&dateValid(s.date)?weights.reduce((a,[k])=>a+Number(s[k]),0):null}
 const scoreBadge=s=>{const n=scoreTotal(s);return n===null?'<span class="badge neutral">Нет проверки</span>':`<span class="badge ${n>=80?'':n>=60?'yellow':'red'}">${n}/100 · ${n>=80?'зелёный':n>=60?'жёлтый':'красный'}</span>`};
-/* spaced reviews of completed lessons at +1, +3, +7 and +14 days. A lesson passed on Stepik (docs «Stepik») was learned
-   before its date here, so it gets none — reviews already recorded for it are kept */
-function reviewItems(){return completed().flatMap(x=>[1,3,7,14].map(interval=>{const key=`${x.id}@${x.log.date}+${interval}`,r=state.reviews[key];return{key,x,interval,passed:r?.outcome==='passed',due:r?.outcome==='repeat'&&dateValid(r.date)?add(r.date,1):add(x.log.date,interval),record:r}}).filter(it=>it.record||x.log.docs!=='Stepik')).sort((a,b)=>a.due.localeCompare(b.due))}
+/* spaced reviews of completed lessons at +1, +3, +7 and +14 days from the journal date (the next day after a failed one).
+   Lessons recorded from Stepik get them too: «Повторение дня» takes them after the lessons learned here */
+function reviewItems(){return completed().flatMap(x=>[1,3,7,14].map(interval=>{const key=`${x.id}@${x.log.date}+${interval}`,r=state.reviews[key];return{key,x,interval,passed:r?.outcome==='passed',due:r?.outcome==='repeat'&&dateValid(r.date)?add(r.date,1):add(x.log.date,interval),record:r}})).sort((a,b)=>a.due.localeCompare(b.due))}
 function nextQuest(){const w=W[state.activeWeek-1],i=w.days.findIndex((_,k)=>!state.days[dkey(w.n,k)]?.completed);return{w,i:i<0?4:i,allDone:i<0}}
 
 /* ---------- XP, levels, streaks, achievements: derived only from journal records ---------- */
@@ -1657,12 +1676,14 @@ function hud(){
     <button class="icon-btn hide-s" data-action="theme" aria-label="${isDark()?'Включить светлую тему':'Включить тёмную тему'}">${icon(isDark()?'sun':'moon')}</button>
     <button class="icon-btn" data-action="settings" aria-label="Настройки и резервная копия">${icon('sliders')}</button>`;
 }
-function nav(){const html=VIEWS.map(([id,t,ic,short])=>`<button class="tab" data-view="${id}" ${view===id||view==='lessons'&&id==='today'?'aria-current="page"':''} aria-label="${t}">${icon(ic)}<span class="${short?'full':''}">${t}</span>${short?`<span class="short">${short}</span>`:''}</button>`).join('');$('#tabs').innerHTML=html;$('#dock').innerHTML=html}
-const VIEW_FN={today:viewToday,lessons:viewLessons,map:viewMap,log:viewLog,projects:viewProjects,rules:viewRules,library:viewLibrary};
+function nav(){const html=VIEWS.map(([id,t,ic,short])=>`<button class="tab" data-view="${id}" ${view===id||(view==='lessons'||view==='review')&&id==='today'?'aria-current="page"':''} aria-label="${t}">${icon(ic)}<span class="${short?'full':''}">${t}</span>${short?`<span class="short">${short}</span>`:''}</button>`).join('');$('#tabs').innerHTML=html;$('#dock').innerHTML=html}
+const VIEW_FN={today:viewToday,lessons:viewLessons,review:viewReview,map:viewMap,log:viewLog,projects:viewProjects,rules:viewRules,library:viewLibrary};
 function render(enter=false){
   if(authNeeded()&&(!auth||authView.recovery)){document.body.classList.add('locked');$('#view').innerHTML=`<div class="view">${viewAuth()}</div>`;return}
   document.body.classList.remove('locked');
   nav();hud();
+  /* the day's review keeps what is being typed: a background redraw waits until the field loses focus */
+  if(view==='review'&&!RV.paint){const pg=$('#rvPage'),a=document.activeElement;if(pg&&a&&pg.contains(a)&&a.matches('textarea,input'))return}
   if(view==='lesson'){if(lesson){if($('#lessonPage'))lessonChrome();else mountLesson();return}view='today'}
   let html=VIEW_FN[view]();
   if(!storageOk&&!cloud.on)html=`<div class="note warn">Локальное сохранение недоступно. Используй экспорт JSON для сохранения записей.</div>`+html;
@@ -1731,11 +1752,7 @@ function viewToday(){
   ${pulseHtml()}
   ${courseOutline()}
   <div class="grid-2">
-    <section class="panel stack">
-      <div class="section-head"><div class="stack" style="gap:4px"><span class="eyebrow">${icon('recall')} Ежедневные квесты</span><h2>Повторения</h2></div><span class="badge gold">+${XP.review} XP за каждое</span></div>
-      ${now.length?`<div class="dq">${now.slice(0,6).map(dqRow).join('')}</div>${now.length>6?`<button class="btn btn-ghost btn-sm" data-view="log">Ещё ${now.length-6} в журнале ${icon('right')}</button>`:''}`:`<div class="empty">${due.length?`На сегодня всё. Следующее повторение — ${fmt(due[0].due)}.`:'Сроков повторения пока нет. После выполнения занятия появятся даты +1, +3, +7 и +14 дней.'}</div>`}
-      <p class="xs muted">Повторение — active recall: сначала ответ или решение по памяти, затем сверка.</p>
-    </section>
+    ${rvTodayHtml()}
     <section class="panel hero-card">
       <div class="hero-top"><span class="avatar">${shield()}<b>${esc(ME[0])}</b></span><div><h3>${esc(ME)}</h3><div class="rank">${esc(rank())} · уровень ${lv.L}</div><div class="xs muted num">${num(x.total)} XP всего · лучшая серия ${st.best} ${plural(st.best,'день','дня','дней')}</div></div></div>
       <div class="meter gold" aria-label="До следующего уровня ${num(lv.need-lv.into)} XP"><span style="width:${(lv.pct*100).toFixed(1)}%"></span></div>
@@ -1757,7 +1774,6 @@ function viewToday(){
       <button class="btn" data-view="map">${icon('map')} Открыть карту маршрута</button></section>
   </div>`;
 }
-function dqRow(r){const late=r.due<today();return`<div class="dq-row ${late?'late':''}" style="${wc(r.x.w.phase)}"><span class="dq-ico">${icon('recall')}</span><span class="dq-txt"><b>Н${r.x.w.n} · ${esc(r.x.d.title)}</b><small>${late?'просрочено с '+fmt(r.due):'сегодня'} · ${r.record?.outcome==='repeat'?'повторная попытка':'интервал +'+r.interval+' '+plural(r.interval,'день','дня','дней')}</small></span><button class="btn btn-sm btn-primary" data-review="${esc(r.key)}">Вспомнить</button></div>`}
 function achCard(a){return`<div class="ach ${a.got?'got':''}" title="${esc(a.desc)}"><span class="ach-ico">${icon(a.icon)}</span><div style="min-width:0;flex:1"><b>${esc(a.name)}</b><small>${esc(a.desc)}</small>${a.got?'':`<div class="meter gold"><span style="width:${(a.pct*100).toFixed(0)}%"></span></div><small class="num">${num(Math.min(a.value,a.goal))} / ${a.goal}</small>`}</div></div>`}
 
 /* ---------- view: map ---------- */
@@ -1837,13 +1853,13 @@ function viewLog(){
   <div class="stats"><div class="stat"><strong class="num">${done.length}<small>/220</small></strong><span>занятий с доказательствами</span></div><div class="stat"><strong class="num">${num(hours())} ч</strong><span>фактической работы записано</span></div><div class="stat"><strong class="num">${now.length}</strong><span>повторений на сегодня</span></div><div class="stat"><strong class="num">${assessed.length}<small>/44</small></strong><span>недель с оценкой</span></div></div>
   <section class="panel stack"><div class="section-head"><div class="stack" style="gap:4px"><span class="eyebrow">${icon('cal')} ${fmt(state.start)} — ${fmt(scheduled(44,6))}</span><h2>Карта активности</h2></div>${heatLegend()}</div><div class="heat-wrap">${heatmap()}</div></section>
   <div class="grid-2"><section class="panel stack"><h2>Повторить сейчас</h2>${now.length?`<div>${now.slice(0,30).map(reviewRow).join('')}</div>`:'<div class="empty">Сроков повторения пока нет. После выполнения занятия появятся даты +1, +3, +7 и +14 дней.</div>'}${now.length>30?`<p class="small muted">Показаны первые 30 из ${now.length}; после выполнения появятся следующие.</p>`:''}</section>
-    <section class="panel stack"><h2>Ближайшие повторения</h2><div>${pending.filter(r=>r.due>today()).slice(0,8).map(reviewRow).join('')||'<p class="muted small">Пока нет будущих повторений.</p>'}</div><div class="note">Повторение — active recall: сначала ответ или решение по памяти, затем сверка. Неудачную попытку можно назначить снова на следующий день.</div></section></div>
+    <section class="panel stack"><h2>Ближайшие повторения</h2><div>${pending.filter(r=>r.due>today()).slice(0,8).map(reviewRow).join('')||'<p class="muted small">Пока нет будущих повторений.</p>'}</div><div class="note">Повторение — «Повторение дня» на «Сегодня»: вопрос, задача и «объясни своими словами» из самого занятия, по памяти. Тема засчитана, если задача решена и ошибок не больше одной, иначе она вернётся на следующий день.</div></section></div>
   <section class="panel stack"><div class="section-head"><h2>Записи занятий</h2><button class="btn btn-sm" data-action="export">${icon('download')} Резервная копия JSON</button></div>
     <div class="table-wrap"><table class="log"><thead><tr><th>Дата / занятие</th><th>Факт</th><th>Помощь</th><th>Результат и ошибки</th><th>Состояние</th></tr></thead><tbody>${allLogs().sort((a,b)=>String(b.log.date).localeCompare(String(a.log.date))).map(x=>`<tr><td><button class="btn btn-ghost btn-sm" data-day="${x.w.n}:${x.i}" data-step="log">Н${x.w.n} · Д${x.i+1}</button><div class="small muted">${dateValid(x.log.date)?fmt(x.log.date):'Дата не указана'}</div><div>${esc(x.d.title)}</div></td><td class="num">${Number(x.log.minutes)||0} мин</td><td>${esc(x.log.hint||'Не указана')}<br><span class="small muted">${x.log.independence===''||x.log.independence===undefined?'нет оценки':esc(x.log.independence)+'/4'}</span></td><td style="min-width:230px">${esc(x.log.outcome||'Нет результата')}<div class="small muted">${esc(x.log.error||'Ошибки не записаны')}</div>${x.log.commit?`<div class="small">Commit: ${esc(x.log.commit)}</div>`:''}</td><td><span class="badge ${x.log.completed?'':'neutral'}">${x.log.completed?'Выполнено':'В работе'}</span></td></tr>`).join('')||'<tr><td colspan="5">Пока нет записей. Открой занятие и сохрани фактический результат.</td></tr>'}</tbody></table></div></section>
   <section class="panel stack"><h2>Проверки недель</h2>${assessed.length?`<div>${assessed.map(w=>`<div class="review-row"><div><b>Неделя ${w.n} · ${esc(w.title)}</b><small>${fmt(state.scores[w.n].date)} · ${esc(state.scores[w.n].decision||'Решение не записано')}</small><div style="margin-top:6px">${scoreBadge(state.scores[w.n])}</div></div><button class="btn btn-sm" data-score="${w.n}">Открыть</button></div>`).join('')}</div>`:'<p class="muted small">Оценки не выставлены. Записывай проверку после задачи, отладки и объяснения.</p>'}</section>
   <section class="panel stack" id="achievements" style="scroll-margin-top:90px"><div class="section-head"><div class="stack" style="gap:4px"><span class="eyebrow">${icon('trophy')} ${ach.filter(a=>a.got).length}/${ach.length} получено</span><h2>Достижения</h2></div><span class="badge gold">${num(xpParts().total)} XP</span></div><div class="ach-grid">${ach.map(achCard).join('')}</div></section>`;
 }
-function reviewRow(r){return`<div class="review-row"><div><b>Н${r.x.w.n} · ${esc(r.x.d.title)}</b><small>${fmt(r.due)} · ${r.record?.outcome==='repeat'?'повторная попытка':'интервал +'+r.interval+' '+plural(r.interval,'день','дня','дней')}</small></div><button class="btn btn-sm" data-review="${esc(r.key)}">Проверить</button></div>`}
+function reviewRow(r){const now=r.due<=today(),last=r.record?.cards;return`<div class="review-row"><div><b>Н${r.x.w.n} · ${esc(r.x.d.title)}</b><small>${fmt(r.due)} · ${r.record?.outcome==='repeat'?'повтор после ошибки':'интервал +'+r.interval+' '+plural(r.interval,'день','дня','дней')}${rvStepik(r)?' · пройдено на Stepik':''}</small></div>${last?`<span class="rv-marks" title="Прошлая попытка">${rvMarks(last)}</span>`:''}${now?`<button class="btn btn-sm" data-view="review">Повторить</button>`:''}</div>`}
 function heatLegend(){const sw=c=>`<i class="${c}"></i>`;return`<div class="heat-legend"><span>меньше</span>${sw('')}${sw('l1')}${sw('l2')}${sw('l3')}<span>больше</span>${sw('l3 goal')}<span>план часов выполнен</span>${sw('sk')}<span>Stepik</span>${sw('pz')}<span>пауза</span></div>`}
 /* one calendar day of study: minutes on the site (before the site counted them — the journal minutes), the plan,
    code tasks solved, journal entries, reviews; lessons recorded from Stepik are marked apart and carry no minutes */
@@ -1931,7 +1947,7 @@ function viewRules(){
       <p class="small">Сумма — 100. Оценки вручную вводит проверяющий на основе кода, тестов, объяснения и отладки. Без этих данных итог не считается. Работу с документацией фиксируй в доказательствах; часы — отдельно.</p><div class="row"><span class="badge">80–100 · зелёный</span><span class="badge yellow">60–79 · повторить часть</span><span class="badge red">0–59 · повторить тему</span></div></section>
     <section class="panel stack"><h2>Еженедельная проверка</h2><ol class="steps">${['Передать темы, фактические часы, самостоятельную задачу, участок проекта, коммиты и ошибки.','Короткий тест по текущим и старым темам.','Новая задача без ИИ, затем поиск ошибки.','Объяснение понятия своими словами и защита решения.','Проверка проекта, тестов, Git и документации.','Разбор повторяющихся ошибок; план следующих пяти дней.'].map(t=>`<li>${t}</li>`).join('')}</ol>
       <div class="intervals" aria-label="Повторения через 1, 3, 7 и 14 дней"><div class="iv start"><b>${icon('check')}</b>занятие</div>${[1,3,7,14].map(n=>`<div class="iv"><b>+${n}</b>${plural(n,'день','дня','дней')}</div>`).join('')}</div>
-      <div class="note">Повторения назначаются от фактической даты выполненного занятия: через 1, 3, 7 и 14 дней.</div></section>
+      <div class="note">Повторения назначаются от фактической даты выполненного занятия: через 1, 3, 7 и 14 дней. Каждое — тема в «Повторении дня» на «Сегодня»: вопрос, задача и «объясни своими словами» из этого занятия, до трёх тем в день.</div></section>
   </div>
   <section class="panel stack"><div class="section-head"><h2>Как начисляется опыт</h2><span class="badge gold">${icon('star')} только из записей журнала</span></div>
     <div class="grid-2"><table class="xp-table"><tbody><tr><td>Занятие с доказательствами (дни 1–4)</td><td>+${XP.lesson} XP</td></tr><tr><td>Экзаменационный день (день 5)</td><td>+${XP.exam} XP</td></tr><tr><td>Бонус за самостоятельность 0–4</td><td>+${XP.ind} XP за уровень</td></tr><tr><td>Успешное повторение +1/+3/+7/+14</td><td>+${XP.review} XP</td></tr><tr><td>Тест занятия на 80%+ (лучший результат)</td><td>+${XP.quiz} XP</td></tr><tr><td>Лёгкая задача: без подсказок / H1–H2 / H3</td><td>+${TASK_XP[1].join(' / ')} XP</td></tr><tr><td>Средняя задача: без подсказок / H1–H2 / H3</td><td>+${TASK_XP[2].join(' / ')} XP</td></tr><tr><td>Сложная задача: без подсказок / H1–H2 / H3</td><td>+${TASK_XP[3].join(' / ')} XP</td></tr><tr><td>Проект дня по тестам: без подсказок / H1–H2 / H3</td><td>+${TASK_XP.project.join(' / ')} XP</td></tr></tbody></table>
@@ -2718,15 +2734,221 @@ function openGate(id){
   <div class="sheet-foot"><button class="btn" data-close="gateDialog">Закрыть</button><span class="spacer"></span><button class="btn ${state.passed[p.id]?'':'btn-gold'}" data-pass="${p.id}">${state.passed[p.id]?'Снять отметку проверки':icon('crown')+' Зафиксировать проверку этапа'}</button></div>`;
   show('gateDialog');
 }
-function openReview(key){
-  const r=reviewItems().find(x=>x.key===key);if(!r)return;
-  $('#reviewDialog').innerHTML=`<div class="band" style="${wc(r.x.w.phase)}"></div>
-  <div class="sheet-head"><div class="t"><span class="eyebrow">${icon('recall')} Active recall · +${r.interval} ${plural(r.interval,'день','дня','дней')}</span><h2 id="reviewTitle">${esc(r.x.d.title)}</h2></div>${closeBtn('reviewDialog')}</div>
-  <div class="sheet-body" style="${wc(r.x.w.phase)}"><p>Сначала без старого решения объясни тему и реши похожую небольшую задачу. Затем сверь ответ и назови ошибку.</p><ul class="checks">${r.x.w.questions.map(q=>`<li>${icon('bulb')}<span>${esc(q)}</span></li>`).join('')}</ul><div class="note">Исходная практика: ${esc(r.x.d.task)}</div>
-    <form id="reviewForm" data-key="${esc(key)}"><div class="formgrid"><label>Фактическая дата<input id="r-date" type="date" name="date" max="${today()}" value="${today()}"></label><label>Результат<select id="r-out" name="outcome"><option value="passed">Воспроизвёл и объяснил</option><option value="repeat">Нужна повторная попытка завтра</option></select></label><label class="full">Что проверил и что получилось<textarea id="r-note" name="note" required minlength="10" placeholder="Ответ / задача / ошибка / что повторить."></textarea></label></div><div class="error" id="reviewError" role="alert" style="margin-top:10px"></div></form>
-    ${r.record?.attempts?.length?`<div class="block"><h3>Предыдущие попытки</h3>${r.record.attempts.map(a=>`<p class="small"><b>${fmt(a.date)}:</b> ${esc(a.note)}</p>`).join('')}</div>`:''}</div>
-  <div class="sheet-foot"><button class="btn" data-close="reviewDialog">Закрыть</button><span class="spacer"></span><button class="btn btn-gold" type="submit" form="reviewForm">${icon('check')} Сохранить повторение</button></div>`;
-  show('reviewDialog');
+/* ---------- «Повторение дня» (#review): a question, a task and an explanation from the lesson itself, checked by the site ----------
+   Every due review (+1/+3/+7/+14 days after the lesson, the next day after a failed one) becomes up to three cards from its own lesson:
+   a test question, a task with autotests and an interview question to answer in one's own words. Weak spots go first: questions that
+   were answered wrong, tasks solved with H2+ hints or after many tries. Up to RV_TOPICS topics a day, «Ещё» takes the next ones.
+   A topic counts when its task passes the tests and at most one other card is wrong; otherwise it comes back the next day.
+   The answers inside a day's session stay on this device (ui.rv); the result of a topic is a review record and is synced. */
+const RV_TOPICS=3,RV_NAME={q:'вопрос',t:'задача',e:'объяснение'},RV_EYEBROW={q:['target','Вопрос'],t:['code','Задача'],e:['bulb','Объясни своими словами']};
+const RV={cur:null,show:null,reveal:null,out:{},busy:'',msg:'',tried:new Set(),load:false,paint:false};
+function rvState(){const t=today();if(ui.rv?.date!==t||!ui.rv.res){ui.rv={date:t,n:RV_TOPICS,res:{},code:{},ans:{},tries:{}};saveUI()}return ui.rv}
+const rvStepik=r=>r.x.log.docs==='Stepik';
+/* how shaky a lesson is: questions answered wrong, tasks solved with H2+ hints or after 3+ tries (breaks ties in the queue) */
+function rvWeak(r){const id=r.x.id;let n=(state.quiz[id]?.qs||[]).filter(s=>s===2||s===3).length;
+  for(const[k,v]of Object.entries(state.tasks))if(k.startsWith(id+'t')&&(HINT_RANK(v.hint)>=2||v.attempts>=3))n++;return n}
+/* due today: lessons learned on this site before the ones recorded from Stepik, the longest waiting first */
+function rvQueue(){const t=today();return reviewItems().filter(r=>!r.passed&&r.due<=t).sort((a,b)=>rvStepik(a)-rvStepik(b)||a.due.localeCompare(b.due)||rvWeak(b)-rvWeak(a))}
+const rvDone=()=>reviewItems().filter(r=>r.record?.date===today()&&Array.isArray(r.record.cards));
+function rvSession(){
+  const st=rvState(),done=rvDone(),q=rvQueue().filter(r=>!RV.tried.has(r.key)||rvCards(r)),list=q.slice(0,Math.max(0,st.n-done.length));
+  return{done,list,rest:q.length-list.length,next:reviewItems().find(r=>!r.passed&&r.due>today())?.due||null};
+}
+/* the cards of a topic, the same all day: the weakest items first (H3/H4 hints, many tries, wrong answers), then in turn with the interval */
+function rvCards(r){
+  const{x}=r,n=x.w.n,i=x.i,L=lessonData(n,i);if(!L)return null;
+  const turn=Math.max(0,[1,3,7,14].indexOf(r.interval))+parseInt(h53(r.key).slice(-4),36);
+  const pick=(list,skip)=>{list=list.filter(c=>c!==skip);if(!list.length)return null;const top=Math.max(...list.map(c=>c.weak)),pool=list.filter(c=>c.weak===top);return pool[turn%pool.length]};
+  let qs,ts;
+  if(L.stepik?.length){
+    const les=L.stepik.map(num=>RL.lessons[lsId(num)]);if(les.some(l=>!l))return null;
+    qs=les.flatMap(l=>l.steps.filter(s=>(s.type==='choice'&&s.options?.length)||((s.type==='input'||s.type==='predict')&&s.answer!==undefined)).map(s=>{const rec=lsRec(l.id,s.id);return{t:'q',src:'ls',l,s,weak:(rec.ok?0:2)+(rec.n>1?1:0)}}));
+    ts=les.flatMap(l=>l.steps.filter(s=>s.type==='task'&&s.tests?.length).map(s=>{const rec=lsRec(l.id,s.id);return{t:'t',src:'ls',l,s,weak:(rec.h||0)*2+(rec.n>=3?1:0)+(rec.ok?0:1)}}));
+  }else{
+    const marks=state.quiz[x.id]?.qs||[];
+    qs=(L.quiz||[]).map((q,k)=>({t:'q',src:'quiz',x:q,k,weak:marks[k]===3?2:marks[k]===2?1:0}));
+    ts=(L.tasks||[]).filter(t=>['io','fn','sql'].includes(t.kind)&&t.tests?.length).map(t=>{const rec=state.tasks[taskId(n,i,t)];return{t:'t',src:'task',x:t,weak:Math.max(0,HINT_RANK(rec?.hint))*2+(rec?.attempts>=3?1:0)+(rec?.passed?0:1)}});
+  }
+  const q1=pick(qs),task=PY_OK?pick(ts):null,iv=L.interview?.length?{t:'e',q:L.interview[turn%L.interview.length]}:null;
+  const cards=[q1,task||pick(qs,q1),iv||(task?pick(qs,q1):null)].filter(Boolean).map((c,j)=>({...c,k:`${r.key}#${j}`,r}));
+  return cards.length?cards:null;  /* nothing to ask: the topic is left out of the session */
+}
+/* the material of the topics: the weeks' lessons and, for weeks 1–6, their course lessons */
+function rvLoad(list){
+  if(RV.load)return;RV.load=true;
+  const weeks=[...new Set(list.map(r=>r.x.w.n))].filter(n=>hasContent(n)&&!contentData[n]);
+  Promise.all(weeks.map(n=>loadContent(n).catch(()=>null))).then(()=>{
+    const ids=[...new Set(list.flatMap(r=>lessonData(r.x.w.n,r.x.i)?.stepik||[]).map(lsId))].filter(id=>!RL.lessons[id]);
+    return Promise.all(ids.map(id=>getContent(`lessons/${id}.json`).then(d=>{RL.lessons[d.id]=d}).catch(()=>null)));
+  }).finally(()=>{for(const r of list)RV.tried.add(r.key);RV.load=false;if(view==='review')rvPaint(false)});
+}
+/* a topic's result: the task must pass, and at most one other card may be wrong */
+function rvRecord(r,cards){
+  const st=rvState(),res=cards.map(c=>({t:c.t,ok:!!st.res[c.k]?.ok})),task=res.find(c=>c.t==='t'),wrong=res.filter(c=>c.t!=='t'&&!c.ok).length;
+  const outcome=(!task||task.ok)&&wrong<=1?'passed':'repeat',note=`Повторение дня: ${res.map(c=>`${RV_NAME[c.t]} ${c.ok?'✓':'✗'}`).join(', ')}.`;
+  const old=state.reviews[r.key];state.reviews[r.key]={date:today(),outcome,note,attempts:[...(old?.attempts||[]),{date:today(),outcome,note}],cards:res};
+  return outcome;
+}
+/* topics whose cards were all answered but not recorded (the page was closed before «Дальше») */
+function rvSweep(list){const st=rvState();let any=false;
+  for(const r of list){const cards=rvCards(r);if(cards&&cards.every(c=>st.res[c.k])&&!cards.some(c=>c.k===RV.show)){rvRecord(r,cards);any=true}}
+  if(any)persist();return any}
+function rvPaint(top=true){if(view!=='review')return;RV.paint=true;try{render()}finally{RV.paint=false}if(top)window.scrollTo({top:0,behavior:'instant'})}
+const rvTopicLine=r=>`Н${r.x.w.n}.${r.x.i+1} · ${esc(r.x.d.title)}`;
+const rvWhen=r=>`${r.due<today()?'просрочено с '+fmt(r.due,false):'сегодня'} · ${r.record?.outcome==='repeat'?'повтор после ошибки':'+'+r.interval+' '+plural(r.interval,'день','дня','дней')}${rvStepik(r)?' · пройдено на Stepik':''}`;
+const rvMarks=cards=>cards.map(c=>`<span class="rv-mark ${c.ok?'ok':'bad'}" title="${RV_NAME[c.t]}: ${c.ok?'верно':'ошибка'}">${c.ok?icon('check'):icon('x')}</span>`).join('');
+
+/* «Сегодня»: what the day's review holds */
+function rvTodayHtml(){
+  const s=rvSession(),st=rvState(),started=s.list.some(r=>(rvCards(r)||[]).some(c=>st.res[c.k])),passed=s.done.filter(r=>r.record.outcome==='passed').length;
+  const body=s.list.length?`${s.done.length?`<p class="small">Готово ${s.done.length} из ${s.done.length+s.list.length}: засчитано ${passed}.</p>`:''}<div class="dq">${s.list.map(r=>`<div class="dq-row ${r.due<today()?'late':''}" style="${wc(r.x.w.phase)}"><span class="dq-ico">${icon('recall')}</span><span class="dq-txt"><b>${rvTopicLine(r)}</b><small>${rvWhen(r)}</small></span></div>`).join('')}</div>
+      <div class="row"><button class="btn btn-gold" data-view="review">${icon('play')} ${started||s.done.length?'Продолжить повторение':'Начать повторение'}</button><span class="small muted">${s.list.length} ${plural(s.list.length,'тема','темы','тем')} · около ${s.list.length*8} мин${s.rest?` · в очереди ещё ${s.rest}`:''}</span></div>`
+    :s.done.length?`<div class="empty">Повторение дня готово: засчитано ${passed} из ${s.done.length}.${s.rest?` В очереди ещё ${s.rest} ${plural(s.rest,'тема','темы','тем')}.`:s.next?` Следующее — ${fmt(s.next)}.`:''}</div>${s.rest?`<div class="row"><button class="btn" data-rv="more">${icon('recall')} Ещё ${Math.min(RV_TOPICS,s.rest)} ${plural(Math.min(RV_TOPICS,s.rest),'тема','темы','тем')}</button></div>`:''}`
+    :`<div class="empty">${s.next?`На сегодня всё. Следующее повторение — ${fmt(s.next)}.`:'Сроков повторения пока нет. После выполнения занятия появятся даты +1, +3, +7 и +14 дней.'}</div>`;
+  return`<section class="panel stack" id="review">
+      <div class="section-head"><div class="stack" style="gap:4px"><span class="eyebrow">${icon('recall')} Ежедневный квест</span><h2>Повторение дня</h2></div><span class="badge gold">+${XP.review} XP за тему</span></div>
+      ${body}
+      <p class="xs muted">В каждой теме — вопрос, задача и «объясни своими словами» из самого занятия; ответы проверяет сайт. Тема засчитана, если задача решена и ошибок не больше одной, иначе она вернётся завтра.</p>
+    </section>`;
+}
+
+/* ----- the session page ----- */
+function viewReview(){
+  rvState();let s=rvSession();
+  const missing=s.list.filter(r=>!rvCards(r)&&!RV.tried.has(r.key));
+  if(missing.length){rvLoad(missing);return rvShell(s,`<section class="panel"><div class="empty">${icon('recall')} Загружаю вопросы и задачи…</div></section>`)}
+  if(rvSweep(s.list))s=rvSession();
+  const st=rvState(),cards=s.list.flatMap(r=>rvCards(r)||[]);
+  let c=RV.show&&st.res[RV.show]?cards.find(x=>x.k===RV.show):null;
+  if(!c){RV.show=null;c=cards.find(x=>!st.res[x.k])}
+  RV.cur=c?.k||null;
+  if(!c)return rvShell(s,rvSummaryHtml(s));
+  const topic=c.r,tc=rvCards(topic),j=tc.findIndex(x=>x.k===c.k),res=st.res[c.k],ti=s.done.length+s.list.indexOf(topic)+1,total=s.done.length+s.list.length;
+  const last=j===tc.length-1,lastAll=last&&topic===s.list[s.list.length-1];
+  const html=c.t==='q'?rvQuizHtml(c,res):c.t==='t'?rvTaskHtml(c,res):rvExplainHtml(c,res);
+  return rvShell(s,`<section class="panel stack rv-card" id="rvCard" style="${wc(topic.x.w.phase)}">
+      <div class="rv-topic"><span class="eyebrow">Тема ${ti} из ${total} · ${rvWhen(topic)}</span><h2>${rvTopicLine(topic)}</h2></div>
+      <div class="row rv-steps">${tc.map((x,k)=>`<span class="rv-step ${st.res[x.k]?(st.res[x.k].ok?'ok':'bad'):k===j?'cur':''}">${k+1}. ${RV_NAME[x.t]}</span>`).join('')}</div>
+      <span class="eyebrow">${icon(RV_EYEBROW[c.t][0])} ${RV_EYEBROW[c.t][1]} · карточка ${j+1} из ${tc.length}</span>
+      ${html}
+      ${res?`<div class="row rv-next"><span class="spacer"></span><button class="btn btn-primary" type="button" data-rv="next">${last?(lastAll?'Завершить повторение':'Записать тему и дальше'):'Дальше'} ${icon('right')}</button></div>`:''}
+    </section>`);
+}
+function rvShell(s,inner){
+  const st=rvState(),all=[...s.done.flatMap(r=>r.record.cards.map(()=>1)),...s.list.flatMap(r=>(rvCards(r)||[]).map(c=>st.res[c.k]?1:0))],got=all.filter(Boolean).length;
+  return`<div class="rv" id="rvPage"><header class="view-head"><span class="eyebrow">${icon('recall')} ${fmtDay(today())} · по памяти, без подсказок</span><h1>Повторение дня</h1></header>
+    <div class="rv-bar">${all.length?`<div class="rv-progress"><div class="meter gold"><span style="width:${Math.round(got/all.length*100)}%"></span></div><span class="small muted">${got} из ${all.length} ${plural(all.length,'карточки','карточек','карточек')}</span></div>`:''}<button class="btn btn-ghost btn-sm" data-view="today">${icon('left')} На «Сегодня»</button></div>${inner}</div>`;
+}
+function rvSummaryHtml(s){
+  const passed=s.done.filter(r=>r.record.outcome==='passed').length,more=Math.min(RV_TOPICS,s.rest);
+  return`<section class="panel stack"><h2>${s.done.length?`Готово: засчитано ${passed} из ${s.done.length}`:'Сегодня повторять нечего'}</h2>
+    ${s.done.length?`<div>${s.done.map(r=>`<div class="review-row"><div><b>${rvTopicLine(r)}</b><small>${r.record.outcome==='passed'?`засчитано · +${XP.review} XP`:'вернётся завтра'}</small></div><span class="rv-marks">${rvMarks(r.record.cards)}</span></div>`).join('')}</div>`:''}
+    <p class="small muted">${s.rest?`В очереди ещё ${s.rest} ${plural(s.rest,'тема','темы','тем')}: их можно повторить сейчас или они придут в следующие дни.`:s.next?`Следующее повторение — ${fmt(s.next)}.`:'Новые сроки появятся после следующих занятий.'}</p>
+    <div class="row">${more?`<button class="btn btn-gold" data-rv="more">${icon('recall')} Ещё ${more} ${plural(more,'тема','темы','тем')}</button>`:''}<button class="btn" data-view="today">На «Сегодня»</button></div></section>`;
+}
+const rvVerdict=(ok,extra='')=>`<div class="qwhy">${ok?'<b>Верно.</b>':'<b>Неверно.</b>'} ${extra}</div>`;
+function rvQuizHtml(c,res){
+  const done=!!res,dis=done?'disabled':'',given=res?.given,checked=j=>done&&Array.isArray(given)&&given.includes(j)?'checked':'',cls=done?(res.ok?'ok':'bad'):'';
+  const btn=done?'':`<div class="row"><button class="btn st-submit" type="button" data-rv="check">Проверить</button></div>`;
+  if(c.src==='quiz'){const x=c.x,right=j=>x.t==='one'?j===x.a:x.a.includes(j),multi=String(x.a[0]).includes('\n');
+    const input=x.t==='out'?(multi?`<textarea class="qa-text" data-rv-q rows="${String(x.a[0]).split('\n').length+1}" spellcheck="false" autocapitalize="off" placeholder="Каждая строка вывода — с новой строки" ${dis}>${esc(given??'')}</textarea>`
+        :`<input type="text" class="qa-text" data-rv-q autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="Напиши ответ здесь…" value="${esc(given??'')}" ${dis}>`)
+      :`<div class="opts">${x.opts.map((o,j)=>`<label class="opt ${done&&right(j)?'right':''}"><input type="${x.t==='many'?'checkbox':'radio'}" name="rv-opt" value="${j}" ${checked(j)} ${dis}><span>${md(o)}</span></label>`).join('')}</div>`;
+    return`<div class="st-question">${md(x.q)}</div>${x.code?codeBlock(x.code):''}<div class="st-card qq ${cls}"><h3>${x.t==='out'?'Что выведет программа?':x.t==='many'?'Выбери все подходящие ответы':'Выбери один вариант'}</h3>${input}
+      ${done?rvVerdict(res.ok,`${!res.ok&&x.t==='out'?`Правильный ответ: <code>${esc(x.a[0])}</code>. `:!res.ok?'Верные варианты отмечены. ':''}${md(x.why||'')}`):btn}</div>`;
+  }
+  const s=c.s;
+  if(s.type==='choice'){const right=new Set(Array.isArray(s.right)?s.right:[s.right]),multi=Array.isArray(s.right)&&(s.multiple||s.right.length>1);
+    return`${s.html?`<div class="ls-html">${s.html}</div>`:`<div class="st-question">${md(s.question)}</div>`}<div class="st-card qq ${cls}">${multi?'<p class="small muted">Верных вариантов может быть несколько.</p>':''}<div class="ls-options">${s.options.map((o,j)=>`<label class="ls-opt ${done&&right.has(j)?'right':''}"><input type="${multi?'checkbox':'radio'}" name="rv-opt" value="${j}" ${checked(j)} ${dis}>${s.html?`<span class="ls-html">${o}</span>`:`<code>${esc(o)}</code>`}</label>`).join('')}</div>
+      ${done?rvVerdict(res.ok,`${res.ok?'':'Верные варианты отмечены. '}${s.explain?md(s.explain):''}`):btn}</div>`;
+  }
+  return`${s.type==='predict'?`<div class="st-question">Что выведет программа? Запиши вывод точно, как он появится.</div>${codeBlock(s.code)}`:`<div class="ls-html">${s.html}</div>`}<div class="st-card qq ${cls}">
+    <textarea class="answer qa-text" data-rv-q rows="2" spellcheck="false" autocapitalize="off" placeholder="${s.numeric?'Число…':'Ответ…'}" ${dis}>${esc(given??'')}</textarea>
+    ${done?rvVerdict(res.ok,`Ответ: <code>${esc(s.answer)}</code>. ${s.explain?md(s.explain):''}`):btn}</div>`;
+}
+function rvTaskHtml(c,res){
+  const st=rvState(),done=!!res,ls=c.src==='ls',t=ls?c.s:c.x,io=ls||t.kind==='io',sql=t.kind==='sql',code=st.code[c.k]??t.starter??'',tries=st.tries[c.k]||0,out=RV.out[c.k];
+  const tests=t.tests.some(x=>x.shown)?t.tests.filter(x=>x.shown):t.tests.slice(0,2),sol=ls?t.solution:t.solution?.code;
+  const text=ls?(t.html?`<div class="ls-html">${t.html}</div>`:`<div class="task-text">${paras(t.text||'')}</div>${t.input?`<p><b>Вход:</b> ${md(t.input)}</p>`:''}${t.output?`<p><b>Выход:</b> ${md(t.output)}</p>`:''}`)
+    :`<h3 class="st-title">${esc(t.title)}</h3><div class="task-text">${paras(t.text)}</div>${t.input?`<h4 class="st-sub">${t.kind==='fn'?'Аргументы':'Формат входных данных'}</h4><div class="task-text"><p>${md(t.input)}</p></div>`:''}${t.output?`<h4 class="st-sub">${t.kind==='fn'?'Результат':'Формат выходных данных'}</h4><div class="task-text"><p>${md(t.output)}</p></div>`:''}`;
+  return`${text}
+    <div class="table-wrap"><table class="st-tests"><thead><tr><th>№</th><th>${sql?'База':io?'Входные данные':'Вызов'}</th><th>${sql?'Ожидаемый результат':io?'Выходные данные':'Результат'}</th></tr></thead><tbody>${tests.map((x,j)=>`<tr><td>${j+1}</td><td><pre>${esc(sql?x.db_view:io?showIn(x.in):`${t.fn}(${x.args_repr})`)}</pre></td><td><pre>${esc(sql?x.out_view:io?x.out:x.out_repr)}</pre></td></tr>`).join('')}</tbody></table></div>
+    <div class="st-card"><h3>${sql?'Напиши SQL':t.kind==='fn'?`Напиши функцию <code>${esc(t.fn)}</code>`:'Напиши программу'} <small class="muted">— по памяти, без подсказок</small></h3>
+      <div class="code-ed"><pre class="gutter" aria-hidden="true">${lineNums(code)}</pre><textarea class="editor" data-rv-in="code" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" rows="${Math.min(22,Math.max(6,code.split('\n').length+1))}" aria-label="Код решения" ${done?'readonly':''}>${esc(code)}</textarea></div>
+      ${done?'':`<div class="row"><button class="btn st-submit" type="button" data-rv="run" ${RV.busy?'disabled':''}>${RV.busy==='run'?'Проверяю…':'Проверить тестами'}</button><span class="xs muted">Ctrl/⌘ + Enter</span><span class="spacer"></span><button class="btn btn-ghost btn-sm" type="button" data-rv="give" ${RV.busy?'disabled':''}>Не помню — показать решение</button></div>`}
+      <div class="runout ${out?.cls||''}" ${out?'':'hidden'}>${out?.html||''}</div>
+      ${done?(res.ok?`<div class="note ls-ok">${icon('check')} <b>Решено ${tries>1?`с ${tries}-й попытки`:'с первой попытки'}.</b></div>`:`<div class="note warn"><b>Задача не решена.</b> Разбери эталонное решение — тема вернётся завтра, и задачу нужно будет решить самому.</div>${sol?codeBlock(sol):''}`):''}</div>`;
+}
+function rvExplainHtml(c,res){
+  const st=rvState(),done=!!res,reveal=RV.reveal===c.k,ans=st.ans[c.k]??'',ai=aiOk();
+  const ref=`<div class="note"><b>Ответ курса.</b> ${md(c.q.a)}</div>`;
+  return`<div class="st-question">${md(c.q.q)}</div><p class="small muted">Ответь своими словами за 1–2 минуты: суть, пример и где это важно. ${ai?'Ответ проверит ИИ-наставник.':'Потом сверишь с ответом курса.'}</p>
+    <div class="st-card qq ${done?(res.ok?'ok':'bad'):''}"><textarea class="rv-say" data-rv-in="ans" rows="5" placeholder="Своими словами…" ${done||reveal?'readonly':''}>${esc(ans)}</textarea>
+    ${done?`${res.v?aiResultHtml({v:res.v,f:res.f||'',s:res.s||'',d:today()}):rvVerdict(res.ok,'Отмечено тобой после сверки.')}${ref}`
+      :reveal?`${ref}<div class="row"><span class="small">Сверь со своим ответом:</span><button class="btn btn-sm" type="button" data-rv="self" data-arg="1">${icon('check')} Ответил верно</button><button class="btn btn-sm btn-ghost" type="button" data-rv="self" data-arg="0">Не смог</button></div>`
+      :`<div class="row"><button class="btn st-submit" type="button" data-rv="${ai?'ai':'reveal'}" ${RV.busy?'disabled':''}>${RV.busy==='ai'?'ИИ проверяет…':ai?icon('sparkle')+' Проверить ИИ':'Показать ответ курса'}</button>${ai?`<span class="spacer"></span><button class="btn btn-ghost btn-sm" type="button" data-rv="reveal" ${RV.busy?'disabled':''}>Без ИИ — сверить самому</button>`:''}</div>${RV.msg?`<p class="small muted" role="status">${esc(RV.msg)}</p>`:''}`}</div>`;
+}
+function rvSet(c,res){const st=rvState();st.res[c.k]=res;saveUI();RV.show=c.k;RV.reveal=null;rvPaint(false)}
+async function rvRun(c){
+  const st=rvState(),ls=c.src==='ls',t=ls?c.s:c.x,code=st.code[c.k]??t.starter??'';
+  if(!PY_OK){toast('Проверка кода работает только на сайте.');return}
+  RV.busy='run';RV.out[c.k]={html:`<p class="small muted">${loadingNote()}</p>`};rvPaint(false);
+  const job=ls?{mode:'test',kind:'io',num:!!t.num,code,tests:t.tests.map(x=>({in:x.in,out:x.out}))}
+    :t.kind==='sql'?{mode:'test',kind:'sql',code,check:t.check||null,probes:t.probes||null,tolerate:!!t.tolerate,ordered:!!t.ordered,cols:!!t.cols,tests:t.tests.map(x=>({db:x.db,out:x.out}))}
+    :{mode:'test',kind:t.kind,fn:t.fn,num:!!t.num,code,tests:t.tests.map(x=>t.kind==='io'?{in:x.in,out:x.out}:{args:x.args,out:x.out,raises:x.raises||null,files:!!x.files})};
+  let r;try{r=await pyRun(job,t.kind==='sql'?20000:Math.max(8000,t.tests.length*800))}catch(e){r={fatal:'Python не загрузился: '+e.message+'. Проверь интернет.'}}
+  RV.busy='';st.tries[c.k]=(st.tries[c.k]||0)+1;saveUI();
+  if(r.timeout||r.fatal){RV.out[c.k]={cls:'bad',html:`<p class="error">${r.timeout?'Время вышло: скорее всего, цикл не заканчивается.':esc(r.fatal)}</p>`};rvPaint(false);return}
+  const passed=r.results.filter(x=>x.ok).length,all=passed===r.results.length,bad=r.results.findIndex(x=>!x.ok),io=ls||t.kind==='io';
+  let detail='';
+  if(bad>=0){const x=t.tests[bad],y=r.results[bad];detail=`<div class="fail"><b>Тест ${bad+1}${x.shown?'':' (скрытый)'} не пройден.</b><div class="ex">${t.kind==='sql'?`<div><span>ожидалось</span><pre>${esc(x.out_view)}</pre></div>`:io?`<div><span>ввод</span><pre>${esc(showIn(x.in))}</pre></div><div><span>ожидалось</span><pre>${esc(x.out)}</pre></div>`:`<div><span>вызов</span><pre>${esc(t.fn)}(${esc(x.args_repr)})</pre></div><div><span>ожидалось</span><pre>${esc(x.out_repr)}</pre></div>`}<div><span>получено</span><pre>${esc(y.got)||'—'}</pre></div></div>${y.err?`<div class="codeout err"><span>ошибка</span><pre>${esc(y.err)}</pre></div>`:''}</div>`}
+  RV.out[c.k]={cls:all?'ok':'bad',html:`<div class="tdots">${r.results.map((x,j)=>`<span class="tdot ${x.ok?'ok':'bad'} ${t.tests[j].shown?'':'hid'}">${j+1}</span>`).join('')}</div><p class="small"><b>${passed} из ${r.results.length}</b> ${all?'— все тесты пройдены.':'тестов пройдено. Исправь и проверь снова.'}</p>${detail}`};
+  if(all)rvSet(c,{ok:true,tries:st.tries[c.k]});else rvPaint(false);
+}
+async function rvAi(c){
+  const answer=(rvState().ans[c.k]||'').trim();if(answer.length<15){toast('Напиши ответ хотя бы одним-двумя предложениями.');return}
+  RV.busy='ai';RV.msg='Первый запрос после паузы может идти до минуты: сервер просыпается.';rvPaint(false);
+  try{const d=await aiPost('/api/ai/check',{kind:'interview',topic:c.r.x.d.title,week:weekContext(c.r.x.w.n).slice(0,6000),task:`1. ${c.q.q}`,reference:`1. ${c.q.a}`,answer:`1. ${answer}`});
+    RV.busy='';RV.msg='';rvSet(c,{ok:d.verdict==='верно',v:d.verdict,f:String(d.feedback||'').slice(0,3000),s:String(d.next_step||'').slice(0,1000)});
+  }catch(e){RV.busy='';RV.msg=`${e.message} Можно сверить самому.`;rvPaint(false)}
+}
+function rvCheck(c){
+  const box=$('#rvCard');if(!box)return;let ok,given;
+  if(c.src==='quiz'?c.x.t!=='out':c.s.type==='choice'){
+    given=[...box.querySelectorAll('input[name="rv-opt"]:checked')].map(e=>Number(e.value));if(!given.length){toast('Сначала выбери ответ.');return}
+    const right=c.src==='quiz'?(c.x.t==='one'?[c.x.a]:c.x.a):Array.isArray(c.s.right)?c.s.right:[c.s.right];
+    ok=given.length===right.length&&right.every(v=>given.includes(v));
+  }else{
+    given=box.querySelector('[data-rv-q]')?.value||'';if(!given.trim()){toast('Сначала напиши ответ.');return}
+    if(c.src==='quiz')ok=c.x.a.some(a=>normOut(a)===normOut(given));
+    else{const s=c.s,num=Number(given.trim().replace(',','.'));ok=normOut(given)===normOut(s.answer)||(s.numeric&&Number.isFinite(num)&&Math.abs(num-Number(s.answer))<1e-9)}
+  }
+  rvSet(c,{ok,given:Array.isArray(given)?given:given.slice(0,2000)});
+}
+function rvNext(){
+  const k=RV.show;RV.show=null;RV.reveal=null;RV.msg='';
+  const s=rvSession(),r=s.list.find(x=>(rvCards(x)||[]).some(c=>c.k===k)),cards=r&&rvCards(r),st=rvState();
+  if(r&&cards.every(c=>st.res[c.k])){let out;act(()=>{out=rvRecord(r,cards);persist()});
+    toast(out==='passed'?`Тема засчитана: ${r.x.d.title}.`:`Тема вернётся завтра: ${r.x.d.title}.`,out==='passed'?'recall':null)}
+  rvPaint();
+}
+function rvAction(a,arg){
+  if(a==='more'){const st=rvState();st.n=rvDone().length+RV_TOPICS;saveUI();if(view==='review')rvPaint();else go('review');return}
+  const s=rvSession(),c=s.list.flatMap(r=>rvCards(r)||[]).find(x=>x.k===RV.cur);
+  if(a==='next'){rvNext();return}
+  if(!c||rvState().res[c.k])return;
+  if(a==='check')rvCheck(c);
+  else if(a==='run'){if(!RV.busy)rvRun(c)}
+  else if(a==='give'){RV.out[c.k]=null;rvSet(c,{ok:false,gave:true})}
+  else if(a==='ai'){if(!RV.busy)rvAi(c)}
+  else if(a==='reveal'){if((rvState().ans[c.k]||'').trim().length<15){toast('Сначала ответь сам — хотя бы одним-двумя предложениями.');return}RV.reveal=c.k;RV.msg='';rvPaint(false)}
+  else if(a==='self')rvSet(c,{ok:arg==='1',self:true});
+}
+function rvInput(t){
+  const st=rvState(),k=RV.cur;if(!k)return;
+  if(t.dataset.rvIn==='code'){st.code[k]=t.value.slice(0,5000);t.rows=Math.min(22,Math.max(6,t.value.split('\n').length+1));const g=t.previousElementSibling;if(g?.classList.contains('gutter'))g.textContent=lineNums(t.value)}
+  else st.ans[k]=t.value.slice(0,4000);
+  saveUI();
 }
 function openSettings(){
   $('#settingsDialog').innerHTML=`<div class="sheet-head"><div class="t"><span class="eyebrow">${icon('sliders')} Твой режим</span><h2 id="settingsTitle">Расписание и сохранение</h2></div>${closeBtn('settingsDialog')}</div>
@@ -3413,11 +3635,12 @@ document.addEventListener('click',e=>{
   const ls=e.target.closest('[data-ls-open],[data-ls-back],[data-ls-step],[data-ls-week],[data-ls-answer],[data-ls-check],[data-ls-run],[data-ls-hint],[data-ls-preset],[data-ls-retry],[data-ls-move]');if(ls){if(!ls.disabled)lsClick(ls);return}
   const pl=e.target.closest('[data-plan],[data-plan-own],[data-plan-edit]');if(pl){if(pl.dataset.plan)setPlan(pl.dataset.plan);else if('planOwn'in pl.dataset)setPlan($('#planOwn')?.value);else{planEdit=true;render()}return}
   const goTo=e.target.closest('[data-go]');if(goTo){closeDlg('weekDialog');location.hash=goTo.dataset.go;return}
+  const rvb=e.target.closest('[data-rv]');if(rvb){if(!rvb.disabled)rvAction(rvb.dataset.rv,rvb.dataset.arg);return}
   const aib=e.target.closest('[data-ai]');if(aib){if(!aib.disabled)aiCheck(aib.dataset.ai);return}
   const aid=e.target.closest('[data-ai-draft]');if(aid){if(!aid.disabled)aiDraft(aid.dataset.aiDraft);return}
   const rm=e.target.closest('[data-rm-tick],[data-rm-open],[data-rm-day],[data-rm-week]');if(rm){if(!rm.disabled)rmClick(rm);return}
   const lb=e.target.closest('[data-run],[data-check],[data-hint],[data-solution],[data-answer],[data-snip],[data-qcheck]');if(lb&&!lb.disabled){if(lb.dataset.qcheck!==undefined)checkQuestion(Number(lb.dataset.qcheck));else if(lb.dataset.solution)showSolution(lb.dataset.solution);else if(lb.dataset.run)runTask(lb.dataset.run);else if(lb.dataset.check)checkTask(lb.dataset.check);else if(lb.dataset.answer)checkAnswer(lb.dataset.answer);else if(lb.dataset.snip)runSnippet(lb.dataset.snip);else{const[id,lv]=lb.dataset.hint.split(':');showHint(id,Number(lv))}return}
-  const b=e.target.closest('[data-close],[data-nav],[data-step],[data-session],[data-copy],[data-confirm],[data-view],[data-day],[data-week],[data-score],[data-exam-make],[data-exam-run],[data-exam-grade],[data-gate],[data-current],[data-review],[data-world],[data-mode],[data-remove-pause],[data-pass],[data-theme-set],[data-action]');
+  const b=e.target.closest('[data-close],[data-nav],[data-step],[data-session],[data-copy],[data-confirm],[data-view],[data-day],[data-week],[data-score],[data-exam-make],[data-exam-run],[data-exam-grade],[data-gate],[data-current],[data-world],[data-mode],[data-remove-pause],[data-pass],[data-theme-set],[data-action]');
   if(!b||b.disabled)return;const ds=b.dataset;
   if(ds.confirm)return;
   if(ds.close){closeDlg(ds.close);return}
@@ -3434,7 +3657,6 @@ document.addEventListener('click',e=>{
   if(ds.gate&&!ds.gateCheck){openGate(Number(ds.gate));return}
   if(ds.week){tocToggle(false);openWeek(Number(ds.week));return}
   if(ds.current){const n=Number(ds.current);act(()=>{state.activeWeek=n;persist()});closeDlg('weekDialog');toast('Учебная неделя выбрана; оценки не изменились.',ds.current?'pin':null);return}
-  if(ds.review){openReview(ds.review);return}
   if(ds.world){const id=ds.world;if(listMode()){phaseFilter=id;go('map');return}phaseFilter='all';go('map',{anchor:'world-'+id,top:false});return}
   if(ds.mode){ui.mapMode=ds.mode;if(ds.mode==='map'){search='';statusFilter='all';phaseFilter='all'}saveUI();render();return}
   if(ds.removePause!==undefined){state.pauses.splice(Number(ds.removePause),1);persist();render();openSettings();return}
@@ -3467,6 +3689,7 @@ document.addEventListener('click',e=>{
 document.addEventListener('keydown',editorKey);
 document.addEventListener('input',e=>{
   const t=e.target;
+  if(t.dataset.rvIn){rvInput(t);return}
   if(t.dataset.examField){const ex=state.notes.exam[t.dataset.exam];if(ex){const f=t.dataset.examField;if(/^q\d$/.test(f))ex.ans.q[Number(f[1])]=t.value.slice(0,4000);else ex.ans[f]=t.value.slice(0,12000);persistSoon()}return}
   if(t.dataset.lsOwn){const L=RL.lessons[RL.id],c=$('#ls-code');if(L&&c)lsOwn(lsKey(L.id,c.dataset.lcode),{tests:[]})[t.dataset.lsOwn]=t.value.slice(0,20000);return}
   if(t.dataset.lcode!==undefined||t.dataset.lsPlay!==undefined){lsInput(t);return}
@@ -3494,7 +3717,7 @@ document.addEventListener('change',e=>{
 });
 document.addEventListener('submit',e=>{
   const f=e.target;
-  if(!['dayForm','scoreForm','settingsForm','pauseForm','reviewForm'].includes(f.id))return;e.preventDefault();
+  if(!['dayForm','scoreForm','settingsForm','pauseForm'].includes(f.id))return;e.preventDefault();
   const data=Object.fromEntries(new FormData(f));
   if(f.id==='dayForm'){
     const complete=f.elements.completed.checked;data.completed=complete;
@@ -3524,18 +3747,13 @@ document.addEventListener('submit',e=>{
     state.start=data.start;state.activeWeek=Number(data.activeWeek);persist();closeDlg('settingsDialog');render();toast('Плановые даты обновлены; фактические записи сохранены.');return;
   }
   if(f.id==='pauseForm'){const weeks=Number(data.weeks),fromWeek=Number(data.fromWeek);if(!Number.isInteger(weeks)||weeks<1||weeks>52)return;state.pauses.push({weeks,fromWeek,reason:data.reason});persist();render();openSettings();toast('Будущие даты сдвинуты. Нагрузка не удвоена.');return}
-  if(f.id==='reviewForm'){
-    if(!dateValid(data.date)||data.date>today()||data.note.trim().length<10){$('#reviewError').textContent='Запиши дату и конкретный результат повторения.';return}
-    $('#reviewDialog').close();
-    act(()=>{const old=state.reviews[f.dataset.key];state.reviews[f.dataset.key]={...data,attempts:[...(old?.attempts||[]),{...data}]};persist()});
-    toast(data.outcome==='passed'?'Повторение записано.':'Повторная попытка назначена на следующий день.',data.outcome==='passed'?'recall':null);
-  }
 });
 $('#importFile').addEventListener('change',async e=>{const file=e.target.files[0];if(!file)return;try{if(file.size>5*1024*1024){toast('Импорт не выполнен: Файл слишком большой. Лимит — 5 МБ.');return}await importData(await file.text())}finally{e.target.value=''}});
 for(const id of['weekDialog','roadmapDialog','gateDialog','celebrateDialog'])$('#'+id).addEventListener('click',e=>{if(e.target!==e.currentTarget)return;const r=e.currentTarget.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.currentTarget.close()});
 /* step squares: arrow keys move between steps; Enter sends a written answer; Escape closes the contents on phones */
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape'&&document.body.classList.contains('toc-open')){tocToggle(false);$('#lessonPage .toc-btn')?.focus();return}
+  if(e.key==='Enter'&&e.target.matches?.('input[data-rv-q]')){e.preventDefault();rvAction('check');return}
   if(e.key==='Enter'&&e.target.matches?.('input.qa-text')){e.preventDefault();e.target.closest('.qq')?.querySelector('[data-qcheck]')?.click();return}
   if(!lesson||!e.target.closest?.('#lessonSteps'))return;
   if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();setStep(lesson.step+(e.key==='ArrowRight'?1:-1));$('#lessonSteps [aria-selected="true"]')?.focus()}
@@ -4093,7 +4311,7 @@ function showHint(id,level){
 function editorKey(e){
   const ta=e.target;if(!ta.matches('textarea.editor'))return;
   const v=ta.value,s=ta.selectionStart,en=ta.selectionEnd;
-  if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();ta.dataset.lcode?lsCheck(ta.dataset.lcode):checkTask(ta.dataset.editor);return}
+  if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();ta.dataset.rvIn?rvAction('run'):ta.dataset.lcode?lsCheck(ta.dataset.lcode):checkTask(ta.dataset.editor);return}
   if(e.key==='Tab'){e.preventDefault();const ls=v.lastIndexOf('\n',s-1)+1;
     if(e.shiftKey){const lineStart=ls,cut=v.slice(lineStart,lineStart+4).match(/^ {1,4}/)?.[0].length||0;ta.setRangeText('',lineStart,lineStart+cut,'preserve');ta.selectionStart=ta.selectionEnd=Math.max(lineStart,s-cut)}
     else{ta.setRangeText('    ',s,en,'end')}
