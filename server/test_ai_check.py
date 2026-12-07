@@ -18,6 +18,7 @@ BODY = {"kind": "code", "topic": "Цикл for", "task": "Выведи сумм�
 class FakeMessages:
     def __init__(self, stop_reason="end_turn", parsed=True):
         self.calls, self.stop_reason, self.parsed = [], stop_reason, parsed
+        self.exam_tests = ["abba", "abc", "a", "", "xyzzyx", "ab"]
 
     def parse(self, **kwargs):
         self.calls.append(kwargs)
@@ -27,6 +28,20 @@ class FakeMessages:
             out = ai_check.JournalDraft(outcome=" Решил 3 задачи из 4. ", evidence="Задачи на сайте 1.1", tests="5/5 тестов",
                                         error="Задача 2 прошла с 3-й попытки. [допиши: причина]", docs="[допиши: что читал]",
                                         decision="частично повторить", missing=["минуты", " ", "причина ошибки"])
+        elif kwargs["output_format"] is ai_check.JournalAuto:
+            out = ai_check.JournalAuto(outcome=" Решил уроки 9.1 и 9.2: 20 задач из 20. ", evidence="Уроки курса 9.1, 9.2",
+                                       tests="Все автотесты", error="Задача «Срез» прошла с 3-й попытки.", docs="Теория уроков",
+                                       independence=3, decision="двигаться дальше")
+        elif kwargs["output_format"] is ai_check.ExamMade:
+            out = ai_check.ExamMade(task_title="Палиндром", task_text="Ввод: строка. Вывод: YES/NO.",
+                                    solution="s = input()\nprint('YES' if s == s[::-1] else 'NO')",
+                                    tests=self.exam_tests, bug_text="Печатает строку наоборот.", bug_code="print(input()[::1])",
+                                    bug_solution="print(input()[::-1])", bug_tests=["abc", "xy"], bug_note="шаг среза 1 вместо -1",
+                                    questions=["Что вернёт s[::-1]?", "Чем срез отличается от индекса?", " Что будет при s[5:2]? "],
+                                    answers=["строку наоборот", "срез — строка", "пустая строка"])
+        elif kwargs["output_format"] is ai_check.ExamGrade:
+            out = ai_check.ExamGrade(theory=30, practice=22, independent=20, debug=-3, explain=12, evidence=" 6 из 6 тестов. ",
+                                     decision="двигаться дальше", next_step="Повтори срезы с шагом.", feedback="Ошибка не найдена.")
         else:
             out = ai_check.Review(verdict="частично", feedback=" Сумма считается без `n`. ",
                                   next_step=" Проверь, какое последнее число даёт `range(n)`. ")
@@ -82,7 +97,8 @@ def test_returns_review_and_counts_the_check(setup):
     assert call["output_format"] is ai_check.Review
     assert call["output_config"] == {"effort": "low"}
     # правила одинаковы для всех запросов и кэшируются; всё изменчивое — в сообщении ученика
-    assert call["system"][0]["text"] == ai_check.SYSTEM
+    assert call["system"][0]["text"] == ai_check.MENTOR == ai_check.SYSTEM
+    assert call["messages"][0]["content"].startswith("<role>check</role>")
     assert call["system"][0]["cache_control"] == {"type": "ephemeral"}
     msg = call["messages"][0]["content"]
     for tag in ("<kind>code</kind>", "<topic>Цикл for</topic>", "<task>", "<tests>", "<reference>", "<answer>"):
@@ -185,3 +201,69 @@ def test_optional_parts_are_left_out():
     msg = ai_check.build_user_message(req)
     assert "<tests>" not in msg and "<reference>" not in msg
     assert msg.endswith("<answer>\nИзменяемая коллекция.\n</answer>")
+
+
+# ---- роли наставника: журнал, экзамен, оценка, промт ----
+def test_one_prompt_describes_every_role():
+    for role in ("check", "draft", "journal", "exam_make", "exam_grade"):
+        assert f"## Роль `{role}`" in ai_check.MENTOR
+    assert "project" in ai_check.MENTOR and "Pulse Lite" in ai_check.MENTOR
+
+
+def test_journal_is_written_whole(setup):
+    c, fake, used = setup
+    r = c.post("/api/ai/journal", json=DRAFT, headers=AUTH)
+    assert r.status_code == 200
+    data = r.json()
+    assert data["outcome"] == "Решил уроки 9.1 и 9.2: 20 задач из 20." and data["independence"] == 3
+    assert data["decision"] == "двигаться дальше" and "missing" not in data
+    call = fake.calls[-1]
+    assert call["messages"][0]["content"].startswith("<role>journal</role>")
+    assert call["system"][0]["text"] == ai_check.MENTOR and call["output_config"] == {"effort": "low"}
+    assert c.post("/api/ai/journal", json=DRAFT).status_code == 401
+
+
+def test_exam_is_made_with_its_own_model(setup, monkeypatch):
+    c, fake, used = setup
+    monkeypatch.setenv("AI_EXAM_MODEL", "claude-sonnet-5-5")
+    r = c.post("/api/ai/exam", json={"topic": "Строки", "week": "Неделя 4: строки", "covered": "уроки 2.1–10.2"}, headers=AUTH)
+    assert r.status_code == 200
+    data = r.json()
+    assert data["task"]["tests"] == ["abba", "abc", "a", "", "xyzzyx", "ab"]  # пустой ввод — тоже граничный случай
+    assert data["bug"]["code"] == "print(input()[::1])" and len(data["questions"]) == 3
+    assert data["questions"][2] == "Что будет при s[5:2]?"
+    call = fake.calls[-1]
+    assert call["model"] == "claude-sonnet-5-5" and call["output_config"] == {"effort": "medium"}
+    assert call["messages"][0]["content"].startswith("<role>exam_make</role>")
+
+
+def test_incomplete_exam_is_refused(setup):
+    c, fake, used = setup
+    fake.exam_tests = ["a", "a", "b"]  # меньше четырёх разных входов
+    r = c.post("/api/ai/exam", json={"week": "Неделя 4"}, headers=AUTH)
+    assert r.status_code == 502
+
+
+def test_grade_keeps_scores_in_range_and_decision_follows_total(setup):
+    c, fake, used = setup
+    body = {"week": "Неделя 4", "facts": "журналы", "exam": "условия", "answer": "ответы"}
+    r = c.post("/api/ai/grade", json=body, headers=AUTH)
+    assert r.status_code == 200
+    data = r.json()
+    assert (data["theory"], data["debug"]) == (20, 0)  # 30 → максимум 20, −3 → 0
+    assert data["total"] == 20 + 22 + 20 + 0 + 12 == 74
+    assert data["decision"] == "частично повторить"  # «двигаться дальше» при 74 противоречит правилам
+    assert fake.calls[-1]["messages"][0]["content"].startswith("<role>exam_grade</role>")
+
+
+def test_prompt_is_shown_only_after_login(setup):
+    c, fake, used = setup
+    assert c.get("/api/ai/prompt").status_code == 401
+    assert c.get("/api/ai/prompt", headers=AUTH).json()["prompt"] == ai_check.MENTOR
+    assert fake.calls == []  # показ промта ничего не стоит
+
+
+def test_project_check_is_a_kind(setup):
+    c, fake, used = setup
+    assert post(c, {**BODY, "kind": "project"}).status_code == 200
+    assert "<kind>project</kind>" in fake.calls[-1]["messages"][0]["content"]

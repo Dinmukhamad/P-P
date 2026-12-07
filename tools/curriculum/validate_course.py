@@ -135,8 +135,11 @@ for n in range(1,45):
         assert (day['quiz']==[] and day['notes']==[]) if n<=6 else 7<=len(day['quiz'])<=8, (key,'quiz')
         assert len(day['resources'])<=2
         # weeks 1–6: practice is the Stepik course in the «Уроки» tab, the day lists those lessons instead of own tasks
-        if n<=6: assert day['tasks']==[] and day.get('stepik') and day['project'].get('task') and day['interview'], (key,'expected Stepik lessons, project and interview')
-        for t in day['tasks']+[day['project']['task']]:
+        # Pulse Lite starts from scratch at lesson 9.2 (week 4): weeks 1–3 have no project, weeks 4–6 a step on the site
+        if n<=6: assert day['tasks']==[] and day.get('stepik') and day['interview'], (key,'expected Stepik lessons and interview')
+        if n<=3: assert 'project' not in day, (key,'weeks 1–3 have no Pulse Lite step')
+        else: assert day['project'].get('task'), (key,'expected a Pulse Lite step with tests')
+        for t in day['tasks']+([day['project']['task']] if day.get('project') else []):
             count+=1; name=key+'t'+t['id']; assert len(t['hints'])==3
             assert t.get('solution') and t['solution'].get('steps')
             if t['kind']=='answer': continue

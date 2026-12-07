@@ -39,7 +39,7 @@ BANK_W01_W06=json.loads((Path(__file__).resolve().parent/'bank_w01_w06.json').re
 for n in range(1,7):
     content=json.loads((ROOT/f'protected/content/w{n:02}.json').read_text()); legacy.append(content)
     for d,day in enumerate(content['days'],1):
-        for t in BANK_W01_W06[f'w{n}d{d}']+[day['project']['task']]:
+        for t in BANK_W01_W06[f'w{n}d{d}']+([day['project']['task']] if day.get('project') else []):  # weeks 1–3: no Pulse Lite step
             fn=t.get('fn')
             if fn in REVIEW and fn not in bank:
                 code=REVIEW[fn]
@@ -187,7 +187,7 @@ for n in AUTHORED:
     content=legacy[n-1] if n<=6 else json.loads((ROOT/f'protected/content/w{n:02}.json').read_text())
     for d,day in enumerate(content['days'],1):
         day['resources']=day.get('resources',[])[:2]
-        for t in day['tasks']+[day['project']['task']]:
+        for t in day['tasks']+([day['project']['task']] if day.get('project') else []):
             code=SOL.get(f'w{n}d{d}t{t["id"]}') or REVIEW.get(t.get('fn'))
             sql=dict(complexity='Оцени, сколько строк просматривает запрос и какой индекс его ускорит.',lang='sql') if t['kind']=='sql' else {}
             # An authored walkthrough ("explain", e.g. the H4 text of a supplied textbook) becomes its own step.
