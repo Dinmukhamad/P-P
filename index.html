@@ -993,19 +993,6 @@ a.dayrow{text-decoration:none;color:inherit}
 }
 
 /* log */
-.heat-wrap{overflow-x:auto;padding-bottom:6px}
-.heat{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,14px);gap:4px;width:max-content}
-.heat i{width:14px;height:14px;border-radius:4px;background:var(--bg-2);border:1px solid var(--line)}
-.heat i.pl,.heat-legend i.pl{background:color-mix(in srgb,var(--blue) 10%,var(--bg-2))}
-.heat i.l1,.heat-legend i.l1{background:color-mix(in srgb,var(--ok) 35%,var(--bg-2));border-color:transparent}
-.heat i.l2,.heat-legend i.l2{background:color-mix(in srgb,var(--ok) 60%,var(--bg-2));border-color:transparent}
-.heat i.l3,.heat-legend i.l3{background:var(--ok);border-color:transparent}
-.heat i.pz,.heat-legend i.pz{background:repeating-linear-gradient(45deg,var(--bg-2) 0 3px,var(--line) 3px 5px)}
-.heat i.td{outline:2px solid var(--gold-deep);outline-offset:1px}
-.heat i.goal,.heat-legend i.goal{box-shadow:inset 0 0 0 2px var(--gold)}
-.heat i.sk,.heat-legend i.sk{background:color-mix(in srgb,var(--w5) 45%,var(--bg-2));border-color:transparent}
-.heat-legend{display:flex;gap:6px;align-items:center;font-size:12.5px;color:var(--muted);flex-wrap:wrap}
-.heat-legend i{width:12px;height:12px;border-radius:3px;display:inline-block;background:var(--bg-2);border:1px solid var(--line)}
 .table-wrap{overflow-x:auto}
 table.log{width:100%;border-collapse:collapse;font-size:14px}
 table.log th{text-align:left;font:600 11px/1.3 var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:10px 12px;border-bottom:1.5px solid var(--line)}
@@ -1106,12 +1093,6 @@ body.locked #tabs,body.locked #dock,body.locked #hudStats{display:none!important
 .exam-ed{width:100%;font:500 14px/1.5 var(--font-mono)!important;min-height:80px;resize:vertical;font-variant-ligatures:none}
 .exam-result{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center}@media (max-width:640px){.exam-result{grid-template-columns:1fr}}
 .mentor-doc h3,.mentor-doc h4,.mentor-doc h5{margin:14px 0 6px}.mentor-doc ul,.mentor-doc ol{padding-left:22px}.mentor-doc p,.mentor-doc li{font-size:14.5px}
-.pulse .pl-next{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:12px 14px;border:2px solid var(--gold);border-radius:14px;background:color-mix(in srgb,var(--gold) 10%,var(--surface))}
-.pulse .pl-next>div{display:grid;gap:4px;min-width:0;flex:1 1 260px}.pulse .pl-next b{font-size:16px}
-.pl-chips{display:flex;flex-wrap:wrap;gap:6px}
-.pl-chip{width:34px;height:34px;border-radius:9px;border:1.5px solid var(--line-2);background:var(--surface);color:var(--ink-2);font:700 13px/1 var(--font-mono);display:grid;place-items:center;cursor:pointer}
-.pl-chip .i{width:15px;height:15px}.pl-chip.done{background:var(--ok);border-color:var(--ok);color:#fff}.pl-chip.review{border-color:var(--gold-deep);background:color-mix(in srgb,var(--gold) 25%,var(--surface))}.pl-chip.work{border-color:var(--blue)}
-.pl-list{display:grid;gap:4px;padding-left:0;list-style:none}.pl-list .btn{display:grid;justify-items:start;text-align:left;width:100%}.pl-list small{color:var(--muted);font-weight:500}
 .pl-week{display:flex;flex-wrap:wrap;gap:6px}.pl-wk.done{border-color:var(--ok)}
 .rt-node.mt-pl{border-color:var(--gold-deep);border-style:dashed}.rt-node.mt-pl.done{border-style:solid}
 button.streak{cursor:pointer}button.streak:hover{border-color:#F26B1F}
@@ -1138,6 +1119,27 @@ button.streak{cursor:pointer}button.streak:hover{border-color:#F26B1F}
 .sk-legend i{width:18px;height:18px;border-radius:50%;display:inline-grid;place-items:center;background:var(--bg-2);border:1.5px solid var(--line)}.sk-legend i.hit{background:#F26B1F;border-color:#F26B1F;color:#fff}.sk-legend i.hit .i{width:11px;height:11px}
 .sk-legend i.part{background:conic-gradient(#F26B1F 216deg,var(--bg-2) 0);border-color:transparent}.sk-legend i.we{background:transparent;border-style:dashed}
 @media (max-width:440px){.sk-stats{grid-template-columns:repeat(2,1fr)}.sk-mark{width:34px;height:34px}.sk-day.lp::before,.sk-day.ln::after{top:17px}}
+.pl-page{display:grid;gap:18px}
+.pl-hero{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:22px;align-items:start}.pl-hero h1{margin:0;font:800 clamp(30px,4vw,40px)/1.05 var(--font-display)}
+.pl-progress{display:grid;gap:6px}.pl-progress .meter{height:10px}
+.pl-tree{display:grid;gap:8px;padding:14px;border:1.5px dashed var(--line-2);border-radius:14px;background:var(--surface-2)}
+.pl-tree ul{list-style:none;margin:0;padding:0 0 0 14px;display:grid;gap:6px;border-left:2px solid var(--line)}
+.pl-tree li{display:flex;align-items:center;gap:8px}.pl-tree li .i{width:15px;height:15px;color:var(--muted)}.pl-tree li small{margin-left:auto;color:var(--muted);font-size:12px}
+.pl-tree li.done .i{color:var(--ok)}.pl-tree li.work .i{color:var(--gold-deep)}.pl-root{font-weight:700}
+.pl-stages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
+.pl-stage{display:grid;gap:12px;padding:16px;border:1.5px solid var(--line);border-top:5px solid var(--wc);border-radius:16px;background:var(--surface)}
+.pl-stage header{display:grid;gap:6px}.pl-stage h3{margin:0;font:800 19px/1.2 var(--font-display)}.pl-stage.done{border-color:var(--ok)}
+.pl-file{font-weight:700;padding:2px 8px;border-radius:7px;background:var(--bg-2)}
+.pl-tl{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.pl-tl li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;position:relative;padding-bottom:14px}
+.pl-tl li:not(:last-child)::before{content:'';position:absolute;left:14px;top:30px;bottom:0;width:2px;background:var(--line)}
+.pl-tl li.done:not(:last-child)::before{background:var(--ok)}
+.pl-dot{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--line-2);background:var(--surface);font:700 12px var(--font-mono);position:relative;z-index:1}
+.pl-tl li.done .pl-dot{background:var(--ok);border-color:var(--ok);color:#fff}.pl-tl li.review .pl-dot{border-color:var(--gold-deep);background:color-mix(in srgb,var(--gold) 25%,var(--surface))}.pl-tl li.work .pl-dot{border-color:var(--blue)}
+.pl-dot .i{width:14px;height:14px}
+.pl-body{display:grid;gap:4px;min-width:0}.pl-body b{font-size:15px}.pl-body p{margin:0}
+@media (max-width:1099px){.pl-stages{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:760px){.pl-hero{grid-template-columns:minmax(0,1fr)}}
 .plan-box{display:grid;gap:8px;padding:12px 14px;border:2px solid var(--gold);border-radius:14px;background:color-mix(in srgb,var(--gold) 12%,var(--surface))}
 .plan-box b{display:flex;align-items:center;gap:6px;font-size:15px}.plan-box b .i{width:18px;height:18px}
 .plan-chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.plan-chips .btn.on{background:var(--gold);color:#3A2A00;border-color:var(--gold-deep)}
@@ -1776,8 +1778,6 @@ function viewToday(){
       ${planBox()}${planOf(today())?`<div class="quest-cta">${cta}</div>`:''}
       <p class="xs muted">Неделя выбирается вручную. Дата не переводит тебя на следующий уровень.</p>
     </aside></section>
-  ${pulseHtml()}
-  ${courseOutline()}
   <div class="grid-2">
     ${rvTodayHtml()}
     <section class="panel hero-card">
@@ -1878,7 +1878,6 @@ function viewLog(){
   const done=completed(),due=reviewItems(),pending=due.filter(r=>!r.passed),now=pending.filter(r=>r.due<=today()),assessed=W.filter(w=>scoreTotal(state.scores[w.n])!==null),ach=achievements();
   return`<header class="view-head"><span class="eyebrow">${icon('journal')} Доказательства · часы · повторения</span><h1>Журнал героя</h1><p class="lead">План показывает объём, журнал — фактически выполненную работу. Отметка занятия и освоение темы считаются отдельно.</p></header>
   <div class="stats"><div class="stat"><strong class="num">${done.length}<small>/220</small></strong><span>занятий с доказательствами</span></div><div class="stat"><strong class="num">${num(hours())} ч</strong><span>фактической работы записано</span></div><div class="stat"><strong class="num">${now.length}</strong><span>повторений на сегодня</span></div><div class="stat"><strong class="num">${assessed.length}<small>/44</small></strong><span>недель с оценкой</span></div></div>
-  <section class="panel stack"><div class="section-head"><div class="stack" style="gap:4px"><span class="eyebrow">${icon('cal')} ${fmt(state.start)} — ${fmt(scheduled(44,6))}</span><h2>Карта активности</h2></div>${heatLegend()}</div><div class="heat-wrap">${heatmap()}</div></section>
   <div class="grid-2"><section class="panel stack"><h2>Повторить сейчас</h2>${now.length?`<div>${now.slice(0,30).map(reviewRow).join('')}</div>`:'<div class="empty">Сроков повторения пока нет. После выполнения занятия появятся даты +1, +3, +7 и +14 дней.</div>'}${now.length>30?`<p class="small muted">Показаны первые 30 из ${now.length}; после выполнения появятся следующие.</p>`:''}</section>
     <section class="panel stack"><h2>Ближайшие повторения</h2><div>${pending.filter(r=>r.due>today()).slice(0,8).map(reviewRow).join('')||'<p class="muted small">Пока нет будущих повторений.</p>'}</div><div class="note">Повторение — «Повторение дня» на «Сегодня»: вопрос, задача и «объясни своими словами» из самого занятия, по памяти. Тема засчитана, если задача решена и ошибок не больше одной, иначе она вернётся на следующий день.</div></section></div>
   <section class="panel stack"><div class="section-head"><h2>Записи занятий</h2><button class="btn btn-sm" data-action="export">${icon('download')} Резервная копия JSON</button></div>
@@ -1887,37 +1886,11 @@ function viewLog(){
   <section class="panel stack" id="achievements" style="scroll-margin-top:90px"><div class="section-head"><div class="stack" style="gap:4px"><span class="eyebrow">${icon('trophy')} ${ach.filter(a=>a.got).length}/${ach.length} получено</span><h2>Достижения</h2></div><span class="badge gold">${num(xpParts().total)} XP</span></div><div class="ach-grid">${ach.map(achCard).join('')}</div></section>`;
 }
 function reviewRow(r){const now=r.due<=today(),last=r.record?.cards;return`<div class="review-row"><div><b>Н${r.x.w.n} · ${esc(r.x.d.title)}</b><small>${fmt(r.due)} · ${r.record?.outcome==='repeat'?'повтор после ошибки':'интервал +'+r.interval+' '+plural(r.interval,'день','дня','дней')}${rvStepik(r)?' · пройдено на Stepik':''}</small></div>${last?`<span class="rv-marks" title="Прошлая попытка">${rvMarks(last)}</span>`:''}${now?`<button class="btn btn-sm" data-view="review">Повторить</button>`:''}</div>`}
-function heatLegend(){const sw=c=>`<i class="${c}"></i>`;return`<div class="heat-legend"><span>меньше</span>${sw('')}${sw('l1')}${sw('l2')}${sw('l3')}<span>больше</span>${sw('l3 goal')}<span>план часов выполнен</span>${sw('sk')}<span>Stepik</span>${sw('pz')}<span>пауза</span></div>`}
-/* one calendar day of study: minutes on the site (before the site counted them — the journal minutes), the plan,
-   code tasks solved, journal entries, reviews; lessons recorded from Stepik are marked apart and carry no minutes */
-function heatData(){
-  const m=new Map(),get=d=>{if(!m.has(d))m.set(d,{site:0,log:0,tasks:0,lessons:0,reviews:0,stepik:0});return m.get(d)};
-  for(const[d,v]of Object.entries(state.notes.tday))if(dateValid(d))get(d).site=v;
-  for(const x of allLogs()){const l=x.log;if(!dateValid(l.date)||!(l.completed||Number(l.minutes)>0))continue;const e=get(l.date);
-    if(l.docs==='Stepik')e.stepik++;else{e.log+=Number(l.minutes)||0;if(l.completed)e.lessons++}}
-  for(const[d,n]of solvedByDay())get(d).tasks=n;
-  for(const r of Object.values(state.reviews))for(const a of(r.attempts&&r.attempts.length?r.attempts:[r]))if(dateValid(a.date))get(a.date).reviews++;
-  for(const e of m.values())e.min=e.site||e.log;  /* the site's own count first; older days keep their journal minutes */
-  return m}
-function heatmap(){
-  const data=heatData(),pz=pauseDays(),t=today(),end0=scheduled(44,6);
-  let start=state.start;const first=[...data.keys()].sort()[0];if(first&&first<start)start=first;start=add(start,-((weekday(start)+6)%7));
-  let end=end0>t?end0:t;end=add(end,(7-weekday(end))%7);
-  const plan=new Set();for(const w of W)for(let i=0;i<5;i++)plan.add(scheduled(w.n,i));
-  let cells='',days=0;
-  for(let d=start;d<=end;d=add(d,1)){
-    const e=data.get(d),ph=planOf(d),any=e&&(e.min||e.tasks||e.lessons||e.reviews);
-    const lvl=any?(e.min>=200?'l3':e.min>=90?'l2':'l1'):e?.stepik?'sk':pz.has(d)?'pz':plan.has(d)?'pl':'';
-    if(any||e?.stepik)days++;
-    const tip=[fmtDay(d),ph?`план ${ph} ч`:'',e?.min?`${e.site?'на сайте':'в журнале'} ${hm(e.min)}`:'',e?.tasks?`решено задач на код: ${e.tasks}`:'',e?.lessons?`занятий засчитано: ${e.lessons}`:'',e?.reviews?`повторений: ${e.reviews}`:'',e?.stepik?`с Stepik: ${e.stepik} ${plural(e.stepik,'занятие','занятия','занятий')}`:'',!e&&plan.has(d)?'по плану':'',ph&&e?.min>=ph*60?'план выполнен ✓':''].filter(Boolean).join(' · ');
-    cells+=`<i class="${lvl}${ph&&e?.min>=ph*60?' goal':''}${d===t?' td':''}" title="${esc(tip)}"></i>`}
-  return`<div class="heat" role="img" aria-label="Активность по дням: ${days} ${plural(days,'день','дня','дней')} с учёбой">${cells}</div>`;
-}
 /* ---------- view: projects ---------- */
 function viewProjects(){
   const phases=[['01','недели 1–6',1,'Консольные упражнения','Короткие задачи на показатели операторов: условия, циклы, строки, списки и функции. Работа только с вымышленными значениями. Не изменяем весь Pulse во время изучения базового синтаксиса.',['Сначала пересказать условие, вход и выход.','Привести примеры и план словами.','Написать код после собственной попытки алгоритма.','Проверить ошибки, границы и изменение правила.']],['02','недели 7–12',2,'Pulse CLI','Законченный консольный мини-проект: список операторов, начисление с причиной, журнал и сводка. JSON — учебное файловое хранение, не обещание надёжной многопользовательской БД.',['Модули: запуск, интерфейс ввода, правила, хранение.','Формат данных описан; импорт проверяет строки до сохранения.','Ошибки файла обрабатываются явно; нет молчаливой потери данных.','Тесты правил и хранения, README и осмысленная история Git.']],['03','недели 16–37',6,'Pulse Lite API','Небольшой монолит FastAPI + PostgreSQL. Учебные роли: Operator, Supervisor своей группы, Admin. Состав функций ограничен MVP; trainer/manager, магазин, город, колесо, тесты и миссии существующего Pulse в этот объём не входят.',['Пользователи и авторизация: пароль, механизм доступа, текущее состояние.','Операторы: создание, просмотр, изменение, прекращение активности без потери истории.','Коины: целое значение, причина, журнал, транзакция, стратегия повтора и корректировки.','История и рейтинг: согласованная формула, границы периода, права, фильтры и стабильная пагинация.','Тесты, миграции, OpenAPI, Docker, CI, деплой и проверенное восстановление.']],['04','недели 38–41',8,'Корпоративный Flask','Один законченный сценарий чужого проекта. Доступ к корпоративному Flask-репозиторию есть по твоему сообщению. Его локальный запуск ещё проверяем; устройство проекта подтверждаем только реальными файлами.',['Найти endpoint, входную схему/форму, бизнес-правило, БД и тесты.','Объяснить текущее и желаемое поведение.','Предложить план и риски, затем маленькая правка.','Показать тесты, diff, PR и защитить решение.']]];
   const hops=['HTTP-запрос','router','schema','dependency','service','SQLAlchemy / SQL','PostgreSQL','response'];
-  return`${pulseHtml(true)}<header class="view-head"><span class="eyebrow">${icon('cube')} От упражнения до самостоятельной функции</span><h1>Проекты, которые подтверждают навыки</h1><p class="lead">Каждый проект возникает после нужных основ. Сначала контракт и сценарии, затем небольшая реализация, проверка и объяснение.</p></header>
+  return`${pulsePage()}<header class="view-head"><span class="eyebrow">${icon('cube')} От упражнения до самостоятельной функции</span><h1>Проекты, которые подтверждают навыки</h1><p class="lead">Каждый проект возникает после нужных основ. Сначала контракт и сценарии, затем небольшая реализация, проверка и объяснение.</p></header>
   <div class="chapters">${phases.map(([n,tag,ph,title,desc,items])=>`<article class="chapter" style="${wc(ph)}"><div class="chapter-mark"><b>${n}</b></div><section class="panel stack"><span class="eyebrow">Глава ${n} · ${tag}</span><h2>${title}</h2><p class="muted">${desc}</p><ul class="dod">${items.map(t=>`<li>${icon('check')}<span>${t}</span></li>`).join('')}</ul></section></article>`).join('')}</div>
   <section class="panel stack"><span class="eyebrow">${icon('w5')} Маршрут разбора</span><h2>Один вертикальный сценарий</h2><div class="pipeline">${hops.map((t,k)=>`${k?'<span class="arrow" aria-hidden="true"></span>':''}<span class="hop" style="--k:${k}">${t}</span>`).join('')}</div><p class="small muted">Это маршрут разбора, а не утверждение о структуре существующего Pulse. Repository выделяется при полезной границе. Если часть неизвестна — укажи, какого файла или контракта не хватает.</p></section>
   <div class="grid-2"><section class="panel stack"><h2>Перед новой функцией</h2><ol class="numlist">${['Задача и ожидаемый результат.','Пользователи и роли.','Use cases.','Бизнес-правила.','Положительные сценарии.','Ошибочные сценарии.','Граничные случаи.','Модель данных.','Ограничения БД.','API-контракт.','Статус-коды и ошибки.','План реализации по маленьким шагам.','План проверок.','Definition of Done.'].map(t=>`<li>${t}</li>`).join('')}</ol></section>
@@ -2014,12 +1987,12 @@ const lsDone=(id,s)=>!!lsRec(id,s.id).ok;
 const LS_QUIZ=new Set(['predict','choice','input','task','matching','sorting','fill-blanks','table']);  /* survey is read, not scored */
 const lsScored=L=>L.steps.filter(s=>LS_QUIZ.has(s.type));
 function lsPoints(L){const all=lsScored(L);return[all.filter(s=>lsDone(L.id,s)).length,all.length]}
-function lsGo(id,step){if(id)location.hash=`u${id}${step?'/'+(step+1):''}`;else go('today',{anchor:'course'})}
+function lsGo(id,step){if(id){location.hash=`u${id}${step?'/'+(step+1):''}`;return}const d=lsMeta()?.[RL.id]?.days?.[0];go('map',{anchor:'week-'+(d?weekOf(d):state.activeWeek)})}
 
-/* the course outline lives on «Сегодня» (#course); this view shows one lesson (#u9-2/3) */
+/* one course lesson (#u9-2/3); the lessons of weeks 1–6 are on the map */
 function viewLessons(){
   lsLoad();
-  if(!RL.id){view='today';history.replaceState(null,'','#today');return viewToday()}
+  if(!RL.id){view='map';history.replaceState(null,'','#map');return viewMap()}
   if(RL.err==='file')return'<div class="note warn">Из локального файла уроки не загружаются. Открой сайт на Render.</div>';
   if(RL.err)return`<div class="note warn">Не удалось загрузить урок (${esc(RL.err)}). <button class="btn btn-sm" data-ls-retry>Повторить</button></div>`;
   const L=RL.lessons[RL.id];return L?lsLessonHtml(L):'<div class="empty">Загружаю урок…</div>';
@@ -2036,33 +2009,31 @@ function pulseSteps(){
     const pid=taskId(n,i,p.task),t=state.tasks[pid],ai=state.notes.ai[pid];
     out.push({k,n,i,title:p.title.replace(/^Pulse Lite · /,''),pid,state:t?.passed?(ai?.v==='верно'||!aiOk()?'done':'review'):t?.attempts?'work':'todo',ai:ai?.v||''})}
   return out}
-const PULSE_STATE={done:['принят ИИ','check',''],review:['тесты пройдены — ждёт «верно» ИИ','sparkle','yellow'],work:['в работе','pen','blue'],todo:['не начат','play','']};
-function pulseHtml(full=false){
+const PULSE_STATE={done:['принят ИИ','check',''],review:['тесты пройдены — ждёт «верно» ИИ','sparkle','yellow'],work:['в работе','pen','blue'],todo:['не начат','play','neutral']};
+/* the Projects tab: Pulse Lite as a project — progress, the next step, the files it grows into, three stages of five steps */
+const PULSE_STAGES={4:['Логины операторов','login.py','Логин из имени и фамилии: срезы, проверка символов, нормализация, разбор строки, пакетная выдача.'],
+  5:['Операторы в памяти','operators.py','Список операторов с оценками: добавление, удаление, поиск, рейтинг и сводка — модель будущего API.'],
+  6:['Модуль правил','pulse_rules.py','Правила Pulse Lite в функциях: проверка показателя, награда, разбор строки отчёта, сводка — с тестами.']};
+const firstSentence=t=>{const x=String(t||'').replace(/\*\*|`/g,'');const m=/^(.{25,200}?[.!?])\s/.exec(x+' ');return m?m[1]:x.slice(0,180)+'…'};
+function pulsePage(){
   const st=pulseSteps(),done=st.filter(x=>x.state==='done').length,next=st.find(x=>x.state!=='done');
-  const q=nextQuest(),before=next&&(q.w.n<next.n||(q.w.n===next.n&&q.i<next.i));
-  const chip=x=>`<button class="pl-chip ${x.state}" type="button" data-day="${x.n}:${x.i}" data-step="${pulseKey(x.i)}" title="Шаг ${x.k}: ${esc(x.title||'загружаю…')} · ${PULSE_STATE[x.state][0]}" aria-label="Шаг ${x.k} Pulse Lite: ${esc(x.title)}, ${PULSE_STATE[x.state][0]}">${x.state==='done'?icon('check'):x.k}</button>`;
-  return`<section class="panel stack pulse" id="pulse"><div class="section-head"><div class="stack" style="gap:4px"><span class="eyebrow">${icon('hammer')} Учебный проект · недели 4–6</span><h2>Pulse Lite</h2></div><span class="badge">${done} из 15 шагов принято</span></div>
-    ${next?`<div class="pl-next"><div><span class="xs muted">Шаг ${next.k} · занятие ${next.n}.${next.i+1}${next.i===4?' · итоговый мини-проект недели':''}</span><b>${esc(next.title||'загружаю…')}</b><span class="small"><span class="badge ${PULSE_STATE[next.state][2]}">${icon(PULSE_STATE[next.state][1])} ${PULSE_STATE[next.state][0]}</span></span>
-      ${before?`<span class="xs muted">Шаг относится к занятию ${next.n}.${next.i+1} (уроки ${esc((W[next.n-1].days[next.i].learn||[]).map(x=>x.split(' ')[0]).join(', '))}). Открыть и сделать его можно уже сейчас — засчитается, когда будет пройдено и само занятие.</span>`:''}</div>
-      <button class="btn btn-gold" type="button" data-day="${next.n}:${next.i}" data-step="${pulseKey(next.i)}">${icon('hammer')} ${next.state==='todo'?'Открыть шаг':'Продолжить шаг'}</button></div>`:`<div class="note">${icon('trophy')} Все 15 шагов Pulse Lite приняты.</div>`}
-    <div class="pl-chips" role="list">${st.map(chip).join('')}</div>
-    ${full?`<ol class="pl-list">${st.map(x=>`<li class="${x.state}"><button class="btn btn-ghost btn-sm" type="button" data-day="${x.n}:${x.i}" data-step="${pulseKey(x.i)}"><b>${x.k}. ${esc(x.title||'…')}</b><small>занятие ${x.n}.${x.i+1} · ${PULSE_STATE[x.state][0]}</small></button></li>`).join('')}</ol>`:''}
-    <p class="xs muted">Код каждого шага пишешь на сайте: сначала автотесты, затем проверка ИИ-наставника — шаг принят с его «верно».</p></section>`;
-}
-function courseOutline(){
-  if(location.protocol==='file:')return'';
-  lsLoad();
-  const head=t=>`<section class="panel stack" id="course"><div class="section-head"><div class="stack" style="gap:4px"><span class="eyebrow">${icon('book')} Уроки курса</span><h2>«Поколение Python»</h2></div>${t}</div>`;
-  if(RL.err)return head('')+`<div class="note warn">Не удалось загрузить оглавление (${esc(RL.err)}). <button class="btn btn-sm" data-ls-retry>Повторить</button></div></section>`;
-  if(!RL.index)return head('')+'<div class="empty">Загружаю оглавление…</div></section>';
-  const ready=RL.index.sections.flatMap(sec=>sec.lessons.filter(l=>l.ready)),c=stStats(ready.map(l=>l.ready)),all=ready.reduce((a,l)=>a+(l.tasks||0)+(l.questions||0),0);
-  const full=l=>{const x=stStats([l.ready]);return x.t+x.q>=(l.tasks||0)+(l.questions||0)};
-  const next=RL.index.sections.find(sec=>sec.lessons.some(l=>l.ready&&!full(l)))?.n;
-  return head(`<span class="badge">${icon('check')} решено ${c.t+c.q} из ${all}</span>`)+`<div class="ls-outline">${RL.index.sections.map(sec=>{const rd=sec.lessons.filter(l=>l.ready),done=rd.length&&rd.every(full);
-    return`<details class="ls-sec${done?' passed':''}" ${sec.n===next?'open':''}>
-    <summary><span class="ls-num">${sec.n}</span><span class="ls-title">${esc(sec.title)}</span>${done?`<span class="badge">${icon('check')} решено</span>`:sec.n===next?'<span class="badge blue">сейчас</span>':''}</summary>
-    <div class="ls-list">${sec.lessons.map(l=>lsRowHtml(l,done)).join('')}</div></details>`}).join('')}</div>
-    <p class="xs muted">Задачи и вопросы курса засчитываются в «Сегодня», опыт и журнал. Серия (огонёк) растёт за ${STREAK_GOAL} решённых задач на код в день.</p></section>`;
+  const stage=n=>st.filter(x=>x.n===n),lessons=n=>{const key=x=>x.split('.').map(Number),nums=W[n-1].days.flatMap(d=>d.learn.map(x=>x.split(' ')[0])).sort((a,b)=>key(a)[0]-key(b)[0]||key(a)[1]-key(b)[1]);return`${nums[0]}–${nums[nums.length-1]}`};
+  const card=n=>{const steps=stage(n),[name,file,about]=PULSE_STAGES[n],ok=steps.filter(x=>x.state==='done').length;
+    return`<article class="pl-stage${ok===5?' done':''}" style="${wc(W[n-1].phase)}"><header><span class="eyebrow">Неделя ${n} · уроки ${lessons(n)}</span><h3>${name}</h3><p class="small muted">${about}</p>
+      <div class="row"><code class="pl-file">${file}</code><span class="badge ${ok===5?'':ok?'yellow':''}">${ok} из 5</span></div></header>
+      <ol class="pl-tl">${steps.map(x=>{const p=contentData[n]?.days?.[x.i]?.project,ai=x.pid?state.notes.ai[x.pid]:null,[label,ic,cls]=PULSE_STATE[x.state];
+        return`<li class="${x.state}"><span class="pl-dot">${x.state==='done'?icon('check'):x.k}</span><div class="pl-body"><span class="xs muted">Шаг ${x.k} · занятие ${n}.${x.i+1}${x.i===4?' · итог недели':''}</span><b>${esc(x.title||'загружаю…')}</b>${p?`<p class="small">${esc(firstSentence(p.brief))}</p>`:''}
+          <div class="row"><span class="badge ${cls}">${icon(ic)} ${label}</span>${ai&&x.state!=='done'?`<span class="xs muted">ИИ: ${esc(ai.v)} — ${esc(cut(ai.f,110))}</span>`:''}<span class="spacer"></span><button class="btn btn-sm" type="button" data-day="${n}:${x.i}" data-step="${pulseKey(x.i)}">${icon(x.state==='done'?'right':'hammer')} ${x.state==='done'?'Открыть':x.state==='todo'?'Начать':'Продолжить'}</button></div></div></li>`}).join('')}</ol></article>`};
+  const files=PULSE_WEEKS.map(n=>{const ok=stage(n).filter(x=>x.state==='done').length;return`<li class="${ok===5?'done':ok?'work':''}">${icon(ok===5?'check':'code')}<code>${PULSE_STAGES[n][1]}</code><small>${ok===5?'готов':ok?`шагов ${ok} из 5`:'впереди'}</small></li>`}).join('');
+  return`<section class="pl-page">
+    <div class="panel pl-hero"><div class="stack"><span class="eyebrow">${icon('hammer')} Учебный проект · недели 4–6, дальше — недели 7–44</span><h1>Pulse Lite</h1>
+      <p class="lead">Учебная программа учёта операторов: логины, оценки, коины и отчёты. Растёт вместе с курсом с урока 9.2 «Срезы»: каждый шаг использует только пройденное, его код проверяют автотесты, а затем ИИ-наставник — шаг принят с его «верно».</p>
+      <div class="pl-progress"><div class="meter gold"><span style="width:${(done/15*100).toFixed(1)}%"></span></div><span class="small"><b>${done} из 15</b> шагов принято${next?` · сейчас: шаг ${next.k} «${esc(next.title||'…')}»`:''}</span></div>
+      ${next?`<div class="row"><button class="btn btn-gold" type="button" data-day="${next.n}:${next.i}" data-step="${pulseKey(next.i)}">${icon('hammer')} ${next.state==='todo'?'Начать':'Продолжить'} шаг ${next.k}</button><span class="xs muted">занятие ${next.n}.${next.i+1}</span></div>`:`<div class="note">${icon('trophy')} Все 15 шагов приняты — Pulse Lite готов к переезду в настоящий проект.</div>`}</div>
+      <div class="pl-tree"><span class="eyebrow">${icon('list')} Папка проекта</span><code class="pl-root">pulse-lite/</code><ul>${files}</ul><p class="xs muted">Код пишешь на сайте; копию держи в этой папке на компьютере.</p></div></div>
+    <div class="pl-stages">${PULSE_WEEKS.map(card).join('')}</div>
+    <div class="note">${icon('right')} <b>Дальше, с недели 7:</b> Pulse Lite переезжает в настоящий проект — папки и модули, Git, pytest, файлы JSON, затем SQL, HTTP и FastAPI. Шаги этих недель — в занятиях на карте.</div>
+  </section>`;
 }
 function lsRowHtml(l,passed){
   if(l.ready){const id=l.ready,c=stStats([id]),all=(l.tasks||0)+(l.questions||0),got=c.t+c.q,full=all&&got>=all;
@@ -2076,7 +2047,7 @@ function lsLessonHtml(L){
   const strip=L.steps.map((x,k)=>{const icn=x.type==='task'?'code':LS_QUIZ.has(x.type)?'target':x.type==='playground'?'sliders':x.type==='done'?'flag':'book';
     return`<button class="ls-sq${k===step?' now':''}${x.id&&lsDone(L.id,x)?' done':''}" type="button" data-ls-step="${k}" aria-label="Шаг ${k+1}: ${esc(x.title)}" title="${esc(x.title)}">${icon(icn)}</button>`}).join('');
   const days=lsMeta()?.[L.id]?.days||[];
-  return`<section class="ls-lesson"><div class="row"><button class="btn btn-sm" type="button" data-ls-back>${icon('left')} Оглавление</button>${days.map(d=>{const[,n,k]=/^w(\d+)d(\d)$/.exec(d);return`<button class="btn btn-sm" type="button" data-day="${n}:${k-1}" data-step="log">${icon('pen')} Журнал занятия ${n}.${k}</button>`}).join('')}<span class="spacer"></span><span class="small muted">${got} из ${all} баллов</span></div>
+  return`<section class="ls-lesson"><div class="row"><button class="btn btn-sm" type="button" data-ls-back>${icon('left')} К карте</button>${days.map(d=>{const[,n,k]=/^w(\d+)d(\d)$/.exec(d);return`<button class="btn btn-sm" type="button" data-day="${n}:${k-1}" data-step="log">${icon('pen')} Журнал занятия ${n}.${k}</button>`}).join('')}<span class="spacer"></span><span class="small muted">${got} из ${all} баллов</span></div>
     <div><span class="eyebrow">${esc(L.section)} · урок ${esc(L.num)}</span><h1>${esc(L.title)}</h1></div>
     <nav class="ls-strip" aria-label="Шаги урока">${strip}</nav>
     <article class="panel stack ls-step">${lsStepHtml(L,s,step)}</article>
@@ -2104,7 +2075,7 @@ function lsStepHtml(L,s,step){
   const[got,all]=lsPoints(L);
   return h+`<p>${md(L.goal)}</p><p><b>Решено ${got} из ${all}.</b> ${got===all?'Урок закрыт полностью.':'Вернись к шагам без зелёной отметки.'}</p>
     <ul><li><code>s[a:b]</code> — от a до b, b не входит</li><li><code>s[:n]</code> — первые n, <code>s[-n:]</code> — последние n</li><li><code>s[::2]</code> — каждый второй, <code>s[::-1]</code> — наоборот</li><li>срез не падает за границей, строку изменить нельзя</li></ul>
-    <div class="row"><button class="btn" type="button" data-ls-back>${icon('left')} К оглавлению</button><button class="btn" type="button" data-ls-week="4">Больше задач на строки: неделя 4</button></div>`;
+    <div class="row"><button class="btn" type="button" data-ls-back>${icon('left')} К карте</button><button class="btn" type="button" data-ls-week="4">Больше задач на строки: неделя 4</button></div>`;
 }
 /* course questions (choice with HTML options, sorting, matching, fill-blanks, table, survey): answers in lessons/*.json */
 const LS_COURSE_QUIZ=new Set(['choice','survey','sorting','matching','fill-blanks','table']);
@@ -2496,7 +2467,7 @@ function route(){
   const h=location.hash.slice(1),m=parseLesson(h);
   if(m){showLesson(m.n,m.i,m.key);return}
   const u=lsParse(h);
-  if(h==='lessons'){go('today',{anchor:'course'});return}
+  if(h==='lessons'){go('map');return}
   if(u){const entering=view!=='lessons',other=RL.id!==(u?.id||'');
     RL.id=u?u.id:'';RL.step=u?u.step:0;RL.err='';leaveLesson();view='lessons';render(entering);
     if(entering||other)window.scrollTo({top:0,behavior:'instant'});return}
@@ -4493,7 +4464,7 @@ function boot(data){
   const h=location.hash.slice(1),hv=LEGACY[h]||h,m=parseLesson(h),u=lsParse(h);
   if(u){RL.id=u.id;RL.step=u.step}
   view=u?'lessons':hv!=='lessons'&&VIEW_FN[hv]?hv:data.view!=='lessons'&&VIEW_FN[data.view]?data.view:'today';
-  if(h==='lessons'){history.replaceState(null,'','#today');requestAnimationFrame(()=>document.getElementById('course')?.scrollIntoView({block:'start'}))}
+  if(h==='lessons'){history.replaceState(null,'','#map');view='map'}
   reconcilePassed();render(true);
   if(authNeeded()&&!auth)return;  /* the login screen; startApp runs after signing in */
   if(m)showLesson(m.n,m.i,m.key);
