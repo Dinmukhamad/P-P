@@ -1114,6 +1114,30 @@ body.locked #tabs,body.locked #dock,body.locked #hudStats{display:none!important
 .pl-list{display:grid;gap:4px;padding-left:0;list-style:none}.pl-list .btn{display:grid;justify-items:start;text-align:left;width:100%}.pl-list small{color:var(--muted);font-weight:500}
 .pl-week{display:flex;flex-wrap:wrap;gap:6px}.pl-wk.done{border-color:var(--ok)}
 .rt-node.mt-pl{border-color:var(--gold-deep);border-style:dashed}.rt-node.mt-pl.done{border-style:solid}
+button.streak{cursor:pointer}button.streak:hover{border-color:#F26B1F}
+.sk-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.sk-stats>div{display:grid;gap:3px;padding:10px 6px;border:1px solid var(--line);border-radius:12px;text-align:center}.sk-stats b{font:800 22px/1 var(--font-display)}.sk-stats span{font-size:12px;color:var(--muted)}
+.sk-nav{display:flex;align-items:center;justify-content:space-between}.sk-nav b{font:700 17px/1.2 var(--font-display)}.sk-nav b::first-letter{text-transform:uppercase}
+.sk-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));row-gap:6px}
+.sk-wd{text-align:center;font:700 11px var(--font-mono);color:var(--muted);text-transform:uppercase;padding-bottom:4px}
+.sk-day{position:relative;display:grid;justify-items:center;gap:3px;padding:4px 0;border:0;background:none;cursor:pointer;color:var(--ink);font:inherit}
+.sk-day.empty{cursor:default}.sk-day:disabled{cursor:default}
+.sk-mark{position:relative;z-index:1;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--bg-2);border:1.5px solid var(--line)}
+.sk-day.part .sk-mark{background:conic-gradient(#F26B1F calc(var(--p) * 360deg),var(--bg-2) 0);border-color:transparent}
+.sk-day.part .sk-mark b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--surface);font:700 12px var(--font-mono)}
+.sk-day.hit .sk-mark{background:#F26B1F;border-color:#F26B1F;color:#fff}.sk-day.hit .sk-mark .i{width:21px;height:21px}
+.sk-day.lp::before,.sk-day.ln::after{content:'';position:absolute;top:20px;height:8px;background:color-mix(in srgb,#F26B1F 40%,transparent);z-index:0}
+.sk-day.lp::before{left:0;right:50%}.sk-day.ln::after{left:50%;right:0}
+.sk-n{font:600 12px var(--font-mono);color:var(--muted)}
+.sk-day.now .sk-mark{outline:2px solid var(--gold-deep);outline-offset:2px}
+.sk-day.sel .sk-n{color:var(--ink);font-weight:800;text-decoration:underline}
+.sk-day.fut{opacity:.35}
+.sk-day.we:not(.hit):not(.part) .sk-mark{background:transparent;border-style:dashed}
+.sk-day.pz:not(.hit) .sk-mark{background:repeating-linear-gradient(45deg,var(--bg-2) 0 3px,var(--line) 3px 5px)}
+.sk-detail{padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2);font-size:14px}.sk-detail ul{margin:6px 0 0;padding-left:20px}
+.sk-legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--muted)}.sk-legend span{display:inline-flex;align-items:center;gap:6px}
+.sk-legend i{width:18px;height:18px;border-radius:50%;display:inline-grid;place-items:center;background:var(--bg-2);border:1.5px solid var(--line)}.sk-legend i.hit{background:#F26B1F;border-color:#F26B1F;color:#fff}.sk-legend i.hit .i{width:11px;height:11px}
+.sk-legend i.part{background:conic-gradient(#F26B1F 216deg,var(--bg-2) 0);border-color:transparent}.sk-legend i.we{background:transparent;border-style:dashed}
+@media (max-width:440px){.sk-stats{grid-template-columns:repeat(2,1fr)}.sk-mark{width:34px;height:34px}.sk-day.lp::before,.sk-day.ln::after{top:17px}}
 .plan-box{display:grid;gap:8px;padding:12px 14px;border:2px solid var(--gold);border-radius:14px;background:color-mix(in srgb,var(--gold) 12%,var(--surface))}
 .plan-box b{display:flex;align-items:center;gap:6px;font-size:15px}.plan-box b .i{width:18px;height:18px}
 .plan-chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.plan-chips .btn.on{background:var(--gold);color:#3A2A00;border-color:var(--gold-deep)}
@@ -1258,6 +1282,7 @@ textarea.editor,textarea.answer,textarea.stdin{font-variant-ligatures:none!impor
 <dialog class="sheet" id="roadmapDialog" aria-labelledby="rmTitle"></dialog>
 <dialog class="sheet" id="scoreDialog" aria-labelledby="scoreTitle"></dialog>
 <dialog class="sheet" id="gateDialog" aria-labelledby="gateTitle"></dialog>
+<dialog class="sheet narrow" id="streakDialog" aria-labelledby="streakTitle"></dialog>
 <dialog class="sheet" id="settingsDialog" aria-labelledby="settingsTitle"></dialog>
 <dialog class="sheet narrow" id="confirmDialog" aria-labelledby="confirmTitle"></dialog>
 <dialog class="celebrate" id="celebrateDialog" aria-labelledby="celTitle"></dialog>
@@ -1594,7 +1619,9 @@ function scoreTotal(s){return s&&weights.every(([k,,m])=>s[k]!==''&&s[k]!==undef
 const scoreBadge=s=>{const n=scoreTotal(s);return n===null?'<span class="badge neutral">Нет проверки</span>':`<span class="badge ${n>=80?'':n>=60?'yellow':'red'}">${n}/100 · ${n>=80?'зелёный':n>=60?'жёлтый':'красный'}</span>`};
 /* spaced reviews of completed lessons at +1, +3, +7 and +14 days from the journal date (the next day after a failed one).
    Lessons recorded from Stepik get them too: «Повторение дня» takes them after the lessons learned here */
-function reviewItems(){return completed().flatMap(x=>[1,3,7,14].map(interval=>{const key=`${x.id}@${x.log.date}+${interval}`,r=state.reviews[key];return{key,x,interval,passed:r?.outcome==='passed',due:r?.outcome==='repeat'&&dateValid(r.date)?add(r.date,1):add(x.log.date,interval),record:r}})).sort((a,b)=>a.due.localeCompare(b.due))}
+/* spaced reviews of completed lessons at +1, +3, +7 and +14 days. A lesson passed on Stepik (docs «Stepik») was learned
+   before its date here, so it gets none — reviews already recorded for it are kept */
+function reviewItems(){return completed().flatMap(x=>[1,3,7,14].map(interval=>{const key=`${x.id}@${x.log.date}+${interval}`,r=state.reviews[key];return{key,x,interval,passed:r?.outcome==='passed',due:r?.outcome==='repeat'&&dateValid(r.date)?add(r.date,1):add(x.log.date,interval),record:r}}).filter(it=>it.record||x.log.docs!=='Stepik')).sort((a,b)=>a.due.localeCompare(b.due))}
 function nextQuest(){const w=W[state.activeWeek-1],i=w.days.findIndex((_,k)=>!state.days[dkey(w.n,k)]?.completed);return{w,i:i<0?4:i,allDone:i<0}}
 
 /* ---------- XP, levels, streaks, achievements: derived only from journal records ---------- */
@@ -1672,7 +1699,7 @@ function hud(){
   $('#hudStats').innerHTML=`<button class="lvl" data-view="log" data-anchor="achievements" aria-label="Уровень ${lv.L}, ${x} XP, звание «${esc(rank())}». Открыть достижения">
       <span class="lvl-gem" id="lvlGem">${gem()}<b>${lv.L}</b></span>
       <span class="lvl-info"><small><b>${esc(rank())}</b><span class="num">${num(lv.into)}/${num(lv.need)} XP</span></small><span class="meter gold"><span style="width:${(lv.pct*100).toFixed(1)}%"></span></span></span></button>
-    <span class="streak ${st?'on':''} ${sk.today>=STREAK_GOAL?'today':''}" title="${stTip}" aria-label="${stTip}">${icon('flame')}<span class="num">${st}</span>${sk.today<STREAK_GOAL?`<small class="num">${sk.today}/${STREAK_GOAL}</small>`:''}</span>
+    <button class="streak ${st?'on':''} ${sk.today>=STREAK_GOAL?'today':''}" type="button" data-action="streak" title="${stTip} Открыть календарь серии." aria-label="${stTip} Открыть календарь серии.">${icon('flame')}<span class="num">${st}</span>${sk.today<STREAK_GOAL?`<small class="num">${sk.today}/${STREAK_GOAL}</small>`:''}</button>
     <button class="icon-btn hide-s" data-action="theme" aria-label="${isDark()?'Включить светлую тему':'Включить тёмную тему'}">${icon(isDark()?'sun':'moon')}</button>
     <button class="icon-btn" data-action="settings" aria-label="Настройки и резервная копия">${icon('sliders')}</button>`;
 }
@@ -2633,6 +2660,45 @@ function openScore(n){
   <div class="sheet-foot"><button class="btn" data-close="scoreDialog">Закрыть</button><span class="spacer"></span>${aiOk()?(state.notes.exam[n]&&!state.notes.exam[n].res.graded?`<button class="btn btn-gold" type="button" data-exam-grade="${n}">${icon('swords')} Сдать экзамен</button>`:''):`<button class="btn btn-gold" type="submit" form="scoreForm">${icon('check')} Сохранить проверку</button>`}</div>`;
   show('scoreDialog');
 }
+/* ---------- the streak calendar: a month; a flame on each day with STREAK_GOAL code tasks, a ring on the days in between,
+   a bar joining neighbouring flame days. A click on a day lists what was solved. ---------- */
+const STK={month:'',sel:''};
+const monthOf=d=>d.slice(0,7);
+function streakDayTasks(d){
+  const by=new Map(),m=lsMeta(),add1=(key,label,name)=>{if(!by.has(key))by.set(key,{label,names:[],n:0});const g=by.get(key);g.n++;if(name)g.names.push(name)};
+  for(const[k,v]of Object.entries(state.notes.st)){const c=k.indexOf(':');if(!v.ok||v.d!==d||k[c+1]!=='t')continue;
+    const lid=k.slice(0,c),X=m?.[lid],st=RL.lessons[lid]?.steps.find(x=>x.id===k.slice(c+1));
+    add1('u'+lid,`Урок ${X?.num||lid.replace('-','.')}${X?` «${X.title}»`:''}`,st?.title)}
+  for(const[k,v]of Object.entries(state.tasks))if(v.passed&&v.sd===d){const mm=/^w(\d+)d(\d)t(.+)$/.exec(k);if(!mm)continue;
+    const t=contentData[mm[1]]?.days?.[mm[2]-1]?.tasks?.find(x=>x.id===mm[3]);add1(`w${mm[1]}d${mm[2]}`,`Занятие ${mm[1]}.${mm[2]}`,mm[3]==='p'?'шаг Pulse Lite':t?.title||`задача ${mm[3]}`)}
+  return[...by.values()].map(g=>`${g.label} — ${g.n} ${plural(g.n,'задача','задачи','задач')}${g.names.length?`: ${g.names.slice(0,6).join(', ')}${g.names.length>6?'…':''}`:''}`)}
+function streakHtml(){
+  const t=today(),by=solvedByDay(),sk=streaks(),pz=pauseDays(),mon=STK.month||monthOf(t);
+  const[y,mo]=mon.split('-').map(Number),first=`${mon}-01`,len=new Date(Date.UTC(y,mo,0)).getUTCDate(),lead=(weekday(first)+6)%7;
+  const hitOf=d=>(by.get(d)||0)>=STREAK_GOAL,goalDays=[...by.values()].filter(n=>n>=STREAK_GOAL).length;
+  const name=new Intl.DateTimeFormat('ru-RU',{month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(first+'T12:00:00Z')).replace(/\s*г\.$/,'');
+  const cells=['пн','вт','ср','чт','пт','сб','вс'].map(x=>`<span class="sk-wd">${x}</span>`);
+  for(let k=0;k<lead;k++)cells.push('<span class="sk-day empty"></span>');
+  for(let dd=1;dd<=len;dd++){
+    const d=`${mon}-${String(dd).padStart(2,'0')}`,n=by.get(d)||0,hit=n>=STREAK_GOAL,col=(lead+dd-1)%7,wd=weekday(d);
+    const lp=hit&&col>0&&dd>1&&hitOf(add(d,-1)),ln=hit&&col<6&&dd<len&&hitOf(add(d,1));
+    cells.push(`<button class="sk-day${hit?' hit':n?' part':''}${d>t?' fut':''}${wd===0||wd===6?' we':''}${pz.has(d)?' pz':''}${d===t?' now':''}${d===STK.sel?' sel':''}${lp?' lp':''}${ln?' ln':''}" type="button" data-streak-day="${d}" ${d>t?'disabled':''} style="--p:${Math.min(1,n/STREAK_GOAL).toFixed(2)}" aria-label="${fmtDay(d)}: решено задач на код ${n}${hit?', цель выполнена':''}"><span class="sk-mark">${hit?icon('flame'):n?`<b>${n}</b>`:''}</span><span class="sk-n">${dd}</span></button>`)}
+  const sel=STK.sel&&monthOf(STK.sel)===mon?STK.sel:'';
+  let det='';
+  if(sel){const list=streakDayTasks(sel),n=by.get(sel)||0,ph=planOf(sel),site=state.notes.tday[sel]||0;
+    det=`<div class="sk-detail"><b>${fmtDay(sel)}</b> · решено задач на код: ${n}${n>=STREAK_GOAL?' — цель выполнена':` из ${STREAK_GOAL}`}${site?` · на сайте ${hm(site)}`:''}${ph?` · план ${ph} ч`:''}
+      ${list.length?`<ul>${list.slice(0,12).map(x=>`<li>${esc(x)}</li>`).join('')}${list.length>12?`<li>…и ещё ${list.length-12}</li>`:''}</ul>`:'<p class="small muted">В этот день задач на код не решено.</p>'}</div>`}
+  return`<div class="band" style="--wc:#F26B1F"></div>
+  <div class="sheet-head"><div class="t"><span class="eyebrow">${icon('flame')} Серия · дни подряд</span><h2 id="streakTitle">${sk.cur} ${plural(sk.cur,'день','дня','дней')} подряд</h2></div>${closeBtn('streakDialog')}</div>
+  <div class="sheet-body stack">
+    <div class="sk-stats"><div><b class="num">${sk.cur}</b><span>текущая серия</span></div><div><b class="num">${sk.best}</b><span>лучшая серия</span></div><div><b class="num">${goalDays}</b><span>дней с целью</span></div><div><b class="num">${Math.min(sk.today,99)}/${STREAK_GOAL}</b><span>задач сегодня</span></div></div>
+    <div class="sk-nav"><button class="icon-btn" type="button" data-streak-month="-1" aria-label="Предыдущий месяц">${icon('left')}</button><b>${esc(name)}</b><button class="icon-btn" type="button" data-streak-month="1" aria-label="Следующий месяц" ${mon>=monthOf(t)?'disabled':''}>${icon('right')}</button></div>
+    <div class="sk-grid">${cells.join('')}</div>
+    ${det||'<p class="xs muted">Нажми на день — покажу, что в нём решено.</p>'}
+    <div class="sk-legend"><span><i class="hit">${icon('flame')}</i>цель: ${STREAK_GOAL}+ задач на код</span><span><i class="part"></i>начато</span><span><i class="we"></i>выходные не прерывают серию</span></div>
+    <p class="xs muted">День засчитывается, когда решено ${STREAK_GOAL} задач на код — в уроках курса и задачах недель; тестовые вопросы не считаются. Выходные, сегодняшний ещё не набранный день и паузы серию не прерывают. Задачи, засчитанные со Stepik, в серию не идут.</p></div>`}
+function openStreak(){if(!STK.month)STK.month=monthOf(today());$('#streakDialog').innerHTML=streakHtml();show('streakDialog')}
+function streakMonth(step){const[y,m]=STK.month.split('-').map(Number),d=new Date(Date.UTC(y,m-1+step,1));STK.month=`${d.getUTCFullYear()}-${String(d.getUTCMonth()+1).padStart(2,'0')}`;if(STK.month>monthOf(today()))STK.month=monthOf(today());$('#streakDialog').innerHTML=streakHtml()}
 /* ---------- the week exam (boss), made and graded by the AI mentor: a new task, a bug hunt, three questions ----------
    The site runs the AI's references in Python here to get the expected outputs; inputs where a reference fails are dropped,
    and an exam whose buggy code passes every test is made again. The grade is written as the week check. */
@@ -3628,6 +3694,7 @@ function openStepikCourse(){
 /* ---------- events ---------- */
 function closeDlg(id){const d=$('#'+id);if(d?.open)d.close()}
 document.addEventListener('click',e=>{
+  const skd=e.target.closest('[data-streak-day],[data-streak-month]');if(skd){if(skd.dataset.streakMonth)streakMonth(Number(skd.dataset.streakMonth));else{STK.sel=skd.dataset.streakDay;$('#streakDialog').innerHTML=streakHtml()}return}
   const at=e.target.closest('[data-auth-tab]');if(at){authView.tab=at.dataset.authTab;authView.msg='';render();$('#authForm input')?.focus();return}
   if(e.target.closest('[data-auth-continue]')){enterApp();return}
   if(e.target.closest('.toc-day'))tocToggle(false);
@@ -3675,6 +3742,7 @@ document.addEventListener('click',e=>{
   if(a==='rmRetry'){RM.err='';render();return}
   if(a==='logout'){logout();return}
   if(a==='stepik'){openStepik();return}
+  if(a==='streak'){openStreak();return}
   if(a==='stepikCourse'){openStepikCourse();return}
   if(a==='srvHistory'){srvHistory();return}
   if(a==='installLater'){ui.installDismissed=true;saveUI();render();return}
@@ -3749,7 +3817,7 @@ document.addEventListener('submit',e=>{
   if(f.id==='pauseForm'){const weeks=Number(data.weeks),fromWeek=Number(data.fromWeek);if(!Number.isInteger(weeks)||weeks<1||weeks>52)return;state.pauses.push({weeks,fromWeek,reason:data.reason});persist();render();openSettings();toast('Будущие даты сдвинуты. Нагрузка не удвоена.');return}
 });
 $('#importFile').addEventListener('change',async e=>{const file=e.target.files[0];if(!file)return;try{if(file.size>5*1024*1024){toast('Импорт не выполнен: Файл слишком большой. Лимит — 5 МБ.');return}await importData(await file.text())}finally{e.target.value=''}});
-for(const id of['weekDialog','roadmapDialog','gateDialog','celebrateDialog'])$('#'+id).addEventListener('click',e=>{if(e.target!==e.currentTarget)return;const r=e.currentTarget.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.currentTarget.close()});
+for(const id of['weekDialog','roadmapDialog','gateDialog','celebrateDialog','streakDialog'])$('#'+id).addEventListener('click',e=>{if(e.target!==e.currentTarget)return;const r=e.currentTarget.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.currentTarget.close()});
 /* step squares: arrow keys move between steps; Enter sends a written answer; Escape closes the contents on phones */
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape'&&document.body.classList.contains('toc-open')){tocToggle(false);$('#lessonPage .toc-btn')?.focus();return}
