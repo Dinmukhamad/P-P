@@ -1,4 +1,4 @@
-"""Python Backend Quest — API: вход, записи каждого аккаунта и закрытые материалы.
+"""StepL — API: вход, записи каждого аккаунта и закрытые материалы.
 
 У каждого аккаунта свои записи (тот же JSON, что сайт экспортирует в резервную копию) и своя история
 последних сохранений: последние 200 версий и последняя версия каждого дня. Всё, кроме входа и регистрации,
@@ -96,7 +96,7 @@ def db():
     return pool.connection()
 
 
-app = FastAPI(title="Python Backend Quest API", lifespan=lifespan)
+app = FastAPI(title="StepL API", lifespan=lifespan)
 # Cookie не используются (сессия — токен в заголовке Authorization), поэтому любой origin безопасен:
 # без токена закрытые маршруты всё равно отвечают 401.
 app.add_middleware(GZipMiddleware, minimum_size=1024)

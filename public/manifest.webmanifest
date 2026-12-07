@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "Python Backend Quest",
-  "short_name": "PyQuest",
-  "description": "Личный roadmap Python Backend в формате игры: 9 миров, 44 недели, 220 занятий, журнал, повторения и проверки.",
+  "name": "StepL",
+  "short_name": "StepL",
+  "description": "StepL — курсы в формате игры. Первый курс — Python Backend: 9 миров, 44 недели, 220 занятий, журнал, повторения и проверки.",
   "lang": "ru",
   "dir": "ltr",
   "start_url": "./",
@@ -19,6 +19,7 @@
     { "src": "icons/terminal-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
   "shortcuts": [
+    { "name": "Мои курсы", "short_name": "Курсы", "url": "./#courses", "icons": [{ "src": "icons/terminal-192.png", "sizes": "192x192", "type": "image/png" }] },
     { "name": "Сегодня", "short_name": "Сегодня", "url": "./#today", "icons": [{ "src": "icons/terminal-192.png", "sizes": "192x192", "type": "image/png" }] },
     { "name": "Карта маршрута", "short_name": "Карта", "url": "./#map", "icons": [{ "src": "icons/terminal-192.png", "sizes": "192x192", "type": "image/png" }] },
     { "name": "Журнал", "short_name": "Журнал", "url": "./#log", "icons": [{ "src": "icons/terminal-192.png", "sizes": "192x192", "type": "image/png" }] }

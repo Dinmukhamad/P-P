@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="Персональный roadmap Python Backend в формате игры: 9 миров, 44 недели, 220 занятий, журнал доказательств, повторения, проверки недель и испытания этапов.">
+<meta name="description" content="StepL — курсы в формате игры. Первый курс — Python Backend: 9 миров, 44 недели, 220 занятий, журнал доказательств, повторения, проверки недель и испытания этапов.">
 <meta name="robots" content="noindex,nofollow">
-<title>Python Backend Quest</title>
-<meta name="application-name" content="Python Backend Quest">
+<title>StepL</title>
+<meta name="application-name" content="StepL">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="PyQuest">
+<meta name="apple-mobile-web-app-title" content="StepL">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#13213A" media="(prefers-color-scheme: dark)">
@@ -648,6 +648,35 @@ details.iv[open]>summary{border-bottom:1px solid var(--line);background:var(--su
 /* narrow phones: the current part with its name, the others by number */
 @media (max-width:440px){.op-link:not(.cur){padding:0 3px}.op-link:not(.cur) .op-t{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
 @keyframes paneIn{from{transform:translateX(10px)}to{transform:none}}
+/* StepL: the way back to «Мои курсы» and the catalog */
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-bottom:-12px;font-size:14px;color:var(--muted)}
+.crumbs a{display:inline-flex;align-items:center;gap:6px;font-weight:650;text-decoration:none;color:var(--blue-ink,var(--ink))}
+.crumbs a:hover{text-decoration:underline}
+.crumbs .i{width:15px;height:15px}
+.crumbs [aria-current]{color:var(--ink);font-weight:650}
+.at-home .tabs{visibility:hidden}
+.at-home .dock{display:none!important}
+.course-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:20px;align-items:stretch}
+.course-card{position:relative;display:grid;gap:18px;align-content:start;padding:24px;border-radius:var(--r-l);background:var(--surface);border:1px solid var(--line);box-shadow:0 1px 2px rgba(15,30,60,.05)}
+.course-card::before{content:"";position:absolute;inset:0 0 auto;height:6px;border-radius:var(--r-l) var(--r-l) 0 0;background:var(--wc,var(--blue))}
+.course-top{display:flex;gap:16px;align-items:flex-start}
+.course-top h2{margin:0}
+.course-mark{flex:none;width:56px;height:56px;display:grid;place-items:center}
+.course-mark svg{width:56px;height:56px}
+.course-now{display:grid;gap:6px;padding:14px 16px;border-radius:16px;background:var(--surface-2);border:1px solid var(--line)}
+.course-now b{font-size:16px;line-height:1.35}
+.course-progress{display:grid;gap:6px}
+.course-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.course-stat{display:flex;align-items:center;gap:10px;min-width:0}
+.course-stat>.i{width:22px;height:22px;flex:none;color:var(--muted)}
+.course-stat b{display:block;font-size:15px;line-height:1.25}
+.course-stat small{display:block;font-size:12.5px;color:var(--muted)}
+.course-gem{position:relative;flex:none;width:34px;height:34px;display:grid;place-items:center}
+.course-gem svg{position:absolute;inset:0;width:34px;height:34px}
+.course-gem b{position:relative;font:800 13px/1 var(--font-display);color:#3b2a00}
+.course-card.soon{place-content:center;justify-items:center;text-align:center;min-height:240px;background:transparent;border-style:dashed;box-shadow:none}
+.course-card.soon::before{display:none}
+.course-plus{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;border:1.5px dashed var(--line);font:600 26px/1 var(--font-body);color:var(--muted)}
 /* «Повторение дня» */
 .rv{display:grid;gap:20px;width:100%;max-width:920px;margin:0 auto}
 .rv-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
@@ -1260,7 +1289,7 @@ textarea.editor,textarea.answer,textarea.stdin{font-variant-ligatures:none!impor
 <symbol id="i-w7" viewBox="0 0 24 24"><path d="M3 13h18l-2.5 6h-13z"/><path d="M6 13V9.5h4V13M10 13V9.5h4V13M14 13V9.5h4V13M10 9.5V6h4v3.5"/></symbol>
 <symbol id="i-w8" viewBox="0 0 24 24"><path d="M4 21h16M6 18h12M7.5 18V9.5M12 18V9.5M16.5 18V9.5M5 9.5h14L12 4z"/></symbol>
 <symbol id="i-w9" viewBox="0 0 24 24"><path d="m2.5 20 7-11.5 3.6 6 2.4-3.8L21.5 20z"/><path d="M15.5 10.7V3.5l4 1.6-4 1.6"/></symbol>
-<symbol id="brand" viewBox="0 0 40 40"><rect x="1" y="1" width="38" height="38" rx="11" fill="url(#g-blue)"/><path d="M9 29c5-1 6-6 11-7s6-6 11-7" fill="none" stroke="#FFD04A" stroke-width="3" stroke-linecap="round" stroke-dasharray=".1 6"/><circle cx="9" cy="29" r="3.2" fill="#fff"/><circle cx="20" cy="22" r="3.2" fill="#fff"/><path d="M29 8.5v9" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path d="M29.5 8.5h6l-1.6 2.4 1.6 2.4h-6z" fill="#FFD04A"/></symbol>
+<symbol id="brand" viewBox="0 0 512 512"><rect x="8" y="8" width="496" height="496" rx="132" fill="url(#g-night)" stroke="#5FA0EA" stroke-opacity=".45" stroke-width="12"/><path d="M128 156l112 100-112 100" fill="none" stroke="#fff" stroke-width="52" stroke-linecap="round" stroke-linejoin="round"/><rect x="268" y="336" width="128" height="48" rx="24" fill="#FFD04A"/></symbol>
 <linearGradient id="g-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE17A"/><stop offset="1" stop-color="#E9A815"/></linearGradient>
 <linearGradient id="g-night" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#23406A"/><stop offset="1" stop-color="#0E1C34"/></linearGradient>
 <linearGradient id="g-blue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4C8FD8"/><stop offset="1" stop-color="#2A5E9E"/></linearGradient>
@@ -1269,16 +1298,16 @@ textarea.editor,textarea.answer,textarea.stdin{font-variant-ligatures:none!impor
 <a class="skip" href="#main">К содержанию</a>
 <header class="hud">
   <div class="hud-in">
-    <a class="brand" href="#today" aria-label="Python Backend Quest — на экран «Сегодня»">
+    <a class="brand" href="#courses" aria-label="StepL — мои курсы">
       <svg class="brand-mark" viewBox="0 0 512 512" aria-hidden="true"><rect x="8" y="8" width="496" height="496" rx="132" fill="url(#g-night)" stroke="#5FA0EA" stroke-opacity=".45" stroke-width="12"/><path d="M128 156l112 100-112 100" fill="none" stroke="#fff" stroke-width="52" stroke-linecap="round" stroke-linejoin="round"/><rect x="268" y="336" width="128" height="48" rx="24" fill="#FFD04A"/></svg>
-      <span class="brand-text"><b>Python Backend Quest</b><small id="brandSub">Динмухамад · 44 недели</small></span>
+      <span class="brand-text"><b>StepL</b><small id="brandSub">Мои курсы</small></span>
     </a>
     <nav class="tabs" id="tabs" aria-label="Разделы"></nav>
     <div class="hud-stats" id="hudStats"></div>
   </div>
 </header>
 <main id="main" tabindex="-1"><div class="page"><div id="view"></div></div></main>
-<footer class="foot"><span>Персональный маршрут · 44 учебные недели · версия от 27.10.2026</span><span id="syncState" class="sync">Прогресс хранится в этом браузере</span><span>Навыки подтверждаются задачами, тестами и объяснением.</span></footer>
+<footer class="foot"><span>StepL · курс Python Backend: 44 учебные недели, план от 27.10.2026</span><span id="syncState" class="sync">Прогресс хранится в этом браузере</span><span>Навыки подтверждаются задачами, тестами и объяснением.</span></footer>
 <nav class="dock" id="dock" aria-label="Разделы"></nav>
 <dialog class="sheet" id="weekDialog" aria-labelledby="weekTitle"></dialog>
 <dialog class="sheet" id="roadmapDialog" aria-labelledby="rmTitle"></dialog>
@@ -1292,7 +1321,7 @@ textarea.editor,textarea.answer,textarea.stdin{font-variant-ligatures:none!impor
 <canvas id="fx" aria-hidden="true"></canvas>
 <div class="print-doc" id="printDoc"></div>
 <input type="file" id="importFile" accept="application/json,.json" hidden>
-<noscript><div class="page"><h1>Python Backend Quest · 44 недели</h1><p class="lead">Для интерактивной карты включи JavaScript и открой этот HTML-файл в обычном браузере. Маршрут: базовый Python → Core Python и Git → HTTP → SQL/PostgreSQL → FastAPI и БД → Pulse Lite → DevOps → Flask → защита. Старт: 26.10.2026, ориентир: 29.08.2027; нагрузка 5 × 4 часа.</p></div></noscript>
+<noscript><div class="page"><h1>StepL · Python Backend, 44 недели</h1><p class="lead">Для интерактивной карты включи JavaScript и открой этот HTML-файл в обычном браузере. Маршрут: базовый Python → Core Python и Git → HTTP → SQL/PostgreSQL → FastAPI и БД → Pulse Lite → DevOps → Flask → защита. Старт: 26.10.2026, ориентир: 29.08.2027; нагрузка 5 × 4 часа.</p></div></noscript>
 <script type="application/json" id="embeddedState">null</script>
 
 <script>
@@ -1412,6 +1441,13 @@ const XP={lesson:100,exam:150,ind:10,review:15,boss:200,partial:80,fail:30,world
 const TASK_XP={core:[20,15,10],extra:[10,5,5],project:[30,20,10],old:[XP.task,XP.taskHint,XP.taskH3],1:[10,8,5],2:[20,15,10],3:[40,30,20]};
 const taskKind=k=>/tp$/.test(k)?'project':/tb\d$/.test(k)?'extra':/t(0\d|1\d)$/.test(k)?'core':'old';
 const taskXp=(k,t)=>TASK_XP[t.lvl&&!/tp$/.test(k)?t.lvl:taskKind(k)][t.hint==='H0'?0:t.hint==='H3'||t.hint==='H4'?2:1];
+/* ---------- StepL: a site of courses. Every course keeps everything its own — records, map, journal, reviews, projects,
+   exams, level and streak. Python Backend is the first course; all the records on this page are its records ---------- */
+const SITE='StepL';
+const COURSE={id:'python',n:1,title:'Python Backend',size:'44 недели · 9 миров · 220 занятий',
+  about:'От первых строк на Python до своего бэкенда: SQL, HTTP, FastAPI, тесты, Docker и учебный проект Pulse Lite.'};
+/* the views inside a course; «Мои курсы» (#courses) is the site's home page */
+const COURSE_VIEWS=new Set(['today','map','log','projects','rules','library','review']);
 const VIEWS=[['today','Сегодня','tent'],['map','Карта','map'],['log','Журнал','journal'],['projects','Проекты','cube'],['rules','Правила','dice'],['library','Материалы','book','Книги']];
 const LEGACY={roadmap:'map',overview:'today',plan:'map',progress:'log',method:'rules',resources:'library'};
 
@@ -1547,7 +1583,7 @@ function autoComplete(){
 const TT={last:Date.now(),acc:0};
 for(const ev of['keydown','pointerdown','scroll','input'])addEventListener(ev,()=>{TT.last=Date.now()},{passive:true,capture:true});
 function timeDay(){
-  if(view==='review')return null;
+  if(view==='review'||view==='courses')return null;
   if(view==='lesson'&&lesson)return dkey(lesson.n,lesson.i);
   if(view==='lessons'&&RL.id){const d=lsMeta()?.[RL.id]?.days;if(d?.length)return d[0]}
   const q=nextQuest();return q.allDone?null:dkey(q.w.n,q.i)}
@@ -1697,6 +1733,8 @@ const realm=p=>WORLDS[p-1].realm;
 
 /* ---------- HUD & navigation ---------- */
 function hud(){
+  /* «Мои курсы»: the level and the streak belong to each course and are shown on its card */
+  if(view==='courses'){$('#hudStats').innerHTML=`<button class="icon-btn hide-s" data-action="theme" aria-label="${isDark()?'Включить светлую тему':'Включить тёмную тему'}">${icon(isDark()?'sun':'moon')}</button><button class="icon-btn" data-action="settings" aria-label="Настройки и резервная копия">${icon('sliders')}</button>`;return}
   const x=xpParts().total,lv=levelInfo(x),sk=streaks(),st=sk.cur,stTip=`Учебных дней подряд: ${st}. День засчитывается, когда решено ${STREAK_GOAL} задач на код (тестовые вопросы не считаются); выходные серию не сбрасывают. Сегодня решено: ${Math.min(sk.today,99)} из ${STREAK_GOAL}.`;
   $('#hudStats').innerHTML=`<button class="lvl" data-view="log" data-anchor="achievements" aria-label="Уровень ${lv.L}, ${x} XP, звание «${esc(rank())}». Открыть достижения">
       <span class="lvl-gem" id="lvlGem">${gem()}<b>${lv.L}</b></span>
@@ -1705,8 +1743,11 @@ function hud(){
     <button class="icon-btn hide-s" data-action="theme" aria-label="${isDark()?'Включить светлую тему':'Включить тёмную тему'}">${icon(isDark()?'sun':'moon')}</button>
     <button class="icon-btn" data-action="settings" aria-label="Настройки и резервная копия">${icon('sliders')}</button>`;
 }
-function nav(){const html=VIEWS.map(([id,t,ic,short])=>`<button class="tab" data-view="${id}" ${view===id||(view==='lessons'||view==='review')&&id==='today'?'aria-current="page"':''} aria-label="${t}">${icon(ic)}<span class="${short?'full':''}">${t}</span>${short?`<span class="short">${short}</span>`:''}</button>`).join('');$('#tabs').innerHTML=html;$('#dock').innerHTML=html}
-const VIEW_FN={today:viewToday,lessons:viewLessons,review:viewReview,map:viewMap,log:viewLog,projects:viewProjects,rules:viewRules,library:viewLibrary};
+function nav(){
+  const home=view==='courses';document.body.classList.toggle('at-home',home);
+  const sub=$('#brandSub');if(sub)sub.textContent=home?'Мои курсы':COURSE.title;document.title=home?`Мои курсы · ${SITE}`:`${COURSE.title} · ${SITE}`;
+  const html=home?'':VIEWS.map(([id,t,ic,short])=>`<button class="tab" data-view="${id}" ${view===id||(view==='lessons'||view==='review')&&id==='today'?'aria-current="page"':''} aria-label="${t}">${icon(ic)}<span class="${short?'full':''}">${t}</span>${short?`<span class="short">${short}</span>`:''}</button>`).join('');$('#tabs').innerHTML=html;$('#dock').innerHTML=html}
+const VIEW_FN={courses:viewCourses,today:viewToday,lessons:viewLessons,review:viewReview,map:viewMap,log:viewLog,projects:viewProjects,rules:viewRules,library:viewLibrary};
 function render(enter=false){
   if(authNeeded()&&(!auth||authView.recovery)){document.body.classList.add('locked');$('#view').innerHTML=`<div class="view">${viewAuth()}</div>`;return}
   document.body.classList.remove('locked');
@@ -1717,9 +1758,33 @@ function render(enter=false){
   let html=VIEW_FN[view]();
   if(!storageOk&&!cloud.on)html=`<div class="note warn">Локальное сохранение недоступно. Используй экспорт JSON для сохранения записей.</div>`+html;
   if(loadWarning)html=`<div class="note warn">${esc(loadWarning)}</div>`+html;
+  if(COURSE_VIEWS.has(view))html=crumbsHtml()+html;
   const v=$('#view');v.innerHTML=`<div class="view" style="${enter?'':'animation:none'}">${html}</div>`;
   if(view==='map')requestAnimationFrame(rmDraw);
   if(view==='lessons')lsMarkRead();
+}
+/* the way back from a course to «Мои курсы» */
+const crumbsHtml=()=>`<nav class="crumbs" aria-label="Где ты"><a href="#courses">${icon('left')} Мои курсы</a><span aria-hidden="true">/</span><span aria-current="page">${COURSE.title}</span></nav>`;
+/* ---------- view: «Мои курсы» — the home page of StepL ---------- */
+function viewCourses(){
+  const done=completed().length,pct=Math.round(done/220*100),q=nextQuest(),w=q.w,lv=levelInfo(xpParts().total),sk=streaks(),due=rvQueue().length,started=done>0||Object.keys(state.days).length>0;
+  const now=q.allDone?`Неделя ${w.n}: все занятия пройдены — впереди проверка недели`:`${w.n}.${q.i+1} ${esc(w.days[q.i].title)}`;
+  return`<header class="view-head"><span class="eyebrow">${icon('book')} ${SITE}</span><h1>Мои курсы</h1><p class="lead">У каждого курса свой маршрут, журнал, повторения, уровень и серия дней.</p></header>
+  <div class="course-grid">
+    <article class="course-card" style="${wc(w.phase)}" aria-labelledby="course-${COURSE.id}">
+      <div class="course-top"><span class="course-mark"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#brand"/></svg></span>
+        <div class="stack" style="gap:4px"><span class="eyebrow">Курс ${COURSE.n} · ${COURSE.size}</span><h2 id="course-${COURSE.id}">${COURSE.title}</h2><p class="small muted">${COURSE.about}</p></div></div>
+      <div class="course-now"><span class="eyebrow">${icon('target')} Сейчас · мир ${w.phase} «${esc(realm(w.phase))}» · неделя ${w.n}</span><b>${now}</b></div>
+      <div class="course-progress"><div class="meter"><span style="width:${pct}%"></span></div><span class="small muted">Пройдено ${done} из 220 занятий · ${pct}%</span></div>
+      <div class="course-stats">
+        <span class="course-stat"><span class="course-gem">${gem()}<b>${lv.L}</b></span><span><b>Уровень ${lv.L}</b><small>${esc(rank())}</small></span></span>
+        <span class="course-stat">${icon('flame')}<span><b>${sk.cur} ${plural(sk.cur,'день','дня','дней')}</b><small>серия курса</small></span></span>
+        <span class="course-stat">${icon('recall')}<span><b>${due} ${plural(due,'тема','темы','тем')}</b><small>повторить сегодня</small></span></span>
+      </div>
+      <div class="row"><button class="btn btn-gold btn-big" data-view="today">${icon('play')} ${started?'Продолжить':'Начать курс'}</button><button class="btn" data-view="map">${icon('map')} Карта курса</button></div>
+    </article>
+    <article class="course-card soon"><span class="course-plus" aria-hidden="true">+</span><b>Новые курсы появятся здесь</b><p class="small muted">У каждого будут свои уроки, журнал, повторения, уровень и серия дней.</p></article>
+  </div>`;
 }
 function go(v,{anchor=null,top=true}={}){
   v=LEGACY[v]||v;if(!VIEW_FN[v])v='today';
@@ -2609,7 +2674,7 @@ function lessonChrome(){
 /* the course contents, as on Stepik: worlds → weeks (modules) → lessons 1.1 … 44.5, done ones marked green */
 function tocHtml(){
   const{n:cn,i:ci}=lesson,done=completed().length;
-  return`<div class="toc-course"><div class="row"><b>Python Backend Quest</b><span class="spacer"></span><button class="icon-btn toc-close" data-action="tocClose" aria-label="Закрыть содержание">${icon('x')}</button></div><small>Прогресс по курсу: ${done}/220 занятий</small><div class="toc-bar"><span style="width:${(done/220*100).toFixed(1)}%"></span></div></div>
+  return`<div class="toc-course"><div class="row"><b>${COURSE.title}</b><span class="spacer"></span><button class="icon-btn toc-close" data-action="tocClose" aria-label="Закрыть содержание">${icon('x')}</button></div><small>Прогресс по курсу: ${done}/220 занятий</small><div class="toc-bar"><span style="width:${(done/220*100).toFixed(1)}%"></span></div></div>
   <ol class="toc-list">${PH.map(p=>`<li class="toc-world" style="${wc(p.id)}"><span class="toc-dot"></span>Мир ${p.id} · ${esc(realm(p.id))}</li>${W.filter(x=>x.phase===p.id).map(x=>`<li><button class="toc-module" data-week="${x.n}" title="Неделя ${x.n}: обзор и проверка недели"><span class="toc-num">${x.n}</span><span>${esc(x.title)}</span></button></li>${x.days.map((d,k)=>{const pr=lessonProgress(x.n,k),here=x.n===cn&&k===ci;
     return`<li><a class="toc-lesson ${pr.state} ${here?'cur':''}" href="#${lessonHash(x.n,k)}" ${here?'aria-current="page"':''} title="${esc(d.title)}">${k===4?'<span class="toc-exam">Экзамен</span>':''}<span class="toc-num">${x.n}.${k+1}</span><span class="toc-t">${esc(d.title)}</span></a></li>`}).join('')}`).join('')}`).join('')}</ol>`;
 }
@@ -3292,8 +3357,8 @@ function viewAuth(){
     login:`${f('login','Логин','text','autocomplete="username" autocapitalize="off" spellcheck="false"')}${f('password','Пароль','password','autocomplete="current-password"')}<button class="btn btn-gold btn-big" ${authView.busy?'disabled':''}>Войти</button>`,
     register:`${f('login','Логин','text','autocomplete="username" autocapitalize="off" spellcheck="false" minlength="3" maxlength="32" pattern="[A-Za-z0-9][A-Za-z0-9_.\\-]{2,31}"')}<p class="xs muted">3–32 символа: латинские буквы, цифры, точка, дефис, подчёркивание.</p>${f('password','Пароль (от 10 символов)','password','autocomplete="new-password" minlength="10"')}${f('password2','Пароль ещё раз','password','autocomplete="new-password" minlength="10"')}${f('invite','Код приглашения','text','autocomplete="off" autocapitalize="off" spellcheck="false"')}<button class="btn btn-gold btn-big" ${authView.busy?'disabled':''}>Зарегистрироваться</button>`,
     recover:`${f('login','Логин','text','autocomplete="username" autocapitalize="off" spellcheck="false"')}${f('recovery','Код восстановления','text','autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXXX-XXXXX-XXXXX-XXXXX"')}${f('password','Новый пароль (от 10 символов)','password','autocomplete="new-password" minlength="10"')}${f('password2','Новый пароль ещё раз','password','autocomplete="new-password" minlength="10"')}<button class="btn btn-gold btn-big" ${authView.busy?'disabled':''}>Сменить пароль и войти</button>`};
-  return`<section class="auth"><div class="auth-card stack"><div class="auth-brand"><span class="auth-mark">${icon('term')}</span><b>Python Backend Quest</b></div>
-    <p class="small muted">Личный сайт: план, уроки курса и журнал открываются после входа. Записи хранятся в базе и видны на любом устройстве.</p>
+  return`<section class="auth"><div class="auth-card stack"><div class="auth-brand"><span class="auth-mark">${icon('term')}</span><b>${SITE}</b></div>
+    <p class="small muted">Сайт с курсами: план, уроки, задачи и журнал открываются после входа. Первый курс — ${COURSE.title}. Записи хранятся в базе и видны на любом устройстве.</p>
     <div class="seg auth-tabs" role="tablist">${[['login','Вход'],['register','Регистрация'],['recover','Забыл пароль']].map(([k,n])=>`<button type="button" role="tab" data-auth-tab="${k}" aria-pressed="${t===k}">${n}</button>`).join('')}</div>
     <form id="authForm" data-kind="${t}" class="stack" novalidate>${forms[t]}</form>
     <div class="error" id="authError" role="alert">${esc(authView.msg)}</div></div></section>`;
@@ -3817,7 +3882,7 @@ if(PWA_OK){
 }
 function installCard(){
   if(!canInstall()||ui.installDismissed)return'';
-  return`<section class="install"><span class="install-ico"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#brand"/></svg></span><div class="install-txt"><b>Установи Python Backend Quest как приложение</b><span>Значок на главном экране, свой экран без вкладок браузера и работа без интернета.</span></div><div class="row"><button class="btn btn-primary btn-sm" data-action="install">${icon('download')} ${installEvt?'Установить':'Как установить'}</button><button class="btn btn-ghost btn-sm" data-action="installLater">Не сейчас</button></div></section>`;
+  return`<section class="install"><span class="install-ico"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#brand"/></svg></span><div class="install-txt"><b>Установи ${SITE} как приложение</b><span>Значок на главном экране, свой экран без вкладок браузера и работа без интернета.</span></div><div class="row"><button class="btn btn-primary btn-sm" data-action="install">${icon('download')} ${installEvt?'Установить':'Как установить'}</button><button class="btn btn-ghost btn-sm" data-action="installLater">Не сейчас</button></div></section>`;
 }
 function appBlock(){
   if(!PWA_OK)return'';
@@ -4463,7 +4528,7 @@ function boot(data){
   data=data&&typeof data==='object'?data:{};
   const h=location.hash.slice(1),hv=LEGACY[h]||h,m=parseLesson(h),u=lsParse(h);
   if(u){RL.id=u.id;RL.step=u.step}
-  view=u?'lessons':hv!=='lessons'&&VIEW_FN[hv]?hv:data.view!=='lessons'&&VIEW_FN[data.view]?data.view:'today';
+  view=u?'lessons':hv!=='lessons'&&VIEW_FN[hv]?hv:data.view!=='lessons'&&VIEW_FN[data.view]?data.view:'courses';
   if(h==='lessons'){history.replaceState(null,'','#map');view='map'}
   reconcilePassed();render(true);
   if(authNeeded()&&!auth)return;  /* the login screen; startApp runs after signing in */
