@@ -977,14 +977,16 @@ a.dayrow{text-decoration:none;color:inherit}
 .heat-wrap{overflow-x:auto;padding-bottom:6px}
 .heat{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,14px);gap:4px;width:max-content}
 .heat i{width:14px;height:14px;border-radius:4px;background:var(--bg-2);border:1px solid var(--line)}
-.heat i.pl{background:color-mix(in srgb,var(--blue) 10%,var(--bg-2))}
-.heat i.l1{background:color-mix(in srgb,var(--ok) 35%,var(--bg-2));border-color:transparent}
-.heat i.l2{background:color-mix(in srgb,var(--ok) 60%,var(--bg-2));border-color:transparent}
-.heat i.l3{background:var(--ok);border-color:transparent}
-.heat i.pz{background:repeating-linear-gradient(45deg,var(--bg-2) 0 3px,var(--line) 3px 5px)}
+.heat i.pl,.heat-legend i.pl{background:color-mix(in srgb,var(--blue) 10%,var(--bg-2))}
+.heat i.l1,.heat-legend i.l1{background:color-mix(in srgb,var(--ok) 35%,var(--bg-2));border-color:transparent}
+.heat i.l2,.heat-legend i.l2{background:color-mix(in srgb,var(--ok) 60%,var(--bg-2));border-color:transparent}
+.heat i.l3,.heat-legend i.l3{background:var(--ok);border-color:transparent}
+.heat i.pz,.heat-legend i.pz{background:repeating-linear-gradient(45deg,var(--bg-2) 0 3px,var(--line) 3px 5px)}
 .heat i.td{outline:2px solid var(--gold-deep);outline-offset:1px}
+.heat i.goal,.heat-legend i.goal{box-shadow:inset 0 0 0 2px var(--gold)}
+.heat i.sk,.heat-legend i.sk{background:color-mix(in srgb,var(--w5) 45%,var(--bg-2));border-color:transparent}
 .heat-legend{display:flex;gap:6px;align-items:center;font-size:12.5px;color:var(--muted);flex-wrap:wrap}
-.heat-legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.heat-legend i{width:12px;height:12px;border-radius:3px;display:inline-block;background:var(--bg-2);border:1px solid var(--line)}
 .table-wrap{overflow-x:auto}
 table.log{width:100%;border-collapse:collapse;font-size:14px}
 table.log th{text-align:left;font:600 11px/1.3 var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:10px 12px;border-bottom:1.5px solid var(--line)}
@@ -1371,7 +1373,7 @@ const LEGACY={roadmap:'map',overview:'today',plan:'map',progress:'log',method:'r
 /* ---------- state: same format and rules as the original file ---------- */
 /* daily study plan in hours: at least PLAN_MIN (needed by validate, so defined before the records are loaded) */
 const PLAN_MIN=4,PLAN_MAX=16,PLAN_PICK=[4,5,6,7,8,10,12];
-const initial=()=>({version:1,start:CURRICULUM.meta.start,activeWeek:1,theme:'light',pauses:[],plan:{},days:{},reviews:{},scores:{},gates:{},passed:{},quiz:{},tasks:{},notes:{recall:{},steps:{},code:{},journal:{},seen:{},roadmap:{},ai:{},iv:{},st:{},time:{},exam:{}}});
+const initial=()=>({version:1,start:CURRICULUM.meta.start,activeWeek:1,theme:'light',pauses:[],plan:{},days:{},reviews:{},scores:{},gates:{},passed:{},quiz:{},tasks:{},notes:{recall:{},steps:{},code:{},journal:{},seen:{},roadmap:{},ai:{},iv:{},st:{},time:{},tday:{},exam:{}}});
 /* fields of an unsaved journal entry (the lesson form) */
 const JOURNAL_FIELDS=['date','minutes','independence','hint','outcome','evidence','tests','error','commit','docs','decision'];
 /* a week exam as stored: strings capped, tests as {in,out}, three questions */
@@ -1421,6 +1423,8 @@ function validate(x){
   /* written answers to the interview questions of a lesson */
   /* active minutes on the site, by lesson day (they go into the journal) */
   if(validObj(nt.time))for(const[k,v]of Object.entries(nt.time))if(dayKey.test(k)&&Number.isInteger(v)&&v>0&&v<=100000)d.notes.time[k]=v;
+  /* active minutes on the site by calendar date (the activity map) */
+  if(validObj(nt.tday))for(const[k,v]of Object.entries(nt.tday))if(dateValid(k)&&Number.isInteger(v)&&v>0&&v<=1440)d.notes.tday[k]=v;
   /* the week exam made by the AI: tasks, references (to compute the expected outputs) and the learner's answers */
   if(validObj(nt.exam))for(const[k,v]of Object.entries(nt.exam))if(/^([1-9]|[1-3][0-9]|4[0-4])$/.test(k)&&validObj(v)&&validObj(v.task)&&validObj(v.bug)&&Array.isArray(v.questions))d.notes.exam[k]=examClean(v);
   if(validObj(nt.iv))for(const[k,v]of Object.entries(nt.iv))if(dayKey.test(k)&&typeof v==='string'&&v)d.notes.iv[k]=v.slice(0,5000);
@@ -1504,8 +1508,9 @@ function timeDay(){
 setInterval(()=>{
   if(document.visibilityState!=='visible'||Date.now()-TT.last>180000||(authNeeded()&&!auth)||!booted)return;
   TT.acc+=15;if(TT.acc<60)return;TT.acc-=60;
-  const k=timeDay();if(!k||state.days[k]?.completed)return;
-  state.notes.time[k]=(state.notes.time[k]||0)+1;persistSoon()},15000);
+  const t=today();state.notes.tday[t]=Math.min(1440,(state.notes.tday[t]||0)+1);
+  const k=timeDay();if(k&&!state.days[k]?.completed)state.notes.time[k]=(state.notes.time[k]||0)+1;
+  persistSoon()},15000);
 /* the AI mentor writes the journal of every day recorded automatically (one at a time; the record is replaced by its text) */
 const AJ={busy:false,failed:{}};
 async function aiJournals(){
@@ -1590,10 +1595,6 @@ const levelFloor=L=>300*(L-1)+50*(L-1)*(L-2);
 function levelInfo(xp){let L=1;while(levelFloor(L+1)<=xp)L++;const a=levelFloor(L),b=levelFloor(L+1);return{L,into:xp-a,need:b-a,pct:(xp-a)/(b-a)}}
 const passedCount=()=>PH.filter(p=>state.passed[p.id]).length;
 const rank=()=>RANKS[passedCount()];
-function activity(){const m=new Map(),put=(d,v)=>{if(dateValid(d))m.set(d,(m.get(d)||0)+v)};
-  for(const x of allLogs())if(x.log.completed||Number(x.log.minutes)>0)put(x.log.date,Number(x.log.minutes)||0);
-  for(const r of Object.values(state.reviews))for(const a of(r.attempts&&r.attempts.length?r.attempts:[r]))put(a.date,0);
-  return m}
 function pauseDays(){const s=new Set(),by={};for(const p of state.pauses)by[p.fromWeek]=(by[p.fromWeek]||0)+p.weeks;for(const[f,k]of Object.entries(by)){const st=scheduled(Number(f));for(let i=1;i<=k*7;i++)s.add(add(st,-i))}return s}
 /* streak: a study day is a day with STREAK_GOAL code tasks solved (course lessons and weeks); quiz questions do not count */
 const STREAK_GOAL=5;
@@ -1843,16 +1844,32 @@ function viewLog(){
   <section class="panel stack" id="achievements" style="scroll-margin-top:90px"><div class="section-head"><div class="stack" style="gap:4px"><span class="eyebrow">${icon('trophy')} ${ach.filter(a=>a.got).length}/${ach.length} получено</span><h2>Достижения</h2></div><span class="badge gold">${num(xpParts().total)} XP</span></div><div class="ach-grid">${ach.map(achCard).join('')}</div></section>`;
 }
 function reviewRow(r){return`<div class="review-row"><div><b>Н${r.x.w.n} · ${esc(r.x.d.title)}</b><small>${fmt(r.due)} · ${r.record?.outcome==='repeat'?'повторная попытка':'интервал +'+r.interval+' '+plural(r.interval,'день','дня','дней')}</small></div><button class="btn btn-sm" data-review="${esc(r.key)}">Проверить</button></div>`}
-function heatLegend(){return`<div class="heat-legend"><span>меньше</span><i style="background:var(--bg-2);border:1px solid var(--line)"></i><i style="background:color-mix(in srgb,var(--ok) 35%,var(--bg-2))"></i><i style="background:color-mix(in srgb,var(--ok) 60%,var(--bg-2))"></i><i style="background:var(--ok)"></i><span>больше</span><i style="background:repeating-linear-gradient(45deg,var(--bg-2) 0 3px,var(--line) 3px 5px);margin-left:8px"></i><span>пауза</span></div>`}
+function heatLegend(){const sw=c=>`<i class="${c}"></i>`;return`<div class="heat-legend"><span>меньше</span>${sw('')}${sw('l1')}${sw('l2')}${sw('l3')}<span>больше</span>${sw('l3 goal')}<span>план часов выполнен</span>${sw('sk')}<span>Stepik</span>${sw('pz')}<span>пауза</span></div>`}
+/* one calendar day of study: minutes on the site (before the site counted them — the journal minutes), the plan,
+   code tasks solved, journal entries, reviews; lessons recorded from Stepik are marked apart and carry no minutes */
+function heatData(){
+  const m=new Map(),get=d=>{if(!m.has(d))m.set(d,{site:0,log:0,tasks:0,lessons:0,reviews:0,stepik:0});return m.get(d)};
+  for(const[d,v]of Object.entries(state.notes.tday))if(dateValid(d))get(d).site=v;
+  for(const x of allLogs()){const l=x.log;if(!dateValid(l.date)||!(l.completed||Number(l.minutes)>0))continue;const e=get(l.date);
+    if(l.docs==='Stepik')e.stepik++;else{e.log+=Number(l.minutes)||0;if(l.completed)e.lessons++}}
+  for(const[d,n]of solvedByDay())get(d).tasks=n;
+  for(const r of Object.values(state.reviews))for(const a of(r.attempts&&r.attempts.length?r.attempts:[r]))if(dateValid(a.date))get(a.date).reviews++;
+  for(const e of m.values())e.min=e.site||e.log;  /* the site's own count first; older days keep their journal minutes */
+  return m}
 function heatmap(){
-  const act=activity(),pz=pauseDays(),t=today(),end0=scheduled(44,6);
-  let start=state.start;const first=[...act.keys()].sort()[0];if(first&&first<start)start=first;start=add(start,-((weekday(start)+6)%7));
+  const data=heatData(),pz=pauseDays(),t=today(),end0=scheduled(44,6);
+  let start=state.start;const first=[...data.keys()].sort()[0];if(first&&first<start)start=first;start=add(start,-((weekday(start)+6)%7));
   let end=end0>t?end0:t;end=add(end,(7-weekday(end))%7);
   const plan=new Set();for(const w of W)for(let i=0;i<5;i++)plan.add(scheduled(w.n,i));
-  let cells='';for(let d=start;d<=end;d=add(d,1)){const m=act.get(d),cls=m!==undefined?(m>=200?'l3':m>=90?'l2':'l1'):pz.has(d)?'pz':plan.has(d)?'pl':'';cells+=`<i class="${cls} ${d===t?'td':''}" title="${fmtDay(d)}${m!==undefined?' · '+m+' мин':plan.has(d)?' · по плану':''}"></i>`}
-  return`<div class="heat" role="img" aria-label="Активность по дням: ${act.size} ${plural(act.size,'день','дня','дней')} с записями">${cells}</div>`;
+  let cells='',days=0;
+  for(let d=start;d<=end;d=add(d,1)){
+    const e=data.get(d),ph=planOf(d),any=e&&(e.min||e.tasks||e.lessons||e.reviews);
+    const lvl=any?(e.min>=200?'l3':e.min>=90?'l2':'l1'):e?.stepik?'sk':pz.has(d)?'pz':plan.has(d)?'pl':'';
+    if(any||e?.stepik)days++;
+    const tip=[fmtDay(d),ph?`план ${ph} ч`:'',e?.min?`${e.site?'на сайте':'в журнале'} ${hm(e.min)}`:'',e?.tasks?`решено задач на код: ${e.tasks}`:'',e?.lessons?`занятий засчитано: ${e.lessons}`:'',e?.reviews?`повторений: ${e.reviews}`:'',e?.stepik?`с Stepik: ${e.stepik} ${plural(e.stepik,'занятие','занятия','занятий')}`:'',!e&&plan.has(d)?'по плану':'',ph&&e?.min>=ph*60?'план выполнен ✓':''].filter(Boolean).join(' · ');
+    cells+=`<i class="${lvl}${ph&&e?.min>=ph*60?' goal':''}${d===t?' td':''}" title="${esc(tip)}"></i>`}
+  return`<div class="heat" role="img" aria-label="Активность по дням: ${days} ${plural(days,'день','дня','дней')} с учёбой">${cells}</div>`;
 }
-
 /* ---------- view: projects ---------- */
 function viewProjects(){
   const phases=[['01','недели 1–6',1,'Консольные упражнения','Короткие задачи на показатели операторов: условия, циклы, строки, списки и функции. Работа только с вымышленными значениями. Не изменяем весь Pulse во время изучения базового синтаксиса.',['Сначала пересказать условие, вход и выход.','Привести примеры и план словами.','Написать код после собственной попытки алгоритма.','Проверить ошибки, границы и изменение правила.']],['02','недели 7–12',2,'Pulse CLI','Законченный консольный мини-проект: список операторов, начисление с причиной, журнал и сводка. JSON — учебное файловое хранение, не обещание надёжной многопользовательской БД.',['Модули: запуск, интерфейс ввода, правила, хранение.','Формат данных описан; импорт проверяет строки до сохранения.','Ошибки файла обрабатываются явно; нет молчаливой потери данных.','Тесты правил и хранения, README и осмысленная история Git.']],['03','недели 16–37',6,'Pulse Lite API','Небольшой монолит FastAPI + PostgreSQL. Учебные роли: Operator, Supervisor своей группы, Admin. Состав функций ограничен MVP; trainer/manager, магазин, город, колесо, тесты и миссии существующего Pulse в этот объём не входят.',['Пользователи и авторизация: пароль, механизм доступа, текущее состояние.','Операторы: создание, просмотр, изменение, прекращение активности без потери истории.','Коины: целое значение, причина, журнал, транзакция, стратегия повтора и корректировки.','История и рейтинг: согласованная формула, границы периода, права, фильтры и стабильная пагинация.','Тесты, миграции, OpenAPI, Docker, CI, деплой и проверенное восстановление.']],['04','недели 38–41',8,'Корпоративный Flask','Один законченный сценарий чужого проекта. Доступ к корпоративному Flask-репозиторию есть по твоему сообщению. Его локальный запуск ещё проверяем; устройство проекта подтверждаем только реальными файлами.',['Найти endpoint, входную схему/форму, бизнес-правило, БД и тесты.','Объяснить текущее и желаемое поведение.','Предложить план и риски, затем маленькая правка.','Показать тесты, diff, PR и защитить решение.']]];
@@ -2804,7 +2821,7 @@ function setSync(kind,text){const el=$('#syncState');if(!el)return;el.className=
 const cj=x=>JSON.stringify(x,(k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.keys(v).sort().map(key=>[key,v[key]])):v);
 function h53(s){let a=0xdeadbeef,b=0x41c6ce57;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909);b=Math.imul(b^(b>>>16),2246822507)^Math.imul(a^(a>>>13),3266489909);return(4294967296*(2097151&b)+(a>>>0)).toString(36)}
 const sigOf=v=>v===undefined?'':h53(cj(v));
-const MERGE_ONE=['start','activeWeek','theme','pauses'],MERGE_MAPS=['days','reviews','quiz','tasks','scores','gates','passed','plan'],WEEK_NOTES=['recall','steps','code','journal','seen','ai','iv','time'],MERGE_NOTES=[...WEEK_NOTES,'roadmap','st','exam'];
+const MERGE_ONE=['start','activeWeek','theme','pauses'],MERGE_MAPS=['days','reviews','quiz','tasks','scores','gates','passed','plan'],WEEK_NOTES=['recall','steps','code','journal','seen','ai','iv','time'],MERGE_NOTES=[...WEEK_NOTES,'roadmap','st','exam','tday'];
 /* a signature keeps one short hash per record: enough to tell which side changed it since the last agreed version */
 function signature(s){const o={};for(const k of MERGE_ONE)o[k]=sigOf(s[k]);for(const k of MERGE_MAPS){o[k]={};for(const[key,v]of Object.entries(s[k]||{}))o[k][key]=sigOf(v)}for(const k of MERGE_NOTES){o['n.'+k]={};for(const[key,v]of Object.entries(s.notes?.[k]||{}))o['n.'+k][key]=sigOf(v)}return o}
 /* b: hash in the last agreed version; l, r: this device and the storage. Changed on one side → that side; on both → the later save */
@@ -2841,9 +2858,10 @@ function splitDocs(s){
   if(Object.keys(s.notes?.roadmap||{}).length)docs.core.roadmap=s.notes.roadmap;
   if(Object.keys(s.notes?.st||{}).length)docs.core.st=s.notes.st;
   if(Object.keys(s.notes?.exam||{}).length)docs.core.exam=s.notes.exam;
+  if(Object.keys(s.notes?.tday||{}).length)docs.core.tday=s.notes.tday;
   return docs}
 function joinDocs(docs){const c=docs.core;if(!c)return null;
-  const x={version:1,start:c.start,activeWeek:c.activeWeek,theme:c.theme,pauses:c.pauses||[],gates:c.gates||{},passed:c.passed||{},scores:c.scores||{},plan:c.plan||{},days:{},reviews:{},quiz:{},tasks:{},notes:{recall:{},steps:{},code:{},journal:{},seen:{},ai:{},iv:{},roadmap:{...(c.roadmap||{})},st:{...(c.st||{})},time:{},exam:{...(c.exam||{})}}};
+  const x={version:1,start:c.start,activeWeek:c.activeWeek,theme:c.theme,pauses:c.pauses||[],gates:c.gates||{},passed:c.passed||{},scores:c.scores||{},plan:c.plan||{},days:{},reviews:{},quiz:{},tasks:{},notes:{recall:{},steps:{},code:{},journal:{},seen:{},ai:{},iv:{},roadmap:{...(c.roadmap||{})},st:{...(c.st||{})},time:{},tday:{...(c.tday||{})},exam:{...(c.exam||{})}}};
   const put=(into,from)=>{for(const[key,v]of Object.entries(from||{}))if(v===null)delete into[key];else into[key]=v};
   put(x.notes.ai,c.aiu);
   const add=d=>{if(d)for(const k of['days','reviews','quiz','tasks'])put(x[k],d[k])};
