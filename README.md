@@ -389,4 +389,4 @@ python tools/lessons/build_lessons.py     # сборка public/lessons/*.json �
 | `server/` | API синхронизации на FastAPI + PostgreSQL и его тесты; `ai_check.py` — ИИ-проверка заданий |
 | `.claude/skills/backend-quest-lessons/SKILL.md` | Скилл для ИИ: как готовить и проверять материал недели (задачи трёх уровней, проект Pulse Lite, собеседование) и публиковать его |
 
-Render собирает сайт командой `mkdir -p public && cp index.html public/` и публикует папку `public/`. Если меняешь иконки или списки файлов в `sw.js` (`SHELL`, `CONTENT`, `ROADMAP`), увеличь там `VERSION`, чтобы приложения обновили кэш.
+Render собирает сайт командой `mkdir -p public && cp index.html public/` и публикует папку `public/`. Если меняешь иконки или списки файлов в `sw.js` (`SHELL`, `CONTENT`, `ROADMAP`), увеличь там `VERSION`, чтобы приложения обновили кэш. Новый рисунок иконки — всегда под новыми именами файлов (сейчас `public/icons/terminal-*` и `public/favicon.ico`) с заменой в `index.html`, `manifest.webmanifest` и `sw.js`: Safari хранит значок по адресу и `?v=2` не перечитывает.

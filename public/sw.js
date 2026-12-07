@@ -3,7 +3,7 @@
    offline fallback; icons and the manifest are cache-first; Google Fonts are stale-while-revalidate.
    Course materials come from the API after login (/api/content/…): network-first, the last copy is kept
    for offline in CONTENT and removed by the page on logout. */
-const VERSION = 'pbq-shell-v19-pulse';
+const VERSION = 'pbq-shell-v20-icons';
 const CONTENT = 'pbq-content-v1';
 const FONTS = 'pbq-fonts-v1';
 const PYODIDE = 'pbq-pyodide-0.26.4';
@@ -11,12 +11,13 @@ const PYODIDE_PREFIX = 'https://cdn.jsdelivr.net/pyodide/v0.26.4/full/';
 const SHELL = [
   './',
   'manifest.webmanifest',
-  'icons/icon.svg',
-  'icons/favicon-32.png',
-  'icons/icon-192.png',
-  'icons/icon-512.png',
-  'icons/maskable-512.png',
-  'icons/apple-touch-icon.png'
+  'favicon.ico',
+  'icons/terminal.svg',
+  'icons/terminal-32.png',
+  'icons/terminal-180.png',
+  'icons/terminal-192.png',
+  'icons/terminal-512.png',
+  'icons/terminal-maskable-512.png'
 ];
 const PAGE_TIMEOUT_MS = 4000;
 // Same stylesheet URL as the page's <link>; build.py checks that they match.
