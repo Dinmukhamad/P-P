@@ -1923,10 +1923,13 @@ function viewCourses(){
     <article class="course-card soon"><span class="course-plus" aria-hidden="true">+</span><b>Новые курсы появятся здесь</b><p class="small muted">У каждого будут свои уроки, журнал, повторения, уровень и серия дней.</p></article>
   </div>`;
 }
-/* course 2 lives on its own page (public/english.html) with its own records; the card reads this device's copy */
+/* course 2 lives on its own page (public/english.html) with its own records; the card shows the newer of this device's copy
+   and the database's (asked once per visit): on a device where English was never opened the copy is empty */
+let enRemote=null,enAsked=false;
 function englishCard(){
-  let s=null;try{s=JSON.parse(localStorage.getItem('stepl_en_v1:'+(auth?.login||'local'))||'null')?.state}catch(e){}
-  const steps=s?.steps||{},started=Object.keys(steps).length>0,done=Object.keys(steps).filter(k=>/^w1d\d:complete$/.test(k)&&steps[k].done).length;
+  if(!enAsked&&srvOn()&&auth){enAsked=true;api('/api/en/state').then(r=>{if(r.status===200&&r.data?.state){enRemote={rev:r.data.revision,steps:r.data.state.steps||{}};if(view==='courses')render()}})}
+  let s=null;try{s=JSON.parse(localStorage.getItem('stepl_en_v1:'+(auth?.login||'local'))||'null')}catch(e){}
+  const steps=(enRemote&&enRemote.rev>(s?.rev||0)?enRemote.steps:s?.state?.steps)||{},started=Object.keys(steps).length>0,done=Object.keys(steps).filter(k=>/^w1d\d:complete$/.test(k)&&steps[k].done).length;
   return`<article class="course-card" aria-labelledby="course-english">
       <div class="course-top"><span class="course-mark"><svg viewBox="0 0 56 56" aria-hidden="true"><rect width="56" height="56" rx="14" style="fill:var(--accent)"/><text x="28" y="36" text-anchor="middle" style="fill:var(--on-accent);font:600 22px var(--font-display)">En</text></svg></span>
         <div class="stack" style="gap:4px"><span class="eyebrow">Курс 2 · 32 недели · 6 миров</span><h2 id="course-english">English</h2><p class="small muted">Понимать, говорить и писать — для работы и поездок: видео, разговор с ИИ, карточки и босс недели.</p></div></div>

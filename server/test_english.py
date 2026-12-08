@@ -144,6 +144,23 @@ def test_writing_marks_only_what_is_in_the_text(setup):
     assert "<first>" in setup.fake.calls[-1]["messages"][0]["content"]
 
 
+def test_fragment_is_found_despite_quotes_case_and_spaces():
+    text = "I  don't know. My name Din."
+    assert english.locate("don’t", text) == "don't"
+    assert english.locate("i don't", text) == "I  don't"
+    assert english.locate("«My name Din»", text) == "My name Din"
+    assert english.locate("I am student", text) is None
+    assert english.locate("  ", text) is None
+
+
+def test_placement_does_not_suggest_a_level(setup):
+    setup.client.post("/api/en/placement", json={"text": "My name is Din."})
+    sent = setup.fake.calls[-1]["messages"][0]["content"]
+    assert "<level>" not in sent and "<efset>" not in sent
+    setup.client.post("/api/en/talk", json=TALK)
+    assert "<level>A1</level>" in setup.fake.calls[-1]["messages"][0]["content"]
+
+
 def test_boss_scores_stay_between_0_and_10(setup):
     r = setup.client.post("/api/en/boss", json={"goal": "Знакомство", "history": TURNS, "task": "О себе"}).json()
     assert r["speaking_task"] == 10 and r["speaking_fluency"] == 0 and r["writing_coherence"] == 10

@@ -14,6 +14,7 @@ POST /api/en/placement     уровень письма на неделе 0.
 Переменные: AI_EN_DAILY_LIMIT (по умолчанию 200 запросов в сутки UTC), AI_EN_MODEL (по умолчанию AI_MODEL).
 """
 import os
+import re
 import threading
 from pathlib import Path
 from typing import Callable, Literal
@@ -152,10 +153,33 @@ def transcript(history: list[Turn]) -> str:
     return "\n".join(f"{'PARTNER' if t.who == 'ai' else 'STUDENT'}: {t.text}" for t in history)
 
 
-def tags(role: str, level: str, **parts: str) -> str:
-    out = [f"<role>{role}</role>", f"<level>{level}</level>"]
+def tags(role: str, level: str | None, **parts: str) -> str:
+    out = [f"<role>{role}</role>"] + ([f"<level>{level}</level>"] if level else [])
     out += [f"<{k}>\n{v}\n</{k}>" for k, v in parts.items() if v]
     return "\n".join(out)
+
+
+QUOTES = "'’‘`ʼ"
+
+
+def locate(fragment: str, text: str) -> str | None:
+    """Кусок текста ученика, на который указала модель, — так, как он написан у ученика.
+    Модель иногда меняет апостроф, регистр или пробелы; кусок, которого в тексте нет совсем, не показывается."""
+    fragment = fragment.strip().strip('"«»“”')
+    if not fragment:
+        return None
+    if fragment in text:
+        return fragment
+    pattern = ""
+    for ch in fragment:
+        if ch.isspace():
+            pattern += "" if pattern.endswith(r"\s+") else r"\s+"
+        elif ch in QUOTES:
+            pattern += "[" + re.escape(QUOTES) + "]"
+        else:
+            pattern += re.escape(ch)
+    found = re.search(pattern, text, re.IGNORECASE)
+    return found.group(0) if found else None
 
 
 # ---- база ----
@@ -321,8 +345,11 @@ def make_english_router(store, require_user: Callable, ask: Callable | None = No
         if body.stage == "mark":
             out, used_model = run(tags("write_mark", body.level, task=body.task, text=body.text), Marked)
             # подсказка нужна только к тому, что действительно есть в тексте
-            issues = [i.model_dump() for i in out.issues if i.fragment.strip() and i.fragment in body.text][:8]
-            return {"praise": out.praise.strip(), "issues": issues, "model": used_model}
+            issues = []
+            for issue in out.issues:
+                if fragment := locate(issue.fragment, body.text):
+                    issues.append({**issue.model_dump(), "fragment": fragment})
+            return {"praise": out.praise.strip(), "issues": issues[:8], "model": used_model}
         msg = tags("write_final", body.level, task=body.task, first=body.first, text=body.text)
         out, used_model = run(msg, Finished)
         data = out.model_dump()
@@ -342,7 +369,8 @@ def make_english_router(store, require_user: Callable, ask: Callable | None = No
 
     @router.post("/api/en/placement")
     def placement(body: PlacementRequest, user: dict = Depends(require_user)):
-        msg = tags("placement", "A2", efset=str(body.efset) if body.efset is not None else "", text=body.text)
+        # без <level>: уровень здесь и нужно определить, подсказка сбивала бы оценку
+        msg = tags("placement", None, efset=str(body.efset) if body.efset is not None else "", text=body.text)
         out, used_model = run(msg, Placement, effort="medium", max_tokens=5000)
         data = out.model_dump()
         data.update(strengths=data["strengths"][:3], weaknesses=data["weaknesses"][:4],

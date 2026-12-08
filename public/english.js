@@ -107,13 +107,16 @@ async function push(tries = 0) {
   pushing = null;
   if (r.ok) { syncError = ''; box.rev = r.data.revision; box.dirty = JSON.stringify(box.state) !== sent; persist(); if (box.dirty) schedulePush(); }
   else if (r.status === 409 && tries < 3) { adopt(r.data?.detail?.state, r.data?.detail?.revision); return push(tries + 1); }
-  else syncError = r.status === 500 ? 'ошибка сервера (500).' : errorText(r);
+  else if (r.status !== 401) {
+    syncError = r.status === 409 ? 'другое устройство сохраняет одновременно.' : r.status >= 500 ? `ошибка сервера (${r.status}).` : errorText(r);
+    clearTimeout(pushTimer); pushTimer = setTimeout(() => push(), 60000); // записи не теряются: попытка ещё раз через минуту
+  }
   paintSync();
 }
 async function pull() {
   if (!REMOTE) return;
   const r = await api('/api/en/state');
-  syncError = r.ok ? '' : r.status === 500 ? 'ошибка сервера (500).' : errorText(r);
+  syncError = r.ok ? '' : r.status >= 500 ? `ошибка сервера (${r.status}).` : errorText(r);
   paintSync();
   if (r.ok && r.data && r.data.revision !== box.rev) {
     const before = JSON.stringify(state);
@@ -135,14 +138,17 @@ function content(name) {
 
 /* ---------- озвучка ---------- */
 const synth = window.speechSynthesis;
-let voices = [], unlocked = false;
+let voices = [], unlocked = false, utterance = null; // последняя фраза: Chrome теряет фразу без ссылки на неё и не сообщает, что она кончилась
 const VOICES = [['Samantha', 'Google US English', 'Aria', 'Jenny', 'Ava', 'Allison'], ['Alex', 'Aaron', 'Guy', 'Evan', 'Tom']];
 function loadVoices() { voices = (synth?.getVoices() || []).filter(v => /^en[-_]US/i.test(v.lang)); }
 if (synth) { loadVoices(); synth.addEventListener?.('voiceschanged', loadVoices); }
 const voice = i => VOICES[i].map(name => voices.find(v => v.name.includes(name))).find(Boolean);
-function say(text, { slow = false, who = 0, onend } = {}) {
+let dialogRun = 0;
+function say(text, { slow = false, who = 0, onend, dialog = false } = {}) {
   if (!synth) { toast('Этот браузер не умеет озвучивать текст.'); onend?.(); return; }
-  synth.cancel();
+  unlocked = true;
+  if (!dialog) dialogRun++; // своя фраза останавливает диалог, который читается вслух
+  if (synth.speaking || synth.pending) synth.cancel(); // лишний cancel прямо перед speak в Safari иногда глушит и новую фразу
   const u = new SpeechSynthesisUtterance(text);
   u.lang = 'en-US';
   u.rate = slow ? 0.65 : state.settings.rate || 0.9;
@@ -150,18 +156,18 @@ function say(text, { slow = false, who = 0, onend } = {}) {
   if (v) u.voice = v;
   if (who === 1 && !voice(1)) u.pitch = 0.7;
   if (onend) { u.onend = onend; u.onerror = onend; }
+  utterance = u;
   synth.speak(u);
 }
-/* iPhone разрешает голос только после касания: первое касание «будит» озвучку */
+/* iPhone разрешает голос только после касания: если касание ничего не озвучило, оно «будит» озвучку для ответа ИИ */
 function unlockSpeech() { if (unlocked || !synth) return; unlocked = true; synth.speak(new SpeechSynthesisUtterance(' ')); }
-let dialogRun = 0;
 function playDialog(lines, slow) {
   const names = [...new Set(lines.map(l => l[0]))], run = ++dialogRun;
   let i = 0;
   const next = () => {
     if (run !== dialogRun || i >= lines.length) return;
     const [who, text] = lines[i++];
-    say(text, { who: names.indexOf(who) % 2, slow, onend: () => setTimeout(next, 250) });
+    say(text, { who: names.indexOf(who) % 2, slow, dialog: true, onend: () => setTimeout(next, 250) });
   };
   next();
 }
@@ -174,33 +180,40 @@ const ANDROID = /Android/i.test(navigator.userAgent);
 const CAN_LISTEN = !!SR && !(IOS && STANDALONE);
 const KEYBOARD = 'Нажми на поле и говори через микрофон на клавиатуре (нужна клавиатура English).';
 let listening = null;
+const MIC_ERRORS = { 'not-allowed': 'Нет доступа к микрофону.', 'service-not-allowed': 'Нет доступа к микрофону.',
+  'audio-capture': 'Микрофон не найден.', network: 'Распознаванию речи нужен интернет.' };
 function dictate(field, button) {
   if (listening) { listening.stop = true; listening.r.stop(); return; }
-  const base = field.value.trim();
-  let done = '', heard = false, restarts = 0;
+  let kept = field.value.trim(), now = '', heard = false, restarts = 0; // kept — текст до этого сеанса распознавания
   const r = new SR();
   r.lang = 'en-US'; r.interimResults = true; r.continuous = !ANDROID;
-  const watchdog = setTimeout(() => { if (!heard) { r.abort(); toast('Распознавание не отвечает. ' + KEYBOARD); } }, 12000);
+  const watchdog = setTimeout(() => {
+    if (heard || listening?.r !== r) return;
+    listening.stop = true; r.abort(); toast('Микрофон ничего не передал. ' + KEYBOARD);
+  }, 15000);
   r.onresult = e => {
     heard = true;
-    let interim = '';
-    for (let i = e.resultIndex; i < e.results.length; i++) {
+    // каждый раз весь список: Safari присылает уже готовые фразы повторно, и сложение с resultIndex удваивает слова
+    let fin = '', interim = '';
+    for (let i = 0; i < e.results.length; i++) {
       const t = e.results[i][0].transcript;
-      if (e.results[i].isFinal) done += t + ' '; else interim += t;
+      if (e.results[i].isFinal) fin += t + ' '; else interim += t + ' ';
     }
-    field.value = [base, done.trim(), interim.trim()].filter(Boolean).join(' ').slice(0, 500);
+    now = fin.trim();
+    field.value = [kept, now, interim.trim()].filter(Boolean).join(' ').slice(0, 500);
   };
   r.onerror = e => {
-    if (e.error === 'not-allowed' || e.error === 'service-not-allowed') {
-      heard = true;
-      if (listening) listening.stop = true;
-      toast('Нет доступа к микрофону. ' + KEYBOARD);
-    }
+    const why = MIC_ERRORS[e.error];
+    if (!why) return; // no-speech и aborted — сеанс просто закончится
+    heard = true;
+    if (listening?.r === r) listening.stop = true;
+    toast(why + ' ' + KEYBOARD);
   };
   r.onend = () => {
-    if (ANDROID && listening && !listening.stop && heard && restarts++ < 8) { try { r.start(); return; } catch (e) { /* закончить */ } }
+    kept = [kept, now].filter(Boolean).join(' '); now = '';
+    if (ANDROID && listening?.r === r && !listening.stop && heard && restarts++ < 8) { try { r.start(); return; } catch (e) { /* закончить */ } }
     clearTimeout(watchdog);
-    listening = null;
+    if (listening?.r === r) listening = null;
     if (button.isConnected) { button.classList.remove('rec'); button.innerHTML = `${icon('mic')} Сказать`; }
   };
   listening = { r, stop: false };
@@ -239,13 +252,18 @@ async function audioGet(key) {
     return value || null;
   } catch (e) { return null; }
 }
-let recorder = null;
+let recorder = null, opening = false;
 async function record(key, button, seconds, onDone) {
   if (recorder) { recorder.stop(); return; }
+  if (opening) return; // второе касание, пока браузер спрашивает микрофон, не начинает вторую запись
   if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) { toast('Этот браузер не умеет записывать звук.'); return; }
   let stream;
-  try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); } catch (e) { toast('Разреши доступ к микрофону.'); return; }
-  const type = ['audio/webm;codecs=opus', 'audio/mp4', 'audio/webm'].find(t => MediaRecorder.isTypeSupported?.(t));
+  opening = true;
+  try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); }
+  catch (e) { toast('Разреши доступ к микрофону.'); return; }
+  finally { opening = false; }
+  // mp4 первым: его записывает и проигрывает и Safari на iPhone, webm — для остальных браузеров
+  const type = ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm'].find(t => MediaRecorder.isTypeSupported?.(t));
   const mr = new MediaRecorder(stream, type ? { mimeType: type } : undefined), chunks = [], started = Date.now(), label = button.innerHTML;
   const tick = setInterval(() => {
     const left = seconds - Math.round((Date.now() - started) / 1000);
@@ -315,7 +333,7 @@ function paintFlash(id) {
 }
 function answerFlash(id, knew) {
   const s = flashes[id], card = s.queue.shift();
-  answerCard(card, knew);
+  if (!s.again[card]) answerCard(card, knew); // забытая карточка, показанная ещё раз, остаётся на завтра, а не уходит на 3 дня
   if (!knew && !s.again[card]) { s.again[card] = true; s.queue.push(card); }
   s.done++; s.shown = false;
   paintFlash(id);
@@ -426,9 +444,9 @@ function repaint(el, html) {
 }
 
 /* разговор с ИИ */
-const talks = {};
+const talks = {}, sending = {}; // sending: реплика, которая сейчас у ИИ, — переживает перерисовку страницы
 function talkShell(el, key, talk, { boss = false, lvl = level() } = {}) {
-  talks[key] = { talk, boss, lvl, busy: false };
+  talks[key] = { talk, boss, lvl };
   el.innerHTML = `<div class="note"><b>${esc(talk.title)}.</b> ${esc(talk.goal)}</div>
     ${talk.hints && !boss ? `<details><summary>Фразы-подсказки</summary><div class="chips">${talk.hints.map(h => `<button class="chip" data-act="hint" data-key="${esc(key)}" data-text="${esc(h)}">${esc(h)}</button>`).join('')}</div></details>` : ''}
     <div class="chat" id="chat-${esc(key)}"></div>
@@ -442,8 +460,8 @@ function talkShell(el, key, talk, { boss = false, lvl = level() } = {}) {
   paintTalk(key);
 }
 const talkLog = key => rec(key).log?.length ? rec(key).log : [{ who: 'ai', text: talks[key].talk.opening, ru: talks[key].talk.opening_ru }];
-function paintTalk(key, pending = '', follow = false) {
-  const chat = byId('chat-' + key), after = byId('after-' + key), t = talks[key];
+function paintTalk(key, follow = false) {
+  const chat = byId('chat-' + key), after = byId('after-' + key), t = talks[key], pending = sending[key];
   if (!chat || !t) return;
   const log = talkLog(key), r = rec(key), mine = log.filter(m => m.who === 'me').length;
   chat.innerHTML = log.map((m, i) => m.who === 'me' ? `<div class="bubble me">${esc(m.text)}</div>`
@@ -470,19 +488,19 @@ function reportHtml(r) {
     <p class="small muted">Ошибки и новые слова добавлены в карточки.</p></div>`;
 }
 async function send(key) {
-  const t = talks[key], field = byId('say-' + key), text = field.value.trim();
-  if (!text || t.busy) return;
+  const t = talks[key], field = byId('say-' + key), text = field?.value.trim();
+  if (!text || sending[key] !== undefined) return;
   if (listening) { listening.stop = true; listening.r.abort(); }
   const history = [...talkLog(key), { who: 'me', text }];
-  t.busy = true;
-  paintTalk(key, text, true);
+  sending[key] = text;
+  paintTalk(key, true);
   field.value = '';
   const data = await ai('talk', { level: t.lvl, scenario: t.talk.role, goal: t.talk.goal, history: history.slice(-40).map(({ who, text }) => ({ who, text: text.slice(0, 800) })) });
-  t.busy = false;
-  if (!data) { if (field.isConnected) { field.value = text; paintTalk(key); } return; }
+  delete sending[key];
+  if (!data) { const input = byId('say-' + key); if (input && !input.value) input.value = text; paintTalk(key); return; }
   setRec(key, { log: [...history, { who: 'ai', text: data.reply, ru: data.reply_ru }], goal_done: data.done || rec(key).goal_done });
-  if (!field.isConnected) return; // пока ждали ответ, открыли другую страницу: реплика сохранена, вслух не читаем
-  paintTalk(key, '', true);
+  if (!byId('chat-' + key)) return; // пока ждали ответ, ушли со страницы: реплика сохранена, вслух не читаем
+  paintTalk(key, true);
   say(data.reply);
 }
 async function report(key, button) {
@@ -545,6 +563,8 @@ function paintWrite(key) {
       ${button('writeFinal', r.marks.issues.length ? 'Проверить исправления' : 'Показать разбор')}`;
   } else html = button('writeMark', 'Проверить');
   el.innerHTML = html;
+  const area = byId('text-' + key);
+  if (area) area.readOnly = !!(w.boss && r.done); // сданный текст босса уже не правится: оценка идёт по нему
   countWrite(key);
 }
 async function writeMark(key, btn) {
@@ -980,7 +1000,7 @@ const ACTS = {
   mic: el => dictate(byId('say-' + el.dataset.key), el),
   send: el => send(el.dataset.key),
   translate: el => { const ru = el.closest('.bubble').querySelector('.ru'); ru.hidden = !ru.hidden; },
-  restartTalk: el => { resetRec(el.dataset.key); paintTalk(el.dataset.key); paintProgress(); },
+  restartTalk: el => { if (sending[el.dataset.key] !== undefined) return; resetRec(el.dataset.key); paintTalk(el.dataset.key); paintProgress(); },
   report: el => report(el.dataset.key, el),
   writeMark: el => writeMark(el.dataset.key, el),
   writeFinal: el => writeFinal(el.dataset.key, el),
@@ -1023,9 +1043,9 @@ function boot() {
   document.addEventListener('click', e => {
     const el = e.target.closest('[data-act]');
     if (!el) return;
-    unlockSpeech();
     if (el.tagName === 'A') e.preventDefault();
     ACTS[el.dataset.act]?.(el);
+    unlockSpeech(); // после действия: если оно само ничего не озвучило
   });
   document.addEventListener('input', e => {
     const el = e.target.closest('[data-input]');
