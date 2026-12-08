@@ -16,10 +16,10 @@
 <meta name="theme-color" content="#161617" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.webmanifest">
 <!-- new file names whenever the picture changes: Safari keeps an icon by its address and does not look again -->
-<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
-<link rel="icon" href="icons/terminal-32.png" type="image/png" sizes="32x32">
-<link rel="icon" href="icons/terminal.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icons/terminal-180.png" sizes="180x180">
+<link rel="icon" href="icons/stepl.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="icons/stepl-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="icons/stepl.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/stepl-180.png" sizes="180x180">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap">
@@ -654,6 +654,29 @@ details.iv[open]>summary{border-bottom:1px solid var(--line);background:var(--su
 /* narrow phones: the current part with its name, the others by number */
 @media (max-width:440px){.op-link:not(.cur){padding:0 3px}.op-link:not(.cur) .op-t{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
 @keyframes paneIn{from{transform:translateX(10px)}to{transform:none}}
+/* StepL: the account badge and card */
+.acct{flex:none;display:grid;place-items:center;width:36px;height:36px;padding:0;border:0;border-radius:50%;background:var(--accent);color:var(--on-accent);font:650 13.5px/1 var(--font-body);letter-spacing:.02em;cursor:pointer;text-decoration:none}
+.acct:hover{background:var(--accent-hover)}
+.acct:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.acct-big{width:56px;height:56px;font-size:20px;cursor:default}
+/* narrow phones: the header keeps the level, the streak and the account; the settings open from the account card */
+@media (max-width:440px){.hud-stats:has(.acct) [data-action="settings"]{display:none}}
+.acct-big:hover{background:var(--accent)}
+.acct-id{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.acct-id b{display:block;font:650 19px/1.2 var(--font-display)}
+.acct-id small{display:block;font-size:13.5px;color:var(--muted)}
+.acct-id .badge{margin-left:auto}
+.acct-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.acct-row:first-of-type{border-top:0}
+.acct-row>span{flex:1;min-width:0}
+.acct-row b{display:block;font-size:15px}
+.acct-row small{display:block;font-size:13px;color:var(--muted)}
+/* login and registration: the StepL logo and name on top */
+.auth-head{display:flex;align-items:center;gap:14px}
+.auth-logo{flex:none;width:60px;height:60px;filter:drop-shadow(0 8px 18px rgba(0,0,0,.18))}
+.auth-head b{display:block;font:700 30px/1.05 var(--font-display);letter-spacing:-.025em}
+.auth-head small{display:block;margin-top:4px;font-size:13.5px;color:var(--muted)}
+.auth-card h1.auth-title{font-size:26px;line-height:1.15}
 /* StepL: the way back to «Мои курсы» and the catalog */
 .crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-bottom:-12px;font-size:14px;color:var(--muted)}
 .crumbs a{display:inline-flex;align-items:center;gap:6px;font-weight:650;text-decoration:none;color:var(--blue-ink,var(--ink))}
@@ -1116,8 +1139,6 @@ textarea.stdin{font-family:var(--font-mono)!important;font-size:14px!important}
 .auth{min-height:calc(100vh - 160px);display:grid;place-items:center;padding:24px 0}
 .auth-card{width:min(440px,100%);padding:26px 24px;border:1.5px solid var(--line);border-radius:20px;background:var(--surface);box-shadow:0 18px 50px -24px rgba(0,0,0,.35)}
 .auth-card h1{font:800 26px/1.15 var(--font-display);margin:0}
-.auth-brand{display:flex;align-items:center;gap:10px;font:800 18px/1.2 var(--font-display)}
-.auth-mark{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--ink);color:var(--gold)}.auth-mark .i{width:22px;height:22px}
 .auth-tabs{display:grid;grid-template-columns:repeat(3,1fr)}
 .auth-card .field input{width:100%}
 .auth-code{font:700 clamp(18px,5vw,24px)/1.3 var(--font-mono);letter-spacing:.06em;text-align:center;padding:14px;border:2px dashed var(--gold-deep);border-radius:14px;background:color-mix(in srgb,var(--gold) 12%,var(--surface));user-select:all}
@@ -1285,7 +1306,7 @@ h2{font-weight:600;letter-spacing:-.02em;font-size:clamp(24px,2.6vw,32px);line-h
 .sk-day.empty{background:none;border-radius:0}
 .sheet{border-radius:var(--r-card)}
 .st-card,.st-card.qq{box-shadow:none}
-.emblem,.world-emblem,.mt-emb,.auth-mark{background:var(--btn2);color:var(--ink);border-radius:980px;box-shadow:none}
+.emblem,.world-emblem,.mt-emb{background:var(--btn2);color:var(--ink);border-radius:980px;box-shadow:none}
 .course-card{border:0;border-radius:28px;padding:32px;background:var(--surface);box-shadow:none}
 .course-card::before{display:none}
 .course-card.soon{background:transparent;border:1px dashed var(--line-2)}
@@ -1425,8 +1446,10 @@ h2{font-weight:600;letter-spacing:-.02em;font-size:clamp(24px,2.6vw,32px);line-h
 <symbol id="i-w7" viewBox="0 0 24 24"><path d="M3 13h18l-2.5 6h-13z"/><path d="M6 13V9.5h4V13M10 13V9.5h4V13M14 13V9.5h4V13M10 9.5V6h4v3.5"/></symbol>
 <symbol id="i-w8" viewBox="0 0 24 24"><path d="M4 21h16M6 18h12M7.5 18V9.5M12 18V9.5M16.5 18V9.5M5 9.5h14L12 4z"/></symbol>
 <symbol id="i-w9" viewBox="0 0 24 24"><path d="m2.5 20 7-11.5 3.6 6 2.4-3.8L21.5 20z"/><path d="M15.5 10.7V3.5l4 1.6-4 1.6"/></symbol>
-<symbol id="brand" viewBox="0 0 512 512"><rect x="8" y="8" width="496" height="496" rx="132" fill="url(#g-night)" stroke="#5FA0EA" stroke-opacity=".45" stroke-width="12"/><path d="M128 156l112 100-112 100" fill="none" stroke="#fff" stroke-width="52" stroke-linecap="round" stroke-linejoin="round"/><rect x="268" y="336" width="128" height="48" rx="24" fill="#FFD04A"/></symbol>
+<symbol id="brand" viewBox="0 0 512 512"><rect width="512" height="512" rx="116" fill="url(#g-stepl)"/><rect x="2" y="2" width="508" height="508" rx="114" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="4"/><path d="M112 404V308H208V212H304V404Z" fill="#fff" stroke="#fff" stroke-width="20" stroke-linejoin="round"/><path d="M304 404V116H400V404Z" fill="#FF9F0A" stroke="#FF9F0A" stroke-width="20" stroke-linejoin="round"/></symbol>
+<symbol id="course-python" viewBox="0 0 512 512"><rect x="8" y="8" width="496" height="496" rx="132" fill="url(#g-night)" stroke="#5FA0EA" stroke-opacity=".45" stroke-width="12"/><path d="M128 156l112 100-112 100" fill="none" stroke="#fff" stroke-width="52" stroke-linecap="round" stroke-linejoin="round"/><rect x="268" y="336" width="128" height="48" rx="24" fill="#FFD04A"/></symbol>
 <linearGradient id="g-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE17A"/><stop offset="1" stop-color="#E9A815"/></linearGradient>
+<linearGradient id="g-stepl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#48484A"/><stop offset="1" stop-color="#1D1D1F"/></linearGradient>
 <linearGradient id="g-night" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#23406A"/><stop offset="1" stop-color="#0E1C34"/></linearGradient>
 <linearGradient id="g-blue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4C8FD8"/><stop offset="1" stop-color="#2A5E9E"/></linearGradient>
 </defs>
@@ -1435,7 +1458,7 @@ h2{font-weight:600;letter-spacing:-.02em;font-size:clamp(24px,2.6vw,32px);line-h
 <header class="hud">
   <div class="hud-in">
     <a class="brand" href="#courses" aria-label="StepL — мои курсы">
-      <svg class="brand-mark" viewBox="0 0 512 512" aria-hidden="true"><rect x="8" y="8" width="496" height="496" rx="132" fill="url(#g-night)" stroke="#5FA0EA" stroke-opacity=".45" stroke-width="12"/><path d="M128 156l112 100-112 100" fill="none" stroke="#fff" stroke-width="52" stroke-linecap="round" stroke-linejoin="round"/><rect x="268" y="336" width="128" height="48" rx="24" fill="#FFD04A"/></svg>
+      <svg class="brand-mark" viewBox="0 0 512 512" aria-hidden="true"><use href="#brand"/></svg>
       <span class="brand-text"><b>StepL</b><small id="brandSub">Мои курсы</small></span>
     </a>
     <nav class="tabs" id="tabs" aria-label="Разделы"></nav>
@@ -1451,6 +1474,7 @@ h2{font-weight:600;letter-spacing:-.02em;font-size:clamp(24px,2.6vw,32px);line-h
 <dialog class="sheet" id="gateDialog" aria-labelledby="gateTitle"></dialog>
 <dialog class="sheet narrow" id="streakDialog" aria-labelledby="streakTitle"></dialog>
 <dialog class="sheet" id="settingsDialog" aria-labelledby="settingsTitle"></dialog>
+<dialog class="sheet narrow" id="accountDialog" aria-labelledby="accountTitle"></dialog>
 <dialog class="sheet narrow" id="confirmDialog" aria-labelledby="confirmTitle"></dialog>
 <dialog class="celebrate" id="celebrateDialog" aria-labelledby="celTitle"></dialog>
 <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
@@ -1870,14 +1894,14 @@ const realm=p=>WORLDS[p-1].realm;
 /* ---------- HUD & navigation ---------- */
 function hud(){
   /* «Мои курсы»: the level and the streak belong to each course and are shown on its card */
-  if(view==='courses'){$('#hudStats').innerHTML=`<button class="icon-btn hide-s" data-action="theme" aria-label="${isDark()?'Включить светлую тему':'Включить тёмную тему'}">${icon(isDark()?'sun':'moon')}</button><button class="icon-btn" data-action="settings" aria-label="Настройки и резервная копия">${icon('sliders')}</button>`;return}
+  if(view==='courses'){$('#hudStats').innerHTML=`<button class="icon-btn hide-s" data-action="theme" aria-label="${isDark()?'Включить светлую тему':'Включить тёмную тему'}">${icon(isDark()?'sun':'moon')}</button><button class="icon-btn" data-action="settings" aria-label="Настройки и резервная копия">${icon('sliders')}</button>${acctBtn()}`;return}
   const x=xpParts().total,lv=levelInfo(x),sk=streaks(),st=sk.cur,stTip=`Учебных дней подряд: ${st}. День засчитывается, когда решено ${STREAK_GOAL} задач на код (тестовые вопросы не считаются); выходные серию не сбрасывают. Сегодня решено: ${Math.min(sk.today,99)} из ${STREAK_GOAL}.`;
   $('#hudStats').innerHTML=`<button class="lvl" data-view="log" data-anchor="achievements" aria-label="Уровень ${lv.L}, ${x} XP, звание «${esc(rank())}». Открыть достижения">
       <span class="lvl-gem" id="lvlGem">${gem()}<b>${lv.L}</b></span>
       <span class="lvl-info"><small><b>${esc(rank())}</b><span class="num">${num(lv.into)}/${num(lv.need)} XP</span></small><span class="meter gold"><span style="width:${(lv.pct*100).toFixed(1)}%"></span></span></span></button>
     <button class="streak ${st?'on':''} ${sk.today>=STREAK_GOAL?'today':''}" type="button" data-action="streak" title="${stTip} Открыть календарь серии." aria-label="${stTip} Открыть календарь серии.">${icon('flame')}<span class="num">${st}</span>${sk.today<STREAK_GOAL?`<small class="num">${sk.today}/${STREAK_GOAL}</small>`:''}</button>
     <button class="icon-btn hide-s" data-action="theme" aria-label="${isDark()?'Включить светлую тему':'Включить тёмную тему'}">${icon(isDark()?'sun':'moon')}</button>
-    <button class="icon-btn" data-action="settings" aria-label="Настройки и резервная копия">${icon('sliders')}</button>`;
+    <button class="icon-btn" data-action="settings" aria-label="Настройки и резервная копия">${icon('sliders')}</button>${acctBtn()}`;
 }
 function nav(){
   const home=view==='courses';document.body.classList.toggle('at-home',home);
@@ -1885,7 +1909,7 @@ function nav(){
   const html=home?'':VIEWS.map(([id,t,ic,short])=>`<button class="tab" data-view="${id}" ${view===id||(view==='lessons'||view==='review')&&id==='today'?'aria-current="page"':''} aria-label="${t}">${icon(ic)}<span class="${short?'full':''}">${t}</span>${short?`<span class="short">${short}</span>`:''}</button>`).join('');$('#tabs').innerHTML=html;$('#dock').innerHTML=html}
 const VIEW_FN={courses:viewCourses,today:viewToday,lessons:viewLessons,review:viewReview,map:viewMap,log:viewLog,projects:viewProjects,rules:viewRules,library:viewLibrary};
 function render(enter=false){
-  if(authNeeded()&&(!auth||authView.recovery)){document.body.classList.add('locked');$('#view').innerHTML=`<div class="view">${viewAuth()}</div>`;return}
+  if(authNeeded()&&(!auth||authView.recovery)){document.body.classList.add('locked');document.title=`${authView.recovery?'Аккаунт создан':AUTH_TAB[authView.tab]||'Вход'} · ${SITE}`;$('#view').innerHTML=`<div class="view">${viewAuth()}</div>`;return}
   document.body.classList.remove('locked');
   nav();hud();
   /* the day's review keeps what is being typed: a background redraw waits until the field loses focus */
@@ -1908,7 +1932,7 @@ function viewCourses(){
   return`<header class="view-head"><span class="eyebrow">${icon('book')} ${SITE}</span><h1>Мои курсы</h1><p class="lead">У каждого курса свой маршрут, журнал, повторения, уровень и серия дней.</p></header>
   <div class="course-grid">
     <article class="course-card" style="${wc(w.phase)}" aria-labelledby="course-${COURSE.id}">
-      <div class="course-top"><span class="course-mark"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#brand"/></svg></span>
+      <div class="course-top"><span class="course-mark"><svg viewBox="0 0 512 512" aria-hidden="true"><use href="#course-python"/></svg></span>
         <div class="stack" style="gap:4px"><span class="eyebrow">Курс ${COURSE.n} · ${COURSE.size}</span><h2 id="course-${COURSE.id}">${COURSE.title}</h2><p class="small muted">${COURSE.about}</p></div></div>
       <div class="course-now"><span class="eyebrow">${icon('target')} Сейчас · мир ${w.phase} «${esc(realm(w.phase))}» · неделя ${w.n}</span><b>${now}</b></div>
       <div class="course-progress"><div class="meter"><span style="width:${pct}%"></span></div><span class="small muted">Пройдено ${done} из 220 занятий · ${pct}%</span></div>
@@ -1926,10 +1950,37 @@ function viewCourses(){
 /* course 2 lives on its own page (public/english.html) with its own records; the card shows the newer of this device's copy
    and the database's (asked once per visit): on a device where English was never opened the copy is empty */
 let enRemote=null,enAsked=false;
-function englishCard(){
-  if(!enAsked&&srvOn()&&auth){enAsked=true;api('/api/en/state').then(r=>{if(r.status===200&&r.data?.state){enRemote={rev:r.data.revision,steps:r.data.state.steps||{}};if(view==='courses')render()}})}
+/* ---------- the account: a round badge in the header opens a card — who is signed in, since when, the courses ---------- */
+const acctInitials=l=>{const p=String(l||'').split(/[._-]+/).filter(Boolean);return((p.length>1?p[0][0]+p[1][0]:String(l||'').slice(0,1))||'?').toUpperCase()};
+const acctBtn=()=>authNeeded()&&auth?`<button class="acct" type="button" data-action="account" aria-label="Аккаунт ${esc(auth.login)}" title="Аккаунт ${esc(auth.login)}">${esc(acctInitials(auth.login))}</button>`:'';
+let acctInfo=null;
+function openAccount(){
+  if(!(authNeeded()&&auth))return;
+  paintAccount();show('accountDialog');
+  if(!acctInfo&&srvOn())api('/api/auth/me').then(r=>{if(r.status===200&&r.data?.login===auth?.login){acctInfo=r.data;if($('#accountDialog').open)paintAccount()}});
+}
+function paintAccount(){
+  const done=completed().length,lv=levelInfo(xpParts().total),en=enProgress(),since=String(acctInfo?.created_at||'').slice(0,10),sync=$('#syncState')?.textContent||'';
+  $('#accountDialog').innerHTML=`<div class="sheet-head"><div class="t"><span class="eyebrow">${icon('shield')} Аккаунт ${SITE}</span><h2 id="accountTitle">${esc(auth.login)}</h2></div>${closeBtn('accountDialog')}</div>
+  <div class="sheet-body stack">
+    <div class="acct-id"><span class="acct acct-big" aria-hidden="true">${esc(acctInitials(auth.login))}</span><div><b>${esc(auth.login)}</b><small>${dateValid(since)?`В ${SITE} с ${fmt(since)}`:`Аккаунт ${SITE}`}</small></div><span class="badge">${icon('check')} вход выполнен</span></div>
+    <div class="block"><h3>${icon('book')} Мои курсы</h3>
+      <div class="acct-row"><span><b>${COURSE.title}</b><small>Неделя ${state.activeWeek} · пройдено ${done} из 220 · уровень ${lv.L}</small></span><button class="btn btn-sm" type="button" data-view="today">Открыть</button></div>
+      ${IN_CLAUDE?'':`<div class="acct-row"><span><b>English</b><small>${en.started?`Неделя 1 · пройдено занятий: ${en.done} из 6`:'Ещё не начат'}</small></span><a class="btn btn-sm" href="english.html">Открыть</a></div>`}
+    </div>
+    <div class="block"><h3>${icon('shield')} Записи</h3><p class="small">Записи всех курсов привязаны к аккаунту и хранятся в базе: войди на любом устройстве — всё на месте.${sync?` <span class="muted">${esc(sync)}.</span>`:''}</p></div>
+  </div>
+  <div class="sheet-foot"><button class="btn" type="button" data-action="password">${icon('shield')} Сменить пароль</button><button class="btn" type="button" data-action="settings">${icon('sliders')} Настройки</button><span class="spacer"></span><button class="btn" type="button" data-action="logout">${icon('out')} Выйти</button></div>`;
+}
+/* English keeps its records on its own page: the newer of this device's copy and the database's (asked once per visit) */
+function enProgress(){
+  if(!enAsked&&srvOn()&&auth){enAsked=true;api('/api/en/state').then(r=>{if(r.status===200&&r.data?.state){enRemote={rev:r.data.revision,steps:r.data.state.steps||{}};if(view==='courses')render();if($('#accountDialog')?.open)paintAccount()}})}
   let s=null;try{s=JSON.parse(localStorage.getItem('stepl_en_v1:'+(auth?.login||'local'))||'null')}catch(e){}
-  const steps=(enRemote&&enRemote.rev>(s?.rev||0)?enRemote.steps:s?.state?.steps)||{},started=Object.keys(steps).length>0,done=Object.keys(steps).filter(k=>/^w1d\d:complete$/.test(k)&&steps[k].done).length;
+  const steps=(enRemote&&enRemote.rev>(s?.rev||0)?enRemote.steps:s?.state?.steps)||{};
+  return{started:Object.keys(steps).length>0,done:Object.keys(steps).filter(k=>/^w1d\d:complete$/.test(k)&&steps[k].done).length};
+}
+function englishCard(){
+  const{started,done}=enProgress();
   return`<article class="course-card" aria-labelledby="course-english">
       <div class="course-top"><span class="course-mark"><svg viewBox="0 0 56 56" aria-hidden="true"><rect width="56" height="56" rx="14" style="fill:var(--accent)"/><text x="28" y="36" text-anchor="middle" style="fill:var(--on-accent);font:600 22px var(--font-display)">En</text></svg></span>
         <div class="stack" style="gap:4px"><span class="eyebrow">Курс 2 · 32 недели · 6 миров</span><h2 id="course-english">English</h2><p class="small muted">Понимать, говорить и писать — для работы и поездок: видео, разговор с ИИ, карточки и босс недели.</p></div></div>
@@ -2684,6 +2735,7 @@ function route(){
   if(m){showLesson(m.n,m.i,m.key);return}
   const u=lsParse(h);
   if(h==='lessons'){go('map');return}
+  if(h==='account'){try{history.replaceState(null,'','#courses')}catch(e){}if(view!=='courses'){leaveLesson();view='courses';render(true)}openAccount();return}
   if(u){const entering=view!=='lessons',other=RL.id!==(u?.id||'');
     RL.id=u?u.id:'';RL.step=u?u.step:0;RL.err='';leaveLesson();view='lessons';render(entering);
     if(entering||other)window.scrollTo({top:0,behavior:'instant'});return}
@@ -3496,20 +3548,23 @@ function resetLocal(){
 let authView={tab:'login',msg:'',recovery:null,busy:false};
 function authLost(){if(!authNeeded()||!auth)return;saveAuth(null);authView={tab:'login',msg:'Сессия закончилась — войди ещё раз.',recovery:null,busy:false};closeAllDialogs();render()}
 function closeAllDialogs(){$$('dialog[open]').forEach(d=>d.close())}
+const AUTH_TAB={login:'Вход',register:'Регистрация',recover:'Восстановление доступа'};
+const AUTH_H1={login:`Вход в ${SITE}`,register:`Регистрация в ${SITE}`,recover:`Восстановление доступа к ${SITE}`};
+const authHead=()=>`<div class="auth-head"><svg class="auth-logo" viewBox="0 0 512 512" aria-hidden="true"><use href="#brand"/></svg><div><b>${SITE}</b><small>Курсы шаг за шагом</small></div></div>`;
 function viewAuth(){
   const t=authView.tab,f=(name,label,type='text',extra='')=>`<label class="field">${label}<input name="${name}" type="${type}" ${extra} required></label>`;
-  if(authView.recovery)return`<section class="auth"><div class="auth-card stack"><span class="eyebrow">${icon('check')} ${esc(authView.recovery.title)}</span><h1>Сохрани код восстановления</h1>
+  if(authView.recovery)return`<section class="auth"><div class="auth-card stack">${authHead()}<span class="eyebrow">${icon('check')} ${esc(authView.recovery.title)}</span><h1>Сохрани код восстановления</h1>
     <p class="small">Писем сайт не отправляет: если забудешь пароль, войти можно только с этим кодом. Он показывается <b>один раз</b> — запиши его или сохрани в менеджере паролей.</p>
     <div class="auth-code" id="recoveryCode">${esc(authView.recovery.code)}</div>
     <div class="row"><button class="btn btn-sm" type="button" data-copy="recoveryCode">${icon('copy')} Скопировать</button></div>
     <label class="checkline"><input type="checkbox" id="recoverySaved"> Я сохранил код восстановления</label>
     <button class="btn btn-gold btn-big" type="button" data-auth-continue disabled>Продолжить</button></div></section>`;
   const forms={
-    login:`${f('login','Логин','text','autocomplete="username" autocapitalize="off" spellcheck="false"')}${f('password','Пароль','password','autocomplete="current-password"')}<button class="btn btn-gold btn-big" ${authView.busy?'disabled':''}>Войти</button>`,
-    register:`${f('login','Логин','text','autocomplete="username" autocapitalize="off" spellcheck="false" minlength="3" maxlength="32" pattern="[A-Za-z0-9][A-Za-z0-9_.\\-]{2,31}"')}<p class="xs muted">3–32 символа: латинские буквы, цифры, точка, дефис, подчёркивание.</p>${f('password','Пароль (от 10 символов)','password','autocomplete="new-password" minlength="10"')}${f('password2','Пароль ещё раз','password','autocomplete="new-password" minlength="10"')}${f('invite','Код приглашения','text','autocomplete="off" autocapitalize="off" spellcheck="false"')}<button class="btn btn-gold btn-big" ${authView.busy?'disabled':''}>Зарегистрироваться</button>`,
+    login:`${f('login','Логин','text','autocomplete="username" autocapitalize="off" spellcheck="false"')}${f('password','Пароль','password','autocomplete="current-password"')}<button class="btn btn-gold btn-big" ${authView.busy?'disabled':''}>Войти в ${SITE}</button>`,
+    register:`${f('login','Логин','text','autocomplete="username" autocapitalize="off" spellcheck="false" minlength="3" maxlength="32" pattern="[A-Za-z0-9][A-Za-z0-9_.\\-]{2,31}"')}<p class="xs muted">3–32 символа: латинские буквы, цифры, точка, дефис, подчёркивание.</p>${f('password','Пароль (от 10 символов)','password','autocomplete="new-password" minlength="10"')}${f('password2','Пароль ещё раз','password','autocomplete="new-password" minlength="10"')}${f('invite','Код приглашения','text','autocomplete="off" autocapitalize="off" spellcheck="false"')}<button class="btn btn-gold btn-big" ${authView.busy?'disabled':''}>Создать аккаунт</button>`,
     recover:`${f('login','Логин','text','autocomplete="username" autocapitalize="off" spellcheck="false"')}${f('recovery','Код восстановления','text','autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXXX-XXXXX-XXXXX-XXXXX"')}${f('password','Новый пароль (от 10 символов)','password','autocomplete="new-password" minlength="10"')}${f('password2','Новый пароль ещё раз','password','autocomplete="new-password" minlength="10"')}<button class="btn btn-gold btn-big" ${authView.busy?'disabled':''}>Сменить пароль и войти</button>`};
-  return`<section class="auth"><div class="auth-card stack"><div class="auth-brand"><span class="auth-mark">${icon('term')}</span><b>${SITE}</b></div>
-    <p class="small muted">Сайт с курсами: план, уроки, задачи и журнал открываются после входа. Первый курс — ${COURSE.title}. Записи хранятся в базе и видны на любом устройстве.</p>
+  return`<section class="auth"><div class="auth-card stack">${authHead()}<h1 class="auth-title">${AUTH_H1[t]}</h1>
+    <p class="small muted">${t==='register'?`Один аккаунт для всех курсов ${SITE}: ${COURSE.title}, English и следующих. Для регистрации нужен код приглашения.`:t==='recover'?'Введи логин и код восстановления, который сайт показал при регистрации, и задай новый пароль.':'Курсы, уроки, задачи и журнал открываются после входа. Записи хранятся в базе и видны на любом устройстве.'}</p>
     <div class="seg auth-tabs" role="tablist">${[['login','Вход'],['register','Регистрация'],['recover','Забыл пароль']].map(([k,n])=>`<button type="button" role="tab" data-auth-tab="${k}" aria-pressed="${t===k}">${n}</button>`).join('')}</div>
     <form id="authForm" data-kind="${t}" class="stack" novalidate>${forms[t]}</form>
     <div class="error" id="authError" role="alert">${esc(authView.msg)}</div></div></section>`;
@@ -3528,7 +3583,7 @@ async function authSubmit(f){
   /* the records on this device stay only for the account that took over the records from before login */
   if(!(kind==='register'&&r.data.claimed&&!ui.authLogin)&&ui.authLogin!==r.data.login)resetLocal();
   ui.authLogin=r.data.login;saveUI();saveAuth({token:r.data.token,login:r.data.login});authView.msg='';
-  if(r.data.recovery){authView.recovery={code:r.data.recovery,title:kind==='register'?`Аккаунт ${r.data.login} создан`:'Пароль изменён'};render();return}
+  if(r.data.recovery){authView.recovery={code:r.data.recovery,title:kind==='register'?`Аккаунт ${r.data.login} в ${SITE} создан`:'Пароль изменён'};render();return}
   enterApp();
 }
 function enterApp(){authView={tab:'login',msg:'',recovery:null,busy:false};document.body.classList.remove('locked');render(true);window.scrollTo({top:0,behavior:'instant'});startApp()}
@@ -3543,7 +3598,7 @@ async function logout(){
 function accountBlock(){
   if(!authNeeded()||!auth)return'';
   return`<div class="block"><h3>${icon('shield')} Аккаунт</h3><p class="small">Вход: <b>${esc(auth.login)}</b>. Записи, ИИ-проверка и материалы курса доступны только после входа.</p>
-    <details class="more"><summary>${icon('down')} Сменить пароль</summary><div><form id="passwordForm" class="stack" novalidate><label class="field">Текущий пароль<input name="old" type="password" autocomplete="current-password" required></label><label class="field">Новый пароль (от 10 символов)<input name="new" type="password" autocomplete="new-password" minlength="10" required></label><label class="field">Новый пароль ещё раз<input name="new2" type="password" autocomplete="new-password" minlength="10" required></label><div class="row"><button class="btn btn-sm">Сменить пароль</button></div><p class="xs muted">После смены пароля другие устройства выйдут из аккаунта.</p><div class="error" id="passwordError" role="alert"></div></form></div></details>
+    <details class="more" id="pwDetails"><summary>${icon('down')} Сменить пароль</summary><div><form id="passwordForm" class="stack" novalidate><label class="field">Текущий пароль<input name="old" type="password" autocomplete="current-password" required></label><label class="field">Новый пароль (от 10 символов)<input name="new" type="password" autocomplete="new-password" minlength="10" required></label><label class="field">Новый пароль ещё раз<input name="new2" type="password" autocomplete="new-password" minlength="10" required></label><div class="row"><button class="btn btn-sm">Сменить пароль</button></div><p class="xs muted">После смены пароля другие устройства выйдут из аккаунта.</p><div class="error" id="passwordError" role="alert"></div></form></div></details>
     <div class="row"><button class="btn btn-sm" type="button" data-action="logout">${icon('out')} Выйти из аккаунта</button></div></div>`;
 }
 async function passwordSubmit(f){
@@ -3903,7 +3958,7 @@ document.addEventListener('click',e=>{
   if(ds.step!==undefined&&b.closest('#lessonPage')){setStep(Number(ds.step));return}
   if(ds.session){const mode=ds.session==='normal'?false:ds.session;$('#sessionSchedule').innerHTML=scheduleHtml(mode,lesson?.i===4)+(mode==='more'?MORE_NOTE:'');$$('[data-session]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));return}
   if(ds.copy){copyFrom(ds.copy);return}
-  if(ds.view){closeDlg('weekDialog');go(ds.view,{anchor:ds.anchor||null});return}
+  if(ds.view){closeDlg('weekDialog');closeDlg('accountDialog');go(ds.view,{anchor:ds.anchor||null});return}
   if(ds.day){const[n,i]=ds.day.split(':').map(Number);openDay(n,i,ds.step===undefined?null:/^\d+$/.test(ds.step)?Number(ds.step):ds.step);return}
   if(ds.score){openScore(Number(ds.score));return}
   if(ds.examMake){examMake(Number(ds.examMake));return}
@@ -3921,7 +3976,9 @@ document.addEventListener('click',e=>{
   if(ds.themeSet){ui.theme=ds.themeSet;saveUI();applyTheme();hud();$$('[data-theme-set]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.themeSet===ui.theme)));return}
   const a=ds.action;
   if(a==='theme'){ui.theme=isDark()?'light':'dark';saveUI();applyTheme();hud();return}
-  if(a==='settings'){openSettings();return}
+  if(a==='settings'){closeDlg('accountDialog');openSettings();return}
+  if(a==='account'){openAccount();return}
+  if(a==='password'){closeDlg('accountDialog');openSettings();requestAnimationFrame(()=>{const d=$('#pwDetails');if(d){d.open=true;d.scrollIntoView({block:'center'});d.querySelector('input')?.focus()}});return}
   if(a==='toc'){tocToggle(!document.body.classList.contains('toc-open'));return}
   if(a==='tocClose'){tocToggle(false);return}
   if(a==='install'){installApp();return}
@@ -4005,7 +4062,7 @@ document.addEventListener('submit',e=>{
   if(f.id==='pauseForm'){const weeks=Number(data.weeks),fromWeek=Number(data.fromWeek);if(!Number.isInteger(weeks)||weeks<1||weeks>52)return;state.pauses.push({weeks,fromWeek,reason:data.reason});persist();render();openSettings();toast('Будущие даты сдвинуты. Нагрузка не удвоена.');return}
 });
 $('#importFile').addEventListener('change',async e=>{const file=e.target.files[0];if(!file)return;try{if(file.size>5*1024*1024){toast('Импорт не выполнен: Файл слишком большой. Лимит — 5 МБ.');return}await importData(await file.text())}finally{e.target.value=''}});
-for(const id of['weekDialog','roadmapDialog','gateDialog','celebrateDialog','streakDialog'])$('#'+id).addEventListener('click',e=>{if(e.target!==e.currentTarget)return;const r=e.currentTarget.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.currentTarget.close()});
+for(const id of['weekDialog','roadmapDialog','gateDialog','celebrateDialog','streakDialog','accountDialog'])$('#'+id).addEventListener('click',e=>{if(e.target!==e.currentTarget)return;const r=e.currentTarget.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.currentTarget.close()});
 /* step squares: arrow keys move between steps; Enter sends a written answer; Escape closes the contents on phones */
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape'&&document.body.classList.contains('toc-open')){tocToggle(false);$('#lessonPage .toc-btn')?.focus();return}
@@ -4687,6 +4744,7 @@ function boot(data){
   if(m)showLesson(m.n,m.i,m.key);
   else if(data.lesson&&Number.isInteger(data.lesson.n)&&W[data.lesson.n-1])openDay(data.lesson.n,data.lesson.i,data.lesson.step||0);
   if(Number.isFinite(data.scrollY))requestAnimationFrame(()=>window.scrollTo(0,data.scrollY));
+  if(h==='account'){try{history.replaceState(null,'','#courses')}catch(e){}requestAnimationFrame(openAccount)}
   startApp(m);
 }
 function startApp(m=null){

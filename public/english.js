@@ -23,6 +23,15 @@ const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 const md = v => esc(v).replace(/\[([^\]]+)\]\((https:\/\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
   .replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/\*([^*]+)\*/g, '<i>$1</i>');
 const icon = id => `<svg class="i" aria-hidden="true"><use href="#i-${id}"/></svg>`;
+/* the account badge, as on the main page; the account card itself opens there (./#account) */
+{
+  const a = document.getElementById('acctLink');
+  if (a && AUTH?.login) {
+    const p = String(AUTH.login).split(/[._-]+/).filter(Boolean);
+    a.textContent = ((p.length > 1 ? p[0][0] + p[1][0] : String(AUTH.login).slice(0, 1)) || '?').toUpperCase();
+    a.title = 'Аккаунт ' + AUTH.login; a.setAttribute('aria-label', 'Аккаунт ' + AUTH.login); a.hidden = false;
+  }
+}
 const plural = (n, a, b, c) => { const m = n % 10, h = n % 100; return m === 1 && h !== 11 ? a : m >= 2 && m <= 4 && (h < 12 || h > 14) ? b : c; };
 const TZ = 'Asia/Qyzylorda'; // как у Python-курса
 const today = () => new Intl.DateTimeFormat('en-CA', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());

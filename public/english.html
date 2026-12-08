@@ -8,8 +8,10 @@
 <meta name="theme-color" content="#FAFAFC" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#161617" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
-<link rel="apple-touch-icon" href="icons/terminal-180.png" sizes="180x180">
+<link rel="icon" href="icons/stepl.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="icons/stepl-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="icons/stepl.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/stepl-180.png" sizes="180x180">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
@@ -69,8 +71,13 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .tab:hover{opacity:1}
 .tab[aria-current="page"]{opacity:1;font-weight:600}
 .dock{display:none}
+/* the account badge: its card opens on the main page (#account) */
+.acct{flex:none;display:grid;place-items:center;width:34px;height:34px;margin-left:12px;border-radius:50%;background:var(--accent);color:var(--bg);font:650 13px/1 inherit;letter-spacing:.02em;text-decoration:none}
+.acct[hidden]{display:none}
+.acct:hover{background:var(--accent-hover)}
 @media (max-width:640px){
   .hud .tabs{display:none}
+  .hud .acct{margin-left:auto}
   .dock{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;z-index:30;left:0;right:0;bottom:0;padding:6px var(--gutter-r) calc(6px + env(safe-area-inset-bottom,0px)) var(--gutter-l);background:var(--hud-bg);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-top:1px solid var(--line)}
   .dock .tab{flex-direction:column;gap:3px;justify-content:center;font-size:11px;opacity:.7}
   .dock .tab[aria-current="page"]{opacity:1}
@@ -176,7 +183,7 @@ mark{background:var(--warn-soft);color:var(--ink);border-radius:4px;padding:0 2p
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs><linearGradient id="g-night" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#23406A"/><stop offset="1" stop-color="#0E1C34"/></linearGradient></defs>
+  <defs><linearGradient id="g-stepl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#48484A"/><stop offset="1" stop-color="#1D1D1F"/></linearGradient><linearGradient id="g-night" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#23406A"/><stop offset="1" stop-color="#0E1C34"/></linearGradient></defs>
   <symbol id="i-left" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5 10 17l9-10"/></symbol>
   <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.5v13a1 1 0 0 0 1.5.9l10-6.5a1 1 0 0 0 0-1.7l-10-6.5A1 1 0 0 0 8 5.5z"/></symbol>
@@ -193,10 +200,11 @@ mark{background:var(--warn-soft);color:var(--ink);border-radius:4px;padding:0 2p
 <header class="hud">
   <div class="hud-in">
     <a class="brand" href="./#courses" aria-label="StepL — мои курсы">
-      <svg viewBox="0 0 512 512" aria-hidden="true"><rect x="8" y="8" width="496" height="496" rx="132" fill="url(#g-night)" stroke="#5FA0EA" stroke-opacity=".45" stroke-width="12"/><path d="M128 156l112 100-112 100" fill="none" stroke="#fff" stroke-width="52" stroke-linecap="round" stroke-linejoin="round"/><rect x="268" y="336" width="128" height="48" rx="24" fill="#FFD04A"/></svg>
+      <svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="116" fill="url(#g-stepl)"/><rect x="2" y="2" width="508" height="508" rx="114" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="4"/><path d="M112 404V308H208V212H304V404Z" fill="#fff" stroke="#fff" stroke-width="20" stroke-linejoin="round"/><path d="M304 404V116H400V404Z" fill="#FF9F0A" stroke="#FF9F0A" stroke-width="20" stroke-linejoin="round"/></svg>
       <span><b>StepL</b><small>English</small></span>
     </a>
     <nav class="tabs" id="tabs" aria-label="Разделы"></nav>
+    <a class="acct" id="acctLink" href="./#account" hidden></a>
   </div>
 </header>
 <main id="main" tabindex="-1"><p class="muted">Загрузка…</p></main>

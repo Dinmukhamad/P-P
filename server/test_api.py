@@ -93,7 +93,8 @@ def test_login_logout_and_me(anon):
     r = anon.post("/api/auth/login", json={"login": "ME", "password": PASSWORD})
     assert r.status_code == 200
     auth = {"Authorization": "Bearer " + r.json()["token"]}
-    assert anon.get("/api/auth/me", headers=auth).json() == {"login": "me"}
+    me = anon.get("/api/auth/me", headers=auth).json()
+    assert me["login"] == "me" and me["created_at"][:4].isdigit()  # дата регистрации для карточки аккаунта
     assert anon.post("/api/auth/logout", headers=auth).status_code == 200
     assert anon.get("/api/auth/me", headers=auth).status_code == 401
 

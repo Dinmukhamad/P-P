@@ -3,7 +3,7 @@
    offline fallback; icons and the manifest are cache-first; Google Fonts are stale-while-revalidate.
    Course materials come from the API after login (/api/content/…): network-first, the last copy is kept
    for offline in CONTENT and removed by the page on logout. */
-const VERSION = 'pbq-shell-v25-english';
+const VERSION = 'pbq-shell-v26-stepl-logo';
 const CONTENT = 'pbq-content-v1';
 const FONTS = 'pbq-fonts-v1';
 const PYODIDE = 'pbq-pyodide-0.26.4';
@@ -12,12 +12,14 @@ const SHELL = [
   './',
   'manifest.webmanifest',
   'favicon.ico',
-  'icons/terminal.svg',
-  'icons/terminal-32.png',
-  'icons/terminal-180.png',
+  'icons/stepl.ico',
+  'icons/stepl.svg',
+  'icons/stepl-32.png',
+  'icons/stepl-180.png',
+  'icons/stepl-192.png',
+  'icons/stepl-512.png',
+  'icons/stepl-maskable-512.png',
   'icons/terminal-192.png',
-  'icons/terminal-512.png',
-  'icons/terminal-maskable-512.png',
   'english.html',
   'english.js'
 ];
