@@ -3,7 +3,7 @@
    offline fallback; icons and the manifest are cache-first; Google Fonts are stale-while-revalidate.
    Course materials come from the API after login (/api/content/…): network-first, the last copy is kept
    for offline in CONTENT and removed by the page on logout. */
-const VERSION = 'pbq-shell-v24-graphite';
+const VERSION = 'pbq-shell-v25-english';
 const CONTENT = 'pbq-content-v1';
 const FONTS = 'pbq-fonts-v1';
 const PYODIDE = 'pbq-pyodide-0.26.4';
@@ -17,7 +17,9 @@ const SHELL = [
   'icons/terminal-180.png',
   'icons/terminal-192.png',
   'icons/terminal-512.png',
-  'icons/terminal-maskable-512.png'
+  'icons/terminal-maskable-512.png',
+  'english.html',
+  'english.js'
 ];
 const PAGE_TIMEOUT_MS = 4000;
 // Same stylesheet URL as the page's <link> in index.html: change both together.
@@ -43,7 +45,11 @@ self.addEventListener('fetch', event => {
   const req = event.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
-  if (url.origin === self.location.origin) {
+  if (url.origin === self.location.origin && /\/english\.(html|js)$/.test(url.pathname)) {
+    // the English course is its own page: fresh from the network, the cached copy when offline — and never
+    // stored as './' (the home page), which pageFirst would do with any navigation
+    event.respondWith(networkFirst(event, VERSION));
+  } else if (url.origin === self.location.origin) {
     const isPage = req.mode === 'navigate' || url.pathname.endsWith('/') || url.pathname.endsWith('/index.html');
     event.respondWith(isPage ? pageFirst(event) : cacheFirst(req));
   } else if (url.pathname.startsWith('/api/content/')) {

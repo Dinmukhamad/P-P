@@ -1919,8 +1919,20 @@ function viewCourses(){
       </div>
       <div class="row"><button class="btn btn-gold btn-big" data-view="today">${icon('play')} ${started?'Продолжить':'Начать курс'}</button><button class="btn" data-view="map">${icon('map')} Карта курса</button></div>
     </article>
+    ${IN_CLAUDE?'':englishCard()}
     <article class="course-card soon"><span class="course-plus" aria-hidden="true">+</span><b>Новые курсы появятся здесь</b><p class="small muted">У каждого будут свои уроки, журнал, повторения, уровень и серия дней.</p></article>
   </div>`;
+}
+/* course 2 lives on its own page (public/english.html) with its own records; the card reads this device's copy */
+function englishCard(){
+  let s=null;try{s=JSON.parse(localStorage.getItem('stepl_en_v1:'+(auth?.login||'local'))||'null')?.state}catch(e){}
+  const steps=s?.steps||{},started=Object.keys(steps).length>0,done=Object.keys(steps).filter(k=>/^w1d\d:complete$/.test(k)&&steps[k].done).length;
+  return`<article class="course-card" aria-labelledby="course-english">
+      <div class="course-top"><span class="course-mark"><svg viewBox="0 0 56 56" aria-hidden="true"><rect width="56" height="56" rx="14" style="fill:var(--accent)"/><text x="28" y="36" text-anchor="middle" style="fill:var(--on-accent);font:600 22px var(--font-display)">En</text></svg></span>
+        <div class="stack" style="gap:4px"><span class="eyebrow">Курс 2 · 32 недели · 6 миров</span><h2 id="course-english">English</h2><p class="small muted">Понимать, говорить и писать — для работы и поездок: видео, разговор с ИИ, карточки и босс недели.</p></div></div>
+      <div class="course-now"><span class="eyebrow">${icon('target')} Сейчас · мир 1 «Знакомство» · неделя 1</span><b>${started?`Пройдено занятий недели: ${done} из 6`:'Начни с замера уровня'}</b></div>
+      <div class="row"><a class="btn btn-gold btn-big" href="english.html">${icon('play')} ${started?'Продолжить':'Начать курс'}</a><a class="btn" href="english.html#program">${icon('map')} Программа</a></div>
+    </article>`;
 }
 function go(v,{anchor=null,top=true}={}){
   v=LEGACY[v]||v;if(!VIEW_FN[v])v='today';
@@ -3522,6 +3534,7 @@ async function logout(){
   if(srvOn()&&ui.srv.dirty)await srvPush();
   await api('/api/auth/logout',{method:'POST'});
   saveAuth(null);ui.authLogin=null;resetLocal();try{await caches?.delete(CONTENT_CACHE)}catch(e){}
+  try{for(const k of Object.keys(localStorage))if(k.startsWith('stepl_en_v1:')&&!JSON.parse(localStorage.getItem(k))?.dirty)localStorage.removeItem(k)}catch(e){} // English records are in the database too; unsent ones stay
   closeAllDialogs();authView={tab:'login',msg:'',recovery:null,busy:false};render();toast('Ты вышел из аккаунта.');
 }
 function accountBlock(){

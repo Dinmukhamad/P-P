@@ -1,0 +1,259 @@
+{
+  "week": 1,
+  "title": "Привет, это я",
+  "level": "A1",
+  "credit": "Видео, аудио и тексты уроков 1–3: VOA Learning English (общественное достояние).",
+  "sound": {
+    "title": "Два звука th",
+    "tip": "Кончик языка — чуть между зубами. [θ] без голоса: thanks, three. [ð] с голосом: this, they. Не заменяй их на «с», «з», «т» или «д».",
+    "pairs": [["three", "tree"], ["think", "sink"], ["thank", "tank"], ["then", "den"], ["they", "day"], ["mouth", "mouse"]]
+  },
+  "days": [
+    {
+      "id": "w1d1",
+      "kind": "lesson",
+      "title": "Welcome!",
+      "ru": "Первое знакомство",
+      "warmup": "Произнеси вслух алфавит, а потом своё имя по буквам: My name is … It's spelled …",
+      "voa": {
+        "n": 1,
+        "page": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-one/3111026.html",
+        "video": "https://voa-video-ns.akamaized.net/pangeavideo/2021/02/5/5f/5f00c78a-0f84-41e6-949d-bd808bcadf50.mp4",
+        "audio": "https://voa-audio.voanews.eu/vle/2016/02/08/49485bf8-4277-47f6-9abe-617ee2473f8c.mp3",
+        "speaking": "https://voa-video-ns.akamaized.net/pangeavideo/2016/02/9/95/95563cd7-fdac-421c-8e41-e7d85c25d375.mp4",
+        "pron": "https://voa-video-ns.akamaized.net/pangeavideo/2016/02/2/23/23242e5a-9c43-48c1-a8ef-7e963241bb23.mp4"
+      },
+      "transcript": [
+        ["Pete", "Hi! Are you Anna?"],
+        ["Anna", "Yes! Hi there! Are you Pete?"],
+        ["Pete", "I am Pete."],
+        ["Anna", "Nice to meet you."],
+        ["Anna", "Let's try that again. I'm Anna. Nice to meet you."],
+        ["Pete", "I'm Pete. \"Anna\" Is that A-N-A?"],
+        ["Anna", "No. A-N-N-A"],
+        ["Pete", "Well, Anna with two \"n's\" ... Welcome to ... 1400 Irving Street!"],
+        ["Anna", "My new apartment! Yes!"]
+      ],
+      "gist": {"q": "О чём этот ролик?", "opts": ["Анна знакомится с Питом и приезжает в новую квартиру", "Анна ищет работу в Вашингтоне", "Пит спрашивает у Анны дорогу в магазин"], "a": 0, "why": "Anna: My new apartment!"},
+      "questions": [
+        {"q": "Как пишется имя девушки?", "opts": ["A-N-A", "A-N-N-A", "A-N-N-E"], "a": 1, "why": "Пит переспрашивает: Is that A-N-A? — No. A-N-N-A."},
+        {"q": "Какой адрес называет Пит?", "opts": ["1500 Irving Street", "4100 Irving Street", "1400 Irving Street"], "a": 2, "why": "Welcome to 1400 Irving Street! Читается fourteen hundred."},
+        {"q": "Зачем Анна говорит «Let's try that again»?", "opts": ["Чтобы начать знакомство заново", "Чтобы попробовать блюдо", "Чтобы попрощаться"], "a": 0, "why": "Это значит «давай ещё раз»: она представляется снова."}
+      ],
+      "dictation": ["Hi! Are you Anna?", "Yes! Hi there!", "Nice to meet you.", "Let's try that again.", "My new apartment!"],
+      "phrases": [
+        {"en": "Nice to meet you.", "ru": "Приятно познакомиться."},
+        {"en": "Are you Pete?", "ru": "Вы Пит?"},
+        {"en": "Let's try that again.", "ru": "Давай ещё раз."},
+        {"en": "How do you spell that?", "ru": "Как это пишется по буквам?"},
+        {"en": "Welcome!", "ru": "Добро пожаловать!"}
+      ],
+      "talk": {
+        "title": "Новый сосед",
+        "goal": "Поздоровайся, назови своё имя, произнеси его по буквам и спроси имя соседа.",
+        "role": "You are Pete, a friendly neighbor at 1400 Irving Street in Washington, D.C. The student is moving into your building today. Greet them, ask their name, ask them to spell it, tell them your name, and welcome them.",
+        "opening": "Hi! Are you the new neighbor?",
+        "opening_ru": "Привет! Вы новый сосед?",
+        "hints": ["Hi! Yes, I am.", "My name is …", "It's spelled …", "What's your name?", "Nice to meet you."],
+        "turns": 6
+      },
+      "writing": {"task": "Три-четыре предложения о себе: имя, откуда ты, чем занимаешься.", "min_words": 10},
+      "final": "Скажи вслух: кто ты и как пишется твоё имя."
+    },
+    {
+      "id": "w1d2",
+      "kind": "lesson",
+      "title": "Hello, I'm Anna!",
+      "ru": "Откуда ты и где живёшь",
+      "warmup": "Повтори вчерашнее: поздоровайся и назови своё имя по буквам.",
+      "voa": {
+        "n": 2,
+        "page": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-2-hello/3113733.html",
+        "video": "https://voa-video-ns.akamaized.net/pangeavideo/2021/02/4/42/4298a2ba-d665-4b1c-aaa1-502bbcb9b88d.mp4",
+        "audio": "https://voa-audio.voanews.eu/vle/2016/02/10/56246d7b-5fa4-42d2-90b0-d403e6b46227.mp3",
+        "speaking": "https://voa-video-ns.akamaized.net/pangeavideo/2017/03/1/19/19950733-4857-4462-b2c7-607b2ba10bd1.mp4",
+        "pron": "https://voa-video-ns.akamaized.net/pangeavideo/2016/02/2/28/28758451-134d-431f-b246-0ed05c09ebcf.mp4"
+      },
+      "transcript": [
+        ["Jonathan", "Hey, Pete! Who’s your friend?"],
+        ["Pete", "She is Anna. She is new to D.C."],
+        ["Jonathan", "Where are you from?"],
+        ["Anna", "I am from a small town."],
+        ["Jonathan", "Well, welcome to D.C."],
+        ["Anna", "Thank you."],
+        ["Jonathan", "I am Jonathan. I am in apartment B4."],
+        ["Anna", "I am in apartment C2. Marsha is my roommate."],
+        ["Jonathan", "I know Marsha. She is nice."],
+        ["Pete", "And I am in Apartment D7. I have to go now."],
+        ["Anna", "Oh!"],
+        ["Pete", "Remember to call Marsha at work. Tell her you’re here."],
+        ["Anna", "Right, thanks, Pete. Nice to meet you!"],
+        ["Jonathan", "You too, Bye."],
+        ["Anna", "Apartment C2, here I come!"]
+      ],
+      "gist": {"q": "Что происходит в ролике?", "opts": ["Анна и Пит ищут квартиру", "Анна знакомится с Джонатаном и говорит, где живёт", "Джонатан приглашает всех на ужин"], "a": 1, "why": "Pete: She is Anna. Jonathan: Where are you from?"},
+      "questions": [
+        {"q": "Откуда Анна?", "opts": ["Из Вашингтона", "Из маленького города", "Из Лондона"], "a": 1, "why": "I am from a small town."},
+        {"q": "В какой квартире живёт Анна?", "opts": ["B4", "D7", "C2"], "a": 2, "why": "I am in apartment C2. B4 — Джонатан, D7 — Пит."},
+        {"q": "Кто живёт с Анной в квартире?", "opts": ["Marsha", "Jonathan", "Pete"], "a": 0, "why": "Marsha is my roommate."},
+        {"q": "Что Пит просит Анну сделать?", "opts": ["Купить продукты", "Позвонить Марше на работу", "Прийти вечером"], "a": 1, "why": "Remember to call Marsha at work."}
+      ],
+      "dictation": ["Who’s your friend?", "Where are you from?", "I am from a small town.", "Marsha is my roommate.", "I have to go now."],
+      "phrases": [
+        {"en": "Who's your friend?", "ru": "Кто это с тобой? (Кто твой друг?)"},
+        {"en": "Where are you from?", "ru": "Откуда ты?"},
+        {"en": "I'm from a small town.", "ru": "Я из маленького города."},
+        {"en": "She is new to D.C.", "ru": "Она недавно в Вашингтоне."},
+        {"en": "I have to go now.", "ru": "Мне пора."},
+        {"en": "You too.", "ru": "И тебе тоже."}
+      ],
+      "talk": {
+        "title": "Сосед Джонатан",
+        "goal": "Скажи, откуда ты и в какой квартире живёшь, задай свой вопрос и вежливо попрощайся.",
+        "role": "You are Jonathan, a neighbor in apartment B4. You meet the student in the hallway. Ask where they are from, which apartment they are in and what they do. When they say goodbye, say goodbye.",
+        "opening": "Hi! I'm Jonathan. Are you new here?",
+        "opening_ru": "Привет! Я Джонатан. Вы здесь недавно?",
+        "hints": ["Hi, Jonathan!", "Yes, I'm new here.", "I'm from …", "I'm in apartment …", "I have to go now. Bye!"],
+        "turns": 6
+      },
+      "writing": {"task": "Познакомь друга с кем-нибудь: This is my friend … He/She is from … He/She is …", "min_words": 12},
+      "final": "Скажи вслух, откуда ты и где живёшь."
+    },
+    {
+      "id": "w1d3",
+      "kind": "lesson",
+      "title": "I'm Here!",
+      "ru": "Звонок и поиск магазина",
+      "warmup": "Назови вслух три номера: 555-8986, 555-8689, свой номер телефона.",
+      "voa": {
+        "n": 3,
+        "page": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-3-i-am-here/3126527.html",
+        "video": "https://voa-video-ns.akamaized.net/pangeavideo/2016/05/0/02/027f8fdd-e9b0-409c-8618-45be49fcefe8.mp4",
+        "audio": "https://voa-audio.voanews.eu/vle/2016/02/18/a82baaf4-0a91-4d43-8ab6-78f72cef8fce.mp3",
+        "speaking": "https://voa-video-ns.akamaized.net/pangeavideo/2016/02/f/f7/f76ec989-278f-4c30-a75e-d06368b1edb2.mp4",
+        "pron": "https://voa-video-ns.akamaized.net/pangeavideo/2016/02/8/87/87f2eb60-9ad9-47cd-9162-f04085b95301.mp4"
+      },
+      "transcript": [
+        ["Anna", "I am in my new apartment! Great!"],
+        ["Anna", "I live with Marsha. We’re roommates."],
+        ["Anna", "I want to cook dinner. Oh! Hmmm. Is there a supermarket near here?"],
+        ["Anna", "Marsha knows. Marsha's work number is 555-8986."],
+        ["Man", "Hello."],
+        ["Anna", "Hello. Is this Marsha? It is Anna."],
+        ["Man", "I am sorry. You have the wrong number."],
+        ["Anna", "Oh. Is this 555-8986?"],
+        ["Man", "No. This is 555-8689."],
+        ["Anna", "Oh. Excuse me!"],
+        ["Man", "Okay. 'Bye."],
+        ["Anna", "One more time. 555-8986. Please be Marsha."],
+        ["Marsha", "Hello. This is Marsha."],
+        ["Anna", "Yes, Marsha. I want to cook dinner."],
+        ["Marsha", "Excuse me? Anna? Is that you?"],
+        ["Anna", "Oh, yes. I am here!"],
+        ["Marsha", "Good. You are there."],
+        ["Anna", "I want to find a supermarket."],
+        ["Marsha", "Oh, okay. The supermarket is at 1500 Irving Street. It is near the apartment."],
+        ["Anna", "Great! Goodbye!"],
+        ["Marsha", "Goodbye, Anna."],
+        ["Anna", "There is a big supermarket on our street. And Marsha says I am a good cook! Until next time! Bye!"]
+      ],
+      "gist": {"q": "Чего хочет Анна?", "opts": ["Найти спортзал", "Найти супермаркет, чтобы приготовить ужин", "Вернуться в свой город"], "a": 1, "why": "I want to cook dinner. Is there a supermarket near here?"},
+      "questions": [
+        {"q": "Что случилось с первым звонком?", "opts": ["Никто не ответил", "Телефон разрядился", "Она попала не туда"], "a": 2, "why": "You have the wrong number."},
+        {"q": "Какой рабочий номер у Марши?", "opts": ["555-8986", "555-8689", "555-8869"], "a": 0, "why": "555-8986; 555-8689 — номер того мужчины."},
+        {"q": "Где супермаркет?", "opts": ["На 1400 Irving Street", "На 1500 Irving Street, рядом с домом", "Далеко, нужно ехать на метро"], "a": 1, "why": "The supermarket is at 1500 Irving Street. It is near the apartment."},
+        {"q": "Что, по словам Анны, говорит о ней Марша?", "opts": ["Что она опоздала", "Что она много говорит", "Что она хорошо готовит"], "a": 2, "why": "Marsha says I am a good cook!"}
+      ],
+      "dictation": ["Is there a supermarket near here?", "You have the wrong number.", "Hello. This is Marsha.", "I want to find a supermarket.", "It is near the apartment."],
+      "phrases": [
+        {"en": "Is there a supermarket near here?", "ru": "Тут рядом есть супермаркет?"},
+        {"en": "You have the wrong number.", "ru": "Вы ошиблись номером."},
+        {"en": "Is that you?", "ru": "Это ты?"},
+        {"en": "I want to cook dinner.", "ru": "Я хочу приготовить ужин."},
+        {"en": "It is near the apartment.", "ru": "Это рядом с квартирой."},
+        {"en": "Excuse me!", "ru": "Извините!"}
+      ],
+      "talk": {
+        "title": "Не тот номер",
+        "goal": "Ты звонишь другу Алексу, но попадаешь не туда: извинись. Потом дозвонись и спроси, где супермаркет.",
+        "role": "Phone call practice. First you are a stranger who picks up the phone: the student has the wrong number; tell them. After the student apologizes and says they will call again (or asks for Alex again), you become Alex, the student's friend: say 'Hi, this is Alex', answer where the nearest supermarket is with a simple address, and say it is near.",
+        "opening": "Hello?",
+        "opening_ru": "Алло?",
+        "hints": ["Hello, is this Alex?", "Oh, sorry! Wrong number.", "Where is the supermarket?", "Is it near here?", "Thanks! Bye!"],
+        "turns": 8
+      },
+      "writing": {"task": "Сообщение соседу: ты уже на месте, спроси, где ближайший супермаркет и аптека (pharmacy).", "min_words": 12},
+      "final": "Скажи вслух, что есть рядом с твоим домом: There is …"
+    },
+    {
+      "id": "w1d4",
+      "kind": "review",
+      "title": "Живая речь",
+      "ru": "Три диалога без текста и беглость",
+      "replay": [1, 2, 3],
+      "external": {"title": "Одно задание British Council A1", "url": "https://learnenglish.britishcouncil.org/free-resources/listening/a1"},
+      "questions": [
+        {"q": "Кто живёт в квартире D7?", "opts": ["Jonathan", "Pete", "Anna"], "a": 1, "why": "And I am in Apartment D7 — это Pete."},
+        {"q": "С кем живёт Анна?", "opts": ["С Маршей", "С Питом", "Одна"], "a": 0, "why": "I live with Marsha. We’re roommates."},
+        {"q": "Что Анна хочет сделать вечером?", "opts": ["Пойти в спортзал", "Позвонить домой", "Приготовить ужин"], "a": 2, "why": "I want to cook dinner."},
+        {"q": "Как Пит понял, что имя пишется с двумя «n»?", "opts": ["Увидел паспорт", "Спросил, и Анна поправила", "Ему сказала Марша"], "a": 1, "why": "Is that A-N-A? — No. A-N-N-A."}
+      ],
+      "fluency": {"task": "Расскажи о себе: имя, откуда ты, где живёшь, чем занимаешься, что есть рядом.", "seconds": [90, 60, 45]},
+      "talk": {
+        "title": "Новый знакомый",
+        "goal": "Свободное знакомство: расскажи о себе и задай хотя бы два своих вопроса.",
+        "role": "You are Kim, a friendly student the student just met at a language club. Talk about names, where you are from, where you live and what you do. Let the student ask you questions and answer them simply.",
+        "opening": "Hi! My name is Kim. What's your name?",
+        "opening_ru": "Привет! Меня зовут Ким. Как тебя зовут?",
+        "hints": ["My name is … What about you?", "Where are you from?", "Where do you live?", "I'm a student.", "See you!"],
+        "turns": 8
+      },
+      "writing": {"task": "Пять-шесть предложений о себе.", "min_words": 30},
+      "final": "Скажи вслух, что на этой неделе получилось лучше всего."
+    },
+    {
+      "id": "w1d5",
+      "kind": "boss",
+      "title": "Босс: новый дом",
+      "ru": "Разговор, письмо и аудирование без подсказок",
+      "talk": {
+        "title": "Два соседа",
+        "goal": "Познакомься с двумя разными соседями: представься, назови имя по буквам, узнай, где супермаркет, и попрощайся.",
+        "role": "You play two neighbors in turn. First Maria, a cheerful, chatty neighbor: greet the student and ask their name and where they are from. After about 4 exchanges say you have to go, and then continue as Mr. Brown, an older, formal neighbor: ask the student to spell their name. The student should find out where the supermarket is. Do not give hints.",
+        "opening": "Oh, hello! You must be new here. I'm Maria!",
+        "opening_ru": "О, здравствуйте! Вы, наверное, новенький. Я Мария!",
+        "turns": 8
+      },
+      "writing": {"task": "Пять-шесть предложений о себе без подсказок.", "min_words": 30},
+      "listening": {
+        "lines": [
+          ["Sam", "Hello! Are you Leo?"],
+          ["Leo", "Yes, I am. Nice to meet you."],
+          ["Sam", "I'm Sam. I'm in apartment A5."],
+          ["Leo", "I'm in apartment B8. I'm new here."],
+          ["Sam", "Welcome! Where are you from?"],
+          ["Leo", "I'm from a big city. I'm a student."],
+          ["Sam", "Great. Is your name L-E-O?"],
+          ["Leo", "Yes, three letters. Sam, is there a bank near here?"],
+          ["Sam", "Yes, there is. It's on Green Street, near the park."],
+          ["Leo", "Thank you! See you later."]
+        ],
+        "questions": [
+          {"q": "В какой квартире живёт Лео?", "opts": ["A5", "B8", "E8"], "a": 1},
+          {"q": "Откуда Лео?", "opts": ["Из маленького города", "Из деревни", "Из большого города"], "a": 2},
+          {"q": "Что ищет Лео?", "opts": ["Банк", "Супермаркет", "Спортзал"], "a": 0},
+          {"q": "Где это находится?", "opts": ["На Irving Street", "На Green Street рядом с парком", "В их доме"], "a": 1}
+        ],
+        "dictation": ["Nice to meet you.", "Where are you from?", "Is there a bank near here?", "See you later."]
+      }
+    },
+    {
+      "id": "w1d6",
+      "kind": "light",
+      "title": "Лёгкий день",
+      "ru": "30 минут без нагрузки",
+      "external": {"title": "Уличные интервью Easy English с субтитрами", "url": "https://easy-languages.org/easy-english"},
+      "final": "Минута голосового дневника: расскажи, что было на этой неделе."
+    }
+  ]
+}

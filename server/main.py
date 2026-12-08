@@ -32,14 +32,16 @@ from pydantic import BaseModel, Field
 
 from server.ai_check import make_router
 from server.auth import SCHEMA as AUTH_SCHEMA, make_auth
+from server.english import PgStore, make_english_router
 
 MAX_BODY_BYTES = 3 * 1024 * 1024
 HISTORY_KEEP = 200  # сколько последних версий хранит история
 NOTES_KEY = "notes"
 WRITE_LOCK_ID = 4401  # pg_advisory_xact_lock(WRITE_LOCK_ID, user_id): сохранения аккаунта выполняются строго по одному
 PROTECTED = Path(__file__).resolve().parents[1] / "protected"
-# какие файлы отдаёт /api/content: уроки курса, недели плана, темы roadmap
-CONTENT_RE = re.compile(r"^(lessons/(index|\d{1,2}-\d{1,2})\.json|content/w\d\d\.json|roadmap/python(\.full)?\.json)$")
+# какие файлы отдаёт /api/content: уроки курса, недели плана, темы roadmap, курс английского
+CONTENT_RE = re.compile(r"^(lessons/(index|\d{1,2}-\d{1,2})\.json|content/w\d\d\.json|roadmap/python(\.full)?\.json"
+                        r"|english/(program|w\d\d)\.json)$")
 
 # roadmap_state и roadmap_history — записи времён до входа: при первой регистрации они копируются
 # в user_state/user_history первого аккаунта и дальше не меняются (остаются как резервная копия)
@@ -124,6 +126,7 @@ def reserve_ai_check(limit: int) -> int:
 auth_router, require_user = make_auth(db)
 app.include_router(auth_router)
 app.include_router(make_router(reserve_ai_check, require_user))
+app.include_router(make_english_router(PgStore(db), require_user))  # свои таблицы — при первом обращении
 
 
 @app.middleware("http")

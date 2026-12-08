@@ -161,7 +161,7 @@ def client() -> anthropic.Anthropic:
 
 
 def ask(system: str, user: str, schema: type[BaseModel], *, model: str | None = None, effort: str = "low",
-        max_tokens: int = MAX_TOKENS):
+        max_tokens: int = MAX_TOKENS, thinking: dict | None = None):
     """Один запрос к модели с ответом по схеме. Ошибки Anthropic превращаются в понятные ответы API."""
     try:
         response = client().messages.parse(
@@ -171,6 +171,7 @@ def ask(system: str, user: str, schema: type[BaseModel], *, model: str | None = 
             messages=[{"role": "user", "content": user}],
             output_format=schema,
             output_config={"effort": effort},  # проверка и журнал — low; экзамен — medium
+            **({"thinking": thinking} if thinking else {}),  # разговор по-английски отвечает без обдумывания
         )
     except anthropic.AuthenticationError:
         raise HTTPException(503, "Ключ Anthropic не подходит: проверь ANTHROPIC_API_KEY в настройках Render.")
