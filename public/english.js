@@ -55,7 +55,9 @@ const stored = readJson(KEY);
 const box = { rev: stored?.rev || 0, dirty: !!stored?.dirty, state: { ...initial(), ...(stored?.state || {}) } };
 let state = box.state;
 function persist() { try { localStorage.setItem(KEY, JSON.stringify(box)); } catch (e) { toast('Не получается сохранить на этом устройстве.'); } }
-function save() { box.dirty = true; persist(); schedulePush(); }
+function save() { state.summary = summary(); box.dirty = true; persist(); schedulePush(); queueHud(); }
+let hudRaf = 0;
+const queueHud = () => { cancelAnimationFrame(hudRaf); hudRaf = requestAnimationFrame(() => paintHud()); }; // опыт и серия в шапке — после изменений
 const rec = key => state.steps[key] || {};
 function setRec(key, patch) { state.steps[key] = { ...rec(key), ...patch, upd: Date.now() }; save(); return state.steps[key]; }
 function resetRec(key) { state.steps[key] = { upd: Date.now() }; save(); }
@@ -651,8 +653,9 @@ function checkDayGoal() {
   const s = streakState(), n = s.cur;
   toast(MILESTONES.includes(n) ? `Серия ${n} ${plural(n, 'день', 'дня', 'дней')} подряд — новая отметка! Так держать.`
     : `Огонёк дня зажжён: серия ${n} ${plural(n, 'день', 'дня', 'дней')}.`);
-  const chip = byId('streakChip');
-  if (chip) { chip.classList.remove('pop'); void chip.offsetWidth; chip.classList.add('pop'); }
+  paintHud();
+  const btn = byId('streakBtn');
+  if (btn) { btn.classList.remove('pop'); void btn.offsetWidth; btn.classList.add('pop'); }
 }
 const WD = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'];
 const monday = d => addDays(d, -((new Date(d + 'T12:00:00Z').getUTCDay() + 6) % 7));
@@ -685,15 +688,107 @@ function streakTileHtml(s) {
     <p class="small${s.risk ? ' risk' : ''}">${status}</p>${weekStrip(s)}`;
 }
 function paintStreak() {
-  const s = streakState(), chip = byId('streakChip'), tile = byId('streak-tile');
-  if (chip) {
-    chip.hidden = false;
-    chip.classList.toggle('lit', s.doneToday);
-    chip.innerHTML = `${icon('flame')}<span>${s.cur}</span>`;
-    chip.title = `Серия: ${s.cur} ${plural(s.cur, 'день', 'дня', 'дней')} подряд${s.doneToday ? '' : ' · огонёк дня ещё не зажжён'}`;
-    chip.setAttribute('aria-label', chip.title);
+  const tile = byId('streak-tile');
+  if (tile) tile.innerHTML = streakTileHtml(streakState());
+  paintHud();
+  if (byId('streakDialog')?.open) byId('streakDialog').innerHTML = streakDialogHtml();
+}
+
+/* ---------- уровень и звание — по тем же правилам, что у Python-курса ----------
+   Опыт: шаг занятия 20, сделанный день +50, босс недели 200 / 80 / 30 (от 80, от 60, меньше), выученное слово 5,
+   очки игры — пятая часть. Уровни — та же лестница, что у Python (levelFloor). Звание — по пройденным мирам. */
+const EN_XP = { step: 20, day: 50, boss: 200, partial: 80, fail: 30, word: 5 };
+const EN_RANKS = ['Новичок', 'Новый сосед', 'Местный', 'Рассказчик', 'Собеседник', 'Коллега', 'Путешественник'];
+const WORLD_WEEKS = [[1, 6], [7, 12], [13, 18], [19, 24], [25, 29], [30, 32]]; // как «Миры» в english/PLAN.md
+const WORLD_NAMES = ['Знакомство', 'Повседневная жизнь', 'Истории и мнения', 'Свободный разговор', 'English для разработчика', 'Поездка и работа'];
+const LESSONS_TOTAL = 32 * 6;
+const levelFloor = L => 300 * (L - 1) + 50 * (L - 1) * (L - 2);
+function levelInfo(xp) { let L = 1; while (levelFloor(L + 1) <= xp) L++; const a = levelFloor(L), b = levelFloor(L + 1); return { L, into: xp - a, need: b - a, pct: (xp - a) / (b - a) }; }
+function xpTotal() {
+  let xp = 0;
+  for (const [k, v] of Object.entries(state.steps)) {
+    if (!v?.done) continue;
+    if (k.endsWith(':complete')) xp += EN_XP.day;
+    else if (k.endsWith(':grade')) { const t = v.result?.total ?? 0; xp += t >= 80 ? EN_XP.boss : t >= 60 ? EN_XP.partial : EN_XP.fail; }
+    else xp += EN_XP.step;
   }
-  if (tile) tile.innerHTML = streakTileHtml(s);
+  xp += Object.values(state.words || {}).filter(w => w.m >= 3).length * EN_XP.word;
+  xp += Math.round(Object.values(state.game?.xp || {}).reduce((a, b) => a + b, 0) / 5);
+  return xp;
+}
+/* мир пройден, когда у всех его недель босс сдан хотя бы на 60 */
+const weekPassed = n => Object.entries(state.steps).some(([k, v]) => k.startsWith(`w${n}d`) && k.endsWith(':grade') && (v.result?.total ?? 0) >= 60);
+function worldsPassed() { let n = 0; for (const [a, b] of WORLD_WEEKS) { for (let w = a; w <= b; w++) if (!weekPassed(w)) return n; n++; } return n; }
+const rankName = () => EN_RANKS[Math.min(worldsPassed(), EN_RANKS.length - 1)];
+const lessonsDone = () => Object.entries(state.steps).filter(([k, v]) => /^w\d+d\d:complete$/.test(k) && v.done).length;
+const loaded = {}; // загруженные недели: из них — следующее занятие для карточки на «Моих курсах»
+/* сводка для главной страницы: она не грузит материалы английского и берёт «где я» отсюда */
+function summary() {
+  const w1 = loaded.w01, next = w1?.days.find(d => !dayDone(d)), i = next ? w1.days.indexOf(next) : -1;
+  return { at: today(), xp: xpTotal(), rank: rankName(), done: lessonsDone(), total: LESSONS_TOTAL,
+    next: next ? { world: 1, worldName: WORLD_NAMES[0], week: 1, day: i + 1, title: next.title, kind: KIND[next.kind] } : state.summary?.next || null };
+}
+/* шапка: уровень, огонёк, тема, настройки — разметка и классы как у Python-курса (hud() в index.html) */
+const isDark = () => { const t = document.documentElement.getAttribute('data-theme'); return t ? t === 'dark' : !!window.matchMedia?.('(prefers-color-scheme: dark)').matches; };
+function paintHud() {
+  const el = byId('hudStats');
+  if (!el) return;
+  const xp = xpTotal(), lv = levelInfo(xp), s = streakState(), dark = isDark(), r = rankName();
+  const tip = `Учебных дней подряд: ${s.cur}. Огонёк дня — ${s.goal} минут английского или сделанное занятие; один выходной в неделю серию не обрывает. Сегодня ${s.minutes} из ${s.goal} мин.`;
+  el.innerHTML = `<button class="lvl" type="button" data-act="openLevel" aria-label="Уровень ${lv.L}, ${xp} XP, звание «${esc(r)}». Открыть прогресс">
+      <span class="lvl-gem"><b>${lv.L}</b></span>
+      <span class="lvl-info"><small><b>${esc(r)}</b><span class="num">${lv.into}/${lv.need} XP</span></small><span class="meter gold"><span style="width:${(lv.pct * 100).toFixed(1)}%"></span></span></span></button>
+    <button class="streak${s.cur ? ' on' : ''}${s.doneToday ? ' today' : ''}" id="streakBtn" type="button" data-act="openStreak" title="${esc(tip)} Открыть календарь серии." aria-label="${esc(tip)} Открыть календарь серии.">${icon('flame')}<span class="num">${s.cur}</span>${s.doneToday ? '' : `<small class="num">${Math.min(s.minutes, 999)}/${s.goal}</small>`}</button>
+    <button class="icon-btn hide-s" type="button" data-act="theme" aria-label="${dark ? 'Включить светлую тему' : 'Включить тёмную тему'}">${icon(dark ? 'sun' : 'moon')}</button>
+    <button class="icon-btn" type="button" data-act="settings" aria-label="Настройки курса">${icon('sliders')}</button>`;
+}
+/* окно серии: месяц, огонёк в каждом дне с целью — как календарь серии у Python-курса */
+const STK = { month: '' };
+function streakDialogHtml() {
+  const s = streakState(), t = s.now, mon = STK.month || t.slice(0, 7);
+  const [y, mo] = mon.split('-').map(Number), first = `${mon}-01`, len = new Date(Date.UTC(y, mo, 0)).getUTCDate();
+  const lead = (new Date(first + 'T12:00:00Z').getUTCDay() + 6) % 7, hit = d => s.days.has(d);
+  const name = new Intl.DateTimeFormat('ru-RU', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(first + 'T12:00:00Z')).replace(/\s*г\.$/, '');
+  const cells = ['пн', 'вт', 'ср', 'чт', 'пт', 'сб', 'вс'].map(x => `<span class="sk-wd">${x}</span>`);
+  for (let k = 0; k < lead; k++) cells.push('<span class="sk-day empty"></span>');
+  for (let dd = 1; dd <= len; dd++) {
+    const d = `${mon}-${String(dd).padStart(2, '0')}`, col = (lead + dd - 1) % 7, min = state.time[d] || 0, on = hit(d), part = !on && min > 0 && d <= t;
+    const lp = on && col > 0 && dd > 1 && hit(addDays(d, -1)), ln = on && col < 6 && dd < len && hit(addDays(d, 1));
+    cells.push(`<span class="sk-day${on ? ' hit' : part ? ' part' : ''}${d > t ? ' fut' : ''}${s.rests.has(d) ? ' we' : ''}${d === t ? ' now' : ''}${lp ? ' lp' : ''}${ln ? ' ln' : ''}" style="--p:${Math.min(1, min / s.goal).toFixed(2)}" title="${fmtDay(d)}: ${min} мин${on ? ' — огонёк' : s.rests.has(d) ? ' — выходной, серия не оборвалась' : ''}"><span class="sk-mark">${on ? icon('flame') : part ? `<b>${min}</b>` : ''}</span><span class="sk-n">${dd}</span></span>`);
+  }
+  return `<div class="band" style="--wc:var(--now)"></div>
+  <div class="sheet-head"><div class="t"><span class="eyebrow">${icon('flame')} Серия English · дни подряд</span><h2 id="streakTitle">${s.cur} ${plural(s.cur, 'день', 'дня', 'дней')} подряд</h2></div><button class="icon-btn" type="button" data-close="streakDialog" aria-label="Закрыть">${icon('x')}</button></div>
+  <div class="sheet-body stack">
+    <div class="sk-stats"><div><b class="num">${s.cur}</b><span>текущая серия</span></div><div><b class="num">${s.best}</b><span>лучшая серия</span></div><div><b class="num">${s.total}</b><span>дней с огоньком</span></div><div><b class="num">${Math.min(s.minutes, 999)}/${s.goal}</b><span>минут сегодня</span></div></div>
+    <div class="sk-nav"><button class="icon-btn" type="button" data-act="streakMonth" data-step="-1" aria-label="Предыдущий месяц">${icon('left')}</button><b>${esc(name)}</b><button class="icon-btn" type="button" data-act="streakMonth" data-step="1" aria-label="Следующий месяц" ${mon >= t.slice(0, 7) ? 'disabled' : ''}>${icon('right')}</button></div>
+    <div class="sk-grid">${cells.join('')}</div>
+    <div class="sk-legend"><span><i class="hit">${icon('flame')}</i>цель: ${s.goal} мин или занятие</span><span><i class="part"></i>начато</span><span><i class="we"></i>выходной — серия цела</span></div>
+    <p class="xs muted">Огонёк дня загорается за ${s.goal} минут английского на сайте или за сделанное занятие. Один пропуск раз в 7 дней — выходной, серию не обрывает; два пропуска подряд или второй за неделю — серия с нуля. У Python-курса своя серия.</p>
+    <div class="row"><span class="small">Цель дня:</span>${[15, 30, 45, 60].map(n => `<button class="btn btn-sm ${s.goal === n ? 'btn-main' : ''}" type="button" data-act="setGoal" data-n="${n}">${n} мин</button>`).join('')}</div>
+  </div>`;
+}
+function openDialog(id, html) {
+  const d = byId(id);
+  d.innerHTML = html;
+  if (!d.open) d.showModal();
+}
+function settingsHtml() {
+  return `<div class="sheet-head"><div class="t"><span class="eyebrow">${icon('sliders')} English</span><h2 id="settingsTitle">Настройки курса</h2></div><button class="icon-btn" type="button" data-close="settingsDialog" aria-label="Закрыть">${icon('x')}</button></div>
+  <div class="sheet-body stack">
+    <label class="field">Скорость озвучки: <b id="rate-value">${state.settings.rate}</b><input type="range" min="0.6" max="1.1" step="0.05" value="${state.settings.rate}" data-input="rate"></label>
+    <div class="row"><button class="btn btn-sm" type="button" data-act="say" data-text="Nice to meet you. Where are you from?">Прослушать пример</button></div>
+    <div class="stack"><b class="small">Цель дня для серии</b><div class="row">${[15, 30, 45, 60].map(n => `<button class="btn btn-sm ${streakGoal() === n ? 'btn-main' : ''}" type="button" data-act="setGoal" data-n="${n}">${n} мин</button>`).join('')}</div></div>
+    <div class="stack"><b class="small">Новых слов в игре за день</b><div class="row">${[5, 10, 15, 20].map(n => `<button class="btn btn-sm ${state.game.set.daily === n ? 'btn-main' : ''}" type="button" data-act="gDaily" data-n="${n}">${n}</button>`).join('')}</div></div>
+    <label class="small check"><input type="checkbox" data-input="gSound"${state.game.set.sound !== false ? ' checked' : ''}> Звуки игры</label>
+    <p class="small muted" id="sync">${esc(syncText())}</p>
+  </div>`;
+}
+/* тема — общая с главной страницей: та же запись *_ui, только поле theme */
+function toggleTheme() {
+  const next = isDark() ? 'light' : 'dark', ui = readJson(MAIN + '_ui') || {};
+  document.documentElement.setAttribute('data-theme', next);
+  try { localStorage.setItem(MAIN + '_ui', JSON.stringify({ ...ui, theme: next })); } catch (e) { /* тема только до перезагрузки */ }
+  paintHud();
 }
 const level = () => { const l = rec('w0:writing').result?.level; return !l ? 'A1' : l === 'A0' ? 'A1' : l === 'C1' ? 'B2' : l; };
 
@@ -1582,19 +1677,19 @@ const PRACTICE = {
 };
 
 /* ---------- страницы ---------- */
-const TABS = [['today', 'Сегодня', 'tent'], ['program', 'Программа', 'map'], ['words', 'Слова', 'bolt'], ['cards', 'Карточки', 'recall'], ['progress', 'Прогресс', 'chart']];
+const TABS = [['today', 'Сегодня', 'tent'], ['map', 'Карта', 'map'], ['words', 'Слова', 'bolt'], ['cards', 'Карточки', 'recall'], ['progress', 'Прогресс', 'chart']];
 function drawTabs(route) {
-  const r = /^(play|blitz|pairs|pack-)/.test(route) ? 'words' : route;
+  const r = /^(play|blitz|pairs|pack-)/.test(route) ? 'words' : route === 'program' ? 'map' : route;
   const current = TABS.some(t => t[0] === r) ? r : 'today';
-  const tab = (id, name, ic) => `<a class="tab" href="#${id}"${current === id ? ' aria-current="page"' : ''}>${ic ? icon(ic) : ''} ${name}</a>`;
-  byId('tabs').innerHTML = TABS.map(([id, name]) => tab(id, name)).join('');
-  byId('dock').innerHTML = TABS.map(([id, name, ic]) => tab(id, name, ic)).join('');
+  const html = TABS.map(([id, name, ic]) => `<a class="tab" href="#${id}"${current === id ? ' aria-current="page"' : ''} aria-label="${name}">${icon(ic)}<span>${name}</span></a>`).join('');
+  byId('tabs').innerHTML = html;
+  byId('dock').innerHTML = html;
 }
 const crumbs = (href, text) => `<div class="crumbs"><a href="${href}">${icon('left')} ${text}</a></div>`;
 const stepsBar = d => `<div class="steps-bar">${REQUIRED[d.kind].map(s => `<a class="${rec(`${d.id}:${s}`).done ? 'done' : ''}" href="#${d.id}" aria-label="${STEP[s][0]}"></a>`).join('')}</div>`;
 
 async function viewToday(main, token) {
-  const week = await content('w01');
+  const week = loaded.w01 = await content('w01');
   if (token !== view) return;
   const placed = ['efset', 'writing', 'vocab'].some(k => rec('w0:' + k).done);
   const started = Object.keys(state.steps).some(k => k.startsWith('w1'));
@@ -1604,11 +1699,10 @@ async function viewToday(main, token) {
   const rested = next && !doneSteps(next) && week.days.some(d => rec(d.id + ':complete').at === today());
   main.innerHTML = `<div class="head">${crumbs('./#courses', 'Мои курсы')}<h1>English</h1>
       <p class="lead">Сегодня <b class="clock" id="clock">${minutes}</b>&nbsp;мин из&nbsp;60–120</p></div>
-    <section class="tile streak-tile" id="streak-tile">${streakTileHtml(streakState())}</section>
     ${!placed && !started ? `<section class="tile"><span class="eyebrow now">Начни отсюда</span><h2>Неделя 0 · Точка отсчёта</h2>
       <p>Тест, три записи голоса, короткий текст и 40 слов. Так будет видно, откуда начинаешь и насколько вырастешь.</p>
       <div class="row"><a class="btn btn-main" href="#start">Замерить уровень</a><a class="btn" href="#${week.days[0].id}">Сразу к неделе 1</a></div></section>` : ''}
-    ${rested ? `<section class="tile"><span class="eyebrow">Занятие дня сделано</span><h2>Завтра: день ${num} · ${esc(next.title)}</h2>
+    <div class="grid-2">${rested ? `<section class="tile"><span class="eyebrow">Занятие дня сделано</span><h2>Завтра: день ${num} · ${esc(next.title)}</h2>
       <p class="muted">Новое лучше ложится после сна. Сегодня — игра в слова, карточки и второй час.</p>
       <div class="row"><a class="btn btn-main" href="#play">${icon('bolt')} Играть в слова</a><a class="btn btn-link" href="#${next.id}">Всё равно открыть день ${num}</a></div></section>`
       : next ? `<section class="tile"><span class="eyebrow${placed || started ? ' now' : ''}">Неделя 1 · день ${num} · ${KIND[next.kind]}</span><h2>${esc(next.title)}</h2>
@@ -1616,30 +1710,31 @@ async function viewToday(main, token) {
       <p class="small muted">${REQUIRED[next.kind].map(s => `${rec(`${next.id}:${s}`).done ? '✓ ' : ''}${STEP[s][0]}`).join(' · ')}</p>
       <div class="row"><a class="btn ${placed || started ? 'btn-main' : ''}" href="#${next.id}">${doneSteps(next) ? 'Продолжить' : 'Начать'}</a><a class="btn" href="#week1">Вся неделя</a></div></section>`
       : `<section class="tile"><span class="eyebrow">Неделя 1 пройдена</span><h2>Дальше — неделя 2</h2><p>Она появится на сайте, когда будет собрана. Пока — карточки и сценарии ниже.</p></section>`}
-    <section class="tile"><div class="row"><h2>Слова</h2><span class="spacer"></span><span class="badge ${xp >= GOAL ? 'ok' : 'now'}">${xp} из ${GOAL} очков</span></div>
+      <section class="tile streak-tile" id="streak-tile">${streakTileHtml(streakState())}</section></div>
+    <div class="grid-2"><section class="tile"><div class="row"><h2>Слова</h2><span class="spacer"></span><span class="badge ${xp >= GOAL ? 'ok' : 'now'}">${xp} из ${GOAL} очков</span></div>
       <div class="meter"><span style="width:${Math.min(100, Math.round(xp / GOAL * 100))}%"></span></div>
       <p class="small muted">Игра даёт новые слова уроков, IDE и Git и возвращает знакомые, когда их пора повторить.</p>
       <div class="row"><a class="btn" href="#play">${icon('bolt')} Играть</a><a class="btn btn-link" href="#words">Все слова</a></div></section>
     <section class="tile"><div class="row"><h2>Карточки</h2><span class="spacer"></span><span class="badge ${due ? 'now' : 'ok'}">${due ? `${due} на сегодня` : 'всё повторено'}</span></div>
       <p class="small muted">Фразы из уроков и твои ошибки возвращаются через 1, 3, 7, 14 и 30 дней.</p>
-      <div class="row"><a class="btn" href="#cards">${icon('recall')} Повторить</a></div></section>
+      <div class="row"><a class="btn" href="#cards">${icon('recall')} Повторить</a></div></section></div>
     <section class="tile"><h2>Второй час: поездка и работа</h2><p class="small muted">Разговор с ИИ по ситуации, после него разбор.</p>
       ${['Поездка', 'Работа'].map(g => `<div class="stack"><span class="eyebrow">${g}</span><div class="row">${Object.entries(PRACTICE).filter(([, p]) => p.group === g).map(([id, p]) => `<a class="btn btn-sm" href="#practice-${id}">${p.title}</a>`).join('')}</div></div>`).join('')}</section>`;
 }
 
 async function viewWeek(main, token, n) {
-  if (n !== 1) { location.hash = 'program'; return; }
-  const week = await content(weekName(n));
+  if (n !== 1) { location.hash = 'map'; return; }
+  const week = loaded[weekName(n)] = await content(weekName(n));
   if (token !== view) return;
-  main.innerHTML = `<div class="head">${crumbs('#today', 'Сегодня')}<h1>Неделя ${n} · ${esc(week.title)}</h1></div>
+  main.innerHTML = `<div class="head">${crumbs('#map', 'Карта')}<h1>Неделя ${n} · ${esc(week.title)}</h1></div>
     ${week.days.map((d, i) => `<section class="tile"><div class="row"><span class="eyebrow">День ${i + 1} · ${KIND[d.kind]}</span><span class="spacer"></span>
       <span class="badge ${dayDone(d) ? 'ok' : ''}">${dayDone(d) ? 'сделано' : `${doneSteps(d)} из ${REQUIRED[d.kind].length}`}</span></div>
       <h2>${esc(d.title)}</h2><p class="muted">${esc(d.ru)}</p><div class="row"><a class="btn" href="#${d.id}">Открыть</a></div></section>`).join('')}`;
 }
 
 async function viewDay(main, token, n, i) {
-  if (n !== 1) { location.hash = 'program'; return; }
-  const week = await content(weekName(n));
+  if (n !== 1) { location.hash = 'map'; return; }
+  const week = loaded[weekName(n)] = await content(weekName(n));
   if (token !== view) return;
   const d = week.days[i - 1];
   if (!d) { location.hash = 'week' + n; return; }
@@ -1721,17 +1816,103 @@ function paintPlacement() {
     <div class="row"><a class="btn btn-main" href="#w1d1">К неделе 1</a></div>`;
 }
 
-async function viewProgram(main, token) {
-  const program = await content('program');
+/* ---------- карта: то же дерево, что у Python-курса (mapBody в index.html) ----------
+   Ствол — неделя 0, миры и недели по порядку. Слева от недели — её занятия, справа — опора недели. Линии рисует mapDraw. */
+const pad2 = n => String(n).padStart(2, '0');
+const mapSide = (arr, c) => arr.length ? `<div class="rt-side ${c}${arr.length > 5 ? ' many' : ''}">${arr.join('')}</div>` : '';
+function mapDay(d, i) {
+  const done = dayDone(d), part = !done && doneSteps(d) > 0;
+  return `<a class="rt-node rt-sub mt-do${done ? ' done' : part ? ' part' : ''}" href="#${d.id}"><span class="mt-k">${done ? icon('check') : d.kind === 'boss' ? icon('swords') : i + 1}</span><span class="nm">${esc(d.kind === 'lesson' ? d.title : `${KIND[d.kind]}: ${d.title}`)}</span></a>`;
+}
+const planned = text => `<span class="rt-node rt-sub out"><span class="nm">${esc(text)}</span></span>`;
+const plainMd = v => String(v || '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/[*_]/g, '');
+function mapWeek(w, week1, cur) {
+  const item = k => plainMd(w.items.find(x => x.k === k)?.v || '');
+  let left, right, done = 0, total = 6;
+  if (w.ready && week1 && w.n === 1) {
+    left = week1.days.map(mapDay);
+    done = week1.days.filter(dayDone).length; total = week1.days.length;
+    const topics = [...new Set(week1.days.flatMap(d => [d.grammar?.title, d.ide?.title]).filter(Boolean))];
+    right = [...topics.map(t => `<span class="rt-node rt-sub"><span class="nm">${esc(t)}</span></span>`), `<span class="rt-node rt-sub"><span class="nm">Звук: ${esc(week1.sound.title)}</span></span>`];
+  } else {
+    left = item('Видео').replace(/^VOA\s*/, '').split(/,\s*(?=\d)/).filter(Boolean).map(x => planned('Урок ' + x.trim()));
+    right = ['Опора', 'Звук'].map(k => item(k) && planned(`${k}: ${item(k)}`)).filter(Boolean);
+  }
+  const full = done === total;
+  return `<div class="rt-row" id="week-${w.n}"><button class="rt-node rt-topic mt-week${full ? ' done' : ''}${cur ? ' cur' : ''}" type="button" data-act="mapWeek" data-week="${w.n}" aria-label="Неделя ${w.n}: ${esc(w.title)}.${w.ready ? ` Сделано ${done} из ${total}.` : ' Ещё не собрана.'}${cur ? ' Текущая неделя.' : ''}">${cur ? `<span class="mt-here">${icon('pin')} Ты здесь</span>` : ''}<span class="mt-n">${full ? icon('check') : pad2(w.n)}</span><span class="nm"><b>${esc(w.title)}</b><small>${w.ready ? `${done}/${total} занятий` : 'соберу позже'}</small></span></button><div class="rt-kids">${mapSide(left, 'l')}${mapSide(right, 'r')}</div></div>`;
+}
+function mapWorld(p, week1, curWeek) {
+  const [a, b] = WORLD_WEEKS[p.n - 1] || [p.weeks[0]?.n, p.weeks.at(-1)?.n], won = worldsPassed() >= p.n;
+  const done = p.weeks.reduce((sum, w) => sum + (w.n === 1 && week1 ? week1.days.filter(dayDone).length : 0), 0), total = p.weeks.length * 6;
+  return `<div class="mt-world-wrap" style="--wc:var(--w${p.n})"><div class="rt-row solo" id="world-${p.n}"><div class="rt-node rt-topic mt-world"><span class="mt-emb">${icon('w' + p.n)}</span><span class="nm"><small>Мир ${p.n} · недели ${a}–${b}${p.level ? ' · ' + esc(p.level) : ''}</small><b>${esc(p.title)}</b><small>После него: ${esc(plainMd(p.can))}</small></span><span class="ct">${done}/${total}</span></div></div>
+    ${p.weeks.map(w => mapWeek(w, week1, w.n === curWeek)).join('')}
+    <div class="rt-row solo"><div class="rt-node rt-topic mt-gate${won ? ' done' : ''}"><span class="mt-n">${icon(won ? 'crown' : 'swords')}</span><span class="nm"><b>Ворота мира ${p.n}</b><small>${won ? `пройдены — звание «${esc(EN_RANKS[p.n])}»` : esc(plainMd(p.gate))}</small></span></div></div></div>`;
+}
+function week0Row() {
+  const parts = [['efset', 'Тест EF SET'], ['q1', 'Три записи голоса'], ['writing', 'Письмо и уровень'], ['vocab', 'Сорок слов']];
+  const done = k => k === 'q1' ? ['q1', 'q2', 'q3'].every(q => rec('w0:' + q).done) : !!rec('w0:' + k).done, all = parts.every(([k]) => done(k));
+  return `<div class="rt-row" id="week-0"><a class="rt-node rt-topic mt-week${all ? ' done' : ''}" href="#start"><span class="mt-n">${all ? icon('check') : '00'}</span><span class="nm"><b>Точка отсчёта</b><small>Неделя 0 · ${parts.filter(([k]) => done(k)).length}/4</small></span></a>
+    <div class="rt-kids">${mapSide(parts.map(([k, t], i) => `<a class="rt-node rt-sub mt-do${done(k) ? ' done' : ''}" href="#start"><span class="mt-k">${done(k) ? icon('check') : i + 1}</span><span class="nm">${t}</span></a>`), 'l')}</div></div>`;
+}
+async function viewMap(main, token) {
+  const [program, week1] = await Promise.all([content('program'), content('w01')]);
+  loaded.w01 = week1;
   if (token !== view) return;
-  main.innerHTML = `<div class="head"><h1>Программа</h1><p class="lead">32 недели, 6 миров. Открыты недели 0 и 1, остальные добавляются по мере прохождения.</p></div>
-    <section class="tile"><div class="row"><h2>Неделя 0 · Точка отсчёта</h2><span class="spacer"></span><a class="btn btn-sm" href="#start">Открыть</a></div></section>
-    ${program.worlds.map(w => `<section class="tile"><span class="eyebrow">Мир ${w.n}${w.level ? ' · ' + esc(w.level) : ''}</span><h2>${esc(w.title)}</h2>
-      <p class="small">После него: ${md(w.can)}.</p>${w.intro.length ? `<p class="small muted">${md(w.intro.join(' '))}</p>` : ''}
-      ${w.gate ? `<p class="small"><b>Ворота:</b> ${md(w.gate)}</p>` : ''}
-      <div class="week-list">${w.weeks.map(week => `<details><summary>Неделя ${week.n} · ${esc(week.title)} ${week.ready ? '<span class="badge ok">открыта</span>' : ''}</summary>
-        <dl>${week.items.map(it => `<dt>${esc(it.k)}</dt><dd>${md(it.v)}</dd>`).join('')}</dl>
-        ${week.ready ? `<div class="row"><a class="btn btn-sm btn-main" href="#week${week.n}">Открыть неделю</a></div>` : ''}</details>`).join('')}</div></section>`).join('')}`;
+  ctx = { program };
+  const curWeek = week1.days.some(d => !dayDone(d)) ? 1 : 2;
+  main.innerHTML = `<header class="view-head"><span class="eyebrow">${icon('map')} 32 недели · 6 миров · уроки VOA Let's Learn English</span><h1>Карта курса</h1>
+      <p class="lead">Один путь от знакомства до свободного разговора. Ствол — миры и недели по порядку. Слева от недели — её занятия, справа — опора недели: грамматика, звук, English в IDE. Пунктир — недели, которые соберу дальше.</p></header>
+    <div class="stack rtv"><div class="rm-legend"><span><i class="rt-lg w"></i>неделя</span><span><i class="rt-lg ls"></i>занятие</span><span><i class="rt-lg"></i>тема недели</span><span><i class="rt-lg d"></i>сделано</span><span><i class="rt-lg o"></i>ещё не собрано</span></div>
+      <div class="rt mt" id="rtTree" aria-label="Карта курса"><svg class="rt-lines" aria-hidden="true"><path class="sp"/><path class="br"/></svg><div class="rt-title"><b>English</b><small>32 недели · 6 миров</small></div>
+        ${week0Row()}${program.worlds.map(p => mapWorld(p, week1, curWeek)).join('')}</div></div>`;
+  mapDraw(); // сразу, потом — когда допишутся шрифты и раскладка
+  requestAnimationFrame(mapDraw);
+  document.fonts?.ready.then(mapDraw);
+  setTimeout(mapDraw, 400);
+}
+function curve(pts) {
+  if (pts.length < 2) return '';
+  let d = `M${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
+  for (let k = 1; k < pts.length; k++) { const [x0, y0] = pts[k - 1], [x1, y1] = pts[k], my = (y1 - y0) / 2; d += `C${x0.toFixed(1)} ${(y0 + my).toFixed(1)} ${x1.toFixed(1)} ${(y1 - my).toFixed(1)} ${x1.toFixed(1)} ${y1.toFixed(1)}`; }
+  return d;
+}
+/* линии карты — как rmDraw в index.html: ствол через узлы недель и ветки к занятиям и темам */
+function mapDraw() {
+  const wrap = byId('rtTree');
+  if (!wrap) return;
+  const svg = wrap.querySelector('.rt-lines'), box = wrap.getBoundingClientRect();
+  if (!box.width) return;
+  const R = el => { const r = el.getBoundingClientRect(); return { l: r.left - box.left, r: r.right - box.left, t: r.top - box.top, b: r.bottom - box.top, cx: r.left - box.left + r.width / 2, cy: r.top - box.top + r.height / 2 }; };
+  const wide = getComputedStyle(wrap).getPropertyValue('--rt-wide').trim() === '1', f = v => v.toFixed(1), spine = [];
+  let br = '';
+  const title = R(wrap.querySelector('.rt-title'));
+  spine.push([title.cx, title.b]);
+  for (const row of wrap.querySelectorAll('.rt-row')) {
+    const t = R(row.querySelector('.rt-topic'));
+    spine.push([t.cx, t.cy]);
+    if (!wide) continue;
+    for (const side of row.querySelectorAll('.rt-side')) {
+      const left = side.classList.contains('l'), x1 = left ? t.l : t.r;
+      for (const el of side.classList.contains('many') ? [side] : side.querySelectorAll('.rt-node')) {
+        const c = R(el), x2 = left ? c.r : c.l, mx = (x1 + x2) / 2;
+        br += `M${f(x1)} ${f(t.cy)}C${f(mx)} ${f(t.cy)} ${f(mx)} ${f(c.cy)} ${f(x2)} ${f(c.cy)}`;
+      }
+    }
+  }
+  svg.setAttribute('width', f(box.width)); svg.setAttribute('height', f(box.height)); svg.setAttribute('viewBox', `0 0 ${f(box.width)} ${f(box.height)}`);
+  svg.querySelector('.sp').setAttribute('d', curve(spine));
+  svg.querySelector('.br').setAttribute('d', br);
+}
+let mapRaf = 0;
+addEventListener('resize', () => { cancelAnimationFrame(mapRaf); mapRaf = requestAnimationFrame(() => { if (byId('rtTree')) mapDraw(); }); });
+/* неделя на карте: собранная открывается, у остальных — что в ней будет (из english/PLAN.md) */
+function weekSheet(n) {
+  const w = ctx?.program?.worlds.flatMap(p => p.weeks).find(x => x.n === n);
+  if (!w) return;
+  if (w.ready) { location.hash = 'week' + n; return; }
+  openDialog('weekDialog', `<div class="sheet-head"><div class="t"><span class="eyebrow">${icon('map')} Неделя ${n} · соберу позже</span><h2 id="weekTitle">${esc(w.title)}</h2></div><button class="icon-btn" type="button" data-close="weekDialog" aria-label="Закрыть">${icon('x')}</button></div>
+    <div class="sheet-body stack"><dl class="plan-dl">${w.items.map(it => `<dt>${esc(it.k)}</dt><dd>${md(it.v)}</dd>`).join('')}</dl>
+      <p class="small muted">Неделя появится в том же подробном виде, что и неделя 1, когда до неё дойдёшь.</p></div>`);
 }
 
 function viewCards(main) {
@@ -1842,11 +2023,13 @@ async function render() {
   const token = ++view, route = location.hash.slice(1) || 'today', main = byId('main');
   stopAll();
   drawTabs(route);
+  // занятия и тексты — колонкой для чтения, как разбор дня у Python-курса; обзорные страницы — во всю ширину
+  main.classList.toggle('reading', /^(w\d+d\d|start|practice-.+|week\d+|cards)$/.test(route));
   const day = route.match(/^w(\d+)d(\d)$/);
   try {
     if (day) await viewDay(main, token, +day[1], +day[2]);
     else if (route === 'start') await viewStart(main, token);
-    else if (route === 'program') await viewProgram(main, token);
+    else if (route === 'map' || route === 'program') await viewMap(main, token);
     else if (route === 'cards') viewCards(main);
     else if (route === 'progress') await viewProgress(main, token);
     else if (route === 'words') await viewWords(main, token);
@@ -1987,8 +2170,19 @@ const ACTS = {
   gMore: () => startGame({ mode: 'learn', more: 5 }),
   gBlitzGo: () => blitzGo(),
   gPair: el => tapPair(el.dataset.side, el.dataset.id),
-  gDaily: el => { state.game.set = { ...state.game.set, daily: Number(el.dataset.n), upd: Date.now() }; save(); render(); },
-  setGoal: el => { state.settings = { ...state.settings, goal: Number(el.dataset.n), upd: Date.now() }; save(); render(); },
+  gDaily: el => { state.game.set = { ...state.game.set, daily: Number(el.dataset.n), upd: Date.now() }; save(); render(); refreshDialogs(); },
+  setGoal: el => { state.settings = { ...state.settings, goal: Number(el.dataset.n), upd: Date.now() }; save(); render(); refreshDialogs(); },
+  openLevel: () => { location.hash = 'progress'; },
+  openStreak: () => { STK.month = today().slice(0, 7); openDialog('streakDialog', streakDialogHtml()); },
+  streakMonth: el => {
+    const [y, m] = (STK.month || today().slice(0, 7)).split('-').map(Number), d = new Date(Date.UTC(y, m - 1 + Number(el.dataset.step), 1));
+    STK.month = `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}`;
+    if (STK.month > today().slice(0, 7)) STK.month = today().slice(0, 7);
+    byId('streakDialog').innerHTML = streakDialogHtml();
+  },
+  theme: () => toggleTheme(),
+  settings: () => openDialog('settingsDialog', settingsHtml()),
+  mapWeek: el => weekSheet(Number(el.dataset.week)),
   addMinutes: el => {
     const d = today(), n = Number(el.dataset.n);
     state.time[d] = (state.time[d] || 0) + n;
@@ -2036,9 +2230,16 @@ const ACTS = {
   }
 };
 function bossReady() { if (ctx?.day?.kind === 'boss') painters[ctx.day.id + ':grade']?.(); }
+function refreshDialogs() {
+  if (byId('settingsDialog')?.open) byId('settingsDialog').innerHTML = settingsHtml();
+  if (byId('streakDialog')?.open) byId('streakDialog').innerHTML = streakDialogHtml();
+}
 
 function boot() {
   document.addEventListener('click', e => {
+    const close = e.target.closest('[data-close]');
+    if (close) { byId(close.dataset.close)?.close(); return; }
+    if (e.target.tagName === 'DIALOG') { e.target.close(); return; } // нажатие мимо окна
     const el = e.target.closest('[data-act]');
     if (el) {
       if (el.tagName === 'A') e.preventDefault();

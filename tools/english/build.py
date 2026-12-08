@@ -3,6 +3,8 @@
 python3 tools/english/build.py           собрать protected/english/program.json и проверить w*.json
 python3 tools/english/build.py --links   ещё проверить, что видео и аудио уроков открываются (нужна сеть)
 
+Заодно проверяет, что общие стили в public/english.html совпадают с index.html (tools/english/sync_style.py).
+
 Тексты недель правятся в protected/english/wNN.json, слова игры — в protected/english/words.json,
 программа — только в english/PLAN.md.
 """
@@ -243,6 +245,10 @@ def main() -> None:
             problems += [f"{path.name}: не открывается {u}" for u in media_urls(json.loads(path.read_text(encoding="utf-8")))
                          if not check_link(u)]
     problems += check_words(OUT / "words.json", {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in weeks})
+    # оформление общее с Python-курсом: стили из index.html в english.html не должны расходиться
+    style = subprocess.run([sys.executable, str(ROOT / "tools" / "english" / "sync_style.py"), "--check"], capture_output=True, text=True)
+    if style.returncode:
+        problems.append(style.stdout.strip() or style.stderr.strip())
     words = sum(len(p["words"]) for p in json.loads((OUT / "words.json").read_text(encoding="utf-8"))["packs"])
     print(f"программа: миров {len(program['worlds'])}, недель {sum(len(w['weeks']) for w in program['worlds'])}")
     print(f"материалы: {', '.join(p.name for p in weeks)}; слов для игры: {words}")

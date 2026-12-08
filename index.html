@@ -1966,26 +1966,51 @@ function paintAccount(){
     <div class="acct-id"><span class="acct acct-big" aria-hidden="true">${esc(acctInitials(auth.login))}</span><div><b>${esc(auth.login)}</b><small>${dateValid(since)?`В ${SITE} с ${fmt(since)}`:`Аккаунт ${SITE}`}</small></div><span class="badge">${icon('check')} вход выполнен</span></div>
     <div class="block"><h3>${icon('book')} Мои курсы</h3>
       <div class="acct-row"><span><b>${COURSE.title}</b><small>Неделя ${state.activeWeek} · пройдено ${done} из 220 · уровень ${lv.L}</small></span><button class="btn btn-sm" type="button" data-view="today">Открыть</button></div>
-      ${IN_CLAUDE?'':`<div class="acct-row"><span><b>English</b><small>${en.started?`Неделя 1 · пройдено занятий: ${en.done} из 6`:'Ещё не начат'}</small></span><a class="btn btn-sm" href="english.html">Открыть</a></div>`}
+      ${IN_CLAUDE?'':`<div class="acct-row"><span><b>English</b><small>${en.started?`Неделя ${en.next?.week||1} · пройдено ${en.done} из ${en.total} · уровень ${levelInfo(en.xp).L}`:'Ещё не начат'}</small></span><a class="btn btn-sm" href="english.html">Открыть</a></div>`}
     </div>
     <div class="block"><h3>${icon('shield')} Записи</h3><p class="small">Записи всех курсов привязаны к аккаунту и хранятся в базе: войди на любом устройстве — всё на месте.${sync?` <span class="muted">${esc(sync)}.</span>`:''}</p></div>
   </div>
   <div class="sheet-foot"><button class="btn" type="button" data-action="password">${icon('shield')} Сменить пароль</button><button class="btn" type="button" data-action="settings">${icon('sliders')} Настройки</button><span class="spacer"></span><button class="btn" type="button" data-action="logout">${icon('out')} Выйти</button></div>`;
 }
-/* English keeps its records on its own page: the newer of this device's copy and the database's (asked once per visit) */
+/* English keeps its records on its own page: the newer of this device's copy and the database's (asked once per visit).
+   Its level, rank and next lesson come from the summary english.js saves with the records (this page does not load
+   the English lessons); the streak and the reviews due depend on today, so they are counted here by the English rules. */
 function enProgress(){
-  if(!enAsked&&srvOn()&&auth){enAsked=true;api('/api/en/state').then(r=>{if(r.status===200&&r.data?.state){enRemote={rev:r.data.revision,steps:r.data.state.steps||{}};if(view==='courses')render();if($('#accountDialog')?.open)paintAccount()}})}
+  if(!enAsked&&srvOn()&&auth){enAsked=true;api('/api/en/state').then(r=>{if(r.status===200&&r.data?.state){enRemote={rev:r.data.revision,state:r.data.state};if(view==='courses')render();if($('#accountDialog')?.open)paintAccount()}})}
   let s=null;try{s=JSON.parse(localStorage.getItem('stepl_en_v1:'+(auth?.login||'local'))||'null')}catch(e){}
-  const steps=(enRemote&&enRemote.rev>(s?.rev||0)?enRemote.steps:s?.state?.steps)||{};
-  return{started:Object.keys(steps).length>0,done:Object.keys(steps).filter(k=>/^w1d\d:complete$/.test(k)&&steps[k].done).length};
+  const st=(enRemote&&enRemote.rev>(s?.rev||0)?enRemote.state:s?.state)||{},steps=st.steps||{},sum=st.summary||{},t=today();
+  const done=Object.keys(steps).filter(k=>/^w\d+d\d:complete$/.test(k)&&steps[k]?.done).length;
+  const due=Object.values(st.cards||{}).filter(c=>c?.due&&c.due<=t).length+Object.values(st.words||{}).filter(w=>w?.m>0&&w.due&&w.due<=t).length;
+  return{started:Object.keys(steps).length>0,done,total:sum.total||192,xp:sum.xp||0,rank:sum.rank||'Новичок',next:sum.next||null,streak:enStreak(st),due};
 }
+/* the English streak (english.js, streakState): a day with a flame — st.days, or a lesson finished that day;
+   one missed day in 7 is a rest day and keeps the streak, two in a row or a second one within 7 days reset it */
+function enStreak(st){
+  const t=today(),days=new Set(Object.keys(st.days||{}));
+  for(const[k,v]of Object.entries(st.steps||{}))if(k.endsWith(':complete')&&v?.at)days.add(v.at);
+  for(const[d,m]of Object.entries(st.time||{}))if(d<'2026-12-08'&&m>=30)days.add(d);
+  const list=[...days].filter(d=>d<=t).sort(),diff=(a,b)=>Math.round((Date.parse(a+'T12:00:00Z')-Date.parse(b+'T12:00:00Z'))/864e5);
+  let cur=0,rest=null,pend=null;
+  for(let d=list[0];d&&d<=t;d=add(d,1)){
+    if(days.has(d)){cur++;pend=null;continue}
+    if(d===t)break;
+    if(cur>0&&!pend&&(!rest||diff(d,rest)>=7)){pend=rest=d;continue}
+    cur=0;rest=pend=null}
+  return{cur,today:days.has(t)}}
 function englishCard(){
-  const{started,done}=enProgress();
+  const en=enProgress(),lv=levelInfo(en.xp),pct=Math.round(en.done/en.total*100),n=en.next,sk=en.streak;
+  const now=n?`${n.week}.${n.day} ${esc(n.title)}`:en.started?`Пройдено занятий недели 1: ${en.done} из 6`:'Начни с замера уровня';
   return`<article class="course-card" aria-labelledby="course-english">
       <div class="course-top"><span class="course-mark"><svg viewBox="0 0 56 56" aria-hidden="true"><rect width="56" height="56" rx="14" style="fill:var(--accent)"/><text x="28" y="36" text-anchor="middle" style="fill:var(--on-accent);font:600 22px var(--font-display)">En</text></svg></span>
-        <div class="stack" style="gap:4px"><span class="eyebrow">Курс 2 · 32 недели · 6 миров</span><h2 id="course-english">English</h2><p class="small muted">Понимать, говорить и писать — для работы и поездок: видео, разговор с ИИ, карточки и босс недели.</p></div></div>
-      <div class="course-now"><span class="eyebrow">${icon('target')} Сейчас · мир 1 «Знакомство» · неделя 1</span><b>${started?`Пройдено занятий недели: ${done} из 6`:'Начни с замера уровня'}</b></div>
-      <div class="row"><a class="btn btn-gold btn-big" href="english.html">${icon('play')} ${started?'Продолжить':'Начать курс'}</a><a class="btn" href="english.html#program">${icon('map')} Программа</a></div>
+        <div class="stack" style="gap:4px"><span class="eyebrow">Курс 2 · 32 недели · 6 миров</span><h2 id="course-english">English</h2><p class="small muted">Понимать, говорить и писать — для работы и поездок: видео, разговор с ИИ, игра в слова и босс недели.</p></div></div>
+      <div class="course-now"><span class="eyebrow">${icon('target')} Сейчас · мир ${n?.world||1} «${esc(n?.worldName||'Знакомство')}» · неделя ${n?.week||1}</span><b>${now}</b></div>
+      <div class="course-progress"><div class="meter"><span style="width:${pct}%"></span></div><span class="small muted">Пройдено ${en.done} из ${en.total} занятий · ${pct}%</span></div>
+      <div class="course-stats">
+        <span class="course-stat"><span class="course-gem">${gem()}<b>${lv.L}</b></span><span><b>Уровень ${lv.L}</b><small>${esc(en.rank)}</small></span></span>
+        <span class="course-stat">${icon('flame')}<span><b>${sk.cur} ${plural(sk.cur,'день','дня','дней')}</b><small>серия курса</small></span></span>
+        <span class="course-stat">${icon('recall')}<span><b>${en.due} ${plural(en.due,'карточка','карточки','карточек')}</b><small>повторить сегодня</small></span></span>
+      </div>
+      <div class="row"><a class="btn btn-gold btn-big" href="english.html">${icon('play')} ${en.started?'Продолжить':'Начать курс'}</a><a class="btn" href="english.html#map">${icon('map')} Карта курса</a></div>
     </article>`;
 }
 function go(v,{anchor=null,top=true}={}){
