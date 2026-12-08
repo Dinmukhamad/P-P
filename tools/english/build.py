@@ -3,7 +3,8 @@
 python3 tools/english/build.py           собрать protected/english/program.json и проверить w*.json
 python3 tools/english/build.py --links   ещё проверить, что видео и аудио уроков открываются (нужна сеть)
 
-Тексты недель правятся в protected/english/wNN.json, программа — только в english/PLAN.md.
+Тексты недель правятся в protected/english/wNN.json, слова игры — в protected/english/words.json,
+программа — только в english/PLAN.md.
 """
 import json
 import re
@@ -87,6 +88,68 @@ def check_talk(problems: list, where: str, talk: dict) -> None:
         problems.append(f"{where}: turns вне 3–20")
 
 
+def check_grammar(problems: list, where: str, g: dict) -> None:
+    if not g.get("title") or not g.get("rule") or not g.get("tasks"):
+        problems.append(f"{where}: у грамматики нет названия, правила или упражнений")
+        return
+    for ex in g.get("examples", []):
+        if len(ex) != 2 or not all(ex):
+            problems.append(f"{where}: пример грамматики без перевода: {ex}")
+    for t in g["tasks"]:
+        kind = t.get("type")
+        if kind == "choose":
+            check_choice(problems, where, t)
+        elif kind == "order":
+            if len(t.get("words", [])) < 2 or not t.get("ru") or t.get("end", ".") not in (".", "?", "!"):
+                problems.append(f"{where}: неполное задание «собери фразу»: {t.get('ru')}")
+            if set(t.get("extra", [])) & set(t.get("words", [])):
+                problems.append(f"{where}: лишняя плитка совпадает с нужной: {t.get('ru')}")
+        elif kind == "type":
+            if not t.get("ru") or not t.get("accept"):
+                problems.append(f"{where}: у перевода нет ответа: {t.get('ru')}")
+        else:
+            problems.append(f"{where}: неизвестное упражнение {kind}")
+
+
+def check_ide(problems: list, where: str, x: dict) -> None:
+    if not x.get("title") or not x.get("intro") or not x.get("items"):
+        problems.append(f"{where}: в блоке IDE нет названия, вступления или списка")
+    for item in x.get("items", []):
+        if len(item) != 3 or not item[0] or not item[1]:
+            problems.append(f"{where}: строка IDE должна быть [англ., рус., пояснение]: {item}")
+    for q in x.get("tasks", []):
+        check_choice(problems, where, q)
+    if not all(isinstance(line, str) and line.strip() for line in x.get("say", [])):
+        problems.append(f"{where}: пустая фраза для чтения вслух")
+    if "action" in x and not (x["action"].get("title") and x["action"].get("steps")):
+        problems.append(f"{where}: у практики в IDE нет шагов")
+
+
+def check_words(path: Path, weeks: dict[str, dict]) -> list[str]:
+    """Слова игры: у каждого — перевод и пример, слова не повторяются, у каждого урока свой набор."""
+    data, problems = json.loads(path.read_text(encoding="utf-8")), []
+    seen, packs = {}, set()
+    for pack in data["packs"]:
+        if pack["id"] in packs or not pack.get("title") or len(pack.get("words", [])) < 5:
+            problems.append(f"words.json: набор {pack['id']}: повтор, нет названия или меньше 5 слов")
+        packs.add(pack["id"])
+        for w in pack["words"]:
+            if len(w) != 4 or not all(isinstance(x, str) and x.strip() for x in w):
+                problems.append(f"words.json: {pack['id']}: нужно [слово, перевод, пример, перевод примера]: {w}")
+                continue
+            key = w[0].lower()
+            if key in seen:
+                problems.append(f"words.json: «{w[0]}» и в {seen[key]}, и в {pack['id']}")
+            seen[key] = pack["id"]
+    lesson_days = {d["id"] for week in weeks.values() for d in week.get("days", []) if d.get("kind") == "lesson"}
+    with_pack = {p.get("day") for p in data["packs"] if p.get("day")}
+    for day in sorted(lesson_days - with_pack):
+        problems.append(f"words.json: у урока {day} нет набора слов (pack с day)")
+    for day in sorted(with_pack - lesson_days):
+        problems.append(f"words.json: набор для дня {day}, которого нет в неделях")
+    return problems
+
+
 def check_week(path: Path, program: dict) -> list[str]:
     data, problems = json.loads(path.read_text(encoding="utf-8")), []
     n = int(path.stem[1:])
@@ -119,18 +182,33 @@ def check_week(path: Path, program: dict) -> list[str]:
             check_dictation(problems, where, day["dictation"], day["transcript"])
             if not all(p.get("en") and p.get("ru") for p in day["phrases"]):
                 problems.append(f"{where}: фраза без перевода")
+            for key in ("grammar", "ide"):
+                if key not in day:
+                    problems.append(f"{where}: у урока нет блока {key}")
+            if not isinstance(day.get("final"), str) or not day["final"].strip():
+                problems.append(f"{where}: нет задания для итога голосом")
         elif kind == "review":
             for q in day["questions"]:
                 check_choice(problems, where, q)
             lessons = {d["voa"]["n"] for d in data["days"] if d.get("kind") == "lesson"}
             if not set(day["replay"]) <= lessons:
                 problems.append(f"{where}: replay ссылается на уроки, которых нет в неделе")
+            nums = day.get("numbers", {})
+            if not 5 <= nums.get("rounds", 0) <= 20 or not all(re.fullmatch(r"[A-Z]{2,8}", n) for n in nums.get("names", [""])):
+                problems.append(f"{where}: у «цифр на слух» нужно 5–20 раундов и имена заглавными латинскими буквами")
         elif kind == "boss":
             for q in day["listening"]["questions"]:
                 check_choice(problems, where, q)
             check_dictation(problems, where, day["listening"]["dictation"], day["listening"]["lines"])
-        elif kind != "light":
+        elif kind == "light":
+            if not day.get("game", {}).get("xp", 0) > 0:
+                problems.append(f"{where}: в лёгком дне нет цели игры в слова (game.xp)")
+        else:
             problems.append(f"{where}: неизвестный вид дня {kind}")
+        if "grammar" in day:
+            check_grammar(problems, where, day["grammar"])
+        if "ide" in day:
+            check_ide(problems, where, day["ide"])
         if "talk" in day:
             check_talk(problems, where, day["talk"])
         if "writing" in day and not (day["writing"].get("task") and day["writing"].get("min_words", 0) > 0):
@@ -164,8 +242,10 @@ def main() -> None:
         if "--links" in sys.argv:
             problems += [f"{path.name}: не открывается {u}" for u in media_urls(json.loads(path.read_text(encoding="utf-8")))
                          if not check_link(u)]
+    problems += check_words(OUT / "words.json", {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in weeks})
+    words = sum(len(p["words"]) for p in json.loads((OUT / "words.json").read_text(encoding="utf-8"))["packs"])
     print(f"программа: миров {len(program['worlds'])}, недель {sum(len(w['weeks']) for w in program['worlds'])}")
-    print(f"материалы: {', '.join(p.name for p in weeks)}")
+    print(f"материалы: {', '.join(p.name for p in weeks)}; слов для игры: {words}")
     if problems:
         print("\n".join(problems))
         raise SystemExit(1)

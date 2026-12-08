@@ -78,7 +78,7 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 @media (max-width:640px){
   .hud .tabs{display:none}
   .hud .acct{margin-left:auto}
-  .dock{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;z-index:30;left:0;right:0;bottom:0;padding:6px var(--gutter-r) calc(6px + env(safe-area-inset-bottom,0px)) var(--gutter-l);background:var(--hud-bg);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-top:1px solid var(--line)}
+  .dock{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;z-index:30;left:0;right:0;bottom:0;padding:6px var(--gutter-r) calc(6px + env(safe-area-inset-bottom,0px)) var(--gutter-l);background:var(--hud-bg);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-top:1px solid var(--line)}
   .dock .tab{flex-direction:column;gap:3px;justify-content:center;font-size:11px;opacity:.7}
   .dock .tab[aria-current="page"]{opacity:1}
   body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
@@ -176,6 +176,59 @@ mark{background:var(--warn-soft);color:var(--ink);border-radius:4px;padding:0 2p
 .bars div{display:grid;gap:6px;justify-items:center;align-content:end;height:100%;font-size:11.5px;color:var(--muted)}
 .bars span{display:block;width:100%;max-width:34px;border-radius:8px;background:var(--accent);min-height:3px}
 .clock{font-variant-numeric:tabular-nums}
+/* голос: запись, уровень, проверка */
+.note p+p{margin-top:8px}
+.voice{display:grid;gap:8px}
+.meter.mic{flex:1;min-width:60px;max-width:180px;height:6px}
+.meter.mic>span{width:0;background:var(--ok);transition:width .08s linear}
+.phrase{padding-bottom:14px;border-bottom:1px solid var(--line)}
+.phrase:last-of-type{border-bottom:0}
+label.check{display:flex;gap:8px;align-items:center}
+/* грамматика: собрать фразу из плиток */
+.tiles,.built{display:flex;flex-wrap:wrap;gap:8px}
+.built{min-height:48px;padding:6px;border:1px dashed var(--line-2);border-radius:14px;align-items:center}
+.tile-w{min-height:40px;padding:6px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2);font-size:16px;touch-action:manipulation}
+.tile-w:hover:not([disabled]){background:var(--btn2)}
+/* English в IDE */
+.ide-list{display:grid;gap:6px}
+.ide-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:12px;align-items:start;padding:9px 12px;border-radius:12px;background:var(--bg);font-size:15px}
+.ide-row code{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;overflow-wrap:anywhere}
+@media (max-width:640px){.ide-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px}.ide-row code{flex:0 1 auto;min-width:0}.ide-row>span{flex:1 1 150px}}
+details.action{padding:12px 14px;border-radius:16px;background:var(--bg)}
+details.action ol{margin:0;padding-left:1.3em;display:grid;gap:6px;font-size:15px}
+.dots{font-size:10px;letter-spacing:2px;color:var(--ok);white-space:nowrap;padding-top:4px}
+.btn-big{min-height:52px;padding:12px 28px;font-size:17px}
+/* игра «Слова» */
+.game{display:grid;gap:14px}
+.game-top{display:flex;align-items:center;gap:10px}
+.g-progress{flex:1}
+.game-card{display:grid;gap:14px;justify-items:center;text-align:center;padding:24px 18px;border-radius:20px;background:var(--bg);transition:background .2s}
+.game-card.good{background:var(--ok-soft)}
+.game-card.bad{background:var(--bad-soft)}
+.game-card .big{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;font-size:clamp(26px,5vw,34px);font-weight:650;letter-spacing:-.02em;line-height:1.15;overflow-wrap:anywhere}
+.game-card .line{text-align:left}
+.g-type{width:100%;max-width:420px}
+.g-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
+@media (max-width:480px){.g-opts{grid-template-columns:minmax(0,1fr)}}
+.g-opt{display:flex;gap:10px;align-items:center;min-height:52px;padding:10px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);text-align:left;font-size:16px;touch-action:manipulation}
+.g-opt .k{display:grid;place-items:center;flex:none;width:22px;height:22px;border-radius:6px;background:var(--btn2);font-size:12px;color:var(--muted)}
+.g-opt:hover:not([disabled]){background:var(--surface-2)}
+.g-opt[disabled]{cursor:default}
+.g-opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.g-opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.g-opt.sel{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.g-opt.gone{visibility:hidden}
+.g-fb{padding:12px 14px;border-radius:14px;font-size:15px}
+.g-fb.ok{background:var(--ok-soft);color:var(--ok);font-weight:600}
+.g-fb.bad{background:var(--bad-soft)}
+.say-big{width:76px;height:76px}
+.say-big svg.i{width:34px;height:34px}
+.pairs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pairs .col{display:grid;gap:10px;align-content:start}
+@media (prefers-reduced-motion:no-preference){
+  .game-card.bad,.g-opt.wrong{animation:shake .3s}
+  @keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+}
 .toasts{position:fixed;z-index:80;left:0;right:0;bottom:calc(88px + env(safe-area-inset-bottom,0px));display:grid;justify-items:center;gap:8px;pointer-events:none;padding:0 16px}
 .toast{max-width:520px;padding:12px 18px;border-radius:16px;background:var(--accent);color:var(--on-accent);box-shadow:var(--shadow-2);font-size:14.5px;line-height:1.4}
 @media (prefers-reduced-motion:no-preference){.toast{animation:in .25s ease both}@keyframes in{from{opacity:0;transform:translateY(8px)}}}
@@ -194,6 +247,7 @@ mark{background:var(--warn-soft);color:var(--ink);border-radius:4px;padding:0 2p
   <symbol id="i-map" viewBox="0 0 24 24"><path d="m9 4-6 2v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></symbol>
   <symbol id="i-recall" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.6-4.5L4 8"/><path d="M4 3v5h5"/><path d="M4 13a8 8 0 0 0 14.6 4.5L20 16"/><path d="M20 21v-5h-5"/></symbol>
   <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12z"/></symbol>
   <symbol id="i-flame" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 22c4.1 0 7-2.8 7-6.7 0-3.5-2.4-5.5-3.8-8.2-.8 1.8-1.9 2.9-3.1 3.3.4-2.9-.8-5.9-3.3-8.4.3 3.3-1.4 5.4-3 7.5C4.6 11.2 5 12.8 5 15.3 5 19.2 7.9 22 12 22z"/></symbol>
 </svg>
 

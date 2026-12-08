@@ -1,6 +1,7 @@
-/* StepL · курс английского: «Сегодня», программа, занятия недели, карточки, прогресс.
+/* StepL · курс английского: «Сегодня», программа, занятия недели, игра «Слова», карточки, прогресс.
    Вход — общий с главной страницей, записи — свои (/api/en/state), материалы — protected/english/.
-   Голос: озвучка и распознавание браузера; записи голоса остаются на устройстве (IndexedDB). */
+   Голос: озвучка и распознавание браузера. Записи голоса — на устройстве (IndexedDB) и в базе (/api/en/audio).
+   Проверка речи идёт по тексту, который распознал браузер (/api/en/speech): модели Claude звук не принимают. */
 'use strict';
 
 /* ---------- окружение ---------- */
@@ -48,7 +49,8 @@ function toast(text) {
 }
 
 /* ---------- записи ---------- */
-const initial = () => ({ version: 1, start: today(), steps: {}, cards: {}, errors: {}, time: {}, settings: { rate: 0.9, upd: 0 } });
+const initial = () => ({ version: 1, start: today(), steps: {}, cards: {}, errors: {}, time: {}, recs: {}, words: {},
+  game: { xp: {}, best: {}, set: { daily: 10, sound: true, upd: 0 } }, settings: { rate: 0.9, upd: 0 } });
 const stored = readJson(KEY);
 const box = { rev: stored?.rev || 0, dirty: !!stored?.dirty, state: { ...initial(), ...(stored?.state || {}) } };
 let state = box.state;
@@ -69,8 +71,18 @@ function merge(local, remote) {
     ...remote, ...local, version: 1, time,
     start: local.start < (remote.start || local.start) ? local.start : remote.start || local.start,
     steps: mergeMap(local.steps, remote.steps), cards: mergeMap(local.cards, remote.cards),
-    errors: mergeMap(local.errors, remote.errors), settings: newer(local.settings, remote.settings)
+    errors: mergeMap(local.errors, remote.errors), settings: newer(local.settings, remote.settings),
+    recs: mergeMap(local.recs, remote.recs), words: mergeMap(local.words, remote.words), game: mergeGame(local.game, remote.game)
   };
+}
+/* игра: очки за день — большее, рекорд блица — больший, рекорд пар — меньшее время */
+function mergeGame(a, b) {
+  const blank = initial().game;
+  a = { ...blank, ...(a || {}) }; b = { ...blank, ...(b || {}) };
+  const xp = { ...b.xp }, best = { ...b.best };
+  for (const [d, n] of Object.entries(a.xp)) xp[d] = Math.max(n, xp[d] || 0);
+  for (const [k, v] of Object.entries(a.best)) best[k] = k === 'pairs' ? Math.min(v, best[k] ?? v) : Math.max(v, best[k] || 0);
+  return { xp, best, set: newer(a.set, b.set) };
 }
 
 /* ---------- сервер ---------- */
@@ -130,7 +142,7 @@ async function pull() {
   if (r.ok && r.data && r.data.revision !== box.rev) {
     const before = JSON.stringify(state);
     adopt(r.data.state, r.data.revision);
-    const busy = recorder || listening || /TEXTAREA|INPUT/.test(document.activeElement?.tagName);
+    const busy = recorder || listening || (game && !game.over) || Object.keys(checking).length || /TEXTAREA|INPUT/.test(document.activeElement?.tagName);
     if (JSON.stringify(state) !== before && !busy) render();
   }
   if (box.dirty) push();
@@ -225,12 +237,12 @@ function dictate(field, button) {
     if (listening?.r === r) listening = null;
     if (button.isConnected) { button.classList.remove('rec'); button.innerHTML = `${icon('mic')} Сказать`; }
   };
-  listening = { r, stop: false };
+  listening = { r, stop: false, field };
   button.classList.add('rec'); button.innerHTML = `${icon('stop')} Стоп`;
   try { r.start(); } catch (e) { listening = null; button.classList.remove('rec'); toast(KEYBOARD); }
 }
 
-/* ---------- запись голоса: только на этом устройстве ---------- */
+/* ---------- голос: запись на устройстве и в базе, проверка ИИ ---------- */
 function audioDb() {
   return new Promise((ok, no) => {
     const r = indexedDB.open('stepl-en-audio', 1);
@@ -239,7 +251,9 @@ function audioDb() {
     r.onerror = () => no(r.error);
   });
 }
+const memAudio = {}; // копия в памяти: в приватном режиме Safari IndexedDB не хранит звук, а прослушать запись всё равно нужно
 async function audioPut(key, value) {
+  memAudio[key] = value;
   const db = await audioDb();
   await new Promise((ok, no) => {
     const t = db.transaction('rec', 'readwrite');
@@ -258,14 +272,165 @@ async function audioGet(key) {
       q.onerror = () => no(q.error);
     });
     db.close();
-    return value || null;
+    return memAudio[key] || value || null;
+  } catch (e) { return memAudio[key] || null; }
+}
+async function audioDel(key) {
+  delete memAudio[key];
+  try {
+    const db = await audioDb();
+    await new Promise((ok, no) => {
+      const t = db.transaction('rec', 'readwrite');
+      t.objectStore('rec').delete(LOGIN + ':' + key);
+      t.oncomplete = ok;
+      t.onerror = () => no(t.error);
+    });
+    db.close();
+  } catch (e) { /* удалять нечего */ }
+}
+async function audioAll() {
+  const items = new Map(await audioStored());
+  for (const [key, value] of Object.entries(memAudio)) items.set(key, value);
+  return [...items];
+}
+async function audioStored() {
+  try {
+    const db = await audioDb(), prefix = LOGIN + ':';
+    const items = await new Promise((ok, no) => {
+      const out = [], q = db.transaction('rec').objectStore('rec').openCursor();
+      q.onsuccess = () => {
+        const c = q.result;
+        if (!c) { ok(out); return; }
+        if (String(c.key).startsWith(prefix)) out.push([String(c.key).slice(prefix.length), c.value]);
+        c.continue();
+      };
+      q.onerror = () => no(q.error);
+    });
+    db.close();
+    return items;
+  } catch (e) { return []; }
+}
+/* state.recs[key] — что известно о записи на всех устройствах: дата, длина, есть ли в базе, распознанный текст, проверка */
+const audioUrl = key => `${API}/api/en/audio/${encodeURIComponent(key)}`;
+const voiceMeta = key => { const m = state.recs[key]; return m && !m.gone ? m : null; };
+function setVoice(key, patch) { state.recs[key] = { ...(state.recs[key] || {}), gone: false, ...patch, upd: Date.now() }; save(); }
+let audioNote = ''; // почему голосовые не уходят в базу
+async function uploadAudio(key, value) {
+  if (!REMOTE || !value?.blob?.size) return false;
+  try {
+    const res = await fetch(`${audioUrl(key)}?seconds=${value.seconds || 0}`, {
+      method: 'PUT', body: value.blob,
+      headers: { Authorization: 'Bearer ' + AUTH.token, 'Content-Type': value.blob.type || 'audio/webm' }
+    });
+    if (res.status === 401) { toLogin(); return false; }
+    if (!res.ok) { audioNote = (await res.json().catch(() => null))?.detail || `ошибка сервера (${res.status})`; paintVoice(key); return false; }
+    audioNote = '';
+    const now = await audioGet(key);
+    if (!now || now.made === value.made) { // пока отправлялась, её не перезаписали новой
+      if (now) await audioPut(key, { ...now, synced: true }).catch(() => {});
+      setVoice(key, { srv: true });
+    }
+    paintVoice(key);
+    return true;
+  } catch (e) { audioNote = 'нет связи с сервером'; paintVoice(key); return false; }
+}
+let flushing = false;
+/* записи, которые не ушли в базу (нет связи, или сделаны до того, как голосовые стали храниться в базе) */
+async function flushAudio() {
+  if (!REMOTE || flushing) return;
+  flushing = true;
+  try {
+    for (const [key, value] of await audioAll()) {
+      if (state.recs[key]?.gone) { await audioDel(key); continue; } // удалена на другом устройстве
+      if (!state.recs[key]) setVoice(key, { at: value.at, sec: value.seconds, heard: '', srv: !!value.synced });
+      if (!value.synced && !(await uploadAudio(key, value))) break; // нет связи или места — следующая попытка при следующем входе
+    }
+  } finally { flushing = false; }
+}
+async function fetchAudio(key) {
+  try {
+    const res = await fetch(audioUrl(key), { headers: { Authorization: 'Bearer ' + AUTH.token }, cache: 'no-store' });
+    if (res.status === 401) { toLogin(); return null; }
+    if (!res.ok) return null;
+    const meta = voiceMeta(key) || {};
+    const value = { blob: await res.blob(), at: meta.at || today(), seconds: meta.sec || 0, synced: true, made: Date.now() };
+    await audioPut(key, value).catch(() => {});
+    return value;
   } catch (e) { return null; }
 }
+
+/* распознавание во время записи: из него — текст для проверки ИИ */
+const SPLIT = 'stepl_en_mic_split'; // на этом устройстве запись и распознавание мешают друг другу — проверка отдельно
+const canBoth = () => CAN_LISTEN && localStorage.getItem(SPLIT) !== '1';
+function hearStart() {
+  let r;
+  try { r = new SR(); } catch (e) { return null; }
+  const h = { r, text: '', now: '', error: '', stop: false, ended: false, restarts: 0, wait: null };
+  r.lang = 'en-US'; r.interimResults = false; r.continuous = !ANDROID;
+  r.onresult = e => {
+    let t = '';
+    for (let i = 0; i < e.results.length; i++) if (e.results[i].isFinal) t += e.results[i][0].transcript + ' ';
+    h.now = t.trim();
+  };
+  r.onerror = e => { if (!['no-speech', 'aborted'].includes(e.error)) h.error = e.error; };
+  r.onend = () => {
+    h.text = [h.text, h.now].filter(Boolean).join(' '); h.now = '';
+    if (!h.stop && !h.error && h.restarts++ < 30) { try { r.start(); return; } catch (e) { /* закончить */ } }
+    h.ended = true; h.wait?.();
+  };
+  try { r.start(); } catch (e) { return null; }
+  return h;
+}
+function hearStop(h) {
+  if (!h) return Promise.resolve('');
+  h.stop = true;
+  return new Promise(done => {
+    let over = false;
+    const finish = () => { if (over) return; over = true; done([h.text, h.now].filter(Boolean).join(' ').trim()); };
+    if (h.ended) { finish(); return; }
+    h.wait = finish;
+    try { h.r.stop(); } catch (e) { finish(); }
+    setTimeout(finish, 2500); // распознавание не всегда сообщает, что закончило
+  });
+}
+/* уровень звука: полоска «микрофон слышит» и проверка, что запись не пустая */
+function meterStart(stream, key) {
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return null;
+  try {
+    const ctx = new AC(), an = ctx.createAnalyser(), data = new Uint8Array(1024), m = { ctx, peak: 0, ran: false };
+    an.fftSize = 1024;
+    ctx.createMediaStreamSource(stream).connect(an);
+    ctx.resume?.()?.catch?.(() => {});
+    m.timer = setInterval(() => {
+      if (ctx.state !== 'running') return;
+      an.getByteTimeDomainData(data);
+      let max = 0;
+      for (const v of data) max = Math.max(max, Math.abs(v - 128) / 128);
+      m.ran = true; m.peak = Math.max(m.peak, max);
+      const bar = byId('meter-' + key);
+      if (bar) bar.style.width = Math.min(100, Math.round(max * 220)) + '%';
+    }, 80);
+    return m;
+  } catch (e) { return null; }
+}
+function meterStop(m, key) {
+  const bar = byId('meter-' + key);
+  if (bar) bar.style.width = '0';
+  if (!m) return null;
+  clearInterval(m.timer);
+  m.ctx.close?.()?.catch?.(() => {});
+  return m.ran ? m.peak : null; // null — уровень измерить не вышло (так бывает на iPhone)
+}
+
 let recorder = null, opening = false;
+const voiceTasks = {}; // ключ записи → что проверять: { kind: 'phrase' | 'free', target, task, after }
 async function record(key, button, seconds, onDone) {
   if (recorder) { recorder.stop(); return; }
   if (opening) return; // второе касание, пока браузер спрашивает микрофон, не начинает вторую запись
   if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) { toast('Этот браузер не умеет записывать звук.'); return; }
+  if (listening) { listening.stop = true; listening.r.abort(); }
+  dialogRun++; synth?.cancel(); // образец не должен попасть в запись
   let stream;
   opening = true;
   try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); }
@@ -273,36 +438,120 @@ async function record(key, button, seconds, onDone) {
   finally { opening = false; }
   // mp4 первым: его записывает и проигрывает и Safari на iPhone, webm — для остальных браузеров
   const type = ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm'].find(t => MediaRecorder.isTypeSupported?.(t));
-  const mr = new MediaRecorder(stream, type ? { mimeType: type } : undefined), chunks = [], started = Date.now(), label = button.innerHTML;
+  let mr;
+  for (const opts of [{ ...(type ? { mimeType: type } : {}), audioBitsPerSecond: 32000 }, type ? { mimeType: type } : {}, undefined]) {
+    try { mr = new MediaRecorder(stream, opts); break; } catch (e) { /* следующий вариант */ }
+  }
+  const chunks = [], started = Date.now(), label = button.innerHTML;
+  const meter = meterStart(stream, key), hear = voiceTasks[key] && canBoth() ? hearStart() : null;
   const tick = setInterval(() => {
     const left = seconds - Math.round((Date.now() - started) / 1000);
-    button.innerHTML = `${icon('stop')} Стоп · ${Math.max(0, left)} с`;
+    if (button.isConnected) button.innerHTML = `${icon('stop')} Стоп · ${Math.max(0, left)} с`;
     if (left <= 0 && mr.state === 'recording') mr.stop();
   }, 500);
   mr.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
   mr.onstop = async () => {
     clearInterval(tick);
+    const heard = await hearStop(hear), peak = meterStop(meter, key);
     stream.getTracks().forEach(t => t.stop());
     recorder = null;
-    button.classList.remove('rec'); button.innerHTML = label;
-    const length = Math.round((Date.now() - started) / 1000);
-    try { await audioPut(key, { blob: new Blob(chunks, { type: mr.mimeType || type }), at: today(), seconds: length }); }
-    catch (e) { toast('Запись не сохранилась на устройстве.'); return; }
-    showAudio(key);
+    if (button.isConnected) { button.classList.remove('rec'); button.innerHTML = label; }
+    const length = Math.max(1, Math.round((Date.now() - started) / 1000));
+    const blob = new Blob(chunks, { type: mr.mimeType || type || 'audio/webm' });
+    const silent = peak !== null && peak < 0.01; // в запись пришла тишина
+    if (hear && (hear.error === 'audio-capture' || (silent && heard))) localStorage.setItem(SPLIT, '1');
+    if (silent && heard) toast('Запись вышла пустой: на этом устройстве микрофон забирает распознавание. Проверка — по распознанному тексту, а дальше запись и проверка пойдут по очереди.');
+    const fresh = { at: today(), sec: length, heard: (heard || '').slice(0, 4000), check: null, srv: false };
+    if (!silent && blob.size) {
+      const value = { blob, at: today(), seconds: length, synced: false, made: Date.now() };
+      await audioPut(key, value).catch(() => {}); // не сохранилась на устройстве — останется в памяти и уйдёт в базу
+      setVoice(key, fresh);
+      uploadAudio(key, value); // в фоне: не получится сейчас — уйдёт при следующем входе
+    } else {
+      await audioDel(key); // прошлая запись к новому тексту не относится
+      setVoice(key, fresh);
+    }
+    paintVoice(key);
     onDone?.(length);
+    if (fresh.heard && voiceTasks[key]) checkVoice(key);
   };
   recorder = mr;
   button.classList.add('rec'); button.innerHTML = `${icon('stop')} Стоп · ${seconds} с`;
   mr.start();
 }
-async function showAudio(key) {
-  const value = await audioGet(key), el = byId('aud-' + key);
-  if (!el || !value) return;
-  el.innerHTML = `<audio controls src="${URL.createObjectURL(value.blob)}"></audio>
-    <p class="small muted">Запись ${fmtDay(value.at)} · ${value.seconds} с — хранится на этом устройстве.</p>`;
-}
 const recordButton = (key, seconds, text, extra = '') =>
   `<button class="btn" data-act="record" data-key="${esc(key)}" data-seconds="${seconds}"${extra}>${icon('mic')} ${text}</button>`;
+/* запись с проверкой: кнопка, полоска уровня, плеер, распознанный текст и разбор ИИ */
+function voiceHtml(key, { kind, target = '', task = '', seconds = 15, label = 'Записать', extra = '', after } = {}) {
+  if (kind) voiceTasks[key] = { kind, target, task, after };
+  return `<div class="voice" data-voice="${esc(key)}"><div class="row">${recordButton(key, seconds, label, extra)}<span class="meter mic" aria-hidden="true"><span id="meter-${esc(key)}"></span></span></div>
+    <div class="stack" id="vo-${esc(key)}"></div></div>`;
+}
+const paintVoices = el => $$('[data-voice]', el).forEach(v => paintVoice(v.dataset.voice));
+const urls = {}, checking = {};
+async function paintVoice(key) {
+  if (!byId('vo-' + key)) return;
+  const local = await audioGet(key), el = byId('vo-' + key);
+  if (!el || (listening && el.contains(listening.field))) return; // не выдёргивать поле, в которое сейчас идёт диктовка
+  const meta = voiceMeta(key), v = voiceTasks[key], typed = byId('vt-' + key)?.value || '';
+  let html = '';
+  if (local?.blob) {
+    if (urls[key]) URL.revokeObjectURL(urls[key]);
+    urls[key] = URL.createObjectURL(local.blob);
+    html += `<audio controls preload="metadata" src="${urls[key]}"></audio>`;
+  } else if (meta?.srv && REMOTE) html += `<div class="row"><button class="btn btn-sm" data-act="loadVoice" data-key="${esc(key)}">${icon('play')} Запись из базы · ${meta.sec || '?'} с</button></div>`;
+  if (meta && (local?.blob || meta.srv)) {
+    const where = meta.srv ? 'в базе' : REMOTE ? `пока только на этом устройстве${audioNote ? ` (${esc(audioNote)})` : ''}` : 'на этом устройстве';
+    html += `<p class="small muted">Запись ${fmtDay(meta.at || local?.at || today())} · ${meta.sec || local?.seconds || '?'} с · ${where}</p>`;
+  }
+  if (!v && !html) html = '<p class="small muted">Записи пока нет.</p>';
+  if (v && meta) {
+    if (checking[key]) html += '<p class="small muted">ИИ проверяет…</p>';
+    else if (meta.check) html += checkHtml(meta.check, v.kind);
+    else if (meta.heard) html += `<p class="small">Распознано: «${esc(meta.heard)}»</p><div class="row"><button class="btn btn-sm btn-main" data-act="checkVoice" data-key="${esc(key)}">Проверить ИИ</button></div>`;
+    else html += `<div class="note">${CAN_LISTEN ? 'Распознавание не расслышало речь в записи. Скажи то же ещё раз — для проверки:' : 'Здесь браузер не распознаёт речь. Продиктуй то же самое через микрофон на клавиатуре — для проверки:'}</div>
+      <textarea id="vt-${esc(key)}" rows="2" lang="en" spellcheck="false" placeholder="Здесь появится сказанное">${esc(typed)}</textarea>
+      <div class="row">${CAN_LISTEN ? `<button class="btn btn-sm" data-act="mic" data-field="vt-${esc(key)}">${icon('mic')} Сказать</button>` : ''}<button class="btn btn-sm btn-main" data-act="typeVoice" data-key="${esc(key)}">Проверить ИИ</button></div>`;
+  }
+  el.innerHTML = html;
+}
+function checkHtml(c, kind) {
+  if (kind === 'phrase') {
+    return `<div class="stack"><p class="diff">${c.marks.map(m => `<span class="${m.ok ? 'ok' : 'miss'}">${esc(m.w)}</span>`).join(' ')} <span class="badge ${c.score >= 90 ? 'ok' : 'now'}">${c.score}%</span></p>
+      <p class="small muted">Распознано: «${esc(c.heard)}»</p><p class="small">${esc(c.verdict)}</p>
+      ${c.sounds.map(x => `<div class="fix"><span><b>${esc(x.word)}</b> ${x.heard ? `→ распознано «${esc(x.heard)}»` : '→ не распознано'}</span><span class="small">${esc(x.tip)}</span></div>`).join('')}
+      ${c.focus ? `<p class="small"><b>Попробуй:</b> ${esc(c.focus)}</p>` : ''}</div>`;
+  }
+  return `<div class="stack"><p class="small muted">Распознано${c.words ? ` (${c.words} ${plural(c.words, 'слово', 'слова', 'слов')}${c.wpm ? `, ${c.wpm} в минуту` : ''})` : ''}: «${esc(c.heard)}»</p>
+    <p>${esc(c.summary)}</p>${c.mistakes.length ? c.mistakes.map(fixHtml).join('') : '<div class="note ok">Серьёзных ошибок нет.</div>'}
+    <h3>Как сказать лучше</h3><div class="line"><button class="say" data-act="say" data-text="${esc(c.better)}" aria-label="Прослушать">${icon('sound')}</button><p class="quote">${esc(c.better)}</p></div>
+    ${c.focus ? `<p class="small"><b>Дальше:</b> ${esc(c.focus)}</p>` : ''}${c.mistakes.length ? '<p class="small muted">Ошибки добавлены в карточки.</p>' : ''}</div>`;
+}
+async function checkVoice(key, button) {
+  const v = voiceTasks[key], meta = voiceMeta(key);
+  if (!v || !meta?.heard || checking[key]) return;
+  checking[key] = true;
+  paintVoice(key);
+  const body = v.kind === 'phrase'
+    ? { kind: 'phrase', level: level(), target: v.target.slice(0, 1500), heard: meta.heard.slice(0, 4000) }
+    : { kind: 'free', level: level(), task: v.task.slice(0, 600), heard: meta.heard.slice(0, 4000), seconds: Math.min(900, meta.sec || 0) };
+  const data = await ai('speech', body, button);
+  delete checking[key];
+  if (data) {
+    setVoice(key, { check: data });
+    (data.mistakes || []).forEach(m => addError(m, key));
+    v.after?.(data);
+  }
+  paintVoice(key);
+}
+/* подпись записи в «Прогрессе» */
+function voiceLabel(key) {
+  const [day, kind = '', i] = key.split(':'), d = day.match(/^w(\d+)d(\d)$/), n = Number(i) + 1;
+  const where = day === 'w0' ? 'Неделя 0' : d ? `Неделя ${d[1]}, день ${d[2]}` : day;
+  const what = { read: 'диалог за обе роли', diary: 'итог голосом', say: `фраза ${n}`, ide: `IDE, фраза ${n}`,
+    q1: 'вопрос 1', q2: 'вопрос 2', q3: 'вопрос 3', f0: 'беглость, попытка 1', f1: 'беглость, попытка 2', f2: 'беглость, попытка 3' }[kind] || kind;
+  return `${where} · ${what}`;
+}
 
 /* ---------- карточки и банк ошибок ---------- */
 const INTERVALS = [1, 3, 7, 14, 30, 60];
@@ -378,14 +627,16 @@ const level = () => { const l = rec('w0:writing').result?.level; return !l ? 'A1
 
 /* ---------- занятия ---------- */
 const REQUIRED = {
-  lesson: ['warm', 'listen', 'speak', 'talk', 'write', 'final'],
-  review: ['replay', 'quiz', 'fluency', 'talk', 'write', 'final'],
+  lesson: ['warm', 'words', 'listen', 'grammar', 'speak', 'talk', 'ide', 'write', 'final'],
+  review: ['replay', 'quiz', 'numbers', 'grammar', 'fluency', 'talk', 'write', 'final'],
   boss: ['talk', 'write', 'listen', 'grade'],
-  light: ['final']
+  light: ['game', 'ide', 'final']
 };
 const STEP = {
-  warm: ['Повторение', 8], listen: ['Слушаю', 17], speak: ['Произношу', 7], talk: ['Говорю', 15], write: ['Пишу', 10], final: ['Итог', 3],
-  replay: ['Слушаю без текста', 15], quiz: ['Вопросы по неделе', 5], fluency: ['Беглость: 90 → 60 → 45', 10], grade: ['Оценка', 2]
+  warm: ['Повторение', 5], words: ['Слова дня', 10], listen: ['Слушаю', 15], grammar: ['Грамматика', 10], speak: ['Произношу', 12],
+  talk: ['Говорю', 15], ide: ['English в IDE', 8], write: ['Пишу', 10], final: ['Итог голосом', 5],
+  replay: ['Слушаю без текста', 15], quiz: ['Вопросы по неделе', 5], numbers: ['Числа и буквы на слух', 8],
+  fluency: ['Беглость: 90 → 60 → 45', 10], grade: ['Оценка', 2], game: ['Игра в слова', 15]
 };
 const KIND = { lesson: 'Урок', review: 'Живая речь', boss: 'Босс', light: 'Лёгкий день' };
 const doneSteps = d => REQUIRED[d.kind].filter(s => rec(`${d.id}:${s}`).done).length;
@@ -407,6 +658,7 @@ function paintProgress() {
     el.classList.toggle('done', done);
     $('.step-num', el).innerHTML = done ? icon('check') : k + 1;
   });
+  if (d.kind === 'lesson' && byId('day-sum')) daySummary(d);
   if (dayDone(d) && !rec(d.id + ':complete').done) {
     setRec(d.id + ':complete', { done: true, at: today() });
     toast('Занятие сделано!');
@@ -445,6 +697,108 @@ function dictationHtml(key, lines, results, { once = false, who = () => 0 } = {}
       ${checked ? `<p class="diff">${r.words.map((w, k) => `<span class="${r.hit[k] ? 'ok' : 'miss'}">${esc(w)}</span>`).join(' ')} <span class="badge ${r.score >= 0.99 ? 'ok' : 'now'}">${Math.round(r.score * 100)}%</span></p><p class="small muted">${esc(line)}</p>` : ''}</div>`;
   }).join('');
 }
+/* перевод с русского: сокращения и пунктуация не важны (I'm = I am) */
+const CONTRACT = { "i'm": 'i am', "you're": 'you are', "he's": 'he is', "she's": 'she is', "it's": 'it is', "we're": 'we are',
+  "they're": 'they are', "that's": 'that is', "what's": 'what is', "where's": 'where is', "who's": 'who is', "there's": 'there is',
+  "isn't": 'is not', "aren't": 'are not', "don't": 'do not', "doesn't": 'does not', "can't": 'can not', cannot: 'can not', "let's": 'let us' };
+const normEn = s => wordsOf(s).flatMap(w => (CONTRACT[w] || w).split(' ')).join(' ');
+function editDistance(a, b) {
+  const d = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) {
+    let prev = d[0];
+    d[0] = i;
+    for (let j = 1; j <= b.length; j++) { const keep = d[j]; d[j] = Math.min(d[j] + 1, d[j - 1] + 1, prev + (a[i - 1] === b[j - 1] ? 0 : 1)); prev = keep; }
+  }
+  return d[b.length];
+}
+const shuffleArr = list => { const a = [...list]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pickOne = list => list[Math.floor(Math.random() * list.length)];
+/* плитки «собери фразу» — в одном и том же порядке при каждой перерисовке и никогда не в правильном */
+function tilesFor(t, seed) {
+  const out = [...t.words, ...(t.extra || [])].map((w, i) => [w, i]);
+  let h = parseInt(hash(seed), 36) || 7;
+  for (let i = out.length - 1; i > 0; i--) { h = (Math.imul(h, 1103515245) + 12345) >>> 0; const j = h % (i + 1); [out[i], out[j]] = [out[j], out[i]]; }
+  if (out.every(([, i], k) => i === k)) out.reverse();
+  return out;
+}
+const orders = {}; // собираемая фраза: «ключ:номер задания» → номера выбранных плиток
+function orderHtml(key, i, t, a) {
+  const id = `${key}:${i}`, tiles = tilesFor(t, id), answer = t.words.join(' ') + (t.end || '.');
+  if (a !== undefined) return `<div class="q"><b>${esc(t.ru)}</b><p class="diff"><span class="${a.ok ? 'ok' : 'miss'}">${esc(a.text)}</span></p>${a.ok ? '' : `<p class="small">Правильно: <b>${esc(answer)}</b></p>`}</div>`;
+  const picked = orders[id] || [];
+  return `<div class="q"><b>${esc(t.ru)}</b><div class="built">${picked.length ? picked.map((k, n) => `<button class="tile-w" data-act="gramUntile" data-id="${esc(id)}" data-n="${n}">${esc(tiles[k][0])}</button>`).join('') : '<span class="small muted">Нажимай на слова по порядку</span>'}</div>
+    <div class="tiles">${tiles.map(([w], k) => picked.includes(k) ? '' : `<button class="tile-w" data-act="gramTile" data-key="${esc(key)}" data-i="${i}" data-k="${k}">${esc(w)}</button>`).join('')}</div></div>`;
+}
+function typeHtml(key, i, t, a) {
+  return `<div class="q"><b>${esc(t.ru)}</b>${a !== undefined
+    ? `<p class="diff"><span class="${a.ok ? 'ok' : 'miss'}">${esc(a.text)}</span></p>${a.ok ? '' : `<p class="small">Правильно: <b>${esc(t.accept[0])}</b></p>`}`
+    : `<div class="dict-line"><input type="text" id="g-${esc(key)}-${i}" data-enter="gramType" data-key="${esc(key)}" data-i="${i}" lang="en" autocomplete="off" spellcheck="false" placeholder="По-английски">
+       <button class="btn btn-sm" data-act="gramType" data-key="${esc(key)}" data-i="${i}">Проверить</button></div>`}</div>`;
+}
+const gramRight = (key, tasks) => tasks.filter((t, i) => { const a = (rec(key).ans || {})[i]; return t.type === 'choose' ? a === t.a : !!a?.ok; }).length;
+function paintGrammar(key, tasks) {
+  const el = byId('gram-' + key), sum = byId('gram-sum-' + key);
+  if (!el) return;
+  const ans = rec(key).ans || {};
+  repaint(el, tasks.map((t, i) => t.type === 'choose' ? choiceHtml(key, i, t, ans[i]) : t.type === 'order' ? orderHtml(key, i, t, ans[i]) : typeHtml(key, i, t, ans[i])).join(''));
+  const done = tasks.every((_, i) => ans[i] !== undefined), right = gramRight(key, tasks), good = right >= tasks.length * 0.8;
+  if (sum) sum.innerHTML = done ? `<div class="note ${good ? 'ok' : 'warn'}">Верно ${right} из ${tasks.length}. ${good ? 'Правило работает.' : 'Перечитай правило и пройди ещё раз — так оно закрепится.'}</div>
+    <div class="row"><button class="btn btn-sm" data-act="gramAgain" data-key="${esc(key)}">Пройти ещё раз</button></div>` : '';
+  if (done && !rec(key).done) markDone(key);
+}
+/* числа и буквы на слух: каждый раз новые */
+const DIGITS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'];
+const TEENS = [[13, 'thirteen', 30, 'thirty'], [14, 'fourteen', 40, 'forty'], [15, 'fifteen', 50, 'fifty'], [16, 'sixteen', 60, 'sixty'],
+  [17, 'seventeen', 70, 'seventy'], [18, 'eighteen', 80, 'eighty'], [19, 'nineteen', 90, 'ninety']];
+const HUNDREDS = [[1200, 'twelve hundred'], [1400, 'fourteen hundred'], [1500, 'fifteen hundred'], [1600, 'sixteen hundred'], [1800, 'eighteen hundred']];
+function numberTask(names) {
+  const kind = pickOne(['teen', 'teen', 'phone', 'spell', 'spell', 'apt', 'address']);
+  if (kind === 'teen') {
+    const [a, aw, b, bw] = pickOne(TEENS), second = Math.random() < 0.5;
+    return { kind, q: 'Какое число прозвучало?', say: `Number ${second ? bw : aw}.`, opts: [String(a), String(b)], answer: String(second ? b : a) };
+  }
+  if (kind === 'phone') {
+    const n = Array.from({ length: 4 }, () => Math.floor(Math.random() * 10));
+    return { kind, q: 'Запиши номер телефона цифрами', say: `My number is five five five, ${n.map(x => DIGITS[x]).join(' ')}.`, answer: '555' + n.join('') };
+  }
+  if (kind === 'spell') {
+    const name = pickOne(names);
+    return { kind, q: 'Запиши имя, которое назвали по буквам', say: `My name is spelled ${name.split('').join(', ')}.`, answer: name };
+  }
+  if (kind === 'apt') {
+    const letter = pickOne('ABCDEF'.split('')), n = 1 + Math.floor(Math.random() * 9);
+    return { kind, q: 'Запиши номер квартиры: буква и цифра', say: `I'm in apartment ${letter}, ${DIGITS[n]}.`, answer: letter + n };
+  }
+  const [n, words] = pickOne(HUNDREDS);
+  return { kind, q: 'Запиши номер дома цифрами', say: `The store is at ${words} Irving Street.`, answer: String(n) };
+}
+const numsState = {};
+function paintNumbers(key, cfg) {
+  const el = byId('nums'), s = numsState[key];
+  if (!el || !s) return;
+  if (s.i >= cfg.rounds) {
+    el.innerHTML = `<div class="note ${s.ok >= cfg.rounds * 0.8 ? 'ok' : 'warn'}">Верно ${s.ok} из ${cfg.rounds}.</div>
+      <div class="row"><button class="btn btn-sm" data-act="numRestart" data-key="${esc(key)}">Ещё ${cfg.rounds}</button></div>`;
+    return;
+  }
+  const t = s.tasks[s.i], done = s.answer !== null;
+  el.innerHTML = `<p class="small muted">${s.i + 1} из ${cfg.rounds} · ${esc(t.q)}</p>
+    <div class="row"><button class="btn" data-act="numSay" data-key="${esc(key)}">${icon('sound')} Послушать</button><button class="btn btn-sm" data-act="numSay" data-key="${esc(key)}" data-slow="1">Медленно</button></div>
+    ${t.opts ? `<div class="row">${t.opts.map(o => `<button class="btn ${done && o === t.answer ? 'btn-main' : ''}" data-act="numPick" data-key="${esc(key)}" data-v="${esc(o)}"${done ? ' disabled' : ''}>${esc(o)}</button>`).join('')}</div>`
+      : `<div class="dict-line"><input type="text" id="num-in" data-enter="numCheck" data-key="${esc(key)}" autocomplete="off" autocorrect="off" spellcheck="false"${done ? ` disabled value="${esc(s.answer)}"` : ''}>
+         <button class="btn btn-sm" data-act="numCheck" data-key="${esc(key)}"${done ? ' disabled' : ''}>Проверить</button></div>`}
+    ${done ? `<div class="row"><span class="badge ${s.right ? 'ok' : 'now'}">${s.right ? 'верно' : `было: ${esc(t.answer)}`}</span><button class="btn btn-sm btn-main" data-act="numNext" data-key="${esc(key)}">Дальше</button></div>` : ''}`;
+}
+function answerNumber(key, value) {
+  const s = numsState[key], t = s.tasks[s.i];
+  if (s.answer !== null) return;
+  const clean = v => t.kind === 'spell' || t.kind === 'apt' ? v.toUpperCase().replace(/[^A-Z0-9]/g, '') : v.replace(/\D/g, '');
+  s.answer = value; s.right = clean(value) === clean(t.answer);
+  if (s.right) s.ok++;
+  beep(s.right);
+  paintNumbers(key, ctx.day.numbers);
+}
+
 /* перерисовка части занятия не стирает то, что уже набрано в других полях */
 function repaint(el, html) {
   const typed = new Map($$('input[type=text]', el).map(x => [x.id, x.value]));
@@ -623,6 +977,65 @@ const BUILD = {
     el.innerHTML = `${d.warmup ? `<div class="note">${esc(d.warmup)}</div>` : ''}<div id="warm-cards"></div>${doneButton(key)}`;
     startFlash('warm-cards', dueCards().slice(0, 10).map(([id]) => id));
   },
+  words(d, week, el, key) {
+    el.innerHTML = '<p class="muted">Загружаю слова…</p>';
+    wordBank().then(b => {
+      const pack = b.packs.find(p => p.day === d.id);
+      if (!pack || !el.isConnected) return;
+      el.innerHTML = `<p class="small muted">Слова диалога. Игра сначала спросит, знаешь ли слово: знакомые пролетят быстро, новые она покажет и закрепит. Шаг засчитан, когда на каждое слово есть верный ответ.</p>
+        <div id="words-head"></div>
+        <details><summary>Все слова дня</summary><div class="stack">${pack.ids.map(id => wordLine(b.all.get(id))).join('')}</div></details>
+        <div id="game" class="game-host"><div class="row"><button class="btn btn-main" data-act="gStart" data-mode="lesson" data-pack="${esc(pack.id)}" data-step="${esc(key)}">${icon('bolt')} Учить слова дня</button></div></div>`;
+      painters[key] = () => {
+        const right = pack.ids.filter(id => (state.words[id]?.ok || 0) > 0).length, head = byId('words-head');
+        if (head) head.innerHTML = `<span class="badge ${right === pack.ids.length ? 'ok' : ''}">Верный ответ: ${right} из ${pack.ids.length}</span>`;
+        if (right === pack.ids.length && !rec(key).done) markDone(key);
+      };
+      painters[key]();
+    }).catch(() => { if (el.isConnected) el.innerHTML = '<div class="note bad">Слова не загрузились. Проверь интернет и обнови страницу.</div>'; });
+  },
+  grammar(d, week, el, key) {
+    const g = d.grammar;
+    el.innerHTML = `<h3>${esc(g.title)}</h3><div class="note">${g.rule.map(p => `<p>${md(p)}</p>`).join('')}</div>
+      <div class="stack">${g.examples.map(([en, ru]) => `<div class="line">${sayLine(en)}<span>${esc(en)} <span class="muted">— ${esc(ru)}</span></span></div>`).join('')}</div>
+      <h3>Упражнения</h3><div class="stack" id="gram-${esc(key)}"></div><div class="stack" id="gram-sum-${esc(key)}"></div>`;
+    painters[key] = () => paintGrammar(key, g.tasks);
+    painters[key]();
+  },
+  ide(d, week, el, key) {
+    const x = d.ide;
+    el.innerHTML = `<h3>${esc(x.title)}</h3><p>${md(x.intro)}</p>
+      <div class="ide-list">${x.items.map(([en, ru, note]) => `<div class="ide-row"><code>${esc(en)}</code><span>${esc(ru)}${note ? `<br><span class="small muted">${esc(note)}</span>` : ''}</span></div>`).join('')}</div>
+      ${x.say?.length ? `<h3>Прочитай вслух</h3>${x.say.map((line, i) => `<div class="stack phrase"><div class="line">${sayLine(line)}<span>${esc(line)}</span></div>
+        ${voiceHtml(`${d.id}:ide:${i}`, { kind: 'phrase', target: line, seconds: 12, label: 'Сказать' })}</div>`).join('')}` : ''}
+      <h3>Проверь себя</h3><div class="stack" id="ide-quiz"></div>
+      ${x.action ? `<details class="action"><summary>${esc(x.action.title)}</summary><ol>${x.action.steps.map(st => `<li>${md(st)}</li>`).join('')}</ol>
+        ${x.action.link ? `<p class="small"><a href="${esc(x.action.link.url)}" target="_blank" rel="noopener">${esc(x.action.link.title)}</a></p>` : ''}</details>` : ''}`;
+    painters[key] = () => {
+      const ans = rec(key).ans || {}, quiz = byId('ide-quiz');
+      if (quiz) quiz.innerHTML = x.tasks.map((q, i) => choiceHtml(key, i, q, ans[i])).join('');
+      if (x.tasks.every((_, i) => ans[i] !== undefined) && !rec(key).done) markDone(key);
+    };
+    painters[key]();
+    paintVoices(el);
+  },
+  numbers(d, week, el, key) {
+    el.innerHTML = `<p class="small">${esc(d.numbers.tip)}</p><div class="stack" id="nums"></div>`;
+    numsState[key] ||= { tasks: Array.from({ length: d.numbers.rounds }, () => numberTask(d.numbers.names)), i: 0, ok: 0, answer: null };
+    painters[key] = () => paintNumbers(key, d.numbers);
+    painters[key]();
+  },
+  game(d, week, el, key) {
+    painters[key] = () => {
+      const xp = state.game.xp[today()] || 0, goal = d.game.xp;
+      if (xp >= goal && !rec(key).done) markDone(key);
+      el.innerHTML = `<p>${esc(d.game.text)}</p><div class="meter"><span style="width:${Math.min(100, Math.round(xp / goal * 100))}%"></span></div>
+        <p class="small muted">Сегодня ${xp} из ${goal} очков.</p>
+        <div class="row"><a class="btn btn-main" href="#play">${icon('bolt')} Играть</a><a class="btn" href="#blitz">Блиц 60 секунд</a>
+          ${rec(key).done ? '' : `<button class="btn btn-link" data-act="done" data-key="${esc(key)}">Отметить сделанным</button>`}</div>`;
+    };
+    painters[key]();
+  },
   listen(d, week, el, key) {
     el.innerHTML = `<video controls playsinline preload="metadata" src="${esc(d.voa.video)}"></video>
       <div class="row"><span class="small muted">Скорость</span>${[0.75, 1].map(v => `<button class="btn btn-sm" data-act="rate" data-rate="${v}">${v}×</button>`).join('')}<span class="spacer"></span>
@@ -648,28 +1061,35 @@ const BUILD = {
     painters[key]();
   },
   speak(d, week, el, key) {
-    el.innerHTML = `<p class="small muted">Включай по строке и повторяй сразу за голосом, копируя ритм и интонацию.</p>
-      <details><summary>Строки диалога</summary><div class="stack">${transcriptHtml(d.transcript)}</div></details>
+    const allChecked = () => d.phrases.every((_, i) => voiceMeta(`${d.id}:say:${i}`)?.check);
+    const after = () => { if (allChecked()) markDone(key); };
+    el.innerHTML = `<p class="small muted">Фразы урока по одной: послушай образец (можно медленно), нажми «Сказать» и повтори, копируя ритм. ИИ проверит, всё ли понятно, и подскажет, какой звук поправить.</p>
+      ${d.phrases.map((p, i) => `<div class="stack phrase"><div class="line">${sayLine(p.en)}<button class="btn btn-sm" data-act="say" data-text="${esc(p.en)}" data-slow="1">Медленно</button><span><b>${esc(p.en)}</b> <span class="muted">${esc(p.ru)}</span></span></div>
+        ${voiceHtml(`${d.id}:say:${i}`, { kind: 'phrase', target: p.en, seconds: 10, label: 'Сказать', after })}</div>`).join('')}
+      <h3>${esc(week.sound.title)}</h3><p class="small">${esc(week.sound.tip)}</p><div id="drill"></div>
       <details data-video="${esc(d.voa.pron)}"><summary>Видео VOA: произношение</summary></details>
       <details data-video="${esc(d.voa.speaking)}"><summary>Видео VOA: разговорная практика</summary></details>
-      <h3>${esc(week.sound.title)}</h3><p class="small">${esc(week.sound.tip)}</p><div id="drill"></div>
-      <h3>Запиши себя</h3><p class="small muted">Прочитай диалог за обе роли и послушай.</p>
-      <div class="row">${recordButton(d.id + ':read', 90, 'Записать')}</div><div class="stack" id="aud-${esc(d.id)}:read"></div>${doneButton(key)}`;
+      <h3>Весь диалог за обе роли</h3><p class="small muted">Прочитай диалог целиком — ИИ сравнит с текстом.</p>
+      <details><summary>Текст диалога</summary><div class="stack">${transcriptHtml(d.transcript)}</div></details>
+      ${voiceHtml(d.id + ':read', { kind: 'phrase', target: d.transcript.map(l => l[1]).join(' '), seconds: 90, label: 'Записать диалог' })}
+      ${doneButton(key)}`;
     $$('details[data-video]', el).forEach(det => det.addEventListener('toggle', () => {
       if (det.open && !det.querySelector('video')) det.insertAdjacentHTML('beforeend', `<video controls playsinline src="${esc(det.dataset.video)}"></video>`);
     }));
     drills.drill = { pairs: week.sound.pairs, round: 0, ok: 0 };
     paintDrill('drill');
-    showAudio(d.id + ':read');
+    paintVoices(el);
   },
   talk(d, week, el, key) { talkShell(el, key, d.talk, { boss: d.kind === 'boss', lvl: level() }); },
   write(d, week, el, key) { writeShell(el, key, d.writing, { boss: d.kind === 'boss', lvl: level() }); },
   final(d, week, el, key) {
-    el.innerHTML = `<p>${esc(d.final)}</p><div class="row">${recordButton(d.id + ':diary', 60, 'Записать минуту')}</div>
-      <div class="stack" id="aud-${esc(d.id)}:diary"></div>
+    el.innerHTML = `<p>${esc(d.final)}</p><p class="small muted">Говори минуту без остановки — ИИ разберёт ошибки и покажет, как сказать лучше.</p>
+      ${voiceHtml(d.id + ':diary', { kind: 'free', task: d.final, seconds: 60, label: 'Записать минуту', after: () => markDone(key) })}
       ${d.external && d.kind === 'light' ? `<div class="row"><a class="btn" href="${esc(d.external.url)}" target="_blank" rel="noopener">${esc(d.external.title)}</a></div>` : ''}
+      ${d.kind === 'lesson' ? '<div class="chips" id="day-sum"></div>' : ''}
       ${doneButton(key, 'Занятие сделано')}`;
-    showAudio(d.id + ':diary');
+    paintVoices(el);
+    if (d.kind === 'lesson') daySummary(d);
   },
   replay(d, week, el, key) {
     const lessons = week.days.filter(x => x.kind === 'lesson' && d.replay.includes(x.voa.n));
@@ -686,10 +1106,11 @@ const BUILD = {
     painters[key]();
   },
   fluency(d, week, el, key) {
-    el.innerHTML = `<p>${esc(d.fluency.task)}</p><p class="small muted">Один и тот же рассказ три раза, каждый раз быстрее.</p>
-      ${d.fluency.seconds.map((s, i) => `<div class="stack"><div class="row">${recordButton(`${d.id}:f${i}`, s, `Рассказать за ${s} секунд`, ` data-fluency="${esc(key)}" data-i="${i}" data-total="${d.fluency.seconds.length}"`)}</div><div class="stack" id="aud-${esc(d.id)}:f${i}"></div></div>`).join('')}
+    el.innerHTML = `<p>${esc(d.fluency.task)}</p><p class="small muted">Один и тот же рассказ три раза, каждый раз быстрее. После каждой попытки ИИ разберёт ошибки и посчитает слова в минуту.</p>
+      ${d.fluency.seconds.map((s, i) => `<div class="stack phrase"><b>Попытка ${i + 1} · ${s} секунд</b>
+        ${voiceHtml(`${d.id}:f${i}`, { kind: 'free', task: d.fluency.task, seconds: s, label: `Рассказать за ${s} секунд`, extra: ` data-fluency="${esc(key)}" data-i="${i}" data-total="${d.fluency.seconds.length}"` })}</div>`).join('')}
       <div class="row"><button class="btn btn-link" data-act="done" data-key="${esc(key)}">Всё рассказано вслух без записи</button></div>`;
-    d.fluency.seconds.forEach((_, i) => showAudio(`${d.id}:f${i}`));
+    paintVoices(el);
   },
   bossListen(d, week, el, key) {
     const names = [...new Set(d.listening.lines.map(l => l[0]))];
@@ -745,6 +1166,325 @@ async function gradeBoss(button) {
   paintProgress();
 }
 
+/* итог дня: слова, грамматика, понятность фраз */
+async function daySummary(d) {
+  const b = await wordBank().catch(() => null), el = byId('day-sum');
+  if (!el) return;
+  const pack = b?.packs.find(p => p.day === d.id), scores = d.phrases.map((_, i) => voiceMeta(`${d.id}:say:${i}`)?.check?.score).filter(x => x !== undefined);
+  const chips = [
+    pack ? `Слова дня: ${pack.ids.filter(id => (state.words[id]?.ok || 0) > 0).length} из ${pack.ids.length}` : '',
+    d.grammar && rec(d.id + ':grammar').done ? `Грамматика: ${gramRight(d.id + ':grammar', d.grammar.tasks)} из ${d.grammar.tasks.length}` : '',
+    scores.length ? `Понятность фраз: ${Math.round(scores.reduce((a, x) => a + x, 0) / scores.length)}%` : ''
+  ].filter(Boolean);
+  el.innerHTML = chips.map(t => `<span class="chip">${t}</span>`).join('');
+}
+
+/* ---------- игра «Слова» ---------- */
+const GAPS = [0, 1, 2, 4, 8, 16]; // через сколько дней слово возвращается на ступенях 1–5
+const GOAL = 100; // очков в день
+let bank = null, game = null, beeper = null;
+async function wordBank() {
+  if (bank) return bank;
+  const data = await content('words'), all = new Map();
+  const packs = data.packs.map(p => ({ ...p, ids: p.words.map(([en, ru, ex, exru]) => {
+    const id = 'w' + hash(en.toLowerCase());
+    all.set(id, { id, en, ru, ex, exru, pack: p.id, lesson: !!p.day });
+    return id;
+  }) }));
+  return (bank = { packs, all });
+}
+const wstat = id => state.words[id] || { m: 0 };
+const isDue = id => { const w = wstat(id); return w.m > 0 && (w.due || '') <= today(); };
+/* новые слова игры за сегодня; слова уроков сюда не входят — их даёт занятие, а не игра */
+const newToday = () => Object.entries(state.words).filter(([id, w]) => w.first === today() && !bank?.all.get(id)?.lesson).length;
+/* варианты ответа не должны совпадать по смыслу: «thanks» и «thank you» — оба «спасибо» */
+const meaning = ru => ru.replace(/\([^)]*\)/g, '').split(/[;,]/).map(x => x.trim().toLowerCase()).filter(Boolean);
+const clash = (a, b) => a.en.toLowerCase() === b.en.toLowerCase() || meaning(a.ru).some(x => meaning(b.ru).includes(x));
+function distractors(b, w, n = 3) {
+  const own = shuffleArr(b.packs.find(p => p.id === w.pack).ids.map(id => b.all.get(id))), rest = shuffleArr([...b.all.values()]), out = [];
+  for (const x of [...own, ...rest]) { // сначала из того же набора: похожие по теме варианты труднее
+    if (out.length >= n) break;
+    if (x.id !== w.id && !clash(x, w) && !out.some(y => y.id === x.id || clash(x, y))) out.push(x);
+  }
+  return out;
+}
+const dots = id => { const m = wstat(id).m || 0; return `<span class="dots" title="Ступень ${m} из 5" aria-label="ступень ${m} из 5">${'●'.repeat(m)}${'○'.repeat(5 - m)}</span>`; };
+const wordLine = w => `<div class="line">${sayLine(w.en)}<span class="spacer">${esc(w.en)} <span class="muted">— ${esc(w.ru)}</span></span>${dots(w.id)}</div>`;
+function beep(ok) {
+  if (state.game.set.sound === false) return;
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    beeper ||= new AC();
+    const o = beeper.createOscillator(), g = beeper.createGain(), t = beeper.currentTime;
+    o.type = 'sine';
+    o.frequency.setValueAtTime(ok ? 660 : 220, t);
+    if (ok) o.frequency.setValueAtTime(880, t + 0.08);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.12, t + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.24);
+    o.connect(g).connect(beeper.destination);
+    o.start(t); o.stop(t + 0.26);
+  } catch (e) { /* без звука */ }
+}
+function addXp(n) {
+  const d = today(), before = state.game.xp[d] || 0;
+  state.game.xp[d] = before + n;
+  save();
+  if (before < GOAL && before + n >= GOAL) toast(`Цель дня — ${GOAL} очков — выполнена!`);
+}
+/* ступени 0–5: верный ответ поднимает на ступень, только если слову пора (повтор в тот же день не считается) */
+function rateWord(id, ok, knew) {
+  const w = wstat(id), m0 = w.m || 0, due = !m0 || (w.due || '') <= today();
+  const m = !ok ? Math.max(1, m0 - 1) : knew ? Math.max(3, m0) : due ? Math.min(5, m0 + 1) : m0;
+  state.words[id] = { m, due: !ok ? today() : knew || due ? addDays(today(), GAPS[m]) : w.due, ok: (w.ok || 0) + (ok ? 1 : 0),
+    bad: (w.bad || 0) + (ok ? 0 : 1), first: w.first || today(), upd: Date.now() };
+  save();
+}
+const LETTERS = /^[a-z]{3,12}$/i;
+function taskType(w) {
+  const m = wstat(w.id).m || 0;
+  if (m === 0) return 'meet';
+  if (m === 1) return pickOne(['pick-ru', 'pick-en']);
+  if (m === 2) return 'listen';
+  if (m === 3) return LETTERS.test(w.en) ? 'build' : 'listen';
+  if (m === 4) return 'type';
+  return CAN_LISTEN ? pickOne(['say', 'type', 'listen']) : pickOne(['type', 'listen', 'pick-en']);
+}
+function makeTask(b, id, type) {
+  const w = b.all.get(id), t = { id, type: type || taskType(w) };
+  if (['meet', 'pick-ru', 'pick-en', 'listen'].includes(t.type)) t.opts = shuffleArr([w, ...distractors(b, w)]).map(x => x.id);
+  if (t.type === 'build') {
+    const extra = shuffleArr('eatoinsrhl'.split('').filter(c => !w.en.toLowerCase().includes(c))).slice(0, 2);
+    t.letters = shuffleArr([...w.en.toLowerCase(), ...extra]);
+  }
+  return t;
+}
+async function startGame({ mode = 'learn', pack = null, step = null, more = 0 } = {}) {
+  const b = await wordBank();
+  if (game?.timer) clearInterval(game.timer);
+  if (mode === 'blitz') { startBlitz(b); return; }
+  if (mode === 'pairs') { startPairs(b); return; }
+  let ids;
+  if (mode === 'lesson' || mode === 'pack') {
+    const p = b.packs.find(x => x.id === pack);
+    if (!p) return;
+    const todo = p.ids.filter(id => !(wstat(id).ok > 0));
+    ids = mode === 'lesson' ? (todo.length ? todo : shuffleArr(p.ids).slice(0, 8))
+      : [...shuffleArr(p.ids.filter(isDue)), ...p.ids.filter(id => !wstat(id).m)].slice(0, 10);
+    if (!ids.length) ids = shuffleArr(p.ids).slice(0, 8); // в наборе всё выучено: просто тренировка
+  } else {
+    const due = shuffleArr([...b.all.keys()].filter(isDue)).slice(0, 10);
+    const quota = Math.max(0, state.game.set.daily - newToday()) + more;
+    const fresh = b.packs.flatMap(p => p.ids).filter(id => !wstat(id).m).slice(0, Math.min(more || 5, quota));
+    ids = [...due, ...fresh];
+  }
+  game = { mode, pack, step, b, queue: ids.map(id => makeTask(b, id)), i: 0, right: 0, wrong: 0, combo: 0, bestCombo: 0, xp: 0, gain: 0,
+    fresh: new Set(), answered: null, built: [], over: !ids.length };
+  paintGame();
+  sayTask();
+}
+function sayTask() {
+  const g = game, t = g?.queue?.[g.i];
+  if (t && !g.over && ['meet', 'listen'].includes(t.type)) say(g.b.all.get(t.id).en);
+}
+function answerGame(ok) {
+  const g = game, t = g?.queue[g.i];
+  if (!t || g.answered) return;
+  g.answered = { ok, pick: g.pick };
+  const first = !(wstat(t.id).m > 0);
+  if (first) g.fresh.add(t.id);
+  rateWord(t.id, ok, ok && first && t.type === 'meet');
+  if (ok) {
+    g.right++; g.combo++; g.bestCombo = Math.max(g.bestCombo, g.combo);
+    g.gain = 10 + (g.combo >= 6 ? 10 : g.combo >= 3 ? 5 : 0);
+    g.xp += g.gain; addXp(g.gain);
+  } else {
+    g.wrong++; g.combo = 0; g.gain = 0;
+    g.queue.splice(Math.min(g.queue.length, g.i + 3), 0, makeTask(g.b, t.id, 'pick-ru')); // ещё раз через пару заданий
+  }
+  beep(ok);
+  paintGame();
+  const at = g.i;
+  if (ok) setTimeout(() => { if (game === g && g.i === at && g.answered) nextGame(); }, 900);
+}
+function nextGame() {
+  const g = game;
+  if (!g || g.over || g.mode === 'pairs') return;
+  g.i++; g.answered = null; g.built = []; g.heard = ''; g.typed = ''; g.note = ''; g.pick = undefined;
+  if (g.i >= g.queue.length) {
+    g.over = true;
+    if (g.step) painters[g.step]?.();
+  }
+  paintGame();
+  sayTask();
+}
+function pickGame(k) {
+  const g = game, t = g?.queue?.[g.i];
+  if (!t?.opts || g.answered || g.over) return;
+  g.pick = k;
+  if (g.mode === 'blitz') blitzAnswer(t.opts[k] === t.id);
+  else answerGame(t.opts[k] === t.id);
+}
+function typeGame() {
+  const g = game, t = g?.queue[g.i], input = byId('g-in');
+  if (!t || g.answered || !input || !input.value.trim()) return;
+  const w = g.b.all.get(t.id), a = normEn(input.value), want = normEn(w.en);
+  const ok = a === want || (want.length >= 5 && editDistance(a, want) <= 1);
+  g.typed = input.value.trim();
+  g.note = ok && a !== want ? 'Засчитано, но в написании опечатка.' : '';
+  answerGame(ok);
+}
+function speakGame() {
+  const g = game, t = g?.queue[g.i];
+  if (!t || g.answered || !SR) return;
+  if (g.rec) { try { g.rec.stop(); } catch (e) { /* уже остановлено */ } return; }
+  const w = g.b.all.get(t.id), r = new SR();
+  let got = null;
+  r.lang = 'en-US'; r.interimResults = false; r.maxAlternatives = 5;
+  r.onresult = e => { got = [...e.results[0]].map(x => x.transcript); };
+  r.onerror = e => { if (MIC_ERRORS[e.error]) toast(MIC_ERRORS[e.error]); };
+  r.onend = () => {
+    g.rec = null;
+    if (game !== g || g.answered) return;
+    if (!got) { paintGame(); return; } // ничего не расслышано — можно ещё раз
+    const want = ` ${normEn(w.en)} `;
+    g.heard = got[0];
+    answerGame(got.some(x => ` ${normEn(x)} `.includes(want)));
+  };
+  g.rec = r;
+  try { r.start(); } catch (e) { g.rec = null; toast(KEYBOARD); return; }
+  paintGame();
+}
+/* блиц: 60 секунд, только уже знакомые слова, ступени не меняются */
+function startBlitz(b) {
+  const pool = [...b.all.values()].filter(w => wstat(w.id).m >= 1);
+  game = { mode: 'blitz', b, pool, queue: [], i: 0, right: 0, wrong: 0, combo: 0, bestCombo: 0, xp: 0, answered: null, started: false, over: false, empty: pool.length < 8 };
+  paintGame();
+}
+function blitzTask(g) {
+  const w = pickOne(g.pool);
+  return { id: w.id, type: pickOne(['pick-ru', 'pick-en']), opts: shuffleArr([w, ...distractors(g.b, w)]).map(x => x.id) };
+}
+function blitzGo() {
+  const g = game;
+  if (!g || g.mode !== 'blitz' || g.started) return;
+  g.started = true; g.ends = Date.now() + 60000; g.queue = [blitzTask(g)]; g.i = 0;
+  g.timer = setInterval(() => {
+    if (game !== g) { clearInterval(g.timer); return; }
+    const left = Math.max(0, Math.ceil((g.ends - Date.now()) / 1000)), clock = byId('g-clock');
+    if (clock) clock.textContent = left + ' с';
+    if (left <= 0) blitzEnd();
+  }, 200);
+  paintGame();
+}
+function blitzAnswer(ok) {
+  const g = game;
+  if (g.answered || g.over) return;
+  g.answered = { ok, pick: g.pick };
+  if (ok) { g.right++; g.combo++; g.bestCombo = Math.max(g.bestCombo, g.combo); g.xp += 2; } else { g.wrong++; g.combo = 0; }
+  beep(ok);
+  paintGame();
+  setTimeout(() => { if (game !== g || g.over) return; g.queue.push(blitzTask(g)); g.i++; g.answered = null; g.pick = undefined; paintGame(); }, ok ? 250 : 900);
+}
+function blitzEnd() {
+  const g = game;
+  clearInterval(g.timer);
+  g.over = true;
+  if (g.xp) addXp(g.xp);
+  if (g.right > (state.game.best.blitz || 0)) { state.game.best = { ...state.game.best, blitz: g.right }; g.record = true; save(); }
+  paintGame();
+}
+/* пары: 6 знакомых слов и их переводы, на время; ошибка — плюс 3 секунды */
+function startPairs(b) {
+  const set = [];
+  for (const w of shuffleArr([...b.all.values()].filter(x => wstat(x.id).m >= 1))) { if (set.length >= 6) break; if (!set.some(x => clash(x, w))) set.push(w); }
+  game = { mode: 'pairs', b, words: set, left: shuffleArr(set.map(w => w.id)), right: shuffleArr(set.map(w => w.id)), sel: null, done: new Set(), miss: 0,
+    wrongPair: null, started: Date.now(), over: false, empty: set.length < 6 };
+  paintGame();
+}
+function tapPair(side, id) {
+  const g = game;
+  if (!g || g.mode !== 'pairs' || g.over || g.done.has(id)) return;
+  if (!g.sel || g.sel.side === side) { g.sel = { side, id }; paintGame(); return; }
+  if (g.sel.id === id) {
+    g.done.add(id); g.sel = null; beep(true);
+    if (g.done.size === g.words.length) {
+      g.over = true; g.secs = Math.round((Date.now() - g.started) / 1000) + 3 * g.miss;
+      addXp(20);
+      if (!state.game.best.pairs || g.secs < state.game.best.pairs) { state.game.best = { ...state.game.best, pairs: g.secs }; g.record = true; save(); }
+    }
+    paintGame();
+    return;
+  }
+  g.miss++; g.wrongPair = [g.sel.side + g.sel.id, side + id]; g.sel = null; beep(false);
+  paintGame();
+  setTimeout(() => { if (game === g) { g.wrongPair = null; paintGame(); } }, 500);
+}
+function pairsHtml(g) {
+  if (g.empty) return `<div class="game-card"><p>Для «пар» нужно 6 слов, которые ты уже встречал в игре.</p><a class="btn btn-main" href="#play">Играть обычный раунд</a></div>`;
+  if (g.over) return `<div class="game-card good"><span class="eyebrow">Все пары собраны</span><div class="big">${g.secs} с</div>
+    <p class="small muted">С учётом ошибок: ${g.miss} × 3 с. ${g.record ? 'Новый рекорд!' : `Рекорд — ${state.game.best.pairs} с.`} +20 очков.</p>
+    <div class="row"><button class="btn btn-main" data-act="gAgain">Ещё раз</button><a class="btn" href="#words">Все слова</a></div></div>`;
+  const cell = (side, id) => {
+    const w = g.b.all.get(id), cls = g.done.has(id) ? 'gone' : g.sel?.id === id && g.sel.side === side ? 'sel' : g.wrongPair?.includes(side + id) ? 'wrong' : '';
+    return `<button class="g-opt ${cls}" data-act="gPair" data-side="${side}" data-id="${id}"${g.done.has(id) ? ' disabled' : ''}>${esc(side === 'en' ? w.en : w.ru)}</button>`;
+  };
+  return `<p class="small muted">Соедини слово и перевод: нажми на одно, потом на другое.</p>
+    <div class="pairs"><div class="col">${g.left.map(id => cell('en', id)).join('')}</div><div class="col">${g.right.map(id => cell('ru', id)).join('')}</div></div>`;
+}
+function taskHtml(g, t, w, a) {
+  const sayBtn = text => `<button class="say" data-act="say" data-text="${esc(text)}" aria-label="Прослушать">${icon('sound')}</button>`;
+  const opts = show => `<div class="g-opts">${t.opts.map((id, k) => `<button class="g-opt ${a ? (id === t.id ? 'right' : a.pick === k ? 'wrong' : '') : ''}" data-act="gPick" data-k="${k}"${a ? ' disabled' : ''}><span class="k">${k + 1}</span><span>${esc(show(g.b.all.get(id)))}</span></button>`).join('')}</div>`;
+  const ru = x => x.ru, en = x => x.en;
+  switch (t.type) {
+    case 'meet': return `<span class="eyebrow">Знаешь это слово?</span><div class="big">${esc(w.en)} ${sayBtn(w.en)}</div>${opts(ru)}${a ? '' : '<button class="btn btn-link" data-act="gDontKnow">Не знаю</button>'}`;
+    case 'pick-ru': return `<span class="eyebrow">Выбери перевод</span><div class="big">${esc(w.en)} ${g.mode === 'blitz' ? '' : sayBtn(w.en)}</div>${opts(ru)}`;
+    case 'pick-en': return `<span class="eyebrow">Как по-английски?</span><div class="big">${esc(w.ru)}</div>${opts(en)}`;
+    case 'listen': return `<span class="eyebrow">Что прозвучало?</span><button class="say say-big" data-act="say" data-text="${esc(w.en)}" aria-label="Прослушать ещё раз">${icon('sound')}</button>${opts(en)}`;
+    case 'build': {
+      const n = w.en.length;
+      return `<span class="eyebrow">Собери слово</span><div class="big">${esc(w.ru)} ${sayBtn(w.en)}</div>
+        <div class="built">${g.built.map((k, i) => `<button class="tile-w" data-act="gUntile" data-n="${i}"${a ? ' disabled' : ''}>${esc(t.letters[k])}</button>`).join('') || `<span class="small muted">${n} ${plural(n, 'буква', 'буквы', 'букв')}</span>`}</div>
+        ${a ? '' : `<div class="tiles">${t.letters.map((c, k) => g.built.includes(k) ? '' : `<button class="tile-w" data-act="gTile" data-k="${k}">${esc(c)}</button>`).join('')}</div>`}`;
+    }
+    case 'type': return `<span class="eyebrow">Напиши по-английски</span><div class="big">${esc(w.ru)} ${sayBtn(w.en)}</div>
+      ${a ? `<p class="diff"><span class="${a.ok ? 'ok' : 'miss'}">${esc(g.typed || '')}</span></p>` : `<div class="dict-line g-type"><input type="text" id="g-in" data-enter="gCheck" lang="en" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Слово по-английски"><button class="btn btn-sm btn-main" data-act="gCheck">Проверить</button></div>`}`;
+    default: return `<span class="eyebrow">Скажи по-английски</span><div class="big">${esc(w.ru)}</div>
+      ${a ? (g.heard ? `<p class="small">Распознано: «${esc(g.heard)}»</p>` : '') : `<div class="row"><button class="btn btn-main${g.rec ? ' rec' : ''}" data-act="gSpeak">${icon(g.rec ? 'stop' : 'mic')} ${g.rec ? 'Слушаю…' : 'Сказать'}</button><button class="btn btn-link" data-act="gNoMic">Сейчас не могу говорить</button></div>`}`;
+  }
+}
+function paintGame() {
+  const el = byId('game'), g = game;
+  if (!el || !g) return;
+  if (g.mode === 'pairs') { el.innerHTML = pairsHtml(g); return; }
+  if (g.mode === 'blitz' && (g.empty || !g.started || g.over)) {
+    el.innerHTML = g.empty ? `<div class="game-card"><p>Для блица нужно 8 слов, которые ты уже встречал в игре.</p><a class="btn btn-main" href="#play">Играть обычный раунд</a></div>`
+      : !g.started ? `<div class="game-card"><span class="eyebrow">Блиц</span><p>60 секунд: выбирай перевод как можно быстрее. Ошибка не отнимает очки, только серию.${state.game.best.blitz ? ` Рекорд — ${state.game.best.blitz}.` : ''}</p><button class="btn btn-main btn-big" data-act="gBlitzGo">Старт</button></div>`
+      : `<div class="game-card good"><span class="eyebrow">Время!</span><div class="big">${g.right} ${plural(g.right, 'ответ', 'ответа', 'ответов')}</div>
+         <p class="small muted">${g.record ? 'Новый рекорд!' : `Рекорд — ${state.game.best.blitz || g.right}.`} Ошибок: ${g.wrong}. +${g.xp} очков.</p>
+         <div class="row"><button class="btn btn-main" data-act="gAgain">Ещё раз</button><a class="btn" href="#words">Все слова</a></div></div>`;
+    return;
+  }
+  if (g.over) {
+    el.innerHTML = !g.queue.length
+      ? `<div class="game-card"><span class="eyebrow">На сегодня всё</span><p>${g.mode === 'learn' ? `Повторять нечего, а новых слов сегодня уже ${newToday()} из ${state.game.set.daily}.` : 'Здесь пока нечего повторять.'}</p>
+         <div class="row"><button class="btn btn-main" data-act="gMore">Ещё 5 новых слов</button><a class="btn" href="#blitz">Блиц</a><a class="btn" href="#pairs">Пары</a></div></div>`
+      : `<div class="game-card good"><span class="eyebrow">Раунд окончен</span><div class="big">+${g.xp} очков</div>
+         <div class="chips"><span class="chip">Верно ${g.right} из ${g.right + g.wrong}</span><span class="chip">Новых слов: ${g.fresh.size}</span><span class="chip">Лучшая серия: ${g.bestCombo}</span><span class="chip">Сегодня ${state.game.xp[today()] || 0} из ${GOAL}</span></div>
+         <div class="row"><button class="btn btn-main" data-act="gAgain">${g.mode === 'lesson' ? 'Ещё раз' : 'Ещё раунд'}</button>${g.mode === 'lesson' ? '' : '<a class="btn" href="#words">Все слова</a>'}</div></div>`;
+    return;
+  }
+  const t = g.queue[g.i], w = g.b.all.get(t.id), a = g.answered;
+  const top = g.mode === 'blitz'
+    ? `<div class="game-top"><span class="badge now" id="g-clock">${Math.max(0, Math.ceil((g.ends - Date.now()) / 1000))} с</span><span class="spacer"></span>${g.combo >= 3 ? `<span class="badge now">${icon('flame')} ${g.combo}</span>` : ''}<span class="badge">${g.right}</span></div>`
+    : `<div class="game-top"><div class="meter g-progress"><span style="width:${Math.round(g.i / g.queue.length * 100)}%"></span></div>${g.combo >= 3 ? `<span class="badge now">${icon('flame')} ${g.combo}</span>` : ''}<span class="badge">${g.xp} очков</span></div>`;
+  const fb = !a ? '' : a.ok ? `<div class="g-fb ok">Верно!${g.mode === 'blitz' ? '' : ` +${g.gain}${g.combo >= 3 ? ` · серия ${g.combo}` : ''}`}${g.note ? `<br><span class="small">${esc(g.note)}</span>` : ''}</div>`
+    : `<div class="g-fb bad"><div class="line"><button class="say" data-act="say" data-text="${esc(w.en)}" aria-label="Прослушать">${icon('sound')}</button><span><b>${esc(w.en)}</b> — ${esc(w.ru)}<br><span class="small">${esc(w.ex)} — ${esc(w.exru)}</span></span></div></div>
+       ${g.mode === 'blitz' ? '' : '<div class="row"><button class="btn btn-main" data-act="gNext">Дальше</button><span class="small muted">или Enter</span></div>'}`;
+  el.innerHTML = `<div class="game">${top}<div class="game-card${a ? (a.ok ? ' good' : ' bad') : ''}">${taskHtml(g, t, w, a)}</div>${fb}</div>`;
+  if (t.type === 'type' && !a) byId('g-in')?.focus({ preventScroll: true });
+}
+
 /* ---------- сценарии второго часа: поездка и работа ---------- */
 const PRACTICE = {
   airport: { group: 'Поездка', title: 'Регистрация на рейс', turns: 8, goal: 'Зарегистрируйся на рейс: паспорт, куда летишь, багаж, место у окна.',
@@ -768,9 +1508,10 @@ const PRACTICE = {
 };
 
 /* ---------- страницы ---------- */
-const TABS = [['today', 'Сегодня', 'tent'], ['program', 'Программа', 'map'], ['cards', 'Карточки', 'recall'], ['progress', 'Прогресс', 'chart']];
+const TABS = [['today', 'Сегодня', 'tent'], ['program', 'Программа', 'map'], ['words', 'Слова', 'bolt'], ['cards', 'Карточки', 'recall'], ['progress', 'Прогресс', 'chart']];
 function drawTabs(route) {
-  const current = TABS.some(t => t[0] === route) ? route : 'today';
+  const r = /^(play|blitz|pairs|pack-)/.test(route) ? 'words' : route;
+  const current = TABS.some(t => t[0] === r) ? r : 'today';
   const tab = (id, name, ic) => `<a class="tab" href="#${id}"${current === id ? ' aria-current="page"' : ''}>${ic ? icon(ic) : ''} ${name}</a>`;
   byId('tabs').innerHTML = TABS.map(([id, name]) => tab(id, name)).join('');
   byId('dock').innerHTML = TABS.map(([id, name, ic]) => tab(id, name, ic)).join('');
@@ -784,17 +1525,26 @@ async function viewToday(main, token) {
   const placed = ['efset', 'writing', 'vocab'].some(k => rec('w0:' + k).done);
   const started = Object.keys(state.steps).some(k => k.startsWith('w1'));
   const next = week.days.find(d => !dayDone(d)), due = dueCards().length, n = streak(), minutes = state.time[today()] || 0;
-  const num = next ? week.days.indexOf(next) + 1 : 0;
+  const num = next ? week.days.indexOf(next) + 1 : 0, xp = state.game.xp[today()] || 0;
+  // темп: новое занятие — одно в календарный день; следующий можно открыть, но «Сегодня» советует отдохнуть
+  const rested = next && !doneSteps(next) && week.days.some(d => rec(d.id + ':complete').at === today());
   main.innerHTML = `<div class="head">${crumbs('./#courses', 'Мои курсы')}<h1>English</h1>
       <p class="lead">Сегодня <b class="clock" id="clock">${minutes}</b>&nbsp;мин из&nbsp;60–120 · серия&nbsp;${n}&nbsp;${plural(n, 'день', 'дня', 'дней')}</p></div>
     ${!placed && !started ? `<section class="tile"><span class="eyebrow now">Начни отсюда</span><h2>Неделя 0 · Точка отсчёта</h2>
       <p>Тест, три записи голоса, короткий текст и 40 слов. Так будет видно, откуда начинаешь и насколько вырастешь.</p>
       <div class="row"><a class="btn btn-main" href="#start">Замерить уровень</a><a class="btn" href="#${week.days[0].id}">Сразу к неделе 1</a></div></section>` : ''}
-    ${next ? `<section class="tile"><span class="eyebrow${placed || started ? ' now' : ''}">Неделя 1 · день ${num} · ${KIND[next.kind]}</span><h2>${esc(next.title)}</h2>
+    ${rested ? `<section class="tile"><span class="eyebrow">Занятие дня сделано</span><h2>Завтра: день ${num} · ${esc(next.title)}</h2>
+      <p class="muted">Новое лучше ложится после сна. Сегодня — игра в слова, карточки и второй час.</p>
+      <div class="row"><a class="btn btn-main" href="#play">${icon('bolt')} Играть в слова</a><a class="btn btn-link" href="#${next.id}">Всё равно открыть день ${num}</a></div></section>`
+      : next ? `<section class="tile"><span class="eyebrow${placed || started ? ' now' : ''}">Неделя 1 · день ${num} · ${KIND[next.kind]}</span><h2>${esc(next.title)}</h2>
       <p class="muted">${esc(next.ru)}</p>${stepsBar(next)}
       <p class="small muted">${REQUIRED[next.kind].map(s => `${rec(`${next.id}:${s}`).done ? '✓ ' : ''}${STEP[s][0]}`).join(' · ')}</p>
       <div class="row"><a class="btn ${placed || started ? 'btn-main' : ''}" href="#${next.id}">${doneSteps(next) ? 'Продолжить' : 'Начать'}</a><a class="btn" href="#week1">Вся неделя</a></div></section>`
       : `<section class="tile"><span class="eyebrow">Неделя 1 пройдена</span><h2>Дальше — неделя 2</h2><p>Она появится на сайте, когда будет собрана. Пока — карточки и сценарии ниже.</p></section>`}
+    <section class="tile"><div class="row"><h2>Слова</h2><span class="spacer"></span><span class="badge ${xp >= GOAL ? 'ok' : 'now'}">${xp} из ${GOAL} очков</span></div>
+      <div class="meter"><span style="width:${Math.min(100, Math.round(xp / GOAL * 100))}%"></span></div>
+      <p class="small muted">Игра даёт новые слова уроков, IDE и Git и возвращает знакомые, когда их пора повторить.</p>
+      <div class="row"><a class="btn" href="#play">${icon('bolt')} Играть</a><a class="btn btn-link" href="#words">Все слова</a></div></section>
     <section class="tile"><div class="row"><h2>Карточки</h2><span class="spacer"></span><span class="badge ${due ? 'now' : 'ok'}">${due ? `${due} на сегодня` : 'всё повторено'}</span></div>
       <p class="small muted">Фразы из уроков и твои ошибки возвращаются через 1, 3, 7, 14 и 30 дней.</p>
       <div class="row"><a class="btn" href="#cards">${icon('recall')} Повторить</a></div></section>
@@ -819,8 +1569,10 @@ async function viewDay(main, token, n, i) {
   const d = week.days[i - 1];
   if (!d) { location.hash = 'week' + n; return; }
   ctx = { week, day: d };
-  main.innerHTML = `<div class="head">${crumbs('#week' + n, 'Неделя ' + n)}<span class="eyebrow">День ${i} · ${KIND[d.kind]}</span><h1>${esc(d.title)}</h1>
+  const prev = week.days[i - 2], minutes = REQUIRED[d.kind].reduce((sum, s) => sum + STEP[s][1], 0);
+  main.innerHTML = `<div class="head">${crumbs('#week' + n, 'Неделя ' + n)}<span class="eyebrow">День ${i} · ${KIND[d.kind]} · около ${minutes} минут</span><h1>${esc(d.title)}</h1>
       <p class="lead">${esc(d.ru)}</p><div class="steps-bar" id="bar"></div></div>
+    ${prev && !dayDone(prev) ? `<div class="note warn">Сначала закончи <a href="#${prev.id}">день ${i - 1}</a>: темы недели идут по порядку и опираются друг на друга.</div>` : ''}
     ${REQUIRED[d.kind].map((s, k) => `<section class="tile step" id="st-${s}"><div class="step-head"><span class="step-num">${k + 1}</span><h2>${STEP[s][0]}</h2><span class="spacer"></span><span class="small muted">${STEP[s][1]} мин</span></div><div class="stack" id="body-${s}"></div></section>`).join('')}
     <div class="row">${i > 1 ? `<a class="btn" href="#w${n}d${i - 1}">Предыдущий день</a>` : ''}<span class="spacer"></span>${i < week.days.length ? `<a class="btn btn-main" href="#w${n}d${i + 1}">Следующий день</a>` : ''}</div>`;
   for (const s of REQUIRED[d.kind]) BUILD[d.kind === 'boss' && s === 'listen' ? 'bossListen' : s](d, week, byId('body-' + s), `${d.id}:${s}`);
@@ -837,14 +1589,14 @@ async function viewStart(main, token) {
       <div class="row"><a class="btn" href="${esc(w0.efset.url)}" target="_blank" rel="noopener">Открыть тест</a></div>
       <label class="field">Балл<input type="number" id="efset" min="0" max="100" inputmode="numeric" value="${rec('w0:efset').score ?? ''}"></label>
       <div class="row"><button class="btn btn-sm" data-act="saveEfset">Сохранить балл</button></div></section>
-    <section class="tile"><h2>2. Три записи голоса</h2><p class="small muted">По минуте на вопрос. Записи остаются на этом устройстве — на 32-й неделе ответишь на те же вопросы и сравнишь.</p>
+    <section class="tile"><h2>2. Три записи голоса</h2><p class="small muted">По минуте на вопрос. ИИ разберёт каждый ответ, а записи сохранятся в базе — на 32-й неделе ответишь на те же вопросы и сравнишь.</p>
       ${w0.speaking.map(q => `<div class="stack"><div class="line">${sayLine(q.en)}<span><b>${esc(q.en)}</b> <span class="muted">${esc(q.ru)}</span></span></div>
         <details><summary>Начала фраз</summary><p class="small">${q.help.map(esc).join(' · ')}</p></details>
-        <div class="row">${recordButton('w0:' + q.id, q.seconds, 'Записать ответ')}</div><div class="stack" id="aud-w0:${q.id}"></div></div>`).join('')}</section>
+        ${voiceHtml('w0:' + q.id, { kind: 'free', task: q.en, seconds: q.seconds, label: 'Записать ответ' })}</div>`).join('')}</section>
     <section class="tile"><h2>3. Письмо</h2><div id="w0-write" class="stack"></div></section>
     <section class="tile"><h2>4. Сорок слов</h2><p class="small muted">Из списка разговорной лексики <a href="${esc(w0.vocab_source.url)}" target="_blank" rel="noopener">${esc(w0.vocab_source.name)}</a>. Не угадывай: «не знаю» честнее.</p><div id="vocab" class="stack"></div></section>
     <section class="tile" id="w0-result"></section>`;
-  w0.speaking.forEach(q => showAudio('w0:' + q.id));
+  paintVoices(main);
   writings['w0:writing'] = { writing: w0.writing };
   byId('w0-write').innerHTML = `<p>${esc(w0.writing.ru)}</p><p class="small muted">Тема: <i>${esc(w0.writing.task)}</i></p>
     <textarea id="text-w0:writing" data-input="write" data-key="w0:writing" maxlength="3000" lang="en" spellcheck="false">${esc(rec('w0:writing').draft || '')}</textarea>
@@ -925,16 +1677,65 @@ async function viewProgress(main, token) {
   if (token !== view) return;
   const days = [...Array(7)].map((_, k) => addDays(today(), k - 6)), top = Math.max(60, ...days.map(d => state.time[d] || 0));
   const total = Object.values(state.time).reduce((a, b) => a + b, 0), errors = Object.values(state.errors).sort((a, b) => b.upd - a.upd);
-  main.innerHTML = `<div class="head"><h1>Прогресс</h1><p class="lead">Всего ${Math.round(total / 6) / 10} ч · серия ${streak()} ${plural(streak(), 'день', 'дня', 'дней')} · занятий ${week.days.filter(dayDone).length} из ${week.days.length}</p></div>
+  const learned = Object.values(state.words).filter(w => w.m >= 3).length;
+  main.innerHTML = `<div class="head"><h1>Прогресс</h1><p class="lead">Всего ${Math.round(total / 6) / 10} ч · серия ${streak()} ${plural(streak(), 'день', 'дня', 'дней')} · занятий ${week.days.filter(dayDone).length} из ${week.days.length} · слов выучено ${learned}</p></div>
     <section class="tile"><h2>Минуты за неделю</h2><div class="bars">${days.map(d => `<div><span style="height:${Math.round((state.time[d] || 0) / top * 70)}px"></span>${state.time[d] || 0}<br>${fmtDay(d)}</div>`).join('')}</div></section>
-    <section class="tile"><h2>Тогда и сейчас</h2><p class="small muted">Записи недели 0 хранятся на устройстве, где сделаны.</p>
-      ${['q1', 'q2', 'q3'].map((q, i) => `<div class="stack" id="aud-w0:${q}"><p class="small muted">Вопрос ${i + 1}: записи пока нет.</p></div>`).join('')}
+    <section class="tile"><h2>Тогда и сейчас</h2><p class="small muted">Ответы недели 0. На 32-й неделе запишешь те же вопросы и послушаешь обе записи подряд.</p>
+      ${['q1', 'q2', 'q3'].map((q, i) => `<div class="stack"><b class="small">Вопрос ${i + 1}</b><div class="stack" id="vo-w0:${q}"></div></div>`).join('')}
       <div class="row"><a class="btn btn-sm" href="#start">Неделя 0</a></div></section>
+    <section class="tile"><h2>Голосовые</h2><div class="stack" id="recs"><p class="small muted">Загружаю…</p></div></section>
     <section class="tile"><h2>Банк ошибок · ${errors.length}</h2>${errors.length ? errors.slice(0, 30).map(fixHtml).join('') : '<p class="muted">Ошибки из разговоров и писем появятся здесь.</p>'}</section>
     <section class="tile"><h2>Голос озвучки</h2><label class="field">Скорость: <b id="rate-value">${state.settings.rate}</b><input type="range" min="0.6" max="1.1" step="0.05" value="${state.settings.rate}" data-input="rate"></label>
       <div class="row"><button class="btn btn-sm" data-act="say" data-text="Nice to meet you. Where are you from?">Прослушать пример</button></div></section>
     <p class="small muted" id="sync">${esc(syncText())}</p>`;
-  ['q1', 'q2', 'q3'].forEach(q => showAudio('w0:' + q));
+  ['q1', 'q2', 'q3'].forEach(q => paintVoice('w0:' + q));
+  paintRecordings();
+}
+async function paintRecordings() {
+  const el = byId('recs');
+  if (!el) return;
+  const local = await audioAll(), got = REMOTE ? await api('/api/en/audio') : null, remote = got?.ok ? got.data : null;
+  if (!byId('recs')) return;
+  const items = new Map(local.map(([key, v]) => [key, { key, at: v.at, sec: v.seconds, size: v.blob?.size || 0, srv: !!v.synced }]));
+  for (const x of remote?.items || []) items.set(x.key, { key: x.key, at: items.get(x.key)?.at || x.saved_at.slice(0, 10), sec: x.seconds, size: x.size, srv: true });
+  const list = [...items.values()].filter(x => !state.recs[x.key]?.gone).sort((a, b) => String(b.at).localeCompare(String(a.at)));
+  const mb = n => (n / 1048576).toFixed(1);
+  el.innerHTML = `${remote ? `<p class="small">В базе ${remote.items.length} ${plural(remote.items.length, 'запись', 'записи', 'записей')} · ${mb(remote.used)} МБ из ${mb(remote.quota)} МБ</p>
+      <div class="meter"><span style="width:${remote.quota ? Math.min(100, Math.round(remote.used / remote.quota * 100)) : 100}%"></span></div>`
+    : `<p class="small muted">${REMOTE ? 'База сейчас не ответила — показаны записи этого устройства.' : 'Записи только на этом устройстве.'}</p>`}
+    ${audioNote ? `<div class="note warn">Голосовые не уходят в базу: ${esc(audioNote)}</div>` : ''}
+    ${list.length ? list.slice(0, 60).map(x => `<div class="line"><span class="spacer">${esc(voiceLabel(x.key))}<br><span class="small muted">${x.at ? fmtDay(x.at) : ''} · ${x.sec || '?'} с · ${Math.max(1, Math.round(x.size / 1024))} КБ · ${x.srv ? 'в базе' : 'только на этом устройстве'}</span></span>
+      <button class="btn btn-sm btn-link" data-act="delVoice" data-key="${esc(x.key)}">Удалить</button></div>`).join('') : '<p class="muted">Записей пока нет.</p>'}`;
+}
+
+async function viewWords(main, token) {
+  const b = await wordBank();
+  if (token !== view) return;
+  ctx = null;
+  const ids = [...b.all.keys()], learned = ids.filter(id => wstat(id).m >= 3).length, due = ids.filter(isDue).length;
+  const xp = state.game.xp[today()] || 0, lvl = 1 + Math.floor(learned / 25), into = learned % 25, best = state.game.best, daily = state.game.set.daily;
+  main.innerHTML = `<div class="head"><h1>Слова</h1><p class="lead">Уровень ${lvl} · выучено ${learned} из ${ids.length} · сегодня ${xp} из ${GOAL} очков</p></div>
+    <section class="tile"><span class="eyebrow">До уровня ${lvl + 1} — ${25 - into} ${plural(25 - into, 'слово', 'слова', 'слов')}</span><div class="meter"><span style="width:${into * 4}%"></span></div>
+      <div class="row"><a class="btn btn-main btn-big" href="#play">${icon('bolt')} Играть</a><span class="small muted">${due ? `${due} ${plural(due, 'слово', 'слова', 'слов')} пора повторить` : 'Повторять пока нечего'} · новых сегодня ${newToday()} из ${daily}</span></div>
+      <div class="row"><a class="btn" href="#blitz">Блиц 60 секунд${best.blitz ? ` · рекорд ${best.blitz}` : ''}</a><a class="btn" href="#pairs">Пары на время${best.pairs ? ` · рекорд ${best.pairs} с` : ''}</a></div>
+      <p class="small muted">Слово проходит пять ступеней: узнать → выбрать → на слух → по буквам → написать и сказать. Выученное — с третьей ступени; повторы через 1, 2, 4, 8 и 16 дней.</p></section>
+    <section class="tile"><h2>Настройки</h2><div class="row"><span class="small">Новых слов в день:</span>${[5, 10, 15, 20].map(n => `<button class="btn btn-sm ${daily === n ? 'btn-main' : ''}" data-act="gDaily" data-n="${n}">${n}</button>`).join('')}</div>
+      <label class="small check"><input type="checkbox" data-input="gSound"${state.game.set.sound !== false ? ' checked' : ''}> Звуки игры</label></section>
+    <section class="tile"><h2>Наборы</h2><div class="week-list">${b.packs.map(p => {
+      const done = p.ids.filter(id => wstat(id).m >= 3).length;
+      return `<details><summary>${esc(p.title)} <span class="badge ${done === p.ids.length ? 'ok' : ''}">${done} из ${p.ids.length}</span></summary>
+        <div class="stack">${p.ids.map(id => wordLine(b.all.get(id))).join('')}</div><div class="row"><a class="btn btn-sm" href="#pack-${esc(p.id)}">Играть этот набор</a></div></details>`;
+    }).join('')}</div></section>`;
+}
+
+async function viewPlay(main, token, mode, pack = null) {
+  const b = await wordBank();
+  if (token !== view) return;
+  ctx = null;
+  const title = mode === 'blitz' ? 'Блиц' : mode === 'pairs' ? 'Пары' : pack ? b.packs.find(p => p.id === pack)?.title || 'Набор' : 'Игра в слова';
+  main.innerHTML = `<div class="head">${crumbs('#words', 'Слова')}<h1>${esc(title)}</h1></div><section class="tile"><div id="game" class="game-host"></div></section>
+    <p class="small muted">На компьютере: цифры 1–4 — варианты ответа, Enter — дальше.</p>`;
+  await startGame({ mode, pack });
 }
 
 function viewPractice(main, id) {
@@ -952,6 +1753,9 @@ function stopAll() {
   synth?.cancel();
   if (listening) { listening.stop = true; listening.r.abort(); }
   if (recorder?.state === 'recording') recorder.stop();
+  if (game?.timer) clearInterval(game.timer);
+  try { game?.rec?.abort(); } catch (e) { /* уже остановлено */ }
+  game = null;
 }
 async function render() {
   const token = ++view, route = location.hash.slice(1) || 'today', main = byId('main');
@@ -964,6 +1768,9 @@ async function render() {
     else if (route === 'program') await viewProgram(main, token);
     else if (route === 'cards') viewCards(main);
     else if (route === 'progress') await viewProgress(main, token);
+    else if (route === 'words') await viewWords(main, token);
+    else if (route === 'play' || route === 'blitz' || route === 'pairs') await viewPlay(main, token, route === 'play' ? 'learn' : route);
+    else if (route.startsWith('pack-')) await viewPlay(main, token, 'pack', route.slice(5));
     else if (route.startsWith('practice-')) viewPractice(main, route.slice(9));
     else if (/^week\d+$/.test(route)) await viewWeek(main, token, +route.slice(4));
     else await viewToday(main, token);
@@ -1006,7 +1813,98 @@ const ACTS = {
   flashYes: el => answerFlash(el.dataset.flash, true),
   flashNo: el => answerFlash(el.dataset.flash, false),
   hint: el => { const field = byId('say-' + el.dataset.key); field.value = el.dataset.text.replace(/\s*…\s*$/, ' '); field.focus(); },
-  mic: el => dictate(byId('say-' + el.dataset.key), el),
+  mic: el => dictate(byId(el.dataset.field || 'say-' + el.dataset.key), el),
+  loadVoice: async el => {
+    el.disabled = true; el.textContent = 'Загружаю…';
+    if (!(await fetchAudio(el.dataset.key))) toast('Запись не загрузилась. Проверь интернет.');
+    paintVoice(el.dataset.key);
+  },
+  checkVoice: el => checkVoice(el.dataset.key, el),
+  typeVoice: el => {
+    const k = el.dataset.key, text = byId('vt-' + k)?.value.trim();
+    if (!text) { toast(CAN_LISTEN ? 'Нажми «Сказать» и повтори то же самое.' : 'Продиктуй то же самое в поле через микрофон клавиатуры.'); return; }
+    if (listening) { listening.stop = true; listening.r.stop(); }
+    setVoice(k, { heard: text.slice(0, 4000), check: null });
+    checkVoice(k, el);
+  },
+  delVoice: async el => {
+    const k = el.dataset.key;
+    if (!confirm(`Удалить запись «${voiceLabel(k)}»? Её не будет ни на этом устройстве, ни в базе.`)) return;
+    if (REMOTE) {
+      const r = await api('/api/en/audio/' + encodeURIComponent(k), { method: 'DELETE' });
+      if (!r.ok) { toast(errorText(r)); return; }
+    }
+    await audioDel(k);
+    setVoice(k, { gone: true, srv: false, heard: '', check: null });
+    paintRecordings();
+  },
+  gramTile: el => {
+    const k = el.dataset.key, i = Number(el.dataset.i), t = ctx.day.grammar.tasks[i], id = `${k}:${i}`;
+    const picked = [...(orders[id] || []), Number(el.dataset.k)];
+    if (picked.length < t.words.length) { orders[id] = picked; painters[k]?.(); return; }
+    const tiles = tilesFor(t, id), words = picked.map(n => tiles[n][0]), ok = words.join(' ').toLowerCase() === t.words.join(' ').toLowerCase();
+    delete orders[id];
+    setRec(k, { ans: { ...(rec(k).ans || {}), [i]: { text: words.join(' ') + (t.end || '.'), ok } } });
+    beep(ok);
+    painters[k]?.();
+  },
+  gramUntile: el => {
+    const id = el.dataset.id, list = orders[id] || [];
+    list.splice(Number(el.dataset.n), 1);
+    orders[id] = list;
+    painters[id.split(':').slice(0, 2).join(':')]?.();
+  },
+  gramType: el => {
+    const k = el.dataset.key, i = Number(el.dataset.i), t = ctx.day.grammar.tasks[i], text = byId(`g-${k}-${i}`)?.value.trim();
+    if (!text) { toast('Напиши перевод по-английски.'); return; }
+    const ok = t.accept.some(x => normEn(x) === normEn(text));
+    setRec(k, { ans: { ...(rec(k).ans || {}), [i]: { text, ok } } });
+    beep(ok);
+    painters[k]?.();
+  },
+  gramAgain: el => { setRec(el.dataset.key, { ans: {} }); painters[el.dataset.key]?.(); },
+  numSay: el => { const s = numsState[el.dataset.key], t = s?.tasks[s.i]; if (t) say(t.say, { slow: !!el.dataset.slow }); },
+  numPick: el => answerNumber(el.dataset.key, el.dataset.v),
+  numCheck: el => {
+    const v = byId('num-in')?.value.trim();
+    if (!v) { toast('Напиши, что услышал.'); return; }
+    answerNumber(el.dataset.key, v);
+  },
+  numNext: el => {
+    const k = el.dataset.key, s = numsState[k], cfg = ctx.day.numbers;
+    s.i++; s.answer = null; s.right = false;
+    if (s.i >= cfg.rounds) { setRec(k, { best: Math.max(rec(k).best || 0, s.ok) }); markDone(k); }
+    paintNumbers(k, cfg);
+    if (s.i < cfg.rounds) say(s.tasks[s.i].say);
+  },
+  numRestart: el => {
+    const k = el.dataset.key, cfg = ctx.day.numbers;
+    numsState[k] = { tasks: Array.from({ length: cfg.rounds }, () => numberTask(cfg.names)), i: 0, ok: 0, answer: null };
+    paintNumbers(k, cfg);
+    say(numsState[k].tasks[0].say);
+  },
+  gStart: el => startGame({ mode: el.dataset.mode || 'learn', pack: el.dataset.pack || null, step: el.dataset.step || null }),
+  gPick: el => pickGame(Number(el.dataset.k)),
+  gDontKnow: () => { if (game && !game.answered) { game.pick = -1; answerGame(false); } },
+  gNext: () => nextGame(),
+  gTile: el => {
+    const g = game, t = g?.queue[g.i];
+    if (!t || g.answered) return;
+    g.built.push(Number(el.dataset.k));
+    const word = g.b.all.get(t.id).en.toLowerCase();
+    if (g.built.length < word.length) { paintGame(); return; }
+    g.typed = g.built.map(k => t.letters[k]).join('');
+    answerGame(g.typed === word);
+  },
+  gUntile: el => { if (!game || game.answered) return; game.built.splice(Number(el.dataset.n), 1); paintGame(); },
+  gCheck: () => typeGame(),
+  gSpeak: () => speakGame(),
+  gNoMic: () => { const g = game; if (!g || g.answered) return; g.queue[g.i] = makeTask(g.b, g.queue[g.i].id, 'type'); paintGame(); },
+  gAgain: () => { const g = game; if (g) startGame({ mode: g.mode, pack: g.pack, step: g.step }); },
+  gMore: () => startGame({ mode: 'learn', more: 5 }),
+  gBlitzGo: () => blitzGo(),
+  gPair: el => tapPair(el.dataset.side, el.dataset.id),
+  gDaily: el => { state.game.set = { ...state.game.set, daily: Number(el.dataset.n), upd: Date.now() }; save(); render(); },
   send: el => send(el.dataset.key),
   translate: el => { const ru = el.closest('.bubble').querySelector('.ru'); ru.hidden = !ru.hidden; },
   restartTalk: el => { if (sending[el.dataset.key] !== undefined) return; resetRec(el.dataset.key); paintTalk(el.dataset.key); paintProgress(); },
@@ -1051,15 +1949,17 @@ function bossReady() { if (ctx?.day?.kind === 'boss') painters[ctx.day.id + ':gr
 function boot() {
   document.addEventListener('click', e => {
     const el = e.target.closest('[data-act]');
-    if (!el) return;
-    if (el.tagName === 'A') e.preventDefault();
-    ACTS[el.dataset.act]?.(el);
-    unlockSpeech(); // после действия: если оно само ничего не озвучило
+    if (el) {
+      if (el.tagName === 'A') e.preventDefault();
+      ACTS[el.dataset.act]?.(el);
+    }
+    unlockSpeech(); // после действия: если оно само ничего не озвучило (и после любого касания — для игры по ссылке)
   });
   document.addEventListener('input', e => {
     const el = e.target.closest('[data-input]');
     if (!el) return;
     if (el.dataset.input === 'write') { setRec(el.dataset.key, { draft: el.value }); countWrite(el.dataset.key); }
+    if (el.dataset.input === 'gSound') { state.game.set = { ...state.game.set, sound: el.checked, upd: Date.now() }; save(); }
     if (el.dataset.input === 'rate') {
       state.settings = { rate: Number(el.value), upd: Date.now() };
       byId('rate-value').textContent = el.value;
@@ -1075,12 +1975,19 @@ function boot() {
     else if (el.dataset.enter === 'checkDict') el.parentElement.querySelector('[data-act="checkDict"]')?.click();
     else ACTS[el.dataset.enter]?.(el);
   });
+  /* игра с клавиатуры: 1–4 — варианты, Enter — дальше */
+  document.addEventListener('keydown', e => {
+    if (!game || game.over || !byId('game') || e.metaKey || e.ctrlKey || e.altKey || e.target.closest('input, textarea')) return;
+    const t = game.queue?.[game.i];
+    if (/^[1-4]$/.test(e.key) && t?.opts && !game.answered) { e.preventDefault(); pickGame(Number(e.key) - 1); }
+    else if (e.key === 'Enter' && !e.target.closest('button, a') && game.answered && !game.answered.ok && game.mode !== 'blitz') { e.preventDefault(); nextGame(); }
+  });
   addEventListener('hashchange', () => { render(); window.scrollTo(0, 0); });
-  addEventListener('online', () => push());
+  addEventListener('online', () => { push(); flushAudio(); });
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') pull(); else push(); });
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
   render();
-  pull();
+  pull().then(flushAudio); // записи, которые ещё не в базе, — после записей курса
 }
 
 if (REMOTE && !AUTH?.token) toLogin();

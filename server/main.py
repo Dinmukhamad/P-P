@@ -41,7 +41,7 @@ WRITE_LOCK_ID = 4401  # pg_advisory_xact_lock(WRITE_LOCK_ID, user_id): сохр�
 PROTECTED = Path(__file__).resolve().parents[1] / "protected"
 # какие файлы отдаёт /api/content: уроки курса, недели плана, темы roadmap, курс английского
 CONTENT_RE = re.compile(r"^(lessons/(index|\d{1,2}-\d{1,2})\.json|content/w\d\d\.json|roadmap/python(\.full)?\.json"
-                        r"|english/(program|w\d\d)\.json)$")
+                        r"|english/(program|words|w\d\d)\.json)$")
 
 # roadmap_state и roadmap_history — записи времён до входа: при первой регистрации они копируются
 # в user_state/user_history первого аккаунта и дальше не меняются (остаются как резервная копия)
@@ -105,7 +105,7 @@ app.add_middleware(GZipMiddleware, minimum_size=1024)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
-    allow_methods=["GET", "PUT", "POST", "OPTIONS"],
+    allow_methods=["GET", "PUT", "POST", "DELETE", "OPTIONS"],  # DELETE — голосовые английского
     allow_headers=["Authorization", "Content-Type", "X-AI-Key"],
     max_age=86400,
 )

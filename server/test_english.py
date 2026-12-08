@@ -38,6 +38,11 @@ class FakeMessages:
                 writing_accuracy=6, writing_coherence=11, mistakes=many, feedback="Нормально.", next_step="Ещё раз."),
             english.Placement: lambda: english.Placement(level="A2", strengths=["а"] * 5, weaknesses=["б"] * 6,
                                                          mistakes=many, comment="С недели 1."),
+            english.PhraseCheck: lambda: english.PhraseCheck(verdict=" Почти всё понятно. ", sounds=[
+                english.Sound(word="think", heard="sink", tip="Кончик языка между зубами.")] * 6 + [
+                english.Sound(word=" ", heard="", tip="пусто")], focus="Скажи think пять раз."),
+            english.FreeCheck: lambda: english.FreeCheck(summary="Задание выполнено.", mistakes=many,
+                                                         better="I'm a student.", focus="Повтори to be."),
         }[schema]()
         usage = SimpleNamespace(input_tokens=100, cache_read_input_tokens=0, cache_creation_input_tokens=0, output_tokens=20)
         return SimpleNamespace(stop_reason="end_turn", parsed_output=out, usage=usage, model=kwargs["model"])
@@ -64,11 +69,33 @@ class MemoryStore:
             raise HTTPException(429, "лимит")
         return self.used
 
+    audio = None
+
+    def put_audio(self, user_id, key, mime, data, seconds, quota):
+        self.audio = self.audio if self.audio is not None else {}
+        used = sum(len(v[1]) for (u, k), v in self.audio.items() if u == user_id and k != key)
+        if used + len(data) > quota:
+            raise HTTPException(413, "место")
+        self.audio[(user_id, key)] = (mime, data, seconds)
+        return {"key": key, "mime": mime, "size": len(data), "seconds": seconds, "saved_at": "2026-12-08T00:00:00",
+                "used": used + len(data), "quota": quota}
+
+    def get_audio(self, user_id, key):
+        found = (self.audio or {}).get((user_id, key))
+        return (found[0], found[1]) if found else None
+
+    def list_audio(self, user_id):
+        return [{"key": k, "mime": v[0], "size": len(v[1]), "seconds": v[2], "saved_at": "2026-12-08T00:00:00"}
+                for (u, k), v in (self.audio or {}).items() if u == user_id]
+
+    def delete_audio(self, user_id, key):
+        return (self.audio or {}).pop((user_id, key), None) is not None
+
 
 @pytest.fixture()
 def setup(monkeypatch):
     monkeypatch.setenv("ANTHROPIC_API_KEY", "sk-test")
-    for name in ("AI_EN_DAILY_LIMIT", "AI_EN_MODEL", "AI_MODEL"):
+    for name in ("AI_EN_DAILY_LIMIT", "AI_EN_MODEL", "AI_MODEL", "AUDIO_EN_QUOTA_MB"):
         monkeypatch.delenv(name, raising=False)
     fake = FakeMessages()
     monkeypatch.setattr(ai_check, "client", lambda: SimpleNamespace(messages=fake))
@@ -94,8 +121,12 @@ def test_everything_needs_login(setup):
     c = TestClient(setup.client.app)
     assert c.get("/api/en/state").status_code == 401
     assert c.put("/api/en/state", json={"state": {"version": 1}, "base_revision": 0}).status_code == 401
-    for path in ("talk", "report", "write", "boss", "placement"):
+    for path in ("talk", "report", "write", "boss", "placement", "speech"):
         assert c.post(f"/api/en/{path}", json={}).status_code in (401, 422)
+    assert c.get("/api/en/audio").status_code == 401
+    assert c.get("/api/en/audio/w1d1:say:0").status_code == 401
+    assert c.put("/api/en/audio/w1d1:say:0", content=b"x" * 500, headers={"Content-Type": "audio/webm"}).status_code == 401
+    assert c.delete("/api/en/audio/w1d1:say:0").status_code == 401
     assert c.post("/api/en/talk", json=TALK).status_code == 401
     assert setup.fake.calls == []
 
@@ -188,15 +219,88 @@ def test_off_without_the_anthropic_key(setup, monkeypatch):
 
 
 def test_prompt_describes_every_role():
-    for role in ("talk", "report", "write_mark", "write_final", "boss", "placement"):
+    for role in ("talk", "report", "write_mark", "write_final", "boss", "placement", "speech_phrase", "speech_free"):
         assert f"`{role}`" in english.TUTOR
+
+
+def test_voice_is_stored_listed_replaced_and_deleted(setup):
+    c, sound = setup.client, b"\x1aE\xdf\xa3" + b"o" * 600
+    r = c.put("/api/en/audio/w1d1:say:0?seconds=3.46", content=sound, headers={"Content-Type": "audio/webm;codecs=opus"})
+    assert r.status_code == 200 and r.json()["size"] == len(sound) and r.json()["mime"] == "audio/webm"
+    assert r.json()["seconds"] == 3.5
+    got = c.get("/api/en/audio/w1d1:say:0")
+    assert got.status_code == 200 and got.content == sound and got.headers["content-type"] == "audio/webm"
+    assert got.headers["cache-control"] == "private, no-store"
+    c.put("/api/en/audio/w1d1:say:0", content=sound[:300], headers={"Content-Type": "audio/mp4"})  # та же фраза заново
+    listed = c.get("/api/en/audio").json()
+    assert [i["key"] for i in listed["items"]] == ["w1d1:say:0"] and listed["used"] == 300
+    assert listed["quota"] == english.AUDIO_QUOTA_MB_DEFAULT * 1024 * 1024
+    assert c.delete("/api/en/audio/w1d1:say:0").json() == {"deleted": True}
+    assert c.get("/api/en/audio/w1d1:say:0").status_code == 404
+    assert c.delete("/api/en/audio/w1d1:say:0").json() == {"deleted": False}
+    assert setup.fake.calls == []
+
+
+def test_voice_upload_checks_name_type_size_and_space(setup, monkeypatch):
+    c, sound = setup.client, b"o" * 500
+    assert c.put("/api/en/audio/W1D1", content=sound, headers={"Content-Type": "audio/webm"}).status_code == 422
+    assert c.put("/api/en/audio/w1d1:say:0", content=sound, headers={"Content-Type": "text/html"}).status_code == 415
+    assert c.put("/api/en/audio/w1d1:say:0", content=b"o" * 50, headers={"Content-Type": "audio/webm"}).status_code == 422
+    big = b"o" * (english.MAX_AUDIO_BYTES + 1)
+    assert c.put("/api/en/audio/w1d1:say:0", content=big, headers={"Content-Type": "audio/webm"}).status_code == 413
+    monkeypatch.setenv("AUDIO_EN_QUOTA_MB", "0")
+    assert c.put("/api/en/audio/w1d1:say:0", content=sound, headers={"Content-Type": "audio/webm"}).status_code == 413
+
+
+def test_compare_tolerates_how_recognition_writes_things():
+    ok = english.compare("I'm Anna. Is that A-N-N-A? Call 555-8986!", "i am anna is that anna call 5558986")
+    assert ok["score"] == 100 and ok["pairs"] == []
+    assert [m["w"] for m in ok["marks"]] == ["I'm", "Anna", "Is", "that", "A-N-N-A", "Call", "555", "8986"]
+    bad = english.compare("Thank you. I think so.", "sank you I sink so")
+    assert [m["w"] for m in bad["marks"] if not m["ok"]] == ["Thank", "think"]
+    assert bad["score"] == 60 and {"want": "think", "heard": "sink"} in bad["pairs"]
+    assert english.compare("Am I a student?", "am I a student")["score"] == 100  # «I a» — не имя по буквам
+    assert english.compare("Hello", "")["score"] == 0
+
+
+def test_phrase_said_right_needs_no_model(setup):
+    r = setup.client.post("/api/en/speech", json={"kind": "phrase", "target": "Nice to meet you.", "heard": "nice to meet you"})
+    assert r.status_code == 200 and r.json()["score"] == 100 and r.json()["sounds"] == []
+    assert setup.fake.calls == [] and setup.store.used == 0
+
+
+def test_phrase_with_misheard_words_is_explained(setup):
+    r = setup.client.post("/api/en/speech", json={"kind": "phrase", "target": "I think so.", "heard": "I sink so", "level": "A1"})
+    data = r.json()
+    assert r.status_code == 200 and data["score"] == 67 and data["verdict"] == "Почти всё понятно."
+    assert len(data["sounds"]) == 4 and all(s["word"].strip() for s in data["sounds"])
+    sent = setup.fake.calls[-1]["messages"][0]["content"]
+    assert sent.startswith("<role>speech_phrase</role>") and '- "think" → распознано "sink"' in sent
+    assert setup.store.used == 1
+
+
+def test_free_answer_gets_mistakes_and_speed(setup):
+    body = {"kind": "free", "task": "Tell me about yourself.", "heard": "my name is din I student " * 5, "seconds": 30}
+    data = setup.client.post("/api/en/speech", json=body).json()
+    assert data["words"] == 30 and data["wpm"] == 60 and len(data["mistakes"]) == 4 and data["better"] == "I'm a student."
+    sent = setup.fake.calls[-1]["messages"][0]["content"]
+    assert sent.startswith("<role>speech_free</role>") and "<seconds>\n30\n</seconds>" in sent
+    assert setup.client.post("/api/en/speech", json={**body, "seconds": 2}).json()["wpm"] is None
+
+
+def test_speech_needs_recognised_words_and_a_target(setup):
+    c = setup.client
+    assert c.post("/api/en/speech", json={"kind": "phrase", "target": "Hi!", "heard": " ... "}).status_code == 422
+    assert c.post("/api/en/speech", json={"kind": "phrase", "target": "", "heard": "hi"}).status_code == 422
+    assert c.post("/api/en/speech", json={"kind": "free", "task": " ", "heard": "hi"}).status_code == 422
+    assert setup.fake.calls == []
 
 
 class FakeConn:
     """Повторяет только то, что PgStore спрашивает у базы: проверяется порядок действий, а не SQL."""
 
     def __init__(self):
-        self.log, self.row, self.checks = [], None, 0
+        self.log, self.row, self.checks, self.audio = [], None, 0, {}
 
     def execute(self, sql, params=()):
         text = " ".join(sql.split())
@@ -209,7 +313,16 @@ class FakeConn:
         elif text.startswith("insert into ai_usage_course"):
             self.checks += 1
             result = (self.checks,)
-        return SimpleNamespace(fetchone=lambda: result)
+        elif text.startswith("select coalesce(sum(size)"):
+            result = (sum(len(v[1]) for k, v in self.audio.items() if k != params[2]),)
+        elif text.startswith("insert into course_audio"):
+            self.audio[params[2]] = (params[3], params[4])
+            result = (datetime.now(timezone.utc),)
+        elif text.startswith("select mime, data"):
+            result = self.audio.get(params[2])
+        elif text.startswith("delete from course_audio"):
+            result = (params[2],) if self.audio.pop(params[2], None) else None
+        return SimpleNamespace(fetchone=lambda: result, fetchall=lambda: [])
 
     @contextmanager
     def transaction(self):
@@ -234,6 +347,24 @@ def test_pg_store_creates_tables_once_and_checks_revisions():
     assert sum(s.startswith("create table") for s in conn.log) == len(english.PgStore.SCHEMA)
 
 
+def test_pg_store_keeps_voice_within_the_space():
+    conn = FakeConn()
+
+    @contextmanager
+    def db():
+        yield conn
+
+    store = english.PgStore(db)
+    assert store.put_audio(1, "w1d1:say:0", "audio/webm", b"a" * 600, 3.0, 1000)["used"] == 600
+    assert store.put_audio(1, "w1d1:say:0", "audio/webm", b"b" * 900, 3.0, 1000)["used"] == 900  # замена, не прибавка
+    with pytest.raises(HTTPException) as full:
+        store.put_audio(1, "w1d1:say:1", "audio/webm", b"c" * 200, 1.0, 1000)
+    assert full.value.status_code == 413
+    assert store.get_audio(1, "w1d1:say:0") == ("audio/webm", b"b" * 900)
+    assert store.delete_audio(1, "w1d1:say:0") is True and store.get_audio(1, "w1d1:say:0") is None
+    assert any("pg_advisory_xact_lock" in s for s in conn.log)
+
+
 def test_site_api_serves_the_course_and_its_routes():
     from server.main import CONTENT_RE, app
 
@@ -242,4 +373,6 @@ def test_site_api_serves_the_course_and_its_routes():
     for path in ("english/w1.json", "english/../auth.py", "english/PLAN.md"):
         assert not CONTENT_RE.match(path), path
     paths = set(app.openapi()["paths"])
-    assert {"/api/en/state", "/api/en/talk", "/api/en/write", "/api/ai/check", "/api/state"} <= paths
+    assert {"/api/en/state", "/api/en/talk", "/api/en/write", "/api/en/speech", "/api/en/audio", "/api/en/audio/{key}",
+            "/api/ai/check", "/api/state"} <= paths
+    assert CONTENT_RE.match("english/words.json")

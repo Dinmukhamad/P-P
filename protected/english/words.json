@@ -1,0 +1,421 @@
+{
+  "version": 1,
+  "about": "Слова для игры «Слова». Набор с полем day — слова урока этого дня. Каждое слово: [по-английски, по-русски, пример, перевод примера]. Порядок наборов — порядок, в котором игра даёт новые слова.",
+  "packs": [
+    {
+      "id": "w1d1",
+      "day": "w1d1",
+      "title": "Урок 1 · знакомство",
+      "words": [
+        ["hello", "здравствуйте; привет", "Hello! Are you Anna?", "Здравствуйте! Вы Анна?"],
+        ["hi", "привет", "Hi! I'm Pete.", "Привет! Я Пит."],
+        ["name", "имя", "My name is Anna.", "Меня зовут Анна."],
+        ["meet", "встречать; знакомиться", "Nice to meet you!", "Приятно познакомиться!"],
+        ["nice", "приятный; милый", "Marsha is very nice.", "Марша очень милая."],
+        ["welcome", "добро пожаловать", "Welcome to the team!", "Добро пожаловать в команду!"],
+        ["new", "новый", "This is my new apartment.", "Это моя новая квартира."],
+        ["apartment", "квартира", "My apartment is on Irving Street.", "Моя квартира на Ирвинг-стрит."],
+        ["street", "улица", "I live on Green Street.", "Я живу на Грин-стрит."],
+        ["spell", "называть по буквам", "How do you spell your name?", "Как твоё имя пишется по буквам?"],
+        ["letter", "буква; письмо", "Anna has four letters.", "В имени Anna четыре буквы."],
+        ["again", "снова; ещё раз", "Let's try that again.", "Давай попробуем ещё раз."],
+        ["try", "пробовать", "Try it one more time!", "Попробуй ещё разок!"],
+        ["neighbor", "сосед (по дому)", "Pete is my neighbor.", "Пит — мой сосед."]
+      ]
+    },
+    {
+      "id": "greet",
+      "title": "Приветствие и вежливость",
+      "words": [
+        ["good morning", "доброе утро", "Good morning, team!", "Доброе утро, команда!"],
+        ["good afternoon", "добрый день", "Good afternoon! How can I help you?", "Добрый день! Чем могу помочь?"],
+        [
+          "good evening",
+          "добрый вечер",
+          "Good evening! Welcome to the hotel.",
+          "Добрый вечер! Добро пожаловать в отель."
+        ],
+        ["goodbye", "до свидания", "Goodbye, Anna!", "До свидания, Анна!"],
+        ["bye", "пока", "Bye! See you tomorrow.", "Пока! До завтра."],
+        ["see you", "увидимся", "See you later!", "Увидимся позже!"],
+        ["thank you", "спасибо", "Thank you for your help.", "Спасибо за помощь."],
+        ["please", "пожалуйста (в просьбе)", "Coffee, please.", "Кофе, пожалуйста."],
+        ["sorry", "извините; простите (вина)", "Sorry, I'm late.", "Извините, я опоздал."],
+        ["excuse me", "извините (обратиться к кому-то)", "Excuse me, where is the bank?", "Извините, где банк?"],
+        [
+          "you're welcome",
+          "не за что; пожалуйста (в ответ на спасибо)",
+          "Thanks! — You're welcome.",
+          "Спасибо! — Не за что."
+        ],
+        ["yes", "да", "Yes, I'm ready.", "Да, я готов."],
+        ["no", "нет", "No, thank you.", "Нет, спасибо."],
+        ["okay", "хорошо; ладно", "Okay, let's go!", "Хорошо, пошли!"]
+      ]
+    },
+    {
+      "id": "ide-menu",
+      "title": "IDE: меню и панели",
+      "words": [
+        ["File", "Файл (меню)", "Open the File menu and click Save.", "Открой меню File и нажми Save."],
+        ["Edit", "Правка (меню); редактировать", "Undo is in the Edit menu.", "Отмена — в меню Edit."],
+        ["Selection", "Выделение (меню)", "Selection → Select All.", "Выделение → Выделить всё."],
+        ["View", "Вид (меню)", "View → Problems shows all errors.", "Вид → Проблемы показывает все ошибки."],
+        ["Terminal", "Терминал", "Terminal → New Terminal.", "Терминал → Новый терминал."],
+        ["Settings", "Настройки", "Open Settings and change the theme.", "Открой настройки и поменяй тему."],
+        ["Extensions", "Расширения", "Install the Python extension.", "Установи расширение Python."],
+        ["Explorer", "Проводник (панель файлов)", "The Explorer shows your files.", "Проводник показывает твои файлы."],
+        [
+          "Command Palette",
+          "палитра команд",
+          "Open the Command Palette and type Format.",
+          "Открой палитру команд и напечатай Format."
+        ],
+        [
+          "Source Control",
+          "контроль версий (панель Git)",
+          "Commit your changes in Source Control.",
+          "Сделай коммит в панели Source Control."
+        ],
+        ["Problems", "Проблемы (панель ошибок)", "There are three problems in the file.", "В файле три проблемы."],
+        ["Output", "Вывод (панель)", "Look at the Output panel.", "Посмотри на панель вывода."],
+        ["window", "окно", "Open a new window.", "Открой новое окно."],
+        ["tab", "вкладка", "Close this tab.", "Закрой эту вкладку."]
+      ]
+    },
+    {
+      "id": "w1d2",
+      "day": "w1d2",
+      "title": "Урок 2 · откуда ты",
+      "words": [
+        ["friend", "друг; подруга", "Who's your friend?", "Кто это с тобой?"],
+        ["roommate", "сосед по квартире", "Marsha is my roommate.", "Марша — моя соседка по квартире."],
+        ["from", "из; от", "I'm from a small town.", "Я из маленького городка."],
+        ["town", "городок; небольшой город", "It's a quiet town.", "Это тихий городок."],
+        ["city", "город (большой)", "New York is a big city.", "Нью-Йорк — большой город."],
+        ["small", "маленький", "My room is small.", "Моя комната маленькая."],
+        ["big", "большой", "Is it a big company?", "Это большая компания?"],
+        ["work", "работа; работать", "Call Marsha at work.", "Позвони Марше на работу."],
+        ["know", "знать", "I know Marsha.", "Я знаю Маршу."],
+        ["go", "идти; ехать", "I have to go now.", "Мне пора идти."],
+        ["now", "сейчас", "I'm at home now.", "Я сейчас дома."],
+        ["call", "звонить; звонок", "Call me later.", "Позвони мне позже."],
+        ["tell", "сказать (кому-то); рассказать", "Tell her you're here.", "Скажи ей, что ты на месте."],
+        ["remember", "помнить; не забыть", "Remember to call Marsha.", "Не забудь позвонить Марше."]
+      ]
+    },
+    {
+      "id": "pron",
+      "title": "Я, ты, он: местоимения",
+      "words": [
+        ["I", "я", "I am a student.", "Я студент."],
+        ["you", "ты; вы", "Are you Pete?", "Вы Пит?"],
+        ["he", "он", "He is my brother.", "Он мой брат."],
+        ["she", "она", "She is new here.", "Она здесь новенькая."],
+        ["it", "оно; это", "It is near the park.", "Это рядом с парком."],
+        ["we", "мы", "We are roommates.", "Мы соседи по квартире."],
+        ["they", "они", "They are from Canada.", "Они из Канады."],
+        ["my", "мой", "My name is Anna.", "Меня зовут Анна."],
+        ["your", "твой; ваш", "What's your name?", "Как тебя зовут?"],
+        ["his", "его", "His name is Pete.", "Его зовут Пит."],
+        ["her", "её", "Her number is 555-8986.", "Её номер 555-8986."],
+        ["our", "наш", "Our office is big.", "Наш офис большой."],
+        ["their", "их", "Their apartment is C2.", "Их квартира — C2."],
+        ["me", "меня; мне", "Can you help me?", "Можешь мне помочь?"]
+      ]
+    },
+    {
+      "id": "ide-actions",
+      "title": "IDE: действия",
+      "words": [
+        ["open", "открыть", "Open the file main.py.", "Открой файл main.py."],
+        ["save", "сохранить", "Save the file before you run it.", "Сохрани файл перед запуском."],
+        ["close", "закрыть", "Close all tabs.", "Закрой все вкладки."],
+        ["copy", "копировать", "Copy this line.", "Скопируй эту строку."],
+        ["paste", "вставить", "Paste the code here.", "Вставь код сюда."],
+        ["cut", "вырезать", "Cut the function and paste it below.", "Вырежи функцию и вставь ниже."],
+        ["undo", "отменить", "Undo the last change.", "Отмени последнее изменение."],
+        ["redo", "вернуть отменённое", "Undo, then redo.", "Отмени, а потом верни."],
+        ["find", "найти", "Find the word user.", "Найди слово user."],
+        ["replace", "заменить", "Replace old with new.", "Замени old на new."],
+        ["select", "выделить; выбрать", "Select all the text.", "Выдели весь текст."],
+        ["delete", "удалить", "Delete this file.", "Удали этот файл."],
+        ["rename", "переименовать", "Rename the variable.", "Переименуй переменную."],
+        ["create", "создать", "Create a new folder.", "Создай новую папку."],
+        ["install", "установить", "Install Python 3.", "Установи Python 3."]
+      ]
+    },
+    {
+      "id": "w1d3",
+      "day": "w1d3",
+      "title": "Урок 3 · звонок",
+      "words": [
+        ["phone", "телефон", "My phone is new.", "У меня новый телефон."],
+        ["wrong", "неправильный; не тот", "You have the wrong number.", "Вы ошиблись номером."],
+        ["live", "жить", "I live with Marsha.", "Я живу с Маршей."],
+        ["want", "хотеть", "I want to cook dinner.", "Я хочу приготовить ужин."],
+        ["cook", "готовить; повар", "Anna is a good cook.", "Анна хорошо готовит."],
+        ["dinner", "ужин", "Dinner is at seven.", "Ужин в семь."],
+        ["supermarket", "супермаркет", "Is there a supermarket near here?", "Тут рядом есть супермаркет?"],
+        ["near", "рядом; близко", "It's near the apartment.", "Это рядом с квартирой."],
+        ["here", "здесь; сюда", "I'm here!", "Я на месте!"],
+        ["there", "там; туда", "You are there. Good!", "Ты там. Хорошо!"],
+        ["great", "отлично; отличный", "Great! Thank you!", "Отлично! Спасибо!"],
+        ["one more time", "ещё раз", "One more time, please.", "Ещё раз, пожалуйста."],
+        ["there is", "есть; имеется (где-то)", "There is a bank on our street.", "На нашей улице есть банк."]
+      ]
+    },
+    {
+      "id": "num1",
+      "title": "Числа 0–12",
+      "words": [
+        ["zero", "ноль", "Zero errors!", "Ноль ошибок!"],
+        ["one", "один", "I have one bag.", "У меня одна сумка."],
+        ["two", "два", "Anna with two n's.", "Анна с двумя «n»."],
+        ["three", "три", "Leo has three letters.", "В имени Leo три буквы."],
+        ["four", "четыре", "I'm in apartment B4.", "Я в квартире B4."],
+        ["five", "пять", "Five minutes, please.", "Пять минут, пожалуйста."],
+        ["six", "шесть", "The meeting is at six.", "Встреча в шесть."],
+        ["seven", "семь", "Pete is in apartment D7.", "Пит в квартире D7."],
+        ["eight", "восемь", "I start work at eight.", "Я начинаю работу в восемь."],
+        ["nine", "девять", "Line nine has an error.", "В строке девять ошибка."],
+        ["ten", "десять", "Ten words a day.", "Десять слов в день."],
+        ["eleven", "одиннадцать", "It's eleven o'clock.", "Сейчас одиннадцать часов."],
+        ["twelve", "двенадцать", "Twelve tests passed.", "Двенадцать тестов прошли."]
+      ]
+    },
+    {
+      "id": "num2",
+      "title": "Числа: teen или ty",
+      "words": [
+        ["thirteen", "тринадцать", "Room thirteen, please.", "Комнату тринадцать, пожалуйста."],
+        ["thirty", "тридцать", "Thirty minutes of English.", "Тридцать минут английского."],
+        ["fourteen", "четырнадцать", "Fourteen hundred Irving Street.", "Ирвинг-стрит, 1400."],
+        ["forty", "сорок", "It costs forty dollars.", "Это стоит сорок долларов."],
+        ["fifteen", "пятнадцать", "The store is at 1500 Irving Street.", "Магазин — Ирвинг-стрит, 1500."],
+        ["fifty", "пятьдесят", "Fifty new words!", "Пятьдесят новых слов!"],
+        ["sixteen", "шестнадцать", "My sister is sixteen.", "Моей сестре шестнадцать."],
+        ["sixty", "шестьдесят", "Sixty seconds.", "Шестьдесят секунд."],
+        ["eighteen", "восемнадцать", "Go to gate eighteen.", "Иди к выходу восемнадцать."],
+        ["eighty", "восемьдесят", "Eighty percent is good.", "Восемьдесят процентов — хорошо."],
+        ["twenty", "двадцать", "Twenty minutes a day.", "Двадцать минут в день."],
+        ["hundred", "сто; сотня", "A hundred users.", "Сто пользователей."],
+        ["thousand", "тысяча", "A thousand lines of code.", "Тысяча строк кода."],
+        ["number", "номер; число", "What's your phone number?", "Какой у тебя номер телефона?"]
+      ]
+    },
+    {
+      "id": "people",
+      "title": "Люди вокруг",
+      "words": [
+        ["man", "мужчина", "Who is that man?", "Кто тот мужчина?"],
+        ["woman", "женщина", "The woman at the desk is nice.", "Женщина за стойкой приятная."],
+        ["people", "люди", "I love meeting new people.", "Я люблю знакомиться с новыми людьми."],
+        ["student", "студент", "I'm a student.", "Я студент."],
+        ["teacher", "учитель", "My teacher is from the USA.", "Мой учитель из США."],
+        ["family", "семья", "My family is big.", "У меня большая семья."],
+        ["mother", "мама; мать", "My mother is a doctor.", "Моя мама — врач."],
+        ["father", "папа; отец", "My father works a lot.", "Мой папа много работает."],
+        ["brother", "брат", "My brother is twelve.", "Моему брату двенадцать."],
+        ["sister", "сестра", "Her sister lives in Washington.", "Её сестра живёт в Вашингтоне."],
+        ["boss", "начальник", "My boss is very busy.", "Мой начальник очень занят."],
+        ["team", "команда", "Our team has five people.", "В нашей команде пять человек."],
+        ["colleague", "коллега", "This is my colleague, Alex.", "Это мой коллега Алекс."],
+        ["developer", "разработчик", "I want to be a developer.", "Я хочу стать разработчиком."]
+      ]
+    },
+    {
+      "id": "code",
+      "title": "Код: главные слова",
+      "words": [
+        ["folder", "папка", "Create a folder for the project.", "Создай папку для проекта."],
+        ["project", "проект", "My project is on GitHub.", "Мой проект на GitHub."],
+        ["code", "код", "Your code works!", "Твой код работает!"],
+        ["line", "строка", "Look at line ten.", "Посмотри на строку десять."],
+        ["error", "ошибка", "There is an error on line five.", "В строке пять ошибка."],
+        ["warning", "предупреждение", "It's only a warning.", "Это только предупреждение."],
+        ["bug", "баг (ошибка в программе)", "I found a bug.", "Я нашёл баг."],
+        ["test", "тест; проверять", "All tests passed.", "Все тесты прошли."],
+        ["run", "запускать (и меню Run)", "Run the script.", "Запусти скрипт."],
+        ["debug", "отлаживать", "Let's debug this function.", "Давай отладим эту функцию."],
+        ["function", "функция", "This function returns a list.", "Эта функция возвращает список."],
+        ["variable", "переменная", "The variable is not defined.", "Переменная не определена."],
+        ["value", "значение", "Print the value.", "Выведи значение."],
+        ["comment", "комментарий", "Add a comment to the code.", "Добавь к коду комментарий."],
+        ["print", "выводить на экран; печатать", "Print the result.", "Выведи результат."]
+      ]
+    },
+    {
+      "id": "places",
+      "title": "Места",
+      "words": [
+        ["home", "дом (где живёшь); домой", "I'm at home.", "Я дома."],
+        ["house", "дом (здание)", "It's a big house.", "Это большой дом."],
+        ["room", "комната", "This is my room.", "Это моя комната."],
+        ["building", "здание", "Our building has five floors.", "В нашем доме пять этажей."],
+        ["floor", "этаж; пол", "My apartment is on the second floor.", "Моя квартира на втором этаже."],
+        ["country", "страна", "What country are you from?", "Из какой ты страны?"],
+        ["store", "магазин", "The store is open.", "Магазин открыт."],
+        ["office", "офис", "The office is near the park.", "Офис рядом с парком."],
+        ["school", "школа", "My school is near my house.", "Моя школа рядом с домом."],
+        ["university", "университет", "I study at a university.", "Я учусь в университете."],
+        ["park", "парк", "Let's walk in the park.", "Давай погуляем в парке."],
+        ["bank", "банк", "Is there a bank near here?", "Тут рядом есть банк?"],
+        ["cafe", "кафе", "Let's meet at the cafe.", "Давай встретимся в кафе."],
+        ["pharmacy", "аптека", "Where is the pharmacy?", "Где аптека?"]
+      ]
+    },
+    {
+      "id": "questions",
+      "title": "Вопросы",
+      "words": [
+        ["who", "кто", "Who's your friend?", "Кто это с тобой?"],
+        ["what", "что; какой", "What's your name?", "Как тебя зовут?"],
+        ["where", "где; куда", "Where is the bank?", "Где банк?"],
+        ["when", "когда", "When is the meeting?", "Когда встреча?"],
+        ["why", "почему; зачем", "Why are you late?", "Почему ты опоздал?"],
+        ["how", "как", "How do you spell that?", "Как это пишется?"],
+        ["which", "который; какой (из)", "Which apartment is yours?", "Какая квартира твоя?"],
+        ["how much", "сколько (стоит; чего-то несчётного)", "How much is it?", "Сколько это стоит?"],
+        ["how many", "сколько (штук)", "How many tests failed?", "Сколько тестов упало?"],
+        ["whose", "чей", "Whose bag is this?", "Чья это сумка?"],
+        ["how old", "сколько лет", "How old are you?", "Сколько тебе лет?"],
+        ["what time", "во сколько; который час", "What time is it?", "Который час?"]
+      ]
+    },
+    {
+      "id": "py-errors",
+      "title": "Ошибки Python по-английски",
+      "words": [
+        ["syntax", "синтаксис", "SyntaxError: invalid syntax.", "Ошибка синтаксиса: неверный синтаксис."],
+        ["invalid", "неверный; недопустимый", "Invalid password.", "Неверный пароль."],
+        ["expected", "ожидался; ожидаемый", "Expected an indented block.", "Ожидался блок с отступом."],
+        [
+          "indent",
+          "отступ; делать отступ",
+          "Indent the code inside the function.",
+          "Сделай отступ для кода внутри функции."
+        ],
+        ["defined", "определён (создан)", "Name x is not defined.", "Имя x не определено."],
+        ["not found", "не найден", "File not found.", "Файл не найден."],
+        [
+          "missing",
+          "отсутствует; не хватает",
+          "Missing one required argument.",
+          "Не хватает одного обязательного аргумента."
+        ],
+        ["unexpected", "неожиданный; лишний", "Unexpected indent.", "Лишний отступ."],
+        ["argument", "аргумент", "The function takes one argument.", "Функция принимает один аргумент."],
+        ["attribute", "атрибут", "The list has no attribute push.", "У списка нет атрибута push."],
+        ["module", "модуль", "No module named requests.", "Нет модуля с именем requests."],
+        ["index", "индекс", "The index is zero.", "Индекс равен нулю."],
+        ["out of range", "вне диапазона", "List index out of range.", "Индекс списка вне диапазона."],
+        ["required", "обязательный", "This field is required.", "Это поле обязательное."],
+        ["denied", "отказано; запрещено", "Permission denied.", "Доступ запрещён."]
+      ]
+    },
+    {
+      "id": "days",
+      "title": "Дни и время",
+      "words": [
+        ["Monday", "понедельник", "See you on Monday!", "Увидимся в понедельник!"],
+        ["Tuesday", "вторник", "The meeting is on Tuesday.", "Встреча во вторник."],
+        ["Wednesday", "среда", "Wednesday is a busy day.", "Среда — загруженный день."],
+        ["Thursday", "четверг", "I have English on Thursday.", "В четверг у меня английский."],
+        ["Friday", "пятница", "Are you free on Friday?", "Ты свободен в пятницу?"],
+        ["Saturday", "суббота", "On Saturday I rest.", "В субботу я отдыхаю."],
+        ["Sunday", "воскресенье", "Sunday is my day off.", "Воскресенье — мой выходной."],
+        ["today", "сегодня", "Today I learn ten words.", "Сегодня я учу десять слов."],
+        ["tomorrow", "завтра", "See you tomorrow!", "До завтра!"],
+        ["yesterday", "вчера", "Yesterday was Monday.", "Вчера был понедельник."],
+        ["morning", "утро", "I study in the morning.", "Я занимаюсь утром."],
+        ["evening", "вечер", "We cook dinner in the evening.", "Вечером мы готовим ужин."],
+        ["night", "ночь", "Good night!", "Спокойной ночи!"],
+        ["week", "неделя", "Week one is about me.", "Первая неделя — обо мне."],
+        ["weekend", "выходные", "Have a nice weekend!", "Хороших выходных!"]
+      ]
+    },
+    {
+      "id": "verbs",
+      "title": "Глаголы каждого дня",
+      "words": [
+        ["be", "быть", "I want to be a developer.", "Я хочу стать разработчиком."],
+        ["have", "иметь; у меня есть", "I have a question.", "У меня есть вопрос."],
+        ["do", "делать", "What do you do?", "Чем ты занимаешься?"],
+        ["come", "приходить; приезжать", "Come in, please!", "Входите, пожалуйста!"],
+        ["study", "учиться; изучать", "I study English every day.", "Я занимаюсь английским каждый день."],
+        ["learn", "учить; узнавать", "I learn new words.", "Я учу новые слова."],
+        ["speak", "говорить (на языке)", "Do you speak English?", "Вы говорите по-английски?"],
+        ["say", "сказать (слова)", "Can you say that again?", "Можете повторить?"],
+        ["ask", "спрашивать; просить", "Can I ask a question?", "Можно задать вопрос?"],
+        ["answer", "отвечать; ответ", "Answer the question.", "Ответь на вопрос."],
+        ["need", "нуждаться; нужно", "I need help.", "Мне нужна помощь."],
+        ["like", "нравиться; любить", "I like my new apartment.", "Мне нравится моя новая квартира."],
+        ["understand", "понимать", "Sorry, I don't understand.", "Извините, я не понимаю."],
+        ["help", "помогать; помощь (и меню Help)", "Can you help me?", "Можешь помочь?"],
+        ["write", "писать", "Write three sentences.", "Напиши три предложения."],
+        ["read", "читать", "Read the error message.", "Прочитай сообщение об ошибке."]
+      ]
+    },
+    {
+      "id": "adj",
+      "title": "Какой? Прилагательные",
+      "words": [
+        ["good", "хороший", "Good job!", "Хорошая работа!"],
+        ["bad", "плохой", "Not bad!", "Неплохо!"],
+        ["old", "старый", "My laptop is old.", "Мой ноутбук старый."],
+        ["happy", "счастливый; рад", "I'm happy to help.", "Рад помочь."],
+        ["busy", "занятой; занят", "Are you busy right now?", "Ты сейчас занят?"],
+        ["free", "свободный; бесплатный", "The course is free.", "Курс бесплатный."],
+        ["ready", "готовый", "Are you ready?", "Ты готов?"],
+        ["easy", "лёгкий", "This task is easy.", "Это задание лёгкое."],
+        ["hard", "трудный", "English is not so hard!", "Английский не такой уж трудный!"],
+        ["fast", "быстрый; быстро", "My computer is fast.", "Мой компьютер быстрый."],
+        ["slow", "медленный", "The internet is slow today.", "Сегодня интернет медленный."],
+        ["tired", "уставший", "I'm tired after work.", "Я устал после работы."],
+        ["late", "поздний; поздно", "It's late. Good night!", "Уже поздно. Спокойной ночи!"],
+        ["important", "важный", "This is important.", "Это важно."],
+        ["same", "тот же; такой же", "Same time tomorrow?", "Завтра в то же время?"]
+      ]
+    },
+    {
+      "id": "git",
+      "title": "Git в IDE",
+      "words": [
+        ["commit", "коммит; зафиксировать изменения", "Commit your changes.", "Закоммить свои изменения."],
+        ["push", "отправить (на сервер)", "Push the branch to GitHub.", "Отправь ветку на GitHub."],
+        ["pull", "забрать (с сервера)", "Pull the latest changes.", "Забери последние изменения."],
+        ["branch", "ветка", "Create a new branch.", "Создай новую ветку."],
+        ["merge", "слить; объединить", "Merge the branch into main.", "Слей ветку в main."],
+        ["change", "изменение; менять", "I see three changes.", "Я вижу три изменения."],
+        ["stage", "добавить в коммит", "Stage all changes.", "Добавь все изменения в коммит."],
+        ["discard", "отменить; выбросить", "Discard changes in this file.", "Отмени изменения в этом файле."],
+        ["conflict", "конфликт", "There is a merge conflict.", "Конфликт при слиянии."],
+        ["repository", "репозиторий", "Clone the repository.", "Склонируй репозиторий."],
+        ["clone", "клонировать", "Clone the project from GitHub.", "Склонируй проект с GitHub."],
+        ["history", "история", "Check the commit history.", "Посмотри историю коммитов."]
+      ]
+    },
+    {
+      "id": "travel",
+      "title": "Поездка: самое нужное",
+      "words": [
+        ["ticket", "билет", "One ticket, please.", "Один билет, пожалуйста."],
+        ["passport", "паспорт", "Here is my passport.", "Вот мой паспорт."],
+        ["bag", "сумка", "I have one bag.", "У меня одна сумка."],
+        ["luggage", "багаж", "Where is my luggage?", "Где мой багаж?"],
+        ["hotel", "отель", "The hotel is near the station.", "Отель рядом с вокзалом."],
+        ["airport", "аэропорт", "How do I get to the airport?", "Как добраться до аэропорта?"],
+        ["flight", "рейс; полёт", "My flight is at six.", "Мой рейс в шесть."],
+        ["gate", "выход на посадку", "Go to gate eighteen.", "Идите к выходу восемнадцать."],
+        ["taxi", "такси", "Can you call a taxi?", "Можете вызвать такси?"],
+        ["bus", "автобус", "Take bus number five.", "Садись на автобус номер пять."],
+        ["train", "поезд", "The train is late.", "Поезд опаздывает."],
+        ["map", "карта", "Can you show me on the map?", "Можете показать на карте?"],
+        ["left", "налево; левый", "Turn left at the bank.", "У банка поверни налево."],
+        ["right", "направо; правый; верно", "Turn right. — That's right!", "Поверни направо. — Верно!"],
+        ["straight", "прямо", "Go straight to the park.", "Иди прямо до парка."]
+      ]
+    }
+  ]
+}
