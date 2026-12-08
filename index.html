@@ -1267,6 +1267,7 @@ h2{font-weight:600;letter-spacing:-.02em;font-size:clamp(24px,2.6vw,32px);line-h
 .lvl,.streak{border:0;background:transparent}
 .lvl-gem svg,.course-gem svg{display:none}
 .lvl-gem,.course-gem{background:var(--accent);color:var(--on-accent);border-radius:980px}
+.course-gem b{color:var(--on-accent)}
 .lvl-info small{white-space:nowrap;gap:6px}
 .streak.on .i{color:var(--now)}
 .avatar svg{filter:grayscale(1) contrast(1.1)}
@@ -1361,6 +1362,12 @@ h2{font-weight:600;letter-spacing:-.02em;font-size:clamp(24px,2.6vw,32px);line-h
 .sq.done{background:var(--ok-soft);color:var(--ok)}
 .sq.part{background:var(--warn-soft);color:var(--warn)}
 .sq[aria-selected="true"]{background:var(--accent);color:var(--on-accent);box-shadow:none}
+
+/* text and icons on green and orange fills follow the theme: white in the light one, dark in the dark one (the fills are bright there) */
+.op-n.done,.rt-node .rm-tick[aria-pressed="true"],.mt-do.done .mt-k{color:var(--on-ok)}
+.op-n.part{color:var(--on-now)}
+/* the course outline is light now: hover underlines the module instead of turning it white */
+.toc-module:hover{color:var(--st-text)}
 </style>
 </head>
 <body>

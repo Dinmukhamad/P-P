@@ -20,8 +20,8 @@ const SHELL = [
   'icons/terminal-maskable-512.png'
 ];
 const PAGE_TIMEOUT_MS = 4000;
-// Same stylesheet URL as the page's <link>; build.py checks that they match.
-const FONT_CSS = 'https://fonts.googleapis.com/css2?family=Golos+Text:wght@400..800&family=JetBrains+Mono:wght@500;600;700&family=Unbounded:wght@500..800&display=swap';
+// Same stylesheet URL as the page's <link> in index.html: change both together.
+const FONT_CSS = 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap';
 const FONT_SUBSETS = ['cyrillic', 'latin', 'latin-ext'];
 
 self.addEventListener('install', event => {
