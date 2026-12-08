@@ -75,9 +75,17 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .acct{flex:none;display:grid;place-items:center;width:34px;height:34px;margin-left:12px;border-radius:50%;background:var(--accent);color:var(--bg);font:650 13px/1 inherit;letter-spacing:.02em;text-decoration:none}
 .acct[hidden]{display:none}
 .acct:hover{background:var(--accent-hover)}
+/* серия дней: огонёк в шапке горит, когда цель дня выполнена */
+.streak-chip{flex:none;display:inline-flex;align-items:center;gap:4px;margin-left:12px;padding:6px 12px 6px 9px;border-radius:980px;background:var(--btn2);color:var(--muted);font-size:14.5px;font-weight:650;line-height:1;text-decoration:none;font-variant-numeric:tabular-nums}
+.streak-chip svg.i{width:17px;height:17px}
+.streak-chip.lit{background:var(--warn-soft);color:var(--now)}
+.streak-chip[hidden]{display:none}
+@media (prefers-reduced-motion:no-preference){.streak-chip.pop{animation:pop .7s ease}@keyframes pop{30%{transform:scale(1.25)}60%{transform:scale(.95)}}}
 @media (max-width:640px){
   .hud .tabs{display:none}
   .hud .acct{margin-left:auto}
+  .hud .streak-chip:not([hidden]){margin-left:auto}
+  .hud .streak-chip:not([hidden])+.acct{margin-left:8px}
   .dock{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;z-index:30;left:0;right:0;bottom:0;padding:6px var(--gutter-r) calc(6px + env(safe-area-inset-bottom,0px)) var(--gutter-l);background:var(--hud-bg);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-top:1px solid var(--line)}
   .dock .tab{flex-direction:column;gap:3px;justify-content:center;font-size:11px;opacity:.7}
   .dock .tab[aria-current="page"]{opacity:1}
@@ -229,6 +237,27 @@ details.action ol{margin:0;padding-left:1.3em;display:grid;gap:6px;font-size:15p
   .game-card.bad,.g-opt.wrong{animation:shake .3s}
   @keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 }
+/* серия: плитка на «Сегодня», неделя и календарь */
+.streak-head{display:flex;align-items:center;gap:14px}
+.flame-big{display:grid;place-items:center;flex:none;width:56px;height:56px;border-radius:18px;background:var(--btn2);color:var(--muted)}
+.flame-big svg.i{width:30px;height:30px}
+.flame-big.lit{background:var(--warn-soft);color:var(--now)}
+.streak-num{font-size:36px;font-weight:700;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.streak-side,.nowrap{white-space:nowrap}
+.streak-side{text-align:right}
+.streak-tile .meter>span{background:var(--now)}
+p.risk{color:var(--now);font-weight:600}
+.week-strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;max-width:420px}
+.week-strip .wd{display:grid;gap:5px;justify-items:center;font-size:12px;color:var(--muted)}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px 6px;justify-items:center;max-width:420px}
+.cal .h{font-size:12px;color:var(--muted)}
+.dot{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--track);color:var(--muted);font-size:12.5px;font-variant-numeric:tabular-nums}
+.dot svg.i{width:16px;height:16px}
+.dot.done{background:var(--now);color:var(--on-accent)}
+.dot.rest{background:transparent;box-shadow:inset 0 0 0 2px var(--line-2)}
+.dot.future{background:transparent;color:var(--line-2)}
+.dot.today,.dot.is-today:not(.done){background:transparent;box-shadow:inset 0 0 0 2px var(--now);color:var(--now)}
+.dot.done.is-today{box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--now)}
 .toasts{position:fixed;z-index:80;left:0;right:0;bottom:calc(88px + env(safe-area-inset-bottom,0px));display:grid;justify-items:center;gap:8px;pointer-events:none;padding:0 16px}
 .toast{max-width:520px;padding:12px 18px;border-radius:16px;background:var(--accent);color:var(--on-accent);box-shadow:var(--shadow-2);font-size:14.5px;line-height:1.4}
 @media (prefers-reduced-motion:no-preference){.toast{animation:in .25s ease both}@keyframes in{from{opacity:0;transform:translateY(8px)}}}
@@ -258,6 +287,7 @@ details.action ol{margin:0;padding-left:1.3em;display:grid;gap:6px;font-size:15p
       <span><b>StepL</b><small>English</small></span>
     </a>
     <nav class="tabs" id="tabs" aria-label="Разделы"></nav>
+    <a class="streak-chip" id="streakChip" href="#today" hidden></a>
     <a class="acct" id="acctLink" href="./#account" hidden></a>
   </div>
 </header>

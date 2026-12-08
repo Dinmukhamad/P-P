@@ -49,8 +49,8 @@ function toast(text) {
 }
 
 /* ---------- записи ---------- */
-const initial = () => ({ version: 1, start: today(), steps: {}, cards: {}, errors: {}, time: {}, recs: {}, words: {},
-  game: { xp: {}, best: {}, set: { daily: 10, sound: true, upd: 0 } }, settings: { rate: 0.9, upd: 0 } });
+const initial = () => ({ version: 1, start: today(), steps: {}, cards: {}, errors: {}, time: {}, days: {}, recs: {}, words: {},
+  game: { xp: {}, best: {}, set: { daily: 10, sound: true, upd: 0 } }, settings: { rate: 0.9, goal: 30, upd: 0 } });
 const stored = readJson(KEY);
 const box = { rev: stored?.rev || 0, dirty: !!stored?.dirty, state: { ...initial(), ...(stored?.state || {}) } };
 let state = box.state;
@@ -60,7 +60,7 @@ const rec = key => state.steps[key] || {};
 function setRec(key, patch) { state.steps[key] = { ...rec(key), ...patch, upd: Date.now() }; save(); return state.steps[key]; }
 function resetRec(key) { state.steps[key] = { upd: Date.now() }; save(); }
 
-/* объединение с базой: у каждой записи свой upd, побеждает более поздняя; минуты — большее */
+/* объединение с базой: у каждой записи свой upd, побеждает более поздняя; минуты — большее; огоньки дней — со всех устройств */
 const newer = (a, b) => !a ? b : !b ? a : (b.upd || 0) > (a.upd || 0) ? b : a;
 const mergeMap = (a = {}, b = {}) => Object.fromEntries([...new Set([...Object.keys(a), ...Object.keys(b)])].map(k => [k, newer(a[k], b[k])]));
 function merge(local, remote) {
@@ -68,7 +68,7 @@ function merge(local, remote) {
   const time = { ...(remote.time || {}) };
   for (const [d, m] of Object.entries(local.time || {})) time[d] = Math.max(m, time[d] || 0);
   return {
-    ...remote, ...local, version: 1, time,
+    ...remote, ...local, version: 1, time, days: { ...(remote.days || {}), ...(local.days || {}) },
     start: local.start < (remote.start || local.start) ? local.start : remote.start || local.start,
     steps: mergeMap(local.steps, remote.steps), cards: mergeMap(local.cards, remote.cards),
     errors: mergeMap(local.errors, remote.errors), settings: newer(local.settings, remote.settings),
@@ -609,19 +609,91 @@ setInterval(() => {
   if (state.time[d] % 3 === 0) schedulePush();
   const clock = byId('clock');
   if (clock) clock.textContent = state.time[d];
+  checkDayGoal();
+  paintStreak();
 }, 60000);
+
+/* Серия дней. Огонёк дня загорается, когда за день набрана цель (минуты английского на сайте) или сделано занятие.
+   state.days[дата] — огонёк уже зажжён: он остаётся, даже если цель потом поднять. Один пропуск раз в 7 дней — выходной
+   (в плане день 7 — отдых): серия не обрывается, но и не растёт; два пропуска подряд или второй за 7 дней — серия с нуля. */
+const MILESTONES = [3, 7, 14, 21, 30, 50, 75, 100, 150, 200, 250, 300, 365];
+const LEGACY_DAYS = '2026-12-08'; // до этого дня огоньков не было: день засчитывался за 30 минут или занятие
+const streakGoal = () => state.settings.goal || 30;
+const dayDiff = (a, b) => Math.round((Date.parse(a + 'T12:00:00Z') - Date.parse(b + 'T12:00:00Z')) / 86400000);
+const lessonOn = d => Object.entries(state.steps).some(([k, v]) => k.endsWith(':complete') && v.done && v.at === d);
+const goalMet = d => (state.time[d] || 0) >= streakGoal() || lessonOn(d);
 function activeDays() {
-  const days = new Set(Object.entries(state.time).filter(([, m]) => m >= 30).map(([d]) => d));
+  const days = new Set(Object.keys(state.days || {}));
+  for (const [d, m] of Object.entries(state.time)) if (d < LEGACY_DAYS && m >= 30) days.add(d);
   for (const [k, v] of Object.entries(state.steps)) if (k.endsWith(':complete') && v.at) days.add(v.at);
   return days;
 }
-/* серия: один пропущенный день подряд (отдых) её не обрывает */
-function streak() {
-  const days = activeDays();
-  let d = today(), n = 0, gap = 0;
-  if (!days.has(d)) d = addDays(d, -1);
-  while (gap <= 1) { if (days.has(d)) { n++; gap = 0; } else gap++; d = addDays(d, -1); }
-  return n;
+/* вся история по порядку: текущая серия, рекорд, выходные и не под угрозой ли серия сегодня */
+function streakState(days = activeDays(), now = today()) {
+  const list = [...days].filter(d => d <= now).sort(), rests = new Set();
+  let cur = 0, best = 0, lastRest = null, pending = null;
+  for (let d = list[0]; d && d <= now; d = addDays(d, 1)) {
+    if (days.has(d)) { cur++; best = Math.max(best, cur); pending = null; continue; }
+    if (d === now) break; // сегодня ещё не кончилось
+    if (cur > 0 && !pending && (!lastRest || dayDiff(d, lastRest) >= 7)) { pending = lastRest = d; rests.add(d); continue; }
+    if (pending) rests.delete(pending); // второй пропуск подряд: первый был не выходным, а началом обрыва
+    cur = 0; lastRest = pending = null;
+  }
+  const doneToday = days.has(now), minutes = state.time[now] || 0, goal = streakGoal();
+  const risk = !doneToday && cur > 0 && !!lastRest && dayDiff(now, lastRest) < 7; // пропуск сегодня оборвёт серию
+  return { cur, best, rests, days, now, doneToday, risk, minutes, goal, total: list.length };
+}
+function checkDayGoal() {
+  const d = today();
+  if (state.days?.[d] || !goalMet(d)) return;
+  state.days = { ...(state.days || {}), [d]: 1 };
+  save();
+  const s = streakState(), n = s.cur;
+  toast(MILESTONES.includes(n) ? `Серия ${n} ${plural(n, 'день', 'дня', 'дней')} подряд — новая отметка! Так держать.`
+    : `Огонёк дня зажжён: серия ${n} ${plural(n, 'день', 'дня', 'дней')}.`);
+  const chip = byId('streakChip');
+  if (chip) { chip.classList.remove('pop'); void chip.offsetWidth; chip.classList.add('pop'); }
+}
+const WD = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'];
+const monday = d => addDays(d, -((new Date(d + 'T12:00:00Z').getUTCDay() + 6) % 7));
+const dayMark = (s, d) => d > s.now ? 'future' : s.days.has(d) ? 'done' : s.rests.has(d) ? 'rest' : d === s.now ? 'today' : 'miss';
+const MARK = { done: 'огонёк', rest: 'выходной — серия не оборвалась', miss: 'пропуск', today: 'сегодня: огонёк ещё не зажжён', future: '' };
+function weekStrip(s) {
+  const start = monday(s.now);
+  return `<div class="week-strip">${WD.map((w, i) => {
+    const d = addDays(start, i), m = dayMark(s, d);
+    return `<div class="wd">${w}<span class="dot ${m}${d === s.now ? ' is-today' : ''}" title="${MARK[m]}">${m === 'done' ? icon('flame') : ''}</span></div>`;
+  }).join('')}</div>`;
+}
+function streakCalendar(s) {
+  const start = addDays(monday(s.now), -28);
+  return `<div class="cal">${WD.map(w => `<span class="h">${w}</span>`).join('')}${Array.from({ length: 35 }, (_, i) => {
+    const d = addDays(start, i), m = dayMark(s, d);
+    return `<span class="dot ${m}${d === s.now ? ' is-today' : ''}" title="${fmtDay(d)}${MARK[m] ? ' · ' + MARK[m] : ''}">${Number(d.slice(8))}</span>`;
+  }).join('')}</div>`;
+}
+function streakTileHtml(s) {
+  const left = Math.max(0, s.goal - s.minutes), next = MILESTONES.find(m => m > s.cur), days = n => `${n} ${plural(n, 'день', 'дня', 'дней')}`;
+  const status = s.doneToday ? `Огонёк дня горит.${next ? ` До отметки «${days(next)}» — ${days(next - s.cur)}.` : ''}`
+    : !s.cur ? `Набери ${s.goal} минут английского — и начнётся серия.`
+    : s.risk ? `Сегодня без пропуска: ещё ${left} мин, иначе серия начнётся с нуля — выходной на этой неделе уже был.`
+    : `Ещё ${left} мин до огонька дня. Пропуск сегодня станет выходным недели — серия сохранится.`;
+  return `<div class="streak-head"><span class="flame-big${s.doneToday ? ' lit' : ''}">${icon('flame')}</span>
+      <div><div class="streak-num">${s.cur}</div><div class="small muted nowrap">${plural(s.cur, 'день', 'дня', 'дней')} подряд</div></div><span class="spacer"></span>
+      <div class="small muted streak-side">рекорд ${s.best}<br>${Math.min(s.minutes, 999)} / ${s.goal} мин</div></div>
+    <div class="meter"><span style="width:${s.doneToday ? 100 : Math.min(100, Math.round(s.minutes / s.goal * 100))}%"></span></div>
+    <p class="small${s.risk ? ' risk' : ''}">${status}</p>${weekStrip(s)}`;
+}
+function paintStreak() {
+  const s = streakState(), chip = byId('streakChip'), tile = byId('streak-tile');
+  if (chip) {
+    chip.hidden = false;
+    chip.classList.toggle('lit', s.doneToday);
+    chip.innerHTML = `${icon('flame')}<span>${s.cur}</span>`;
+    chip.title = `Серия: ${s.cur} ${plural(s.cur, 'день', 'дня', 'дней')} подряд${s.doneToday ? '' : ' · огонёк дня ещё не зажжён'}`;
+    chip.setAttribute('aria-label', chip.title);
+  }
+  if (tile) tile.innerHTML = streakTileHtml(s);
 }
 const level = () => { const l = rec('w0:writing').result?.level; return !l ? 'A1' : l === 'A0' ? 'A1' : l === 'C1' ? 'B2' : l; };
 
@@ -662,6 +734,8 @@ function paintProgress() {
   if (dayDone(d) && !rec(d.id + ':complete').done) {
     setRec(d.id + ':complete', { done: true, at: today() });
     toast('Занятие сделано!');
+    checkDayGoal(); // занятие зажигает огонёк дня, даже если минут меньше цели
+    paintStreak();
   }
 }
 
@@ -1524,12 +1598,13 @@ async function viewToday(main, token) {
   if (token !== view) return;
   const placed = ['efset', 'writing', 'vocab'].some(k => rec('w0:' + k).done);
   const started = Object.keys(state.steps).some(k => k.startsWith('w1'));
-  const next = week.days.find(d => !dayDone(d)), due = dueCards().length, n = streak(), minutes = state.time[today()] || 0;
+  const next = week.days.find(d => !dayDone(d)), due = dueCards().length, minutes = state.time[today()] || 0;
   const num = next ? week.days.indexOf(next) + 1 : 0, xp = state.game.xp[today()] || 0;
   // темп: новое занятие — одно в календарный день; следующий можно открыть, но «Сегодня» советует отдохнуть
   const rested = next && !doneSteps(next) && week.days.some(d => rec(d.id + ':complete').at === today());
   main.innerHTML = `<div class="head">${crumbs('./#courses', 'Мои курсы')}<h1>English</h1>
-      <p class="lead">Сегодня <b class="clock" id="clock">${minutes}</b>&nbsp;мин из&nbsp;60–120 · серия&nbsp;${n}&nbsp;${plural(n, 'день', 'дня', 'дней')}</p></div>
+      <p class="lead">Сегодня <b class="clock" id="clock">${minutes}</b>&nbsp;мин из&nbsp;60–120</p></div>
+    <section class="tile streak-tile" id="streak-tile">${streakTileHtml(streakState())}</section>
     ${!placed && !started ? `<section class="tile"><span class="eyebrow now">Начни отсюда</span><h2>Неделя 0 · Точка отсчёта</h2>
       <p>Тест, три записи голоса, короткий текст и 40 слов. Так будет видно, откуда начинаешь и насколько вырастешь.</p>
       <div class="row"><a class="btn btn-main" href="#start">Замерить уровень</a><a class="btn" href="#${week.days[0].id}">Сразу к неделе 1</a></div></section>` : ''}
@@ -1677,8 +1752,14 @@ async function viewProgress(main, token) {
   if (token !== view) return;
   const days = [...Array(7)].map((_, k) => addDays(today(), k - 6)), top = Math.max(60, ...days.map(d => state.time[d] || 0));
   const total = Object.values(state.time).reduce((a, b) => a + b, 0), errors = Object.values(state.errors).sort((a, b) => b.upd - a.upd);
-  const learned = Object.values(state.words).filter(w => w.m >= 3).length;
-  main.innerHTML = `<div class="head"><h1>Прогресс</h1><p class="lead">Всего ${Math.round(total / 6) / 10} ч · серия ${streak()} ${plural(streak(), 'день', 'дня', 'дней')} · занятий ${week.days.filter(dayDone).length} из ${week.days.length} · слов выучено ${learned}</p></div>
+  const learned = Object.values(state.words).filter(w => w.m >= 3).length, s = streakState();
+  main.innerHTML = `<div class="head"><h1>Прогресс</h1><p class="lead">Всего ${Math.round(total / 6) / 10} ч · серия ${s.cur} ${plural(s.cur, 'день', 'дня', 'дней')} · занятий ${week.days.filter(dayDone).length} из ${week.days.length} · слов выучено ${learned}</p></div>
+    <section class="tile" id="streak"><div class="row"><h2>Серия дней</h2><span class="spacer"></span><span class="badge ${s.doneToday ? 'ok' : 'now'}">${s.doneToday ? 'огонёк дня горит' : `сегодня ${s.minutes} из ${s.goal} мин`}</span></div>
+      <div class="chips"><span class="chip">Сейчас ${s.cur}</span><span class="chip">Рекорд ${s.best}</span><span class="chip">Дней с огоньком ${s.total}</span></div>
+      ${streakCalendar(s)}
+      <p class="small muted">Огонёк дня загорается, когда за день набрано ${s.goal} минут английского на сайте или сделано занятие недели. Один выходной в неделю серию не обрывает (кружок с рамкой), два пропуска подряд или второй за 7 дней — серия с нуля.</p>
+      <div class="row"><span class="small">Цель дня:</span>${[15, 30, 45, 60].map(n => `<button class="btn btn-sm ${s.goal === n ? 'btn-main' : ''}" data-act="setGoal" data-n="${n}">${n} мин</button>`).join('')}</div>
+      <div class="row"><span class="small">Занимался вне сайта — подкаст, разговор, сериал?</span>${[10, 15, 30].map(n => `<button class="btn btn-sm" data-act="addMinutes" data-n="${n}">+${n} мин</button>`).join('')}</div></section>
     <section class="tile"><h2>Минуты за неделю</h2><div class="bars">${days.map(d => `<div><span style="height:${Math.round((state.time[d] || 0) / top * 70)}px"></span>${state.time[d] || 0}<br>${fmtDay(d)}</div>`).join('')}</div></section>
     <section class="tile"><h2>Тогда и сейчас</h2><p class="small muted">Ответы недели 0. На 32-й неделе запишешь те же вопросы и послушаешь обе записи подряд.</p>
       ${['q1', 'q2', 'q3'].map((q, i) => `<div class="stack"><b class="small">Вопрос ${i + 1}</b><div class="stack" id="vo-w0:${q}"></div></div>`).join('')}
@@ -1778,6 +1859,8 @@ async function render() {
     console.error(e);
     if (token === view) main.innerHTML = '<div class="note bad">Не получилось открыть страницу. Проверь интернет и обнови.</div>';
   }
+  checkDayGoal(); // минуты могли прийти с другого устройства
+  paintStreak();
 }
 
 /* ---------- действия ---------- */
@@ -1905,6 +1988,14 @@ const ACTS = {
   gBlitzGo: () => blitzGo(),
   gPair: el => tapPair(el.dataset.side, el.dataset.id),
   gDaily: el => { state.game.set = { ...state.game.set, daily: Number(el.dataset.n), upd: Date.now() }; save(); render(); },
+  setGoal: el => { state.settings = { ...state.settings, goal: Number(el.dataset.n), upd: Date.now() }; save(); render(); },
+  addMinutes: el => {
+    const d = today(), n = Number(el.dataset.n);
+    state.time[d] = (state.time[d] || 0) + n;
+    save();
+    toast(`Добавлено ${n} мин — сегодня ${state.time[d]}.`);
+    render();
+  },
   send: el => send(el.dataset.key),
   translate: el => { const ru = el.closest('.bubble').querySelector('.ru'); ru.hidden = !ru.hidden; },
   restartTalk: el => { if (sending[el.dataset.key] !== undefined) return; resetRec(el.dataset.key); paintTalk(el.dataset.key); paintProgress(); },
@@ -1961,7 +2052,7 @@ function boot() {
     if (el.dataset.input === 'write') { setRec(el.dataset.key, { draft: el.value }); countWrite(el.dataset.key); }
     if (el.dataset.input === 'gSound') { state.game.set = { ...state.game.set, sound: el.checked, upd: Date.now() }; save(); }
     if (el.dataset.input === 'rate') {
-      state.settings = { rate: Number(el.value), upd: Date.now() };
+      state.settings = { ...state.settings, rate: Number(el.value), upd: Date.now() };
       byId('rate-value').textContent = el.value;
       save();
     }
