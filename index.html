@@ -1195,6 +1195,14 @@ button.streak{cursor:pointer}button.streak:hover{border-color:var(--now)}
 .plan-chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.plan-chips .btn.on{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
 .plan-own input{width:84px;height:34px;padding:0 8px;border:1.5px solid var(--line-2);border-radius:9px;background:var(--surface);color:var(--ink);font:600 14px var(--font-mono)}
 .plan-line{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px}.plan-line .i{width:17px;height:17px;color:var(--gold-deep)}.plan-line .btn{margin-left:auto}
+.focus-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.focus-now{display:inline-flex;align-items:center;gap:6px;font-size:15px}
+.focus-row .i,.focus-pill .i{width:16px;height:16px}
+.focus-pill{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border:0;border-radius:980px;background:var(--btn2);color:var(--ink);font:600 14px/1 var(--font-body);font-variant-numeric:tabular-nums;cursor:pointer}
+.focus-pill.run{background:var(--accent);color:var(--on-accent)}
+.focus-pill.rest{background:var(--ok-soft);color:var(--ok)}
+/* narrow phones: while a block runs, its timer takes the place of the level caption */
+@media (max-width:440px){.hud-stats:has(.focus-pill) .lvl-info{display:none}.focus-pill{padding:0 10px}}
 .runout{display:grid;gap:10px;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface-2)}
 .runout.ok{border-color:color-mix(in srgb,var(--ok) 50%,var(--line));background:var(--ok-soft)}
 .runout.bad{border-color:color-mix(in srgb,var(--bad) 40%,var(--line))}
@@ -1607,7 +1615,7 @@ const LEGACY={roadmap:'map',overview:'today',plan:'map',progress:'log',method:'r
 /* ---------- state: same format and rules as the original file ---------- */
 /* daily study plan in hours: at least PLAN_MIN (needed by validate, so defined before the records are loaded) */
 const PLAN_MIN=4,PLAN_MAX=16,PLAN_PICK=[4,5,6,7,8,10,12];
-const initial=()=>({version:1,start:CURRICULUM.meta.start,activeWeek:1,theme:'light',pauses:[],plan:{},days:{},reviews:{},scores:{},gates:{},passed:{},quiz:{},tasks:{},notes:{recall:{},steps:{},code:{},journal:{},seen:{},roadmap:{},ai:{},iv:{},st:{},time:{},tday:{},exam:{},rv:{}}});
+const initial=()=>({version:1,start:CURRICULUM.meta.start,activeWeek:1,theme:'light',pauses:[],plan:{},days:{},reviews:{},scores:{},gates:{},passed:{},quiz:{},tasks:{},notes:{recall:{},steps:{},code:{},journal:{},seen:{},roadmap:{},ai:{},iv:{},st:{},time:{},tday:{},exam:{},rv:{},focus:{}}});
 /* fields of an unsaved journal entry (the lesson form) */
 const JOURNAL_FIELDS=['date','minutes','independence','hint','outcome','evidence','tests','error','commit','docs','decision'];
 /* a week exam as stored: strings capped, tests as {in,out}, three questions */
@@ -1667,6 +1675,9 @@ function validate(x){
     for(const[c,r]of Object.entries(o(v.res)))if(validObj(r))res[c]={ok:r.ok===true,...(Number.isInteger(r.tries)?{tries:cnt(r.tries)}:{}),...(['верно','частично','неверно'].includes(r.v)?{v:r.v}:{}),...(typeof r.f==='string'?{f:r.f.slice(0,3000)}:{}),...(typeof r.s==='string'?{s:r.s.slice(0,1000)}:{}),...(Array.isArray(r.given)?{given:r.given.slice(0,40).filter(g=>typeof g==='string'||typeof g==='number')}:typeof r.given==='string'?{given:r.given.slice(0,2000)}:{}),...(r.gave===true?{gave:true}:{}),...(r.self===true?{self:true}:{})};
     d.notes.rv[k]={n:Number.isInteger(v.n)&&v.n>0&&v.n<=60?v.n:3,res,code:strs(v.code,5000),ans:strs(v.ans,4000),tries:Object.fromEntries(Object.entries(o(v.tries)).filter(([,t])=>Number.isInteger(t)&&t>0).map(([c,t])=>[c,Math.min(t,9999)]))};
   }
+  /* focus blocks by date: start, minutes, seconds of study and away, absences, result (run, done, broken, stop) */
+  if(validObj(nt.focus))for(const[k,v]of Object.entries(nt.focus))if(dateValid(k)&&Array.isArray(v))d.notes.focus[k]=v.filter(b=>validObj(b)&&['run','done','broken','stop'].includes(b.r)).slice(-60)
+    .map(b=>({s:Number.isFinite(b.s)?b.s:0,m:Number.isInteger(b.m)&&b.m>0&&b.m<=180?b.m:25,f:Math.max(0,Math.min(36000,Number(b.f)||0)),a:Math.max(0,Math.min(864000,Math.round(Number(b.a)||0))),n:cnt(b.n),r:b.r,t:Number.isFinite(b.t)?b.t:0}));
   if(validObj(nt.iv))for(const[k,v]of Object.entries(nt.iv))if(dayKey.test(k)&&typeof v==='string'&&v)d.notes.iv[k]=v.slice(0,5000);
   if(validObj(nt.recall))for(const[k,v]of Object.entries(nt.recall))if(dayKey.test(k)&&typeof v==='string'&&v)d.notes.recall[k]=v.slice(0,5000);
   if(validObj(nt.steps))for(const[k,v]of Object.entries(nt.steps))if(dayKey.test(k)&&Array.isArray(v))d.notes.steps[k]=v.slice(0,12).map(b=>b===true);
@@ -1779,6 +1790,70 @@ setInterval(()=>{
   const t=today();state.notes.tday[t]=Math.min(1440,(state.notes.tday[t]||0)+1);
   const k=timeDay();if(k&&!state.days[k]?.completed)state.notes.time[k]=(state.notes.time[k]||0)+1;
   persistSoon()},15000);
+/* ---------- focus blocks: FOCUS_MIN minutes of study, FOCUS_REST of rest; leaving the site for over a minute breaks the block ----------
+   A block runs on the wall clock and is a record (notes.focus: date → blocks), so it reaches the database. The page counts as left
+   when it is hidden or its window loses focus (another tab, another app). A short absence only moves the end of the block; one
+   absence longer than FOCUS_GRACE seconds breaks it — a broken or stopped block does not count. A link of the site to Stepik or to a
+   guide of «Материалы» gives one absence of up to FOCUS_ALLOW minutes that counts as study. While present, the block banks its time every 30 s,
+   so a reload or a closed tab resumes it (or breaks it, if the page was away for longer than the grace). */
+const FOCUS_MIN=25,FOCUS_REST=5,FOCUS_GRACE=60,FOCUS_ALLOW=10;
+const FOCUS_HOSTS=new Set(['stepik.org',...RES.map(r=>{try{return new URL(r.url).hostname}catch(e){return''}}).filter(Boolean)]);
+const FOCUS={away:0,allow:0,rest:0};  /* away: the page was left at (ms); allow: an allowed absence lasts until (ms); rest: the break ends at (ms) */
+const focusDay=d=>state.notes.focus[d]||[];
+const focusRun=()=>{const l=focusDay(today()),b=l[l.length-1];return b&&b.r==='run'?b:null};
+const focusDone=d=>focusDay(d).filter(b=>b.r==='done');
+const focusMins=d=>focusDone(d).reduce((a,b)=>a+b.m,0);
+const focusSec=b=>b.f+(FOCUS.away?0:Math.max(0,(Date.now()-b.t)/1000));
+const mmss=x=>{x=Math.max(0,Math.ceil(x));return`${Math.floor(x/60)}:${String(x%60).padStart(2,'0')}`};
+const secs=x=>x<60?`${x} с`:`${Math.floor(x/60)} мин${x%60?` ${x%60} с`:''}`;
+function focusBank(b){const now=Date.now();b.f=Math.min(b.m*60,b.f+Math.max(0,(now-b.t)/1000));b.t=now}
+/* the timer changes the header, and «Сегодня» unless one is typing there: a lesson being written is never re-painted under the fingers */
+function focusRepaint(){hud();if(view==='today'&&!document.activeElement?.closest?.('input,textarea,select'))render()}
+function focusStart(){
+  if(focusRun())return;const now=Date.now();
+  (state.notes.focus[today()]??=[]).push({s:now,m:FOCUS_MIN,f:0,a:0,n:0,r:'run',t:now});FOCUS.away=0;FOCUS.allow=0;FOCUS.rest=0;
+  persist();render();toast(`Фокус-блок: ${FOCUS_MIN} минут. Уход с сайта больше чем на минуту сорвёт его.`,'clock')}
+async function focusStop(){const b=focusRun();if(!b)return;
+  if(!await askConfirm({title:'Остановить блок?',text:'Остановленный блок не засчитывается.',ok:'Остановить'}))return;
+  if(!FOCUS.away)focusBank(b);b.r='stop';persist();render();toast('Блок остановлен и не засчитан.')}
+function focusLeave(){const b=focusRun();if(!b||FOCUS.away)return;const now=Date.now();
+  focusBank(b);FOCUS.away=now;if(now>=FOCUS.allow)b.n++;persistSoon()}
+function focusBack(){const b=focusRun();if(!b||!FOCUS.away)return;const now=Date.now(),from=FOCUS.away;FOCUS.away=0;
+  /* the part of the absence inside an allowed window (Stepik or a guide opened from the site) is study */
+  const okTill=Math.min(now,Math.max(from,FOCUS.allow)),gone=Math.round((now-okTill)/1000);FOCUS.allow=0;  /* one link — one absence */
+  b.f=Math.min(b.m*60,b.f+(okTill-from)/1000);b.a+=gone;b.t=now;
+  if(gone>FOCUS_GRACE){b.r='broken';persist();focusRepaint();toast(`Блок сорван: тебя не было на сайте ${secs(gone)}. Он не засчитан.`);return}
+  persistSoon();if(gone>=5)toast(`Ты уходил на ${secs(gone)} — блок продлён на это время.`)}
+/* after a reload or on another device: a block left for longer than the grace is broken; older days' unfinished blocks are stopped */
+function focusResume(){const t=today();let any=false;
+  for(const[d,l]of Object.entries(state.notes.focus))if(d!==t)for(const b of l)if(b.r==='run'){b.r='stop';any=true}
+  const b=focusRun();if(b){const gone=Math.round((Date.now()-b.t)/1000);
+    if(gone>FOCUS_GRACE){b.r='broken';b.a+=gone;toast(`Блок сорван: тебя не было на сайте ${secs(gone)}. Он не засчитан.`)}else{b.a+=gone;b.t=Date.now()}any=true}
+  if(any){persist();focusRepaint()}}
+function focusPill(){const b=focusRun();
+  if(b)return`<button class="focus-pill run" type="button" data-focus-open aria-label="Фокус-блок: осталось">${icon('clock')}<span class="num" data-focus-left>${mmss(b.m*60-focusSec(b))}</span></button>`;
+  if(FOCUS.rest>Date.now())return`<button class="focus-pill rest" type="button" data-focus-open aria-label="Отдых">${icon('clock')}<span class="num" data-focus-left>${mmss((FOCUS.rest-Date.now())/1000)}</span></button>`;
+  return''}
+function focusRow(){const b=focusRun(),t=today(),done=focusDone(t).length,broken=focusDay(t).filter(x=>x.r==='broken').length;
+  const stat=`<span class="xs muted">Сегодня ${done} ${plural(done,'блок','блока','блоков')}${done?` · ${hm(done*FOCUS_MIN)}`:''}${broken?` · сорвано ${broken}`:''}</span>`;
+  if(b)return`<div class="focus-row"><span class="focus-now">${icon('clock')} Фокус: осталось <b class="num" data-focus-left>${mmss(b.m*60-focusSec(b))}</b></span><button class="btn btn-sm" type="button" data-focus="stop">Остановить</button>${stat}</div>`;
+  const rest=FOCUS.rest>Date.now();
+  return`<div class="focus-row">${rest?`<span class="focus-now">${icon('clock')} Отдых <b class="num" data-focus-left>${mmss((FOCUS.rest-Date.now())/1000)}</b></span>`:''}<button class="btn btn-sm" type="button" data-focus="start">${icon('clock')} ${rest?'Начать блок сейчас':`Фокус-блок · ${FOCUS_MIN} мин`}</button>${stat}</div>`}
+setInterval(()=>{
+  const b=focusRun(),now=Date.now();
+  if(b&&!FOCUS.away){
+    if(focusSec(b)>=b.m*60){b.f=b.m*60;b.t=now;b.r='done';FOCUS.rest=now+FOCUS_REST*60000;persist();focusRepaint();sfx('level');toast(`Блок засчитан: ${b.m} минут. Отдых ${FOCUS_REST} минут.`,'check');return}
+    if(now-b.t>30000){focusBank(b);persistSoon()}}
+  if(FOCUS.rest&&now>=FOCUS.rest){FOCUS.rest=0;focusRepaint();sfx('coin');toast('Отдых окончен — начни следующий блок.','clock');return}
+  for(const el of document.querySelectorAll('[data-focus-left]'))el.textContent=b?mmss(b.m*60-focusSec(b)):mmss((FOCUS.rest-now)/1000);
+},1000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){if(document.hasFocus())focusBack()}else focusLeave()});
+window.addEventListener('blur',focusLeave);
+window.addEventListener('focus',()=>{if(document.visibilityState==='visible')focusBack()});
+window.addEventListener('pagehide',()=>{const b=focusRun();if(b&&!FOCUS.away){focusBank(b);persist()}});
+/* Stepik and the guides of «Материалы» opened from the site: the time there counts as study for FOCUS_ALLOW minutes */
+document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a||!focusRun())return;let h='';try{h=new URL(a.href,location.href).hostname}catch(err){}
+  if(FOCUS_HOSTS.has(h))FOCUS.allow=Date.now()+FOCUS_ALLOW*60000},true);
 /* the AI mentor writes the journal of every day recorded automatically (one at a time; the record is replaced by its text) */
 const AJ={busy:false,failed:{}};
 async function aiJournals(){
@@ -1827,10 +1902,10 @@ const avgInd=p=>{const l=completed().filter(x=>x.w.phase===p.id&&x.log.independe
 let planEdit=false;
 const planOf=d=>state.plan?.[d]||0;
 const factMin=d=>Object.values(state.days).filter(l=>l.date===d).reduce((a,l)=>a+(Number(l.minutes)||0),0);
-const hm=m=>m%60?`${Math.floor(m/60)} ч ${m%60} мин`:`${m/60} ч`;
+const hm=m=>m<60?`${m} мин`:m%60?`${Math.floor(m/60)} ч ${m%60} мин`:`${m/60} ч`;
 function planBox(){
-  const t=today(),h=planOf(t),f=factMin(t);
-  if(h&&!planEdit)return`<div class="plan-line">${icon('clock')}<span>План на сегодня: <b>${h} ч</b>${f?` · в журнале ${hm(f)}${f>=h*60?' ✓':''}`:''}</span><button class="btn btn-sm btn-ghost" type="button" data-plan-edit>Изменить</button></div>`;
+  const t=today(),h=planOf(t),f=factMin(t),fm=focusMins(t);
+  if(h&&!planEdit)return`<div class="plan-line">${icon('clock')}<span>План на сегодня: <b>${h} ч</b>${fm?` · фокус ${hm(fm)}${fm>=h*60?' ✓':''}`:''}${f?` · в журнале ${hm(f)}${f>=h*60?' ✓':''}`:''}</span><button class="btn btn-sm btn-ghost" type="button" data-plan-edit>Изменить</button></div>`;
   return`<div class="plan-box"><b>${icon('clock')} Сколько часов учишься сегодня?</b><p class="xs muted">Обязательно до начала квеста. Не меньше ${PLAN_MIN} часов — сколько больше, решаешь сам. Фактическое время записываешь в журнале дня.</p>
     <div class="plan-chips">${PLAN_PICK.map(n=>`<button class="btn btn-sm${n===h?' on':''}" type="button" data-plan="${n}" aria-pressed="${n===h}">${n} ч</button>`).join('')}<label class="plan-own"><span class="sr">Своё число часов</span><input type="number" id="planOwn" min="${PLAN_MIN}" max="${PLAN_MAX}" step="1" placeholder="${PLAN_MIN}–${PLAN_MAX}" value="${h&&!PLAN_PICK.includes(h)?h:''}"></label><button class="btn btn-sm" type="button" data-plan-own>Сохранить</button></div></div>`}
 function setPlan(h){h=Number(h);if(!Number.isInteger(h)||h<PLAN_MIN||h>PLAN_MAX){toast(`Часы — целое число от ${PLAN_MIN} до ${PLAN_MAX}.`);return}
@@ -1920,13 +1995,13 @@ const realm=p=>WORLDS[p-1].realm;
 /* ---------- HUD & navigation ---------- */
 function hud(){
   /* «Мои курсы»: the level and the streak belong to each course and are shown on its card */
-  if(view==='courses'){$('#hudStats').innerHTML=`<button class="icon-btn hide-s" data-action="theme" aria-label="${isDark()?'Включить светлую тему':'Включить тёмную тему'}">${icon(isDark()?'sun':'moon')}</button>${acctBtn()}`;return}
+  if(view==='courses'){$('#hudStats').innerHTML=`${focusPill()}<button class="icon-btn hide-s" data-action="theme" aria-label="${isDark()?'Включить светлую тему':'Включить тёмную тему'}">${icon(isDark()?'sun':'moon')}</button>${acctBtn()}`;return}
   const x=xpParts().total,lv=levelInfo(x),sk=streaks(),st=sk.cur,stTip=`Учебных дней подряд: ${st}. День засчитывается, когда решено ${STREAK_GOAL} задач на код (тестовые вопросы не считаются); выходные серию не сбрасывают. Сегодня решено: ${Math.min(sk.today,99)} из ${STREAK_GOAL}.`;
   $('#hudStats').innerHTML=`<button class="lvl" data-view="log" data-anchor="achievements" aria-label="Уровень ${lv.L}, ${x} XP, звание «${esc(rank())}». Открыть достижения">
       <span class="lvl-gem" id="lvlGem">${gem()}<b>${lv.L}</b></span>
       <span class="lvl-info"><small><b>${esc(rank())}</b><span class="num">${num(lv.into)}/${num(lv.need)} XP</span></small><span class="meter gold"><span style="width:${(lv.pct*100).toFixed(1)}%"></span></span></span></button>
     <button class="streak ${st?'on':''} ${sk.today>=STREAK_GOAL?'today':''}" type="button" data-action="streak" title="${stTip} Открыть календарь серии." aria-label="${stTip} Открыть календарь серии.">${icon('flame')}<span class="num">${st}</span>${sk.today<STREAK_GOAL?`<small class="num">${sk.today}/${STREAK_GOAL}</small>`:''}</button>
-    <button class="icon-btn hide-s" data-action="theme" aria-label="${isDark()?'Включить светлую тему':'Включить тёмную тему'}">${icon(isDark()?'sun':'moon')}</button>
+    ${focusPill()}<button class="icon-btn hide-s" data-action="theme" aria-label="${isDark()?'Включить светлую тему':'Включить тёмную тему'}">${icon(isDark()?'sun':'moon')}</button>
     ${acctBtn()}`;
 }
 function nav(){
@@ -2094,7 +2169,7 @@ function viewToday(){
     <aside class="quest-side">
       <div class="stack"><span class="eyebrow">${icon('cal')} ${period(w)} · ${completeCount(w)}/5</span><b style="font-size:17px;line-height:1.35">${esc(w.title)}</b>
         <div><div class="pips">${pips}</div><div class="pips-label"><span>Д1</span><span>Д2</span><span>Д3</span><span>Д4</span><span>Босс</span></div></div></div>
-      ${planBox()}${planOf(today())?`<div class="quest-cta">${cta}</div>`:''}
+      ${planBox()}${planOf(today())?`${focusRow()}<div class="quest-cta">${cta}</div>`:''}
       <p class="xs muted">Неделя выбирается вручную. Дата не переводит тебя на следующий уровень.</p>
     </aside></section>
   <div class="grid-2">
@@ -2254,7 +2329,7 @@ function viewRules(){
   return`<header class="view-head"><span class="eyebrow">${icon('dice')} Режим · помощь · оценка</span><h1>Правила игры</h1><p class="lead">Каждый день начинается с плана: сколько часов учишься сегодня (не меньше ${PLAN_MIN}). Календарь задаёт ориентир, дальше переводят самостоятельное решение, объяснение и подтверждённое повторение.</p></header>
   <div class="grid-2">
     <section class="panel stack plan-rule"><h2>${icon('clock')} План часов на день · обязательно</h2>
-      <ol class="steps"><li><span><b>Каждый учебный день сам решаешь, сколько учишься:</b> 4, 5, 6, 8, 10 часов — сколько выберешь, но <b>не меньше ${PLAN_MIN} часов</b>.</span></li><li><span><b>Записываешь план до начала:</b> на «Сегодня» выбираешь часы — пока план не выбран, кнопка квеста не появляется. План можно поменять в течение дня.</span></li><li><span><b>В журнале дня — факт:</b> сколько минут реально занимался (без перерывов). «Сегодня» показывает план и сколько уже записано.</span></li><li><span><b>Не учебный день</b> (болезнь, отъезд) — просто день без плана, а не план меньше ${PLAN_MIN} часов. Пропуск не возмещается двойной нагрузкой.</span></li></ol>
+      <ol class="steps"><li><span><b>Каждый учебный день сам решаешь, сколько учишься:</b> 4, 5, 6, 8, 10 часов — сколько выберешь, но <b>не меньше ${PLAN_MIN} часов</b>.</span></li><li><span><b>Записываешь план до начала:</b> на «Сегодня» выбираешь часы — пока план не выбран, кнопка квеста не появляется. План можно поменять в течение дня.</span></li><li><span><b>В журнале дня — факт:</b> сколько минут реально занимался (без перерывов). «Сегодня» показывает план и сколько уже записано.</span></li><li><span><b>Фокус-блоки</b> — на «Сегодня»: ${FOCUS_MIN} минут учёбы и ${FOCUS_REST} минут отдыха, таймер виден в шапке. Уход с сайта больше чем на минуту срывает блок — он не засчитывается; короткий уход только продлевает блок. Ссылка сайта на Stepik или на документацию из «Материалов» даёт ${FOCUS_ALLOW} минут вне сайта.</span></li><li><span><b>Не учебный день</b> (болезнь, отъезд) — просто день без плана, а не план меньше ${PLAN_MIN} часов. Пропуск не возмещается двойной нагрузкой.</span></li></ol>
       <div class="note">Часы не переводят на следующую неделю и не отмечают будущие темы сами: переход — по результатам проверки недели.</div></section>
     <section class="panel stack"><h2>Как распределить часы</h2><h3>Первые 4 часа</h3>${scheduleHtml()}<p class="formhint">В них 20 минут перерывов; в журнал записывай работу без перерывов. При плане 4 часа в день за 44 недели набирается 880 часов.</p>
       <h3>Если в плане больше 4 часов</h3>${scheduleHtml('more')}<p class="small"><b>+1 час</b> — разбор нерешённых задач дня, <b>+2 часа</b> — следующий урок курса или новый вариант проекта без подсказок, дальше — повторение по памяти и задачи. Перерыв 10–15 минут каждые 45–50 минут.</p><div class="note">Если обязательные задачи не получаются, дополнительное время уходит на их разбор, а не на новые темы.</div></section>
@@ -2999,8 +3074,8 @@ function streakHtml(){
     cells.push(`<button class="sk-day${hit?' hit':n?' part':''}${d>t?' fut':''}${wd===0||wd===6?' we':''}${pz.has(d)?' pz':''}${d===t?' now':''}${d===STK.sel?' sel':''}${lp?' lp':''}${ln?' ln':''}" type="button" data-streak-day="${d}" ${d>t?'disabled':''} style="--p:${Math.min(1,n/STREAK_GOAL).toFixed(2)}" aria-label="${fmtDay(d)}: решено задач на код ${n}${hit?', цель выполнена':''}"><span class="sk-mark">${hit?icon('flame'):n?`<b>${n}</b>`:''}</span><span class="sk-n">${dd}</span></button>`)}
   const sel=STK.sel&&monthOf(STK.sel)===mon?STK.sel:'';
   let det='';
-  if(sel){const list=streakDayTasks(sel),n=by.get(sel)||0,ph=planOf(sel),site=state.notes.tday[sel]||0;
-    det=`<div class="sk-detail"><b>${fmtDay(sel)}</b> · решено задач на код: ${n}${n>=STREAK_GOAL?' — цель выполнена':` из ${STREAK_GOAL}`}${site?` · на сайте ${hm(site)}`:''}${ph?` · план ${ph} ч`:''}
+  if(sel){const list=streakDayTasks(sel),n=by.get(sel)||0,ph=planOf(sel),site=state.notes.tday[sel]||0,fb=focusDone(sel).length,fx=focusDay(sel).filter(b=>b.r==='broken').length;
+    det=`<div class="sk-detail"><b>${fmtDay(sel)}</b> · решено задач на код: ${n}${n>=STREAK_GOAL?' — цель выполнена':` из ${STREAK_GOAL}`}${site?` · на сайте ${hm(site)}`:''}${ph?` · план ${ph} ч`:''}${fb||fx?` · фокус-блоков ${fb}${fb?` (${hm(focusMins(sel))})`:''}${fx?`, сорвано ${fx}`:''}`:''}
       ${list.length?`<ul>${list.slice(0,12).map(x=>`<li>${esc(x)}</li>`).join('')}${list.length>12?`<li>…и ещё ${list.length-12}</li>`:''}</ul>`:'<p class="small muted">В этот день задач на код не решено.</p>'}</div>`}
   return`<div class="band" style="--wc:#F26B1F"></div>
   <div class="sheet-head"><div class="t"><span class="eyebrow">${icon('flame')} Серия · дни подряд</span><h2 id="streakTitle">${sk.cur} ${plural(sk.cur,'день','дня','дней')} подряд</h2></div>${closeBtn('streakDialog')}</div>
@@ -3394,7 +3469,7 @@ const cloud={on:false,col:null,last:{},timer:0,busy:false,dirty:false,unsub:null
 const cj=x=>JSON.stringify(x,(k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.keys(v).sort().map(key=>[key,v[key]])):v);
 function h53(s){let a=0xdeadbeef,b=0x41c6ce57;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909);b=Math.imul(b^(b>>>16),2246822507)^Math.imul(a^(a>>>13),3266489909);return(4294967296*(2097151&b)+(a>>>0)).toString(36)}
 const sigOf=v=>v===undefined?'':h53(cj(v));
-const MERGE_ONE=['start','activeWeek','theme','pauses'],MERGE_MAPS=['days','reviews','quiz','tasks','scores','gates','passed','plan'],WEEK_NOTES=['recall','steps','code','journal','seen','ai','iv','time'],MERGE_NOTES=[...WEEK_NOTES,'roadmap','st','exam','tday','rv'];
+const MERGE_ONE=['start','activeWeek','theme','pauses'],MERGE_MAPS=['days','reviews','quiz','tasks','scores','gates','passed','plan'],WEEK_NOTES=['recall','steps','code','journal','seen','ai','iv','time'],MERGE_NOTES=[...WEEK_NOTES,'roadmap','st','exam','tday','rv','focus'];
 /* a signature keeps one short hash per record: enough to tell which side changed it since the last agreed version */
 function signature(s){const o={};for(const k of MERGE_ONE)o[k]=sigOf(s[k]);for(const k of MERGE_MAPS){o[k]={};for(const[key,v]of Object.entries(s[k]||{}))o[k][key]=sigOf(v)}for(const k of MERGE_NOTES){o['n.'+k]={};for(const[key,v]of Object.entries(s.notes?.[k]||{}))o['n.'+k][key]=sigOf(v)}return o}
 /* b: hash in the last agreed version; l, r: this device and the storage. Changed on one side → that side; on both → the later save */
@@ -3433,9 +3508,10 @@ function splitDocs(s){
   if(Object.keys(s.notes?.exam||{}).length)docs.core.exam=s.notes.exam;
   if(Object.keys(s.notes?.tday||{}).length)docs.core.tday=s.notes.tday;
   if(Object.keys(s.notes?.rv||{}).length)docs.core.rv=s.notes.rv;
+  if(Object.keys(s.notes?.focus||{}).length)docs.core.focus=s.notes.focus;
   return docs}
 function joinDocs(docs){const c=docs.core;if(!c)return null;
-  const x={version:1,start:c.start,activeWeek:c.activeWeek,theme:c.theme,pauses:c.pauses||[],gates:c.gates||{},passed:c.passed||{},scores:c.scores||{},plan:c.plan||{},days:{},reviews:{},quiz:{},tasks:{},notes:{recall:{},steps:{},code:{},journal:{},seen:{},ai:{},iv:{},roadmap:{...(c.roadmap||{})},st:{...(c.st||{})},time:{},tday:{...(c.tday||{})},exam:{...(c.exam||{})},rv:{...(c.rv||{})}}};
+  const x={version:1,start:c.start,activeWeek:c.activeWeek,theme:c.theme,pauses:c.pauses||[],gates:c.gates||{},passed:c.passed||{},scores:c.scores||{},plan:c.plan||{},days:{},reviews:{},quiz:{},tasks:{},notes:{recall:{},steps:{},code:{},journal:{},seen:{},ai:{},iv:{},roadmap:{...(c.roadmap||{})},st:{...(c.st||{})},time:{},tday:{...(c.tday||{})},exam:{...(c.exam||{})},rv:{...(c.rv||{})},focus:{...(c.focus||{})}}};
   const put=(into,from)=>{for(const[key,v]of Object.entries(from||{}))if(v===null)delete into[key];else into[key]=v};
   put(x.notes.ai,c.aiu);
   const add=d=>{if(d)for(const k of['days','reviews','quiz','tasks'])put(x[k],d[k])};
@@ -3840,6 +3916,7 @@ document.addEventListener('click',e=>{
   if(e.target.closest('[data-auth-continue]')){enterApp();return}
   if(e.target.closest('.toc-day'))tocToggle(false);
   
+  const fo=e.target.closest('[data-focus],[data-focus-open]');if(fo){if(fo.dataset.focus==='start')focusStart();else if(fo.dataset.focus==='stop')focusStop();else{closeAllDialogs();go('today')}return}
   const ls=e.target.closest('[data-ls-open],[data-ls-back],[data-ls-step],[data-ls-week],[data-ls-answer],[data-ls-check],[data-ls-run],[data-ls-hint],[data-ls-preset],[data-ls-retry],[data-ls-move]');if(ls){if(!ls.disabled)lsClick(ls);return}
   const pl=e.target.closest('[data-plan],[data-plan-own],[data-plan-edit]');if(pl){if(pl.dataset.plan)setPlan(pl.dataset.plan);else if('planOwn'in pl.dataset)setPlan($('#planOwn')?.value);else{planEdit=true;render()}return}
   const goTo=e.target.closest('[data-go]');if(goTo){closeDlg('weekDialog');location.hash=goTo.dataset.go;return}
@@ -4621,7 +4698,7 @@ function boot(data){
 function startApp(m=null){
   /* the weeks with material: their lessons know their steps and checks */
   if(location.protocol!=='file:')for(const n of new Set([state.activeWeek,m?.n].filter(n=>hasContent(n))))loadContent(n).then(()=>{if(view==='today')render();else lessonChrome()}).catch(()=>{});
-  cloudInit();srvInit();lsIndexLoad();
+  cloudInit();srvInit();lsIndexLoad();focusResume();
 }
 const hot=window.claude&&window.claude.hot;
 try{hot?.snapshot?.(()=>({view,lesson:lesson?{n:lesson.n,i:lesson.i,step:lesson.step}:null,scrollY:window.scrollY}))}catch(e){}
