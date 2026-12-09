@@ -774,24 +774,47 @@ function settingsHtml() {
     <label class="small check"><input type="checkbox" data-input="gSound"${state.game.set.sound !== false ? ' checked' : ''}> Звуки игры</label>
   </div>`;
 }
-/* тема — настройка аккаунта (/api/prefs), общая для всех курсов: 'system' | 'light' | 'dark'.
-   Поле theme в *_ui — только кэш, тот же, что у главной: из него тема ставится до ответа сервера и не мигает. */
+/* тема — настройка аккаунта (/api/prefs), одна на все курсы: 'system' | 'light' | 'dark'. Как у главной (prefsSync в index.html):
+   копия — в *_ui.theme, чтобы страница сразу открывалась в своей теме; изменение ждёт в ui.prefsDirty.theme, пока его не примет
+   сервер, и ответ сервера его не перетирает. Остальные ключи *_ui (звуки, вид карты…) — главной страницы, их здесь не трогаем. */
+const UIKEY = MAIN + '_ui', THEMES = ['system', 'light', 'dark'];
+const readUi = () => readJson(UIKEY) || {};
+const writeUi = ui => { try { localStorage.setItem(UIKEY, JSON.stringify(ui)); } catch (e) { /* копия не записалась */ } };
 function applyTheme(theme) {
-  if (theme === 'light' || theme === 'dark') document.documentElement.setAttribute('data-theme', theme);
-  else document.documentElement.removeAttribute('data-theme');
-  const ui = readJson(MAIN + '_ui') || {};
-  if (ui.theme !== theme) try { localStorage.setItem(MAIN + '_ui', JSON.stringify({ ...ui, theme })); } catch (e) { /* только кэш */ }
+  const root = document.documentElement;
+  if (theme === 'light' || theme === 'dark') root.setAttribute('data-theme', theme); else root.removeAttribute('data-theme');
+  for (const m of document.querySelectorAll('meta[name="theme-color"]')) {
+    m.dataset.auto ??= m.content;
+    m.content = theme === 'dark' ? '#161617' : theme === 'light' ? '#FAFAFC' : m.dataset.auto;
+  }
   paintHud();
 }
 function toggleTheme() {
-  const next = isDark() ? 'light' : 'dark';
-  applyTheme(next);
-  if (REMOTE) api('/api/prefs', { method: 'PUT', body: { prefs: { theme: next } } });
+  const theme = isDark() ? 'light' : 'dark', ui = readUi();
+  writeUi({ ...ui, theme, prefsDirty: { ...(ui.prefsDirty || {}), theme: true } });
+  applyTheme(theme);
+  prefsSync();
 }
-async function loadPrefs() {
+let prefsBusy = false, prefsAgain = false;
+async function prefsSync() {
   if (!REMOTE) return;
-  const r = await api('/api/prefs'), theme = r.ok ? (r.data?.prefs || r.data)?.theme : null;
-  if (['system', 'light', 'dark'].includes(theme) && theme !== ((readJson(MAIN + '_ui') || {}).theme || 'system')) applyTheme(theme);
+  if (prefsBusy) { prefsAgain = true; return; } // переключили ещё раз, пока запрос в пути: отправить после него
+  prefsBusy = true;
+  try {
+    let ui = readUi(), r;
+    if (ui.prefsDirty?.theme && THEMES.includes(ui.theme)) {
+      const sent = ui.theme;
+      r = await api('/api/prefs', { method: 'PUT', body: { prefs: { theme: sent } } });
+      ui = readUi();
+      if (r.ok && ui.theme === sent && ui.prefsDirty) { delete ui.prefsDirty.theme; writeUi(ui); }
+    } else r = await api('/api/prefs');
+    const theme = r.ok ? r.data?.prefs?.theme : undefined;
+    ui = readUi();
+    if (THEMES.includes(theme) && !ui.prefsDirty?.theme && ui.theme !== theme) { writeUi({ ...ui, theme }); applyTheme(theme); }
+  } catch (e) { /* в следующий раз */ } finally {
+    prefsBusy = false;
+    if (prefsAgain) { prefsAgain = false; prefsSync(); }
+  }
 }
 const level = () => { const l = rec('w0:writing').result?.level; return !l ? 'A1' : l === 'A0' ? 'A1' : l === 'C1' ? 'B2' : l; };
 
@@ -2275,11 +2298,12 @@ function boot() {
     else if (e.key === 'Enter' && !e.target.closest('button, a') && game.answered && !game.answered.ok && game.mode !== 'blitz') { e.preventDefault(); nextGame(); }
   });
   addEventListener('hashchange', () => { render(); window.scrollTo(0, 0); });
-  addEventListener('online', () => { push(); flushAudio(); });
-  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') pull(); else push(); });
+  addEventListener('online', () => { push(); flushAudio(); prefsSync(); });
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { pull(); prefsSync(); } else push(); });
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
   render();
-  loadPrefs();
+  applyTheme(readUi().theme); // строка состояния телефона — в цвет темы, как на главной
+  prefsSync();
   pull().then(flushAudio); // голосовые, которые не успели уйти на сервер, — после записей курса
 }
 
