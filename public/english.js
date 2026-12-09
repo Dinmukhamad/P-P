@@ -121,6 +121,7 @@ const errorText = r => typeof r.data?.detail === 'string' ? r.data.detail
   : 'Нет связи с сервером. Бесплатный сервер просыпается до минуты — попробуй ещё раз.';
 async function ai(path, body, button) {
   if (!REMOTE) { toast('ИИ работает на сайте после входа.'); return null; }
+  if (enOnly() && body && !body.lang) body = { ...body, lang: 'en' }; // режим без русского: объяснения — простым английским
   const label = button?.innerHTML;
   if (button) { button.disabled = true; button.textContent = 'Думаю…'; }
   const r = await api('/api/en/' + path, { method: 'POST', body });
@@ -529,14 +530,14 @@ async function paintVoice(key) {
 function checkHtml(c, kind) {
   if (kind === 'phrase') {
     return `<div class="stack"><p class="diff">${c.marks.map(m => `<span class="${m.ok ? 'ok' : 'miss'}">${esc(m.w)}</span>`).join(' ')} <span class="badge ${c.score >= 90 ? 'ok' : 'now'}">${c.score}%</span></p>
-      <p class="small muted">Распознано: «${esc(c.heard)}»</p><p class="small">${esc(c.verdict)}</p>
-      ${c.sounds.map(x => `<div class="fix"><span><b>${esc(x.word)}</b> ${x.heard ? `→ распознано «${esc(x.heard)}»` : '→ не распознано'}</span><span class="small">${esc(x.tip)}</span></div>`).join('')}
-      ${c.focus ? `<p class="small"><b>Попробуй:</b> ${esc(c.focus)}</p>` : ''}</div>`;
+      <p class="small muted">Распознано: «${esc(c.heard)}»</p><p class="small">${tx(c.verdict)}</p>
+      ${c.sounds.map(x => `<div class="fix"><span><b>${esc(x.word)}</b> ${x.heard ? `→ распознано «${esc(x.heard)}»` : '→ не распознано'}</span><span class="small">${tx(x.tip)}</span></div>`).join('')}
+      ${c.focus ? `<p class="small"><b>Попробуй:</b> ${tx(c.focus)}</p>` : ''}</div>`;
   }
   return `<div class="stack"><p class="small muted">Распознано${c.words ? ` (${c.words} ${plural(c.words, 'слово', 'слова', 'слов')}${c.wpm ? `, ${c.wpm} в минуту` : ''})` : ''}: «${esc(c.heard)}»</p>
-    <p>${esc(c.summary)}</p>${c.mistakes.length ? c.mistakes.map(fixHtml).join('') : '<div class="note ok">Серьёзных ошибок нет.</div>'}
+    <p>${tx(c.summary)}</p>${c.mistakes.length ? c.mistakes.map(fixHtml).join('') : '<div class="note ok">Серьёзных ошибок нет.</div>'}
     <h3>Как сказать лучше</h3><div class="line"><button class="say" data-act="say" data-text="${esc(c.better)}" aria-label="Прослушать">${icon('sound')}</button><p class="quote">${esc(c.better)}</p></div>
-    ${c.focus ? `<p class="small"><b>Дальше:</b> ${esc(c.focus)}</p>` : ''}${c.mistakes.length ? '<p class="small muted">Ошибки добавлены в карточки.</p>' : ''}</div>`;
+    ${c.focus ? `<p class="small"><b>Дальше:</b> ${tx(c.focus)}</p>` : ''}${c.mistakes.length ? '<p class="small muted">Ошибки добавлены в карточки.</p>' : ''}</div>`;
 }
 async function checkVoice(key, button) {
   const v = voiceTasks[key], meta = voiceMeta(key);
@@ -912,11 +913,28 @@ function paintProgress() {
 }
 
 /* вопрос с вариантами: отвечают один раз */
+/* Режим без русского (миры 4–6: у недели "lang": "en"): задания и разбор — простым английским, у главных текстов кнопка RU —
+   перевод по нажатию (/api/en/translate). Переводы — на время открытой страницы. */
+const enOnly = () => ctx?.week?.lang === 'en';
+const translations = new Map();
+const ruBtn = text => enOnly() && String(text || '').trim() ? `<button class="tr-btn" type="button" data-act="toRu" data-text="${esc(text)}" aria-label="Перевести на русский" title="Перевести на русский">RU</button>` : '';
+const tx = text => esc(text) + ruBtn(text);
+const txmd = text => md(text) + ruBtn(text);
+async function translateTask(button) {
+  const text = button.dataset.text, shown = button.nextElementSibling;
+  if (shown?.classList.contains('tr-ru')) { shown.hidden = !shown.hidden; return; }
+  const box = document.createElement('span');
+  box.className = 'tr-ru'; box.textContent = 'Перевожу…';
+  button.after(box);
+  let ru = translations.get(text);
+  if (!ru) { ru = (await ai('translate', { text: text.slice(0, 2000) }, null))?.ru; if (ru) translations.set(text, ru); }
+  if (ru) box.innerHTML = md(ru); else box.remove();
+}
 function choiceHtml(key, i, q, chosen, why = true) {
   const answered = chosen !== undefined;
   return `<div class="q"><b>${esc(q.q)}</b>${q.opts.map((o, j) =>
     `<button class="opt ${answered ? (j === q.a ? 'right' : j === chosen ? 'wrong' : '') : ''}" data-act="choose" data-key="${esc(key)}" data-i="${i}" data-j="${j}"${answered ? ' disabled' : ''}>${esc(o)}</button>`).join('')}
-    ${answered && why && q.why ? `<p class="small muted">${esc(q.why)}</p>` : ''}</div>`;
+    ${answered && why && q.why ? `<p class="small muted">${tx(q.why)}</p>` : ''}</div>`;
 }
 
 /* диктант: сравнение по словам (наибольшая общая последовательность) */
@@ -1056,7 +1074,7 @@ function repaint(el, html) {
 const talks = {}, sending = {}; // sending: реплика, которая сейчас у ИИ, — переживает перерисовку страницы
 function talkShell(el, key, talk, { boss = false, lvl = level() } = {}) {
   talks[key] = { talk, boss, lvl };
-  el.innerHTML = `<div class="note"><b>${esc(talk.title)}.</b> ${esc(talk.goal)}</div>
+  el.innerHTML = `<div class="note"><b>${esc(talk.title)}.</b> ${tx(talk.goal)}</div>
     ${talk.hints && !boss ? `<details><summary>Фразы-подсказки</summary><div class="chips">${talk.hints.map(h => `<button class="chip" data-act="hint" data-key="${esc(key)}" data-text="${esc(h)}">${esc(h)}</button>`).join('')}</div></details>` : ''}
     <div class="chat" id="chat-${esc(key)}"></div>
     <div class="compose"><textarea id="say-${esc(key)}" rows="2" maxlength="500" data-enter="send" data-key="${esc(key)}" lang="en" placeholder="Ответь по-английски"></textarea>
@@ -1088,12 +1106,12 @@ function paintTalk(key, follow = false) {
   after.innerHTML = html;
   if (follow) chat.lastElementChild?.scrollIntoView?.({ block: 'nearest' }); // только за новой репликой, не при открытии страницы
 }
-const fixHtml = m => `<div class="fix"><span><s>${esc(m.said)}</s> → <b>${esc(m.better)}</b></span><span class="small muted">${esc(m.why || '')}${m.kind ? ` · ${esc(m.kind)}` : ''}</span></div>`;
+const fixHtml = m => `<div class="fix"><span><s>${esc(m.said)}</s> → <b>${esc(m.better)}</b></span><span class="small muted">${tx(m.why || '')}${m.kind ? ` · ${esc(m.kind)}` : ''}</span></div>`;
 function reportHtml(r) {
-  return `<div class="stack"><p>${esc(r.summary)}</p>
+  return `<div class="stack"><p>${tx(r.summary)}</p>
     ${r.mistakes.length ? `<h3>Ошибки</h3>${r.mistakes.map(fixHtml).join('')}` : '<div class="note ok">Серьёзных ошибок нет.</div>'}
     ${r.phrases.length ? `<h3>Можно сказать естественнее</h3>${r.phrases.map(p => `<div class="line"><button class="say" data-act="say" data-text="${esc(p.en)}" aria-label="Прослушать">${icon('sound')}</button><span>${esc(p.en)} <span class="muted">— ${esc(p.ru)}</span></span></div>`).join('')}` : ''}
-    <p class="small"><b>Дальше:</b> ${esc(r.next_step)}</p>
+    <p class="small"><b>Дальше:</b> ${tx(r.next_step)}</p>
     <p class="small muted">Ошибки и новые слова добавлены в карточки.</p></div>`;
 }
 async function send(key) {
@@ -1127,7 +1145,7 @@ async function report(key, button) {
 const writings = {};
 function writeShell(el, key, writing, { boss = false, lvl = level() } = {}) {
   writings[key] = { writing, boss, lvl };
-  el.innerHTML = `<div class="note">${esc(writing.task)}</div>
+  el.innerHTML = `<div class="note">${tx(writing.task)}</div>
     <textarea id="text-${esc(key)}" data-input="write" data-key="${esc(key)}" maxlength="3000" lang="en" spellcheck="false">${esc(rec(key).draft || '')}</textarea>
     <div class="row"><span class="small muted" id="count-${esc(key)}"></span><span class="spacer"></span><button class="btn btn-link" data-act="restartWrite" data-key="${esc(key)}">Начать заново</button></div>
     <div id="wfb-${esc(key)}" class="stack"></div>`;
@@ -1164,10 +1182,10 @@ function paintWrite(key) {
     html = `<h3>Исправленный вариант</h3><p class="quote">${esc(f.corrected)}</p>
       <h3>Как естественнее</h3><p class="quote">${esc(f.natural)}</p>
       ${f.mistakes.length ? `<h3>Ошибки для повторения</h3>${f.mistakes.map(fixHtml).join('')}` : ''}
-      <p class="small">${esc(f.comment)}</p>`;
+      <p class="small">${tx(f.comment)}</p>`;
   } else if (r.marks) {
-    html = `<div class="note ok">${esc(r.marks.praise)}</div>
-      ${r.marks.issues.length ? `<p class="quote">${markedHtml(r.marks.text, r.marks.issues)}</p><ol>${r.marks.issues.map(i => `<li><b>${esc(i.kind)}:</b> ${esc(i.hint)}</li>`).join('')}</ol><p class="small muted">Исправь прямо в поле выше.</p>`
+    html = `<div class="note ok">${tx(r.marks.praise)}</div>
+      ${r.marks.issues.length ? `<p class="quote">${markedHtml(r.marks.text, r.marks.issues)}</p><ol>${r.marks.issues.map(i => `<li><b>${esc(i.kind)}:</b> ${tx(i.hint)}</li>`).join('')}</ol><p class="small muted">Исправь прямо в поле выше.</p>`
         : '<p>Ошибок не нашлось.</p>'}
       ${button('writeFinal', r.marks.issues.length ? 'Проверить исправления' : 'Показать разбор')}`;
   } else html = button('writeMark', 'Проверить');
@@ -1220,7 +1238,7 @@ const transcriptHtml = lines => {
 const doneButton = (key, text = 'Готово') => `<div class="row"><button class="btn btn-main" data-act="done" data-key="${esc(key)}">${text}</button></div>`;
 const BUILD = {
   warm(d, week, el, key) {
-    el.innerHTML = `${d.warmup ? `<div class="note">${esc(d.warmup)}</div>` : ''}<div id="warm-cards"></div>${doneButton(key)}`;
+    el.innerHTML = `${d.warmup ? `<div class="note">${tx(d.warmup)}</div>` : ''}<div id="warm-cards"></div>${doneButton(key)}`;
     startFlash('warm-cards', dueCards().slice(0, 10).map(([id]) => id));
   },
   words(d, week, el, key) {
@@ -1242,7 +1260,7 @@ const BUILD = {
   },
   grammar(d, week, el, key) {
     const g = d.grammar;
-    el.innerHTML = `<h3>${esc(g.title)}</h3><div class="note">${g.rule.map(p => `<p>${md(p)}</p>`).join('')}</div>
+    el.innerHTML = `<h3>${esc(g.title)}</h3><div class="note">${g.rule.map(p => `<p>${txmd(p)}</p>`).join('')}</div>
       <div class="stack">${g.examples.map(([en, ru]) => `<div class="line">${sayLine(en)}<span>${esc(en)} <span class="muted">— ${esc(ru)}</span></span></div>`).join('')}</div>
       <h3>Упражнения</h3><div class="stack" id="gram-${esc(key)}"></div><div class="stack" id="gram-sum-${esc(key)}"></div>`;
     painters[key] = () => paintGrammar(key, g.tasks);
@@ -1250,7 +1268,7 @@ const BUILD = {
   },
   ide(d, week, el, key) {
     const x = d.ide;
-    el.innerHTML = `<h3>${esc(x.title)}</h3><p>${md(x.intro)}</p>
+    el.innerHTML = `<h3>${esc(x.title)}</h3><p>${txmd(x.intro)}</p>
       <div class="ide-list">${x.items.map(([en, ru, note]) => `<div class="ide-row"><code>${esc(en)}</code><span>${esc(ru)}${note ? `<br><span class="small muted">${esc(note)}</span>` : ''}</span></div>`).join('')}</div>
       ${x.say?.length ? `<h3>Прочитай вслух</h3>${x.say.map((line, i) => `<div class="stack phrase"><div class="line">${sayLine(line)}<span>${esc(line)}</span></div>
         ${voiceHtml(`${d.id}:ide:${i}`, { kind: 'phrase', target: line, seconds: 12, label: 'Сказать' })}</div>`).join('')}` : ''}
@@ -1266,7 +1284,7 @@ const BUILD = {
     paintVoices(el);
   },
   numbers(d, week, el, key) {
-    el.innerHTML = `<p class="small">${esc(d.numbers.tip)}</p><div class="stack" id="nums"></div>`;
+    el.innerHTML = `<p class="small">${tx(d.numbers.tip)}</p><div class="stack" id="nums"></div>`;
     numsState[key] ||= { tasks: Array.from({ length: d.numbers.rounds }, () => numberTask(d.numbers.names)), i: 0, ok: 0, answer: null };
     painters[key] = () => paintNumbers(key, d.numbers);
     painters[key]();
@@ -1275,7 +1293,7 @@ const BUILD = {
     painters[key] = () => {
       const xp = state.game.xp[today()] || 0, goal = d.game.xp;
       if (xp >= goal && !rec(key).done) markDone(key);
-      el.innerHTML = `<p>${esc(d.game.text)}</p><div class="meter"><span style="width:${Math.min(100, Math.round(xp / goal * 100))}%"></span></div>
+      el.innerHTML = `<p>${tx(d.game.text)}</p><div class="meter"><span style="width:${Math.min(100, Math.round(xp / goal * 100))}%"></span></div>
         <p class="small muted">Сегодня ${xp} из ${goal} очков.</p>
         <div class="row"><a class="btn btn-main" href="#play">${icon('bolt')} Играть</a><a class="btn" href="#blitz">Блиц 60 секунд</a>
           ${rec(key).done ? '' : `<button class="btn btn-link" data-act="done" data-key="${esc(key)}">Отметить сделанным</button>`}</div>`;
@@ -1312,9 +1330,9 @@ const BUILD = {
     el.innerHTML = `<p class="small muted">Фразы урока по одной: послушай образец (можно медленно), нажми «Сказать» и повтори, копируя ритм. ИИ проверит, всё ли понятно, и подскажет, какой звук поправить.</p>
       ${d.phrases.map((p, i) => `<div class="stack phrase"><div class="line">${sayLine(p.en)}<button class="btn btn-sm" data-act="say" data-text="${esc(p.en)}" data-slow="1">Медленно</button><span><b>${esc(p.en)}</b> <span class="muted">${esc(p.ru)}</span></span></div>
         ${voiceHtml(`${d.id}:say:${i}`, { kind: 'phrase', target: p.en, seconds: 10, label: 'Сказать', after })}</div>`).join('')}
-      <h3>${esc(week.sound.title)}</h3><p class="small">${esc(week.sound.tip)}</p><div id="drill"></div>
-      <details data-video="${esc(d.voa.pron)}"><summary>Видео VOA: произношение</summary></details>
-      <details data-video="${esc(d.voa.speaking)}"><summary>Видео VOA: разговорная практика</summary></details>
+      <h3>${esc(week.sound.title)}</h3><p class="small">${tx(week.sound.tip)}</p><div id="drill"></div>
+      ${d.voa.pron ? `<details data-video="${esc(d.voa.pron)}"><summary>Видео VOA: произношение</summary></details>` : ''}
+      ${d.voa.speaking ? `<details data-video="${esc(d.voa.speaking)}"><summary>Видео VOA: разговорная практика</summary></details>` : ''}
       <h3>Весь диалог за обе роли</h3><p class="small muted">Прочитай диалог целиком — ИИ сравнит с текстом.</p>
       <details><summary>Текст диалога</summary><div class="stack">${transcriptHtml(d.transcript)}</div></details>
       ${voiceHtml(d.id + ':read', { kind: 'phrase', target: d.transcript.map(l => l[1]).join(' '), seconds: 90, label: 'Записать диалог' })}
@@ -1329,7 +1347,7 @@ const BUILD = {
   talk(d, week, el, key) { (d.talk.standup ? standupShell : talkShell)(el, key, d.talk, { boss: d.kind === 'boss', lvl: level() }); },
   write(d, week, el, key) { writeShell(el, key, d.writing, { boss: d.kind === 'boss', lvl: level() }); },
   final(d, week, el, key) {
-    el.innerHTML = `<p>${esc(d.final)}</p><p class="small muted">Говори минуту без остановки — ИИ разберёт ошибки и покажет, как сказать лучше.</p>
+    el.innerHTML = `<p>${tx(d.final)}</p><p class="small muted">Говори минуту без остановки — ИИ разберёт ошибки и покажет, как сказать лучше.</p>
       ${voiceHtml(d.id + ':diary', { kind: 'free', task: d.final, seconds: 60, label: 'Записать минуту', after: () => markDone(key) })}
       ${d.external && d.kind === 'light' ? `<div class="row"><a class="btn" href="${esc(d.external.url)}" target="_blank" rel="noopener">${esc(d.external.title)}</a></div>` : ''}
       ${d.kind === 'lesson' ? '<div class="chips" id="day-sum"></div>' : ''}
@@ -1352,7 +1370,7 @@ const BUILD = {
     painters[key]();
   },
   fluency(d, week, el, key) {
-    el.innerHTML = `<p>${esc(d.fluency.task)}</p><p class="small muted">Один и тот же рассказ три раза, каждый раз быстрее. После каждой попытки ИИ разберёт ошибки и посчитает слова в минуту.</p>
+    el.innerHTML = `<p>${tx(d.fluency.task)}</p><p class="small muted">Один и тот же рассказ три раза, каждый раз быстрее. После каждой попытки ИИ разберёт ошибки и посчитает слова в минуту.</p>
       ${d.fluency.seconds.map((s, i) => `<div class="stack phrase"><b>Попытка ${i + 1} · ${s} секунд</b>
         ${voiceHtml(`${d.id}:f${i}`, { kind: 'free', task: d.fluency.task, seconds: s, label: `Рассказать за ${s} секунд`, extra: ` data-fluency="${esc(key)}" data-i="${i}" data-total="${d.fluency.seconds.length}"` })}</div>`).join('')}
       <div class="row"><button class="btn btn-link" data-act="done" data-key="${esc(key)}">Всё рассказано вслух без записи</button></div>`;
@@ -1380,7 +1398,7 @@ const BUILD = {
         el.innerHTML = `<h2>${x.total} из 100</h2>
           <p>${x.total >= 80 ? 'Неделя пройдена: дальше.' : x.total >= 60 ? 'Можно дальше, а слабое — в повторения.' : 'Пройди неделю ещё раз.'}</p>
           <div class="chips"><span class="chip">Разговор ${x.speaking} из 40</span><span class="chip">Письмо ${x.writing} из 30</span><span class="chip">Аудирование ${x.listening} из 30</span></div>
-          <p>${esc(x.feedback)}</p><p class="small"><b>Дальше:</b> ${esc(x.next_step)}</p>
+          <p>${tx(x.feedback)}</p><p class="small"><b>Дальше:</b> ${tx(x.next_step)}</p>
           ${x.mistakes.map(fixHtml).join('')}
           <div class="row"><button class="btn btn-sm" data-act="retakeBoss">Пересдать</button></div>`;
       } else {
@@ -1860,7 +1878,7 @@ async function viewDay(main, token, n, i) {
   const prev = week.days[i - 2], minutes = REQUIRED[d.kind].reduce((sum, s) => sum + STEP[s][1], 0);
   const before = i === 1 && n > 1 ? weeksOf(programData).find(w => w.n === n - 1) : null; // первый день недели: закрыта ли прошлая
   main.innerHTML = `<div class="head">${crumbs('#week' + n, 'Неделя ' + n)}<span class="eyebrow">День ${i} · ${KIND[d.kind]} · около ${minutes} минут</span><h1>${esc(d.title)}</h1>
-      <p class="lead">${esc(d.ru)}</p><div class="steps-bar" id="bar"></div></div>
+      <p class="lead">${tx(d.ru)}</p><div class="steps-bar" id="bar"></div></div>
     ${prev && !dayDone(prev) ? `<div class="note warn">Сначала закончи <a href="#${prev.id}">день ${i - 1}</a>: темы недели идут по порядку и опираются друг на друга.</div>` : ''}
     ${before?.ready && !weekClosed(before) ? `<div class="note warn">Неделя ${n - 1} ещё не закрыта: <a href="#week${n - 1}">доделай её</a> и сдай босса хотя бы на 60. Новые темы опираются на прошлые.</div>` : ''}
     ${REQUIRED[d.kind].map((s, k) => `<section class="tile step" id="st-${s}"><div class="step-head"><span class="step-num">${k + 1}</span><h2>${STEP[s][0]}</h2><span class="spacer"></span><span class="small muted">${STEP[s][1]} мин</span></div><div class="stack" id="body-${s}"></div></section>`).join('')}
@@ -2211,6 +2229,7 @@ async function render() {
 /* ---------- действия ---------- */
 const ACTS = {
   say: el => say(el.dataset.text, { slow: !!el.dataset.slow, who: Number(el.dataset.who || 0) }),
+  toRu: el => translateTask(el),
   jump: el => byId('st-' + el.dataset.step)?.scrollIntoView({ behavior: 'smooth', block: 'start' }),
   done: el => { markDone(el.dataset.key); painters[el.dataset.key]?.(); if (ctx?.day?.kind === 'boss') painters[ctx.day.id + ':grade']?.(); },
   choose: el => { const k = el.dataset.key; setRec(k, { ans: { ...(rec(k).ans || {}), [el.dataset.i]: Number(el.dataset.j) } }); painters[k]?.(); bossReady(); },

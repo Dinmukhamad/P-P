@@ -433,6 +433,10 @@ main.reading{max-width:968px}
 /* cards in a row are one height (as on the Python pages): the buttons and the streak's week stay at the bottom */
 .grid-2>.tile{display:flex;flex-direction:column}
 .grid-2>.tile>.row:last-child,.grid-2>.tile>.week-strip:last-child{margin-top:auto}
+/* режим без русского (миры 4–6): у текста задания и разбора — кнопка RU, перевод под ним */
+.tr-btn{display:inline-flex;align-items:center;margin-left:6px;padding:1px 6px;min-height:20px;border:1px solid var(--line);border-radius:6px;background:var(--surface-2);color:var(--muted);font:600 11px/1.3 var(--font-mono);vertical-align:1px;cursor:pointer}
+.tr-btn:hover{color:var(--ink)}
+.tr-ru{display:block;margin-top:4px;color:var(--muted);font-size:.94em}
 @media (max-width:719px){.grid-2{grid-template-columns:minmax(0,1fr)}}
 .view-head{display:grid;gap:10px}.view-head p{max-width:66ch}
 /* кружок аккаунта — как на главной */

@@ -43,6 +43,7 @@ class FakeMessages:
                 english.Sound(word=" ", heard="", tip="пусто")], focus="Скажи think пять раз."),
             english.FreeCheck: lambda: english.FreeCheck(summary="Задание выполнено.", mistakes=many,
                                                          better="I'm a student.", focus="Повтори to be."),
+            english.Translation: lambda: english.Translation(ru=" Расскажи о своём проекте: *What does it do?* "),
         }[schema]()
         usage = SimpleNamespace(input_tokens=100, cache_read_input_tokens=0, cache_creation_input_tokens=0, output_tokens=20)
         return SimpleNamespace(stop_reason="end_turn", parsed_output=out, usage=usage, model=kwargs["model"])
@@ -219,8 +220,36 @@ def test_off_without_the_anthropic_key(setup, monkeypatch):
 
 
 def test_prompt_describes_every_role():
-    for role in ("talk", "report", "write_mark", "write_final", "boss", "placement", "speech_phrase", "speech_free"):
+    for role in ("talk", "report", "write_mark", "write_final", "boss", "placement", "speech_phrase", "speech_free", "translate"):
         assert f"`{role}`" in english.TUTOR
+    assert "<lang>en</lang>" in english.TUTOR  # режим без русского описан в общих правилах
+
+
+def test_english_only_mode_is_sent_to_the_model_only_when_asked(setup):
+    """Миры 4–6: с lang = en модель получает <lang>en</lang> и пишет объяснения простым английским; по умолчанию — по-русски."""
+    c = setup.client
+    assert c.post("/api/en/talk", json=TALK).status_code == 200
+    assert "<lang>" not in setup.fake.calls[-1]["messages"][0]["content"]
+    assert c.post("/api/en/talk", json={**TALK, "lang": "en"}).status_code == 200
+    assert "<lang>en</lang>" in setup.fake.calls[-1]["messages"][0]["content"]
+    write = {"stage": "mark", "level": "B1", "task": "Write about your weekend.", "text": "I student.", "lang": "en"}
+    assert c.post("/api/en/write", json=write).status_code == 200
+    assert "<lang>en</lang>" in setup.fake.calls[-1]["messages"][0]["content"]
+    free = {"kind": "free", "task": "Tell me about yourself.", "heard": "I am student", "seconds": 20, "lang": "en"}
+    assert c.post("/api/en/speech", json=free).status_code == 200
+    assert "<lang>en</lang>" in setup.fake.calls[-1]["messages"][0]["content"]
+    said_right = {"kind": "phrase", "target": "Nice to meet you.", "heard": "nice to meet you", "lang": "en"}
+    assert c.post("/api/en/speech", json=said_right).json()["verdict"].startswith("The speech recognizer")
+    assert c.post("/api/en/talk", json={**TALK, "lang": "de"}).status_code == 422
+
+
+def test_translate_on_click(setup):
+    r = setup.client.post("/api/en/translate", json={"text": "Tell me about your project: *What does it do?*"})
+    assert r.status_code == 200 and r.json()["ru"] == "Расскажи о своём проекте: *What does it do?*"
+    call = setup.fake.calls[-1]
+    assert call["messages"][0]["content"].startswith("<role>translate</role>") and "<level>" not in call["messages"][0]["content"]
+    assert call["thinking"] == {"type": "disabled"} and setup.store.used == 1  # перевод — тоже запрос из лимита английского
+    assert setup.client.post("/api/en/translate", json={"text": ""}).status_code == 422
 
 
 def test_voice_is_stored_listed_replaced_and_deleted(setup):

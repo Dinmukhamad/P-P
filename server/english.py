@@ -14,6 +14,10 @@ POST /api/en/report        разбор разговора: ошибки, фра
 POST /api/en/write         письмо в два шага: mark — отметить ошибки, final — исправленный вариант.
 POST /api/en/boss          оценка разговора и письма на боссе недели.
 POST /api/en/placement     уровень письма на неделе 0.
+POST /api/en/translate     перевод на русский по кнопке «RU» в режиме без русского (миры 4–6).
+
+Режим без русского: запросы недель с "lang": "en" приходят с lang = "en" — модель пишет объяснения простым
+английским (тег <lang>en</lang>, правило в промте).
 
 Модели Claude не принимают звук, поэтому речь проверяется по распознанному тексту: распознаёт браузер
 ученика, а сервер сравнивает и объясняет. Сам звук хранится в базе, чтобы слушать его с любого устройства.
@@ -46,6 +50,7 @@ AUDIO_KEY = re.compile(r"^[a-z0-9][a-z0-9:._-]{0,79}$")
 TUTOR = (Path(__file__).resolve().parent / "prompts" / "english.md").read_text(encoding="utf-8")
 
 Level = Literal["A1", "A2", "B1", "B2"]
+Lang = Literal["ru", "en"]  # язык объяснений: en — режим без русского (миры 4–6)
 Kind = Literal["артикль", "время", "порядок слов", "to be", "предлог", "форма глагола",
                "множественное число", "выбор слова", "правописание", "другое"]
 BOSS_PARTS = ("speaking_task", "speaking_fluency", "speaking_accuracy", "speaking_phrases",
@@ -63,6 +68,7 @@ class TalkRequest(BaseModel):
     scenario: str = Field(..., min_length=1, max_length=2000)
     goal: str = Field("", max_length=800)
     history: list[Turn] = Field(..., min_length=1, max_length=60)
+    lang: Lang = "ru"
 
 
 class TalkReply(BaseModel):
@@ -87,6 +93,7 @@ class ReportRequest(BaseModel):
     level: Level = "A1"
     goal: str = Field("", max_length=800)
     history: list[Turn] = Field(..., min_length=1, max_length=60)
+    lang: Lang = "ru"
 
 
 class Report(BaseModel):
@@ -103,6 +110,7 @@ class WriteRequest(BaseModel):
     task: str = Field(..., min_length=1, max_length=600)
     text: str = Field(..., min_length=1, max_length=3000)
     first: str = Field("", max_length=3000)  # первый вариант: на шаге final видно, что исправлено
+    lang: Lang = "ru"
 
 
 class Issue(BaseModel):
@@ -130,6 +138,7 @@ class BossRequest(BaseModel):
     history: list[Turn] = Field(..., min_length=1, max_length=60)
     task: str = Field(..., min_length=1, max_length=600)
     text: str = Field("", max_length=3000)
+    lang: Lang = "ru"
 
 
 class BossGrade(BaseModel):
@@ -170,6 +179,15 @@ class SpeechRequest(BaseModel):
     task: str = Field("", max_length=600)  # free: задание, на которое отвечали голосом
     heard: str = Field(..., max_length=4000)  # что распознал браузер
     seconds: float = Field(0, ge=0, le=900)
+    lang: Lang = "ru"
+
+
+class TranslateRequest(BaseModel):
+    text: str = Field(..., min_length=1, max_length=2000)
+
+
+class Translation(BaseModel):
+    ru: str
 
 
 class Sound(BaseModel):
@@ -196,8 +214,8 @@ def transcript(history: list[Turn]) -> str:
     return "\n".join(f"{'PARTNER' if t.who == 'ai' else 'STUDENT'}: {t.text}" for t in history)
 
 
-def tags(role: str, level: str | None, **parts: str) -> str:
-    out = [f"<role>{role}</role>"] + ([f"<level>{level}</level>"] if level else [])
+def tags(role: str, level: str | None, lang: str = "ru", **parts: str) -> str:
+    out = [f"<role>{role}</role>"] + ([f"<level>{level}</level>"] if level else []) + (["<lang>en</lang>"] if lang == "en" else [])
     out += [f"<{k}>\n{v}\n</{k}>" for k, v in parts.items() if v]
     return "\n".join(out)
 
@@ -554,8 +572,9 @@ def make_english_router(store, require_user: Callable, ask: Callable | None = No
             cmp = compare(body.target, heard)
             base = {"score": cmp["score"], "marks": cmp["marks"], "heard": heard}
             if not cmp["pairs"]:  # всё распознано: объяснять нечего, запрос к модели не нужен
-                return {**base, "verdict": "Распознавание поняло каждое слово.", "sounds": [], "focus": "", "model": None}
-            msg = tags("speech_phrase", body.level, target=body.target, heard=heard, diff=diff_text(cmp["pairs"]))
+                verdict = "The speech recognizer understood every word." if body.lang == "en" else "Распознавание поняло каждое слово."
+                return {**base, "verdict": verdict, "sounds": [], "focus": "", "model": None}
+            msg = tags("speech_phrase", body.level, body.lang, target=body.target, heard=heard, diff=diff_text(cmp["pairs"]))
             out, used_model = run(msg, PhraseCheck, max_tokens=2000)
             sounds = [s.model_dump() for s in out.sounds if s.word.strip() and s.tip.strip()][:4]
             return {**base, "verdict": out.verdict.strip(), "sounds": sounds, "focus": out.focus.strip(), "model": used_model}
@@ -563,7 +582,7 @@ def make_english_router(store, require_user: Callable, ask: Callable | None = No
             raise HTTPException(422, "Нет задания, на которое был ответ.")
         n = sum(len(parts) for _, parts in tokens(heard))
         wpm = round(n * 60 / body.seconds) if body.seconds >= 5 else None
-        msg = tags("speech_free", body.level, task=body.task, heard=heard,
+        msg = tags("speech_free", body.level, body.lang, task=body.task, heard=heard,
                    seconds=str(round(body.seconds)) if body.seconds else "")
         out, used_model = run(msg, FreeCheck, max_tokens=3000)
         data = out.model_dump()
@@ -575,14 +594,14 @@ def make_english_router(store, require_user: Callable, ask: Callable | None = No
     def talk(body: TalkRequest, user: dict = Depends(require_user)):
         if body.history[-1].who != "me":
             raise HTTPException(422, "Последней должна быть твоя реплика.")
-        msg = tags("talk", body.level, scenario=body.scenario, goal=body.goal, history=transcript(body.history))
+        msg = tags("talk", body.level, body.lang, scenario=body.scenario, goal=body.goal, history=transcript(body.history))
         # без обдумывания: в разговоре важна быстрая реплика
         out, used_model = run(msg, TalkReply, effort="low", max_tokens=800, thinking={"type": "disabled"})
         return {"reply": out.reply.strip(), "reply_ru": out.reply_ru.strip(), "done": out.done, "model": used_model}
 
     @router.post("/api/en/report")
     def report(body: ReportRequest, user: dict = Depends(require_user)):
-        msg = tags("report", body.level, goal=body.goal, history=transcript(body.history))
+        msg = tags("report", body.level, body.lang, goal=body.goal, history=transcript(body.history))
         out, used_model = run(msg, Report)
         data = out.model_dump()
         data.update(mistakes=data["mistakes"][:4], phrases=data["phrases"][:3], words=data["words"][:5], model=used_model)
@@ -591,14 +610,14 @@ def make_english_router(store, require_user: Callable, ask: Callable | None = No
     @router.post("/api/en/write")
     def write(body: WriteRequest, user: dict = Depends(require_user)):
         if body.stage == "mark":
-            out, used_model = run(tags("write_mark", body.level, task=body.task, text=body.text), Marked)
+            out, used_model = run(tags("write_mark", body.level, body.lang, task=body.task, text=body.text), Marked)
             # подсказка нужна только к тому, что действительно есть в тексте
             issues = []
             for issue in out.issues:
                 if fragment := locate(issue.fragment, body.text):
                     issues.append({**issue.model_dump(), "fragment": fragment})
             return {"praise": out.praise.strip(), "issues": issues[:8], "model": used_model}
-        msg = tags("write_final", body.level, task=body.task, first=body.first, text=body.text)
+        msg = tags("write_final", body.level, body.lang, task=body.task, first=body.first, text=body.text)
         out, used_model = run(msg, Finished)
         data = out.model_dump()
         data.update(mistakes=data["mistakes"][:8], model=used_model)
@@ -606,7 +625,7 @@ def make_english_router(store, require_user: Callable, ask: Callable | None = No
 
     @router.post("/api/en/boss")
     def boss(body: BossRequest, user: dict = Depends(require_user)):
-        msg = tags("boss", body.level, goal=body.goal, week_phrases=body.week_phrases,
+        msg = tags("boss", body.level, body.lang, goal=body.goal, week_phrases=body.week_phrases,
                    history=transcript(body.history), task=body.task, text=body.text or "(пусто)")
         out, used_model = run(msg, BossGrade, effort="medium", max_tokens=6000)
         data = out.model_dump()
@@ -614,6 +633,13 @@ def make_english_router(store, require_user: Callable, ask: Callable | None = No
             data[part] = max(0, min(10, int(data[part])))
         data.update(mistakes=data["mistakes"][:5], model=used_model)
         return data
+
+    @router.post("/api/en/translate")
+    def translate(body: TranslateRequest, user: dict = Depends(require_user)):
+        # короткий перевод по нажатию: без обдумывания, как реплика разговора
+        out, used_model = run(tags("translate", None, text=body.text), Translation, effort="low", max_tokens=1500,
+                              thinking={"type": "disabled"})
+        return {"ru": out.ru.strip(), "model": used_model}
 
     @router.post("/api/en/placement")
     def placement(body: PlacementRequest, user: dict = Depends(require_user)):
