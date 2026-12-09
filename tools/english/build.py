@@ -217,9 +217,12 @@ def check_week(path: Path, program: dict) -> list[str]:
         where = day["id"]
         kind = day.get("kind")
         if kind == "lesson":
-            for key in ("page", "video", "audio"):
+            # урок VOA — со ссылками; свой диалог (мир 6) — без них, его озвучивает сайт; media — живое видео по ссылке
+            for key in ("page", "video", "audio") if "voa" in day else ():
                 if not str(day["voa"].get(key, "")).startswith("https://"):
                     problems.append(f"{where}: нет ссылки voa.{key}")
+            if "media" in day and not str(day["media"].get("url", "")).startswith("https://"):
+                problems.append(f"{where}: у media нет ссылки")
             for q in [day["gist"], *day["questions"]]:
                 check_choice(problems, where, q)
             check_dictation(problems, where, day["dictation"], day["transcript"])
@@ -241,7 +244,7 @@ def check_week(path: Path, program: dict) -> list[str]:
         elif kind == "review":
             for q in day["questions"]:
                 check_choice(problems, where, q)
-            lessons = {d["voa"]["n"] for d in data["days"] if d.get("kind") == "lesson"}
+            lessons = {x for d in data["days"] if d.get("kind") == "lesson" for x in (d["id"], d.get("voa", {}).get("n")) if x}
             if not set(day["replay"]) <= lessons:
                 problems.append(f"{where}: replay ссылается на уроки, которых нет в неделе")
             nums = day.get("numbers", {})

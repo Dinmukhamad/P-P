@@ -1301,10 +1301,14 @@ const BUILD = {
     painters[key]();
   },
   listen(d, week, el, key) {
-    el.innerHTML = `<video controls playsinline preload="metadata" src="${esc(d.voa.video)}"></video>
+    // урок VOA — видео; свой диалог (мир 6: поездка и работа) — озвучка сайта, как диалог босса, и по желанию живое видео по ссылке
+    el.innerHTML = d.voa ? `<video controls playsinline preload="metadata" src="${esc(d.voa.video)}"></video>
       <div class="row"><span class="small muted">Скорость</span>${[0.75, 1].map(v => `<button class="btn btn-sm" data-act="rate" data-rate="${v}">${v}×</button>`).join('')}<span class="spacer"></span>
       <a class="small" href="${esc(d.voa.page)}" target="_blank" rel="noopener">Урок на сайте VOA</a></div>
-      <p class="small muted">Первый раз смотри без субтитров. ${esc(week.credit)}</p><div class="stack" id="listen-body"></div>`;
+      <p class="small muted">Первый раз смотри без субтитров. ${esc(week.credit)}</p><div class="stack" id="listen-body"></div>`
+      : `<div class="row"><button class="btn" data-act="playLines" data-day="${esc(d.id)}">${icon('play')} Прослушать диалог</button><button class="btn btn-sm" data-act="playLines" data-day="${esc(d.id)}" data-slow="1">Медленнее</button>
+      ${d.media ? `<span class="spacer"></span><a class="small" href="${esc(d.media.url)}" target="_blank" rel="noopener">${esc(d.media.title)}</a>` : ''}</div>
+      <p class="small muted">Первый раз слушай без текста. ${esc(week.credit)}</p><div class="stack" id="listen-body"></div>`;
     painters[key] = () => {
       const r = rec(key), ans = r.ans || {}, body = byId('listen-body');
       let html = choiceHtml(key, 'gist', d.gist, ans.gist);
@@ -1331,8 +1335,8 @@ const BUILD = {
       ${d.phrases.map((p, i) => `<div class="stack phrase"><div class="line">${sayLine(p.en)}<button class="btn btn-sm" data-act="say" data-text="${esc(p.en)}" data-slow="1">Медленно</button><span><b>${esc(p.en)}</b> <span class="muted">${esc(p.ru)}</span></span></div>
         ${voiceHtml(`${d.id}:say:${i}`, { kind: 'phrase', target: p.en, seconds: 10, label: 'Сказать', after })}</div>`).join('')}
       <h3>${esc(week.sound.title)}</h3><p class="small">${tx(week.sound.tip)}</p><div id="drill"></div>
-      ${d.voa.pron ? `<details data-video="${esc(d.voa.pron)}"><summary>Видео VOA: произношение</summary></details>` : ''}
-      ${d.voa.speaking ? `<details data-video="${esc(d.voa.speaking)}"><summary>Видео VOA: разговорная практика</summary></details>` : ''}
+      ${d.voa?.pron ? `<details data-video="${esc(d.voa.pron)}"><summary>Видео VOA: произношение</summary></details>` : ''}
+      ${d.voa?.speaking ? `<details data-video="${esc(d.voa.speaking)}"><summary>Видео VOA: разговорная практика</summary></details>` : ''}
       <h3>Весь диалог за обе роли</h3><p class="small muted">Прочитай диалог целиком — ИИ сравнит с текстом.</p>
       <details><summary>Текст диалога</summary><div class="stack">${transcriptHtml(d.transcript)}</div></details>
       ${voiceHtml(d.id + ':read', { kind: 'phrase', target: d.transcript.map(l => l[1]).join(' '), seconds: 90, label: 'Записать диалог' })}
@@ -1356,9 +1360,10 @@ const BUILD = {
     if (d.kind === 'lesson') daySummary(d);
   },
   replay(d, week, el, key) {
-    const lessons = week.days.filter(x => x.kind === 'lesson' && d.replay.includes(x.voa.n));
+    const lessons = week.days.filter(x => x.kind === 'lesson' && (d.replay.includes(x.voa?.n) || d.replay.includes(x.id)));
     el.innerHTML = `<p class="small muted">Без текста. После каждого диалога скажи по-английски одним предложением, о чём он.</p>
-      ${lessons.map(x => `<div class="stack"><b>Урок ${x.voa.n} · ${esc(x.title)}</b><audio controls preload="none" src="${esc(x.voa.audio)}"></audio></div>`).join('')}
+      ${lessons.map(x => x.voa ? `<div class="stack"><b>Урок ${x.voa.n} · ${esc(x.title)}</b><audio controls preload="none" src="${esc(x.voa.audio)}"></audio></div>`
+        : `<div class="stack"><b>${esc(x.title)}</b><div class="row"><button class="btn btn-sm" data-act="playLines" data-day="${esc(x.id)}">${icon('play')} Прослушать диалог</button></div></div>`).join('')}
       <div class="row"><a class="btn" href="${esc(d.external.url)}" target="_blank" rel="noopener">${esc(d.external.title)}</a></div>${doneButton(key)}`;
   },
   quiz(d, week, el, key) {
@@ -2378,6 +2383,7 @@ const ACTS = {
   writeFinal: el => writeFinal(el.dataset.key, el),
   restartWrite: el => { const k = el.dataset.key; resetRec(k); byId('text-' + k).value = ''; paintWrite(k); paintProgress(); },
   playDialog: el => playDialog(ctx.day.listening.lines, !!el.dataset.slow),
+  playLines: el => { const x = ctx?.week?.days.find(y => y.id === el.dataset.day); if (x) playDialog(x.transcript, !!el.dataset.slow); },
   gradeBoss: el => gradeBoss(el),
   retakeBoss: () => { for (const s of REQUIRED.boss) resetRec(`${ctx.day.id}:${s}`); resetRec(ctx.day.id + ':complete'); render(); },
   saveEfset: () => {
