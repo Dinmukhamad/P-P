@@ -1367,6 +1367,8 @@ async function daySummary(d) {
 /* ---------- игра «Слова» ---------- */
 const GAPS = [0, 1, 2, 4, 8, 16]; // через сколько дней слово возвращается на ступенях 1–5
 const GOAL = 100; // очков в день
+// очки дня против цели: «40 из 100 очков», а с выполненной целью — «490 очков · цель 100 ✓» (а не «490 из 100»)
+const goalText = xp => xp >= GOAL ? `${xp} ${plural(xp, 'очко', 'очка', 'очков')} · цель ${GOAL} ✓` : `${xp} из ${GOAL} очков`;
 let bank = null, game = null, beeper = null;
 async function wordBank() {
   if (bank) return bank;
@@ -1655,7 +1657,7 @@ function paintGame() {
       ? `<div class="game-card"><span class="eyebrow">На сегодня всё</span><p>${g.mode === 'learn' ? `Повторять нечего, а новых слов сегодня уже ${newToday()} из ${state.game.set.daily}.` : 'Здесь пока нечего повторять.'}</p>
          <div class="row"><button class="btn btn-main" data-act="gMore">Ещё 5 новых слов</button><a class="btn" href="#blitz">Блиц</a><a class="btn" href="#pairs">Пары</a></div></div>`
       : `<div class="game-card good"><span class="eyebrow">Раунд окончен</span><div class="big">+${g.xp} очков</div>
-         <div class="chips"><span class="chip">Верно ${g.right} из ${g.right + g.wrong}</span><span class="chip">Новых слов: ${g.fresh.size}</span><span class="chip">Лучшая серия: ${g.bestCombo}</span><span class="chip">Сегодня ${state.game.xp[today()] || 0} из ${GOAL}</span></div>
+         <div class="chips"><span class="chip">Верно ${g.right} из ${g.right + g.wrong}</span><span class="chip">Новых слов: ${g.fresh.size}</span><span class="chip">Лучшая серия: ${g.bestCombo}</span><span class="chip">Сегодня ${goalText(state.game.xp[today()] || 0)}</span></div>
          <div class="row"><button class="btn btn-main" data-act="gAgain">${g.mode === 'lesson' ? 'Ещё раз' : 'Ещё раунд'}</button>${g.mode === 'lesson' ? '' : '<a class="btn" href="#words">Все слова</a>'}</div></div>`;
     return;
   }
@@ -1727,7 +1729,7 @@ async function viewToday(main, token) {
       <div class="row"><a class="btn ${placed || started ? 'btn-main' : ''}" href="#${next.id}">${doneSteps(next) ? 'Продолжить' : 'Начать'}</a><a class="btn" href="#week1">Вся неделя</a></div></section>`
       : `<section class="tile"><span class="eyebrow">Неделя 1 пройдена</span><h2>Дальше — неделя 2</h2><p>Она появится на сайте, когда будет собрана. Пока — карточки и сценарии ниже.</p></section>`}
       <section class="tile streak-tile" id="streak-tile">${streakTileHtml(streakState())}</section></div>
-    <div class="grid-2"><section class="tile"><div class="row"><h2>Слова</h2><span class="spacer"></span><span class="badge ${xp >= GOAL ? 'ok' : 'now'}">${xp} из ${GOAL} очков</span></div>
+    <div class="grid-2"><section class="tile"><div class="row"><h2>Слова</h2><span class="spacer"></span><span class="badge ${xp >= GOAL ? 'ok' : 'now'}">${goalText(xp)}</span></div>
       <div class="meter"><span style="width:${Math.min(100, Math.round(xp / GOAL * 100))}%"></span></div>
       <p class="small muted">Игра даёт новые слова уроков, IDE и Git и возвращает знакомые, когда их пора повторить.</p>
       <div class="row"><a class="btn" href="#play">${icon('bolt')} Играть</a><a class="btn btn-link" href="#words">Все слова</a></div></section>
@@ -1989,7 +1991,7 @@ async function viewWords(main, token) {
   ctx = null;
   const ids = [...b.all.keys()], learned = ids.filter(id => wstat(id).m >= 3).length, due = ids.filter(isDue).length;
   const xp = state.game.xp[today()] || 0, lvl = 1 + Math.floor(learned / 25), into = learned % 25, best = state.game.best, daily = state.game.set.daily;
-  main.innerHTML = `<div class="head"><h1>Слова</h1><p class="lead">Уровень ${lvl} · выучено ${learned} из ${ids.length} · сегодня ${xp} из ${GOAL} очков</p></div>
+  main.innerHTML = `<div class="head"><h1>Слова</h1><p class="lead">Уровень ${lvl} · выучено ${learned} из ${ids.length} · сегодня ${goalText(xp)}</p></div>
     <section class="tile"><span class="eyebrow">До уровня ${lvl + 1} — ${25 - into} ${plural(25 - into, 'слово', 'слова', 'слов')}</span><div class="meter"><span style="width:${into * 4}%"></span></div>
       <div class="row"><a class="btn btn-main btn-big" href="#play">${icon('bolt')} Играть</a><span class="small muted">${due ? `${due} ${plural(due, 'слово', 'слова', 'слов')} пора повторить` : 'Повторять пока нечего'} · новых сегодня ${newToday()} из ${daily}</span></div>
       <div class="row"><a class="btn" href="#blitz">Блиц 60 секунд${best.blitz ? ` · рекорд ${best.blitz}` : ''}</a><a class="btn" href="#pairs">Пары на время${best.pairs ? ` · рекорд ${best.pairs} с` : ''}</a></div>
