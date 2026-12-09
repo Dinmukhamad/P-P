@@ -3,7 +3,7 @@
 cd "$(dirname "$0")" && mkdir -p shots
 PY=${PYTHON:-python3}
 fails=0
-for t in auth_ui auto_ui course_ui lesson_ui map_ui mentor_ui new_ui plan_ui progress_ui pulse_ui quest_ui quiz_ui streak_ui \
+for t in auth_ui auto_ui course_ui lesson_ui lsnext_ui map_ui mentor_ui new_ui plan_ui progress_ui pulse_ui quest_ui quiz_ui streak_ui \
          nodevice_ui hint_ui focus_ui data_ui errors_ui sw_ui a11y_ui en_smoke; do
   out=$($PY $t.py 2>&1); p=$(grep -c '^PASS' <<<"$out"); f=$(grep -c '^FAIL' <<<"$out")
   if grep -q 'Traceback' <<<"$out"; then f=$((f+1)); fi

@@ -2454,7 +2454,20 @@ function lsLessonHtml(L){
     <div><span class="eyebrow">${esc(L.section)} · урок ${esc(L.num)}</span><h1>${esc(L.title)}</h1></div>
     <nav class="ls-strip" aria-label="Шаги урока">${strip}</nav>
     <article class="panel stack ls-step">${lsStepHtml(L,s,step)}</article>
-    <div class="row"><button class="btn" type="button" data-ls-step="${step-1}" ${step?'':'disabled'}>${icon('left')} Назад</button><span class="small muted">Шаг ${step+1} из ${L.steps.length}</span><span class="spacer"></span><button class="btn btn-primary" type="button" data-ls-step="${step+1}" ${step<L.steps.length-1?'':'disabled'}>Дальше ${icon('right')}</button></div></section>`;
+    <div class="row"><button class="btn" type="button" data-ls-step="${step-1}" ${step?'':'disabled'}>${icon('left')} Назад</button><span class="small muted">Шаг ${step+1} из ${L.steps.length}</span><span class="spacer"></span>${step<L.steps.length-1?`<button class="btn btn-primary" type="button" data-ls-step="${step+1}">Дальше ${icon('right')}</button>`:lsAfter(L)}</div></section>`;
+}
+/* after the last step: the next course lesson of the same day, then the day's Pulse Lite step while it is not done, then the day's journal */
+function lsAfter(L){
+  const meta=lsMeta(),m=/^w(\d+)d(\d)$/.exec(meta?.[L.id]?.days?.[0]||'');
+  if(!m)return`<button class="btn btn-primary" type="button" data-ls-back>К карте ${icon('right')}</button>`;
+  const n=Number(m[1]),i=Number(m[2])-1,nums=dayCourse(n,i),k=nums.indexOf(L.num),next=k<0?null:nums.slice(k+1).find(x=>meta[lsId(x)]);
+  if(next)return`<button class="btn btn-primary" type="button" data-go="u${lsId(next)}/next">Следующий урок ${esc(next)} ${icon('right')}</button>`;
+  /* whether the day has a project and whether it is done is in the week's material: load it and draw again */
+  if(hasContent(n)&&!contentData[n]&&location.protocol!=='file:')loadContent(n).then(()=>{if(view==='lessons'&&RL.id===L.id)render()}).catch(()=>{});
+  const C=lessonData(n,i),pk=pulseKey(i);
+  if((C?!!C.project:PULSE_WEEKS.includes(n))&&stepState(n,i,pk)!=='done')
+    return`<button class="btn btn-primary" type="button" data-day="${n}:${i}" data-step="${pk}">${i===4?'Итоговый проект':'Проект'} занятия ${n}.${i+1} ${icon('right')}</button>`;
+  return`<button class="btn btn-primary" type="button" data-day="${n}:${i}" data-step="log">Журнал занятия ${n}.${i+1} ${icon('right')}</button>`;
 }
 function lsStepHtml(L,s,step){
   const h=`<h2 class="st-title">${esc(s.title)}</h2>`;
@@ -2470,7 +2483,7 @@ function lsStepHtml(L,s,step){
     <div class="row"><button class="btn st-submit" type="button" data-ls-answer="${s.id}">Проверить</button></div>${lsVerdict(rec,s.explain)}`;
   if(s.type==='input')return h+`<div class="ls-html">${s.html}</div>
     <textarea class="answer" id="ls-ans" rows="2" spellcheck="false" autocapitalize="off" placeholder="${s.numeric?'Число…':'Ответ…'}">${esc(rec.code||'')}</textarea>
-    <div class="row"><button class="btn st-submit" type="button" data-ls-answer="${s.id}">Проверить</button></div>${lsVerdict(rec,rec.ok?`Ответ: <code>${esc(s.answer)}</code>.`:'')}`;
+    <div class="row"><button class="btn st-submit" type="button" data-ls-answer="${s.id}">Проверить</button></div>${lsVerdict(rec,'',rec.ok?ansHtml(s.answer):'')}`;
   if(s.type==='task')return h+lsTaskHtml(L,s,rec);
   if(s.html&&LS_COURSE_QUIZ.has(s.type))return h+`<div class="ls-html">${s.html}</div>${lsQuizHtml(s,rec)}
     <div class="row"><button class="btn st-submit" type="button" data-ls-answer="${s.id}">${s.type==='survey'?'Ответить':'Проверить'}</button>${s.link?`<span class="spacer"></span><a class="xs muted" href="${esc(s.link)}" target="_blank" rel="noopener noreferrer">Этот вопрос на Stepik</a>`:''}</div>
@@ -2522,7 +2535,10 @@ function lsCollect(s){
     return{v,ok:v.every((r,i)=>r.length===s.cells[i].length&&r.every(j=>s.cells[i].includes(j)))}}
   return{err:'Неизвестный вид вопроса.'};
 }
-const lsVerdict=(rec,explain)=>rec.n?rec.ok?`<div class="note ls-ok">${icon('check')} <b>Верно.</b> ${md(explain)}</div>`:`<div class="note warn">${WRONG}</div>`:'';
+/* html — ready markup (the right answer), explain — text with `code` and **bold** */
+const lsVerdict=(rec,explain,html='')=>rec.n?rec.ok?`<div class="note ls-ok">${icon('check')} <b>Верно.</b> ${html}${md(explain)}</div>`:`<div class="note warn">${WRONG}</div>`:'';
+/* the right answer: one line in the text, several lines (a program's output) as a block that keeps them */
+const ansHtml=a=>String(a).includes('\n')?`Ответ:<div class="codeout"><pre>${esc(a)}</pre></div>`:`Ответ: <code>${esc(a)}</code>.`;
 /* own test data: input for «Запустить» and, if filled, the expected output to compare with */
 function lsOwn(id,s){return RL.own[id]||(RL.own[id]={in:(s.tests.find(t=>t.shown)||s.tests[0]||{in:''}).in,out:''})}
 function lsOwnHtml(id,s){const o=lsOwn(id,s);
@@ -3372,7 +3388,7 @@ function rvQuizHtml(c,res){
   }
   return`${s.type==='predict'?`<div class="st-question">Что выведет программа? Запиши вывод точно, как он появится.</div>${codeBlock(s.code)}`:`<div class="ls-html">${s.html}</div>`}<div class="st-card qq ${cls}">
     <textarea class="answer qa-text" data-rv-q rows="2" spellcheck="false" autocapitalize="off" placeholder="${s.numeric?'Число…':'Ответ…'}" ${dis}>${esc(given??'')}</textarea>
-    ${done?rvVerdict(res.ok,`Ответ: <code>${esc(s.answer)}</code>. ${s.explain?md(s.explain):''}`):btn}</div>`;
+    ${done?rvVerdict(res.ok,`${ansHtml(s.answer)} ${s.explain?md(s.explain):''}`):btn}</div>`;
 }
 function rvTaskHtml(c,res){
   const st=rvState(),done=!!res,ls=c.src==='ls',t=ls?c.s:c.x,io=ls||t.kind==='io',sql=t.kind==='sql',code=st.code[c.k]??t.starter??'',tries=st.tries[c.k]||0,out=RV.out[c.k];
