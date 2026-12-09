@@ -1653,7 +1653,7 @@ function validate(x){
   /* AI review of a task (w1d2t03), the warm-up (w1d2:warm), the interview answers (w1d2:iv), the lesson journal (w1d2:log) or the week check (w3d5:week): verdict, feedback, next step, date, hash of the checked answer */
   if(validObj(nt.ai))for(const[k,v]of Object.entries(nt.ai))if(/^w([1-9]|[1-3][0-9]|4[0-4])d[1-5](t([1-9]|0[1-9]|1[0-9]|b[1-9]|p)|:(warm|iv|log|week))$|^u\d{1,2}-\d{1,2}:t\d{1,2}$/.test(k)&&validObj(v)&&['верно','частично','неверно'].includes(v.v)&&typeof v.f==='string')d.notes.ai[k]={v:v.v,f:v.f.slice(0,3000),s:typeof v.s==='string'?v.s.slice(0,1000):'',d:dateValid(v.d)?v.d:'',a:typeof v.a==='string'?v.a.slice(0,20):''};
   /* lessons tab: «9-2:t1» → opened/solved, number of tries, hint level, last answer or code */
-  if(validObj(nt.st))for(const[k,v]of Object.entries(nt.st))if(/^\d{1,2}-\d{1,2}:[rqtg]\d{1,2}$/.test(k)&&validObj(v))d.notes.st[k]={ok:v.ok===true,n:cnt(v.n),h:Number.isInteger(v.h)&&v.h>0&&v.h<=4?v.h:0,...(typeof v.code==='string'?{code:v.code.slice(0,5000)}:{}),...(v.ok===true&&dateValid(v.d)?{d:v.d}:{}),...(v.ok===true&&v.sp===true?{sp:true}:{})};
+  if(validObj(nt.st))for(const[k,v]of Object.entries(nt.st))if(/^\d{1,2}-\d{1,2}:[rqtg]\d{1,2}$/.test(k)&&validObj(v))d.notes.st[k]={ok:v.ok===true,n:cnt(v.n),h:Number.isInteger(v.h)&&v.h>0&&v.h<=4?v.h:0,...(typeof v.code==='string'?{code:v.code.slice(0,5000)}:{}),...(v.ok===true&&dateValid(v.d)?{d:v.d}:{}),...(v.ok===true&&v.sp===true?{sp:true}:{}),...(Array.isArray(v.ah)&&v.ah.length?{ah:v.ah.slice(0,3).map(t=>typeof t==='string'?t.slice(0,2000):'')}:{})};
   /* written answers to the interview questions of a lesson */
   /* active minutes on the site, by lesson day (they go into the journal) */
   if(validObj(nt.time))for(const[k,v]of Object.entries(nt.time))if(dayKey.test(k)&&Number.isInteger(v)&&v>0&&v<=100000)d.notes.time[k]=v;
@@ -2443,11 +2443,21 @@ const lsVerdict=(rec,explain)=>rec.n?rec.ok?`<div class="note ls-ok">${icon('che
 function lsOwn(id,s){return RL.own[id]||(RL.own[id]={in:(s.tests.find(t=>t.shown)||s.tests[0]||{in:''}).in,out:''})}
 function lsOwnHtml(id,s){const o=lsOwn(id,s);
   return`<div class="ls-own"><label><span class="xs muted">Свой ввод — каждая строка = один input()</span><textarea class="stdin" id="ls-in" data-ls-own="in" rows="${Math.min(8,Math.max(2,o.in.split('\n').length))}" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="Например: 5">${esc(o.in)}</textarea></label><label><span class="xs muted">Ожидаемый вывод — необязательно, для сравнения</span><textarea class="stdin" id="ls-want" data-ls-own="out" rows="${Math.min(8,Math.max(2,o.out.split('\n').length))}" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="Оставь пустым, если просто смотришь вывод">${esc(o.out)}</textarea></label></div>`}
+/* the statement of a course task as plain text (for the AI): the HTML of the lesson, or the parts of an own task */
+function lsTaskText(s){if(!s.html)return[s.title,s.text,`Вход: ${s.input}`,`Выход: ${s.output}`].join('\n\n');
+  const d=document.createElement('div');d.innerHTML=s.html;
+  const shown=s.tests.filter(t=>t.shown).slice(0,3).map((t,k)=>`Пример ${k+1}. Ввод:\n${t.in||'(пусто)'}\nВывод:\n${t.out}`).join('\n\n');
+  return(d.textContent.replace(/\n{3,}/g,'\n\n').trim()+(shown?'\n\n'+shown:'')).slice(0,11000)}
+/* hints of a course task: the ones written into the lesson, or — for the rest — H1–H3 asked from the AI mentor one by one
+   (role hint of server/prompts/mentor.md), then H4, the solution. Each step is open after one's own attempt; the level counts like any hint. */
+const LS_HINT={busy:''};
+/* an AI hint: lines stay lines (the steps of an H3 plan), a fenced block is shown as code */
+const hintHtml=t=>String(t).split(/```[a-z]*\n?([\s\S]*?)```/).map((part,k)=>k%2?codeBlock(part.replace(/\n$/,'')):part.split('\n').filter(x=>x.trim()).map(md).join('<br>')).join('');
 function lsTaskHtml(L,s,rec){
   const id=lsKey(L.id,s.id),code=rec.code??s.starter,shown=rec.h||0,tried=rec.n>0;
-  const hints=s.hints.slice(0,Math.min(shown,3)).map((t,k)=>`<div class="note"><b>H${k+1}.</b> ${md(t)}</div>`).join('');
-  const nh=s.hints.length;
-  const next=shown<nh?`<button class="btn btn-sm btn-ghost" type="button" data-ls-hint="${s.id}" ${tried?'':'disabled'}>Подсказка H${shown+1}</button>`:`<button class="btn btn-sm btn-ghost" type="button" data-ls-hint="${s.id}" ${tried&&shown>=nh?'':'disabled'} title="${tried?'':'Откроется после своей попытки'}">H4 · Решение</button>`;
+  const nh=s.hints.length,ai=!nh&&aiOk()&&!rec.ok,total=nh||(ai?3:0),busy=LS_HINT.busy===id;
+  const hints=(nh?s.hints:rec.ah||[]).slice(0,Math.min(shown,3)).map((t,k)=>`<div class="note${nh?'':' ai-hint'}"><b>H${k+1}${nh?'':' · ИИ'}.</b> ${nh?md(t):hintHtml(t)}</div>`).join('');
+  const next=shown<total?`<button class="btn btn-sm btn-ghost" type="button" data-ls-hint="${s.id}" ${tried&&!busy?'':'disabled'} title="${tried?'':'Откроется после своей попытки'}">${busy?'ИИ думает…':`Подсказка${nh?'':' ИИ'} · H${shown+1}`}</button>`:`<button class="btn btn-sm btn-ghost" type="button" data-ls-hint="${s.id}" ${tried&&shown>=nh?'':'disabled'} title="${tried?'':'Откроется после своей попытки'}">H4 · Решение</button>`;
   const statement=s.html?`<div class="ls-html">${s.html}</div>`:`<div class="task-text">${paras(s.text)}</div><h4 class="st-sub">Формат входных данных</h4><p>${md(s.input)}</p><h4 class="st-sub">Формат выходных данных</h4><p>${md(s.output)}</p>`;
   const sampleTable=s.html&&/<table/i.test(s.html)?'':`<div class="table-wrap"><table class="st-tests"><thead><tr><th>№</th><th>Ввод</th><th>Вывод</th></tr></thead><tbody>${s.tests.filter(t=>t.shown).map((t,k)=>`<tr><td>${k+1}</td><td><pre>${esc(showIn(t.in))}</pre></td><td><pre>${esc(t.out)}</pre></td></tr>`).join('')}</tbody></table></div>`;
   return`${statement}${sampleTable}${rec.sp&&!rec.code?`<div class="note">${icon('check')} Засчитано: пройдено на Stepik. Можно решить здесь ещё раз — для практики.</div>`:''}
@@ -2528,7 +2538,20 @@ async function lsCheck(sid){
   lsOut(`<p class="small"><b>${passed} из ${r.results.length}</b> ${all?'— все тесты пройдены. Задача решена!':'тестов пройдено.'}</p>${detail}`,all?'ok':'bad');
 }
 function lsHint(sid){const L=RL.lessons[RL.id],s=lsStepById(L,sid),rec=lsRec(L.id,sid);if(!rec.n){toast('Сначала своя попытка.');return}
-  const h=(rec.h||0)>=s.hints.length?4:(rec.h||0)+1;lsSet(L.id,sid,{h});persist();lsRefresh()}
+  if(!s.hints.length&&aiOk()&&!rec.ok&&(rec.h||0)<3){lsAiHint(L,s,rec,(rec.h||0)+1);return}
+  const h=(rec.h||0)>=(s.hints.length||(aiOk()&&!rec.ok?3:0))?4:(rec.h||0)+1;lsSet(L.id,sid,{h});persist();lsRefresh()}
+/* the AI gives the next hint from the task, one's current code, the last check and the earlier hints; the reference goes along only for the AI */
+async function lsAiHint(L,s,rec,level){
+  const id=lsKey(L.id,s.id);if(LS_HINT.busy)return;LS_HINT.busy=id;lsRefresh();
+  const out=$('#ls-out'),last=out&&!out.hidden?out.innerText.trim():'';
+  const body={level,lesson:`Урок ${L.num} «${L.title}» курса «Поколение Python»`,task:lsTaskText(s),
+    code:String($('#ls-code')?.value??rec.code??s.starter??'').slice(0,12000),tests:(last||`Попыток: ${rec.n||0}; задача пока не решена.`).slice(0,3000),
+    reference:String(s.solution||'').slice(0,12000),previous:(rec.ah||[]).slice(0,level-1)};
+  try{const d=await aiPost('/api/ai/hint',body);const now=lsRec(L.id,s.id),ah=[...(now.ah||[]).slice(0,level-1),String(d.hint||'').slice(0,2000)];
+    lsSet(L.id,s.id,{h:Math.max(now.h||0,level),ah});persist()}
+  catch(e){toast(e.message||'Подсказку получить не удалось.')}
+  finally{LS_HINT.busy='';lsRefresh()}
+}
 function lsStepTo(k){const L=RL.lessons[RL.id];if(!L||k<0||k>=L.steps.length)return;lsGo(L.id,k)}
 /* theory and playground count as read when opened */
 function lsMarkRead(){const L=RL.lessons[RL.id];if(!L||view!=='lessons')return;const s=L.steps[Math.min(RL.step,L.steps.length-1)];if((s.type==='theory'||s.type==='html'||s.type==='playground')&&!lsDone(L.id,s)){lsSet(L.id,s.id,{ok:true});persistSoon()}}
@@ -3669,7 +3692,7 @@ function aiPayload(key){
     if(!(rec.n>0))return{err:'Сначала своя попытка: нажми «Отправить на проверку», затем проси отзыв ИИ.'};
     const answer=($('#ls-code')?.value??rec.code??'').trim();
     if(!answer)return{err:'Сначала напиши код.'};
-    return{kind:'code',topic:`Урок ${L.num} «${L.title}»`,week:`Урок ${L.num} курса: ${L.title}. Цель: ${L.goal}`,task:s.html?(()=>{const d=document.createElement('div');d.innerHTML=s.html;return d.textContent.replace(/\n{3,}/g,'\n\n').trim().slice(0,11000)})():[s.title,s.text,`Вход: ${s.input}`,`Выход: ${s.output}`].join('\n\n'),
+    return{kind:'code',topic:`Урок ${L.num} «${L.title}»`,week:`Урок ${L.num} курса: ${L.title}. Цель: ${L.goal}`,task:lsTaskText(s),
       answer,reference:s.solution,tests:rec.ok?'Автотесты пройдены.':`Автотесты не пройдены (попыток: ${rec.n}).`};
   }
   const wk=key.match(/^w(\d+)d5:week$/);

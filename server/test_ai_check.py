@@ -19,6 +19,7 @@ class FakeMessages:
     def __init__(self, stop_reason="end_turn", parsed=True):
         self.calls, self.stop_reason, self.parsed = [], stop_reason, parsed
         self.exam_tests = ["abba", "abc", "a", "", "xyzzyx", "ab"]
+        self.hint_text = " Какой индекс у последнего символа строки? "
 
     def parse(self, **kwargs):
         self.calls.append(kwargs)
@@ -39,6 +40,8 @@ class FakeMessages:
                                     bug_solution="print(input()[::-1])", bug_tests=["abc", "xy"], bug_note="шаг среза 1 вместо -1",
                                     questions=["Что вернёт s[::-1]?", "Чем срез отличается от индекса?", " Что будет при s[5:2]? "],
                                     answers=["строку наоборот", "срез — строка", "пустая строка"])
+        elif kwargs["output_format"] is ai_check.Hint:
+            out = ai_check.Hint(hint=self.hint_text)
         elif kwargs["output_format"] is ai_check.ExamGrade:
             out = ai_check.ExamGrade(theory=30, practice=22, independent=20, debug=-3, explain=12, evidence=" 6 из 6 тестов. ",
                                      decision="двигаться дальше", next_step="Повтори срезы с шагом.", feedback="Ошибка не найдена.")
@@ -205,7 +208,7 @@ def test_optional_parts_are_left_out():
 
 # ---- роли наставника: журнал, экзамен, оценка, промт ----
 def test_one_prompt_describes_every_role():
-    for role in ("check", "draft", "journal", "exam_make", "exam_grade"):
+    for role in ("check", "hint", "draft", "journal", "exam_make", "exam_grade"):
         assert f"## Роль `{role}`" in ai_check.MENTOR
     assert "project" in ai_check.MENTOR and "Pulse Lite" in ai_check.MENTOR
 
@@ -267,3 +270,60 @@ def test_project_check_is_a_kind(setup):
     c, fake, used = setup
     assert post(c, {**BODY, "kind": "project"}).status_code == 200
     assert "<kind>project</kind>" in fake.calls[-1]["messages"][0]["content"]
+
+
+# ---- подсказки к задачам уроков курса ----
+HINT = {"level": 1, "lesson": "Урок 9.2 «Срезы» курса «Поколение Python»", "task": "Выведи первые 12 символов строки s.",
+        "code": "s = 'In 2010, someone paid'\nprint(s[12])", "tests": "0 из 1 теста пройдено",
+        "reference": "s = 'In 2010, someone paid'\nprint(s[:12])", "previous": []}
+
+
+def test_hint_goes_to_the_mentor_with_its_level(setup):
+    client, fake, used = setup
+    r = client.post("/api/ai/hint", json=HINT, headers=AUTH)
+    assert r.status_code == 200, r.text
+    body = r.json()
+    assert body["level"] == 1 and body["hint"] == "Какой индекс у последнего символа строки?" and body["today"]["used"] == 1
+    call = fake.calls[-1]
+    msg = call["messages"][0]["content"]
+    assert msg.startswith("<role>hint</role>\n<level>H1</level>") and "<code>\ns = 'In 2010" in msg and "<reference>" in msg
+    assert call["system"][0]["text"] == ai_check.MENTOR and used == [150]
+
+
+def test_hint_sends_earlier_hints_in_order_and_says_when_there_is_no_code(setup):
+    client, fake, _ = setup
+    r = client.post("/api/ai/hint", json={**HINT, "level": 3, "code": "  ", "previous": ["Что такое срез?", "Нужен срез с пустым началом."]}, headers=AUTH)
+    assert r.status_code == 200, r.text
+    msg = fake.calls[-1]["messages"][0]["content"]
+    assert '<previous level="H1">\nЧто такое срез?' in msg and '<previous level="H2">\nНужен срез' in msg
+    assert msg.index('level="H1"') < msg.index('level="H2"') and "<code>\nученик ещё не написал код\n</code>" in msg
+    # на H1 прежних подсказок нет, даже если сайт их прислал
+    client.post("/api/ai/hint", json={**HINT, "previous": ["лишнее"]}, headers=AUTH)
+    assert "<previous" not in fake.calls[-1]["messages"][0]["content"]
+
+
+def test_h1_and_h2_are_words_only_h3_may_show_a_line(setup):
+    client, fake, _ = setup
+    fake.hint_text = "Посмотри на границы среза.\n```python\nprint(s[:12])\n```"
+    assert client.post("/api/ai/hint", json={**HINT, "level": 2}, headers=AUTH).json()["hint"] == "Посмотри на границы среза."
+    assert "```" in client.post("/api/ai/hint", json={**HINT, "level": 3}, headers=AUTH).json()["hint"]
+
+
+def test_hint_that_retells_the_whole_reference_is_refused(setup):
+    client, fake, _ = setup
+    ref = "n = int(input())\ntotal = 0\nfor i in range(1, n + 1):\n    total += i\nprint(total)"
+    fake.hint_text = "Сделай так: n = int(input()) затем total = 0 и for i in range(1, n + 1): total += i"
+    r = client.post("/api/ai/hint", json={**HINT, "level": 3, "reference": ref}, headers=AUTH)
+    assert r.status_code == 502 and "без готового решения" in r.json()["detail"]
+    fake.hint_text = "1. Прочитай n.\n2. Заведи сумму.\n3. Пройди циклом `for i in range(1, n + 1):` и копи сумму."
+    assert client.post("/api/ai/hint", json={**HINT, "level": 3, "reference": ref}, headers=AUTH).status_code == 200
+
+
+def test_hint_checks_level_and_login_and_shares_the_limit(setup, monkeypatch):
+    client, _, used = setup
+    for level in (0, 4):
+        assert client.post("/api/ai/hint", json={**HINT, "level": level}, headers=AUTH).status_code == 422
+    assert client.post("/api/ai/hint", json=HINT).status_code == 401
+    monkeypatch.setenv("AI_DAILY_LIMIT", "1")
+    assert client.post("/api/ai/hint", json=HINT, headers=AUTH).status_code == 200
+    assert client.post("/api/ai/hint", json=HINT, headers=AUTH).status_code == 429

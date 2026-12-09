@@ -7,6 +7,8 @@ POST /api/ai/draft    черновик журнала по кнопке: тол�
 POST /api/ai/journal  журнал занятия целиком, когда занятие сделано: сайт сохраняет его сразу.
 POST /api/ai/exam     экзамен недели: новая задача с эталоном и входами, код с ошибкой, 3 вопроса.
 POST /api/ai/grade    оценка экзамена по 5 критериям проверки недели и решение.
+POST /api/ai/hint     подсказка к задаче урока курса по ступеням: H1 — наводящий вопрос, H2 — подсказка без кода,
+                      H3 — план решения или одна ключевая строка (H4 — эталон — показывает сайт).
 Готовое решение и эталон ученику не показываются (кроме экзамена: эталон нужен сайту, чтобы получить ответы тестов).
 
 Переменные окружения сервиса API на Render:
@@ -19,6 +21,7 @@ POST /api/ai/grade    оценка экзамена по 5 критериям п
 Защита по деньгам двойная: лимит проверок в сутки здесь и месячный лимит трат в консоли Anthropic.
 """
 import os
+import re
 from pathlib import Path
 from typing import Callable, Literal
 
@@ -147,6 +150,54 @@ class ExamGrade(BaseModel):
 
 # максимум каждого критерия проверки недели (как на сайте)
 CRITERIA = {"theory": 20, "practice": 25, "independent": 25, "debug": 15, "explain": 15}
+
+
+class HintRequest(BaseModel):
+    level: Literal[1, 2, 3]
+    lesson: str = Field("", max_length=600)
+    task: str = Field(..., min_length=1, max_length=12000)
+    code: str = Field("", max_length=12000)
+    tests: str = Field("", max_length=3000)
+    reference: str = Field("", max_length=12000)
+    previous: list[str] = Field(default_factory=list, max_length=3)  # подсказки прежних ступеней, H1 первой
+
+
+class Hint(BaseModel):
+    hint: str
+
+
+def build_hint_message(req: HintRequest) -> str:
+    parts = ["<role>hint</role>", f"<level>H{req.level}</level>", f"<lesson>\n{req.lesson}\n</lesson>",
+             f"<task>\n{req.task}\n</task>", f"<code>\n{req.code.strip() or 'ученик ещё не написал код'}\n</code>"]
+    if req.tests:
+        parts.append(f"<tests>\n{req.tests}\n</tests>")
+    for k, text in enumerate(req.previous[: req.level - 1], 1):
+        parts.append(f'<previous level="H{k}">\n{text}\n</previous>')
+    if req.reference:
+        parts.append(f"<reference>\n{req.reference}\n</reference>")
+    return "\n".join(parts)
+
+
+FENCE = re.compile(r"```.*?(?:```|$)", re.S)
+
+
+def repeats_reference(hint_text: str, reference: str) -> bool:
+    """Подсказка пересказывает эталон: три и больше его строк (и большая их часть) стоят в ней слово в слово.
+    Короткий эталон (одна-две строки) так не ловится: на H3 одна ключевая строка разрешена."""
+    lines = [" ".join(l.split()) for l in reference.splitlines() if len(l.strip()) >= 8]
+    flat = " ".join(hint_text.split())
+    found = sum(1 for l in lines if l in flat)
+    return found >= 3 and found * 5 >= len(lines) * 3
+
+
+def hint(req: HintRequest) -> dict:
+    out, model, usage = ask(MENTOR, build_hint_message(req), Hint)
+    text = out.hint.strip()
+    if req.level < 3:
+        text = FENCE.sub("", text).strip()  # H1 и H2 — только слова: блок кода, если модель его всё же дала, убирается
+    if not text or repeats_reference(text, req.reference):
+        raise HTTPException(502, "ИИ не смог дать подсказку без готового решения. Попробуй ещё раз.")
+    return {"level": req.level, "hint": text[:2000], "model": model, "usage": usage}
 
 
 _client: anthropic.Anthropic | None = None
@@ -303,6 +354,14 @@ def make_router(reserve: Callable[[int], int], require_user: Callable) -> APIRou
         check_configured()
         used = reserve(daily_limit())
         result = grade_exam(body)
+        result["today"] = {"used": used, "limit": daily_limit()}
+        return result
+
+    @router.post("/api/ai/hint")
+    def ai_hint(body: HintRequest, user: dict = Depends(require_user)):
+        check_configured()
+        used = reserve(daily_limit())  # подсказка тратит тот же дневной лимит
+        result = hint(body)
         result["today"] = {"used": used, "limit": daily_limit()}
         return result
 
