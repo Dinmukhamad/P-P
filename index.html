@@ -1130,6 +1130,9 @@ textarea.stdin{font-family:var(--font-mono)!important;font-size:14px!important}
 .hint-btns{display:inline-flex;gap:2px}
 .hint-btns .btn{min-height:34px;padding:6px 10px;font-family:var(--font-mono)}
 .hints{display:grid;gap:8px}
+.hc{display:grid;gap:8px}
+.hc-in{width:100%;min-height:58px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2);color:var(--ink);font:inherit;font-size:15px;line-height:1.45;resize:vertical}
+.hc-q{margin:6px 0 0;padding-left:1.2em;display:grid;gap:4px}
 .hints:empty{display:none}
 .ls-own{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ls-own label{display:grid;gap:4px}.ls-own textarea{width:100%;resize:vertical}@media (max-width:640px){.ls-own{grid-template-columns:1fr}}
 .auth{min-height:calc(100vh - 160px);display:grid;place-items:center;padding:24px 0}
@@ -1615,7 +1618,7 @@ const LEGACY={roadmap:'map',overview:'today',plan:'map',progress:'log',method:'r
 /* ---------- state: same format and rules as the original file ---------- */
 /* daily study plan in hours: at least PLAN_MIN (needed by validate, so defined before the records are loaded) */
 const PLAN_MIN=4,PLAN_MAX=16,PLAN_PICK=[4,5,6,7,8,10,12];
-const initial=()=>({version:1,start:CURRICULUM.meta.start,activeWeek:1,theme:'light',pauses:[],plan:{},days:{},reviews:{},scores:{},gates:{},passed:{},quiz:{},tasks:{},notes:{recall:{},steps:{},code:{},journal:{},seen:{},roadmap:{},ai:{},iv:{},st:{},time:{},tday:{},exam:{},rv:{},focus:{}}});
+const initial=()=>({version:1,start:CURRICULUM.meta.start,activeWeek:1,theme:'light',pauses:[],plan:{},days:{},reviews:{},scores:{},gates:{},passed:{},quiz:{},tasks:{},notes:{recall:{},steps:{},code:{},journal:{},seen:{},roadmap:{},ai:{},iv:{},st:{},time:{},tday:{},exam:{},rv:{},focus:{},hints:{}}});
 /* fields of an unsaved journal entry (the lesson form) */
 const JOURNAL_FIELDS=['date','minutes','independence','hint','outcome','evidence','tests','error','commit','docs','decision'];
 /* a week exam as stored: strings capped, tests as {in,out}, three questions */
@@ -1661,7 +1664,9 @@ function validate(x){
   /* AI review of a task (w1d2t03), the warm-up (w1d2:warm), the interview answers (w1d2:iv), the lesson journal (w1d2:log) or the week check (w3d5:week): verdict, feedback, next step, date, hash of the checked answer */
   if(validObj(nt.ai))for(const[k,v]of Object.entries(nt.ai))if(/^w([1-9]|[1-3][0-9]|4[0-4])d[1-5](t([1-9]|0[1-9]|1[0-9]|b[1-9]|p)|:(warm|iv|log|week))$|^u\d{1,2}-\d{1,2}:t\d{1,2}$/.test(k)&&validObj(v)&&['верно','частично','неверно'].includes(v.v)&&typeof v.f==='string')d.notes.ai[k]={v:v.v,f:v.f.slice(0,3000),s:typeof v.s==='string'?v.s.slice(0,1000):'',d:dateValid(v.d)?v.d:'',a:typeof v.a==='string'?v.a.slice(0,20):''};
   /* lessons tab: «9-2:t1» → opened/solved, number of tries, hint level, last answer or code */
-  if(validObj(nt.st))for(const[k,v]of Object.entries(nt.st))if(/^\d{1,2}-\d{1,2}:[rqtg]\d{1,2}$/.test(k)&&validObj(v))d.notes.st[k]={ok:v.ok===true,n:cnt(v.n),h:Number.isInteger(v.h)&&v.h>0&&v.h<=4?v.h:0,...(typeof v.code==='string'?{code:v.code.slice(0,5000)}:{}),...(v.ok===true&&dateValid(v.d)?{d:v.d}:{}),...(v.ok===true&&v.sp===true?{sp:true}:{}),...(Array.isArray(v.ah)&&v.ah.length?{ah:v.ah.slice(0,3).map(t=>typeof t==='string'?t.slice(0,2000):'')}:{})};
+  if(validObj(nt.st))for(const[k,v]of Object.entries(nt.st))if(/^\d{1,2}-\d{1,2}:[rqtg]\d{1,2}$/.test(k)&&validObj(v))d.notes.st[k]={ok:v.ok===true,n:cnt(v.n),h:Number.isInteger(v.h)&&v.h>0&&v.h<=4?v.h:0,...(typeof v.code==='string'?{code:v.code.slice(0,5000)}:{}),...(v.ok===true&&dateValid(v.d)?{d:v.d}:{}),...(v.ok===true&&v.sp===true?{sp:true}:{}),...(Array.isArray(v.ah)&&v.ah.length?{ah:v.ah.slice(0,4).map(t=>typeof t==='string'?t.slice(0,3000):'')}:{})};
+  /* AI hints H1–H4 of a lesson-day task (w4d1t01) or of the day's journal (w4d1), by level */
+  if(validObj(nt.hints))for(const[k,v]of Object.entries(nt.hints))if((dayKey.test(k)||taskKey.test(k))&&Array.isArray(v)&&v.length)d.notes.hints[k]=v.slice(0,4).map(t=>typeof t==='string'?t.slice(0,3000):'');
   /* written answers to the interview questions of a lesson */
   /* active minutes on the site, by lesson day (they go into the journal) */
   if(validObj(nt.time))for(const[k,v]of Object.entries(nt.time))if(dayKey.test(k)&&Number.isInteger(v)&&v>0&&v<=100000)d.notes.time[k]=v;
@@ -2527,24 +2532,60 @@ function lsTaskText(s){if(!s.html)return[s.title,s.text,`Вход: ${s.input}`,`
   const d=document.createElement('div');d.innerHTML=s.html;
   const shown=s.tests.filter(t=>t.shown).slice(0,3).map((t,k)=>`Пример ${k+1}. Ввод:\n${t.in||'(пусто)'}\nВывод:\n${t.out}`).join('\n\n');
   return(d.textContent.replace(/\n{3,}/g,'\n\n').trim()+(shown?'\n\n'+shown:'')).slice(0,11000)}
-/* hints of a course task: the ones written into the lesson, or — for the rest — H1–H3 asked from the AI mentor one by one
-   (role hint of server/prompts/mentor.md), then H4, the solution. Each step is open after one's own attempt; the level counts like any hint. */
-const LS_HINT={busy:''};
+/* hints of a course task: the ones written into the lesson (then H4 is the solution), or — for the rest — H1–H4 from the AI mentor
+   one by one, H4 being a detailed walkthrough; the reference solution is shown apart after it. Each step is open after one's
+   own attempt; the level counts like any hint. */
 /* an AI hint: lines stay lines (the steps of an H3 plan), a fenced block is shown as code */
+/* AI hints H1–H4 with clarifying questions (role hint of server/prompts/mentor.md): course tasks, lesson-day tasks and the journal.
+   The learner may write what is unclear; the mentor first works out the task and, when the words leave it unclear, asks 1–3
+   questions (no level is spent), then gives the hint of the next level. A place plugs in with HC_SRC[key]: the next level, what
+   to send, where the hint goes. The questions live on this page only; the hints themselves are records. */
+const HC={},HC_SRC={};
+const hcState=key=>HC[key]??={busy:false,ask:'',reply:'',questions:[],dialog:[],understood:''};
+const hcDom=key=>'hc-'+key.replace(/[^\w-]/g,'-');
+function hcHtml(key,level,{label='Подсказка ИИ',locked=false}={}){
+  const h=hcState(key),id=hcDom(key);
+  if(h.questions.length)return`<div class="hc" data-hc="${esc(key)}"><div class="note ai-hint"><b>ИИ уточняет перед H${level}.</b>${h.understood?` <span class="small muted">${esc(h.understood)}</span>`:''}<ul class="hc-q">${h.questions.map(q=>`<li>${esc(q)}</li>`).join('')}</ul></div>
+    <label class="sr" for="${id}">Ответ на вопросы ИИ</label><textarea class="hc-in" id="${id}" rows="2" placeholder="Ответь своими словами — тогда будет подсказка H${level}">${esc(h.reply)}</textarea>
+    <div class="row"><button class="btn btn-sm" type="button" data-hc-reply="${esc(key)}" ${h.busy?'disabled':''}>${h.busy?'ИИ думает…':'Ответить'}</button><button class="btn btn-sm btn-ghost" type="button" data-hc-reset="${esc(key)}" ${h.busy?'disabled':''}>Без уточнений</button></div></div>`;
+  return`<div class="hc" data-hc="${esc(key)}"><label class="sr" for="${id}">Что непонятно</label><textarea class="hc-in" id="${id}" rows="2" ${locked?'disabled':''} placeholder="Что непонятно? Можно не писать — тогда сразу подсказка H${level}">${esc(h.ask)}</textarea>
+    <div class="row"><button class="btn btn-sm btn-ghost" type="button" data-hc-ask="${esc(key)}" ${locked||h.busy?'disabled':''} title="${locked?'Откроется после своей попытки':''}">${h.busy?'ИИ думает…':`${label} · H${level}`}</button>${locked?'<span class="xs muted">после своей попытки</span>':''}</div></div>`;
+}
+function hcInput(t){const h=hcState(t.closest('[data-hc]').dataset.hc);if(h.questions.length)h.reply=t.value.slice(0,2000);else h.ask=t.value.slice(0,2000)}
+function hcReset(key){HC[key]={busy:false,ask:'',reply:'',questions:[],dialog:[],understood:''};HC_SRC[key]?.refresh()}
+async function hcSend(key,mode){
+  const src=HC_SRC[key],h=hcState(key);if(!src||h.busy)return;
+  const level=src.level();if(level>4)return;
+  if(mode==='reply'){const a=h.reply.trim();if(!a){toast('Ответь на вопросы ИИ — хотя бы коротко.');return}h.dialog=[...h.dialog,{who:'me',text:a.slice(0,2000)}]}
+  h.busy=true;src.refresh();
+  try{
+    const d=await aiPost('/api/ai/hint',{...src.body(level),ask:h.ask.trim().slice(0,2000),dialog:h.dialog.slice(-4)});
+    h.understood=String(d.understood||'');
+    if(d.questions?.length){h.questions=d.questions.map(String);h.reply='';h.dialog=[...h.dialog,{who:'ai',text:h.questions.join('\n').slice(0,2000)}].slice(-4)}
+    else{src.done(String(d.hint||'').slice(0,3000),level);HC[key]={busy:false,ask:'',reply:'',questions:[],dialog:[],understood:''}}
+  }catch(e){toast(e.message||'Подсказку получить не удалось.');if(mode==='reply')h.dialog=h.dialog.slice(0,-1)}
+  finally{if(HC[key])HC[key].busy=false;src.refresh()}
+}
 const hintHtml=t=>String(t).split(/```[a-z]*\n?([\s\S]*?)```/).map((part,k)=>k%2?codeBlock(part.replace(/\n$/,'')):part.split('\n').filter(x=>x.trim()).map(md).join('<br>')).join('');
 function lsTaskHtml(L,s,rec){
   const id=lsKey(L.id,s.id),code=rec.code??s.starter,shown=rec.h||0,tried=rec.n>0;
-  const nh=s.hints.length,ai=!nh&&aiOk()&&!rec.ok,total=nh||(ai?3:0),busy=LS_HINT.busy===id;
-  const hints=(nh?s.hints:rec.ah||[]).slice(0,Math.min(shown,3)).map((t,k)=>`<div class="note${nh?'':' ai-hint'}"><b>H${k+1}${nh?'':' · ИИ'}.</b> ${nh?md(t):hintHtml(t)}</div>`).join('');
-  const next=shown<total?`<button class="btn btn-sm btn-ghost" type="button" data-ls-hint="${s.id}" ${tried&&!busy?'':'disabled'} title="${tried?'':'Откроется после своей попытки'}">${busy?'ИИ думает…':`Подсказка${nh?'':' ИИ'} · H${shown+1}`}</button>`:`<button class="btn btn-sm btn-ghost" type="button" data-ls-hint="${s.id}" ${tried&&shown>=nh?'':'disabled'} title="${tried?'':'Откроется после своей попытки'}">H4 · Решение</button>`;
+  const nh=s.hints.length,ai=!nh&&aiOk()&&!rec.ok,total=nh||(ai?4:0),aiH=rec.ah||[];
+  if(ai)HC_SRC[id]={level:()=>(lsRec(L.id,s.id).h||0)+1,refresh:()=>lsRefresh(),
+    body:level=>{const out=$('#ls-out'),last=out&&!out.hidden?out.innerText.trim():'',r=lsRec(L.id,s.id);
+      return{level,place:'lesson',lesson:`Урок ${L.num} «${L.title}» курса «Поколение Python»`,task:lsTaskText(s),code:String($('#ls-code')?.value??r.code??s.starter??'').slice(0,12000),
+        tests:(last||`Попыток: ${r.n||0}; задача пока не решена.`).slice(0,3000),reference:String(s.solution||'').slice(0,12000),previous:(r.ah||[]).slice(0,level-1)}},
+    done:(text,level)=>{const now=lsRec(L.id,s.id);lsSet(L.id,s.id,{h:Math.max(now.h||0,level),ah:[...(now.ah||[]).slice(0,level-1),text]});persist()}};
+  const hints=(nh?s.hints:aiH).slice(0,Math.min(shown,nh?3:4)).map((t,k)=>`<div class="note${nh?'':' ai-hint'}"><b>H${k+1}${nh?'':' · ИИ'}.</b> ${nh?md(t):hintHtml(t)}</div>`).join('');
+  const next=shown<total?`<button class="btn btn-sm btn-ghost" type="button" data-ls-hint="${s.id}" ${tried?'':'disabled'} title="${tried?'':'Откроется после своей попытки'}">Подсказка · H${shown+1}</button>`:`<button class="btn btn-sm btn-ghost" type="button" data-ls-hint="${s.id}" ${tried&&shown>=nh?'':'disabled'} title="${tried?'':'Откроется после своей попытки'}">H4 · Решение</button>`;
   const statement=s.html?`<div class="ls-html">${s.html}</div>`:`<div class="task-text">${paras(s.text)}</div><h4 class="st-sub">Формат входных данных</h4><p>${md(s.input)}</p><h4 class="st-sub">Формат выходных данных</h4><p>${md(s.output)}</p>`;
   const sampleTable=s.html&&/<table/i.test(s.html)?'':`<div class="table-wrap"><table class="st-tests"><thead><tr><th>№</th><th>Ввод</th><th>Вывод</th></tr></thead><tbody>${s.tests.filter(t=>t.shown).map((t,k)=>`<tr><td>${k+1}</td><td><pre>${esc(showIn(t.in))}</pre></td><td><pre>${esc(t.out)}</pre></td></tr>`).join('')}</tbody></table></div>`;
   return`${statement}${sampleTable}${rec.sp&&!rec.code?`<div class="note">${icon('check')} Засчитано: пройдено на Stepik. Можно решить здесь ещё раз — для практики.</div>`:''}
     <p class="xs muted">${s.tests.length} ${s.tests.length===1?'тест':s.tests.length<5?'теста':'тестов'}, из них видимых: ${s.tests.filter(t=>t.shown).length}.${s.link?` <a href="${esc(s.link)}" target="_blank" rel="noopener noreferrer">Эта задача на Stepik</a>`:''}</p>
     <div class="code-ed"><pre class="gutter" aria-hidden="true">${lineNums(code)}</pre><textarea class="editor" id="ls-code" data-lcode="${s.id}" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" rows="${Math.min(22,Math.max(6,code.split('\n').length+1))}" aria-label="Код решения">${esc(code)}</textarea></div>
     ${lsOwnHtml(id,s)}
-    <div class="row"><button class="btn st-submit" type="button" data-ls-check="${s.id}">Отправить на проверку</button><button class="btn btn-sm" type="button" data-ls-run="${s.id}">${icon('play')} Запустить на своих данных</button><span class="spacer"></span>${shown<4?next:''}</div>
-    ${hints}${shown>=4?`<details class="more solution" open><summary>H4 · Решение</summary><div>${codeBlock(s.solution)}<div class="note warn">Закрой решение и напиши заново своими словами.</div></div></details>`:''}
+    <div class="row"><button class="btn st-submit" type="button" data-ls-check="${s.id}">Отправить на проверку</button><button class="btn btn-sm" type="button" data-ls-run="${s.id}">${icon('play')} Запустить на своих данных</button><span class="spacer"></span>${shown<4&&!ai?next:''}</div>
+    ${hints}${ai&&shown<4?hcHtml(id,shown+1,{locked:!tried}):''}${shown>=4?(aiH.length>=4?`<details class="more solution"><summary>Эталонное решение</summary><div>${codeBlock(s.solution)}<div class="note warn">Сначала собери решение сам по разбору H4. Подглядел — закрой и напиши заново своими словами.</div></div></details>`
+      :`<details class="more solution" open><summary>H4 · Решение</summary><div>${codeBlock(s.solution)}<div class="note warn">Закрой решение и напиши заново своими словами.</div></div></details>`):''}
     <div class="runout" id="ls-out" hidden></div>${aiBox(`u${L.id}:${s.id}`)}${PY_OK?'':'<p class="xs muted">Запуск кода работает на сайте.</p>'}`;
 }
 /* Python slicing, as CPython computes it: the playground must show exactly what Python would */
@@ -2617,20 +2658,7 @@ async function lsCheck(sid){
   lsOut(`<p class="small"><b>${passed} из ${r.results.length}</b> ${all?'— все тесты пройдены. Задача решена!':'тестов пройдено.'}</p>${detail}`,all?'ok':'bad');
 }
 function lsHint(sid){const L=RL.lessons[RL.id],s=lsStepById(L,sid),rec=lsRec(L.id,sid);if(!rec.n){toast('Сначала своя попытка.');return}
-  if(!s.hints.length&&aiOk()&&!rec.ok&&(rec.h||0)<3){lsAiHint(L,s,rec,(rec.h||0)+1);return}
-  const h=(rec.h||0)>=(s.hints.length||(aiOk()&&!rec.ok?3:0))?4:(rec.h||0)+1;lsSet(L.id,sid,{h});persist();lsRefresh()}
-/* the AI gives the next hint from the task, one's current code, the last check and the earlier hints; the reference goes along only for the AI */
-async function lsAiHint(L,s,rec,level){
-  const id=lsKey(L.id,s.id);if(LS_HINT.busy)return;LS_HINT.busy=id;lsRefresh();
-  const out=$('#ls-out'),last=out&&!out.hidden?out.innerText.trim():'';
-  const body={level,lesson:`Урок ${L.num} «${L.title}» курса «Поколение Python»`,task:lsTaskText(s),
-    code:String($('#ls-code')?.value??rec.code??s.starter??'').slice(0,12000),tests:(last||`Попыток: ${rec.n||0}; задача пока не решена.`).slice(0,3000),
-    reference:String(s.solution||'').slice(0,12000),previous:(rec.ah||[]).slice(0,level-1)};
-  try{const d=await aiPost('/api/ai/hint',body);const now=lsRec(L.id,s.id),ah=[...(now.ah||[]).slice(0,level-1),String(d.hint||'').slice(0,2000)];
-    lsSet(L.id,s.id,{h:Math.max(now.h||0,level),ah});persist()}
-  catch(e){toast(e.message||'Подсказку получить не удалось.')}
-  finally{LS_HINT.busy='';lsRefresh()}
-}
+  const h=(rec.h||0)>=s.hints.length?4:(rec.h||0)+1;lsSet(L.id,sid,{h});persist();lsRefresh()}
 function lsStepTo(k){const L=RL.lessons[RL.id];if(!L||k<0||k>=L.steps.length)return;lsGo(L.id,k)}
 /* theory and playground count as read when opened */
 function lsMarkRead(){const L=RL.lessons[RL.id];if(!L||view!=='lessons')return;const s=L.steps[Math.min(RL.step,L.steps.length-1)];if((s.type==='theory'||s.type==='html'||s.type==='playground')&&!lsDone(L.id,s)){lsSet(L.id,s.id,{ok:true});persistSoon()}}
@@ -2966,11 +2994,32 @@ function planTheory(w,d){const p=PH[w.phase-1];return`<div class="block"><h3>${i
   <div class="block"><h3>${icon('out')} Материалы</h3><div class="chips">${p.resources.map(rid=>RES.find(r=>r.id===rid)).map(r=>`<a class="chip" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(r.name)} ${icon('out')}</a>`).join('')}</div></div>`}
 const checksHtml=d=>`<div class="block"><h3>${icon('list')} Что проверить</h3><ul class="checks">${d.checks.map(x=>`<li>${icon('check')}<span>${esc(x)}</span></li>`).join('')}</ul></div>
   <div class="block"><h3>${icon('target')} Проверка понимания</h3><p class="small">Объясни решение без чтения кода, назови типы основных значений, покажи один неверный вход и измени одно условие задачи. Если это не получается, тему ещё закрепляем.</p></div>`;
+/* the journal's AI help: the learner writes where they are stuck; the mentor works out which task of the day it is about */
+function journalTask(n,i){
+  const d=W[n-1].days[i],tasks=lessonContent&&lesson?.n===n&&lesson?.i===i?lessonTasks(lessonContent):[];
+  return[weekContext(n),`Занятие ${i+1}: ${d.title}`,`Что изучить: ${d.learn.join('; ')}`,
+    tasks.length?'Задачи занятия:\n'+tasks.map((t,k)=>{const r=state.tasks[taskId(n,i,t)];return`${k+1}) ${t.title}${r?.passed?' — решена':r?.attempts?` — не решена, попыток: ${r.attempts}`:' — не начата'}\n${String(t.text||'').slice(0,400)}`}).join('\n'):''].filter(Boolean).join('\n\n')}
+const journalCode=(n,i)=>Object.entries(state.tasks).filter(([k,v])=>k.startsWith(dkey(n,i)+'t')&&!v.passed&&v.code).map(([k,v])=>`# задача ${k}\n${v.code}`).join('\n\n');
+function journalHelpHtml(n,i){
+  if(!aiOk())return'';
+  const id=dkey(n,i),ah=state.notes.hints[id]||[],key='j:'+id;
+  HC_SRC[key]={level:()=>(state.notes.hints[id]||[]).length+1,refresh:()=>{const box=$('#jhelp');if(box)box.outerHTML=journalHelpHtml(n,i)},
+    body:level=>({level,place:'journal',lesson:`Неделя ${n}, занятие ${i+1} «${W[n-1].days[i].title}»`,task:journalTask(n,i).slice(0,12000),code:journalCode(n,i).slice(0,12000),previous:(state.notes.hints[id]||[]).slice(0,level-1)}),
+    done:(text,level)=>{state.notes.hints[id]=[...(state.notes.hints[id]||[]).slice(0,level-1),text];
+      const sel=$('#f-hint');if(sel){if(HINT_ORDER.indexOf(sel.value||'H0')<level){sel.value='H'+level;sel.dispatchEvent(new Event('input',{bubbles:true}))}}
+      else if(state.notes.journal[id])state.notes.journal[id].hint=maxHint(state.notes.journal[id].hint||'H0','H'+level);
+      persist()}};
+  return`<div class="block" id="jhelp"><h3>${icon('sparkle')} Подсказка ИИ по занятию</h3>
+    <p class="small muted">Напиши, где застрял: какая задача, что пробовал, что непонятно. ИИ сначала разберётся и, если нужно, спросит, потом подскажет по ступеням H1–H4 — без готового решения. Ступень попадёт в «Максимальную помощь».</p>
+    ${ah.map((t,k)=>`<div class="note ai-hint"><b>H${k+1} · ИИ.</b> ${hintHtml(t)}</div>`).join('')}
+    ${ah.length<4?hcHtml(key,ah.length+1):'<p class="small">Все четыре ступени использованы. Теперь объясни решение своими словами, закрой разбор и напиши заново.</p>'}</div>`;
+}
 function logHtml(n,i){
   const d=W[n-1].days[i],id=dkey(n,i),saved=state.days[id]||{},draft=state.notes.journal[id],l=draft?{...saved,...draft}:saved,help=l.hint||'';
   return`<h2 class="st-title">Журнал занятия</h2>${saved.aj?`<div class="note gold">${icon('sparkle')} Этот журнал написал ИИ-наставник по фактам сайта${saved.minutes?` (время на сайте — ${esc(saved.minutes)} мин)`:''}. Можно поправить любое поле и сохранить.</div>`:saved.auto&&saved.completed&&aiOk()&&saved.docs!=='Stepik'?`<div class="note">${icon('sparkle')} Занятие засчитано — ИИ-наставник пишет журнал. Он появится здесь сам.</div>`:''}${lessonContent?checksHtml(d):''}<div id="siteEvidence">${evidenceHtml(n,i)}</div><p class="small muted">Запиши результат и помощь честно. Занятие можно сохранить в работе. Для отметки «выполнено» нужны дата, время, результат, код/файл и проверенные случаи.</p>
     ${aiDraftHtml(id)}
     ${draft?'<div class="note gold" id="draftNote">Восстановлен черновик этого занятия.</div>':''}
+    ${journalHelpHtml(n,i)}
     <form id="dayForm" class="st-card" data-id="${id}" autocomplete="off"><div class="formgrid">
       <label>Фактическая дата<input id="f-date" name="date" type="date" max="${today()}" value="${esc(l.date||today())}"></label>
       <label>Фактическая работа, минут (без перерывов)${planOf(l.date||today())?` <small class="muted">· план на ${l.date&&l.date!==today()?fmtDay(l.date):'сегодня'}: ${planOf(l.date||today())} ч = ${planOf(l.date||today())*60} мин</small>`:''}<input id="f-min" name="minutes" type="number" min="0" max="1440" step="1" value="${esc(l.minutes??'')}" placeholder="Например, 240"></label>
@@ -3481,7 +3530,7 @@ const cloud={on:false,col:null,last:{},timer:0,busy:false,dirty:false,unsub:null
 const cj=x=>JSON.stringify(x,(k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.keys(v).sort().map(key=>[key,v[key]])):v);
 function h53(s){let a=0xdeadbeef,b=0x41c6ce57;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909);b=Math.imul(b^(b>>>16),2246822507)^Math.imul(a^(a>>>13),3266489909);return(4294967296*(2097151&b)+(a>>>0)).toString(36)}
 const sigOf=v=>v===undefined?'':h53(cj(v));
-const MERGE_ONE=['start','activeWeek','theme','pauses'],MERGE_MAPS=['days','reviews','quiz','tasks','scores','gates','passed','plan'],WEEK_NOTES=['recall','steps','code','journal','seen','ai','iv','time'],MERGE_NOTES=[...WEEK_NOTES,'roadmap','st','exam','tday','rv','focus'];
+const MERGE_ONE=['start','activeWeek','theme','pauses'],MERGE_MAPS=['days','reviews','quiz','tasks','scores','gates','passed','plan'],WEEK_NOTES=['recall','steps','code','journal','seen','ai','iv','time','hints'],MERGE_NOTES=[...WEEK_NOTES,'roadmap','st','exam','tday','rv','focus'];
 /* a signature keeps one short hash per record: enough to tell which side changed it since the last agreed version */
 function signature(s){const o={};for(const k of MERGE_ONE)o[k]=sigOf(s[k]);for(const k of MERGE_MAPS){o[k]={};for(const[key,v]of Object.entries(s[k]||{}))o[k][key]=sigOf(v)}for(const k of MERGE_NOTES){o['n.'+k]={};for(const[key,v]of Object.entries(s.notes?.[k]||{}))o['n.'+k][key]=sigOf(v)}return o}
 /* b: hash in the last agreed version; l, r: this device and the storage. Changed on one side → that side; on both → the later save */
@@ -3511,7 +3560,7 @@ const blankDoc=v=>v==null||(typeof v==='object'&&(Array.isArray(v)?!v.length:Obj
 function splitDocs(s){
   const docs={core:{v:2,start:s.start,activeWeek:s.activeWeek,theme:s.theme,pauses:s.pauses,gates:s.gates,passed:s.passed,scores:s.scores,plan:s.plan||{},savedAt:ui.savedAt||''}};
   for(const p of PH){docs['p'+p.id]={};docs['t'+p.id]={}}
-  for(let n=1;n<=44;n++){docs['w'+n]={days:{},reviews:{},quiz:{},tasks:{}};docs['n'+n]={recall:{},steps:{},code:{},journal:{},seen:{},ai:{},iv:{},time:{}}}
+  for(let n=1;n<=44;n++){docs['w'+n]={days:{},reviews:{},quiz:{},tasks:{}};docs['n'+n]={recall:{},steps:{},code:{},journal:{},seen:{},ai:{},iv:{},time:{},hints:{}}}
   for(const k of['days','reviews','quiz','tasks'])for(const[key,v]of Object.entries(s[k]||{}))docs['w'+weekOf(key)][k][key]=v;
   for(const k of WEEK_NOTES)for(const[key,v]of Object.entries(s.notes?.[k]||{}))if(k==='ai'&&key[0]==='u')(docs.core.aiu??={})[key]=v;else docs['n'+weekOf(key)][k][key]=v;
   /* roadmap ticks are not tied to a week: they go into the core document */
@@ -3523,7 +3572,7 @@ function splitDocs(s){
   if(Object.keys(s.notes?.focus||{}).length)docs.core.focus=s.notes.focus;
   return docs}
 function joinDocs(docs){const c=docs.core;if(!c)return null;
-  const x={version:1,start:c.start,activeWeek:c.activeWeek,theme:c.theme,pauses:c.pauses||[],gates:c.gates||{},passed:c.passed||{},scores:c.scores||{},plan:c.plan||{},days:{},reviews:{},quiz:{},tasks:{},notes:{recall:{},steps:{},code:{},journal:{},seen:{},ai:{},iv:{},roadmap:{...(c.roadmap||{})},st:{...(c.st||{})},time:{},tday:{...(c.tday||{})},exam:{...(c.exam||{})},rv:{...(c.rv||{})},focus:{...(c.focus||{})}}};
+  const x={version:1,start:c.start,activeWeek:c.activeWeek,theme:c.theme,pauses:c.pauses||[],gates:c.gates||{},passed:c.passed||{},scores:c.scores||{},plan:c.plan||{},days:{},reviews:{},quiz:{},tasks:{},notes:{recall:{},steps:{},code:{},journal:{},seen:{},ai:{},iv:{},hints:{},roadmap:{...(c.roadmap||{})},st:{...(c.st||{})},time:{},tday:{...(c.tday||{})},exam:{...(c.exam||{})},rv:{...(c.rv||{})},focus:{...(c.focus||{})}}};
   const put=(into,from)=>{for(const[key,v]of Object.entries(from||{}))if(v===null)delete into[key];else into[key]=v};
   put(x.notes.ai,c.aiu);
   const add=d=>{if(d)for(const k of['days','reviews','quiz','tasks'])put(x[k],d[k])};
@@ -3929,6 +3978,7 @@ document.addEventListener('click',e=>{
   if(e.target.closest('.toc-day'))tocToggle(false);
   
   const fo=e.target.closest('[data-focus],[data-focus-open]');if(fo){if(fo.dataset.focus==='start')focusStart();else if(fo.dataset.focus==='stop')focusStop();else{closeAllDialogs();go('today')}return}
+  const hcb=e.target.closest('[data-hc-ask],[data-hc-reply],[data-hc-reset]');if(hcb){if(!hcb.disabled){const d=hcb.dataset;if(d.hcReset)hcReset(d.hcReset);else if(d.hcReply)hcSend(d.hcReply,'reply');else hcSend(d.hcAsk,'ask')}return}
   const ls=e.target.closest('[data-ls-open],[data-ls-back],[data-ls-step],[data-ls-week],[data-ls-answer],[data-ls-check],[data-ls-run],[data-ls-hint],[data-ls-preset],[data-ls-retry],[data-ls-move]');if(ls){if(!ls.disabled)lsClick(ls);return}
   const pl=e.target.closest('[data-plan],[data-plan-own],[data-plan-edit]');if(pl){if(pl.dataset.plan)setPlan(pl.dataset.plan);else if('planOwn'in pl.dataset)setPlan($('#planOwn')?.value);else{planEdit=true;render()}return}
   const goTo=e.target.closest('[data-go]');if(goTo){closeDlg('weekDialog');location.hash=goTo.dataset.go;return}
@@ -3976,6 +4026,7 @@ document.addEventListener('click',e=>{
 document.addEventListener('keydown',editorKey);
 document.addEventListener('input',e=>{
   const t=e.target;
+  if(t.classList.contains('hc-in')){hcInput(t);return}
   if(t.dataset.rvIn){rvInput(t);return}
   if(t.dataset.examField){const ex=state.notes.exam[t.dataset.exam];if(ex){const f=t.dataset.examField;if(/^q\d$/.test(f))ex.ans.q[Number(f[1])]=t.value.slice(0,4000);else ex.ans[f]=t.value.slice(0,12000);persistSoon()}return}
   if(t.dataset.lsOwn){const L=RL.lessons[RL.id],c=$('#ls-code');if(L&&c)lsOwn(lsKey(L.id,c.dataset.lcode),{tests:[]})[t.dataset.lsOwn]=t.value.slice(0,20000);return}
@@ -4165,7 +4216,17 @@ function taskHtml(n,i,t){
     <h2 class="st-title">${esc(t.title)}</h2><div class="task-text">${paras(t.text)}</div>
     ${t.input?`<h4 class="st-sub">${t.kind==='fn'?'Аргументы':'Формат входных данных'}</h4><div class="task-text"><p>${md(t.input)}</p></div>`:''}${t.output?`<h4 class="st-sub">${t.kind==='fn'?'Результат':'Формат выходных данных'}</h4><div class="task-text"><p>${md(t.output)}</p></div>`:''}`;
   const hintBtns=`<span class="hint-btns" role="group" aria-label="Подсказки">${t.hints.map((h,k)=>`<button class="btn btn-sm btn-ghost" data-hint="${id}:${k+1}" ${k+1!==shown+1||locked?'disabled':''} title="${locked?'Подсказки откроются после первой проверки':'H'+(k+1)+' · '+HINT_NAMES[k]}">H${k+1}<span class="hn"> · ${HINT_NAMES[k]}</span></button>`).join('')}</span>`;
-  const hintBox=`<div class="hints">${t.hints.slice(0,shown).map((h,k)=>`<div class="note"><b>H${k+1} · ${HINT_NAMES[k]}.</b> ${md(h)}</div>`).join('')}</div>`;
+  const aiH=state.notes.hints[id]||[],ai=aiOk()&&!rec?.passed;
+  if(ai)HC_SRC[id]={level:()=>HINT_ORDER.indexOf(state.tasks[id]?.hint||'H0')+1,refresh:()=>rerenderTask(id),
+    body:level=>{const out=$('#out-'+id),last=out&&!out.hidden?out.innerText.trim():'',r=state.tasks[id]||{},ah=state.notes.hints[id]||[];
+      return{level,place:'task',lesson:`Неделя ${n}, занятие ${i+1} «${W[n-1].days[i].title}»`,
+        task:[t.title,t.text,t.input?`Вход: ${t.input}`:'',t.output?`Выход: ${t.output}`:''].filter(Boolean).join('\n\n').slice(0,12000),
+        code:String(codeOf(id)||r.code||'').slice(0,12000),tests:(last||`Попыток: ${r.attempts||0}; задача пока не решена.`).slice(0,3000),
+        reference:String(t.solution?.code||(t.solution?.steps||[]).join('\n')||'').slice(0,12000),
+        previous:Array.from({length:level-1},(_,k)=>ah[k]||t.hints[k]||'—')}},
+    done:(text,level)=>{const prev=state.tasks[id]||{passed:false,attempts:0,hint:'H0',code:'',date:''};state.notes.hints[id]=[...(state.notes.hints[id]||[]).slice(0,level-1),text];
+      act(()=>{state.tasks[id]={...prev,hint:maxHint(prev.hint||'H0','H'+level),code:codeOf(id).slice(0,5000)||prev.code};persist()});refreshEvidence()}};
+  const hintBox=`<div class="hints">${t.hints.slice(0,shown).map((h,k)=>`<div class="note"><b>H${k+1} · ${HINT_NAMES[k]}.</b> ${md(h)}</div>`).join('')}${aiH.slice(0,shown).map((h,k)=>`<div class="note ai-hint"><b>H${k+1} · ИИ.</b> ${hintHtml(h)}</div>`).join('')}</div>${ai&&shown<4?hcHtml(id,shown+1,{locked}):''}`;
   const foot=`<p class="st-points">${rec?.passed?`<span class="ok-text">${icon('check')} Получен 1 балл</span>`:'<b>1 балл</b> за решение'}${t.id==='p'?' · проект дня':''}</p>${refsHtml(t)}`;
   if(t.kind==='answer'){
     const ans=state.notes.code[id]??rec?.code??'',canRun=PY_OK&&(!t.predict||tried),real=!PY_OK&&tried;

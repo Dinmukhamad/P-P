@@ -7,8 +7,10 @@ POST /api/ai/draft    черновик журнала по кнопке: тол�
 POST /api/ai/journal  журнал занятия целиком, когда занятие сделано: сайт сохраняет его сразу.
 POST /api/ai/exam     экзамен недели: новая задача с эталоном и входами, код с ошибкой, 3 вопроса.
 POST /api/ai/grade    оценка экзамена по 5 критериям проверки недели и решение.
-POST /api/ai/hint     подсказка к задаче урока курса по ступеням: H1 — наводящий вопрос, H2 — подсказка без кода,
-                      H3 — план решения или одна ключевая строка (H4 — эталон — показывает сайт).
+POST /api/ai/hint     подсказка по ступеням — к задаче урока курса, к задаче занятия или в журнале занятия:
+                      H1 — наводящий вопрос, H2 — подсказка без кода, H3 — план или одна ключевая строка,
+                      H4 — подробный разбор решения без готовой программы. Сначала ИИ понимает задачу и, если ученик
+                      написал, что непонятно, а из этого неясно что именно, — задаёт уточняющие вопросы (ступень не тратится).
 Готовое решение и эталон ученику не показываются (кроме экзамена: эталон нужен сайту, чтобы получить ответы тестов).
 
 Переменные окружения сервиса API на Render:
@@ -152,27 +154,50 @@ class ExamGrade(BaseModel):
 CRITERIA = {"theory": 20, "practice": 25, "independent": 25, "debug": 15, "explain": 15}
 
 
+HINT_ROUNDS = 2  # сколько раз ИИ может уточнить, прежде чем обязан дать подсказку
+HINT_PLACES = {"lesson": "задача урока курса «Поколение Python»", "task": "задача занятия плана на 44 недели",
+               "journal": "журнал занятия: ученик пишет, где застрял; задачу определи сам"}
+
+
+class HintTurn(BaseModel):
+    who: Literal["ai", "me"]  # ai — уточняющие вопросы наставника, me — ответ ученика
+    text: str = Field(..., min_length=1, max_length=2000)
+
+
 class HintRequest(BaseModel):
-    level: Literal[1, 2, 3]
+    level: Literal[1, 2, 3, 4]
+    place: Literal["lesson", "task", "journal"] = "lesson"
     lesson: str = Field("", max_length=600)
     task: str = Field(..., min_length=1, max_length=12000)
     code: str = Field("", max_length=12000)
     tests: str = Field("", max_length=3000)
     reference: str = Field("", max_length=12000)
-    previous: list[str] = Field(default_factory=list, max_length=3)  # подсказки прежних ступеней, H1 первой
+    previous: list[str] = Field(default_factory=list, max_length=4)  # подсказки прежних ступеней, H1 первой
+    ask: str = Field("", max_length=2000)  # что ученику непонятно — его словами
+    dialog: list[HintTurn] = Field(default_factory=list, max_length=2 * HINT_ROUNDS)
 
 
 class Hint(BaseModel):
+    understood: str  # как наставник понял задачу и где ученик застрял — одной фразой
+    questions: list[str]  # уточняющие вопросы; если они есть, подсказки в ответе нет
     hint: str
 
 
 def build_hint_message(req: HintRequest) -> str:
-    parts = ["<role>hint</role>", f"<level>H{req.level}</level>", f"<lesson>\n{req.lesson}\n</lesson>",
-             f"<task>\n{req.task}\n</task>", f"<code>\n{req.code.strip() or 'ученик ещё не написал код'}\n</code>"]
+    asked = sum(t.who == "ai" for t in req.dialog)
+    parts = ["<role>hint</role>", f"<level>H{req.level}</level>", f"<place>{HINT_PLACES[req.place]}</place>",
+             f"<lesson>\n{req.lesson}\n</lesson>", f"<task>\n{req.task}\n</task>",
+             f"<code>\n{req.code.strip() or 'ученик ещё не написал код'}\n</code>"]
     if req.tests:
         parts.append(f"<tests>\n{req.tests}\n</tests>")
     for k, text in enumerate(req.previous[: req.level - 1], 1):
         parts.append(f'<previous level="H{k}">\n{text}\n</previous>')
+    if req.ask.strip():
+        parts.append(f"<ask>\n{req.ask.strip()}\n</ask>")
+    if req.dialog:
+        lines = "\n".join(f"{'Наставник' if t.who == 'ai' else 'Ученик'}: {t.text.strip()}" for t in req.dialog)
+        parts.append(f"<dialog>\n{lines}\n</dialog>")
+    parts.append(f"<questions_left>{max(0, HINT_ROUNDS - asked)}</questions_left>")
     if req.reference:
         parts.append(f"<reference>\n{req.reference}\n</reference>")
     return "\n".join(parts)
@@ -192,12 +217,17 @@ def repeats_reference(hint_text: str, reference: str) -> bool:
 
 def hint(req: HintRequest) -> dict:
     out, model, usage = ask(MENTOR, build_hint_message(req), Hint)
+    base = {"level": req.level, "understood": " ".join(out.understood.split())[:300], "model": model, "usage": usage}
+    questions = [" ".join(q.split()) for q in out.questions if q.strip()][:3]
+    if questions and sum(t.who == "ai" for t in req.dialog) < HINT_ROUNDS:
+        # сначала уточнить: подсказки в ответе нет, ступень не тратится
+        return {**base, "questions": questions, "hint": ""}
     text = out.hint.strip()
     if req.level < 3:
         text = FENCE.sub("", text).strip()  # H1 и H2 — только слова: блок кода, если модель его всё же дала, убирается
     if not text or repeats_reference(text, req.reference):
         raise HTTPException(502, "ИИ не смог дать подсказку без готового решения. Попробуй ещё раз.")
-    return {"level": req.level, "hint": text[:2000], "model": model, "usage": usage}
+    return {**base, "questions": [], "hint": text[:3000]}
 
 
 _client: anthropic.Anthropic | None = None

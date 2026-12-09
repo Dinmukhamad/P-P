@@ -20,6 +20,7 @@ class FakeMessages:
         self.calls, self.stop_reason, self.parsed = [], stop_reason, parsed
         self.exam_tests = ["abba", "abc", "a", "", "xyzzyx", "ab"]
         self.hint_text = " Какой индекс у последнего символа строки? "
+        self.hint_questions = []
 
     def parse(self, **kwargs):
         self.calls.append(kwargs)
@@ -41,7 +42,8 @@ class FakeMessages:
                                     questions=["Что вернёт s[::-1]?", "Чем срез отличается от индекса?", " Что будет при s[5:2]? "],
                                     answers=["строку наоборот", "срез — строка", "пустая строка"])
         elif kwargs["output_format"] is ai_check.Hint:
-            out = ai_check.Hint(hint=self.hint_text)
+            out = ai_check.Hint(understood=" Нужно вывести первые 12 символов;  берётся один символ. ",
+                                questions=self.hint_questions, hint=self.hint_text)
         elif kwargs["output_format"] is ai_check.ExamGrade:
             out = ai_check.ExamGrade(theory=30, practice=22, independent=20, debug=-3, explain=12, evidence=" 6 из 6 тестов. ",
                                      decision="двигаться дальше", next_step="Повтори срезы с шагом.", feedback="Ошибка не найдена.")
@@ -272,7 +274,7 @@ def test_project_check_is_a_kind(setup):
     assert "<kind>project</kind>" in fake.calls[-1]["messages"][0]["content"]
 
 
-# ---- подсказки к задачам уроков курса ----
+# ---- подсказки по ступеням H1–H4: задачи уроков, задачи занятий, журнал ----
 HINT = {"level": 1, "lesson": "Урок 9.2 «Срезы» курса «Поколение Python»", "task": "Выведи первые 12 символов строки s.",
         "code": "s = 'In 2010, someone paid'\nprint(s[12])", "tests": "0 из 1 теста пройдено",
         "reference": "s = 'In 2010, someone paid'\nprint(s[:12])", "previous": []}
@@ -284,9 +286,11 @@ def test_hint_goes_to_the_mentor_with_its_level(setup):
     assert r.status_code == 200, r.text
     body = r.json()
     assert body["level"] == 1 and body["hint"] == "Какой индекс у последнего символа строки?" and body["today"]["used"] == 1
+    assert body["questions"] == [] and body["understood"] == "Нужно вывести первые 12 символов; берётся один символ."
     call = fake.calls[-1]
     msg = call["messages"][0]["content"]
     assert msg.startswith("<role>hint</role>\n<level>H1</level>") and "<code>\ns = 'In 2010" in msg and "<reference>" in msg
+    assert "<place>задача урока курса" in msg and "<questions_left>2</questions_left>" in msg and "<ask>" not in msg
     assert call["system"][0]["text"] == ai_check.MENTOR and used == [150]
 
 
@@ -319,9 +323,53 @@ def test_hint_that_retells_the_whole_reference_is_refused(setup):
     assert client.post("/api/ai/hint", json={**HINT, "level": 3, "reference": ref}, headers=AUTH).status_code == 200
 
 
+def test_h4_is_a_detailed_walkthrough_with_code_but_not_the_reference(setup):
+    client, fake, _ = setup
+    fake.hint_text = "1. Срез берёт часть строки.\n2. Начало пустое — значит с нуля.\n```python\nprint(s[:12])\n```\nПроверь на примере."
+    r = client.post("/api/ai/hint", json={**HINT, "level": 4, "previous": ["a", "b", "c", "d"]}, headers=AUTH)
+    assert r.status_code == 200 and "```" in r.json()["hint"] and r.json()["level"] == 4
+    msg = fake.calls[-1]["messages"][0]["content"]
+    assert [f'level="H{k}"' in msg for k in (1, 2, 3, 4)] == [True, True, True, False]  # прежние — только до H3
+
+
+def test_unclear_ask_gets_questions_first_and_no_hint(setup):
+    client, fake, used = setup
+    fake.hint_questions = [" Что именно непонятно: условие или почему падает тест? ", " ", "Какой вывод ты ждёшь?", "4", "5"]
+    body = {**HINT, "ask": "ничего не понятно"}
+    r = client.post("/api/ai/hint", json=body, headers=AUTH)
+    data = r.json()
+    assert r.status_code == 200 and data["hint"] == "" and data["questions"] == [
+        "Что именно непонятно: условие или почему падает тест?", "Какой вывод ты ждёшь?", "4"]
+    msg = fake.calls[-1]["messages"][0]["content"]
+    assert "<ask>\nничего не понятно\n</ask>" in msg and "<questions_left>2</questions_left>" in msg
+    # ответ ученика уходит в <dialog>; после двух раундов вопросов ИИ обязан дать подсказку
+    dialog = [{"who": "ai", "text": "Что непонятно?"}, {"who": "me", "text": "почему печатается одна буква"}]
+    r = client.post("/api/ai/hint", json={**body, "dialog": dialog}, headers=AUTH)
+    assert r.json()["questions"] and r.json()["hint"] == ""  # ещё один раунд можно
+    msg = fake.calls[-1]["messages"][0]["content"]
+    assert "<dialog>\nНаставник: Что непонятно?\nУченик: почему печатается одна буква\n</dialog>" in msg and "<questions_left>1</questions_left>" in msg
+    two = dialog + [{"who": "ai", "text": "Какой вывод ждёшь?"}, {"who": "me", "text": "In 2010, som"}]
+    r = client.post("/api/ai/hint", json={**body, "dialog": two}, headers=AUTH)
+    assert r.json()["questions"] == [] and r.json()["hint"] == "Какой индекс у последнего символа строки?"
+    assert "<questions_left>0</questions_left>" in fake.calls[-1]["messages"][0]["content"]
+    # вопросы без подсказки после всех раундов — ошибка, а не пустая подсказка
+    fake.hint_text = " "
+    assert client.post("/api/ai/hint", json={**body, "dialog": two}, headers=AUTH).status_code == 502
+
+
+def test_hint_in_the_journal_and_for_a_week_task(setup):
+    client, fake, _ = setup
+    for place, words in (("journal", "журнал занятия"), ("task", "задача занятия")):
+        assert client.post("/api/ai/hint", json={**HINT, "place": place}, headers=AUTH).status_code == 200
+        assert f"<place>{words}" in fake.calls[-1]["messages"][0]["content"]
+    assert client.post("/api/ai/hint", json={**HINT, "place": "exam"}, headers=AUTH).status_code == 422
+    too_long = [{"who": "ai", "text": "?"}, {"who": "me", "text": "!"}] * 3
+    assert client.post("/api/ai/hint", json={**HINT, "dialog": too_long}, headers=AUTH).status_code == 422
+
+
 def test_hint_checks_level_and_login_and_shares_the_limit(setup, monkeypatch):
     client, _, used = setup
-    for level in (0, 4):
+    for level in (0, 5):
         assert client.post("/api/ai/hint", json={**HINT, "level": level}, headers=AUTH).status_code == 422
     assert client.post("/api/ai/hint", json=HINT).status_code == 401
     monkeypatch.setenv("AI_DAILY_LIMIT", "1")
