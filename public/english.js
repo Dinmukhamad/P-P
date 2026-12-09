@@ -1,6 +1,8 @@
 /* StepL · курс английского: «Сегодня», программа, занятия недели, игра «Слова», карточки, прогресс.
    Вход — общий с главной страницей, записи — свои (/api/en/state), материалы — protected/english/.
-   Голос: озвучка и распознавание браузера. Записи голоса — на устройстве (IndexedDB) и в базе (/api/en/audio).
+   Все записи — в базе: записи курса (/api/en/state), голосовые (/api/en/audio), тема — в настройках аккаунта (/api/prefs).
+   localStorage и IndexedDB — только кэш, чтобы страница открывалась сразу; в интерфейсе о хранении ничего не пишется.
+   Голос: озвучка и распознавание браузера.
    Проверка речи идёт по тексту, который распознал браузер (/api/en/speech): модели Claude звук не принимают. */
 'use strict';
 
@@ -54,7 +56,7 @@ const initial = () => ({ version: 1, start: today(), steps: {}, cards: {}, error
 const stored = readJson(KEY);
 const box = { rev: stored?.rev || 0, dirty: !!stored?.dirty, state: { ...initial(), ...(stored?.state || {}) } };
 let state = box.state;
-function persist() { try { localStorage.setItem(KEY, JSON.stringify(box)); } catch (e) { toast('Не получается сохранить на этом устройстве.'); } }
+function persist() { try { localStorage.setItem(KEY, JSON.stringify(box)); } catch (e) { /* кэш не записался — записи всё равно уходят в базу */ } }
 function save() { state.summary = summary(); box.dirty = true; persist(); schedulePush(); queueHud(); }
 let hudRaf = 0;
 const queueHud = () => { cancelAnimationFrame(hudRaf); hudRaf = requestAnimationFrame(() => paintHud()); }; // опыт и серия в шапке — после изменений
@@ -115,10 +117,7 @@ async function ai(path, body, button) {
   return r.data;
 }
 
-let pushTimer = 0, pushing = null, syncError = '';
-const syncText = () => !REMOTE ? 'Записи только в этом браузере.' : syncError ? `Записи пока только на этом устройстве: ${syncError}`
-  : box.dirty ? 'Есть изменения, ещё не отправленные в базу.' : box.rev ? `Всё сохранено в базе (версия ${box.rev}).` : 'В базе записей пока нет.';
-function paintSync() { const el = byId('sync'); if (el) el.textContent = syncText(); }
+let pushTimer = 0, pushing = null;
 function schedulePush() { if (!REMOTE) return; clearTimeout(pushTimer); pushTimer = setTimeout(() => push(), 1500); }
 function adopt(remote, rev) { box.state = state = merge(state, remote); box.rev = rev || 0; persist(); }
 async function push(tries = 0) {
@@ -128,19 +127,13 @@ async function push(tries = 0) {
   pushing = api('/api/en/state', { method: 'PUT', body: { state: JSON.parse(sent), base_revision: box.rev } });
   const r = await pushing;
   pushing = null;
-  if (r.ok) { syncError = ''; box.rev = r.data.revision; box.dirty = JSON.stringify(box.state) !== sent; persist(); if (box.dirty) schedulePush(); }
+  if (r.ok) { box.rev = r.data.revision; box.dirty = JSON.stringify(box.state) !== sent; persist(); if (box.dirty) schedulePush(); }
   else if (r.status === 409 && tries < 3) { adopt(r.data?.detail?.state, r.data?.detail?.revision); return push(tries + 1); }
-  else if (r.status !== 401) {
-    syncError = r.status === 409 ? 'другое устройство сохраняет одновременно.' : r.status >= 500 ? `ошибка сервера (${r.status}).` : errorText(r);
-    clearTimeout(pushTimer); pushTimer = setTimeout(() => push(), 60000); // записи не теряются: попытка ещё раз через минуту
-  }
-  paintSync();
+  else if (r.status !== 401) { clearTimeout(pushTimer); pushTimer = setTimeout(() => push(), 60000); } // ещё раз через минуту
 }
 async function pull() {
   if (!REMOTE) return;
   const r = await api('/api/en/state');
-  syncError = r.ok ? '' : r.status >= 500 ? `ошибка сервера (${r.status}).` : errorText(r);
-  paintSync();
   if (r.ok && r.data && r.data.revision !== box.rev) {
     const before = JSON.stringify(state);
     adopt(r.data.state, r.data.revision);
@@ -316,7 +309,7 @@ async function audioStored() {
 const audioUrl = key => `${API}/api/en/audio/${encodeURIComponent(key)}`;
 const voiceMeta = key => { const m = state.recs[key]; return m && !m.gone ? m : null; };
 function setVoice(key, patch) { state.recs[key] = { ...(state.recs[key] || {}), gone: false, ...patch, upd: Date.now() }; save(); }
-let audioNote = ''; // почему голосовые не уходят в базу
+let fullShown = false; // место под голосовые закончилось — сказать один раз
 async function uploadAudio(key, value) {
   if (!REMOTE || !value?.blob?.size) return false;
   try {
@@ -325,8 +318,10 @@ async function uploadAudio(key, value) {
       headers: { Authorization: 'Bearer ' + AUTH.token, 'Content-Type': value.blob.type || 'audio/webm' }
     });
     if (res.status === 401) { toLogin(); return false; }
-    if (!res.ok) { audioNote = (await res.json().catch(() => null))?.detail || `ошибка сервера (${res.status})`; paintVoice(key); return false; }
-    audioNote = '';
+    if (!res.ok) { // не вышло — отправится при следующем входе; про место — сказать, это решает сам ученик
+      if (res.status === 413 && !fullShown) { fullShown = true; toast('Место под голосовые закончилось: удали старые записи в «Прогрессе».'); }
+      return false;
+    }
     const now = await audioGet(key);
     if (!now || now.made === value.made) { // пока отправлялась, её не перезаписали новой
       if (now) await audioPut(key, { ...now, synced: true }).catch(() => {});
@@ -334,7 +329,7 @@ async function uploadAudio(key, value) {
     }
     paintVoice(key);
     return true;
-  } catch (e) { audioNote = 'нет связи с сервером'; paintVoice(key); return false; }
+  } catch (e) { return false; }
 }
 let flushing = false;
 /* записи, которые не ушли в базу (нет связи, или сделаны до того, как голосовые стали храниться в базе) */
@@ -462,7 +457,7 @@ async function record(key, button, seconds, onDone) {
     const blob = new Blob(chunks, { type: mr.mimeType || type || 'audio/webm' });
     const silent = peak !== null && peak < 0.01; // в запись пришла тишина
     if (hear && (hear.error === 'audio-capture' || (silent && heard))) localStorage.setItem(SPLIT, '1');
-    if (silent && heard) toast('Запись вышла пустой: на этом устройстве микрофон забирает распознавание. Проверка — по распознанному тексту, а дальше запись и проверка пойдут по очереди.');
+    if (silent && heard) toast('Запись вышла пустой: здесь микрофон забирает распознавание. Проверка — по распознанному тексту, а дальше запись и проверка пойдут по очереди.');
     const fresh = { at: today(), sec: length, heard: (heard || '').slice(0, 4000), check: null, srv: false };
     if (!silent && blob.size) {
       const value = { blob, at: today(), seconds: length, synced: false, made: Date.now() };
@@ -501,11 +496,8 @@ async function paintVoice(key) {
     if (urls[key]) URL.revokeObjectURL(urls[key]);
     urls[key] = URL.createObjectURL(local.blob);
     html += `<audio controls preload="metadata" src="${urls[key]}"></audio>`;
-  } else if (meta?.srv && REMOTE) html += `<div class="row"><button class="btn btn-sm" data-act="loadVoice" data-key="${esc(key)}">${icon('play')} Запись из базы · ${meta.sec || '?'} с</button></div>`;
-  if (meta && (local?.blob || meta.srv)) {
-    const where = meta.srv ? 'в базе' : REMOTE ? `пока только на этом устройстве${audioNote ? ` (${esc(audioNote)})` : ''}` : 'на этом устройстве';
-    html += `<p class="small muted">Запись ${fmtDay(meta.at || local?.at || today())} · ${meta.sec || local?.seconds || '?'} с · ${where}</p>`;
-  }
+  } else if (meta?.srv && REMOTE) html += `<div class="row"><button class="btn btn-sm" data-act="loadVoice" data-key="${esc(key)}">${icon('play')} Прослушать запись · ${meta.sec || '?'} с</button></div>`;
+  if (meta && (local?.blob || meta.srv)) html += `<p class="small muted">Запись ${fmtDay(meta.at || local?.at || today())} · ${meta.sec || local?.seconds || '?'} с</p>`;
   if (!v && !html) html = '<p class="small muted">Записи пока нет.</p>';
   if (v && meta) {
     if (checking[key]) html += '<p class="small muted">ИИ проверяет…</p>';
@@ -780,15 +772,26 @@ function settingsHtml() {
     <div class="stack"><b class="small">Цель дня для серии</b><div class="row">${[15, 30, 45, 60].map(n => `<button class="btn btn-sm ${streakGoal() === n ? 'btn-main' : ''}" type="button" data-act="setGoal" data-n="${n}">${n} мин</button>`).join('')}</div></div>
     <div class="stack"><b class="small">Новых слов в игре за день</b><div class="row">${[5, 10, 15, 20].map(n => `<button class="btn btn-sm ${state.game.set.daily === n ? 'btn-main' : ''}" type="button" data-act="gDaily" data-n="${n}">${n}</button>`).join('')}</div></div>
     <label class="small check"><input type="checkbox" data-input="gSound"${state.game.set.sound !== false ? ' checked' : ''}> Звуки игры</label>
-    <p class="small muted" id="sync">${esc(syncText())}</p>
   </div>`;
 }
-/* тема — общая с главной страницей: та же запись *_ui, только поле theme */
-function toggleTheme() {
-  const next = isDark() ? 'light' : 'dark', ui = readJson(MAIN + '_ui') || {};
-  document.documentElement.setAttribute('data-theme', next);
-  try { localStorage.setItem(MAIN + '_ui', JSON.stringify({ ...ui, theme: next })); } catch (e) { /* тема только до перезагрузки */ }
+/* тема — настройка аккаунта (/api/prefs), общая для всех курсов: 'system' | 'light' | 'dark'.
+   Поле theme в *_ui — только кэш, тот же, что у главной: из него тема ставится до ответа сервера и не мигает. */
+function applyTheme(theme) {
+  if (theme === 'light' || theme === 'dark') document.documentElement.setAttribute('data-theme', theme);
+  else document.documentElement.removeAttribute('data-theme');
+  const ui = readJson(MAIN + '_ui') || {};
+  if (ui.theme !== theme) try { localStorage.setItem(MAIN + '_ui', JSON.stringify({ ...ui, theme })); } catch (e) { /* только кэш */ }
   paintHud();
+}
+function toggleTheme() {
+  const next = isDark() ? 'light' : 'dark';
+  applyTheme(next);
+  if (REMOTE) api('/api/prefs', { method: 'PUT', body: { prefs: { theme: next } } });
+}
+async function loadPrefs() {
+  if (!REMOTE) return;
+  const r = await api('/api/prefs'), theme = r.ok ? (r.data?.prefs || r.data)?.theme : null;
+  if (['system', 'light', 'dark'].includes(theme) && theme !== ((readJson(MAIN + '_ui') || {}).theme || 'system')) applyTheme(theme);
 }
 const level = () => { const l = rec('w0:writing').result?.level; return !l ? 'A1' : l === 'A0' ? 'A1' : l === 'C1' ? 'B2' : l; };
 
@@ -1759,7 +1762,7 @@ async function viewStart(main, token) {
       <div class="row"><a class="btn" href="${esc(w0.efset.url)}" target="_blank" rel="noopener">Открыть тест</a></div>
       <label class="field">Балл<input type="number" id="efset" min="0" max="100" inputmode="numeric" value="${rec('w0:efset').score ?? ''}"></label>
       <div class="row"><button class="btn btn-sm" data-act="saveEfset">Сохранить балл</button></div></section>
-    <section class="tile"><h2>2. Три записи голоса</h2><p class="small muted">По минуте на вопрос. ИИ разберёт каждый ответ, а записи сохранятся в базе — на 32-й неделе ответишь на те же вопросы и сравнишь.</p>
+    <section class="tile"><h2>2. Три записи голоса</h2><p class="small muted">По минуте на вопрос. ИИ разберёт каждый ответ, а на 32-й неделе ответишь на те же вопросы и сравнишь.</p>
       ${w0.speaking.map(q => `<div class="stack"><div class="line">${sayLine(q.en)}<span><b>${esc(q.en)}</b> <span class="muted">${esc(q.ru)}</span></span></div>
         <details><summary>Начала фраз</summary><p class="small">${q.help.map(esc).join(' · ')}</p></details>
         ${voiceHtml('w0:' + q.id, { kind: 'free', task: q.en, seconds: q.seconds, label: 'Записать ответ' })}</div>`).join('')}</section>
@@ -1948,8 +1951,7 @@ async function viewProgress(main, token) {
     <section class="tile"><h2>Голосовые</h2><div class="stack" id="recs"><p class="small muted">Загружаю…</p></div></section>
     <section class="tile"><h2>Банк ошибок · ${errors.length}</h2>${errors.length ? errors.slice(0, 30).map(fixHtml).join('') : '<p class="muted">Ошибки из разговоров и писем появятся здесь.</p>'}</section>
     <section class="tile"><h2>Голос озвучки</h2><label class="field">Скорость: <b id="rate-value">${state.settings.rate}</b><input type="range" min="0.6" max="1.1" step="0.05" value="${state.settings.rate}" data-input="rate"></label>
-      <div class="row"><button class="btn btn-sm" data-act="say" data-text="Nice to meet you. Where are you from?">Прослушать пример</button></div></section>
-    <p class="small muted" id="sync">${esc(syncText())}</p>`;
+      <div class="row"><button class="btn btn-sm" data-act="say" data-text="Nice to meet you. Where are you from?">Прослушать пример</button></div></section>`;
   ['q1', 'q2', 'q3'].forEach(q => paintVoice('w0:' + q));
   paintRecordings();
 }
@@ -1962,11 +1964,9 @@ async function paintRecordings() {
   for (const x of remote?.items || []) items.set(x.key, { key: x.key, at: items.get(x.key)?.at || x.saved_at.slice(0, 10), sec: x.seconds, size: x.size, srv: true });
   const list = [...items.values()].filter(x => !state.recs[x.key]?.gone).sort((a, b) => String(b.at).localeCompare(String(a.at)));
   const mb = n => (n / 1048576).toFixed(1);
-  el.innerHTML = `${remote ? `<p class="small">В базе ${remote.items.length} ${plural(remote.items.length, 'запись', 'записи', 'записей')} · ${mb(remote.used)} МБ из ${mb(remote.quota)} МБ</p>
-      <div class="meter"><span style="width:${remote.quota ? Math.min(100, Math.round(remote.used / remote.quota * 100)) : 100}%"></span></div>`
-    : `<p class="small muted">${REMOTE ? 'База сейчас не ответила — показаны записи этого устройства.' : 'Записи только на этом устройстве.'}</p>`}
-    ${audioNote ? `<div class="note warn">Голосовые не уходят в базу: ${esc(audioNote)}</div>` : ''}
-    ${list.length ? list.slice(0, 60).map(x => `<div class="line"><span class="spacer">${esc(voiceLabel(x.key))}<br><span class="small muted">${x.at ? fmtDay(x.at) : ''} · ${x.sec || '?'} с · ${Math.max(1, Math.round(x.size / 1024))} КБ · ${x.srv ? 'в базе' : 'только на этом устройстве'}</span></span>
+  el.innerHTML = `${remote ? `<p class="small">${remote.items.length} ${plural(remote.items.length, 'запись', 'записи', 'записей')} · ${mb(remote.used)} МБ из ${mb(remote.quota)} МБ</p>
+      <div class="meter"><span style="width:${remote.quota ? Math.min(100, Math.round(remote.used / remote.quota * 100)) : 100}%"></span></div>` : ''}
+    ${list.length ? list.slice(0, 60).map(x => `<div class="line"><span class="spacer">${esc(voiceLabel(x.key))}<br><span class="small muted">${x.at ? fmtDay(x.at) : ''} · ${x.sec || '?'} с · ${Math.max(1, Math.round(x.size / 1024))} КБ</span></span>
       <button class="btn btn-sm btn-link" data-act="delVoice" data-key="${esc(x.key)}">Удалить</button></div>`).join('') : '<p class="muted">Записей пока нет.</p>'}`;
 }
 
@@ -2095,7 +2095,7 @@ const ACTS = {
   },
   delVoice: async el => {
     const k = el.dataset.key;
-    if (!confirm(`Удалить запись «${voiceLabel(k)}»? Её не будет ни на этом устройстве, ни в базе.`)) return;
+    if (!confirm(`Удалить запись «${voiceLabel(k)}»?`)) return;
     if (REMOTE) {
       const r = await api('/api/en/audio/' + encodeURIComponent(k), { method: 'DELETE' });
       if (!r.ok) { toast(errorText(r)); return; }
@@ -2279,7 +2279,8 @@ function boot() {
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') pull(); else push(); });
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
   render();
-  pull().then(flushAudio); // записи, которые ещё не в базе, — после записей курса
+  loadPrefs();
+  pull().then(flushAudio); // голосовые, которые не успели уйти на сервер, — после записей курса
 }
 
 if (REMOTE && !AUTH?.token) toLogin();
