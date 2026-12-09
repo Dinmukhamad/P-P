@@ -429,7 +429,10 @@ svg.i,.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-w
 main{max-width:1180px;margin:0 auto;padding-block:28px 40px;padding-left:var(--gutter-l);padding-right:var(--gutter-r);display:grid;gap:28px;grid-template-columns:minmax(0,1fr)}
 main.reading{max-width:968px}
 .read{width:100%;max-width:920px;margin:0 auto;display:grid;gap:22px;grid-template-columns:minmax(0,1fr)}
-.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+/* cards in a row are one height (as on the Python pages): the buttons and the streak's week stay at the bottom */
+.grid-2>.tile{display:flex;flex-direction:column}
+.grid-2>.tile>.row:last-child,.grid-2>.tile>.week-strip:last-child{margin-top:auto}
 @media (max-width:719px){.grid-2{grid-template-columns:minmax(0,1fr)}}
 .view-head{display:grid;gap:10px}.view-head p{max-width:66ch}
 /* кружок аккаунта — как на главной */
