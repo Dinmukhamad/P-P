@@ -314,3 +314,29 @@ def test_rejects_notes_that_are_not_an_object(client):
     bad["notes"] = ["x"]
     res = client.put("/api/state", json={"state": bad, "base_revision": 0})
     assert res.status_code == 422 and "notes" in res.json()["detail"]
+
+
+# ---- настройки аккаунта ----
+def test_prefs_start_empty_and_merge(client):
+    assert client.get("/api/prefs").json() == {"prefs": {}}
+    r = client.put("/api/prefs", json={"prefs": {"theme": "dark", "sound": True}})
+    assert r.status_code == 200 and r.json()["prefs"] == {"theme": "dark", "sound": True}
+    r = client.put("/api/prefs", json={"prefs": {"map": "list", "theme": "light"}})
+    assert r.json()["prefs"] == {"theme": "light", "sound": True, "map": "list"}
+    assert client.get("/api/prefs").json()["prefs"] == {"theme": "light", "sound": True, "map": "list"}
+
+
+def test_prefs_reject_unknown_keys_and_values(client):
+    for bad in ({"theme": "blue"}, {"sound": "yes"}, {"install": 1}, {"font": "big"}, {"map": ["list"]}):
+        assert client.put("/api/prefs", json={"prefs": bad}).status_code == 422, bad
+    assert client.get("/api/prefs").json() == {"prefs": {}}
+
+
+def test_prefs_need_a_session_and_belong_to_the_account(anon):
+    assert anon.get("/api/prefs").status_code == 401
+    assert anon.put("/api/prefs", json={"prefs": {"theme": "dark"}}).status_code == 401
+    first = {"Authorization": "Bearer " + register(anon, login="first").json()["token"]}
+    second = {"Authorization": "Bearer " + register(anon, login="second").json()["token"]}
+    assert anon.put("/api/prefs", json={"prefs": {"theme": "dark"}}, headers=first).status_code == 200
+    assert anon.get("/api/prefs", headers=second).json() == {"prefs": {}}
+    assert anon.get("/api/prefs", headers=first).json() == {"prefs": {"theme": "dark"}}

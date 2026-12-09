@@ -230,10 +230,6 @@ mark{background:var(--gold-soft);color:var(--ink);border-radius:4px;padding:0 2p
 @media (max-width:899px){.grid-3{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:719px){.grid-2,.grid-3{grid-template-columns:minmax(0,1fr)}.panel{padding:18px;border-radius:20px}}
 .foot{max-width:1180px;margin:0 auto;padding-block:8px 34px;padding-left:var(--gutter-l);padding-right:var(--gutter-r);display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between;color:var(--muted);font-size:13px}
-.sync{display:inline-flex;align-items:center;gap:7px}
-.sync::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--line-2)}
-.sync.on::before{background:var(--ok)}
-.sync.wait::before{background:var(--gold-deep)}
 
 /* ---------- stats tiles ---------- */
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
@@ -1466,7 +1462,7 @@ h2{font-weight:600;letter-spacing:-.02em;font-size:clamp(24px,2.6vw,32px);line-h
   </div>
 </header>
 <main id="main" tabindex="-1"><div class="page"><div id="view"></div></div></main>
-<footer class="foot"><span>StepL · курс Python Backend: 44 учебные недели, план от 27.10.2026</span><span id="syncState" class="sync">Прогресс хранится в этом браузере</span><span>Навыки подтверждаются задачами, тестами и объяснением.</span></footer>
+<footer class="foot"><span>StepL · курс Python Backend: 44 учебные недели, план от 27.10.2026</span><span>Навыки подтверждаются задачами, тестами и объяснением.</span></footer>
 <nav class="dock" id="dock" aria-label="Разделы"></nav>
 <dialog class="sheet" id="weekDialog" aria-labelledby="weekTitle"></dialog>
 <dialog class="sheet" id="roadmapDialog" aria-labelledby="rmTitle"></dialog>
@@ -1614,7 +1610,7 @@ const LEGACY={roadmap:'map',overview:'today',plan:'map',progress:'log',method:'r
 /* ---------- state: same format and rules as the original file ---------- */
 /* daily study plan in hours: at least PLAN_MIN (needed by validate, so defined before the records are loaded) */
 const PLAN_MIN=4,PLAN_MAX=16,PLAN_PICK=[4,5,6,7,8,10,12];
-const initial=()=>({version:1,start:CURRICULUM.meta.start,activeWeek:1,theme:'light',pauses:[],plan:{},days:{},reviews:{},scores:{},gates:{},passed:{},quiz:{},tasks:{},notes:{recall:{},steps:{},code:{},journal:{},seen:{},roadmap:{},ai:{},iv:{},st:{},time:{},tday:{},exam:{}}});
+const initial=()=>({version:1,start:CURRICULUM.meta.start,activeWeek:1,theme:'light',pauses:[],plan:{},days:{},reviews:{},scores:{},gates:{},passed:{},quiz:{},tasks:{},notes:{recall:{},steps:{},code:{},journal:{},seen:{},roadmap:{},ai:{},iv:{},st:{},time:{},tday:{},exam:{},rv:{}}});
 /* fields of an unsaved journal entry (the lesson form) */
 const JOURNAL_FIELDS=['date','minutes','independence','hint','outcome','evidence','tests','error','commit','docs','decision'];
 /* a week exam as stored: strings capped, tests as {in,out}, three questions */
@@ -1668,6 +1664,12 @@ function validate(x){
   if(validObj(nt.tday))for(const[k,v]of Object.entries(nt.tday))if(dateValid(k)&&Number.isInteger(v)&&v>0&&v<=1440)d.notes.tday[k]=v;
   /* the week exam made by the AI: tasks, references (to compute the expected outputs) and the learner's answers */
   if(validObj(nt.exam))for(const[k,v]of Object.entries(nt.exam))if(/^([1-9]|[1-3][0-9]|4[0-4])$/.test(k)&&validObj(v)&&validObj(v.task)&&validObj(v.bug)&&Array.isArray(v.questions))d.notes.exam[k]=examClean(v);
+  /* the day's review in progress, by date (only today's is kept): cards per topic, answers, code and tries */
+  if(validObj(nt.rv))for(const[k,v]of Object.entries(nt.rv))if(dateValid(k)&&validObj(v)){
+    const o=y=>validObj(y)?y:{},strs=(y,m)=>Object.fromEntries(Object.entries(o(y)).filter(([,t])=>typeof t==='string').map(([c,t])=>[c,t.slice(0,m)])),res={};
+    for(const[c,r]of Object.entries(o(v.res)))if(validObj(r))res[c]={ok:r.ok===true,...(Number.isInteger(r.tries)?{tries:cnt(r.tries)}:{}),...(['верно','частично','неверно'].includes(r.v)?{v:r.v}:{}),...(typeof r.f==='string'?{f:r.f.slice(0,3000)}:{}),...(typeof r.s==='string'?{s:r.s.slice(0,1000)}:{}),...(Array.isArray(r.given)?{given:r.given.slice(0,40).filter(g=>typeof g==='string'||typeof g==='number')}:typeof r.given==='string'?{given:r.given.slice(0,2000)}:{}),...(r.gave===true?{gave:true}:{}),...(r.self===true?{self:true}:{})};
+    d.notes.rv[k]={n:Number.isInteger(v.n)&&v.n>0&&v.n<=60?v.n:3,res,code:strs(v.code,5000),ans:strs(v.ans,4000),tries:Object.fromEntries(Object.entries(o(v.tries)).filter(([,t])=>Number.isInteger(t)&&t>0).map(([c,t])=>[c,Math.min(t,9999)]))};
+  }
   if(validObj(nt.iv))for(const[k,v]of Object.entries(nt.iv))if(dayKey.test(k)&&typeof v==='string'&&v)d.notes.iv[k]=v.slice(0,5000);
   if(validObj(nt.recall))for(const[k,v]of Object.entries(nt.recall))if(dayKey.test(k)&&typeof v==='string'&&v)d.notes.recall[k]=v.slice(0,5000);
   if(validObj(nt.steps))for(const[k,v]of Object.entries(nt.steps))if(dayKey.test(k)&&Array.isArray(v))d.notes.steps[k]=v.slice(0,12).map(b=>b===true);
@@ -1700,7 +1702,34 @@ if(ui.recall||ui.pcheck||ui.code||ui.drafts){const n=state.notes,obj=v=>v&&typeo
   delete ui.recall;delete ui.pcheck;delete ui.code;delete ui.drafts;
   if(moved){try{state=validate(state)}catch(e){}ui.savedAt=new Date().toISOString();if(ui.srv)ui.srv.dirty=true;try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
   saveUI()}
+if(ui.rv){const{date,...sess}=ui.rv;delete ui.rv;
+  if(date===today()&&sess.res&&!state.notes.rv?.[date]){state.notes.rv={[date]:sess};try{state=validate(state)}catch(e){}ui.savedAt=new Date().toISOString();if(ui.srv)ui.srv.dirty=true;try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+  saveUI()}
 function saveUI(){try{localStorage.setItem(UIKEY,JSON.stringify(ui))}catch(e){}}
+/* account settings — theme, sounds, map view, the install card — live in the database (/api/prefs), the same for every course;
+   ui keeps a copy (ui.theme, ui.sound, ui.mapMode, ui.installDismissed) so the page opens in the right theme before the answer.
+   A change waits in ui.prefsDirty until the database has it. */
+const PREFS={theme:'theme',sound:'sound',map:'mapMode',install:'installDismissed'};
+function setPref(k,v){ui[PREFS[k]]=v;(ui.prefsDirty??={})[k]=true;saveUI();if(k==='theme')applyTheme();prefsSync()}
+let prefsBusy=false,prefsAgain=false;
+async function prefsSync(){
+  if(!srvOn()||(authNeeded()&&!auth))return;
+  if(prefsBusy){prefsAgain=true;return}  /* a change made while a request is out goes right after it */
+  prefsBusy=true;
+  try{
+    const dirty=Object.keys(ui.prefsDirty||{}).filter(k=>PREFS[k]);let r;
+    if(dirty.length){const sent=Object.fromEntries(dirty.map(k=>[k,ui[PREFS[k]]]));r=await api('/api/prefs',{method:'PUT',body:{prefs:sent}});
+      if(r.status===200)for(const k of dirty)if(ui[PREFS[k]]===sent[k])delete ui.prefsDirty[k]}
+    else{r=await api('/api/prefs');
+      /* nothing in the database yet: the settings this page had become the account's */
+      if(r.status===200&&!Object.keys(r.data?.prefs||{}).length){const sent={};for(const[k,f]of Object.entries(PREFS))if(ui[f]!==undefined)sent[k]=ui[f];
+        if(Object.keys(sent).length)r=await api('/api/prefs',{method:'PUT',body:{prefs:sent}})}}
+    if(r.status===200)prefsAdopt(r.data?.prefs||{});
+  }catch(e){}finally{prefsBusy=false;saveUI();if(prefsAgain){prefsAgain=false;prefsSync()}}
+}
+function prefsAdopt(p){let changed=false;
+  for(const[k,f]of Object.entries(PREFS))if(p[k]!==undefined&&!ui.prefsDirty?.[k]&&ui[f]!==p[k]){ui[f]=p[k];changed=true}
+  if(changed){saveUI();applyTheme();render()}}
 function applyTheme(){const r=document.documentElement;if(ui.theme==='system'){if(HOST_THEME)r.setAttribute('data-theme',HOST_THEME);else r.removeAttribute('data-theme')}else r.setAttribute('data-theme',ui.theme);
   for(const m of document.querySelectorAll('meta[name="theme-color"]')){m.dataset.auto??=m.content;m.content=ui.theme==='system'?m.dataset.auto:ui.theme==='dark'?'#161617':'#FAFAFC'}}
 const isDark=()=>{const t=document.documentElement.getAttribute('data-theme');return t?t==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches};
@@ -1805,7 +1834,7 @@ const hm=m=>m%60?`${Math.floor(m/60)} ч ${m%60} мин`:`${m/60} ч`;
 function planBox(){
   const t=today(),h=planOf(t),f=factMin(t);
   if(h&&!planEdit)return`<div class="plan-line">${icon('clock')}<span>План на сегодня: <b>${h} ч</b>${f?` · в журнале ${hm(f)}${f>=h*60?' ✓':''}`:''}</span><button class="btn btn-sm btn-ghost" type="button" data-plan-edit>Изменить</button></div>`;
-  return`<div class="plan-box"><b>${icon('clock')} Сколько часов учишься сегодня?</b><p class="xs muted">Обязательно до начала квеста. Не меньше ${PLAN_MIN} часов — сколько больше, решаешь сам. План сохраняется в базе; фактическое время записываешь в журнале дня.</p>
+  return`<div class="plan-box"><b>${icon('clock')} Сколько часов учишься сегодня?</b><p class="xs muted">Обязательно до начала квеста. Не меньше ${PLAN_MIN} часов — сколько больше, решаешь сам. Фактическое время записываешь в журнале дня.</p>
     <div class="plan-chips">${PLAN_PICK.map(n=>`<button class="btn btn-sm${n===h?' on':''}" type="button" data-plan="${n}" aria-pressed="${n===h}">${n} ч</button>`).join('')}<label class="plan-own"><span class="sr">Своё число часов</span><input type="number" id="planOwn" min="${PLAN_MIN}" max="${PLAN_MAX}" step="1" placeholder="${PLAN_MIN}–${PLAN_MAX}" value="${h&&!PLAN_PICK.includes(h)?h:''}"></label><button class="btn btn-sm" type="button" data-plan-own>Сохранить</button></div></div>`}
 function setPlan(h){h=Number(h);if(!Number.isInteger(h)||h<PLAN_MIN||h>PLAN_MAX){toast(`Часы — целое число от ${PLAN_MIN} до ${PLAN_MAX}.`);return}
   state.plan[today()]=h;planEdit=false;persist();render();toast(`План на сегодня: ${h} ${plural(h,'час','часа','часов')}. Квест открыт.`,'check')}
@@ -1916,7 +1945,7 @@ function render(enter=false){
   if(view==='review'&&!RV.paint){const pg=$('#rvPage'),a=document.activeElement;if(pg&&a&&pg.contains(a)&&a.matches('textarea,input'))return}
   if(view==='lesson'){if(lesson){if($('#lessonPage'))lessonChrome();else mountLesson();return}view='today'}
   let html=VIEW_FN[view]();
-  if(!storageOk&&!cloud.on)html=`<div class="note warn">Локальное сохранение недоступно. Используй экспорт JSON для сохранения записей.</div>`+html;
+  if(!storageOk&&!cloud.on&&!srvOn())html=`<div class="note warn">Локальное сохранение недоступно. Используй экспорт JSON для сохранения записей.</div>`+html;
   if(loadWarning)html=`<div class="note warn">${esc(loadWarning)}</div>`+html;
   if(COURSE_VIEWS.has(view))html=crumbsHtml()+html;
   const v=$('#view');v.innerHTML=`<div class="view" style="${enter?'':'animation:none'}">${html}</div>`;
@@ -1960,7 +1989,7 @@ function openAccount(){
   if(!acctInfo&&srvOn())api('/api/auth/me').then(r=>{if(r.status===200&&r.data?.login===auth?.login){acctInfo=r.data;if($('#accountDialog').open)paintAccount()}});
 }
 function paintAccount(){
-  const done=completed().length,lv=levelInfo(xpParts().total),en=enProgress(),since=String(acctInfo?.created_at||'').slice(0,10),sync=$('#syncState')?.textContent||'';
+  const done=completed().length,lv=levelInfo(xpParts().total),en=enProgress(),since=String(acctInfo?.created_at||'').slice(0,10);
   $('#accountDialog').innerHTML=`<div class="sheet-head"><div class="t"><span class="eyebrow">${icon('shield')} Аккаунт ${SITE}</span><h2 id="accountTitle">${esc(auth.login)}</h2></div>${closeBtn('accountDialog')}</div>
   <div class="sheet-body stack">
     <div class="acct-id"><span class="acct acct-big" aria-hidden="true">${esc(acctInitials(auth.login))}</span><div><b>${esc(auth.login)}</b><small>${dateValid(since)?`В ${SITE} с ${fmt(since)}`:`Аккаунт ${SITE}`}</small></div><span class="badge">${icon('check')} вход выполнен</span></div>
@@ -1968,7 +1997,6 @@ function paintAccount(){
       <div class="acct-row"><span><b>${COURSE.title}</b><small>Неделя ${state.activeWeek} · пройдено ${done} из 220 · уровень ${lv.L}</small></span><button class="btn btn-sm" type="button" data-view="today">Открыть</button></div>
       ${IN_CLAUDE?'':`<div class="acct-row"><span><b>English</b><small>${en.started?`Неделя ${en.next?.week||1} · пройдено ${en.done} из ${en.total} · уровень ${levelInfo(en.xp).L}`:'Ещё не начат'}</small></span><a class="btn btn-sm" href="english.html">Открыть</a></div>`}
     </div>
-    <div class="block"><h3>${icon('shield')} Записи</h3><p class="small">Записи всех курсов привязаны к аккаунту и хранятся в базе: войди на любом устройстве — всё на месте.${sync?` <span class="muted">${esc(sync)}.</span>`:''}</p></div>
   </div>
   <div class="sheet-foot"><button class="btn" type="button" data-action="password">${icon('shield')} Сменить пароль</button><button class="btn" type="button" data-action="settings">${icon('sliders')} Настройки</button><span class="spacer"></span><button class="btn" type="button" data-action="logout">${icon('out')} Выйти</button></div>`;
 }
@@ -2227,7 +2255,7 @@ function viewRules(){
   return`<header class="view-head"><span class="eyebrow">${icon('dice')} Режим · помощь · оценка</span><h1>Правила игры</h1><p class="lead">Каждый день начинается с плана: сколько часов учишься сегодня (не меньше ${PLAN_MIN}). Календарь задаёт ориентир, дальше переводят самостоятельное решение, объяснение и подтверждённое повторение.</p></header>
   <div class="grid-2">
     <section class="panel stack plan-rule"><h2>${icon('clock')} План часов на день · обязательно</h2>
-      <ol class="steps"><li><span><b>Каждый учебный день сам решаешь, сколько учишься:</b> 4, 5, 6, 8, 10 часов — сколько выберешь, но <b>не меньше ${PLAN_MIN} часов</b>.</span></li><li><span><b>Записываешь план до начала:</b> на «Сегодня» выбираешь часы — пока план не выбран, кнопка квеста не появляется. План можно поменять в течение дня.</span></li><li><span><b>План хранится в базе</b> вместе с журналом и отметками, поэтому виден на любом устройстве.</span></li><li><span><b>В журнале дня — факт:</b> сколько минут реально занимался (без перерывов). «Сегодня» показывает план и сколько уже записано.</span></li><li><span><b>Не учебный день</b> (болезнь, отъезд) — это пауза в настройках, а не план меньше ${PLAN_MIN} часов. Пропуск не возмещается двойной нагрузкой.</span></li></ol>
+      <ol class="steps"><li><span><b>Каждый учебный день сам решаешь, сколько учишься:</b> 4, 5, 6, 8, 10 часов — сколько выберешь, но <b>не меньше ${PLAN_MIN} часов</b>.</span></li><li><span><b>Записываешь план до начала:</b> на «Сегодня» выбираешь часы — пока план не выбран, кнопка квеста не появляется. План можно поменять в течение дня.</span></li><li><span><b>В журнале дня — факт:</b> сколько минут реально занимался (без перерывов). «Сегодня» показывает план и сколько уже записано.</span></li><li><span><b>Не учебный день</b> (болезнь, отъезд) — это пауза в настройках, а не план меньше ${PLAN_MIN} часов. Пропуск не возмещается двойной нагрузкой.</span></li></ol>
       <div class="note">Часы не переводят на следующую неделю и не отмечают будущие темы сами: переход — по результатам проверки недели.</div></section>
     <section class="panel stack"><h2>Как распределить часы</h2><h3>Первые 4 часа</h3>${scheduleHtml()}<p class="formhint">В них 20 минут перерывов; в журнал записывай работу без перерывов. При плане 4 часа в день за 44 недели набирается 880 часов.</p>
       <h3>Если в плане больше 4 часов</h3>${scheduleHtml('more')}<p class="small"><b>+1 час</b> — разбор нерешённых задач дня, <b>+2 часа</b> — следующий урок курса или новый вариант проекта без подсказок, дальше — повторение по памяти и задачи. Перерыв 10–15 минут каждые 45–50 минут.</p><div class="note">Если обязательные задачи не получаются, дополнительное время уходит на их разбор, а не на новые темы.</div></section>
@@ -2819,7 +2847,7 @@ function mountLesson(){
 /* what a step shows: the week's material when there is one, the plan of the week otherwise */
 function stepHtml(k,kind,x){
   const{n,i}=lesson,w=W[n-1],d=w.days[i],id=dkey(n,i),L=lessonContent;
-  if(k==='warm')return`<h2 class="st-title">Разминка</h2>${L?`${warmHtml(L)}<div class="block"><label for="warmNotes">Твои ответы или предположения</label><textarea id="warmNotes" data-recall="${id}" rows="4" placeholder="Сначала по памяти. Если ответа нет — запиши вопрос и вернись к нему после практики.">${esc(state.notes.recall[id]||'')}</textarea><p class="xs muted">Сохраняется вместе с записями — в базе и на всех устройствах.</p>${aiBox(id+':warm')}</div>`:planWarm(w)}`;
+  if(k==='warm')return`<h2 class="st-title">Разминка</h2>${L?`${warmHtml(L)}<div class="block"><label for="warmNotes">Твои ответы или предположения</label><textarea id="warmNotes" data-recall="${id}" rows="4" placeholder="Сначала по памяти. Если ответа нет — запиши вопрос и вернись к нему после практики.">${esc(state.notes.recall[id]||'')}</textarea>${aiBox(id+':warm')}</div>`:planWarm(w)}`;
   if(k==='theory')return`<h2 class="st-title">${L?'Конспект':'Теория'}</h2>${L?`${notesHtml(L)}<details class="more"><summary>${icon('down')} Опора из плана недели</summary><div class="stack">${planTheory(w,d)}</div></details>`:planTheory(w,d)}`;
   if(/^q\d+$/.test(k))return questionHtml(id,L,x);
   if(k==='stepik')return L?.stepik?stepikHtml(L)+ivBlockHtml(n,i,L):'';
@@ -2841,7 +2869,7 @@ function logHtml(n,i){
   const d=W[n-1].days[i],id=dkey(n,i),saved=state.days[id]||{},draft=state.notes.journal[id],l=draft?{...saved,...draft}:saved,help=l.hint||'';
   return`<h2 class="st-title">Журнал занятия</h2>${saved.aj?`<div class="note gold">${icon('sparkle')} Этот журнал написал ИИ-наставник по фактам сайта${saved.minutes?` (время на сайте — ${esc(saved.minutes)} мин)`:''}. Можно поправить любое поле и сохранить.</div>`:saved.auto&&saved.completed&&aiOk()&&saved.docs!=='Stepik'?`<div class="note">${icon('sparkle')} Занятие засчитано — ИИ-наставник пишет журнал. Он появится здесь сам.</div>`:''}${lessonContent?checksHtml(d):''}<div id="siteEvidence">${evidenceHtml(n,i)}</div><p class="small muted">Запиши результат и помощь честно. Занятие можно сохранить в работе. Для отметки «выполнено» нужны дата, время, результат, код/файл и проверенные случаи.</p>
     ${aiDraftHtml(id)}
-    ${draft?'<div class="note gold" id="draftNote">Восстановлен черновик этого занятия. Он хранится вместе с записями, пока ты не сохранишь занятие.</div>':''}
+    ${draft?'<div class="note gold" id="draftNote">Восстановлен черновик этого занятия.</div>':''}
     <form id="dayForm" class="st-card" data-id="${id}" autocomplete="off"><div class="formgrid">
       <label>Фактическая дата<input id="f-date" name="date" type="date" max="${today()}" value="${esc(l.date||today())}"></label>
       <label>Фактическая работа, минут (без перерывов)${planOf(l.date||today())?` <small class="muted">· план на ${l.date&&l.date!==today()?fmtDay(l.date):'сегодня'}: ${planOf(l.date||today())} ч = ${planOf(l.date||today())*60} мин</small>`:''}<input id="f-min" name="minutes" type="number" min="0" max="1440" step="1" value="${esc(l.minutes??'')}" placeholder="Например, 240"></label>
@@ -3069,10 +3097,10 @@ function openGate(id){
    a test question, a task with autotests and an interview question to answer in one's own words. Weak spots go first: questions that
    were answered wrong, tasks solved with H2+ hints or after many tries. Up to RV_TOPICS topics a day, «Ещё» takes the next ones.
    A topic counts when its task passes the tests and at most one other card is wrong; otherwise it comes back the next day.
-   The answers inside a day's session stay on this device (ui.rv); the result of a topic is a review record and is synced. */
+   The answers inside a day's session are kept with the records (notes.rv, today's only); the result of a topic is a review record. */
 const RV_TOPICS=3,RV_NAME={q:'вопрос',t:'задача',e:'объяснение'},RV_EYEBROW={q:['target','Вопрос'],t:['code','Задача'],e:['bulb','Объясни своими словами']};
 const RV={cur:null,show:null,reveal:null,out:{},busy:'',msg:'',tried:new Set(),load:false,paint:false};
-function rvState(){const t=today();if(ui.rv?.date!==t||!ui.rv.res){ui.rv={date:t,n:RV_TOPICS,res:{},code:{},ans:{},tries:{}};saveUI()}return ui.rv}
+function rvState(){const t=today(),rv=state.notes.rv;if(!rv[t]?.res){for(const d of Object.keys(rv))delete rv[d];rv[t]={n:RV_TOPICS,res:{},code:{},ans:{},tries:{}}}return rv[t]}
 const rvStepik=r=>r.x.log.docs==='Stepik';
 /* how shaky a lesson is: questions answered wrong, tasks solved with H2+ hints or after 3+ tries (breaks ties in the queue) */
 function rvWeak(r){const id=r.x.id;let n=(state.quiz[id]?.qs||[]).filter(s=>s===2||s===3).length;
@@ -3218,7 +3246,7 @@ function rvExplainHtml(c,res){
       :reveal?`${ref}<div class="row"><span class="small">Сверь со своим ответом:</span><button class="btn btn-sm" type="button" data-rv="self" data-arg="1">${icon('check')} Ответил верно</button><button class="btn btn-sm btn-ghost" type="button" data-rv="self" data-arg="0">Не смог</button></div>`
       :`<div class="row"><button class="btn st-submit" type="button" data-rv="${ai?'ai':'reveal'}" ${RV.busy?'disabled':''}>${RV.busy==='ai'?'ИИ проверяет…':ai?icon('sparkle')+' Проверить ИИ':'Показать ответ курса'}</button>${ai?`<span class="spacer"></span><button class="btn btn-ghost btn-sm" type="button" data-rv="reveal" ${RV.busy?'disabled':''}>Без ИИ — сверить самому</button>`:''}</div>${RV.msg?`<p class="small muted" role="status">${esc(RV.msg)}</p>`:''}`}</div>`;
 }
-function rvSet(c,res){const st=rvState();st.res[c.k]=res;saveUI();RV.show=c.k;RV.reveal=null;rvPaint(false)}
+function rvSet(c,res){const st=rvState();st.res[c.k]=res;persistSoon();RV.show=c.k;RV.reveal=null;rvPaint(false)}
 async function rvRun(c){
   const st=rvState(),ls=c.src==='ls',t=ls?c.s:c.x,code=st.code[c.k]??t.starter??'';
   if(!PY_OK){toast('Проверка кода работает только на сайте.');return}
@@ -3227,7 +3255,7 @@ async function rvRun(c){
     :t.kind==='sql'?{mode:'test',kind:'sql',code,check:t.check||null,probes:t.probes||null,tolerate:!!t.tolerate,ordered:!!t.ordered,cols:!!t.cols,tests:t.tests.map(x=>({db:x.db,out:x.out}))}
     :{mode:'test',kind:t.kind,fn:t.fn,num:!!t.num,code,tests:t.tests.map(x=>t.kind==='io'?{in:x.in,out:x.out}:{args:x.args,out:x.out,raises:x.raises||null,files:!!x.files})};
   let r;try{r=await pyRun(job,t.kind==='sql'?20000:Math.max(8000,t.tests.length*800))}catch(e){r={fatal:'Python не загрузился: '+e.message+'. Проверь интернет.'}}
-  RV.busy='';st.tries[c.k]=(st.tries[c.k]||0)+1;saveUI();
+  RV.busy='';st.tries[c.k]=(st.tries[c.k]||0)+1;persistSoon();
   if(r.timeout||r.fatal){RV.out[c.k]={cls:'bad',html:`<p class="error">${r.timeout?'Время вышло: скорее всего, цикл не заканчивается.':esc(r.fatal)}</p>`};rvPaint(false);return}
   const passed=r.results.filter(x=>x.ok).length,all=passed===r.results.length,bad=r.results.findIndex(x=>!x.ok),io=ls||t.kind==='io';
   let detail='';
@@ -3263,7 +3291,7 @@ function rvNext(){
   rvPaint();
 }
 function rvAction(a,arg){
-  if(a==='more'){const st=rvState();st.n=rvDone().length+RV_TOPICS;saveUI();if(view==='review')rvPaint();else go('review');return}
+  if(a==='more'){const st=rvState();st.n=rvDone().length+RV_TOPICS;persistSoon();if(view==='review')rvPaint();else go('review');return}
   const s=rvSession(),c=s.list.flatMap(r=>rvCards(r)||[]).find(x=>x.k===RV.cur);
   if(a==='next'){rvNext();return}
   if(!c||rvState().res[c.k])return;
@@ -3278,10 +3306,10 @@ function rvInput(t){
   const st=rvState(),k=RV.cur;if(!k)return;
   if(t.dataset.rvIn==='code'){st.code[k]=t.value.slice(0,5000);t.rows=Math.min(22,Math.max(6,t.value.split('\n').length+1));const g=t.previousElementSibling;if(g?.classList.contains('gutter'))g.textContent=lineNums(t.value)}
   else st.ans[k]=t.value.slice(0,4000);
-  saveUI();
+  persistSoon();
 }
 function openSettings(){
-  $('#settingsDialog').innerHTML=`<div class="sheet-head"><div class="t"><span class="eyebrow">${icon('sliders')} Твой режим</span><h2 id="settingsTitle">Расписание и сохранение</h2></div>${closeBtn('settingsDialog')}</div>
+  $('#settingsDialog').innerHTML=`<div class="sheet-head"><div class="t"><span class="eyebrow">${icon('sliders')} Твой режим</span><h2 id="settingsTitle">Расписание и настройки</h2></div>${closeBtn('settingsDialog')}</div>
   <div class="sheet-body">
     <form id="settingsForm" class="stack block"><h3>${icon('cal')} Старт и текущая неделя</h3><div class="formgrid"><label>Первый понедельник плана<input id="set-start" name="start" type="date" value="${state.start}"></label><label>Текущая учебная неделя<select id="set-week" name="activeWeek">${W.map(w=>`<option value="${w.n}" ${w.n===state.activeWeek?'selected':''}>${w.n}. ${esc(w.title)}</option>`).join('')}</select></label></div>
       <p class="small muted">Начальный ориентир: 26 октября 2026 — 29 августа 2027. Это 44 учебные недели при пяти занятиях по четыре часа. Меняя старт, ты меняешь только будущие плановые даты; фактический журнал и повторения сохраняются.</p><div class="error" id="settingsError" role="alert"></div><div class="row"><button class="btn btn-primary">Сохранить расписание</button></div></form>
@@ -3289,15 +3317,15 @@ function openSettings(){
       <form id="pauseForm" class="stack"><div class="formgrid"><label>С какой недели<select id="p-from" name="fromWeek">${W.map(w=>`<option value="${w.n}" ${w.n===state.activeWeek?'selected':''}>${w.n}. ${esc(w.title)}</option>`).join('')}</select></label><label>На сколько недель<input id="p-weeks" type="number" min="1" max="52" name="weeks" value="1"></label><label class="full">Причина<input id="p-reason" type="text" name="reason" placeholder="Отпуск / повторение темы / нагрузка"></label></div><div class="row"><button class="btn">Добавить паузу</button></div></form>
       ${state.pauses.map((p,i)=>`<div class="paused-item"><div>С недели ${p.fromWeek}: +${p.weeks} нед.<small style="display:block" class="muted">${esc(p.reason||'Причина не указана')}</small></div><span class="spacer"></span><button class="btn btn-sm" data-remove-pause="${i}">Убрать</button></div>`).join('')}</div>
     ${stepikBlock()}
-    ${dbBlock()}
     ${accountBlock()}${aiSettingsBlock()}
     ${appBlock()}
     <div class="block"><h3>${icon('sun')} Оформление</h3><div class="row"><div class="seg" role="group" aria-label="Тема">${[['system','Как в системе'],['light','Светлая'],['dark','Тёмная']].map(([k,t])=>`<button data-theme-set="${k}" aria-pressed="${ui.theme===k}">${t}</button>`).join('')}</div><button class="btn btn-sm" data-action="sound" aria-pressed="${!!ui.sound}">${icon('sound')} Звуки: ${ui.sound?'вкл':'выкл'}</button></div></div>
-    <div class="block"><h3>${icon('download')} Резервная копия</h3><p class="small">${cloud.on?'Записи синхронизируются с твоим аккаунтом claude.ai: открой эту же ссылку на телефоне или компьютере — прогресс будет общим. Копия также хранится в этом браузере.':'Записи сохраняются только в этом браузере. Они не меняют исходный HTML и не синхронизируются между устройствами. Для переноса скачай JSON и импортируй его на другом устройстве.'}</p>
+    <div class="block"><h3>${icon('download')} Резервная копия</h3><p class="small">Копия всех записей файлом: скачать, загрузить обратно, сохранить страницу с текущим прогрессом.</p>
       <div class="row"><button class="btn" data-action="export">${icon('download')} Скачать JSON</button><button class="btn" data-action="import">${icon('upload')} Импортировать JSON</button><button class="btn" data-action="snapshot">${icon('download')} HTML с текущим прогрессом</button>${IN_CLAUDE?'':`<button class="btn" data-action="print">${icon('print')} Печать плана</button>`}</div>
       <details class="more"><summary>${icon('down')} Вставить JSON текстом</summary><div><textarea id="pasteJson" placeholder="Вставь сюда содержимое файла Python_Roadmap_Progress_….json"></textarea><div><button class="btn btn-sm" data-action="importText">Импортировать из текста</button></div></div></details>
-      <p class="formhint">Импорт заменяет текущие записи после подтверждения. Перед ним можно экспортировать текущие данные. В HTML-снимке записи встроены, но локальная сохранённая версия того же браузера имеет приоритет.</p></div>
-    <details class="more"><summary>${icon('down')} Очистить журнал на этом устройстве</summary><div><p class="small muted">Это удалит записи, оценки и повторения${syncNote()}. Сначала сохрани резервную копию.</p><div><button class="btn btn-danger" data-action="reset">Очистить записи</button></div></div></details>
+      <p class="formhint">Импорт заменяет текущие записи после подтверждения; перед ним можно скачать текущие.</p>
+      ${srvOn()?`<div class="row"><button class="btn btn-sm" data-action="srvHistory">${icon('clock')} История записей</button></div><div id="srvHistoryBox" class="stack"></div>`:''}</div>
+    <details class="more"><summary>${icon('down')} Очистить все записи</summary><div><p class="small muted">Это удалит записи, оценки и повторения. Сначала сохрани резервную копию.</p><div><button class="btn btn-danger" data-action="reset">Очистить записи</button></div></div></details>
   </div>`;
   show('settingsDialog');
 }
@@ -3360,7 +3388,7 @@ function exportState(){saveFile(`Python_Roadmap_Progress_${today()}.json`,JSON.s
 function snapshot(){const doc=document.documentElement.cloneNode(true);doc.removeAttribute('data-theme');doc.querySelector('#embeddedState').textContent=JSON.stringify(state).replace(/</g,'\\u003c');doc.querySelectorAll('dialog').forEach(d=>{d.removeAttribute('open');d.innerHTML=''});['#view','#printDoc','#toasts','#tabs','#dock','#hudStats'].forEach(s=>{const el=doc.querySelector(s);if(el)el.innerHTML=''});doc.querySelectorAll('.xp-pop').forEach(e=>e.remove());saveFile(`Python_Backend_Roadmap_${today()}.html`,'<!doctype html>\n'+doc.outerHTML,'text/html;charset=utf-8').then(()=>{if(!IN_CLAUDE)toast('HTML с текущими записями подготовлен.')})}
 async function importData(raw){
   let imported;try{if(raw.length>5*1024*1024)throw Error('Файл слишком большой. Лимит — 5 МБ.');imported=validate(JSON.parse(raw))}catch(error){toast('Импорт не выполнен: '+error.message);return}
-  if(!await askConfirm({title:'Заменить записи?',text:'Импорт заменит текущие записи в этом браузере'+syncNote()+'. Продолжить?',ok:'Импортировать'}))return;
+  if(!await askConfirm({title:'Заменить записи?',text:'Импорт заменит текущие записи. Продолжить?',ok:'Импортировать'}))return;
   state=imported;persist();$$('dialog[open]').forEach(d=>d.close());render();toast('Прогресс импортирован.');
 }
 function printPlan(){const el=$('#printDoc');el.innerHTML=`<h1>Python Backend · подробный roadmap</h1><p>${esc(ME)} · ${fmt(state.start)} — ${fmt(scheduled(44,6))}<br>44 учебные недели · 220 занятий · 5 дней в неделю, часы на день — свой план, не меньше 4. Даты — ориентир, переход — по результатам проверки.</p><h2>Как заниматься</h2><p>Самостоятельность: 0 — скопировано/не понято; 1 — готовые фрагменты; 2 — несколько подсказок; 3 — самостоятельно; 4 — самостоятельно с ошибочными случаями и альтернативами. Подсказки: H0–H4. После H3/H4 объяснить, закрыть пример, написать заново, решить похожее и назвать ошибку.</p><p>Повторения: +1, +3, +7, +14 дней от фактической даты. Экзамен: 80–100 зелёный; 60–79 адресное повторение; ниже 60 повтор темы. Важные темы подтверждаются в разные дни.</p>${PH.map(p=>`<section class="print-phase"><h2>${p.id}. ${esc(p.title)}</h2><p>${phasePeriod(p)}. ${esc(p.goal)}</p><p><b>Результат:</b> ${esc(p.artifact)}</p><ul>${p.gate.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>${W.filter(w=>w.phase===p.id).map(w=>`<article class="print-week"><h3>Неделя ${w.n}. ${esc(w.title)}</h3><p>${period(w)}</p><p>${esc(w.goal)}</p><p><b>Что показать:</b> ${esc(w.artifact)}</p><p><b>Проект:</b> ${esc(w.project)}</p>${w.days.map((d,i)=>`<section class="print-day"><h4>День ${i+1}. ${esc(d.title)} · ${fmt(scheduled(w.n,i))}</h4><p><b>Темы:</b> ${esc(d.learn.join('; '))}</p><p><b>Практика:</b> ${esc(d.task)}</p><p><b>Проверить:</b> ${esc(d.checks.join('; '))}</p><p><b>Журнал:</b> дата, минуты, первая попытка, код, проверки, ошибка, помощь, самостоятельность, commit и следующий шаг.</p></section>`).join('')}<h4>Экзамен недели</h4><p>${esc(w.exam)}</p><p><b>Поиск ошибки:</b> ${esc(w.debug)}</p><ul>${w.questions.map(q=>`<li>${esc(q)}</li>`).join('')}</ul></article>`).join('')}</section>`).join('')}<section class="print-phase"><h2>Материалы</h2>${RES.map(r=>`<p><b>${esc(r.name)}</b><br>${esc(r.url)}<br>${esc(r.role)}</p>`).join('')}</section>`;window.print()}
@@ -3368,12 +3396,11 @@ async function copyFrom(id){const el=document.getElementById(id);if(!el)return;c
 
 /* ---------- sync with the viewer's claude.ai account (only inside claude.ai) ---------- */
 const cloud={on:false,col:null,last:{},timer:0,busy:false,dirty:false,unsub:null,missed:false};
-function setSync(kind,text){const el=$('#syncState');if(!el)return;el.className='sync '+(kind==='on'?'on':kind==='wait'?'wait':'');el.textContent=text||(kind==='on'?'Прогресс синхронизирован с аккаунтом':kind==='wait'?'Сохраняю…':'Прогресс хранится в этом браузере')}
 /* ---------- merging: what changed on this device and in the storage since they last agreed is combined, not overwritten ---------- */
 const cj=x=>JSON.stringify(x,(k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.keys(v).sort().map(key=>[key,v[key]])):v);
 function h53(s){let a=0xdeadbeef,b=0x41c6ce57;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909);b=Math.imul(b^(b>>>16),2246822507)^Math.imul(a^(a>>>13),3266489909);return(4294967296*(2097151&b)+(a>>>0)).toString(36)}
 const sigOf=v=>v===undefined?'':h53(cj(v));
-const MERGE_ONE=['start','activeWeek','theme','pauses'],MERGE_MAPS=['days','reviews','quiz','tasks','scores','gates','passed','plan'],WEEK_NOTES=['recall','steps','code','journal','seen','ai','iv','time'],MERGE_NOTES=[...WEEK_NOTES,'roadmap','st','exam','tday'];
+const MERGE_ONE=['start','activeWeek','theme','pauses'],MERGE_MAPS=['days','reviews','quiz','tasks','scores','gates','passed','plan'],WEEK_NOTES=['recall','steps','code','journal','seen','ai','iv','time'],MERGE_NOTES=[...WEEK_NOTES,'roadmap','st','exam','tday','rv'];
 /* a signature keeps one short hash per record: enough to tell which side changed it since the last agreed version */
 function signature(s){const o={};for(const k of MERGE_ONE)o[k]=sigOf(s[k]);for(const k of MERGE_MAPS){o[k]={};for(const[key,v]of Object.entries(s[k]||{}))o[k][key]=sigOf(v)}for(const k of MERGE_NOTES){o['n.'+k]={};for(const[key,v]of Object.entries(s.notes?.[k]||{}))o['n.'+k][key]=sigOf(v)}return o}
 /* b: hash in the last agreed version; l, r: this device and the storage. Changed on one side → that side; on both → the later save */
@@ -3411,9 +3438,10 @@ function splitDocs(s){
   if(Object.keys(s.notes?.st||{}).length)docs.core.st=s.notes.st;
   if(Object.keys(s.notes?.exam||{}).length)docs.core.exam=s.notes.exam;
   if(Object.keys(s.notes?.tday||{}).length)docs.core.tday=s.notes.tday;
+  if(Object.keys(s.notes?.rv||{}).length)docs.core.rv=s.notes.rv;
   return docs}
 function joinDocs(docs){const c=docs.core;if(!c)return null;
-  const x={version:1,start:c.start,activeWeek:c.activeWeek,theme:c.theme,pauses:c.pauses||[],gates:c.gates||{},passed:c.passed||{},scores:c.scores||{},plan:c.plan||{},days:{},reviews:{},quiz:{},tasks:{},notes:{recall:{},steps:{},code:{},journal:{},seen:{},ai:{},iv:{},roadmap:{...(c.roadmap||{})},st:{...(c.st||{})},time:{},tday:{...(c.tday||{})},exam:{...(c.exam||{})}}};
+  const x={version:1,start:c.start,activeWeek:c.activeWeek,theme:c.theme,pauses:c.pauses||[],gates:c.gates||{},passed:c.passed||{},scores:c.scores||{},plan:c.plan||{},days:{},reviews:{},quiz:{},tasks:{},notes:{recall:{},steps:{},code:{},journal:{},seen:{},ai:{},iv:{},roadmap:{...(c.roadmap||{})},st:{...(c.st||{})},time:{},tday:{...(c.tday||{})},exam:{...(c.exam||{})},rv:{...(c.rv||{})}}};
   const put=(into,from)=>{for(const[key,v]of Object.entries(from||{}))if(v===null)delete into[key];else into[key]=v};
   put(x.notes.ai,c.aiu);
   const add=d=>{if(d)for(const k of['days','reviews','quiz','tasks'])put(x[k],d[k])};
@@ -3439,7 +3467,7 @@ function cloudMerge(v,docs){
 }
 function cloudPush(soft=false){if(!cloud.on)return;cloud.dirty=true;clearTimeout(cloud.timer);cloud.timer=setTimeout(cloudFlush,soft?1500:700)}
 async function cloudFlush(){
-  if(!cloud.on||cloud.busy)return;cloud.busy=true;cloud.dirty=false;setSync('wait');
+  if(!cloud.on||cloud.busy)return;cloud.busy=true;cloud.dirty=false;
   const sent=signature(state);let ok=false;
   const write=async fn=>{try{await fn()}catch(e){if(e&&e.code==='unavailable'){await new Promise(r=>setTimeout(r,400+Math.random()*600));await fn()}else throw e}};
   try{for(const[id,body]of Object.entries(splitDocs(state))){const json=cj(body),prev=cloud.last[id];if(prev===json)continue;
@@ -3447,8 +3475,8 @@ async function cloudFlush(){
       if(prev===undefined){if(id!=='core'&&blankDoc(body)){cloud.last[id]=json;continue}await write(()=>ref.set(body))}
       else{const patch=docPatch(JSON.parse(prev),body);if(patch)await write(()=>ref.update(patch)).catch(e=>{if(e&&e.code==='invalid_argument')return ref.set(body);throw e})}
       cloud.last[id]=json}
-    ok=true;saveBase('cloud',sent);setSync('on')}
-  catch(e){const code=e&&e.code;if(code==='quota_exceeded'||code==='invalid_argument'){toast('Синхронизация не приняла запись (слишком большой объём). Данные сохранены в этом браузере.');setSync('on','Синхронизация приостановлена — данные в браузере')}else if(code==='unavailable'||code==='resource_exhausted'){setSync('on','Синхронизация повторится при следующем сохранении')}else{cloud.on=false;setSync('local')}}
+    ok=true;saveBase('cloud',sent)}
+  catch(e){const code=e&&e.code;if(code==='quota_exceeded'||code==='invalid_argument')toast('Записи слишком большие — сохранить их не удалось. Скачай резервную копию JSON.');else if(code!=='unavailable'&&code!=='resource_exhausted')cloud.on=false}
   finally{cloud.busy=false;
     /* a change from another device that arrived during this save is read again now, so it is not skipped */
     if(ok&&cloud.missed){cloud.missed=false;cloud.col.get().then(onCloudSnap).catch(()=>{})}
@@ -3465,16 +3493,14 @@ async function cloudInit(){
   try{
     const[user,db]=await Promise.all([window.claude.use('user'),window.claude.use('db')]);if(!user||!db)return;
     const uid=await user.id();if(!uid)return;
-    setSync('wait','Подключаю синхронизацию…');
     cloud.col=db.collection('data/users/'+uid);
     const docs=snapDocs(await cloud.col.get()),remote=joinDocs(docs);let valid=null;
     if(remote){try{valid=validate(remote)}catch(e){valid=null}}
     cloud.on=true;remember(docs);
     if(valid){if(canon(valid)===canon(state))saveBase('cloud',signature(valid));else if(!hasProgress(state))adopt(valid,docs);else cloudMerge(valid,docs)}
     else if(hasProgress(state))await cloudFlush();
-    if(!cloud.dirty)setSync('on');
-    cloud.unsub=cloud.col.onSnapshot(onCloudSnap,()=>{cloud.on=false;setSync('local')});
-  }catch(e){cloud.on=false;setSync('local')}
+    cloud.unsub=cloud.col.onSnapshot(onCloudSnap,()=>{cloud.on=false});
+  }catch(e){cloud.on=false}
 }
 
 /* ---------- sync with the roadmap database: FastAPI + PostgreSQL on Render (not inside claude.ai) ---------- */
@@ -3497,11 +3523,7 @@ function getContent(p){return fetch(contentURL(p),{headers:authHeaders(),cache:'
 /* the last version this device and the database agreed on (see merge3) */
 const srvBase=()=>{const b=loadBase('srv');return b&&b.rev===(ui.srv?.rev||0)?b.sig:null};
 const srvOn=()=>!IN_CLAUDE&&!!(ui.srv&&ui.srv.url);
-const syncNote=()=>cloud.on?' и в синхронизированной копии':srvOn()?' и в базе (прежняя версия останется в её истории)':'';
-const timeHM=s=>new Intl.DateTimeFormat('ru-RU',{hour:'2-digit',minute:'2-digit'}).format(new Date(s));
 const fmtDT=s=>new Intl.DateTimeFormat('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}).format(new Date(s));
-const srvRevText=()=>`Версия в базе: <b class="num">${ui.srv.rev||0}</b>${ui.srv.dirty?' · есть изменения, ещё не отправленные в базу':''}`;
-function srvStatus(kind,text){if(srvOn()){ui.srv.note=text;saveUI()}setSync(kind,text);const el=$('#srvNote');if(el)el.textContent=text;const rv=$('#srvRev');if(rv&&srvOn())rv.innerHTML=srvRevText()}
 async function api(path,{method='GET',body=null,timeout=75000,conn=ui.srv}={}){
   const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),timeout);
   try{const res=await fetch(conn.url.replace(/\/+$/,'')+path,{method,cache:'no-store',signal:ctl.signal,headers:{...(body?{'Content-Type':'application/json'}:{}),...authHeaders()},body:body?JSON.stringify(body):undefined});
@@ -3511,24 +3533,19 @@ async function api(path,{method='GET',body=null,timeout=75000,conn=ui.srv}={}){
   catch(e){return{status:0,data:null}}
   finally{clearTimeout(t)}
 }
-function srvFail(r){
-  srvStatus('',r.status===503?'Сервер не подключён к базе — записи сохранены на устройстве':r.status===413?'Записи слишком большие для базы — сохранены на устройстве':'Нет связи с базой — записи сохранены на устройстве');
-}
 function srvAdopt(remote){
-  let v;try{v=validate(remote.state)}catch(e){toast('В базе записи неверного формата: '+e.message);return false}
+  let v;try{v=validate(remote.state)}catch(e){toast('Записи неверного формата: '+e.message);return false}
   state=v;reconcilePassed();try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}
-  ui.srv.rev=remote.revision;ui.srv.dirty=false;if(remote.saved_at)ui.savedAt=remote.saved_at;saveUI();saveBase('srv',signature(v),remote.revision);render();
-  srvStatus('on','Синхронизировано с базой · '+timeHM(Date.now()));return true;
+  ui.srv.rev=remote.revision;ui.srv.dirty=false;if(remote.saved_at)ui.savedAt=remote.saved_at;saveUI();saveBase('srv',signature(v),remote.revision);render();return true;
 }
 /* this device and another one both changed the records: combine them (different records — both kept,
    the same record — the later save wins), then save the result as a new version */
 function srvMerge(remote,tries=1){
-  let v;try{v=validate(remote.state)}catch(e){toast('В базе записи неверного формата: '+e.message);return}
+  let v;try{v=validate(remote.state)}catch(e){toast('Записи неверного формата: '+e.message);return}
   const merged=merge3(srvBase(),state,v,String(ui.savedAt||'')>String(remote.saved_at||''));
   ui.srv.rev=remote.revision;saveBase('srv',signature(v),remote.revision);
-  if(canon(merged)===canon(v)){srvAdopt(remote);toast('Подтянуты изменения с другого устройства.','recall');return}
+  if(canon(merged)===canon(v)){srvAdopt(remote);return}
   state=merged;reconcilePassed();ui.savedAt=new Date().toISOString();ui.srv.dirty=true;saveUI();try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}render();
-  toast('Записи этого и другого устройства объединены.','recall');
   return srvPush(tries);
 }
 function srvQueue(soft=false){if(!srvOn())return;ui.srv.dirty=true;srv.edits++;saveUI();clearTimeout(srv.timer);srv.timer=setTimeout(srvPush,soft?2500:1200)}
@@ -3537,28 +3554,31 @@ async function srvPush(tries=0){
   if(srv.busy){clearTimeout(srv.timer);srv.timer=setTimeout(()=>srvPush(tries),800);return}
   /* save only on top of a version this device remembers; otherwise (changed by an older version) read the database and combine first */
   if(ui.srv.rev&&!srvBase())return srvPull();
-  srv.busy=true;srvStatus('wait','Сохраняю в базу…');
+  srv.busy=true;
   const edits=srv.edits,sent=signature(state);let r;
   try{r=await api('/api/state',{method:'PUT',body:{state,base_revision:ui.srv.rev||0,saved_at:ui.savedAt||null}})}finally{srv.busy=false}
   if(authNeeded()&&!auth)return;
-  if(r.status===200){ui.srv.rev=r.data.revision;if(srv.edits===edits)ui.srv.dirty=false;saveUI();saveBase('srv',sent,r.data.revision);srvStatus('on','Сохранено в базе · '+timeHM(Date.now()));return}
+  if(r.status===200){ui.srv.rev=r.data.revision;if(srv.edits===edits)ui.srv.dirty=false;saveUI();saveBase('srv',sent,r.data.revision);srv.retry=0;return}
   if(r.status===409&&r.data?.detail?.state&&tries<3)return srvMerge(r.data.detail,tries+1);
-  srvFail(r);
+  /* refused for good (too large, wrong format): retrying will not help — one word about it, once */
+  if(r.status===413||r.status===422){if(!srv.warned){srv.warned=true;toast(r.status===413?'Записи не сохранились: слишком большой объём. Скачай резервную копию JSON.':'Записи не сохранились: неверный формат. Скачай резервную копию JSON.')}return}
+  /* no answer (sleeping server, no network): try again later — the records stay here until they are saved */
+  if(r.status!==401){srv.retry=(srv.retry||0)+1;clearTimeout(srv.timer);srv.timer=setTimeout(()=>srvPush(),Math.min(300000,15000*2**Math.min(srv.retry,5)))}
 }
-async function srvPull({initial=false}={}){
+async function srvPull(){
+  prefsSync();
   if(!srvOn()||srv.busy||(authNeeded()&&!auth))return;
   srv.lastPull=Date.now();srv.busy=true;
-  srvStatus('wait',initial?'Подключаюсь к базе… сервер может просыпаться до минуты':'Проверяю базу…');
   let r;try{r=await api('/api/state')}finally{srv.busy=false}
   if(authNeeded()&&!auth)return;  /* signed out while waiting: the reply belongs to the previous session */
-  if(r.status!==200){srvFail(r);return}
+  if(r.status!==200)return;
   const remote=r.data,known=ui.srv.rev||0;
-  if(!remote.revision){if(hasProgress(state)||ui.srv.dirty){ui.srv.rev=0;return srvPush()}srvStatus('on','База подключена · записей пока нет');return}
-  if(remote.revision===known&&srvBase()){if(ui.srv.dirty)return srvPush();srvStatus('on','Синхронизировано с базой · '+timeHM(Date.now()));return}
-  if(canon(remote.state)===canon(state)){ui.srv.rev=remote.revision;ui.srv.dirty=false;saveUI();saveBase('srv',signature(state),remote.revision);srvStatus('on','Синхронизировано с базой · '+timeHM(Date.now()));return}
+  if(!remote.revision){if(hasProgress(state)||ui.srv.dirty){ui.srv.rev=0;return srvPush()}return}
+  if(remote.revision===known&&srvBase()){if(ui.srv.dirty)return srvPush();return}
+  if(canon(remote.state)===canon(state)){ui.srv.rev=remote.revision;ui.srv.dirty=false;saveUI();saveBase('srv',signature(state),remote.revision);return}
   // first sync of a device that already has its own records: both are kept
   if(!known&&hasProgress(state))return srvMerge(remote);
-  if(!ui.srv.dirty){srvAdopt(remote);toast(remote.revision===known?'Записи обновлены из базы.':known?'Подтянуты изменения с другого устройства.':'Загружены записи из базы.','recall');return}
+  if(!ui.srv.dirty){srvAdopt(remote);return}
   return srvMerge(remote);
 }
 function srvInit(){if(SRV_AUTO&&!ui.srv){ui.srv={url:API_DEFAULT,rev:0,dirty:false};saveUI()}if(srvOn()&&(!authNeeded()||auth))srvPull({initial:true})}
@@ -3589,7 +3609,7 @@ function viewAuth(){
     register:`${f('login','Логин','text','autocomplete="username" autocapitalize="off" spellcheck="false" minlength="3" maxlength="32" pattern="[A-Za-z0-9][A-Za-z0-9_.\\-]{2,31}"')}<p class="xs muted">3–32 символа: латинские буквы, цифры, точка, дефис, подчёркивание.</p>${f('password','Пароль (от 10 символов)','password','autocomplete="new-password" minlength="10"')}${f('password2','Пароль ещё раз','password','autocomplete="new-password" minlength="10"')}${f('invite','Код приглашения','text','autocomplete="off" autocapitalize="off" spellcheck="false"')}<button class="btn btn-gold btn-big" ${authView.busy?'disabled':''}>Создать аккаунт</button>`,
     recover:`${f('login','Логин','text','autocomplete="username" autocapitalize="off" spellcheck="false"')}${f('recovery','Код восстановления','text','autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXXX-XXXXX-XXXXX-XXXXX"')}${f('password','Новый пароль (от 10 символов)','password','autocomplete="new-password" minlength="10"')}${f('password2','Новый пароль ещё раз','password','autocomplete="new-password" minlength="10"')}<button class="btn btn-gold btn-big" ${authView.busy?'disabled':''}>Сменить пароль и войти</button>`};
   return`<section class="auth"><div class="auth-card stack">${authHead()}<h1 class="auth-title">${AUTH_H1[t]}</h1>
-    <p class="small muted">${t==='register'?`Один аккаунт для всех курсов ${SITE}: ${COURSE.title}, English и следующих. Для регистрации нужен код приглашения.`:t==='recover'?'Введи логин и код восстановления, который сайт показал при регистрации, и задай новый пароль.':'Курсы, уроки, задачи и журнал открываются после входа. Записи хранятся в базе и видны на любом устройстве.'}</p>
+    <p class="small muted">${t==='register'?`Один аккаунт для всех курсов ${SITE}: ${COURSE.title}, English и следующих. Для регистрации нужен код приглашения.`:t==='recover'?'Введи логин и код восстановления, который сайт показал при регистрации, и задай новый пароль.':'Курсы, уроки, задачи и журнал открываются после входа.'}</p>
     <div class="seg auth-tabs" role="tablist">${[['login','Вход'],['register','Регистрация'],['recover','Забыл пароль']].map(([k,n])=>`<button type="button" role="tab" data-auth-tab="${k}" aria-pressed="${t===k}">${n}</button>`).join('')}</div>
     <form id="authForm" data-kind="${t}" class="stack" novalidate>${forms[t]}</form>
     <div class="error" id="authError" role="alert">${esc(authView.msg)}</div></div></section>`;
@@ -3613,7 +3633,7 @@ async function authSubmit(f){
 }
 function enterApp(){authView={tab:'login',msg:'',recovery:null,busy:false};document.body.classList.remove('locked');render(true);window.scrollTo({top:0,behavior:'instant'});startApp()}
 async function logout(){
-  if(!await askConfirm({title:'Выйти из аккаунта?',text:'Записи останутся в базе. С этого устройства уйдут записи, сессия и сохранённые материалы; войти можно снова в любой момент.',ok:'Выйти'}))return;
+  if(!await askConfirm({title:'Выйти из аккаунта?',text:'Войти можно снова в любой момент.',ok:'Выйти'}))return;
   if(srvOn()&&ui.srv.dirty)await srvPush();
   await api('/api/auth/logout',{method:'POST'});
   saveAuth(null);ui.authLogin=null;resetLocal();try{await caches?.delete(CONTENT_CACHE)}catch(e){}
@@ -3828,23 +3848,17 @@ function aiSettingsBlock(){
   if(!aiOk())return'';
   return`<div class="block"><h3>${icon('sparkle')} ИИ-проверка заданий</h3><p class="small muted">Кнопка «Проверить ИИ» в задачах, разминке, собеседовании и журнале отправляет твой ответ модели Claude Haiku 5.5 и показывает отзыв: что не так и какой следующий шаг, без готового решения. Работает после входа в аккаунт — отдельный пароль не нужен.</p></div>`;
 }
-function dbBlock(){
-  if(IN_CLAUDE)return'';
-  if(!srvOn())return`<div class="block"><h3>${icon('w4')} База данных</h3><p class="small muted">Файл, открытый с диска, хранит записи только в этом браузере. С базой синхронизируется сайт на Render — там ничего подключать не нужно.</p></div>`;
-  return`<div class="block"><h3>${icon('w4')} База данных <span class="badge">${icon('check')} синхронизация включена</span></h3><p class="small muted">Записи сами сохраняются в базе и подтягиваются на любом устройстве — подключать ничего не нужно.</p><p class="small muted" id="srvNote">${esc(ui.srv.note||'')}</p><p class="small" id="srvRev">${srvRevText()}</p>
-    <div class="row"><button class="btn btn-sm" data-action="srvSync">${icon('recall')} Синхронизировать</button><button class="btn btn-sm" data-action="srvHistory">${icon('clock')} История версий</button></div><div id="srvHistoryBox" class="stack"></div></div>`;
-}
 async function srvHistory(){
   const box=$('#srvHistoryBox');if(!box)return;box.innerHTML='<p class="small muted">Загружаю историю…</p>';
   const r=await api('/api/history?limit=15');
-  if(r.status!==200){box.innerHTML='<p class="small muted">История недоступна: нет связи с базой.</p>';return}
-  box.innerHTML=r.data.length?r.data.map(h=>`<div class="paused-item"><div><b class="num">Версия ${h.revision}</b><small style="display:block" class="muted">${fmtDT(h.saved_at||h.stored_at)} · ${h.days} ${plural(h.days,'запись','записи','записей')} занятий</small></div><span class="spacer"></span>${h.revision===ui.srv.rev?'<span class="badge neutral">текущая</span>':`<button class="btn btn-sm" data-restore="${h.revision}">Вернуть</button>`}</div>`).join(''):'<p class="small muted">В базе ещё нет сохранённых версий.</p>';
+  if(r.status!==200){box.innerHTML='<p class="small muted">Историю сейчас не удалось загрузить.</p>';return}
+  box.innerHTML=r.data.length?r.data.map(h=>`<div class="paused-item"><div><b class="num">Версия ${h.revision}</b><small style="display:block" class="muted">${fmtDT(h.saved_at||h.stored_at)} · ${h.days} ${plural(h.days,'запись','записи','записей')} занятий</small></div><span class="spacer"></span>${h.revision===ui.srv.rev?'<span class="badge neutral">текущая</span>':`<button class="btn btn-sm" data-restore="${h.revision}">Вернуть</button>`}</div>`).join(''):'<p class="small muted">Сохранённых версий пока нет.</p>';
 }
 async function srvRestore(rev){
   const r=await api('/api/history/'+rev);
   if(r.status!==200){toast('Не удалось загрузить версию '+rev+'.');return}
   let v;try{v=validate(r.data.state)}catch(e){toast('Версия '+rev+' неверного формата: '+e.message);return}
-  if(!await askConfirm({title:`Вернуть версию ${rev}?`,text:'Записи этой версии станут текущими и сохранятся в базе как новая версия. Нынешняя версия останется в истории.',ok:'Вернуть'}))return;
+  if(!await askConfirm({title:`Вернуть версию ${rev}?`,text:'Записи этой версии станут текущими. Нынешняя версия останется в истории.',ok:'Вернуть'}))return;
   act(()=>{state=v;persist()});openSettings();toast(`Версия ${rev} восстановлена.`,'recall');
 }
 
@@ -3942,7 +3956,7 @@ function openStepikCourse(){
       <div class="formgrid"><label>Дата (для новых записей)<input type="date" name="date" value="${today()}" max="${today()}"></label><label>Минут на занятие (если не записано)<input type="number" name="minutes" min="1" max="1440" value="240"></label>
         <label>Самостоятельность<select name="independence">${INDEP.slice(2).map(([k,t])=>`<option value="${k}" ${k==='4'?'selected':''}>${k} — ${esc(t)}</option>`).join('')}</select></label></div>
       <label class="checkline"><input type="checkbox" name="scores" checked> Записать проверку недель, пройденных целиком, на ${Object.values(STEPIK_SCORE).reduce((a,b)=>a+b,0)} баллов (итоговые работы Stepik)</label>
-      <p class="xs muted">В журнал каждого занятия запишутся пройденные уроки, число задач и вопросов, доказательство «Stepik». Уже записанные дата и минуты не меняются. Всё сохраняется в базе.</p>
+      <p class="xs muted">В журнал каждого занятия запишутся пройденные уроки, число задач и вопросов, доказательство «Stepik». Уже записанные дата и минуты не меняются.</p>
       <div class="error" id="stepikCourseError" role="alert"></div></div>
     <div class="sheet-foot"><button type="button" class="btn" data-close="confirmDialog">Отмена</button><span class="spacer"></span><button class="btn btn-primary">Засчитать</button></div></form>`;
   const f=d.querySelector('form');
@@ -3956,7 +3970,7 @@ function openStepikCourse(){
     let j={days:[],weeks:[]};
     act(()=>{j=stepikJournals(r.ids,{date:x.date,minutes,independence:x.independence,scores:!!x.scores});if(r.week)state.activeWeek=r.week;persist()});
     closeDlg('confirmDialog');closeDlg('settingsDialog');
-    toast(`Засчитано со Stepik: ${r.marked} ${plural(r.marked,'шаг','шага','шагов')}, журналов ${j.days.length}${j.weeks.length?`, проверки недель ${j.weeks.join(', ')}`:''}.${r.next?` Дальше — урок ${r.next.num}${r.week?`, неделя ${r.week}`:''}.`:''}${srvOn()?' Сохраняю в базе…':''}`,'check')});
+    toast(`Засчитано со Stepik: ${r.marked} ${plural(r.marked,'шаг','шага','шагов')}, журналов ${j.days.length}${j.weeks.length?`, проверки недель ${j.weeks.join(', ')}`:''}.${r.next?` Дальше — урок ${r.next.num}${r.week?`, неделя ${r.week}`:''}.`:''}`,'check')});
   if(!d.open)d.showModal();f.elements.upto.focus()}
 
 /* ---------- events ---------- */
@@ -3993,14 +4007,14 @@ document.addEventListener('click',e=>{
   if(ds.week){tocToggle(false);openWeek(Number(ds.week));return}
   if(ds.current){const n=Number(ds.current);act(()=>{state.activeWeek=n;persist()});closeDlg('weekDialog');toast('Учебная неделя выбрана; оценки не изменились.',ds.current?'pin':null);return}
   if(ds.world){const id=ds.world;if(listMode()){phaseFilter=id;go('map');return}phaseFilter='all';go('map',{anchor:'world-'+id,top:false});return}
-  if(ds.mode){ui.mapMode=ds.mode;if(ds.mode==='map'){search='';statusFilter='all';phaseFilter='all'}saveUI();render();return}
+  if(ds.mode){setPref('map',ds.mode);if(ds.mode==='map'){search='';statusFilter='all';phaseFilter='all'}render();return}
   if(ds.removePause!==undefined){state.pauses.splice(Number(ds.removePause),1);persist();render();openSettings();return}
   if(ds.pass){const p=PH[Number(ds.pass)-1];if(state.passed[p.id]){act(()=>{state.passed[p.id]=false;persist()});openGate(p.id);return}
     if(!canPass(p)){toast('Нужны: предыдущий этап, 4 пункта, итог ≥80, самостоятельность ≥2 и задачи на двух разных датах.');return}
     closeDlg('gateDialog');act(()=>{state.passed[p.id]={date:today()};persist()});toast('Результат проверки этапа записан.');return}
-  if(ds.themeSet){ui.theme=ds.themeSet;saveUI();applyTheme();hud();$$('[data-theme-set]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.themeSet===ui.theme)));return}
+  if(ds.themeSet){setPref('theme',ds.themeSet);hud();$$('[data-theme-set]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.themeSet===ui.theme)));return}
   const a=ds.action;
-  if(a==='theme'){ui.theme=isDark()?'light':'dark';saveUI();applyTheme();hud();return}
+  if(a==='theme'){setPref('theme',isDark()?'light':'dark');hud();return}
   if(a==='settings'){closeDlg('accountDialog');openSettings();return}
   if(a==='account'){openAccount();return}
   if(a==='password'){closeDlg('accountDialog');openSettings();requestAnimationFrame(()=>{const d=$('#pwDetails');if(d){d.open=true;d.scrollIntoView({block:'center'});d.querySelector('input')?.focus()}});return}
@@ -4008,15 +4022,14 @@ document.addEventListener('click',e=>{
   if(a==='tocClose'){tocToggle(false);return}
   if(a==='install'){installApp();return}
   if(a==='fillEvidence'){fillEvidence();return}
-  if(a==='srvSync'){srvPull();return}
   if(a==='rmRetry'){RM.err='';render();return}
   if(a==='logout'){logout();return}
   if(a==='stepik'){openStepik();return}
   if(a==='streak'){openStreak();return}
   if(a==='stepikCourse'){openStepikCourse();return}
   if(a==='srvHistory'){srvHistory();return}
-  if(a==='installLater'){ui.installDismissed=true;saveUI();render();return}
-  if(a==='sound'){ui.sound=!ui.sound;saveUI();b.setAttribute('aria-pressed',String(ui.sound));b.innerHTML=`${icon('sound')} Звуки: ${ui.sound?'вкл':'выкл'}`;sfx('coin');return}
+  if(a==='installLater'){setPref('install',true);render();return}
+  if(a==='sound'){setPref('sound',!ui.sound);b.setAttribute('aria-pressed',String(ui.sound));b.innerHTML=`${icon('sound')} Звуки: ${ui.sound?'вкл':'выкл'}`;sfx('coin');return}
   if(a==='export'){exportState();return}
   if(a==='import'){$('#importFile').click();return}
   if(a==='importText'){const raw=$('#pasteJson')?.value.trim();if(!raw){toast('Вставь JSON в поле выше.');return}importData(raw);return}
@@ -4111,8 +4124,6 @@ if(PWA_OK){
   window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
   window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e;if(view==='today')render();if($('#settingsDialog').open)openSettings()});
   window.addEventListener('appinstalled',()=>{installEvt=null;toast('Приложение установлено — его можно открыть с главного экрана.','check');render()});
-  window.addEventListener('offline',()=>toast('Нет сети. Всё работает офлайн: записи сохраняются на этом устройстве.'));
-  window.addEventListener('online',()=>toast('Сеть снова есть.'));
 }
 function installCard(){
   if(!canInstall()||ui.installDismissed)return'';
@@ -4121,12 +4132,12 @@ function installCard(){
 function appBlock(){
   if(!PWA_OK)return'';
   const st=isStandalone()?'<span class="badge">'+icon('check')+' Установлено</span>':installEvt?'<span class="badge blue">Можно установить</span>':'<span class="badge neutral">Через меню браузера</span>';
-  return`<div class="block"><h3>Приложение ${st}</h3><p class="small muted">${isStandalone()?'Открыто как приложение. Без интернета работает всё, кроме ссылок на материалы.':isIOS?'В Safari: «Поделиться» → «На экран „Домой“». У приложения на iPhone своё хранилище, но записи общие через базу: приложение подтянет их само.':'Установка добавит значок на главный экран или в меню приложений; без интернета работает всё, кроме ссылок на материалы.'}</p>${!isStandalone()?`<div><button class="btn btn-sm" data-action="install">${icon('download')} ${installEvt?'Установить приложение':'Как установить'}</button></div>`:''}</div>`;
+  return`<div class="block"><h3>Приложение ${st}</h3><p class="small muted">${isStandalone()?'Открыто как приложение. Без интернета работает всё, кроме ссылок на материалы.':isIOS?'В Safari: «Поделиться» → «На экран „Домой“».':'Установка добавит значок на главный экран или в меню приложений; без интернета работает всё, кроме ссылок на материалы.'}</p>${!isStandalone()?`<div><button class="btn btn-sm" data-action="install">${icon('download')} ${installEvt?'Установить приложение':'Как установить'}</button></div>`:''}</div>`;
 }
 async function installApp(){
   if(installEvt){const evt=installEvt;installEvt=null;try{await evt.prompt();const r=await evt.userChoice;if(r.outcome!=='accepted')toast('Установку можно вернуть в настройках.')}catch(e){}render();if($('#settingsDialog').open)openSettings();return}
   const d=$('#confirmDialog');
-  d.innerHTML=`<div class="sheet-head"><div class="t"><span class="eyebrow">${icon('download')} Установка</span><h2 id="confirmTitle">Как установить приложение</h2></div>${closeBtn('confirmDialog')}</div><div class="sheet-body">${isIOS?`<ol class="steps"><li>Открой этот сайт в Safari.</li><li>Нажми «Поделиться» — квадрат со стрелкой вверх.</li><li>Выбери «На экран „Домой“» и нажми «Добавить».</li></ol><div class="note">У приложения на iPhone своё хранилище, но записи общие через базу: приложение подтянет их само.</div>`:`<ol class="steps"><li>Открой меню браузера (⋮ или значок установки в адресной строке).</li><li>Выбери «Установить приложение» или «Добавить на главный экран».</li><li>Подтверди установку.</li></ol><p class="small muted">Если пункта нет, обнови страницу и подожди пару секунд: браузеру нужно дозагрузить файлы приложения.</p>`}</div><div class="sheet-foot"><span class="spacer"></span><button class="btn btn-primary" data-close="confirmDialog">Понятно</button></div>`;
+  d.innerHTML=`<div class="sheet-head"><div class="t"><span class="eyebrow">${icon('download')} Установка</span><h2 id="confirmTitle">Как установить приложение</h2></div>${closeBtn('confirmDialog')}</div><div class="sheet-body">${isIOS?`<ol class="steps"><li>Открой этот сайт в Safari.</li><li>Нажми «Поделиться» — квадрат со стрелкой вверх.</li><li>Выбери «На экран „Домой“» и нажми «Добавить».</li></ol>`:`<ol class="steps"><li>Открой меню браузера (⋮ или значок установки в адресной строке).</li><li>Выбери «Установить приложение» или «Добавить на главный экран».</li><li>Подтверди установку.</li></ol><p class="small muted">Если пункта нет, обнови страницу и подожди пару секунд: браузеру нужно дозагрузить файлы приложения.</p>`}</div><div class="sheet-foot"><span class="spacer"></span><button class="btn btn-primary" data-close="confirmDialog">Понятно</button></div>`;
   if(!d.open)d.showModal();
 }
 

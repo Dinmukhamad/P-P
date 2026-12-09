@@ -11,6 +11,9 @@
 не добавляет новую версию в историю, а обновляет последнюю. Прежние версии сайта
 не знают про notes и присылают записи без этого раздела — тогда notes в базе остаются как были.
 
+Настройки аккаунта — тема, звуки, вид карты, скрытый баннер установки — общие для всех курсов и тоже лежат
+в базе (таблица user_prefs, GET/PUT /api/prefs); на устройстве остаётся только их копия.
+
 Переменные окружения:
     DATABASE_URL  строка подключения к PostgreSQL.
     INVITE_CODE   код приглашения для регистрации; без него регистрация закрыта.
@@ -72,6 +75,19 @@ SCHEMA = [
     """,
 ]
 
+# настройки аккаунта (после таблиц входа: ссылается на users)
+PREFS_SCHEMA = [
+    """
+    create table if not exists user_prefs (
+        user_id integer primary key references users(id) on delete cascade,
+        data jsonb not null default '{}'::jsonb,
+        updated_at timestamptz not null default now()
+    )
+    """,
+]
+PREFS_CHOICES = {"theme": ("system", "light", "dark"), "map": ("map", "list")}
+PREFS_FLAGS = ("sound", "install")
+
 pool: ConnectionPool | None = None
 
 
@@ -82,7 +98,7 @@ async def lifespan(app: FastAPI):
     if url:
         pool = ConnectionPool(url, min_size=1, max_size=4, open=True)
         with db() as conn:
-            for statement in SCHEMA + AUTH_SCHEMA:
+            for statement in SCHEMA + AUTH_SCHEMA + PREFS_SCHEMA:
                 conn.execute(statement)
     else:
         print("DATABASE_URL не задан: API отвечает 503, пока базу не подключат.", flush=True)
@@ -287,6 +303,44 @@ def get_history(revision: int, user: dict = Depends(require_user)):
     if not row:
         raise HTTPException(404, "Такой версии нет в истории.")
     return snapshot(row)
+
+
+class PrefsRequest(BaseModel):
+    prefs: dict
+
+
+def clean_prefs(raw: dict) -> dict:
+    """Только известные настройки с допустимыми значениями; остальное — ошибка 422."""
+    out = {}
+    for key, value in raw.items():
+        if key in PREFS_CHOICES and value in PREFS_CHOICES[key]:
+            out[key] = value
+        elif key in PREFS_FLAGS and isinstance(value, bool):
+            out[key] = value
+        else:
+            raise HTTPException(422, f"Неверная настройка: {key}.")
+    return out
+
+
+@app.get("/api/prefs")
+def get_prefs(user: dict = Depends(require_user)):
+    with db() as conn:
+        row = conn.execute("select data from user_prefs where user_id = %s", (user["id"],)).fetchone()
+    return {"prefs": row[0] if row else {}}
+
+
+@app.put("/api/prefs")
+def put_prefs(body: PrefsRequest, user: dict = Depends(require_user)):
+    """Меняет только присланные настройки (остальные остаются как были) и возвращает все."""
+    patch = clean_prefs(body.prefs)
+    with db() as conn:
+        row = conn.execute(
+            "insert into user_prefs (user_id, data) values (%s, %s)"
+            " on conflict (user_id) do update set data = user_prefs.data || excluded.data, updated_at = now()"
+            " returning data",
+            (user["id"], Jsonb(patch)),
+        ).fetchone()
+    return {"prefs": row[0]}
 
 
 @app.get("/api/content/{path:path}")
