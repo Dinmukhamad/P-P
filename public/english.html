@@ -439,7 +439,6 @@ main.reading{max-width:968px}
 .lvl{cursor:pointer;font:inherit}
 .streak.today .i{color:var(--now)}
 @media (prefers-reduced-motion:no-preference){.streak.pop{animation:bump .5s cubic-bezier(.2,.8,.2,1)}}
-@media (max-width:440px){.hud-stats:has(.acct:not([hidden])) [data-act='settings']{display:none}}
 .tab{text-decoration:none}
 @media (max-width:1023px){.dock{grid-template-columns:repeat(5,1fr)}}
 .rt-node{text-decoration:none}
@@ -669,7 +668,6 @@ p.risk{color:var(--now);font-weight:600}
 <main id="main" tabindex="-1"><p class="muted">Загрузка…</p></main>
 <nav class="dock" id="dock" aria-label="Разделы"></nav>
 <dialog class="sheet narrow" id="streakDialog" aria-labelledby="streakTitle"></dialog>
-<dialog class="sheet narrow" id="settingsDialog" aria-labelledby="settingsTitle"></dialog>
 <dialog class="sheet narrow" id="weekDialog" aria-labelledby="weekTitle"></dialog>
 <div class="toasts" id="toasts" aria-live="polite"></div>
 <noscript><p style="padding:16px">Курсу нужен JavaScript.</p></noscript>

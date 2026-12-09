@@ -720,7 +720,8 @@ function summary() {
   return { at: today(), xp: xpTotal(), rank: rankName(), done: lessonsDone(), total: LESSONS_TOTAL,
     next: next ? { world: 1, worldName: WORLD_NAMES[0], week: 1, day: i + 1, title: next.title, kind: KIND[next.kind] } : state.summary?.next || null };
 }
-/* шапка: уровень, огонёк, тема, настройки — разметка и классы как у Python-курса (hud() в index.html) */
+/* шапка: уровень, огонёк, тема — разметка и классы как у Python-курса (hud() в index.html). Отдельного окна настроек нет,
+   как и у Python: скорость озвучки — в «Прогрессе», цель дня — там же и в окне серии, слова и звуки игры — в «Словах». */
 const isDark = () => { const t = document.documentElement.getAttribute('data-theme'); return t ? t === 'dark' : !!window.matchMedia?.('(prefers-color-scheme: dark)').matches; };
 function paintHud() {
   const el = byId('hudStats');
@@ -731,8 +732,7 @@ function paintHud() {
       <span class="lvl-gem"><b>${lv.L}</b></span>
       <span class="lvl-info"><small><b>${esc(r)}</b><span class="num">${lv.into}/${lv.need} XP</span></small><span class="meter gold"><span style="width:${(lv.pct * 100).toFixed(1)}%"></span></span></span></button>
     <button class="streak${s.cur ? ' on' : ''}${s.doneToday ? ' today' : ''}" id="streakBtn" type="button" data-act="openStreak" title="${esc(tip)} Открыть календарь серии." aria-label="${esc(tip)} Открыть календарь серии.">${icon('flame')}<span class="num">${s.cur}</span>${s.doneToday ? '' : `<small class="num">${Math.min(s.minutes, 999)}/${s.goal}</small>`}</button>
-    <button class="icon-btn hide-s" type="button" data-act="theme" aria-label="${dark ? 'Включить светлую тему' : 'Включить тёмную тему'}">${icon(dark ? 'sun' : 'moon')}</button>
-    <button class="icon-btn" type="button" data-act="settings" aria-label="Настройки курса">${icon('sliders')}</button>`;
+    <button class="icon-btn hide-s" type="button" data-act="theme" aria-label="${dark ? 'Включить светлую тему' : 'Включить тёмную тему'}">${icon(dark ? 'sun' : 'moon')}</button>`;
 }
 /* окно серии: месяц, огонёк в каждом дне с целью — как календарь серии у Python-курса */
 const STK = { month: '' };
@@ -763,16 +763,6 @@ function openDialog(id, html) {
   const d = byId(id);
   d.innerHTML = html;
   if (!d.open) d.showModal();
-}
-function settingsHtml() {
-  return `<div class="sheet-head"><div class="t"><span class="eyebrow">${icon('sliders')} English</span><h2 id="settingsTitle">Настройки курса</h2></div><button class="icon-btn" type="button" data-close="settingsDialog" aria-label="Закрыть">${icon('x')}</button></div>
-  <div class="sheet-body stack">
-    <label class="field">Скорость озвучки: <b id="rate-value">${state.settings.rate}</b><input type="range" min="0.6" max="1.1" step="0.05" value="${state.settings.rate}" data-input="rate"></label>
-    <div class="row"><button class="btn btn-sm" type="button" data-act="say" data-text="Nice to meet you. Where are you from?">Прослушать пример</button></div>
-    <div class="stack"><b class="small">Цель дня для серии</b><div class="row">${[15, 30, 45, 60].map(n => `<button class="btn btn-sm ${streakGoal() === n ? 'btn-main' : ''}" type="button" data-act="setGoal" data-n="${n}">${n} мин</button>`).join('')}</div></div>
-    <div class="stack"><b class="small">Новых слов в игре за день</b><div class="row">${[5, 10, 15, 20].map(n => `<button class="btn btn-sm ${state.game.set.daily === n ? 'btn-main' : ''}" type="button" data-act="gDaily" data-n="${n}">${n}</button>`).join('')}</div></div>
-    <label class="small check"><input type="checkbox" data-input="gSound"${state.game.set.sound !== false ? ' checked' : ''}> Звуки игры</label>
-  </div>`;
 }
 /* тема — настройка аккаунта (/api/prefs), одна на все курсы: 'system' | 'light' | 'dark'. Как у главной (prefsSync в index.html):
    копия — в *_ui.theme, чтобы страница сразу открывалась в своей теме; изменение ждёт в ui.prefsDirty.theme, пока его не примет
@@ -2204,7 +2194,6 @@ const ACTS = {
     byId('streakDialog').innerHTML = streakDialogHtml();
   },
   theme: () => toggleTheme(),
-  settings: () => openDialog('settingsDialog', settingsHtml()),
   mapWeek: el => weekSheet(Number(el.dataset.week)),
   addMinutes: el => {
     const d = today(), n = Number(el.dataset.n);
@@ -2254,7 +2243,6 @@ const ACTS = {
 };
 function bossReady() { if (ctx?.day?.kind === 'boss') painters[ctx.day.id + ':grade']?.(); }
 function refreshDialogs() {
-  if (byId('settingsDialog')?.open) byId('settingsDialog').innerHTML = settingsHtml();
   if (byId('streakDialog')?.open) byId('streakDialog').innerHTML = streakDialogHtml();
 }
 
