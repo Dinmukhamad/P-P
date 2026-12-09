@@ -2,11 +2,14 @@
 
 python3 tools/english/build.py           собрать protected/english/program.json и проверить w*.json
 python3 tools/english/build.py --links   ещё проверить, что видео и аудио уроков открываются (нужна сеть)
+python3 tools/english/build.py --week 3  проверить одну неделю и её слова, ничего не записывая (недели можно собирать параллельно)
 
 Заодно проверяет, что общие стили в public/english.html совпадают с index.html (tools/english/sync_style.py).
 
-Тексты недель правятся в protected/english/wNN.json, слова игры — в protected/english/words.json,
-программа — только в english/PLAN.md.
+Тексты недель правятся в protected/english/wNN.json, программа — только в english/PLAN.md.
+Слова игры — protected/english/words.json: общие наборы (и наборы уроков недели 1) правятся там, а наборы
+недель 2+ лежат в своей неделе (поле packs) — сборка кладёт их в конец words.json по порядку недель.
+Так недели можно собирать по отдельности: каждая трогает только свой файл.
 """
 import json
 import re
@@ -64,6 +67,44 @@ def build_program(text: str) -> dict:
     if numbers != list(range(1, WEEKS_TOTAL + 1)):
         raise SystemExit(f"в программе ожидались недели 1–{WEEKS_TOTAL} по порядку, а есть: {numbers}")
     return {"source": "english/PLAN.md", "worlds": [worlds[n] for n in sorted(worlds) if n > 0]}
+
+
+def week_outline(data: dict) -> dict:
+    """План собранной недели для карты и «Сегодня»: дни, темы и звук — без самих материалов (их сайт грузит по одной неделе)."""
+    topics = [t for d in data["days"] for t in (d.get("grammar", {}).get("title"), d.get("ide", {}).get("title")) if t]
+    return {"days": [{"id": d["id"], "kind": d["kind"], "title": d["title"]} for d in data["days"]],
+            "topics": list(dict.fromkeys(topics)), "sound": data.get("sound", {}).get("title", "")}
+
+
+STR = r'"(?:[^"\\]|\\.)*"'
+
+
+def dump_words(data: dict) -> str:
+    """words.json в его виде: отступ 2, слово [англ., рус., пример, перевод] — одной строкой, если она не длиннее 120."""
+    text = json.dumps(data, ensure_ascii=False, indent=2)
+
+    def one(m: re.Match) -> str:
+        line = f'[{", ".join(m.group(k) for k in range(2, 6))}]'
+        return m.group(1) + line if len(m.group(1)) + len(line) + 1 <= 120 else m.group(0)
+    return re.sub(r"(?m)^( +)\[\n\s+(" + STR + r"),\n\s+(" + STR + r"),\n\s+(" + STR + r"),\n\s+(" + STR + r")\n\s+\]", one, text) + "\n"
+
+
+def merge_packs(weeks: dict[str, dict]) -> None:
+    """Наборы слов из недель (packs) — в конец words.json по порядку недель; прежние копии этих наборов заменяются."""
+    path = OUT / "words.json"
+    data = json.loads(path.read_text(encoding="utf-8"))
+    from_weeks = [p for stem in sorted(weeks) for p in weeks[stem].get("packs", [])]
+    ids = {p["id"] for p in from_weeks}
+    data["packs"] = [p for p in data["packs"] if p["id"] not in ids] + from_weeks
+    text = dump_words(data)
+    if text != path.read_text(encoding="utf-8"):
+        path.write_text(text, encoding="utf-8")
+
+
+def least(problems: list, where: str, what: str, items, n: int) -> None:
+    """Не беднее недели 1: столько-то вопросов, упражнений, фраз."""
+    if len(items or []) < n:
+        problems.append(f"{where}: {what} — {len(items or [])}, нужно не меньше {n}")
 
 
 def norm(s: str) -> str:
@@ -189,6 +230,14 @@ def check_week(path: Path, program: dict) -> list[str]:
                     problems.append(f"{where}: у урока нет блока {key}")
             if not isinstance(day.get("final"), str) or not day["final"].strip():
                 problems.append(f"{where}: нет задания для итога голосом")
+            least(problems, where, "реплик в тексте урока", day["transcript"], 6)
+            least(problems, where, "вопросов по видео", day["questions"], 3)
+            least(problems, where, "фраз урока", day["phrases"], 5)
+            least(problems, where, "упражнений грамматики", day.get("grammar", {}).get("tasks"), 12)
+            least(problems, where, "строк в таблице IDE", day.get("ide", {}).get("items"), 6)
+            least(problems, where, "вопросов по IDE", day.get("ide", {}).get("tasks"), 4)
+            if len(day["dictation"]) != 5:
+                problems.append(f"{where}: в диктанте нужно 5 фраз, а не {len(day['dictation'])}")
         elif kind == "review":
             for q in day["questions"]:
                 check_choice(problems, where, q)
@@ -198,10 +247,15 @@ def check_week(path: Path, program: dict) -> list[str]:
             nums = day.get("numbers", {})
             if not 5 <= nums.get("rounds", 0) <= 20 or not all(re.fullmatch(r"[A-Z]{2,8}", n) for n in nums.get("names", [""])):
                 problems.append(f"{where}: у «цифр на слух» нужно 5–20 раундов и имена заглавными латинскими буквами")
+            least(problems, where, "вопросов по неделе", day["questions"], 4)
+            least(problems, where, "упражнений грамматики", day.get("grammar", {}).get("tasks"), 12)
         elif kind == "boss":
             for q in day["listening"]["questions"]:
                 check_choice(problems, where, q)
             check_dictation(problems, where, day["listening"]["dictation"], day["listening"]["lines"])
+            least(problems, where, "реплик в диалоге босса", day["listening"]["lines"], 8)
+            least(problems, where, "вопросов по диалогу босса", day["listening"]["questions"], 4)
+            least(problems, where, "фраз диктанта босса", day["listening"]["dictation"], 4)
         elif kind == "light":
             if not day.get("game", {}).get("xp", 0) > 0:
                 problems.append(f"{where}: в лёгком дне нет цели игры в слова (game.xp)")
@@ -232,19 +286,68 @@ def check_link(url: str) -> bool:
     return False
 
 
+def check_one(n: int) -> None:
+    """Одна неделя без записи program.json и words.json: материалы, её наборы слов и повторы слов с остальными наборами."""
+    program, path = build_program(PLAN.read_text(encoding="utf-8")), OUT / f"w{n:02d}.json"
+    problems, mine = check_week(path, program), json.loads(path.read_text(encoding="utf-8"))
+    own = {p["id"] for p in mine.get("packs", [])}
+    taken: dict[str, str] = {}  # слово → набор из words.json и других недель
+    sources = [json.loads((OUT / "words.json").read_text(encoding="utf-8"))["packs"]]
+    for f in sorted(OUT.glob("w[0-9][0-9].json")):
+        if f != path and f.stem != "w00":
+            try:
+                sources.append(json.loads(f.read_text(encoding="utf-8")).get("packs", []))
+            except ValueError:
+                problems.append(f"{f.name}: не читается как JSON (если её сейчас пишут — проверь позже)")
+    for pack in (p for packs in sources for p in packs if p["id"] not in own):
+        for w in pack["words"]:
+            taken.setdefault(w[0].lower(), pack["id"])
+    seen: dict[str, str] = {}
+    for pack in mine.get("packs", []):
+        if not pack.get("title") or not 5 <= len(pack.get("words", [])) <= 20:
+            problems.append(f"{path.name}: набор {pack['id']}: нет названия или слов не 5–20")
+        for w in pack.get("words", []):
+            if len(w) != 4 or not all(isinstance(x, str) and x.strip() for x in w):
+                problems.append(f"{path.name}: {pack['id']}: нужно [слово, перевод, пример, перевод примера]: {w}")
+                continue
+            key = w[0].lower()
+            if key in taken or key in seen:
+                problems.append(f"{path.name}: «{w[0]}» уже есть в наборе {taken.get(key) or seen.get(key)}")
+            seen[key] = pack["id"]
+    lesson_days = {d["id"] for d in mine["days"] if d.get("kind") == "lesson"}
+    with_pack = {p.get("day") for p in mine.get("packs", []) if p.get("day")}
+    in_base = {p.get("day") for p in sources[0] if p.get("day") in lesson_days}  # неделя 1: её наборы — в words.json
+    problems += [f"{path.name}: у урока {d} нет набора слов (pack с day)" for d in sorted(lesson_days - with_pack - in_base)]
+    problems += [f"{path.name}: набор для дня {d}, которого нет в неделе" for d in sorted(with_pack - lesson_days)]
+    words = sum(len(p.get("words", [])) for p in mine.get("packs", []))
+    print(f"{path.name}: дней {len(mine['days'])}, наборов {len(own)}, слов {words}")
+    if problems:
+        print("\n".join(problems))
+        raise SystemExit(1)
+    print("проверка недели пройдена")
+
+
 def main() -> None:
+    if "--week" in sys.argv:
+        check_one(int(sys.argv[sys.argv.index("--week") + 1]))
+        return
     program = build_program(PLAN.read_text(encoding="utf-8"))
     OUT.mkdir(parents=True, exist_ok=True)
+    weeks = sorted(OUT.glob("w[0-9][0-9].json"))
+    data = {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in weeks}
     for week in (w for world in program["worlds"] for w in world["weeks"]):
-        week["ready"] = (OUT / f"w{week['n']:02d}.json").exists()  # сайт открывает только недели с материалами
+        got = data.get(f"w{week['n']:02d}")
+        week["ready"] = got is not None  # сайт открывает только недели с материалами
+        if got and isinstance(got.get("days"), list):
+            week.update(week_outline(got))
     (OUT / "program.json").write_text(json.dumps(program, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    problems, weeks = [], sorted(OUT.glob("w[0-9][0-9].json"))
+    merge_packs({k: v for k, v in data.items() if k != "w00"})
+    problems = []
     for path in weeks:
         problems += check_week(path, program)
         if "--links" in sys.argv:
-            problems += [f"{path.name}: не открывается {u}" for u in media_urls(json.loads(path.read_text(encoding="utf-8")))
-                         if not check_link(u)]
-    problems += check_words(OUT / "words.json", {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in weeks})
+            problems += [f"{path.name}: не открывается {u}" for u in media_urls(data[path.stem]) if not check_link(u)]
+    problems += check_words(OUT / "words.json", data)
     # оформление общее с Python-курсом: стили из index.html в english.html не должны расходиться
     style = subprocess.run([sys.executable, str(ROOT / "tools" / "english" / "sync_style.py"), "--check"], capture_output=True, text=True)
     if style.returncode:

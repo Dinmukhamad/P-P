@@ -36,7 +36,50 @@
        "v": "алфавит по буквам; два th: *this* [ð], *thanks* [θ]"
       }
      ],
-     "ready": true
+     "ready": true,
+     "days": [
+      {
+       "id": "w1d1",
+       "kind": "lesson",
+       "title": "Welcome!"
+      },
+      {
+       "id": "w1d2",
+       "kind": "lesson",
+       "title": "Hello, I'm Anna!"
+      },
+      {
+       "id": "w1d3",
+       "kind": "lesson",
+       "title": "I'm Here!"
+      },
+      {
+       "id": "w1d4",
+       "kind": "review",
+       "title": "Живая речь"
+      },
+      {
+       "id": "w1d5",
+       "kind": "boss",
+       "title": "Босс: новый дом"
+      },
+      {
+       "id": "w1d6",
+       "kind": "light",
+       "title": "Лёгкий день"
+      }
+     ],
+     "topics": [
+      "Глагол to be: I am, you are",
+      "Меню IDE по-английски",
+      "He, she, it is · откуда ты · my, your",
+      "Палитра команд: 10 команд по-английски",
+      "There is · Is this…? · I want to",
+      "Читаю ошибки Python",
+      "Повторение недели",
+      "Git по-английски"
+     ],
+     "sound": "Два звука th"
     },
     {
      "n": 2,

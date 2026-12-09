@@ -713,12 +713,26 @@ const weekPassed = n => Object.entries(state.steps).some(([k, v]) => k.startsWit
 function worldsPassed() { let n = 0; for (const [a, b] of WORLD_WEEKS) { for (let w = a; w <= b; w++) if (!weekPassed(w)) return n; n++; } return n; }
 const rankName = () => EN_RANKS[Math.min(worldsPassed(), EN_RANKS.length - 1)];
 const lessonsDone = () => Object.entries(state.steps).filter(([k, v]) => /^w\d+d\d:complete$/.test(k) && v.done).length;
-const loaded = {}; // загруженные недели: из них — следующее занятие для карточки на «Моих курсах»
+const loaded = {}; // загруженные недели (wNN): материалы грузятся по одной неделе
+/* программа курса: какие недели собраны и их дни (план недели кладёт build.py) — «где я», карта и прогресс без загрузки недель */
+let programData = null;
+const getProgram = () => content('program').then(p => (programData = p));
+const weeksOf = p => p.worlds.flatMap(x => x.weeks);
+const loadWeek = async n => (loaded[weekName(n)] ||= await content(weekName(n)));
+/* неделя закрыта: все её дни сделаны и босс сдан хотя бы на 60 (меньше — неделю ещё раз, как в Python-курсе) */
+const bossScore = w => { const b = w.days?.find(d => d.kind === 'boss'); return b ? rec(b.id + ':grade').result?.total ?? -1 : 100; };
+const weekClosed = w => !!w.days?.length && w.days.every(dayDone) && bossScore(w) >= 60;
+/* где я: первая собранная неделя, которая не закрыта, и в ней первый несделанный день (все сделаны, а босс ниже 60 — босс) */
+function whereAmI(p) {
+  const ready = weeksOf(p).filter(w => w.ready && w.days?.length), week = ready.find(w => !weekClosed(w)) || null;
+  return { week, day: week ? week.days.find(d => !dayDone(d)) || week.days.find(d => d.kind === 'boss') || null : null, last: ready.at(-1) || null };
+}
+const worldOf = n => WORLD_WEEKS.findIndex(([a, b]) => n >= a && n <= b) + 1;
 /* сводка для главной страницы: она не грузит материалы английского и берёт «где я» отсюда */
 function summary() {
-  const w1 = loaded.w01, next = w1?.days.find(d => !dayDone(d)), i = next ? w1.days.indexOf(next) : -1;
+  const at = programData ? whereAmI(programData) : null, d = at?.day, n = at?.week?.n, world = n ? worldOf(n) : 0;
   return { at: today(), xp: xpTotal(), rank: rankName(), done: lessonsDone(), total: LESSONS_TOTAL,
-    next: next ? { world: 1, worldName: WORLD_NAMES[0], week: 1, day: i + 1, title: next.title, kind: KIND[next.kind] } : state.summary?.next || null };
+    next: d ? { world, worldName: WORLD_NAMES[world - 1], week: n, day: at.week.days.indexOf(d) + 1, title: d.title, kind: KIND[d.kind] } : state.summary?.next || null };
 }
 /* шапка: уровень, огонёк, тема — разметка и классы как у Python-курса (hud() в index.html). Отдельного окна настроек нет,
    как и у Python: скорость озвучки — в «Прогрессе», цель дня — там же и в окне серии, слова и звуки игры — в «Словах». */
@@ -1707,27 +1721,30 @@ const crumbs = (href, text) => `<div class="crumbs"><a href="${href}">${icon('le
 const stepsBar = d => `<div class="steps-bar">${REQUIRED[d.kind].map(s => `<a class="${rec(`${d.id}:${s}`).done ? 'done' : ''}" href="#${d.id}" aria-label="${STEP[s][0]}"></a>`).join('')}</div>`;
 
 async function viewToday(main, token) {
-  const week = loaded.w01 = await content('w01');
+  const at = whereAmI(await getProgram()), n = at.week?.n;
+  const week = n ? await loadWeek(n) : null;
   if (token !== view) return;
   const placed = ['efset', 'writing', 'vocab'].some(k => rec('w0:' + k).done);
-  const started = Object.keys(state.steps).some(k => k.startsWith('w1'));
-  const next = week.days.find(d => !dayDone(d)), due = dueCards().length, minutes = state.time[today()] || 0;
-  const num = next ? week.days.indexOf(next) + 1 : 0, xp = state.game.xp[today()] || 0;
+  const started = Object.keys(state.steps).some(k => /^w[1-9]\d*d\d:/.test(k));
+  const next = at.day && week ? week.days.find(d => d.id === at.day.id) : null, due = dueCards().length, minutes = state.time[today()] || 0;
+  const num = next ? week.days.indexOf(next) + 1 : 0, xp = state.game.xp[today()] || 0, retake = next?.kind === 'boss' && dayDone(next);
   // темп: новое занятие — одно в календарный день; следующий можно открыть, но «Сегодня» советует отдохнуть
-  const rested = next && !doneSteps(next) && week.days.some(d => rec(d.id + ':complete').at === today());
+  const rested = next && !doneSteps(next) && lessonOn(today());
+  const after = at.last?.n || 0; // все собранные недели закрыты: дальше — следующая, когда её соберу
   main.innerHTML = `<div class="head">${crumbs('./#courses', 'Мои курсы')}<h1>English</h1>
       <p class="lead">Сегодня <b class="clock" id="clock">${minutes}</b>&nbsp;мин из&nbsp;60–120</p></div>
     ${!placed && !started ? `<section class="tile"><span class="eyebrow now">Начни отсюда</span><h2>Неделя 0 · Точка отсчёта</h2>
       <p>Тест, три записи голоса, короткий текст и 40 слов. Так будет видно, откуда начинаешь и насколько вырастешь.</p>
-      <div class="row"><a class="btn btn-main" href="#start">Замерить уровень</a><a class="btn" href="#${week.days[0].id}">Сразу к неделе 1</a></div></section>` : ''}
-    <div class="grid-2">${rested ? `<section class="tile"><span class="eyebrow">Занятие дня сделано</span><h2>Завтра: день ${num} · ${esc(next.title)}</h2>
+      <div class="row"><a class="btn btn-main" href="#start">Замерить уровень</a><a class="btn" href="#w1d1">Сразу к неделе 1</a></div></section>` : ''}
+    <div class="grid-2">${rested ? `<section class="tile"><span class="eyebrow">Занятие дня сделано</span><h2>Завтра: неделя ${n}, день ${num} · ${esc(next.title)}</h2>
       <p class="muted">Новое лучше ложится после сна. Сегодня — игра в слова, карточки и второй час.</p>
       <div class="row"><a class="btn btn-main" href="#play">${icon('bolt')} Играть в слова</a><a class="btn btn-link" href="#${next.id}">Всё равно открыть день ${num}</a></div></section>`
-      : next ? `<section class="tile"><span class="eyebrow${placed || started ? ' now' : ''}">Неделя 1 · день ${num} · ${KIND[next.kind]}</span><h2>${esc(next.title)}</h2>
-      <p class="muted">${esc(next.ru)}</p>${stepsBar(next)}
+      : next ? `<section class="tile"><span class="eyebrow${placed || started ? ' now' : ''}">Неделя ${n} · день ${num} · ${KIND[next.kind]}</span><h2>${esc(next.title)}</h2>
+      <p class="muted">${retake ? `Босс сдан на ${bossScore(week)} из 100 — нужно от 60. Пересдай, и откроется следующая неделя.` : esc(next.ru)}</p>${stepsBar(next)}
       <p class="small muted">${REQUIRED[next.kind].map(s => `${rec(`${next.id}:${s}`).done ? '✓ ' : ''}${STEP[s][0]}`).join(' · ')}</p>
-      <div class="row"><a class="btn ${placed || started ? 'btn-main' : ''}" href="#${next.id}">${doneSteps(next) ? 'Продолжить' : 'Начать'}</a><a class="btn" href="#week1">Вся неделя</a></div></section>`
-      : `<section class="tile"><span class="eyebrow">Неделя 1 пройдена</span><h2>Дальше — неделя 2</h2><p>Она появится на сайте, когда будет собрана. Пока — карточки и сценарии ниже.</p></section>`}
+      <div class="row"><a class="btn ${placed || started ? 'btn-main' : ''}" href="#${next.id}">${retake ? 'Пересдать босса' : doneSteps(next) ? 'Продолжить' : 'Начать'}</a><a class="btn" href="#week${n}">Вся неделя</a></div></section>`
+      : after >= 32 ? `<section class="tile"><span class="eyebrow">32 недели пройдены</span><h2>Курс пройден</h2><p>Дальше — план к B2 из недели 32, карточки и разговоры второго часа.</p></section>`
+      : `<section class="tile"><span class="eyebrow">Неделя ${after} пройдена</span><h2>Дальше — неделя ${after + 1}</h2><p>Она появится на сайте, когда будет собрана. Пока — карточки и сценарии ниже.</p></section>`}
       <section class="tile streak-tile" id="streak-tile">${streakTileHtml(streakState())}</section></div>
     <div class="grid-2"><section class="tile"><div class="row"><h2>Слова</h2><span class="spacer"></span><span class="badge ${xp >= GOAL ? 'ok' : 'now'}">${goalText(xp)}</span></div>
       <div class="meter"><span style="width:${Math.min(100, Math.round(xp / GOAL * 100))}%"></span></div>
@@ -1740,29 +1757,39 @@ async function viewToday(main, token) {
       ${['Поездка', 'Работа'].map(g => `<div class="stack"><span class="eyebrow">${g}</span><div class="row">${Object.entries(PRACTICE).filter(([, p]) => p.group === g).map(([id, p]) => `<a class="btn btn-sm" href="#practice-${id}">${p.title}</a>`).join('')}</div></div>`).join('')}</section>`;
 }
 
+/* неделя из программы, если она собрана; иначе — на карту (там видно, что в ней будет) */
+async function readyWeek(n) {
+  const w = weeksOf(await getProgram()).find(x => x.n === n);
+  if (!w?.ready) { location.hash = 'map'; return null; }
+  return { info: w, week: await loadWeek(n) };
+}
+const weekReady = n => !!programData && weeksOf(programData).some(w => w.n === n && w.ready);
+
 async function viewWeek(main, token, n) {
-  if (n !== 1) { location.hash = 'map'; return; }
-  const week = loaded[weekName(n)] = await content(weekName(n));
-  if (token !== view) return;
-  main.innerHTML = `<div class="head">${crumbs('#map', 'Карта')}<h1>Неделя ${n} · ${esc(week.title)}</h1></div>
+  const got = await readyWeek(n);
+  if (!got || token !== view) return;
+  const { week } = got;
+  main.innerHTML = `<div class="head">${crumbs('#map', 'Карта')}<span class="eyebrow">Мир ${worldOf(n)} · ${esc(WORLD_NAMES[worldOf(n) - 1])}</span><h1>Неделя ${n} · ${esc(week.title)}</h1></div>
     ${week.days.map((d, i) => `<section class="tile"><div class="row"><span class="eyebrow">День ${i + 1} · ${KIND[d.kind]}</span><span class="spacer"></span>
       <span class="badge ${dayDone(d) ? 'ok' : ''}">${dayDone(d) ? 'сделано' : `${doneSteps(d)} из ${REQUIRED[d.kind].length}`}</span></div>
-      <h2>${esc(d.title)}</h2><p class="muted">${esc(d.ru)}</p><div class="row"><a class="btn" href="#${d.id}">Открыть</a></div></section>`).join('')}`;
+      <h2>${esc(d.title)}</h2><p class="muted">${esc(d.ru)}</p><div class="row"><a class="btn" href="#${d.id}">Открыть</a></div></section>`).join('')}
+    <div class="row">${n > 1 && weekReady(n - 1) ? `<a class="btn" href="#week${n - 1}">${icon('left')} Неделя ${n - 1}</a>` : ''}<span class="spacer"></span>${weekReady(n + 1) ? `<a class="btn" href="#week${n + 1}">Неделя ${n + 1} ${icon('right')}</a>` : ''}</div>`;
 }
 
 async function viewDay(main, token, n, i) {
-  if (n !== 1) { location.hash = 'map'; return; }
-  const week = loaded[weekName(n)] = await content(weekName(n));
-  if (token !== view) return;
-  const d = week.days[i - 1];
+  const got = await readyWeek(n);
+  if (!got || token !== view) return;
+  const { week } = got, d = week.days[i - 1];
   if (!d) { location.hash = 'week' + n; return; }
   ctx = { week, day: d };
   const prev = week.days[i - 2], minutes = REQUIRED[d.kind].reduce((sum, s) => sum + STEP[s][1], 0);
+  const before = i === 1 && n > 1 ? weeksOf(programData).find(w => w.n === n - 1) : null; // первый день недели: закрыта ли прошлая
   main.innerHTML = `<div class="head">${crumbs('#week' + n, 'Неделя ' + n)}<span class="eyebrow">День ${i} · ${KIND[d.kind]} · около ${minutes} минут</span><h1>${esc(d.title)}</h1>
       <p class="lead">${esc(d.ru)}</p><div class="steps-bar" id="bar"></div></div>
     ${prev && !dayDone(prev) ? `<div class="note warn">Сначала закончи <a href="#${prev.id}">день ${i - 1}</a>: темы недели идут по порядку и опираются друг на друга.</div>` : ''}
+    ${before?.ready && !weekClosed(before) ? `<div class="note warn">Неделя ${n - 1} ещё не закрыта: <a href="#week${n - 1}">доделай её</a> и сдай босса хотя бы на 60. Новые темы опираются на прошлые.</div>` : ''}
     ${REQUIRED[d.kind].map((s, k) => `<section class="tile step" id="st-${s}"><div class="step-head"><span class="step-num">${k + 1}</span><h2>${STEP[s][0]}</h2><span class="spacer"></span><span class="small muted">${STEP[s][1]} мин</span></div><div class="stack" id="body-${s}"></div></section>`).join('')}
-    <div class="row">${i > 1 ? `<a class="btn" href="#w${n}d${i - 1}">Предыдущий день</a>` : ''}<span class="spacer"></span>${i < week.days.length ? `<a class="btn btn-main" href="#w${n}d${i + 1}">Следующий день</a>` : ''}</div>`;
+    <div class="row">${i > 1 ? `<a class="btn" href="#w${n}d${i - 1}">Предыдущий день</a>` : n > 1 && weekReady(n - 1) ? `<a class="btn" href="#week${n - 1}">Неделя ${n - 1}</a>` : ''}<span class="spacer"></span>${i < week.days.length ? `<a class="btn btn-main" href="#w${n}d${i + 1}">Следующий день</a>` : weekReady(n + 1) ? `<a class="btn btn-main" href="#w${n + 1}d1">Неделя ${n + 1} ${icon('right')}</a>` : ''}</div>`;
   for (const s of REQUIRED[d.kind]) BUILD[d.kind === 'boss' && s === 'listen' ? 'bossListen' : s](d, week, byId('body-' + s), `${d.id}:${s}`);
   paintProgress();
 }
@@ -1844,14 +1871,14 @@ function mapDay(d, i) {
 }
 const planned = text => `<span class="rt-node rt-sub out"><span class="nm">${esc(text)}</span></span>`;
 const plainMd = v => String(v || '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/[*_]/g, '');
-function mapWeek(w, week1, cur) {
+/* собранная неделя — её дни, темы и звук из программы (build.py кладёт план недели); несобранная — что в ней будет */
+function mapWeek(w, cur) {
   const item = k => plainMd(w.items.find(x => x.k === k)?.v || '');
   let left, right, done = 0, total = 6;
-  if (w.ready && week1 && w.n === 1) {
-    left = week1.days.map(mapDay);
-    done = week1.days.filter(dayDone).length; total = week1.days.length;
-    const topics = [...new Set(week1.days.flatMap(d => [d.grammar?.title, d.ide?.title]).filter(Boolean))];
-    right = [...topics.map(t => `<span class="rt-node rt-sub"><span class="nm">${esc(t)}</span></span>`), `<span class="rt-node rt-sub"><span class="nm">Звук: ${esc(week1.sound.title)}</span></span>`];
+  if (w.ready && w.days?.length) {
+    left = w.days.map(mapDay);
+    done = w.days.filter(dayDone).length; total = w.days.length;
+    right = [...(w.topics || []), ...(w.sound ? [`Звук: ${w.sound}`] : [])].map(t => `<span class="rt-node rt-sub"><span class="nm">${esc(t)}</span></span>`);
   } else {
     left = item('Видео').replace(/^VOA\s*/, '').split(/,\s*(?=\d)/).filter(Boolean).map(x => planned('Урок ' + x.trim()));
     right = ['Опора', 'Звук'].map(k => item(k) && planned(`${k}: ${item(k)}`)).filter(Boolean);
@@ -1859,11 +1886,12 @@ function mapWeek(w, week1, cur) {
   const full = done === total;
   return `<div class="rt-row" id="week-${w.n}"><button class="rt-node rt-topic mt-week${full ? ' done' : ''}${cur ? ' cur' : ''}" type="button" data-act="mapWeek" data-week="${w.n}" aria-label="Неделя ${w.n}: ${esc(w.title)}.${w.ready ? ` Сделано ${done} из ${total}.` : ' Ещё не собрана.'}${cur ? ' Текущая неделя.' : ''}">${cur ? `<span class="mt-here">${icon('pin')} Ты здесь</span>` : ''}<span class="mt-n">${full ? icon('check') : pad2(w.n)}</span><span class="nm"><b>${esc(w.title)}</b><small>${w.ready ? `${done}/${total} занятий` : 'соберу позже'}</small></span></button><div class="rt-kids">${mapSide(left, 'l')}${mapSide(right, 'r')}</div></div>`;
 }
-function mapWorld(p, week1, curWeek) {
+function mapWorld(p, curWeek) {
   const [a, b] = WORLD_WEEKS[p.n - 1] || [p.weeks[0]?.n, p.weeks.at(-1)?.n], won = worldsPassed() >= p.n;
-  const done = p.weeks.reduce((sum, w) => sum + (w.n === 1 && week1 ? week1.days.filter(dayDone).length : 0), 0), total = p.weeks.length * 6;
+  const done = p.weeks.reduce((sum, w) => sum + (w.ready && w.days ? w.days.filter(dayDone).length : 0), 0);
+  const total = p.weeks.reduce((sum, w) => sum + (w.days?.length || 6), 0);
   return `<div class="mt-world-wrap" style="--wc:var(--w${p.n})"><div class="rt-row solo" id="world-${p.n}"><div class="rt-node rt-topic mt-world"><span class="mt-emb">${icon('w' + p.n)}</span><span class="nm"><small>Мир ${p.n} · недели ${a}–${b}${p.level ? ' · ' + esc(p.level) : ''}</small><b>${esc(p.title)}</b><small>После него: ${esc(plainMd(p.can))}</small></span><span class="ct">${done}/${total}</span></div></div>
-    ${p.weeks.map(w => mapWeek(w, week1, w.n === curWeek)).join('')}
+    ${p.weeks.map(w => mapWeek(w, w.n === curWeek)).join('')}
     <div class="rt-row solo"><div class="rt-node rt-topic mt-gate${won ? ' done' : ''}"><span class="mt-n">${icon(won ? 'crown' : 'swords')}</span><span class="nm"><b>Ворота мира ${p.n}</b><small>${won ? `пройдены — звание «${esc(EN_RANKS[p.n])}»` : esc(plainMd(p.gate))}</small></span></div></div></div>`;
 }
 function week0Row() {
@@ -1873,16 +1901,15 @@ function week0Row() {
     <div class="rt-kids">${mapSide(parts.map(([k, t], i) => `<a class="rt-node rt-sub mt-do${done(k) ? ' done' : ''}" href="#start"><span class="mt-k">${done(k) ? icon('check') : i + 1}</span><span class="nm">${t}</span></a>`), 'l')}</div></div>`;
 }
 async function viewMap(main, token) {
-  const [program, week1] = await Promise.all([content('program'), content('w01')]);
-  loaded.w01 = week1;
+  const program = await getProgram();
   if (token !== view) return;
   ctx = { program };
-  const curWeek = week1.days.some(d => !dayDone(d)) ? 1 : 2;
+  const at = whereAmI(program), curWeek = at.week?.n ?? (at.last?.n || 0) + 1;
   main.innerHTML = `<header class="view-head"><span class="eyebrow">${icon('map')} 32 недели · 6 миров · уроки VOA Let's Learn English</span><h1>Карта курса</h1>
       <p class="lead">Один путь от знакомства до свободного разговора. Ствол — миры и недели по порядку. Слева от недели — её занятия, справа — опора недели: грамматика, звук, English в IDE. Пунктир — недели, которые соберу дальше.</p></header>
     <div class="stack rtv"><div class="rm-legend"><span><i class="rt-lg w"></i>неделя</span><span><i class="rt-lg ls"></i>занятие</span><span><i class="rt-lg"></i>тема недели</span><span><i class="rt-lg d"></i>сделано</span><span><i class="rt-lg o"></i>ещё не собрано</span></div>
       <div class="rt mt" id="rtTree" aria-label="Карта курса"><svg class="rt-lines" aria-hidden="true"><path class="sp"/><path class="br"/></svg><div class="rt-title"><b>English</b><small>32 недели · 6 миров</small></div>
-        ${week0Row()}${program.worlds.map(p => mapWorld(p, week1, curWeek)).join('')}</div></div>`;
+        ${week0Row()}${program.worlds.map(p => mapWorld(p, curWeek)).join('')}</div></div>`;
   mapDraw(); // сразу, потом — когда допишутся шрифты и раскладка
   requestAnimationFrame(mapDraw);
   document.fonts?.ready.then(mapDraw);
@@ -1947,19 +1974,19 @@ function viewCards(main) {
 }
 
 async function viewProgress(main, token) {
-  const week = await content('w01');
+  const ready = weeksOf(await getProgram()).filter(w => w.ready && w.days), days = ready.flatMap(w => w.days);
   if (token !== view) return;
-  const days = [...Array(7)].map((_, k) => addDays(today(), k - 6)), top = Math.max(60, ...days.map(d => state.time[d] || 0));
+  const week7 = [...Array(7)].map((_, k) => addDays(today(), k - 6)), top = Math.max(60, ...week7.map(d => state.time[d] || 0));
   const total = Object.values(state.time).reduce((a, b) => a + b, 0), errors = Object.values(state.errors).sort((a, b) => b.upd - a.upd);
   const learned = Object.values(state.words).filter(w => w.m >= 3).length, s = streakState();
-  main.innerHTML = `<div class="head"><h1>Прогресс</h1><p class="lead">Всего ${Math.round(total / 6) / 10} ч · серия ${s.cur} ${plural(s.cur, 'день', 'дня', 'дней')} · занятий ${week.days.filter(dayDone).length} из ${week.days.length} · слов выучено ${learned}</p></div>
+  main.innerHTML = `<div class="head"><h1>Прогресс</h1><p class="lead">Всего ${Math.round(total / 6) / 10} ч · серия ${s.cur} ${plural(s.cur, 'день', 'дня', 'дней')} · занятий ${days.filter(dayDone).length} из ${days.length} · слов выучено ${learned}</p></div>
     <section class="tile" id="streak"><div class="row"><h2>Серия дней</h2><span class="spacer"></span><span class="badge ${s.doneToday ? 'ok' : 'now'}">${s.doneToday ? 'огонёк дня горит' : `сегодня ${s.minutes} из ${s.goal} мин`}</span></div>
       <div class="chips"><span class="chip">Сейчас ${s.cur}</span><span class="chip">Рекорд ${s.best}</span><span class="chip">Дней с огоньком ${s.total}</span></div>
       ${streakCalendar(s)}
       <p class="small muted">Огонёк дня загорается, когда за день набрано ${s.goal} минут английского на сайте или сделано занятие недели. Один выходной в неделю серию не обрывает (кружок с рамкой), два пропуска подряд или второй за 7 дней — серия с нуля.</p>
       <div class="row"><span class="small">Цель дня:</span>${[15, 30, 45, 60].map(n => `<button class="btn btn-sm ${s.goal === n ? 'btn-main' : ''}" data-act="setGoal" data-n="${n}">${n} мин</button>`).join('')}</div>
       <div class="row"><span class="small">Занимался вне сайта — подкаст, разговор, сериал?</span>${[10, 15, 30].map(n => `<button class="btn btn-sm" data-act="addMinutes" data-n="${n}">+${n} мин</button>`).join('')}</div></section>
-    <section class="tile"><h2>Минуты за неделю</h2><div class="bars">${days.map(d => `<div><span style="height:${Math.round((state.time[d] || 0) / top * 70)}px"></span>${state.time[d] || 0}<br>${fmtDay(d)}</div>`).join('')}</div></section>
+    <section class="tile"><h2>Минуты за неделю</h2><div class="bars">${week7.map(d => `<div><span style="height:${Math.round((state.time[d] || 0) / top * 70)}px"></span>${state.time[d] || 0}<br>${fmtDay(d)}</div>`).join('')}</div></section>
     <section class="tile"><h2>Тогда и сейчас</h2><p class="small muted">Ответы недели 0. На 32-й неделе запишешь те же вопросы и послушаешь обе записи подряд.</p>
       ${['q1', 'q2', 'q3'].map((q, i) => `<div class="stack"><b class="small">Вопрос ${i + 1}</b><div class="stack" id="vo-w0:${q}"></div></div>`).join('')}
       <div class="row"><a class="btn btn-sm" href="#start">Неделя 0</a></div></section>
@@ -2291,6 +2318,7 @@ function boot() {
   addEventListener('online', () => { push(); flushAudio(); prefsSync(); });
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { pull(); prefsSync(); } else push(); });
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+  getProgram().catch(() => {}); // «где я» для карточки на «Моих курсах» (summary) — не дожидаясь «Сегодня»
   render();
   applyTheme(readUi().theme); // строка состояния телефона — в цвет темы, как на главной
   prefsSync();
