@@ -32,7 +32,7 @@
    "type": "input",
    "title": "Что покажет приведённый ниже код?",
    "html": "<p>Что покажет приведённый ниже код?</p>\n\n<pre><code>s = '$12344%^$#@!'\nprint(s.lower())</code></pre>",
-   "answer": "12344%^#@!",
+   "answer": "$12344%^$#@!",
    "numeric": false,
    "id": "q3"
   },

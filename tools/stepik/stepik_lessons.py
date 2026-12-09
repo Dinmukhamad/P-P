@@ -199,10 +199,19 @@ def clean(html):
     return c.html()
 
 
+CODE_RE = re.compile(r"<(pre|code)\b[^>]*>.*?</\1\s*>", re.S | re.I)
+
+
 def plain(html):
-    """Текст без тегов: HTML-сущности (&nbsp;, &lt;) расшифрованы, формулы переведены в читаемый вид."""
-    t = unescape(re.sub(r"<[^>]+>", " ", html or ""))
-    return re.sub(r"\s+", " ", with_math(t, text=True)).replace("\xa0", " ").strip()
+    """Текст без тегов: HTML-сущности (&nbsp;, &lt;) расшифрованы, формулы переведены в читаемый вид.
+    Код (pre, code) остаётся как есть: в «s = '$12$#'» знаки $ — часть строки, а не формула."""
+    html, parts, last = html or "", [], 0
+    text = lambda h: unescape(re.sub(r"<[^>]+>", " ", h))
+    for m in CODE_RE.finditer(html):
+        parts += [with_math(text(html[last:m.start()]), text=True), text(m.group(0))]
+        last = m.end()
+    parts.append(with_math(text(html[last:]), text=True))
+    return re.sub(r"\s+", " ", "".join(parts)).replace("\xa0", " ").strip()
 
 
 def title_of(html, fallback):
