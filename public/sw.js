@@ -3,7 +3,7 @@
    offline fallback; icons and the manifest are cache-first; Google Fonts are stale-while-revalidate.
    Course materials come from the API after login (/api/content/…): network-first, the last copy is kept
    for offline in CONTENT and removed by the page on logout. */
-const VERSION = 'pbq-shell-v30-focus';
+const VERSION = 'pbq-shell-v31-fixes';
 const CONTENT = 'pbq-content-v1';
 const FONTS = 'pbq-fonts-v1';
 const PYODIDE = 'pbq-pyodide-0.26.4';
@@ -30,7 +30,8 @@ const FONT_SUBSETS = ['cyrillic', 'latin', 'latin-ext'];
 
 self.addEventListener('install', event => {
   event.waitUntil(Promise.all([
-    caches.open(VERSION).then(cache => cache.addAll(SHELL)),
+    // one by one: a file missing from a deploy is skipped instead of failing the whole install (and every later update)
+    caches.open(VERSION).then(cache => Promise.all(SHELL.map(u => cache.add(u).catch(() => {})))),
     warmFonts().catch(() => {})  // fonts are a nicety: never fail the install over them
   ]).then(() => self.skipWaiting()));
 });

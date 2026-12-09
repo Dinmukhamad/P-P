@@ -434,6 +434,7 @@ python tools/lessons/build_lessons.py     # сборка public/lessons/*.json �
 | `tools/stepik/` | Перенос курса Stepik: скачивание (`fetch.py`), сборка уроков (`stepik_lessons.py`), эталоны и тесты (`solutions/`), ответы (`answers/`) |
 | `tools/roadmap/` | Данные темы (`python_roadmap_ru.py`), сборка (`build_roadmap.py`) и проверка (`validate_roadmap.py`) |
 | `server/` | API синхронизации на FastAPI + PostgreSQL и его тесты; `ai_check.py` — ИИ-проверка заданий, `english.py` — курс английского |
+| `tests/ui/` | Браузерные тесты сайта на Playwright (Chromium и WebKit): `run_all.sh` — все наборы, `audit_ui.py` — полный обход всех экранов; как запустить — `tests/ui/README.md` |
 | `public/english.html`, `public/english.js` | Страница курса английского |
 | `english/PLAN.md`, `protected/english/`, `tools/english/` | План курса английского, материалы недель, их сборка с проверкой и перенос общих стилей из `index.html` |
 | `.claude/skills/backend-quest-lessons/SKILL.md` | Скилл для ИИ: как готовить и проверять материал недели (задачи трёх уровней, проект Pulse Lite, собеседование) и публиковать его |

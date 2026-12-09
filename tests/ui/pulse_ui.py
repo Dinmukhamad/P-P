@@ -1,0 +1,36 @@
+from playwright.sync_api import sync_playwright
+res=[]
+def check(n,c,x=""):
+    res.append(bool(c)); print(("PASS " if c else "FAIL ")+n+(f"  [{x}]" if x else ""))
+with sync_playwright() as p:
+    for eng in (p.chromium,p.webkit):
+        E=eng.name
+        b=eng.launch(); c=b.new_context(viewport={'width':1280,'height':900},service_workers='block'); c.add_init_script("window.PBQ_API_URL='';")
+        for pat in ("**://*.onrender.com/**","**://fonts.googleapis.com/**","**://fonts.gstatic.com/**"): c.route(pat,lambda r:r.abort())
+        pg=c.new_page(); errs=[]; pg.on('pageerror',lambda e:errs.append(str(e)))
+        pg.goto('http://127.0.0.1:8765/#today'); pg.wait_for_selector('.quest'); pg.wait_for_timeout(600)
+        check(f"{E}: на «Сегодня» нет блока Pulse Lite и оглавления курса", pg.locator('#pulse').count()==0 and pg.locator('#course').count()==0)
+        pg.goto('http://127.0.0.1:8765/#log'); pg.wait_for_selector('.stats')
+        check(f"{E}: в «Журнале» нет карты активности", pg.locator('.heat').count()==0 and 'Карта активности' not in pg.locator('#view').inner_text())
+        pg.goto('http://127.0.0.1:8765/#projects'); pg.wait_for_selector('.pl-page')
+        pg.wait_for_function("document.querySelectorAll('.pl-tl li b').length===15&&![...document.querySelectorAll('.pl-tl li b')].some(b=>b.innerText.includes('загружаю'))",timeout=20000)
+        t=pg.locator('.pl-page').inner_text()
+        check(f"{E}: «Проекты» — Pulse Lite: прогресс, три этапа по пять шагов", '0 из 15' in t and pg.locator('.pl-stage').count()==3 and pg.locator('.pl-tl li').count()==15, t[:120].replace('\n',' '))
+        check(f"{E}: этапы — логины, операторы, модуль правил; файлы проекта", all(x in t for x in ('Логины операторов','Операторы в памяти','Модуль правил','login.py','operators.py','pulse_rules.py')))
+        check(f"{E}: у этапа недели 6 — уроки 13.1–15.7", 'уроки 13.1–15.7' in t.lower())
+        check(f"{E}: у шага — суть из карточки и состояние", 'С этого шага начинается учебный проект' in t and 'не начат' in t)
+        pg.locator('.pl-hero .btn-gold').dispatch_event('click'); pg.wait_for_selector('#ed-w4d1tp',timeout=20000)
+        check(f"{E}: «Начать шаг 1» открывает шаг проекта 4.1", pg.evaluate("location.hash")=='#w4d1/project')
+        pg.goto('http://127.0.0.1:8765/#projects'); pg.wait_for_selector('.pl-stage')
+        pg.evaluate("act(()=>{state.tasks['w4d1tp']={passed:true,attempts:1,hint:'H0',code:'x',date:today()};persist()})"); pg.wait_for_timeout(300)
+        t=pg.locator('.pl-page').inner_text()
+        check(f"{E}: принятый шаг отмечен, следующий — шаг 2", '1 из 15' in t and 'Начать шаг 2' in t and pg.locator('.pl-tl li.done').count()==1)
+        pg.evaluate("openWeek(4)"); pg.wait_for_selector('#weekDialog[open] .pl-wk')
+        check(f"{E}: в окне недели 4 — пять шагов Pulse Lite", pg.locator('#weekDialog .pl-wk').count()==5); pg.evaluate("closeDlg('weekDialog')")
+        pg.goto('http://127.0.0.1:8765/#map'); pg.wait_for_selector('#week-4 .mt-pl')
+        check(f"{E}: на карте у недель 4–6 узлы Pulse Lite", pg.locator('#week-4 .mt-pl').count()==5 and pg.locator('#week-6 .mt-pl').count()==5 and pg.locator('#week-3 .mt-pl').count()==0)
+        pg.set_viewport_size({'width':390,'height':850}); pg.goto('http://127.0.0.1:8765/#projects'); pg.wait_for_selector('.pl-stage'); pg.wait_for_timeout(300)
+        check(f"{E}: «Проекты» на телефоне без прокрутки вбок", not pg.evaluate("document.documentElement.scrollWidth>innerWidth"))
+        check(f"{E}: нет ошибок JS", not errs, errs[:2])
+        b.close()
+print(f"{sum(res)}/{len(res)}")

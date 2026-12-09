@@ -216,7 +216,7 @@ def title_of(html, fallback):
 
 # ---- запуск эталона ----
 def run(code, stdin):
-    buf, old_in, old_out = io.StringIO(), sys.stdin, sys.stdout
+    buf, old_in = io.StringIO(), sys.stdin
     sys.stdin = io.StringIO(stdin)
     try:
         with contextlib.redirect_stdout(buf):

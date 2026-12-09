@@ -928,7 +928,7 @@ button.ls-row.ready:hover .ls-title{color:var(--blue-ink)}
 .ls-cell i{font:700 10px/1 var(--font-mono);font-style:normal;min-height:10px;color:var(--blue-ink)}
 .ls-cell.on{background:var(--gold-soft);border-color:var(--gold-deep)}
 .ls-res{font-size:18px}
-.ls-html{display:grid;gap:10px;min-width:0;font-size:16px;line-height:1.6}
+.ls-html{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;min-width:0;font-size:16px;line-height:1.6;overflow-wrap:anywhere}
 .ls-html>*{margin:0}
 .ls-html h3{font-size:20px;margin-top:6px}.ls-html h4{font-size:17px}
 .ls-html img{max-width:100%;height:auto;border-radius:10px;background:#fff}
@@ -1087,7 +1087,7 @@ table.log td{padding:12px;border-bottom:1px solid var(--line);vertical-align:top
 .notes p,.notes li{font-size:16px;line-height:1.65;color:var(--ink)}
 .notes .nh{font:700 18px/1.3 var(--font-display);margin-top:8px;letter-spacing:-.01em}
 .notes ul{display:grid;gap:4px}
-.notes code,.task-text code,.qq code,.qwhy code,.cheat code,.note code,.xs code,.checks code,.steps code,.project-card code,.io-spec code,.res-card code,.answer-label code{font-family:var(--font-mono);font-size:.88em;background:var(--bg-2);border:1px solid var(--line);padding:1px 6px;border-radius:6px;color:var(--ink);white-space:nowrap}
+.notes code,.task-text code,.qq code,.qwhy code,.cheat code,.note code,.xs code,.checks code,.steps code,.project-card code,.io-spec code,.res-card code,.answer-label code{font-family:var(--font-mono);font-size:.88em;background:var(--bg-2);border:1px solid var(--line);padding:1px 6px;border-radius:6px;color:var(--ink);white-space:normal;overflow-wrap:anywhere;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .codeblock{border-radius:14px;border:1px solid var(--line);background:var(--surface-2);overflow:hidden;min-width:0}
 .codeblock pre{margin:0;padding:12px 14px;overflow-x:auto;font:13.5px/1.6 var(--font-mono);color:var(--ink);tab-size:4}
 code,pre,kbd,samp,textarea.editor,textarea.stdin,.qa-text{font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0}
@@ -1118,7 +1118,7 @@ table.cheat td:first-child{white-space:nowrap;width:1%}
 .task-card{border:1.5px solid var(--line);border-radius:20px;padding:16px;display:grid;gap:12px;background:var(--surface);min-width:0}
 .task-card.solved{border-color:color-mix(in srgb,var(--ok) 50%,var(--line));background:linear-gradient(180deg,color-mix(in srgb,var(--ok) 6%,var(--surface)),var(--surface) 120px)}
 .task-card h3{font:700 17px/1.3 var(--font-display)}
-.task-text{display:grid;gap:8px;font-size:15.5px;line-height:1.6}
+.task-text{display:grid;grid-template-columns:minmax(0,1fr);min-width:0;gap:8px;font-size:15.5px;line-height:1.6}
 .examples{display:grid;gap:8px}
 .ex{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
 .ex>div{border:1px solid var(--line);border-radius:12px;background:var(--surface-2);min-width:0;position:relative}
@@ -1677,7 +1677,9 @@ function validate(x){
   }
   /* focus blocks by date: start, minutes, seconds of study and away, absences, result (run, done, broken, stop) */
   if(validObj(nt.focus))for(const[k,v]of Object.entries(nt.focus))if(dateValid(k)&&Array.isArray(v))d.notes.focus[k]=v.filter(b=>validObj(b)&&['run','done','broken','stop'].includes(b.r)).slice(-60)
-    .map(b=>({s:Number.isFinite(b.s)?b.s:0,m:Number.isInteger(b.m)&&b.m>0&&b.m<=180?b.m:25,f:Math.max(0,Math.min(36000,Number(b.f)||0)),a:Math.max(0,Math.min(864000,Math.round(Number(b.a)||0))),n:cnt(b.n),r:b.r,t:Number.isFinite(b.t)?b.t:0}));
+    .map(b=>{const m=Number.isInteger(b.m)&&b.m>0&&b.m<=180?b.m:25,f=Math.max(0,Math.min(36000,Number(b.f)||0));
+      /* a block counts only with its minutes studied: «done» without them is a stopped one */
+      return{s:Number.isFinite(b.s)?b.s:0,m,f,a:Math.max(0,Math.min(864000,Math.round(Number(b.a)||0))),n:cnt(b.n),r:b.r==='done'&&f<m*60-1?'stop':b.r,t:Number.isFinite(b.t)?b.t:0}});
   if(validObj(nt.iv))for(const[k,v]of Object.entries(nt.iv))if(dayKey.test(k)&&typeof v==='string'&&v)d.notes.iv[k]=v.slice(0,5000);
   if(validObj(nt.recall))for(const[k,v]of Object.entries(nt.recall))if(dayKey.test(k)&&typeof v==='string'&&v)d.notes.recall[k]=v.slice(0,5000);
   if(validObj(nt.steps))for(const[k,v]of Object.entries(nt.steps))if(dayKey.test(k)&&Array.isArray(v))d.notes.steps[k]=v.slice(0,12).map(b=>b===true);
@@ -2016,7 +2018,9 @@ function render(enter=false){
   /* the day's review keeps what is being typed: a background redraw waits until the field loses focus */
   if(view==='review'&&!RV.paint){const pg=$('#rvPage'),a=document.activeElement;if(pg&&a&&pg.contains(a)&&a.matches('textarea,input'))return}
   if(view==='lesson'){if(lesson){if($('#lessonPage'))lessonChrome();else mountLesson();return}view='today'}
-  let html=VIEW_FN[view]();
+  /* a screen that fails to build says so and offers a way out, instead of leaving the previous page or a blank one */
+  let html;try{html=VIEW_FN[view]()}
+  catch(e){console.error(e);html=`<section class="panel stack"><span class="eyebrow">${icon('x')} Ошибка</span><h2>Этот экран не открылся</h2><p class="small muted">${esc(e?.message||String(e))}</p><div class="row"><button class="btn" type="button" data-view="today">На «Сегодня»</button><button class="btn" type="button" data-action="reload">Обновить страницу</button></div></section>`}
   if(!storageOk&&!cloud.on&&!srvOn())html=`<div class="note warn">Локальное сохранение недоступно. Используй экспорт JSON для сохранения записей.</div>`+html;
   if(loadWarning)html=`<div class="note warn">${esc(loadWarning)}</div>`+html;
   if(COURSE_VIEWS.has(view))html=crumbsHtml()+html;
@@ -2032,9 +2036,9 @@ function viewCourses(){
   const now=q.allDone?`Неделя ${w.n}: все занятия пройдены — впереди проверка недели`:`${w.n}.${q.i+1} ${esc(w.days[q.i].title)}`;
   return`<header class="view-head"><span class="eyebrow">${icon('book')} ${SITE}</span><h1>Мои курсы</h1><p class="lead">У каждого курса свой маршрут, журнал, повторения, уровень и серия дней.</p></header>
   <div class="course-grid">
-    <article class="course-card" style="${wc(w.phase)}" aria-labelledby="course-${COURSE.id}">
+    <article class="course-card" style="${wc(w.phase)}" aria-labelledby="course-${COURSE.id}-title">
       <div class="course-top"><span class="course-mark"><svg viewBox="0 0 512 512" aria-hidden="true"><use href="#course-python"/></svg></span>
-        <div class="stack" style="gap:4px"><span class="eyebrow">Курс ${COURSE.n} · ${COURSE.size}</span><h2 id="course-${COURSE.id}">${COURSE.title}</h2><p class="small muted">${COURSE.about}</p></div></div>
+        <div class="stack" style="gap:4px"><span class="eyebrow">Курс ${COURSE.n} · ${COURSE.size}</span><h2 id="course-${COURSE.id}-title">${COURSE.title}</h2><p class="small muted">${COURSE.about}</p></div></div>
       <div class="course-now"><span class="eyebrow">${icon('target')} Сейчас · мир ${w.phase} «${esc(realm(w.phase))}» · неделя ${w.n}</span><b>${now}</b></div>
       <div class="course-progress"><div class="meter"><span style="width:${pct}%"></span></div><span class="small muted">Пройдено ${done} из 220 занятий · ${pct}%</span></div>
       <div class="course-stats">
@@ -3423,6 +3427,14 @@ function showCopy(title,content,note='Скачивание здесь недос
 }
 
 /* ---------- feedback: toasts, XP pop, confetti, sound, celebrations ---------- */
+/* an unexpected error is said aloud (at most once a minute) instead of leaving a half-working page in silence;
+   network failures without internet are not errors of the site */
+let oopsAt=0;
+function oops(err){const m=String(err?.message||err||'').trim();
+  if(!m||/^Script error\.?$|Failed to fetch|Load failed|NetworkError|AbortError|The user aborted|The operation was aborted/i.test(m)||err?.name==='AbortError')return;
+  if(Date.now()-oopsAt<60000)return;oopsAt=Date.now();toast(`Что-то пошло не так: ${m.slice(0,140)}. Если повторится — обнови страницу.`)}
+window.addEventListener('error',e=>oops(e.error||e.message));
+window.addEventListener('unhandledrejection',e=>oops(e.reason));
 function toast(s,ic=null){const t=document.createElement('div');t.className='toast';t.innerHTML=`${ic?`<span class="ti">${icon(ic)}</span>`:''}<span></span>`;t.lastChild.textContent=s;$('#toasts').appendChild(t);while($('#toasts').children.length>3)$('#toasts').firstChild.remove();setTimeout(()=>{t.classList.add('out');setTimeout(()=>t.remove(),320)},4300)}
 function xpPop(amount){const g=$('#lvlGem');if(!g)return;const r=g.getBoundingClientRect(),el=document.createElement('div');el.className='xp-pop';el.textContent=`+${amount} XP`;el.style.left=`${r.left+r.width/2}px`;el.style.top=`${r.bottom+6}px`;document.body.appendChild(el);setTimeout(()=>el.remove(),1400);g.classList.remove('bump');void g.offsetWidth;g.classList.add('bump')}
 let actx=null;
@@ -3956,6 +3968,7 @@ document.addEventListener('click',e=>{
   if(a==='fillEvidence'){fillEvidence();return}
   if(a==='rmRetry'){RM.err='';render();return}
   if(a==='logout'){logout();return}
+  if(a==='reload'){location.reload();return}
   if(a==='streak'){openStreak();return}
   if(a==='installLater'){setPref('install',true);render();return}
   if(a==='export'){exportState();return}
@@ -4172,7 +4185,7 @@ function taskHtml(n,i,t){
     <div class="st-card"><h3>${sql?'Напиши SQL':'Напиши программу'}</h3>
       <div class="st-info">${icon('target')}<span>${sql?`Для каждого теста создаётся новая база SQLite с таблицами из примера, затем выполняется твой SQL. ${t.probes?`После твоего SQL выполняются проверочные команды (внешние ключи включены); для каждой видно, прошла она (<code>ok</code>), отклонена базой (<code>ошибка</code>) или что вернул запрос.<br>${t.probes.map(([l,q])=>`<code>${esc(l)}</code>: <code>${esc(q)}</code>`).join('<br>')}<br>`:t.check?`Твой SQL меняет данные, а проверка смотрит результат запросом <code>${esc(t.check)}</code>.${t.tolerate?' Если твой SQL остановится на ошибке, незавершённая транзакция откатывается — как при обрыве соединения, — и проверка смотрит, что осталось в базе.':''}`:'Нужен ровно один запрос; результат сравнивается с ожидаемой таблицей'+(t.ordered?' с учётом порядка строк.':' без учёта порядка строк.')}${t.cols?' Имена столбцов тоже проверяются.':''}`:t.kind==='fn'?`Проверка сама вызывает функцию <code>${esc(t.fn)}</code> с разными аргументами: вызывать её и читать input() не нужно.`:'Тестируется через stdin → stdout: читай данные через input() без текста-подсказки, результат выводи через print(). Лишние подписи в выводе ломают проверку.'}<br>${t.tests.length} ${plural(t.tests.length,'тест','теста','тестов')}${hidden?`, из них скрытых: ${hidden}`:''} · все тесты — не дольше 8 секунд${t.num?' · дробные числа сравниваются с точностью до миллионных':''}</span></div>
       <div class="code-ed"><pre class="gutter" aria-hidden="true">${lineNums(code)}</pre><textarea class="editor" id="ed-${id}" data-editor="${id}" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" rows="${Math.min(22,Math.max(6,code.split('\n').length+1))}" aria-label="${sql?'SQL-запрос':'Код решения'}">${esc(code)}</textarea></div>
-      ${io?`<details class="more"><summary>${icon('down')} Свой ввод для кнопки «Запустить»</summary><div><textarea class="stdin" id="in-${id}" rows="3" spellcheck="false" placeholder="Каждая строка — один вызов input()">${esc(t.tests[0].in)}</textarea></div></details>`:''}
+      ${io?`<details class="more"><summary>${icon('down')} Свой ввод для кнопки «Запустить»</summary><div><textarea class="stdin" id="in-${id}" aria-label="Свой ввод для кнопки «Запустить»" rows="3" spellcheck="false" placeholder="Каждая строка — один вызов input()">${esc(t.tests[0].in)}</textarea></div></details>`:''}
       <div class="row task-actions"><button class="btn st-submit" data-check="${id}">Отправить на проверку</button><button class="btn btn-sm" data-run="${id}">${icon('play')} Запустить</button><span class="spacer"></span>${hintBtns}</div>
       ${hintBox}${solutionHtml(id,t)}<div class="runout" id="out-${id}" hidden></div>
       ${PY_OK?'':`<p class="xs muted">Запуск кода работает на сайте <a href="${SITE_URL}" target="_blank" rel="noopener noreferrer">${SITE_URL.replace('https://','')}</a>. Здесь можно прочитать задачу и подсказки.</p>`}

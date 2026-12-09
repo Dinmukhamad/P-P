@@ -1,5 +1,5 @@
 """Content contract and executable reference audit (no remote services)."""
-import contextlib, copy, io, json, signal, sys, time, re
+import contextlib, copy, io, json, signal, sys, time
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(Path(__file__).parent))

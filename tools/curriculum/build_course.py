@@ -1,5 +1,5 @@
 """Build complete lessons from authored contracts and a checked retrieval bank."""
-import ast, copy, io, json, textwrap, contextlib, sys
+import ast, copy, io, json, contextlib
 from pathlib import Path
 from course_topics import TOPICS
 from course_guides import GUIDES
