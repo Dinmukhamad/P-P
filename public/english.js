@@ -52,7 +52,8 @@ function toast(text) {
 
 /* ---------- записи ---------- */
 const initial = () => ({ version: 1, start: today(), steps: {}, cards: {}, errors: {}, time: {}, days: {}, recs: {}, words: {},
-  game: { xp: {}, best: {}, set: { daily: 10, sound: true, upd: 0 } }, settings: { rate: 0.9, goal: 30, upd: 0 } });
+  game: { xp: {}, best: {}, set: { daily: 10, sound: true, upd: 0 } }, settings: { rate: 0.9, goal: 30, upd: 0 },
+  stats: { listen: {}, speak: {} } }); // секунды слушания и речи по дням — для счётчиков в «Прогрессе»
 const stored = readJson(KEY);
 const box = { rev: stored?.rev || 0, dirty: !!stored?.dirty, state: { ...initial(), ...(stored?.state || {}) } };
 let state = box.state;
@@ -76,8 +77,19 @@ function merge(local, remote) {
     start: local.start < (remote.start || local.start) ? local.start : remote.start || local.start,
     steps: mergeMap(local.steps, remote.steps), cards: mergeMap(local.cards, remote.cards),
     errors: mergeMap(local.errors, remote.errors), settings: newer(local.settings, remote.settings),
-    recs: mergeMap(local.recs, remote.recs), words: mergeMap(local.words, remote.words), game: mergeGame(local.game, remote.game)
+    recs: mergeMap(local.recs, remote.recs), words: mergeMap(local.words, remote.words), game: mergeGame(local.game, remote.game),
+    stats: mergeStats(local.stats, remote.stats)
   };
+}
+/* секунды слушания и речи за день — большее из двух копий, как минуты */
+function mergeStats(a, b) {
+  const out = {};
+  for (const kind of ['listen', 'speak']) {
+    const m = { ...(b?.[kind] || {}) };
+    for (const [d, s] of Object.entries(a?.[kind] || {})) m[d] = Math.max(s, m[d] || 0);
+    out[kind] = m;
+  }
+  return out;
 }
 /* игра: очки за день — большее, рекорд блица — больший, рекорд пар — меньшее время */
 function mergeGame(a, b) {
@@ -172,6 +184,8 @@ function say(text, { slow = false, who = 0, onend, dialog = false } = {}) {
   if (v) u.voice = v;
   if (who === 1 && !voice(1)) u.pitch = 0.7;
   if (onend) { u.onend = onend; u.onerror = onend; }
+  const started = Date.now(); // слушание — сколько звучала фраза (для счётчиков)
+  u.addEventListener('end', () => addStat('listen', Math.min(60, (Date.now() - started) / 1000)));
   utterance = u;
   synth.speak(u);
 }
@@ -230,8 +244,10 @@ function dictate(field, button) {
     if (ANDROID && listening?.r === r && !listening.stop && heard && restarts++ < 8) { try { r.start(); return; } catch (e) { /* закончить */ } }
     clearTimeout(watchdog);
     if (listening?.r === r) listening = null;
+    if (heard) addStat('speak', Math.min(300, (Date.now() - began) / 1000)); // сказанное в разговоре — тоже речь
     if (button.isConnected) { button.classList.remove('rec'); button.innerHTML = `${icon('mic')} Сказать`; }
   };
+  const began = Date.now();
   listening = { r, stop: false, field };
   button.classList.add('rec'); button.innerHTML = `${icon('stop')} Стоп`;
   try { r.start(); } catch (e) { listening = null; button.classList.remove('rec'); toast(KEYBOARD); }
@@ -459,6 +475,7 @@ async function record(key, button, seconds, onDone) {
     if (hear && (hear.error === 'audio-capture' || (silent && heard))) localStorage.setItem(SPLIT, '1');
     if (silent && heard) toast('Запись вышла пустой: здесь микрофон забирает распознавание. Проверка — по распознанному тексту, а дальше запись и проверка пойдут по очереди.');
     const fresh = { at: today(), sec: length, heard: (heard || '').slice(0, 4000), check: null, srv: false };
+    if (!silent || heard) { addStat('speak', length); flushStats(); } // речь — для счётчиков в «Прогрессе»
     if (!silent && blob.size) {
       const value = { blob, at: today(), seconds: length, synced: false, made: Date.now() };
       await audioPut(key, value).catch(() => {}); // не сохранилась на устройстве — останется в памяти и уйдёт в базу
@@ -540,6 +557,7 @@ async function checkVoice(key, button) {
 }
 /* подпись записи в «Прогрессе» */
 function voiceLabel(key) {
+  if (key.startsWith('then:')) { const [, m, q] = key.split(':'); return `Тогда и сейчас · ${monthName(m)} · вопрос ${String(q).slice(1)}`; }
   const [day, kind = '', i] = key.split(':'), d = day.match(/^w(\d+)d(\d)$/), n = Number(i) + 1;
   const where = day === 'w0' ? 'Неделя 0' : d ? `Неделя ${d[1]}, день ${d[2]}` : day;
   const what = { read: 'диалог за обе роли', diary: 'итог голосом', say: `фраза ${n}`, ide: `IDE, фраза ${n}`,
@@ -605,7 +623,36 @@ setInterval(() => {
   if (clock) clock.textContent = state.time[d];
   checkDayGoal();
   paintStreak();
+  flushStats();
 }, 60000);
+
+/* Счётчики: сколько слушал и сколько говорил. Слушание — видео и аудио уроков (не свои записи) и озвучка фраз и диалогов,
+   речь — записи голосом. Секунды копятся в памяти и раз в минуту (и на паузе) уходят в state.stats[вид][дата]. */
+const statBuf = { listen: 0, speak: 0 };
+function addStat(kind, sec) { if (sec > 0 && sec < 3600) statBuf[kind] += sec; }
+function flushStats() {
+  if (!statBuf.listen && !statBuf.speak) return;
+  const s = state.stats ||= { listen: {}, speak: {} }, d = today();
+  for (const kind of ['listen', 'speak']) {
+    if (!statBuf[kind]) continue;
+    const m = s[kind] ||= {};
+    m[d] = Math.round((m[d] || 0) + statBuf[kind]);
+    statBuf[kind] = 0;
+  }
+  box.dirty = true; persist(); schedulePush();
+}
+const mediaAt = new WeakMap(); // где была запись урока в прошлый timeupdate: считаем только то, что проиграно подряд
+document.addEventListener('timeupdate', e => {
+  const m = e.target;
+  if (!(m instanceof HTMLMediaElement) || m.paused || m.currentSrc.startsWith('blob:')) return;
+  const last = mediaAt.get(m), t = m.currentTime;
+  mediaAt.set(m, t);
+  if (last !== undefined && t > last && t - last < 2) addStat('listen', (t - last) / (m.playbackRate || 1));
+}, true);
+['seeking', 'pause', 'ended'].forEach(ev => document.addEventListener(ev, e => {
+  if (e.target instanceof HTMLMediaElement) { mediaAt.delete(e.target); if (ev !== 'seeking') flushStats(); }
+}, true));
+addEventListener('pagehide', flushStats);
 
 /* Серия дней. Огонёк дня загорается, когда за день набрана цель (минуты английского на сайте) или сделано занятие.
    state.days[дата] — огонёк уже зажжён: он остаётся, даже если цель потом поднять. Один пропуск раз в 7 дней — выходной
@@ -1279,7 +1326,7 @@ const BUILD = {
     paintDrill('drill');
     paintVoices(el);
   },
-  talk(d, week, el, key) { talkShell(el, key, d.talk, { boss: d.kind === 'boss', lvl: level() }); },
+  talk(d, week, el, key) { (d.talk.standup ? standupShell : talkShell)(el, key, d.talk, { boss: d.kind === 'boss', lvl: level() }); },
   write(d, week, el, key) { writeShell(el, key, d.writing, { boss: d.kind === 'boss', lvl: level() }); },
   final(d, week, el, key) {
     el.innerHTML = `<p>${esc(d.final)}</p><p class="small muted">Говори минуту без остановки — ИИ разберёт ошибки и покажет, как сказать лучше.</p>
@@ -1703,10 +1750,37 @@ const PRACTICE = {
   team: { group: 'Работа', title: 'Первый день в команде', turns: 8, goal: 'Представься команде: имя, чем занимаешься, что умеешь.',
     role: "You are Alex, a friendly team lead at a small IT company. It is the student's first day. Ask their name, where they are from, what they can do and what they are learning.",
     opening: "Hi! Welcome to the team. I'm Alex. Tell me about yourself!", opening_ru: 'Привет! Добро пожаловать в команду. Я Алекс. Расскажи о себе!', hints: ['Hi, Alex!', 'My name is …', "I'm a student.", "I'm learning Python.", 'Nice to meet you!'] },
-  standup: { group: 'Работа', title: 'Мини-стендап', turns: 6, goal: 'Скажи, что было вчера, что будет сегодня и нужна ли помощь.',
-    role: 'You are a team lead running a very short stand-up meeting. Ask what the student did yesterday, what they will do today and if they need help. Use very simple English.',
-    opening: 'Good morning! What did you do yesterday?', opening_ru: 'Доброе утро! Что было вчера?', hints: ['Yesterday I …', 'Today I will …', 'I need help with …', 'No problems.', 'Thanks!'] }
+  standup: { group: 'Работа', title: 'Стендап по Python-курсу', turns: 8, standup: true,
+    goal: 'Тимлид знает твои последние занятия Python-курса (из журнала). Расскажи, что сделал, что будешь делать сегодня и что мешает.',
+    role: 'You are Sam, a friendly team lead running a short daily stand-up.',
+    opening: 'Good morning! What did you work on yesterday?', opening_ru: 'Доброе утро! Над чем ты вчера работал?', hints: ['Yesterday I worked on …', 'I finished …', "Today I'm going to …", "I'm stuck on …", 'No blockers.'] }
 };
+/* Стендап по Python-курсу: последние записи журнала Python-курса (что сделано, что мешало) — в сценарий разговора.
+   Журнал берётся из записей Python-курса (/api/state) только для этого разговора и никуда не сохраняется. */
+async function pythonJournal() {
+  if (!REMOTE) return [];
+  const r = await api('/api/state'), days = r.ok ? r.data?.state?.days : null;
+  return Object.entries(days || {}).filter(([k, v]) => /^w\d+d\d$/.test(k) && v && typeof v === 'object' && (v.outcome || v.error || Number(v.minutes) > 0))
+    .map(([k, v]) => { const [, n, d] = k.match(/^w(\d+)d(\d)$/); return { week: +n, day: +d, date: String(v.date || ''), minutes: Number(v.minutes) || 0,
+      outcome: String(v.outcome || '').replace(/\s+/g, ' ').slice(0, 260), error: String(v.error || '').replace(/\s+/g, ' ').slice(0, 160), done: !!v.completed }; })
+    .sort((a, b) => b.date.localeCompare(a.date) || b.week - a.week || b.day - a.day).slice(0, 3);
+}
+function standupRole(base, logs) {
+  const rules = ' It is a daily stand-up with a junior backend developer who is learning Python. Ask one question at a time: what they did yesterday, what they are going to do today, and whether anything is blocking them; then ask one follow-up question about a concrete detail from their work. Short, simple sentences (A2–B1). Do not correct their English during the stand-up.';
+  if (!logs.length) return base + rules + ' You do not know their recent work yet: ask them to tell you about it.';
+  const facts = logs.map(l => `- ${l.date || 'recently'}: Python course week ${l.week}, day ${l.day}${l.minutes ? `, ${l.minutes} min` : ''}${l.done ? ', finished' : ', not finished'}. Result: ${l.outcome || 'not written'}${l.error ? `. Problem: ${l.error}` : ''}`).join('\n');
+  return (base + rules + ' Their study journal (it is in Russian: use only the facts, speak English, never quote it):\n' + facts).slice(0, 1990);
+}
+const journalNote = logs => logs.length ? `<p class="small muted">Тимлид знает: ${logs.map(l => `неделя ${l.week}, день ${l.day}${l.date ? ` (${fmtDay(l.date)})` : ''}`).join('; ')} — из журнала Python-курса.</p>`
+  : '<p class="small muted">В журнале Python-курса пока нет записей — тимлид попросит рассказать самому.</p>';
+/* разговор со стендапом (сценарий второго часа или разговор урока с полем standup): сначала журнал, потом чат */
+async function standupShell(el, key, talk, opts) {
+  el.innerHTML = '<p class="small muted">Загружаю журнал Python-курса…</p>';
+  const logs = await pythonJournal().catch(() => []);
+  if (!el.isConnected) return;
+  talkShell(el, key, { ...talk, role: standupRole(talk.role, logs) }, opts);
+  el.insertAdjacentHTML('afterbegin', journalNote(logs));
+}
 
 /* ---------- страницы ---------- */
 const TABS = [['today', 'Сегодня', 'tent'], ['map', 'Карта', 'map'], ['words', 'Слова', 'bolt'], ['cards', 'Карточки', 'recall'], ['progress', 'Прогресс', 'chart']];
@@ -1746,6 +1820,7 @@ async function viewToday(main, token) {
       : after >= 32 ? `<section class="tile"><span class="eyebrow">32 недели пройдены</span><h2>Курс пройден</h2><p>Дальше — план к B2 из недели 32, карточки и разговоры второго часа.</p></section>`
       : `<section class="tile"><span class="eyebrow">Неделя ${after} пройдена</span><h2>Дальше — неделя ${after + 1}</h2><p>Она появится на сайте, когда будет собрана. Пока — карточки и сценарии ниже.</p></section>`}
       <section class="tile streak-tile" id="streak-tile">${streakTileHtml(streakState())}</section></div>
+    ${thenNowDue() ? `<div class="note">${icon('mic')} <b>Новый месяц — «Тогда и сейчас».</b> Ответь голосом на те же три вопроса, что на неделе 0, и послушай, как изменилась речь. <a href="#progress">В «Прогресс»</a></div>` : ''}
     <div class="grid-2"><section class="tile"><div class="row"><h2>Слова</h2><span class="spacer"></span><span class="badge ${xp >= GOAL ? 'ok' : 'now'}">${goalText(xp)}</span></div>
       <div class="meter"><span style="width:${Math.min(100, Math.round(xp / GOAL * 100))}%"></span></div>
       <p class="small muted">Игра даёт новые слова уроков, IDE и Git и возвращает знакомые, когда их пора повторить.</p>
@@ -1973,8 +2048,53 @@ function viewCards(main) {
   startFlash('flash', dueCards().slice(0, 30).map(([id]) => id));
 }
 
+/* Счётчики «Прогресса»: слушание и речь (всего и за 7 дней), слов в минуту в свободной речи (три последних ответа против трёх первых),
+   ошибок на 100 слов в письме — по первым черновикам, до исправлений (три последних против трёх первых). */
+const avgOf = xs => xs.length ? xs.reduce((a, x) => a + x, 0) / xs.length : null;
+function counters() {
+  const s = state.stats || {}, since = addDays(today(), -6);
+  const sum = (m, from = '') => Object.entries(m || {}).reduce((a, [d, v]) => a + (d >= from ? v : 0), 0);
+  const talks = Object.values(state.recs).filter(r => !r.gone && r.check?.wpm > 0)
+    .sort((a, b) => String(a.at).localeCompare(String(b.at)) || (a.upd || 0) - (b.upd || 0)).map(r => r.check.wpm);
+  const texts = Object.values(state.steps).filter(r => r.marks?.text && countWords(r.marks.text) >= 15)
+    .sort((a, b) => (a.upd || 0) - (b.upd || 0)).map(r => r.marks.issues.length / countWords(r.marks.text) * 100);
+  const round = (x, k = 1) => x === null ? null : Math.round(x * k) / k;
+  return { listen: sum(s.listen), listen7: sum(s.listen, since), speak: sum(s.speak), speak7: sum(s.speak, since),
+    wpm: round(avgOf(talks.slice(-3))), wpm0: talks.length > 3 ? round(avgOf(talks.slice(0, 3))) : null,
+    err: round(avgOf(texts.slice(-3)), 10), err0: texts.length > 3 ? round(avgOf(texts.slice(0, 3)), 10) : null, talks: talks.length, texts: texts.length };
+}
+const fmtSpan = sec => sec >= 5400 ? `${String(Math.round(sec / 360) / 10).replace('.', ',')} ч` : `${Math.round(sec / 60)} мин`;
+function countersHtml() {
+  const c = counters(), num = x => x === null ? '—' : String(x).replace('.', ',');
+  return `<section class="tile"><h2>Счётчики</h2>
+    <div class="sk-stats"><div><b class="num">${fmtSpan(c.listen)}</b><span>слушание · за 7 дней ${fmtSpan(c.listen7)}</span></div>
+      <div><b class="num">${fmtSpan(c.speak)}</b><span>речь · за 7 дней ${fmtSpan(c.speak7)}</span></div>
+      <div><b class="num">${num(c.wpm)}</b><span>слов в минуту${c.wpm0 !== null ? ` · в начале ${num(c.wpm0)}` : ''}</span></div>
+      <div><b class="num">${num(c.err)}</b><span>ошибок на 100 слов${c.err0 !== null ? ` · в начале ${num(c.err0)}` : ''}</span></div></div>
+    <p class="small muted">Слушание — видео и аудио уроков и озвучка фраз и диалогов. Речь — записи голосом и сказанное в разговорах. Слов в минуту — по свободным ответам голосом с разбором ИИ (${c.talks}), ошибки — по первым черновикам письма до исправлений (${c.texts}): три последних против трёх первых.</p></section>`;
+}
+/* «Тогда и сейчас»: раз в месяц — те же три вопроса, что на неделе 0 (запись then:ГГГГ-ММ:q1), рядом с прежними ответами */
+const monthKey = (d = today()) => d.slice(0, 7);
+const monthName = m => new Intl.DateTimeFormat('ru-RU', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(m + '-15T12:00:00Z')).replace(/\s*г\.$/, '');
+const thenMonths = q => [...new Set(Object.keys(state.recs).filter(k => k.startsWith('then:') && k.endsWith(':' + q) && voiceMeta(k)).map(k => k.split(':')[1]))].sort();
+const answerFacts = key => { const c = voiceMeta(key)?.check; return c ? [c.words ? `${c.words} ${plural(c.words, 'слово', 'слова', 'слов')}` : '', c.wpm ? `${c.wpm} в минуту` : ''].filter(Boolean).join(', ') : ''; };
+function thenNowHtml(w0) {
+  const m = monthKey();
+  return `<section class="tile" id="then-now"><h2>Тогда и сейчас</h2><p class="small muted">Раз в месяц отвечай голосом на те же три вопроса, что на неделе 0, и слушай записи рядом: сколько слов, как быстро и как свободно. На 32-й неделе — финальное сравнение.</p>
+    ${w0.speaking.map(q => {
+      const past = thenMonths(q.id).filter(x => x !== m), first = answerFacts('w0:' + q.id);
+      return `<div class="stack then-q"><div class="line">${sayLine(q.en)}<span><b>${esc(q.en)}</b> <span class="muted">${esc(q.ru)}</span></span></div>
+        <div class="chips">${voiceMeta('w0:' + q.id) ? `<span class="chip">Неделя 0${first ? ': ' + esc(first) : ''}</span>` : ''}${past.map(x => `<span class="chip">${esc(monthName(x))}${answerFacts(`then:${x}:${q.id}`) ? ': ' + esc(answerFacts(`then:${x}:${q.id}`)) : ''}</span>`).join('')}</div>
+        <details><summary>Прежние записи</summary><div class="stack"><b class="small">Неделя 0</b><div class="stack" id="vo-w0:${q.id}"></div>${past.map(x => `<b class="small">${esc(monthName(x))}</b><div class="stack" id="vo-then:${x}:${q.id}"></div>`).join('')}</div></details>
+        <b class="small">${esc(monthName(m))}</b>${voiceHtml(`then:${m}:${q.id}`, { kind: 'free', task: q.en, seconds: q.seconds, label: 'Ответить в этом месяце' })}</div>`;
+    }).join('')}</section>`;
+}
+/* на «Сегодня»: новый месяц — пора записать «Тогда и сейчас» (после недели 0 и не раньше, чем через три недели от начала) */
+const thenNowDue = () => !!voiceMeta('w0:q1') && dayDiff(today(), state.start || today()) >= 21 && !['q1', 'q2', 'q3'].some(q => voiceMeta(`then:${monthKey()}:${q}`));
+
 async function viewProgress(main, token) {
-  const ready = weeksOf(await getProgram()).filter(w => w.ready && w.days), days = ready.flatMap(w => w.days);
+  const [p, w0] = await Promise.all([getProgram(), content('w00')]);
+  const ready = weeksOf(p).filter(w => w.ready && w.days), days = ready.flatMap(w => w.days);
   if (token !== view) return;
   const week7 = [...Array(7)].map((_, k) => addDays(today(), k - 6)), top = Math.max(60, ...week7.map(d => state.time[d] || 0));
   const total = Object.values(state.time).reduce((a, b) => a + b, 0), errors = Object.values(state.errors).sort((a, b) => b.upd - a.upd);
@@ -1987,14 +2107,14 @@ async function viewProgress(main, token) {
       <div class="row"><span class="small">Цель дня:</span>${[15, 30, 45, 60].map(n => `<button class="btn btn-sm ${s.goal === n ? 'btn-main' : ''}" data-act="setGoal" data-n="${n}">${n} мин</button>`).join('')}</div>
       <div class="row"><span class="small">Занимался вне сайта — подкаст, разговор, сериал?</span>${[10, 15, 30].map(n => `<button class="btn btn-sm" data-act="addMinutes" data-n="${n}">+${n} мин</button>`).join('')}</div></section>
     <section class="tile"><h2>Минуты за неделю</h2><div class="bars">${week7.map(d => `<div><span style="height:${Math.round((state.time[d] || 0) / top * 70)}px"></span>${state.time[d] || 0}<br>${fmtDay(d)}</div>`).join('')}</div></section>
-    <section class="tile"><h2>Тогда и сейчас</h2><p class="small muted">Ответы недели 0. На 32-й неделе запишешь те же вопросы и послушаешь обе записи подряд.</p>
-      ${['q1', 'q2', 'q3'].map((q, i) => `<div class="stack"><b class="small">Вопрос ${i + 1}</b><div class="stack" id="vo-w0:${q}"></div></div>`).join('')}
-      <div class="row"><a class="btn btn-sm" href="#start">Неделя 0</a></div></section>
+    ${countersHtml()}
+    ${thenNowHtml(w0)}
     <section class="tile"><h2>Голосовые</h2><div class="stack" id="recs"><p class="small muted">Загружаю…</p></div></section>
     <section class="tile"><h2>Банк ошибок · ${errors.length}</h2>${errors.length ? errors.slice(0, 30).map(fixHtml).join('') : '<p class="muted">Ошибки из разговоров и писем появятся здесь.</p>'}</section>
     <section class="tile"><h2>Голос озвучки</h2><label class="field">Скорость: <b id="rate-value">${state.settings.rate}</b><input type="range" min="0.6" max="1.1" step="0.05" value="${state.settings.rate}" data-input="rate"></label>
       <div class="row"><button class="btn btn-sm" data-act="say" data-text="Nice to meet you. Where are you from?">Прослушать пример</button></div></section>`;
-  ['q1', 'q2', 'q3'].forEach(q => paintVoice('w0:' + q));
+  paintVoices(main);
+  w0.speaking.forEach(q => { paintVoice('w0:' + q.id); thenMonths(q.id).forEach(x => paintVoice(`then:${x}:${q.id}`)); });
   paintRecordings();
 }
 async function paintRecordings() {
@@ -2047,7 +2167,7 @@ function viewPractice(main, id) {
   if (!p) { location.hash = 'today'; return; }
   ctx = null;
   main.innerHTML = `<div class="head">${crumbs('#today', 'Сегодня')}<span class="eyebrow">${p.group}</span><h1>${p.title}</h1></div><section class="tile"><div class="stack" id="body-practice"></div></section>`;
-  talkShell(byId('body-practice'), 'practice:' + id, p);
+  (p.standup ? standupShell : talkShell)(byId('body-practice'), 'practice:' + id, p);
 }
 
 /* ---------- переходы ---------- */
@@ -2316,7 +2436,7 @@ function boot() {
   });
   addEventListener('hashchange', () => { render(); window.scrollTo(0, 0); });
   addEventListener('online', () => { push(); flushAudio(); prefsSync(); });
-  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { pull(); prefsSync(); } else push(); });
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { pull(); prefsSync(); } else { flushStats(); push(); } });
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
   getProgram().catch(() => {}); // «где я» для карточки на «Моих курсах» (summary) — не дожидаясь «Сегодня»
   render();

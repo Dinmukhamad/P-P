@@ -1,0 +1,53 @@
+"""English: счётчики «Прогресса», «Тогда и сейчас», напоминание о нём на «Сегодня», стендап по Python-курсу,
+недели 2+ на карте и в «Сегодня» (локальный режим, без API)."""
+import sys
+from playwright.sync_api import sync_playwright
+res = []
+def check(n, c, x=""):
+    res.append(bool(c)); print(("PASS " if c else "FAIL ") + n + (f"  [{x}]" if x else ""))
+SITE = 'http://127.0.0.1:8765/english.html'
+with sync_playwright() as p:
+    for eng in (p.chromium, p.webkit):
+        E = eng.name
+        b = eng.launch(); c = b.new_context(viewport={'width': 1280, 'height': 900}, service_workers='block'); c.add_init_script("window.PBQ_API_URL='';")
+        for pat in ("**://*.onrender.com/**", "**://fonts.googleapis.com/**", "**://fonts.gstatic.com/**"): c.route(pat, lambda r: r.abort())
+        pg = c.new_page(); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
+        pg.goto(SITE); pg.wait_for_selector('main .grid-2')
+        # счётчики: копилка секунд → state.stats; разбор речи (wpm) и первые черновики письма
+        pg.evaluate("""()=>{addStat('listen',600);addStat('speak',125);flushStats();
+          const d=today();state.recs['w1d1:diary']={at:'2026-12-01',sec:60,check:{wpm:60,words:60},upd:1};
+          state.recs['w1d2:diary']={at:'2026-12-02',sec:60,check:{wpm:70,words:70},upd:2};
+          state.recs['w1d3:diary']={at:'2026-12-03',sec:60,check:{wpm:80,words:80},upd:3};
+          state.recs['w1d4:diary']={at:'2026-12-04',sec:60,check:{wpm:110,words:110},upd:4};
+          const t=n=>Array(n).fill('word').join(' ');
+          state.steps['w1d1:write']={marks:{text:t(20),issues:[{},{}],praise:''},upd:1};
+          state.steps['w1d2:write']={marks:{text:t(20),issues:[{}],praise:''},upd:2};
+          state.steps['w1d3:write']={marks:{text:t(20),issues:[],praise:''},upd:3};
+          state.steps['w1d4:write']={marks:{text:t(40),issues:[],praise:''},upd:4};
+          location.hash='progress'}""")
+        pg.wait_for_selector('#then-now')
+        st = pg.evaluate("state.stats")
+        check(f"{E}: addStat/flushStats копят секунды по дням", list(st['listen'].values()) == [600] and list(st['speak'].values()) == [125], str(st))
+        tile = pg.locator('section.tile', has=pg.locator('h2', has_text='Счётчики')).inner_text()
+        check(f"{E}: счётчики — слушание 10 мин, речь 2 мин", '10 мин' in tile and '2 мин' in tile, tile[:200])
+        check(f"{E}: слов в минуту — 3 последних (87) против 3 первых (70)", '87' in tile and 'в начале 70' in tile, tile)
+        check(f"{E}: ошибок на 100 слов — 3 последних (1,7) против 3 первых (5)", '1,7' in tile and 'в начале 5' in tile, tile)
+        tn = pg.locator('#then-now')
+        check(f"{E}: «Тогда и сейчас» — три вопроса недели 0 и запись этого месяца", tn.locator('.then-q').count() == 3 and tn.locator('[data-act="record"][data-key^="then:"]').count() == 3)
+        # напоминание на «Сегодня»: после недели 0 и через три недели — пока нет записи этого месяца
+        pg.evaluate("()=>{state.recs['w0:q1']={at:'2026-11-01',sec:40,upd:5};state.start=addDays(today(),-30);location.hash='today'}")
+        pg.wait_for_selector('main .grid-2')
+        check(f"{E}: на «Сегодня» — напоминание «Тогда и сейчас»", 'Тогда и сейчас' in pg.locator('main').inner_text())
+        pg.evaluate("()=>{state.recs['then:'+monthKey()+':q1']={at:today(),sec:40,upd:6};render()}")
+        pg.wait_for_selector('main .grid-2'); pg.wait_for_timeout(200)
+        check(f"{E}: записал в этом месяце — напоминания нет", 'Новый месяц' not in pg.locator('main').inner_text())
+        # стендап по Python-курсу: без сервера журнала нет — тимлид попросит рассказать самому
+        pg.evaluate("location.hash='practice-standup'"); pg.wait_for_selector('#body-practice .chat')
+        body = pg.locator('#body-practice').inner_text()
+        check(f"{E}: стендап — чат и пояснение про журнал Python-курса", 'журнале Python-курса' in body and pg.locator('#body-practice .chat').count() == 1, body[:160])
+        role = pg.evaluate("standupRole('You are Sam.',[{week:4,day:2,date:'2026-12-09',minutes:50,outcome:'решил задачи на срезы',error:'путался в индексах',done:true}])")
+        check(f"{E}: сценарий стендапа — факты журнала и правила, не длиннее 2000", 'week 4, day 2' in role and 'Problem: путался' in role and len(role) <= 2000, role[-160:])
+        check(f"{E}: подпись записи «Тогда и сейчас»", pg.evaluate("voiceLabel('then:2026-12:q2')").startswith('Тогда и сейчас · декабрь 2026 · вопрос 2'), pg.evaluate("voiceLabel('then:2026-12:q2')"))
+        check(f"{E}: нет ошибок JS", not errs, '; '.join(errs)[:300])
+        b.close()
+print(f"\n{sum(res)}/{len(res)}"); sys.exit(0 if all(res) else 1)
