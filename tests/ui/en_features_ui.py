@@ -57,6 +57,9 @@ with sync_playwright() as p:
         a = pg.evaluate("ctx.day.ide.tasks[0].a")
         pg.locator(f'#st-ide .q >> nth=0').locator(f'.opt[data-j="{a}"]').click()
         check(f"{E}: верный вариант засчитан по номеру из файла", 'right' in pg.locator('#st-ide .q >> nth=0').locator(f'.opt[data-j="{a}"]').get_attribute('class') and pg.evaluate(f"rec('w1d2:ide').ans[0]") == a)
+        same = pg.evaluate("""[["I'll help you.","I will help you."],["We won't go.","We will not go."],["I've been there.","I have been there."],
+          ["She didn't come.","She did not come."],["I'd like tea.","I would like tea."],["They couldn't call.","They could not call."]].map(([a,b])=>normEn(a)===normEn(b))""")
+        check(f"{E}: перевод — сокращения засчитываются как полные формы", all(same), str(same))
         check(f"{E}: нет ошибок JS", not errs, '; '.join(errs)[:300])
         b.close()
 print(f"\n{sum(res)}/{len(res)}"); sys.exit(0 if all(res) else 1)
