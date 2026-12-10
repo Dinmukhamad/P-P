@@ -88,6 +88,7 @@ def dialog(page: str) -> list[list[str]]:
     body = re.sub(r"<br\s*/?>|</?(?:div|p|li|ul|ol|h\d|button|figure)\b[^>]*>", "\n", body)
     for raw in re.sub(r"<[^>]+>", "", body).split("\n"):
         text = re.sub(r"\s+([,.!?;:])", r"\1", re.sub(r"\s+", " ", html.unescape(raw).replace("\u200b", ""))).strip()
+        text = re.sub(r"([a-z][.!?])([A-Z])", r"\1 \2", text)  # «Jonathan.</em>Taxi!» → «Jonathan. Taxi!» («D.C.» не трогаем)
         if not text or text in ("Pop-out player", "Direct link") or "kbps" in text:
             continue
         if END.match(text):

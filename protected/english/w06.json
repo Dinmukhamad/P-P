@@ -1346,6 +1346,7 @@
       },
       "numbers": {
         "rounds": 10,
+        "kinds": ["time", "weekday", "date", "spell"],
         "names": ["SABRINA", "LOUIS", "CATY", "MATTEO", "WEAVER", "LINCOLN", "OLIVIA", "NOAH", "ETHAN", "CHLOE"],
         "tip": "Время и дни на слух — без них не договоришься о встрече. It's seven thirty — 7:30. Half past six — 6:30. A quarter to ten — 9:45. The meeting is on Thursday at a quarter to ten — встреча в четверг в 9:45. Не путай Tuesday и Thursday, а thirteen и thirty различай по ударению: thirTEEN — THIRty."
       }

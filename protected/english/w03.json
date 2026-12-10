@@ -1227,6 +1227,7 @@
       },
       "numbers": {
         "rounds": 10,
+        "kinds": ["temp", "time", "teen", "spell"],
         "names": ["CATY", "ANNE", "AMELIA", "WEAVER", "JONATHAN", "LISA", "MAX", "NINA", "ROSA", "DAVID"],
         "tip": "Время и температура — то, что постоянно слышишь в поездке и на работе. *It's 72 degrees* — это по Фаренгейту, около 22 °C. *It's seven fifteen* — 7:15, *at five p.m.* — в 5 вечера. И снова слушай -teen и -ty: *seventeen* и *seventy* градусов — совсем разная погода."
       }

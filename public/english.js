@@ -1031,8 +1031,22 @@ const DIGITS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', '
 const TEENS = [[13, 'thirteen', 30, 'thirty'], [14, 'fourteen', 40, 'forty'], [15, 'fifteen', 50, 'fifty'], [16, 'sixteen', 60, 'sixty'],
   [17, 'seventeen', 70, 'seventy'], [18, 'eighteen', 80, 'eighty'], [19, 'nineteen', 90, 'ninety']];
 const HUNDREDS = [[1200, 'twelve hundred'], [1400, 'fourteen hundred'], [1500, 'fifteen hundred'], [1600, 'sixteen hundred'], [1800, 'eighteen hundred']];
-function numberTask(names) {
-  const kind = pickOne(['teen', 'teen', 'phone', 'spell', 'spell', 'apt', 'address']);
+/* виды раундов: неделя выбирает свои (numbers.kinds) под тему — цены, время, годы…; без них — как в неделе 1 */
+const NUM_KINDS = ['teen', 'teen', 'phone', 'spell', 'spell', 'apt', 'address'];
+const ONES = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen',
+  'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
+const TENS = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
+const ORD = ['', 'first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth', 'eleventh', 'twelfth'];
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const WEEKDAYS = [['Tuesday', 'Thursday', 'Monday'], ['Thursday', 'Tuesday', 'Friday'], ['Saturday', 'Sunday', 'Monday'], ['Wednesday', 'Monday', 'Friday'], ['Sunday', 'Saturday', 'Tuesday']];
+const words99 = n => n < 20 ? ONES[n] : TENS[Math.floor(n / 10)] + (n % 10 ? '-' + ONES[n % 10] : '');
+const words999 = n => n < 100 ? words99(n) : `${ONES[Math.floor(n / 100)]} hundred${n % 100 ? ' ' + words99(n % 100) : ''}`;
+const ordWords = n => n <= 12 ? ORD[n] : n < 20 ? ONES[n] + 'th' : n % 10 === 0 ? TENS[n / 10].replace(/y$/, 'ieth') : `${TENS[Math.floor(n / 10)]}-${ORD[n % 10]}`;
+const pairWords = n => n % 100 === 0 ? 'hundred' : n % 100 < 10 ? 'oh ' + ONES[n % 100] : words99(n % 100); // 1905 → «oh five», 214 → «fourteen»
+const yearWords = y => y >= 2000 && y < 2010 ? `two thousand${y % 10 ? ' ' + ONES[y % 10] : ''}` : `${words99(Math.floor(y / 100))} ${pairWords(y)}`;
+const randInt = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+function numberTask(names, kinds = NUM_KINDS) {
+  const kind = pickOne(kinds?.length ? kinds : NUM_KINDS);
   if (kind === 'teen') {
     const [a, aw, b, bw] = pickOne(TEENS), second = Math.random() < 0.5;
     return { kind, q: 'Какое число прозвучало?', say: `Number ${second ? bw : aw}.`, opts: [String(a), String(b)], answer: String(second ? b : a) };
@@ -1049,8 +1063,27 @@ function numberTask(names) {
     const letter = pickOne('ABCDEF'.split('')), n = 1 + Math.floor(Math.random() * 9);
     return { kind, q: 'Запиши номер квартиры: буква и цифра', say: `I'm in apartment ${letter}, ${DIGITS[n]}.`, answer: letter + n };
   }
+  if (kind === 'floor') { const n = randInt(1, 12); return { kind, q: 'Какой этаж? Запиши цифрой', say: `The office is on the ${ORD[n]} floor.`, answer: String(n) }; }
+  if (kind === 'room') { const n = randInt(1, 5) * 100 + randInt(1, 30); return { kind, q: 'Запиши номер комнаты', say: `Go to room ${ONES[Math.floor(n / 100)]} ${pairWords(n)}.`, answer: String(n) }; }
+  if (kind === 'price') {
+    const d = randInt(2, 99), c = pickOne([25, 49, 50, 75, 95, 99, 5, 10, 40]);
+    return { kind, q: 'Запиши цену цифрами', say: `That's ${words99(d)} ${pairWords(c)}.`, answer: `$${d}.${String(c).padStart(2, '0')}` };
+  }
+  if (kind === 'money') { const n = randInt(35, 120); return { kind, q: 'Запиши сумму цифрами', say: `The salary is ${words999(n)} thousand dollars a year.`, answer: `$${n},000` }; }
+  if (kind === 'time') {
+    const h = randInt(1, 12), m = pickOne([0, 5, 10, 15, 20, 30, 40, 45, 50, 55]);
+    return { kind, q: 'Запиши время цифрами, например 7:15', say: `It's ${ONES[h]} ${m === 0 ? "o'clock" : pairWords(m)}.`, answer: `${h}:${String(m).padStart(2, '0')}` };
+  }
+  if (kind === 'year') { const y = randInt(1955, 2026); return { kind, q: 'Запиши год цифрами', say: `It happened in ${yearWords(y)}.`, answer: String(y) }; }
+  if (kind === 'date') { const d = randInt(1, 31); return { kind, q: 'Какого числа? Запиши число месяца', say: `The meeting is on ${pickOne(MONTHS)} ${ordWords(d)}.`, answer: String(d) }; }
+  if (kind === 'weekday') { const [day, ...rest] = pickOne(WEEKDAYS); return { kind, q: 'Какой день прозвучал?', say: `Let's meet on ${day}.`, opts: shuffleArr([day, ...rest]), answer: day }; }
+  if (kind === 'percent') { const n = randInt(1, 19) * 5; return { kind, q: 'Запиши проценты цифрами', say: `About ${words99(n)} percent of the users.`, answer: `${n}%` }; }
+  if (kind === 'temp') { const n = randInt(28, 104); return { kind, q: 'Запиши температуру цифрами', say: `It's ${words999(n)} degrees today.`, answer: `${n}°` }; }
+  if (kind === 'score') { const a = randInt(0, 6), b = randInt(0, 6); return { kind, q: 'Запиши счёт, например 3:2', say: `The score is ${ONES[a]} to ${ONES[b]}.`, answer: `${a}:${b}` }; }
+  if (kind === 'age') { const n = randInt(16, 85); return { kind, q: 'Сколько лет? Запиши цифрами', say: `My ${pickOne(['brother', 'sister', 'neighbor', 'boss', 'grandmother'])} is ${words99(n)}.`, answer: String(n) }; }
+  if (kind === 'distance') { const n = randInt(1, 9) * 100 + pickOne([0, 50]); return { kind, q: 'Сколько метров? Запиши цифрами', say: `It's about ${words999(n)} meters from here.`, answer: String(n) }; }
   const [n, words] = pickOne(HUNDREDS);
-  return { kind, q: 'Запиши номер дома цифрами', say: `The store is at ${words} Irving Street.`, answer: String(n) };
+  return { kind: 'address', q: 'Запиши номер дома цифрами', say: `The store is at ${words} Irving Street.`, answer: String(n) };
 }
 const numsState = {};
 function paintNumbers(key, cfg) {
@@ -1072,7 +1105,8 @@ function paintNumbers(key, cfg) {
 function answerNumber(key, value) {
   const s = numsState[key], t = s.tasks[s.i];
   if (s.answer !== null) return;
-  const clean = v => t.kind === 'spell' || t.kind === 'apt' ? v.toUpperCase().replace(/[^A-Z0-9]/g, '') : v.replace(/\D/g, '');
+  // варианты — как есть; буквы — заглавные без лишнего; числа — только цифры (7:15 = 7.15 = 715, 07:15 тоже)
+  const clean = v => t.opts ? v : t.kind === 'spell' || t.kind === 'apt' ? v.toUpperCase().replace(/[^A-Z0-9]/g, '') : v.replace(/\D/g, '').replace(/^0+(?=\d)/, '');
   s.answer = value; s.right = clean(value) === clean(t.answer);
   if (s.right) s.ok++;
   beep(s.right);
@@ -1310,7 +1344,7 @@ const BUILD = {
   },
   numbers(d, week, el, key) {
     el.innerHTML = `<p class="small">${tx(d.numbers.tip)}</p><div class="stack" id="nums"></div>`;
-    numsState[key] ||= { tasks: Array.from({ length: d.numbers.rounds }, () => numberTask(d.numbers.names)), i: 0, ok: 0, answer: null };
+    numsState[key] ||= { tasks: Array.from({ length: d.numbers.rounds }, () => numberTask(d.numbers.names, d.numbers.kinds)), i: 0, ok: 0, answer: null };
     painters[key] = () => paintNumbers(key, d.numbers);
     painters[key]();
   },
@@ -2357,7 +2391,7 @@ const ACTS = {
   },
   numRestart: el => {
     const k = el.dataset.key, cfg = ctx.day.numbers;
-    numsState[k] = { tasks: Array.from({ length: cfg.rounds }, () => numberTask(cfg.names)), i: 0, ok: 0, answer: null };
+    numsState[k] = { tasks: Array.from({ length: cfg.rounds }, () => numberTask(cfg.names, cfg.kinds)), i: 0, ok: 0, answer: null };
     paintNumbers(k, cfg);
     say(numsState[k].tasks[0].say);
   },

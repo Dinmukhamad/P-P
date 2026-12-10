@@ -60,6 +60,12 @@ with sync_playwright() as p:
         same = pg.evaluate("""[["I'll help you.","I will help you."],["We won't go.","We will not go."],["I've been there.","I have been there."],
           ["She didn't come.","She did not come."],["I'd like tea.","I would like tea."],["They couldn't call.","They could not call."]].map(([a,b])=>normEn(a)===normEn(b))""")
         check(f"{E}: перевод — сокращения засчитываются как полные формы", all(same), str(same))
+        # «Числа на слух»: виды раундов под тему недели, числа словами — как говорят американцы
+        words = pg.evaluate("[yearWords(2019),yearWords(1905),yearWords(2008),yearWords(1990),ordWords(23),ordWords(30),ordWords(12),words999(214),pairWords(214),words99(45)]")
+        check(f"{E}: числа словами (годы, порядковые, комнаты)", words == ['twenty nineteen', 'nineteen oh five', 'two thousand eight', 'nineteen ninety', 'twenty-third', 'thirtieth', 'twelfth', 'two hundred fourteen', 'fourteen', 'forty-five'], str(words))
+        bad = pg.evaluate("""['teen','phone','spell','apt','address','floor','room','price','money','time','year','date','weekday','percent','temp','score','age','distance']
+          .flatMap(k=>Array.from({length:30},()=>numberTask(['ANNA'],[k]))).filter(t=>!t.q||!t.say||!t.answer||(t.opts&&!t.opts.includes(t.answer))||(!t.opts&&t.kind!=='spell'&&t.kind!=='apt'&&!/\\d/.test(t.answer))).map(t=>t.kind)""")
+        check(f"{E}: у каждого вида раунда есть вопрос, озвучка и ответ", not bad, str(bad[:5]))
         check(f"{E}: нет ошибок JS", not errs, '; '.join(errs)[:300])
         b.close()
 print(f"\n{sum(res)}/{len(res)}"); sys.exit(0 if all(res) else 1)

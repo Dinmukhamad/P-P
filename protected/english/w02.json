@@ -2283,6 +2283,7 @@
       },
       "numbers": {
         "rounds": 10,
+        "kinds": ["floor", "room", "spell", "teen"],
         "names": [
           "NINA",
           "ERIC",

@@ -1278,6 +1278,7 @@
       },
       "numbers": {
         "rounds": 10,
+        "kinds": ["price", "date", "teen", "spell"],
         "names": ["REBECCA", "ASHLEY", "KEYANA", "WEAVER", "WILLIAM", "GENIE", "SOPHIA", "NOAH", "CHLOE", "JACOB"],
         "tip": "Цены и даты на слух. Цену читают парами: $24.99 — *twenty-four ninety-nine*. Дату — порядковым числом: *My birthday is on April 23rd* — *April twenty-third*. В Америке месяц пишут первым: 4/23 — это 23 апреля. В раундах ниже — числа, номера и имена по буквам: следи за -teen и -ty, как в *fifteen* и *fifty*."
       }

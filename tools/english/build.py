@@ -22,6 +22,9 @@ ROOT = Path(__file__).resolve().parents[2]
 PLAN = ROOT / "english" / "PLAN.md"
 OUT = ROOT / "protected" / "english"
 WEEKS_TOTAL = 32
+# виды раундов «Чисел на слух» (numberTask в public/english.js): неделя выбирает свои в numbers.kinds
+NUMBER_KINDS = {"teen", "phone", "spell", "apt", "address", "floor", "room", "price", "money", "time", "year", "date", "weekday",
+                "percent", "temp", "score", "age", "distance"}
 
 
 def section(text: str, title: str) -> str:
@@ -253,6 +256,8 @@ def check_week(path: Path, program: dict) -> list[str]:
             nums = day.get("numbers", {})
             if not 5 <= nums.get("rounds", 0) <= 20 or not all(re.fullmatch(r"[A-Z]{2,8}", n) for n in nums.get("names", [""])):
                 problems.append(f"{where}: у «цифр на слух» нужно 5–20 раундов и имена заглавными латинскими буквами")
+            if not set(nums.get("kinds", [])) <= NUMBER_KINDS:
+                problems.append(f"{where}: неизвестные виды раундов {sorted(set(nums['kinds']) - NUMBER_KINDS)}")
             least(problems, where, "вопросов по неделе", day["questions"], 4)
             least(problems, where, "упражнений грамматики", day.get("grammar", {}).get("tasks"), 12)
         elif kind == "boss":

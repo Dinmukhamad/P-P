@@ -1314,6 +1314,7 @@
       },
       "numbers": {
         "rounds": 10,
+        "kinds": ["address", "age", "phone", "spell"],
         "names": ["ASHLEY", "JOHN", "LAVENDER", "MIA", "BEN", "LUCY", "DAVID", "OLIVIA", "NOAH", "GRACE"],
         "tip": "Адреса и возраст на слух. Номер дома читают парами цифр: 1532 Maple Street — fifteen thirty-two, а 1400 — fourteen hundred. Возраст — просто число: My brother is twenty-six. Слушай конец числа: в sixteen ударение на -teen, в sixty — на начале."
       }
