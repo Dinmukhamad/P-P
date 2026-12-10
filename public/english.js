@@ -918,8 +918,8 @@ function paintProgress() {
 const enOnly = () => ctx?.week?.lang === 'en';
 const translations = new Map();
 const ruBtn = text => enOnly() && String(text || '').trim() ? `<button class="tr-btn" type="button" data-act="toRu" data-text="${esc(text)}" aria-label="Перевести на русский" title="Перевести на русский">RU</button>` : '';
-const tx = text => esc(text) + ruBtn(text);
-const txmd = text => md(text) + ruBtn(text);
+const tx = text => md(text) + ruBtn(text); // тексты заданий: **жирный** и *курсив* — как в правилах грамматики
+const txmd = tx;
 async function translateTask(button) {
   const text = button.dataset.text, shown = button.nextElementSibling;
   if (shown?.classList.contains('tr-ru')) { shown.hidden = !shown.hidden; return; }
@@ -1236,6 +1236,15 @@ const transcriptHtml = lines => {
   return lines.map(([who, line]) => `<div class="line"><b>${esc(who)}</b><span class="spacer">${esc(line)}</span>${sayLine(line, names.indexOf(who) % 2)}</div>`).join('');
 };
 const doneButton = (key, text = 'Готово') => `<div class="row"><button class="btn btn-main" data-act="done" data-key="${esc(key)}">${text}</button></div>`;
+/* диалог за обе роли: целиком, если он не длиннее того, что сервер сравнивает (1500 знаков), иначе — начало;
+   время записи — по числу слов (около 75 слов в минуту — чтение вслух на A1–A2), от минуты до четырёх */
+function readPart(transcript) {
+  const lines = [];
+  let len = 0;
+  for (const l of transcript) { if (lines.length && len + l[1].length + 1 > 1400) break; lines.push(l); len += l[1].length + 1; }
+  const text = lines.map(l => l[1]).join(' ');
+  return { lines, text, all: lines.length === transcript.length, seconds: Math.min(240, Math.max(60, Math.round(countWords(text) * 0.8))) };
+}
 const BUILD = {
   warm(d, week, el, key) {
     el.innerHTML = `${d.warmup ? `<div class="note">${tx(d.warmup)}</div>` : ''}<div id="warm-cards"></div>${doneButton(key)}`;
@@ -1329,6 +1338,7 @@ const BUILD = {
     painters[key]();
   },
   speak(d, week, el, key) {
+    const read = readPart(d.transcript);
     const allChecked = () => d.phrases.every((_, i) => voiceMeta(`${d.id}:say:${i}`)?.check);
     const after = () => { if (allChecked()) markDone(key); };
     el.innerHTML = `<p class="small muted">Фразы урока по одной: послушай образец (можно медленно), нажми «Сказать» и повтори, копируя ритм. ИИ проверит, всё ли понятно, и подскажет, какой звук поправить.</p>
@@ -1337,9 +1347,9 @@ const BUILD = {
       <h3>${esc(week.sound.title)}</h3><p class="small">${tx(week.sound.tip)}</p><div id="drill"></div>
       ${d.voa?.pron ? `<details data-video="${esc(d.voa.pron)}"><summary>Видео VOA: произношение</summary></details>` : ''}
       ${d.voa?.speaking ? `<details data-video="${esc(d.voa.speaking)}"><summary>Видео VOA: разговорная практика</summary></details>` : ''}
-      <h3>Весь диалог за обе роли</h3><p class="small muted">Прочитай диалог целиком — ИИ сравнит с текстом.</p>
-      <details><summary>Текст диалога</summary><div class="stack">${transcriptHtml(d.transcript)}</div></details>
-      ${voiceHtml(d.id + ':read', { kind: 'phrase', target: d.transcript.map(l => l[1]).join(' '), seconds: 90, label: 'Записать диалог' })}
+      <h3>${read.all ? 'Весь диалог за обе роли' : `Диалог за обе роли: первые ${read.lines.length} ${plural(read.lines.length, 'реплика', 'реплики', 'реплик')}`}</h3><p class="small muted">Прочитай ${read.all ? 'диалог целиком' : 'начало диалога'} — ИИ сравнит с текстом.</p>
+      <details><summary>Текст для чтения</summary><div class="stack">${transcriptHtml(read.lines)}</div></details>
+      ${voiceHtml(d.id + ':read', { kind: 'phrase', target: read.text, seconds: read.seconds, label: 'Записать диалог' })}
       ${doneButton(key)}`;
     $$('details[data-video]', el).forEach(det => det.addEventListener('toggle', () => {
       if (det.open && !det.querySelector('video')) det.insertAdjacentHTML('beforeend', `<video controls playsinline src="${esc(det.dataset.video)}"></video>`);

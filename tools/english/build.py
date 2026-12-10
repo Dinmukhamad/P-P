@@ -3,6 +3,7 @@
 python3 tools/english/build.py           собрать protected/english/program.json и проверить w*.json
 python3 tools/english/build.py --links   ещё проверить, что видео и аудио уроков открываются (нужна сеть)
 python3 tools/english/build.py --week 3  проверить одну неделю и её слова, ничего не записывая (недели можно собирать параллельно)
+python3 tools/english/build.py --only 1-4  собрать, считая готовыми только эти недели (остальные файлы — черновики, их ещё пишут)
 
 Заодно проверяет, что общие стили в public/english.html совпадают с index.html (tools/english/sync_style.py).
 
@@ -336,7 +337,11 @@ def main() -> None:
         return
     program = build_program(PLAN.read_text(encoding="utf-8"))
     OUT.mkdir(parents=True, exist_ok=True)
-    weeks = sorted(OUT.glob("w[0-9][0-9].json"))
+    only = None  # --only 1-4: остальные файлы недель — черновики, на сайт они не попадают
+    if "--only" in sys.argv:
+        a, _, z = sys.argv[sys.argv.index("--only") + 1].partition("-")
+        only = set(range(int(a), int(z or a) + 1)) | {0}
+    weeks = sorted(p for p in OUT.glob("w[0-9][0-9].json") if only is None or int(p.stem[1:]) in only)
     data = {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in weeks}
     for week in (w for world in program["worlds"] for w in world["weeks"]):
         got = data.get(f"w{week['n']:02d}")

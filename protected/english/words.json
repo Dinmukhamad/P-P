@@ -416,6 +416,110 @@
         ["right", "направо; правый; верно", "Turn right. — That's right!", "Поверни направо. — Верно!"],
         ["straight", "прямо", "Go straight to the park.", "Иди прямо до парка."]
       ]
+    },
+    {
+      "id": "w2d1",
+      "day": "w2d1",
+      "title": "Урок 4 · что это",
+      "words": [
+        ["this", "это; этот (рядом)", "This is my pen.", "Это моя ручка."],
+        ["that", "то; тот; это (подальше)", "What's that?", "А что это там?"],
+        ["pen", "ручка", "Anna, do you have a pen?", "Анна, у тебя есть ручка?"],
+        ["book", "книга", "It is a big book.", "Это большая книга."],
+        ["toy", "игрушка", "It is not a pen. It's a toy.", "Это не ручка. Это игрушка."],
+        ["pillow", "подушка", "And it is a pillow!", "А это подушка!"],
+        ["lamp", "лампа; светильник", "Now you have a lamp.", "Теперь у тебя лампа."],
+        ["world", "мир", "Why do you have a map of the world?", "Зачем тебе карта мира?"],
+        ["coffee", "кофе", "Let's get coffee!", "Пойдём выпьем кофе!"],
+        ["get", "взять; купить; получить", "Can I get a coffee, please?", "Можно мне кофе, пожалуйста?"],
+        ["every day", "каждый день", "You learn a little more every day.", "Каждый день узнаёшь чуть больше."],
+        [
+          "you know",
+          "знаешь (в начале фразы)",
+          "You know, Pete, I am new to D.C.",
+          "Знаешь, Пит, я недавно в Вашингтоне."
+        ],
+        ["more", "больше; ещё", "I want more coffee.", "Я хочу ещё кофе."],
+        ["how are you", "как дела?; как ты?", "Hi, Anna! How are you?", "Привет, Анна! Как дела?"]
+      ]
+    },
+    {
+      "id": "w2d2",
+      "day": "w2d2",
+      "title": "Урок 5 · комнаты дома",
+      "words": [
+        ["everyone", "все (люди); всем", "Hello, everyone!", "Всем привет!"],
+        ["see", "видеть; посмотреть", "I want to see this house!", "Хочу посмотреть этот дом!"],
+        ["kitchen", "кухня", "We cook in the kitchen.", "Мы готовим на кухне."],
+        ["eat", "есть; кушать", "I eat in the kitchen.", "Я ем на кухне."],
+        ["relax", "отдыхать; расслабляться", "We relax in the living room.", "Мы отдыхаем в гостиной."],
+        ["living room", "гостиная", "The TV is in the living room.", "Телевизор в гостиной."],
+        ["upstairs", "наверх; наверху", "Let's go upstairs!", "Пойдём наверх!"],
+        ["bathroom", "ванная; туалет", "I am in the bathroom!", "Я в ванной!"],
+        ["wash", "мыть; мыться", "I wash in the bathroom.", "Я умываюсь в ванной."],
+        ["bedroom", "спальня", "We sleep in the bedroom.", "Мы спим в спальне."],
+        ["sleep", "спать", "I sleep eight hours.", "Я сплю восемь часов."],
+        ["in", "в; внутри; на (кухне)", "Marsha, I am in the kitchen!", "Марша, я на кухне!"],
+        ["here we are", "вот мы и пришли", "Here we are! This is the house.", "Вот мы и пришли! Вот этот дом."],
+        ["let's go", "пойдём; давай пойдём", "Let's go to the kitchen.", "Пойдём на кухню."]
+      ]
+    },
+    {
+      "id": "w2d3",
+      "day": "w2d3",
+      "title": "Урок 6 · где спортзал",
+      "words": [
+        ["gym", "спортзал", "Where is the gym?", "Где спортзал?"],
+        ["work out", "тренироваться; заниматься спортом", "I want to work out.", "Я хочу потренироваться."],
+        ["across from", "напротив", "The gym is across from the lounge.", "Спортзал напротив комнаты отдыха."],
+        ["next to", "рядом с", "It's next to the mailroom.", "Он рядом с почтовой комнатой."],
+        ["behind", "за; позади", "It is behind the lobby.", "Он за холлом."],
+        ["lobby", "холл; вестибюль", "Let's meet in the lobby.", "Встретимся в холле."],
+        ["lounge", "комната отдыха; лаунж", "We drink coffee in the lounge.", "Мы пьём кофе в комнате отдыха."],
+        [
+          "mailroom",
+          "почтовая комната (в доме)",
+          "Your package is in the mailroom.",
+          "Твоя посылка в почтовой комнате."
+        ],
+        ["garage", "гараж; крытая парковка", "This is a parking garage.", "Это крытая парковка."],
+        ["rooftop", "крыша (куда можно выйти)", "This is not a gym. This is a rooftop.", "Это не спортзал. Это крыша."],
+        ["that way", "туда; в ту сторону", "Not that way! Go that way!", "Не туда! Иди вон туда!"],
+        [
+          "that's right",
+          "верно; да, точно",
+          "That's right, Anna. This is the mailroom.",
+          "Верно, Анна. Это почтовая комната."
+        ],
+        ["how's it going", "как дела?; как жизнь?", "Oh, hi, Pete. How's it going?", "О, привет, Пит! Как дела?"],
+        [
+          "I'm good",
+          "всё хорошо; нет, спасибо (вежливый отказ)",
+          "Join me! — I'm good, thanks.",
+          "Присоединяйся! — Нет, спасибо."
+        ]
+      ]
+    },
+    {
+      "id": "w2-building",
+      "title": "В здании: этажи и направления",
+      "words": [
+        ["elevator", "лифт", "It's next to the elevator.", "Это рядом с лифтом."],
+        ["stairs", "лестница", "Take the stairs to the second floor.", "Поднимись по лестнице на второй этаж."],
+        ["entrance", "вход", "Meet me at the main entrance.", "Встретимся у главного входа."],
+        ["door", "дверь", "The gym is the second door on the left.", "Спортзал — вторая дверь слева."],
+        ["hallway", "коридор", "Go down the hallway to room 214.", "Иди по коридору до комнаты 214."],
+        ["end", "конец", "The restroom is at the end of the hallway.", "Туалет в конце коридора."],
+        ["reception", "ресепшен; стойка администратора", "Ask at the reception desk.", "Спроси на ресепшене."],
+        ["restroom", "туалет (в кафе, офисе)", "Excuse me, where is the restroom?", "Извините, где туалет?"],
+        ["downstairs", "вниз; внизу", "The cafe is downstairs.", "Кафе внизу."],
+        ["first", "первый", "The gym is on the first floor.", "Спортзал на первом этаже."],
+        ["second", "второй", "It's on the second floor.", "Это на втором этаже."],
+        ["third", "третий", "My office is on the third floor.", "Мой офис на третьем этаже."],
+        ["on", "на", "The keys are on the desk.", "Ключи на столе."],
+        ["under", "под", "The parking garage is under the building.", "Парковка под зданием."],
+        ["between", "между", "The cafe is between the bank and the gym.", "Кафе между банком и спортзалом."]
+      ]
     }
   ]
 }

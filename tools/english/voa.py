@@ -81,8 +81,9 @@ def dialog(page: str) -> list[list[str]]:
     lines: list[list[str]] = []
     body = re.sub(r"<br\s*/?>", "\n", body)  # на части страниц весь диалог — один абзац, реплики через <br />
     for block in re.findall(r"<(?:div|p)[^>]*>(.*?)</(?:div|p)>", body, re.S):
-        for raw in re.sub(r"<[^>]+>", " ", block).split("\n"):
-            text = re.sub(r"\s+", " ", html.unescape(raw)).strip()
+        # строчные теги (<strong>, <em>, <a>) убираются без пробела: иначе «memorial<strong>s</strong>» → «memorial s»
+        for raw in re.sub(r"<[^>]+>", "", block).split("\n"):
+            text = re.sub(r"\s+([,.!?;:])", r"\1", re.sub(r"\s+", " ", html.unescape(raw))).strip()
             if not text or text in ("Pop-out player", "Direct link") or "kbps" in text:
                 continue
             m = SPEAKER.match(text)

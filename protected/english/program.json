@@ -110,7 +110,50 @@
        "v": "долгий и краткий «и»: *sheep/ship, leave/live*"
       }
      ],
-     "ready": false
+     "ready": true,
+     "days": [
+      {
+       "id": "w2d1",
+       "kind": "lesson",
+       "title": "What Is It?"
+      },
+      {
+       "id": "w2d2",
+       "kind": "lesson",
+       "title": "Where Are You?"
+      },
+      {
+       "id": "w2d3",
+       "kind": "lesson",
+       "title": "Where Is the Gym?"
+      },
+      {
+       "id": "w2d4",
+       "kind": "review",
+       "title": "Живая речь"
+      },
+      {
+       "id": "w2d5",
+       "kind": "boss",
+       "title": "Босс: незнакомое здание"
+      },
+      {
+       "id": "w2d6",
+       "kind": "light",
+       "title": "Лёгкий день"
+      }
+     ],
+     "topics": [
+      "This, that · a, an · It is a…",
+      "Explorer: файлы и папки",
+      "There is / there are · in the kitchen · a и the",
+      "Где что в окне VS Code",
+      "Где это: next to, across from, on the second floor",
+      "Терминал: первые команды",
+      "Повторение недели",
+      "git status по-английски"
+     ],
+     "sound": "Долгий и краткий «и»"
     },
     {
      "n": 3,
