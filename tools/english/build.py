@@ -4,6 +4,7 @@ python3 tools/english/build.py           собрать protected/english/progra
 python3 tools/english/build.py --links   ещё проверить, что видео и аудио уроков открываются (нужна сеть)
 python3 tools/english/build.py --week 3  проверить одну неделю и её слова, ничего не записывая (недели можно собирать параллельно)
 python3 tools/english/build.py --only 1-4  собрать, считая готовыми только эти недели (остальные файлы — черновики, их ещё пишут)
+python3 tools/english/build.py --only 1-12 --dry  то же, но только проверить: program.json и words.json не записываются
 
 Заодно проверяет, что общие стили в public/english.html совпадают с index.html (tools/english/sync_style.py).
 
@@ -93,7 +94,7 @@ def dump_words(data: dict) -> str:
     return re.sub(r"(?m)^( +)\[\n\s+(" + STR + r"),\n\s+(" + STR + r"),\n\s+(" + STR + r"),\n\s+(" + STR + r")\n\s+\]", one, text) + "\n"
 
 
-def merge_packs(weeks: dict[str, dict]) -> None:
+def merge_packs(weeks: dict[str, dict], write: bool = True) -> dict:
     """Наборы слов из недель (packs) — в конец words.json по порядку недель; прежние копии этих наборов заменяются."""
     path = OUT / "words.json"
     data = json.loads(path.read_text(encoding="utf-8"))
@@ -101,8 +102,9 @@ def merge_packs(weeks: dict[str, dict]) -> None:
     ids = {p["id"] for p in from_weeks}
     data["packs"] = [p for p in data["packs"] if p["id"] not in ids] + from_weeks
     text = dump_words(data)
-    if text != path.read_text(encoding="utf-8"):
+    if write and text != path.read_text(encoding="utf-8"):
         path.write_text(text, encoding="utf-8")
+    return data
 
 
 def least(problems: list, where: str, what: str, items, n: int) -> None:
@@ -172,9 +174,9 @@ def check_ide(problems: list, where: str, x: dict) -> None:
         problems.append(f"{where}: у практики в IDE нет шагов")
 
 
-def check_words(path: Path, weeks: dict[str, dict]) -> list[str]:
+def check_words(data: dict, weeks: dict[str, dict]) -> list[str]:
     """Слова игры: у каждого — перевод и пример, слова не повторяются, у каждого урока свой набор."""
-    data, problems = json.loads(path.read_text(encoding="utf-8")), []
+    problems = []
     seen, packs = {}, set()
     for pack in data["packs"]:
         if pack["id"] in packs or not pack.get("title") or len(pack.get("words", [])) < 5:
@@ -355,21 +357,23 @@ def main() -> None:
         week["ready"] = got is not None  # сайт открывает только недели с материалами
         if got and isinstance(got.get("days"), list):
             week.update(week_outline(got))
-    (OUT / "program.json").write_text(json.dumps(program, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    merge_packs({k: v for k, v in data.items() if k != "w00"})
+    dry = "--dry" in sys.argv  # только проверить: общие файлы сайта не трогать
+    if not dry:
+        (OUT / "program.json").write_text(json.dumps(program, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    words = merge_packs({k: v for k, v in data.items() if k != "w00"}, write=not dry)
     problems = []
     for path in weeks:
         problems += check_week(path, program)
         if "--links" in sys.argv:
             problems += [f"{path.name}: не открывается {u}" for u in media_urls(data[path.stem]) if not check_link(u)]
-    problems += check_words(OUT / "words.json", data)
+    problems += check_words(words, data)
     # оформление общее с Python-курсом: стили из index.html в english.html не должны расходиться
     style = subprocess.run([sys.executable, str(ROOT / "tools" / "english" / "sync_style.py"), "--check"], capture_output=True, text=True)
     if style.returncode:
         problems.append(style.stdout.strip() or style.stderr.strip())
-    words = sum(len(p["words"]) for p in json.loads((OUT / "words.json").read_text(encoding="utf-8"))["packs"])
+    total = sum(len(p["words"]) for p in words["packs"])
     print(f"программа: миров {len(program['worlds'])}, недель {sum(len(w['weeks']) for w in program['worlds'])}")
-    print(f"материалы: {', '.join(p.name for p in weeks)}; слов для игры: {words}")
+    print(f"материалы: {', '.join(p.name for p in weeks)}; слов для игры: {total}{' (проверка без записи)' if dry else ''}")
     if problems:
         print("\n".join(problems))
         raise SystemExit(1)

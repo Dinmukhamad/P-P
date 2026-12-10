@@ -12,7 +12,12 @@ import build as B  # noqa: E402
 
 def compose():
     program = B.build_program(B.PLAN.read_text(encoding='utf-8'))
-    data = {p.stem: json.loads(p.read_text(encoding='utf-8')) for p in sorted(B.OUT.glob('w[0-9][0-9].json'))}
+    data = {}
+    for p in sorted(B.OUT.glob('w[0-9][0-9].json')):
+        try:
+            data[p.stem] = json.loads(p.read_text(encoding='utf-8'))
+        except ValueError:
+            print('пропускаю недописанный', p.name)  # неделю ещё пишут
     for w in (w for x in program['worlds'] for w in x['weeks']):
         got = data.get(f"w{w['n']:02d}")
         w['ready'] = got is not None
