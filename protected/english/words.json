@@ -520,6 +520,557 @@
         ["under", "под", "The parking garage is under the building.", "Парковка под зданием."],
         ["between", "между", "The cafe is between the bank and the gym.", "Кафе между банком и спортзалом."]
       ]
+    },
+    {
+      "id": "w3d1",
+      "day": "w3d1",
+      "title": "Урок 7 · что ты делаешь",
+      "words": [
+        ["co-worker", "коллега (по работе)", "Please meet your co-workers.", "Познакомься с коллегами."],
+        [
+          "excited",
+          "радостно взволнован; в предвкушении",
+          "Are you excited? — Yes, I am excited!",
+          "Ну что, рада? — Да, очень!"
+        ],
+        ["record", "записывать (звук, видео)", "Now I have to record again!", "Теперь мне надо записывать заново!"],
+        ["news", "новости", "Are you reading the news?", "Ты читаешь новости?"],
+        ["word", "слово", "The word of the day is social.", "Слово дня — social."],
+        ["adjective", "прилагательное", "Social is an adjective.", "Social — это прилагательное."],
+        ["bother", "беспокоить; мешать", "I am bothering people.", "Я мешаю людям."],
+        [
+          "talk",
+          "разговаривать; поговорить",
+          "Let's go to my office and talk.",
+          "Пойдём ко мне в кабинет и поговорим."
+        ],
+        ["stop", "перестать; остановиться", "Please stop.", "Пожалуйста, перестань."],
+        ["really", "правда; действительно", "That's okay. Really.", "Всё в порядке. Правда."],
+        ["a lot", "много", "You are writing a lot!", "Ты так много пишешь!"],
+        ["sure thing", "конечно; без проблем", "Sure thing, Ms. Weaver.", "Конечно, мисс Уивер."],
+        ["wait", "ждать", "People are waiting to hear the news.", "Люди ждут новостей."],
+        ["go well", "идти хорошо; удаваться", "This day is not going well.", "Этот день как-то не задался."]
+      ]
+    },
+    {
+      "id": "w3d2",
+      "day": "w3d2",
+      "title": "Урок 8 · ты занят?",
+      "words": [
+        ["here I am", "вот и я", "Here I am at my new job!", "Вот я и на новой работе!"],
+        ["job", "работа (место, должность)", "I like my new job.", "Мне нравится моя новая работа."],
+        ["apologize", "извиняться", "I want to apologize to my co-workers.", "Я хочу извиниться перед коллегами."],
+        ["later", "позже; потом", "See you later!", "Увидимся позже!"],
+        ["maybe", "может быть; возможно", "Maybe I'll see you later.", "Может, увидимся позже."],
+        ["another time", "в другой раз", "Maybe another time?", "Может, в другой раз?"],
+        ["studio", "студия", "May I see the studio?", "Можно посмотреть студию?"],
+        ["right now", "прямо сейчас", "Right now I am busy.", "Прямо сейчас я занят."],
+        [
+          "no worries",
+          "ничего страшного; не переживай",
+          "Sorry about yesterday. — No worries.",
+          "Извини за вчерашнее. — Ничего страшного."
+        ],
+        ["come by", "заглянуть; зайти", "Come by this afternoon.", "Загляни сегодня днём."],
+        ["come in", "входить; «входи!»", "Come in! — Surprise!", "Входи! — Сюрприз!"],
+        ["surprise", "сюрприз; удивлять", "Surprise! A party for you!", "Сюрприз! Вечеринка в твою честь!"],
+        ["still", "всё ещё", "Are you still busy?", "Ты всё ещё занят?"],
+        ["phew", "фух! (облегчение, усталость)", "And I still have my job! Phew!", "И работа всё ещё моя! Фух!"]
+      ]
+    },
+    {
+      "id": "w3d3",
+      "day": "w3d3",
+      "title": "Урок 9 · погода",
+      "words": [
+        ["weather", "погода", "Washington weather changes often.", "Погода в Вашингтоне часто меняется."],
+        ["cold", "холодный; холодно", "Eighteen degrees! That is cold!", "Восемнадцать градусов! Это холодно!"],
+        ["warm", "тёплый; тепло", "65 degrees Fahrenheit? That's warm.", "65 по Фаренгейту? Это тепло."],
+        ["windy", "ветреный; ветрено", "Is it windy today?", "Сегодня ветрено?"],
+        ["sunny", "солнечный; солнечно", "It is warm and sunny.", "Тепло и солнечно."],
+        ["snowy", "снежный; снежно", "Is it snowy today?", "Сегодня снежно?"],
+        ["forecast", "прогноз (погоды)", "Every day I check the forecast.", "Каждый день я смотрю прогноз."],
+        ["temperature", "температура", "What is today's temperature?", "Какая сегодня температура?"],
+        ["degree", "градус", "Today it is 18 degrees.", "Сегодня 18 градусов."],
+        ["Celsius", "по Цельсию", "Eighteen degrees Celsius.", "Восемнадцать градусов по Цельсию."],
+        ["Fahrenheit", "по Фаренгейту", "That is 65 degrees Fahrenheit.", "Это 65 градусов по Фаренгейту."],
+        [
+          "check",
+          "проверять; смотреть (прогноз, почту)",
+          "Remember to check the right forecast.",
+          "Не забудь посмотреть правильный прогноз."
+        ],
+        ["I see", "понятно; ясно", "Oh. I see. Mexico.", "А, понятно. Мексика."],
+        [
+          "next time",
+          "в следующий раз",
+          "Next time check the right forecast.",
+          "В следующий раз смотри правильный прогноз."
+        ]
+      ]
+    },
+    {
+      "id": "w3-weather",
+      "title": "Погода и время года",
+      "words": [
+        ["hot", "жаркий; жарко; горячий", "It's hot today. Let's go to the beach!", "Сегодня жарко. Пойдём на пляж!"],
+        ["cool", "прохладный; классный", "It's cool and windy in the evening.", "Вечером прохладно и ветрено."],
+        ["cloudy", "облачный; пасмурно", "It's cloudy, but it isn't raining.", "Пасмурно, но дождя нет."],
+        ["rain", "дождь; идёт дождь", "It's raining. Take an umbrella!", "Идёт дождь. Возьми зонт!"],
+        ["rainy", "дождливый", "It's a rainy day.", "Сегодня дождливый день."],
+        ["snow", "снег; идёт снег", "Look! It's snowing!", "Смотри! Идёт снег!"],
+        ["freezing", "морозно; ледяной", "It's freezing outside!", "На улице мороз!"],
+        ["outside", "на улице; снаружи", "It's cold outside.", "На улице холодно."],
+        ["umbrella", "зонт", "Do you have an umbrella?", "У тебя есть зонт?"],
+        ["season", "время года; сезон", "What's your favorite season?", "Какое у тебя любимое время года?"],
+        ["spring", "весна", "In spring it's warm and rainy.", "Весной тепло и дождливо."],
+        ["summer", "лето", "Summer in Washington is hot.", "Лето в Вашингтоне жаркое."],
+        ["fall", "осень (амер.); падать", "I love New York in the fall.", "Я люблю Нью-Йорк осенью."],
+        ["winter", "зима", "Winter in Chicago is very cold.", "Зима в Чикаго очень холодная."]
+      ]
+    },
+    {
+      "id": "w4d1",
+      "day": "w4d1",
+      "title": "Урок 10 · в гости",
+      "words": [
+        [
+          "come over",
+          "зайти в гости; прийти",
+          "Today my friend Ashley is coming over.",
+          "Сегодня ко мне в гости придёт подруга Эшли."
+        ],
+        ["place", "место; (моё) жильё", "Come over to my place!", "Приходи ко мне в гости!"],
+        [
+          "have friends over",
+          "звать друзей в гости",
+          "I love having my friends over.",
+          "Обожаю, когда ко мне приходят друзья."
+        ],
+        [
+          "metro",
+          "метро",
+          "My apartment is near the Columbia Heights Metro.",
+          "Моя квартира рядом с метро Columbia Heights."
+        ],
+        ["exit", "выйти; выход", "Exit the Metro and turn right.", "Выйди из метро и поверни направо."],
+        ["turn", "поворачивать; поворот", "Turn right, then turn left.", "Поверни направо, потом налево."],
+        ["walk", "идти пешком; гулять", "DC is a city for walking.", "Вашингтон — город, где удобно ходить пешком."],
+        ["straight ahead", "прямо вперёд", "Then walk straight ahead.", "Потом иди прямо."],
+        ["station", "станция; вокзал", "Turn left at the bus station.", "У автобусной станции поверни налево."],
+        ["coffee shop", "кофейня", "My apartment is near a coffee shop.", "Моя квартира рядом с кофейней."],
+        [
+          "department store",
+          "универмаг",
+          "My apartment is across from a big department store.",
+          "Моя квартира напротив большого универмага."
+        ],
+        ["over here", "сюда; я здесь", "Ashley! Over here!", "Эшли! Я здесь!"],
+        ["soon", "скоро", "Okay. See you soon!", "Хорошо. До скорого!"],
+        ["come on", "давай; пошли; ну же", "Come on, Ashley! It's this way.", "Пойдём, Эшли! Нам сюда."]
+      ]
+    },
+    {
+      "id": "w4d2",
+      "day": "w4d2",
+      "title": "Урок 11 · мой район",
+      "words": [
+        ["neighborhood", "район (где ты живёшь)", "I love my new neighborhood!", "Я люблю свой новый район!"],
+        [
+          "errands",
+          "дела (сходить на почту, в банк, в магазин)",
+          "In our neighborhood, I can do all my errands.",
+          "В нашем районе я могу сделать все свои дела."
+        ],
+        [
+          "library",
+          "библиотека",
+          "I need to return three books to the library.",
+          "Мне нужно вернуть три книги в библиотеку."
+        ],
+        ["corner", "угол", "The library is on this street, on the corner.", "Библиотека на этой улице, на углу."],
+        ["post office", "почта (отделение)", "Is there a post office near here?", "Здесь рядом есть почта?"],
+        ["far", "далеко", "The post office is far from here.", "Почта далеко отсюда."],
+        [
+          "mailbox",
+          "почтовый ящик",
+          "There is a mailbox across from the store.",
+          "Напротив магазина есть почтовый ящик."
+        ],
+        ["stamp", "марка (почтовая)", "Now I need to buy stamps.", "Теперь мне нужно купить марки."],
+        ["cash", "наличные", "Do you have cash?", "У тебя есть наличные?"],
+        ["buy", "покупать", "Now I have cash. I can buy stamps.", "Теперь у меня есть наличные. Я могу купить марки."],
+        ["sell", "продавать", "That store sells stamps.", "В том магазине продают марки."],
+        [
+          "send",
+          "отправлять",
+          "I send letters to my family and friends back home.",
+          "Я отправляю письма семье и друзьям на родину."
+        ],
+        [
+          "hair salon",
+          "парикмахерская; салон красоты",
+          "Everything is near our apartment, even hair salons!",
+          "Рядом с нашей квартирой есть всё, даже парикмахерские!"
+        ],
+        [
+          "ice cream",
+          "мороженое",
+          "Do you have more cash? Let's get ice cream!",
+          "У тебя ещё есть наличные? Давай купим мороженое!"
+        ],
+        ["quiet", "тихий", "It's a quiet neighborhood.", "Это тихий район."]
+      ]
+    },
+    {
+      "id": "w4d3",
+      "day": "w4d3",
+      "title": "Урок 12 · моя семья",
+      "words": [
+        [
+          "homesick",
+          "скучающий по дому",
+          "I'm thinking about my family. I'm feeling homesick.",
+          "Я думаю о своей семье. Скучаю по дому."
+        ],
+        ["photo", "фотография", "I have some photos of my family.", "У меня есть несколько фотографий семьи."],
+        ["think about", "думать о", "What are you thinking about?", "О чём ты думаешь?"],
+        ["joke", "шутка", "They make jokes at a rodeo.", "Они шутят на родео."],
+        ["laugh", "смеяться", "They make people laugh.", "Они смешат людей."],
+        ["different", "другой; непохожий, необычный", "Your family is very different.", "Твоя семья очень необычная."],
+        [
+          "aunt",
+          "тётя",
+          "That is my Aunt Lavender. She is my mom's sister.",
+          "Это моя тётя Лавендер. Она сестра моей мамы."
+        ],
+        [
+          "uncle",
+          "дядя",
+          "This is my Uncle John. He is my father's brother.",
+          "Это мой дядя Джон. Он брат моего папы."
+        ],
+        ["cousin", "двоюродный брат; двоюродная сестра", "They are my cousins.", "Это мои двоюродные брат и сестра."],
+        ["niece", "племянница", "My brother's daughter is my niece.", "Дочь моего брата — моя племянница."],
+        [
+          "favorite",
+          "любимый",
+          "He's awesome, and I'm his favorite niece.",
+          "Он классный, а я его любимая племянница."
+        ],
+        ["farmer", "фермер", "Uncle John is a chicken farmer.", "Дядя Джон — фермер, разводит кур."],
+        ["of course", "конечно", "She makes spoons? — Of course.", "Она делает ложки? — Конечно."],
+        [
+          "feel better",
+          "почувствовать себя лучше",
+          "I do feel better. Thanks for listening.",
+          "Мне правда лучше. Спасибо, что выслушала."
+        ]
+      ]
+    },
+    {
+      "id": "w4-family",
+      "title": "Семья",
+      "words": [
+        ["parents", "родители", "My parents live in a small town.", "Мои родители живут в маленьком городке."],
+        ["mom", "мама", "My mom works at a hospital.", "Моя мама работает в больнице."],
+        ["dad", "папа", "My dad loves gardening.", "Мой папа любит работать в саду."],
+        ["husband", "муж", "Her husband is a developer.", "Её муж — разработчик."],
+        ["wife", "жена", "This is my wife, Kate.", "Это моя жена Кейт."],
+        ["son", "сын", "They have a son and a daughter.", "У них сын и дочь."],
+        ["daughter", "дочь", "Their daughter is five years old.", "Их дочери пять лет."],
+        ["grandmother", "бабушка", "My grandmother lives with us.", "Моя бабушка живёт с нами."],
+        ["grandfather", "дедушка", "My grandfather speaks Italian.", "Мой дедушка говорит по-итальянски."],
+        ["grandparents", "бабушка и дедушка", "My grandparents have a farm.", "У моих бабушки и дедушки есть ферма."],
+        ["nephew", "племянник", "My sister's son is my nephew.", "Сын моей сестры — мой племянник."],
+        ["children", "дети", "Do you have children?", "У тебя есть дети?"],
+        ["younger", "младший; моложе", "This is my younger brother.", "Это мой младший брат."],
+        ["older", "старший; старше", "My older sister lives in Texas.", "Моя старшая сестра живёт в Техасе."],
+        ["married", "женат; замужем", "My brother is married.", "Мой брат женат."]
+      ]
+    },
+    {
+      "id": "w5d1",
+      "day": "w5d1",
+      "title": "Урок 13 · день рождения Шекспира",
+      "words": [
+        ["birthday", "день рождения", "Today is Shakespeare's birthday!", "Сегодня день рождения Шекспира!"],
+        ["party", "вечеринка; праздник", "It's a big birthday party.", "Это большой праздник в честь дня рождения."],
+        ["present", "подарок", "This present is for you.", "Этот подарок — тебе."],
+        ["writer", "писатель", "William Shakespeare is a writer.", "Уильям Шекспир — писатель."],
+        [
+          "exercise",
+          "заниматься спортом; упражнение",
+          "I like to exercise in the morning.",
+          "Я люблю заниматься спортом по утрам."
+        ],
+        [
+          "shop",
+          "ходить по магазинам; магазин",
+          "I like to shop on weekends.",
+          "Я люблю ходить по магазинам в выходные."
+        ],
+        ["feel", "чувствовать (себя)", "I feel great today!", "Сегодня я прекрасно себя чувствую!"],
+        ["bored", "скучающий (мне скучно)", "Today I feel bored.", "Сегодня мне скучно."],
+        [
+          "look for",
+          "искать",
+          "When I feel bored, I look for something unusual to do.",
+          "Когда мне скучно, я ищу, чем бы необычным заняться."
+        ],
+        ["unusual", "необычный", "His clothes are unusual.", "У него необычная одежда."],
+        ["music", "музыка", "I hear music. Let's go see!", "Я слышу музыку. Пойдём посмотрим!"],
+        ["hear", "слышать", "Can you hear me?", "Ты меня слышишь?"],
+        ["listen to", "слушать", "I listen to music every day.", "Я каждый день слушаю музыку."],
+        [
+          "afternoon",
+          "день (после полудня)",
+          "There are many things to do on a Sunday afternoon.",
+          "В воскресенье днём можно столько всего сделать."
+        ],
+        ["awesome", "потрясающе; круто", "A party for Shakespeare? Awesome!", "Праздник для Шекспира? Круто!"]
+      ]
+    },
+    {
+      "id": "w5d2",
+      "day": "w5d2",
+      "title": "Урок 14 · что надеть в театр",
+      "words": [
+        ["clothes", "одежда", "Her clothes are beautiful!", "У неё красивая одежда!"],
+        ["wear", "носить; быть одетым в", "I don't know what to wear.", "Не знаю, что надеть."],
+        ["theater", "театр", "Tonight I'm going to the theater.", "Сегодня вечером я иду в театр."],
+        ["magazine", "журнал (не магазин!)", "Maybe this magazine can help.", "Может, этот журнал поможет."],
+        [
+          "casual",
+          "повседневный; простой (об одежде)",
+          "Jeans and a T-shirt are too casual.",
+          "Джинсы и футболка — слишком просто."
+        ],
+        ["formal", "официальный; нарядный", "How about something more formal?", "Может, что-нибудь понаряднее?"],
+        ["dress", "платье", "This dress is beautiful.", "Это платье красивое."],
+        ["size", "размер", "It's not the right size.", "Это не тот размер."],
+        ["too", "слишком; тоже", "It's too small.", "Оно слишком маленькое."],
+        ["large", "большой (размер L)", "This green shirt is too large.", "Эта зелёная рубашка слишком большая."],
+        ["medium", "средний (размер M)", "The right size for you is medium.", "Тебе подходит размер M."],
+        ["outfit", "наряд; образ (вся одежда вместе)", "I don't like this outfit.", "Мне не нравится этот наряд."],
+        ["match", "сочетаться; подходить друг к другу", "That does not match.", "Это не сочетается."],
+        ["put on", "надевать", "Put on a jacket. It's cold.", "Надень куртку. Холодно."],
+        ["take off", "снимать (одежду)", "Take off the hat. That's better.", "Сними шляпу. Так лучше."]
+      ]
+    },
+    {
+      "id": "w5d3",
+      "day": "w5d3",
+      "title": "Урок 15 · какие мы разные",
+      "words": [
+        ["people-watching", "наблюдать за людьми", "People-watching is fun!", "Наблюдать за людьми — весело!"],
+        ["watch", "смотреть; наблюдать", "I like to watch people walking by.", "Я люблю смотреть на прохожих."],
+        ["lunch", "обед", "I love eating lunch outside.", "Я люблю обедать на улице."],
+        ["look like", "выглядеть; быть похожим на", "What does your boss look like?", "Как выглядит твоя начальница?"],
+        ["tall", "высокий (о человеке)", "Anna, you are tall.", "Анна, ты высокая."],
+        ["short", "невысокий; короткий", "Ashley and I are short.", "Мы с Эшли невысокие."],
+        ["hair", "волосы", "You have very curly hair, Anna.", "У тебя очень кудрявые волосы, Анна."],
+        ["curly", "кудрявый", "Keyana and I have curly hair.", "У нас с Кияной кудрявые волосы."],
+        ["light", "светлый; лёгкий", "She has straight, light hair.", "У неё прямые светлые волосы."],
+        ["dark", "тёмный", "He has short dark hair.", "У него короткие тёмные волосы."],
+        ["eyes", "глаза", "You and Ashley have brown eyes.", "У вас с Эшли карие глаза."],
+        ["glasses", "очки", "Does she wear glasses?", "Она носит очки?"],
+        ["sweater", "свитер", "Is she wearing a blue sweater today?", "На ней сегодня синий свитер?"],
+        ["join", "присоединяться", "Come and join us!", "Иди к нам!"],
+        ["hurry", "спешить", "No need to hurry.", "Не нужно спешить."]
+      ]
+    },
+    {
+      "id": "w5-clothes",
+      "title": "Одежда и внешность",
+      "words": [
+        ["shirt", "рубашка", "He's wearing a white shirt.", "На нём белая рубашка."],
+        ["T-shirt", "футболка", "I wear a T-shirt at home.", "Дома я хожу в футболке."],
+        ["jeans", "джинсы", "These jeans are too long.", "Эти джинсы слишком длинные."],
+        ["pants", "брюки (в Британии — трусы!)", "I need black pants for work.", "Мне нужны чёрные брюки для работы."],
+        ["shoes", "туфли; обувь", "Are these shoes new?", "Это новые туфли?"],
+        ["sneakers", "кроссовки", "I wear sneakers every day.", "Я каждый день хожу в кроссовках."],
+        ["jacket", "куртка; пиджак", "She's wearing a red jacket.", "На ней красная куртка."],
+        ["coat", "пальто", "Take your coat. It's cold outside.", "Возьми пальто. На улице холодно."],
+        ["skirt", "юбка", "Let's try a green shirt and a skirt.", "Давай примерим зелёную рубашку и юбку."],
+        ["hat", "шляпа; шапка", "How about a hat?", "Может, шляпу?"],
+        ["beard", "борода", "My brother has a beard.", "У моего брата борода."],
+        ["long", "длинный", "She has long curly hair.", "У неё длинные кудрявые волосы."],
+        [
+          "blond",
+          "светлый (о волосах); блондин",
+          "He has blond hair and blue eyes.",
+          "У него светлые волосы и голубые глаза."
+        ],
+        ["handsome", "красивый (о мужчине)", "Your brother is very handsome.", "Твой брат очень красивый."],
+        ["beautiful", "красивый; прекрасный", "She has beautiful eyes.", "У неё красивые глаза."]
+      ]
+    },
+    {
+      "id": "w6d1",
+      "day": "w6d1",
+      "title": "Урок 16 · туристы и страны",
+      "words": [
+        ["tourist", "турист", "Washington, D.C. has many tourists.", "В Вашингтоне много туристов."],
+        [
+          "interview",
+          "интервью; брать интервью",
+          "Today my job is to interview tourists.",
+          "Сегодня моя работа — брать интервью у туристов."
+        ],
+        ["nationality", "национальность; гражданство", "What's your nationality?", "Какое у вас гражданство?"],
+        ["originally", "изначально; родом (откуда)", "Where are you from originally?", "А откуда ты родом?"],
+        ["language", "язык (речь)", "What languages do you speak?", "На каких языках ты говоришь?"],
+        [
+          "monument",
+          "памятник; монумент",
+          "The Washington Monument is behind us.",
+          "Монумент Вашингтона у нас за спиной."
+        ],
+        ["museum", "музей", "Many of the museums are free.", "Многие музеи бесплатные."],
+        ["art", "искусство", "I really like the art museums.", "Мне очень нравятся художественные музеи."],
+        [
+          "a couple of",
+          "пара; несколько",
+          "Do you have time for a couple of questions?",
+          "У вас есть время на пару вопросов?"
+        ],
+        [
+          "government",
+          "правительство; власть",
+          "The government is in Washington, D.C.",
+          "Правительство находится в Вашингтоне."
+        ],
+        ["politics", "политика", "She likes learning about politics.", "Ей нравится узнавать о политике."],
+        ["alive", "живой", "It feels like Lincoln is still alive.", "Кажется, будто Линкольн всё ещё жив."],
+        ["ride", "кататься; ехать (на чём-то)", "I want to ride the carousel!", "Хочу покататься на карусели!"],
+        ["walk around", "гулять; ходить по (городу)", "I like walking around the city.", "Я люблю гулять по городу."],
+        ["have time", "иметь время; быть свободным", "Sure, I have time.", "Конечно, у меня есть время."]
+      ]
+    },
+    {
+      "id": "w6d2",
+      "day": "w6d2",
+      "title": "Урок 17 · свободен в пятницу?",
+      "words": [
+        ["always", "всегда", "We always eat dinner together.", "Мы всегда ужинаем вместе."],
+        ["sometimes", "иногда", "Sometimes we play board games.", "Иногда мы играем в настольные игры."],
+        ["never", "никогда", "I never have time to see a movie.", "У меня никогда нет времени сходить в кино."],
+        ["movie", "фильм; кино", "Do you want to see a movie with me?", "Хочешь сходить со мной в кино?"],
+        [
+          "board game",
+          "настольная игра",
+          "Scrabble is my favorite board game.",
+          "Скрэббл — моя любимая настольная игра."
+        ],
+        ["jog", "бегать трусцой", "I jog in the park on Monday nights.", "По понедельникам вечером я бегаю в парке."],
+        [
+          "dance",
+          "танцевать; танец",
+          "I dance with my friends on Thursday nights.",
+          "По четвергам вечером я танцую с друзьями."
+        ],
+        [
+          "teach",
+          "учить (кого-то); преподавать",
+          "I teach children how to play the ukulele.",
+          "Я учу детей играть на укулеле."
+        ],
+        [
+          "visit",
+          "навещать; посещать",
+          "On Friday nights I visit my parents.",
+          "По пятницам вечером я навещаю родителей."
+        ],
+        ["together", "вместе", "What do you and your family do together?", "Что вы делаете вместе с семьёй?"],
+        ["fun", "весело; веселье", "Playing board games is fun!", "Играть в настольные игры весело!"],
+        ["as usual", "как обычно", "I'm busy as usual.", "Я занят, как обычно."],
+        ["wait a minute", "подожди минутку", "Wait a minute. Are you busy now?", "Подожди минутку. Ты сейчас занята?"],
+        [
+          "feel great",
+          "чувствовать себя отлично",
+          "I always feel great after I jog.",
+          "После пробежки я всегда чувствую себя отлично."
+        ]
+      ]
+    },
+    {
+      "id": "w6d3",
+      "day": "w6d3",
+      "title": "Урок 18 · новости без чувств",
+      "words": [
+        ["nervous", "нервничающий; взволнованный", "I am really nervous.", "Я очень нервничаю."],
+        ["fact", "факт", "Sad is not a fact.", "«Грустно» — это не факт."],
+        ["feeling", "чувство", "We never show our feelings.", "Мы никогда не показываем свои чувства."],
+        ["sad", "грустный; печальный", "This story is very sad.", "Это очень грустная история."],
+        ["angry", "злой; сердитый", "That makes me very angry.", "Это меня очень злит."],
+        ["story", "история; сюжет (в новостях)", "Let's read the second story.", "Давай прочитаем второй сюжет."],
+        ["popular", "популярный", "The book is very popular with children.", "Эта книга очень популярна у детей."],
+        ["lost", "потерявшийся; потерянный", "It is about a lost duckling.", "Это история о потерявшемся утёнке."],
+        [
+          "reporter",
+          "репортёр; журналист",
+          "She rarely talks to reporters.",
+          "Она редко разговаривает с журналистами."
+        ],
+        ["rarely", "редко", "I rarely eat breakfast.", "Я редко завтракаю."],
+        [
+          "often",
+          "часто",
+          "She often says, “Nothing can stop me now!”",
+          "Она часто говорит: «Теперь меня ничто не остановит!»"
+        ],
+        ["idea", "идея", "I have an idea.", "У меня есть идея."],
+        ["repeat", "повторять", "Let's repeat the first story.", "Давай повторим первый сюжет."],
+        [
+          "for the first time",
+          "впервые; в первый раз",
+          "Today I am reading the news for the first time.",
+          "Сегодня я впервые читаю новости."
+        ],
+        ["I got it", "понятно; я понял(а)", "Okay. I got it.", "Хорошо. Понятно."]
+      ]
+    },
+    {
+      "id": "w6-routine",
+      "title": "Распорядок дня",
+      "words": [
+        ["get up", "вставать (с постели)", "I usually get up at seven.", "Обычно я встаю в семь."],
+        [
+          "wake up",
+          "просыпаться",
+          "I wake up at six thirty, but I get up at seven.",
+          "Я просыпаюсь в шесть тридцать, а встаю в семь."
+        ],
+        ["have breakfast", "завтракать", "I have breakfast at home.", "Я завтракаю дома."],
+        ["take a shower", "принимать душ", "I take a shower in the morning.", "Я принимаю душ утром."],
+        [
+          "commute",
+          "дорога на работу; ездить на работу",
+          "My commute is forty minutes by bus.",
+          "Дорога на работу — сорок минут на автобусе."
+        ],
+        ["lunch break", "обеденный перерыв", "My lunch break is at one o'clock.", "Обеденный перерыв у меня в час."],
+        [
+          "get home",
+          "приходить домой; добираться домой",
+          "I usually get home at six.",
+          "Обычно я прихожу домой в шесть."
+        ],
+        ["go to bed", "ложиться спать", "I go to bed at eleven.", "Я ложусь спать в одиннадцать."],
+        ["usually", "обычно", "She usually works from home on Fridays.", "По пятницам она обычно работает из дома."],
+        ["weekday", "будний день", "On weekdays I work from nine to six.", "В будни я работаю с девяти до шести."],
+        ["early", "рано; ранний", "I go to bed early on Sundays.", "По воскресеньям я рано ложусь спать."],
+        ["on time", "вовремя", "The bus is never on time.", "Автобус никогда не приходит вовремя."],
+        [
+          "appointment",
+          "запись; встреча (к врачу, по делу)",
+          "I have a doctor's appointment on Tuesday.",
+          "Во вторник я записан к врачу."
+        ],
+        ["day off", "выходной (день)", "Saturday is my day off.", "Суббота — мой выходной."],
+        ["half past", "половина (… часа)", "The meeting is at half past ten.", "Встреча в половине одиннадцатого."]
+      ]
     }
   ]
 }

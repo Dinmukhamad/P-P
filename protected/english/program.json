@@ -184,7 +184,50 @@
        "v": "*-ing* [ɪŋ] — без отчётливого «г» на конце"
       }
      ],
-     "ready": false
+     "ready": true,
+     "days": [
+      {
+       "id": "w3d1",
+       "kind": "lesson",
+       "title": "What Are You Doing?"
+      },
+      {
+       "id": "w3d2",
+       "kind": "lesson",
+       "title": "Are You Busy?"
+      },
+      {
+       "id": "w3d3",
+       "kind": "lesson",
+       "title": "Is It Cold?"
+      },
+      {
+       "id": "w3d4",
+       "kind": "review",
+       "title": "Живая речь"
+      },
+      {
+       "id": "w3d5",
+       "kind": "boss",
+       "title": "Босс: занятой друг"
+      },
+      {
+       "id": "w3d6",
+       "kind": "light",
+       "title": "Лёгкий день"
+      }
+     ],
+     "topics": [
+      "Present Continuous: что происходит сейчас",
+      "Что оно делает: сообщения на -ing",
+      "Ты занят? Короткие ответы · сейчас или обычно",
+      "Отладчик по-английски",
+      "Погода: It's cold · It's raining",
+      "Настройки VS Code",
+      "Повторение недели",
+      "Ветки Git по-английски"
+     ],
+     "sound": "Окончание -ing [ɪŋ]"
     },
     {
      "n": 4,
@@ -215,7 +258,50 @@
        "v": "w и v: *west/vest, wine/vine*"
       }
      ],
-     "ready": false
+     "ready": true,
+     "days": [
+      {
+       "id": "w4d1",
+       "kind": "lesson",
+       "title": "Come Over to My Place"
+      },
+      {
+       "id": "w4d2",
+       "kind": "lesson",
+       "title": "This Is My Neighborhood"
+      },
+      {
+       "id": "w4d3",
+       "kind": "lesson",
+       "title": "Meet My Family"
+      },
+      {
+       "id": "w4d4",
+       "kind": "review",
+       "title": "Живая речь"
+      },
+      {
+       "id": "w4d5",
+       "kind": "boss",
+       "title": "Босс: гость в доме"
+      },
+      {
+       "id": "w4d6",
+       "kind": "light",
+       "title": "Лёгкий день"
+      }
+     ],
+     "topics": [
+      "Чей: my, your, his, her, our, their",
+      "Расширения VS Code",
+      "I have · she has · Do you have…?",
+      "Структура проекта и 's",
+      "'s — чей: my brother's room",
+      "pip и venv: читаю ответы терминала",
+      "Повторение недели",
+      "История Git: кто, когда и что"
+     ],
+     "sound": "Звуки w и v"
     },
     {
      "n": 5,
@@ -246,7 +332,50 @@
        "v": "[æ] и [e]: *man/men, bad/bed*"
       }
      ],
-     "ready": false
+     "ready": true,
+     "days": [
+      {
+       "id": "w5d1",
+       "kind": "lesson",
+       "title": "Happy Birthday, William Shakespeare!"
+      },
+      {
+       "id": "w5d2",
+       "kind": "lesson",
+       "title": "How About This?"
+      },
+      {
+       "id": "w5d3",
+       "kind": "lesson",
+       "title": "I Love People-Watching!"
+      },
+      {
+       "id": "w5d4",
+       "kind": "review",
+       "title": "Живая речь"
+      },
+      {
+       "id": "w5d5",
+       "kind": "boss",
+       "title": "Босс: подарок для друга"
+      },
+      {
+       "id": "w5d6",
+       "kind": "light",
+       "title": "Лёгкий день"
+      }
+     ],
+     "topics": [
+      "Like, love, enjoy + -ing",
+      "Внешний вид VS Code: тема, шрифт, масштаб",
+      "How about…? и too",
+      "Поиск по всему проекту",
+      "Внешность и одежда: What does he look like?",
+      "Читаю traceback Python",
+      "Повторение недели",
+      "Git: .gitignore и stash"
+     ],
+     "sound": "Звуки [æ] и [e]"
     },
     {
      "n": 6,
@@ -277,7 +406,50 @@
        "v": "окончание *-s*: *works* [s], *lives* [z], *watches* [ɪz]"
       }
      ],
-     "ready": false
+     "ready": true,
+     "days": [
+      {
+       "id": "w6d1",
+       "kind": "lesson",
+       "title": "Where Are You From?"
+      },
+      {
+       "id": "w6d2",
+       "kind": "lesson",
+       "title": "Are You Free on Friday?"
+      },
+      {
+       "id": "w6d3",
+       "kind": "lesson",
+       "title": "She Always Does That"
+      },
+      {
+       "id": "w6d4",
+       "kind": "review",
+       "title": "Живая речь"
+      },
+      {
+       "id": "w6d5",
+       "kind": "boss",
+       "title": "Босс: найти время"
+      },
+      {
+       "id": "w6d6",
+       "kind": "light",
+       "title": "Лёгкий день"
+      }
+     ],
+     "topics": [
+      "Present Simple: I like · she likes · Do you…?",
+      "Мой день разработчика",
+      "Always, usually, never · on Friday at seven",
+      "Тесты по-английски",
+      "He, she, it: works, does, doesn't",
+      "Клавиши и сочетания по-английски",
+      "Повторение недели",
+      "Конфликты слияния в Git"
+     ],
+     "sound": "Окончание -s: [s], [z], [ɪz]"
     }
    ],
    "gate": "3 минуты рассказа о себе без долгих пауз; 80 слов без грубых ошибок в *to be* и порядке слов; диктант по диалогам мира — от 70%.",

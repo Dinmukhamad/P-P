@@ -22,6 +22,7 @@ CACHE = ROOT / "work" / "english" / "voa"
 SITE = "https://learningenglish.voanews.com"
 LEVELS = {1: f"{SITE}/p/5644.html", 2: f"{SITE}/p/6765.html"}
 SPEAKER = re.compile(r"^([A-Z][A-Za-z.'’ -]{0,30}?)\s*:\s*(.+)$")
+END = re.compile(r"^(?:Listening Quiz|Quiz\b|See how well you understand|Play each short video|Start the Quiz|Learning Strategy|\*)")
 
 
 def get(url: str) -> str:
@@ -75,22 +76,26 @@ def dialog(page: str) -> list[list[str]]:
     if start < 0:
         start = 0
     body = page[start:]
-    stop = re.search(r'<h2 class="wsw__h2">\s*[^<\s][^<]*</h2>', body)
+    # конец диалога — следующий заголовок (любой h2) или виджет теста «Listening Quiz»
+    stop = re.search(r'<h2 class="wsw__h2">\s*[^<\s][^<]*</h2>|<h2[^>]*>[^<]*Quiz|<div[^>]*(?:id="quizId|class="quiz\b)', body)
     if stop:
         body = body[:stop.start()]
+    body = re.sub(r"<figure\b.*?</figure>|<figcaption\b.*?</figcaption>", "\n", body, flags=re.S)  # фото и подписи к ним
     lines: list[list[str]] = []
-    body = re.sub(r"<br\s*/?>", "\n", body)  # на части страниц весь диалог — один абзац, реплики через <br />
-    for block in re.findall(r"<(?:div|p)[^>]*>(.*?)</(?:div|p)>", body, re.S):
-        # строчные теги (<strong>, <em>, <a>) убираются без пробела: иначе «memorial<strong>s</strong>» → «memorial s»
-        for raw in re.sub(r"<[^>]+>", "", block).split("\n"):
-            text = re.sub(r"\s+([,.!?;:])", r"\1", re.sub(r"\s+", " ", html.unescape(raw))).strip()
-            if not text or text in ("Pop-out player", "Direct link") or "kbps" in text:
-                continue
-            m = SPEAKER.match(text)
-            if m and len(m.group(1).split()) <= 3:
-                lines.append([m.group(1).strip(), m.group(2).strip()])
-            elif lines and len(text) < 400:
-                lines[-1][1] += " " + text  # реплика продолжается без имени
+    # блоки и переносы — новые строки (реплика может стоять и вне <div>: «</div><br />Anna: …»),
+    # строчные теги (<strong>, <em>, <a>) убираются без пробела: иначе «memorial<strong>s</strong>» → «memorial s»
+    body = re.sub(r"<br\s*/?>|</?(?:div|p|li|ul|ol|h\d|button|figure)\b[^>]*>", "\n", body)
+    for raw in re.sub(r"<[^>]+>", "", body).split("\n"):
+        text = re.sub(r"\s+([,.!?;:])", r"\1", re.sub(r"\s+", " ", html.unescape(raw).replace("\u200b", ""))).strip()
+        if not text or text in ("Pop-out player", "Direct link") or "kbps" in text:
+            continue
+        if END.match(text):
+            break  # после диалога: тест, «Learning Strategy», сноска со звёздочкой
+        m = SPEAKER.match(text)
+        if m and len(m.group(1).split()) <= 3:
+            lines.append([m.group(1).strip(), m.group(2).strip()])
+        elif lines and len(text) < 400:
+            lines[-1][1] += " " + text  # реплика продолжается без имени
     return lines
 
 

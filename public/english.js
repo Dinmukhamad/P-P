@@ -535,9 +535,9 @@ function checkHtml(c, kind) {
       ${c.focus ? `<p class="small"><b>Попробуй:</b> ${tx(c.focus)}</p>` : ''}</div>`;
   }
   return `<div class="stack"><p class="small muted">Распознано${c.words ? ` (${c.words} ${plural(c.words, 'слово', 'слова', 'слов')}${c.wpm ? `, ${c.wpm} в минуту` : ''})` : ''}: «${esc(c.heard)}»</p>
-    <p>${tx(c.summary)}</p>${c.mistakes.length ? c.mistakes.map(fixHtml).join('') : '<div class="note ok">Серьёзных ошибок нет.</div>'}
+    <p>${tx(c.summary || '')}</p>${c.mistakes?.length ? c.mistakes.map(fixHtml).join('') : '<div class="note ok">Серьёзных ошибок нет.</div>'}
     <h3>Как сказать лучше</h3><div class="line"><button class="say" data-act="say" data-text="${esc(c.better)}" aria-label="Прослушать">${icon('sound')}</button><p class="quote">${esc(c.better)}</p></div>
-    ${c.focus ? `<p class="small"><b>Дальше:</b> ${tx(c.focus)}</p>` : ''}${c.mistakes.length ? '<p class="small muted">Ошибки добавлены в карточки.</p>' : ''}</div>`;
+    ${c.focus ? `<p class="small"><b>Дальше:</b> ${tx(c.focus)}</p>` : ''}${c.mistakes?.length ? '<p class="small muted">Ошибки добавлены в карточки.</p>' : ''}</div>`;
 }
 async function checkVoice(key, button) {
   const v = voiceTasks[key], meta = voiceMeta(key);
@@ -930,10 +930,19 @@ async function translateTask(button) {
   if (!ru) { ru = (await ai('translate', { text: text.slice(0, 2000) }, null))?.ru; if (ru) translations.set(text, ru); }
   if (ru) box.innerHTML = md(ru); else box.remove();
 }
+/* варианты ответа — в своём постоянном порядке у каждого вопроса (от ключа и текста): верный нельзя запомнить по месту,
+   а ответ хранится номером варианта в файле, поэтому порядок на экране его не меняет */
+function optOrder(n, seed) {
+  let s = parseInt(hash(seed), 36) >>> 0;
+  const rnd = () => { s = (s + 0x6D2B79F5) >>> 0; let t = s; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const a = [...Array(n).keys()];
+  for (let k = n - 1; k > 0; k--) { const j = Math.floor(rnd() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; }
+  return a;
+}
 function choiceHtml(key, i, q, chosen, why = true) {
   const answered = chosen !== undefined;
-  return `<div class="q"><b>${esc(q.q)}</b>${q.opts.map((o, j) =>
-    `<button class="opt ${answered ? (j === q.a ? 'right' : j === chosen ? 'wrong' : '') : ''}" data-act="choose" data-key="${esc(key)}" data-i="${i}" data-j="${j}"${answered ? ' disabled' : ''}>${esc(o)}</button>`).join('')}
+  return `<div class="q"><b>${esc(q.q)}</b>${optOrder(q.opts.length, `${key}:${i}:${q.q}`).map(j =>
+    `<button class="opt ${answered ? (j === q.a ? 'right' : j === chosen ? 'wrong' : '') : ''}" data-act="choose" data-key="${esc(key)}" data-i="${i}" data-j="${j}"${answered ? ' disabled' : ''}>${esc(q.opts[j])}</button>`).join('')}
     ${answered && why && q.why ? `<p class="small muted">${tx(q.why)}</p>` : ''}</div>`;
 }
 
