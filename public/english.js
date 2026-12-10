@@ -1381,7 +1381,7 @@ const BUILD = {
   replay(d, week, el, key) {
     const lessons = week.days.filter(x => x.kind === 'lesson' && (d.replay.includes(x.voa?.n) || d.replay.includes(x.id)));
     el.innerHTML = `<p class="small muted">Без текста. После каждого диалога скажи по-английски одним предложением, о чём он.</p>
-      ${lessons.map(x => x.voa ? `<div class="stack"><b>Урок ${x.voa.n} · ${esc(x.title)}</b><audio controls preload="none" src="${esc(x.voa.audio)}"></audio></div>`
+      ${lessons.map(x => x.voa?.audio ? `<div class="stack"><b>Урок ${x.voa.n} · ${esc(x.title)}</b><audio controls preload="none" src="${esc(x.voa.audio)}"></audio></div>`
         : `<div class="stack"><b>${esc(x.title)}</b><div class="row"><button class="btn btn-sm" data-act="playLines" data-day="${esc(x.id)}">${icon('play')} Прослушать диалог</button></div></div>`).join('')}
       <div class="row"><a class="btn" href="${esc(d.external.url)}" target="_blank" rel="noopener">${esc(d.external.title)}</a></div>${doneButton(key)}`;
   },

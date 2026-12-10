@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parents[2]
 CACHE = ROOT / "work" / "english" / "voa"
 SITE = "https://learningenglish.voanews.com"
 LEVELS = {1: f"{SITE}/p/5644.html", 2: f"{SITE}/p/6765.html"}
-SPEAKER = re.compile(r"^([A-Z][A-Za-z.'’ -]{0,30}?)\s*:\s*(.+)$")
+SPEAKER = re.compile(r"^([A-Z][A-Za-z0-9.'’ -]{0,30}?)\s*:\s*(.+)$")  # «Chef 1: …» — тоже имя
 END = re.compile(r"^(?:Listening Quiz|Quiz\b|See how well you understand|Play each short video|Start the Quiz|Learning Strategy|\*)")
 
 
@@ -73,8 +73,9 @@ def media(page: str) -> dict[str, str]:
 def dialog(page: str) -> list[list[str]]:
     """Реплики [имя, текст] после плеера «Conversation» до следующего непустого заголовка раздела."""
     start = page.find("Pop-out player")
-    if start < 0:
-        start = 0
+    if start < 0:  # урок без mp3 (уровень 2, урок 8): диалог — после заголовка «Conversation»
+        m = re.search(r">\s*Conversation\s*<", page)
+        start = m.start() if m else 0
     body = page[start:]
     # конец диалога — следующий заголовок (любой h2) или виджет теста «Listening Quiz»
     stop = re.search(r'<h2 class="wsw__h2">\s*[^<\s][^<]*</h2>|<h2[^>]*>[^<]*Quiz|<div[^>]*(?:id="quizId|class="quiz\b)', body)

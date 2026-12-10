@@ -219,9 +219,11 @@ def check_week(path: Path, program: dict) -> list[str]:
         kind = day.get("kind")
         if kind == "lesson":
             # урок VOA — со ссылками; свой диалог (мир 6) — без них, его озвучивает сайт; media — живое видео по ссылке
-            for key in ("page", "video", "audio") if "voa" in day else ():
+            for key in ("page", "video") if "voa" in day else ():  # audio — если есть (у урока 2-08 mp3 нет)
                 if not str(day["voa"].get(key, "")).startswith("https://"):
                     problems.append(f"{where}: нет ссылки voa.{key}")
+            if "voa" in day and "audio" in day["voa"] and not str(day["voa"]["audio"]).startswith("https://"):
+                problems.append(f"{where}: ссылка voa.audio не https")
             if "media" in day and not str(day["media"].get("url", "")).startswith("https://"):
                 problems.append(f"{where}: у media нет ссылки")
             for q in [day["gist"], *day["questions"]]:
